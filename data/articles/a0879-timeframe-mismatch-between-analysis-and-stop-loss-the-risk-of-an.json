@@ -1,0 +1,1581 @@
+{
+ "slug": "a0879-timeframe-mismatch-between-analysis-and-stop-loss-the-risk-of-an",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T13:26:06+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     1,
+     4,
+     2
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     7
+    ],
+    [
+     6
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [],
+    [
+     9
+    ],
+    [
+     8
+    ],
+    [
+     10
+    ],
+    []
+   ],
+   [
+    [
+     3
+    ],
+    [],
+    [],
+    [],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     5,
+     7
+    ],
+    [
+     2
+    ],
+    [
+     6
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    9
+   ],
+   [
+    5
+   ],
+   [
+    8
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "(45474 - 58900) ÷ 58900 × 100",
+      "result": "-22.79",
+      "given": {}
+     },
+     {
+      "expr": "(40797 - 58900) ÷ 58900 × 100",
+      "result": "-30.74",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "10000 × 1 ÷ 100",
+      "result": "100",
+      "given": {
+       "hypothetical account (USD)": 10000,
+       "hypothetical risk per trade (%)": 1
+      }
+     },
+     {
+      "expr": "1.5 × 2",
+      "result": "3",
+      "given": {
+       "hypothetical stop multiple of ATR": 1.5,
+       "hypothetical 4h ATR (%)": 2
+      }
+     },
+     {
+      "expr": "100 ÷ (3 ÷ 100)",
+      "result": "3333.33",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "240 ÷ 15",
+      "result": "16",
+      "given": {
+       "minutes in a 4h bar": 240,
+       "minutes in a 15m bar": 15
+      }
+     },
+     {
+      "expr": "2 ÷ 4",
+      "result": "0.5",
+      "given": {}
+     },
+     {
+      "expr": "1.5 × 0.5",
+      "result": "0.75",
+      "given": {
+       "hypothetical stop multiple of ATR": 1.5
+      }
+     }
+    ],
+    [
+     {
+      "expr": "100 ÷ (0.75 ÷ 100)",
+      "result": "13333.33",
+      "given": {}
+     },
+     {
+      "expr": "13333.33 ÷ 3333.33",
+      "result": "4",
+      "given": {}
+     },
+     {
+      "expr": "0.75 ÷ 2",
+      "result": "0.375",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "22.8 ÷ 3",
+      "result": "7.6",
+      "given": {}
+     },
+     {
+      "expr": "22.8 ÷ 0.75",
+      "result": "30.4",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "ناسازگاری تایم‌فریم تحلیل و حد ضرر: ریسک انتخاب افق زمانی نامتناسب",
+   "dek": "آموزش کمی‌سازی ناسازگاری میان افق فرضیه، تایم‌فریم تحلیل و فاصلهٔ حد ضرر، با محاسبهٔ گام‌به‌گام روی سقوط دسامبر بیت‌کوین و شواهد پژوهشی دربارهٔ ارزش حد ضرر در افق‌های مختلف.",
+   "sections": [
+    {
+     "h": "بستر موضوع: سقوط دوروزهٔ بیت‌کوین و فروکش‌کردن ترس در سهام",
+     "t": [
+      "در قرارداد دائمی BTC/USDT بایننس، قیمت از 58,900 دلار در 2 دسامبر 2026 به 45,474 دلار در 4 دسامبر رسید؛ افتی 22.8 درصدی در دو روز. قیمت در 5 دسامبر تا 40,797 دلار هم پایین رفت و صبح 15 دسامبر نزدیک 44,200 دلار معامله می‌شد.",
+      "داده‌های سایت نشان می‌دهد بیت‌کوین در 22 دسامبر روی 48033.77 دلار بسته شد؛ تغییر یک‌هفته‌ای آن 8.41 درصد و تغییر یک‌ماهه‌اش -21.6 درصد بود. در بازار سهام، شاخص VIX که در 10 دسامبر حدود 26 بود، در 21 دسامبر به 17.0 رسید و تغییر یک‌ماههٔ آن -52.63 درصد بود.",
+      "در چنین جابه‌جایی رژیم نوسانی، بسیاری از معامله‌گران نه به‌خاطر تحلیل غلط، بلکه به‌خاطر ناهمخوانی افق تحلیل با فاصلهٔ حد ضرر زیان می‌کنند؛ موضوع این مقاله همین ناسازگاری است."
+     ]
+    },
+    {
+     "h": "مفهوم: هر تایم‌فریم نویز خودش را دارد",
+     "t": [
+      "هر ایدهٔ معاملاتی سه جزء زمانی دارد: افق فرضیه (مدت لازم برای تحقق سناریو)، تایم‌فریم تحلیل (نموداری که فرضیه روی آن ساخته شده) و تایم‌فریم ریسک (نوسانی که حد ضرر بر اساس آن تعیین شده). ناسازگاری یعنی این سه از یک خانواده نباشند.",
+      "حالت نخست: تحلیل روی نمودار روزانه یا چهارساعته، اما حد ضرر با نوسان پانزده‌دقیقه‌ای. حد ضرر در محدودهٔ نویز عادی افق فرضیه قرار می‌گیرد و پیش از آزموده‌شدن فرضیه فعال می‌شود. حالت دوم برعکس است: تحلیل کوتاه‌مدت با حد ضرر بلندمدت؛ ریسک هر معامله بزرگ می‌شود و حجم پوزیشن یا بیش از حد کوچک یا بیش از حد پرریسک خواهد بود.",
+      "شاخص میانگین دامنهٔ واقعی (ATR) که ویلدر معرفی کرد، دامنهٔ نوسان را در هر تایم‌فریم می‌سنجد؛ ویلدر هموارسازی 14 دوره‌ای را پیشنهاد داده است. ATR جهت روند را نشان نمی‌دهد و فقط درجهٔ نوسان را می‌سنجد، به همین دلیل ابزار مناسبی برای هم‌مقیاس‌کردن حد ضرر با تایم‌فریم است."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: افق زمانی، ارزش حد ضرر را تعیین می‌کند",
+     "t": [
+      "کامینسکی و لو (Kaminski & Lo, 2014) نشان می‌دهند که تحت فرضیهٔ گام تصادفی، قاعدهٔ حد ضرر همواره بازده مورد انتظار را کاهش می‌دهد؛ اما در فرایندهایی مانند مومنتوم یا تغییر رژیم می‌تواند «صرف توقف» مثبت ایجاد کند. نکتهٔ کلیدی آن‌ها این است که در فرکانس‌های نمونه‌گیری بلندتر، برخی سیاست‌های حد ضرر می‌توانند بازده مورد انتظار را افزایش دهند؛ در آزمون آن‌ها روی آتی S&P، بازده تا 1.5 درصد افزایش و نوسان 5 درصد کاهش یافت.",
+      "موسکوویتز، اوی و پدرسن (Moskowitz, Ooi & Pedersen, 2012) در 58 ابزار نقدشونده پایداری بازده را در افق 1 تا 12 ماه یافتند که در افق‌های بلندتر تا حدی برمی‌گردد. یعنی ساختار بازده به افق وابسته است و حد ضرری که برای یک افق منطقی است، در افق دیگر ممکن است در جهت مخالف عمل کند.",
+      "اوسلر (Osler, 2005) نشان داد قیمت‌ها در سطوحی که سفارش‌های حد ضرر متراکم‌اند، با سرعت غیرعادی حرکت می‌کنند و حد ضررها گاهی موجی فعال می‌شوند؛ نتایج او برای چند ساعت معنادار است، نه چند روز. پس حد ضررهای کوتاه‌مدت در سطوح آشکار، بیش از همه در معرض این آبشارها هستند.",
+      "موریرا و مویر (Moreira & Muir) نشان دادند پرتفوهایی که هنگام نوسان بالا ریسک کمتری می‌گیرند، نسبت شارپ بالاتری دارند، زیرا تغییرات نوسان با تغییر متناسب بازده مورد انتظار جبران نمی‌شود. این یافته پشتوانهٔ تنظیم فاصلهٔ حد ضرر و حجم پوزیشن با نوسان جاری است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: هم‌ترازکردن افق، حد ضرر و حجم",
+     "t": [
+      "افق فرضیه را پیش از ورود به زبان زمان بنویسید (مثلاً «چند روز تا دو هفته») و تایم‌فریم تحلیل را با آن تطبیق دهید.",
+      "حد ضرر را با ATR همان تایم‌فریم تحلیل بسنجید، نه تایم‌فریم ورود؛ ورود دقیق‌تر روی نمودار کوچک‌تر مجاز است، اما مقیاس ریسک باید از نمودار تحلیل بیاید.",
+      "حجم پوزیشن را از تقسیم ریسک ریالی ثابت بر فاصلهٔ حد ضرر به دست آورید تا با بزرگ‌شدن نوسان، حجم خودکار کوچک شود.",
+      "حد ضرر را پیش از ورود ثبت کنید؛ آزمایش ریچاردز و همکاران نشان داد امکان تعهد پیشینی به فروش خودکار در زیان، اثر تمایل به نگه‌داشتن زیان (Disposition Effect) را کاهش می‌دهد.",
+      "اگر حد ضرر هم‌مقیاس با افق، ریسک ریالی قابل‌تحملی نمی‌دهد، راه درست کوچک‌کردن حجم است، نه نزدیک‌کردن حد ضرر به نویز."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: یک فرضیه، دو حد ضرر",
+     "t": [
+      "گام 1، بازبینی داده: افت از 58,900 به 45,474 دلار برابر 22.79- درصد است که با رقم 22.8 درصد گزارش هم‌خوان است. تا کف 40,797 دلار، افت از نقطهٔ آغاز به 30.74- درصد رسید.",
+      "گام 2، فرضیهٔ چهارساعته: حساب فرضی 10,000 دلار، ریسک فرضی 1 درصد یعنی 100 دلار، و ATR چهارساعتهٔ فرضی 2 درصد. حد ضرر 1.5 برابر ATR یعنی 3 درصد فاصله؛ حجم پوزیشن 3333.33 دلار می‌شود.",
+      "گام 3، حد ضرر ناهمخوان: همان فرضیه، اما حد ضرر با نمودار پانزده‌دقیقه‌ای. هر کندل چهارساعته 16 کندل پانزده‌دقیقه‌ای است و اگر تحت فرض گام تصادفی نوسان با ریشهٔ دوم زمان مقیاس شود، نوسان پانزده‌دقیقه‌ای حدود یک‌چهارم، یعنی 0.5 درصد است. حد ضرر 1.5 برابر آن 0.75 درصد می‌شود.",
+      "گام 4، پیامد: برای همان ریسک 100 دلاری، حجم پوزیشن به 13333.33 دلار، یعنی 4 برابر، می‌رسد؛ در حالی که فاصلهٔ حد ضرر تنها 0.375 یک ATR چهارساعته است و در نویز عادی همان افقی که فرضیه بر آن بنا شده، به‌راحتی فعال می‌شود.",
+      "گام 5، آزمون تنش با سقوط دسامبر: حرکت 22.8 درصدی دو روزه معادل 7.6 برابر حد ضرر سه‌درصدی و 30.4 برابر حد ضرر 0.75 درصدی است. در شکاف‌های قیمتی، پوزیشن چهار برابر بزرگ‌تر، لغزش اجرا را هم چهار برابر بزرگ‌تر می‌کند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "قاعدهٔ ریشهٔ دوم زمان فقط تقریبی است؛ در بازارهای دارای مومنتوم یا تغییر رژیم، نوسان افق‌های بلندتر می‌تواند بیش از این مقیاس باشد. ATR هر تایم‌فریم را مستقیم اندازه بگیرید.",
+      "تغییر -52.63 درصدی VIX در یک ماه نشان می‌دهد نوسان رژیم ثابتی ندارد؛ حد ضرری که در هفتهٔ پرتنش تنظیم شده، در هفتهٔ آرام ممکن است بیش از حد دور باشد و برعکس.",
+      "حد ضرر را در سطوح آشکار و گرد قرار ندهید و احتمال لغزش در شکاف‌ها را در ریسک ریالی منظور کنید. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "افق فرضیه را به زبان زمان نوشته‌ام.",
+    "تایم‌فریم تحلیل با افق فرضیه هم‌خوان است.",
+    "فاصلهٔ حد ضرر از ATR تایم‌فریم تحلیل آمده است، نه تایم‌فریم ورود.",
+    "حجم پوزیشن از ریسک ریالی ثابت تقسیم بر فاصلهٔ حد ضرر محاسبه شده است.",
+    "سناریوی شکاف قیمتی و لغزش را در ریسک لحاظ کرده‌ام."
+   ],
+   "mistakes": [
+    "تحلیل روزانه با حد ضرری که روی نمودار پنج‌دقیقه‌ای چیده شده است.",
+    "بزرگ‌کردن حجم پوزیشن به بهانهٔ حد ضرر نزدیک.",
+    "ثابت نگه‌داشتن فاصلهٔ حد ضرر در حالی که رژیم نوسان عوض شده است.",
+    "جابه‌جاکردن حد ضرر پس از ورود به‌جای ثبت آن پیش از معامله."
+   ],
+   "terms": [
+    [
+     "Average True Range (ATR)",
+     "میانگین دامنهٔ واقعی؛ شاخص نوسان ویلدر که جهت روند را نشان نمی‌دهد."
+    ],
+    [
+     "Stopping Premium",
+     "اثر خالص قاعدهٔ حد ضرر بر بازده مورد انتظار که به فرایند بازده و فرکانس نمونه‌گیری بستگی دارد."
+    ],
+    [
+     "Volatility Scaling",
+     "تنظیم اندازهٔ ریسک به نسبت معکوس با نوسان جاری."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Crypto Funding Rates Explained: What Bitcoin's December Crash Showed Futures Traders",
+   "url": "https://tradebrains.in/crypto/crypto-funding-rates-explained-what-bitcoins-december-crash-showed-futures-traders-12911667",
+   "publisher": "Trade Brains",
+   "date": "2026-12-15",
+   "excerpt": "Bitcoin lost almost a quarter of its value in two days in early December 2026. On Binance's BTC/USDT perpetual futures contract, the price closed at $58,900 on 2 December and at $45,474 on 4 December (UTC), a fall of 22.8%. It touched $40,797 on 5 December, and on the morning of 15 December it traded near $44,200.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "VIX Today: What Wall Street's Fear Gauge Is Telling Investors This Morning",
+   "url": "https://247wallst.com/investing/2026/12/11/vix-today-what-wall-streets-fear-gauge-is-telling-investors-this-morning/",
+   "publisher": "24/7 Wall St.",
+   "date": "2026-12-11",
+   "excerpt": "closed at about 26 on December 10, up 26.5% from the prior session, as fears about AI funding hit tech stocks. ... The recent peak was almost 36 on November 20. ... The 5.5-point jump pushed the VIX into the 25 to 30 zone, which historically signals high fear. ... Thursday's close ranks in the 93.8 percentile of the past year, well above the 12-month average of about 18.5.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "paper",
+   "title": "When do stop-loss rules stop losses?",
+   "url": "https://dspace.mit.edu/bitstream/handle/1721.1/114876/Lo_When%20Do%20Stop-Loss.pdf",
+   "publisher": "Elsevier (Journal of Financial Markets); MIT DSpace copy",
+   "date": "2014",
+   "excerpt": "We propose a simple analytical framework to measure the value added or subtracted by stop-loss rules ... At longer sampling frequencies, certain stop-loss policies can increase expected return ... the Random Walk Hypothesis implies that the stop-loss policy will always reduce the portfolio's expected return ... However, for non-random-walk portfolios, we find that stop-loss rules can stop losses. ... under more empirically plausible return-generating processes such as momentum or regime-switching models ... we show that stop-loss policies can generate positive stopping premia. ... we apply stop-loss rules on equities using daily futures prices from January 5, 1993 until November 7, 2011. ... The IMM S&P futures contract is used for a position in U.S. Equities ... can increase the return by 1.5% and decrease the volatility by 5% ... causing an increase in the Sharpe Ratio by as much as 20%",
+   "authors": "Kathryn M. Kaminski; Andrew W. Lo",
+   "venue": "Journal of Financial Markets 18, 234-254",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Stop-loss orders and price cascades in currency markets",
+   "url": "https://ideas.repec.org/p/fip/fednsr/150.html",
+   "publisher": "Federal Reserve Bank of New York; Journal of International Money and Finance",
+   "date": "2005-03-01",
+   "excerpt": "Exchange rate trends are unusually rapid when rates reach exchange rate levels at which stop-loss order have been documented to cluster. ... The response to stop-loss orders is larger than the response to take-profit orders ... The response to stop-loss orders lasts longer than the response to take-profit orders. ... Most results are statistically significant for hours, although not for days. ... Together, these results indicate that stop-loss orders propagate trends ... are sometimes triggered in waves, contributing to price cascades.",
+   "authors": "Carol L. Osler",
+   "venue": "Journal of International Money and Finance (FRBNY Staff Report 150)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Time series momentum",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:104:y:2012:i:2:p:228-250",
+   "publisher": "Elsevier",
+   "date": "2012-05-01",
+   "excerpt": "significant “time series momentum” in equity index, currency, commodity, and bond futures for each of the 58 liquid instruments we consider. We find persistence in returns for one to 12 months that partially reverses over longer horizons, consistent with sentiment theories of initial under-reaction and delayed over-reaction. ... delivers substantial abnormal returns with little exposure to standard asset pricing factors and performs best during extreme markets.",
+   "authors": "Tobias J. Moskowitz; Yao Hua Ooi; Lasse Heje Pedersen",
+   "venue": "Journal of Financial Economics 104(2), 228-250",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Volatility-Managed Portfolios",
+   "url": "https://www.nber.org/papers/w22208",
+   "publisher": "Wiley / American Finance Association (NBER Working Paper 22208)",
+   "date": "2017-08-01",
+   "excerpt": "Managed portfolios that take less risk when volatility is high produce large alphas, substantially increase factor Sharpe ratios, and produce large utility gains for mean-variance investors ... Volatility timing increases Sharpe ratios because changes in factor volatilities are not offset by proportional changes in expected returns",
+   "authors": "Alan Moreira; Tyler Muir",
+   "venue": "The Journal of Finance (NBER Working Paper 22208)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Average true range — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Average_true_range",
+   "publisher": "Wikipedia",
+   "date": "2026-09-04",
+   "excerpt": "The average true range (ATR) is a technical analysis volatility indicator originally developed by J. Welles Wilder, Jr. for commodities. ... New Concepts in Technical Trading Systems. Greensboro, NC: Trend Research. June 1978. ... The true range is the largest of the: Most recent period's high minus the most recent period's low; Absolute value of the most recent period's high minus the previous close; Absolute value of the most recent period's low minus the previous close ... Wilder recommended a 14-period smoothing ... The indicator does not provide an indication of price trend, simply the degree of price volatility.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The Causal Effect of Stop-Loss and Take-Gain Orders on the Disposition Effect",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v30y2017i6p2110-2129..html",
+   "publisher": "Oxford University Press",
+   "date": "2017-06-01",
+   "excerpt": "We investigate whether automatic selling devices causally reduce investors' disposition effect (DE) in a laboratory experiment. ... Investors in the treatment group use stop-loss and take-gain options to automatically sell assets. In addition, we introduce a reminder condition that reminds investors about their selling plan if a limit is hit. Results show that the automatic selling device treatment significantly reduces the DEs, but the reminder treatment does not. Thus, the opportunity to ex ante commit to automatically selling at a loss causally reduces the disposition effect.",
+   "authors": null,
+   "venue": "The Review of Financial Studies 30(6), 2110-2129",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  }
+ ],
+ "words": 1111,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 879,
+ "queue_by": "editor",
+ "publish_at": "2027-04-11T20:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1588 @@
+{
+ "slug": "a0319-analysing-yield-curve-behaviour-across-market-liquidity-regimes",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T13:23:39+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3,
+     5,
+     1
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   [
+    [
+     9,
+     10
+    ],
+    [
+     5
+    ],
+    []
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [
+     13
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     3,
+     4
+    ],
+    [
+     6,
+     7,
+     13
+    ],
+    [
+     4
+    ],
+    [
+     3,
+     11
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     13
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "calcs": [
+   [
+    [
+     {
+      "expr": "4.98 - 4.81",
+      "result": "0.17",
+      "given": {}
+     }
+    ],
+    [],
+    [
+     {
+      "expr": "10 + 12.4",
+      "result": "22.4",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "4.88 - 4.74",
+      "result": "0.14",
+      "given": {}
+     },
+     {
+      "expr": "4.98 - 4.88",
+      "result": "0.10",
+      "given": {}
+     },
+     {
+      "expr": "4.81 - 4.74",
+      "result": "0.07",
+      "given": {}
+     },
+     {
+      "expr": "0.17 - 0.14",
+      "result": "0.03",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.34 - 4.15",
+      "result": "0.19",
+      "given": {}
+     },
+     {
+      "expr": "700 ÷ (0.19 × 100)",
+      "result": "36.84",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "87.6 - 90.8",
+      "result": "-3.2",
+      "given": {}
+     },
+     {
+      "expr": "4.64 - 4.14",
+      "result": "0.50",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "تحلیل رفتار منحنی بازده در رژیم‌های مختلف نقدینگی بازار",
+   "dek": "بیاموزید که شیب و نوسان منحنی بازده خزانهٔ آمریکا در رژیم‌های نقدینگی فراوان، کمیاب و بحرانی چگونه رفتار متفاوتی دارد و چگونه با نرخ ریپو، ذخایر و خریدهای فدرال رزرو رژیم کنونی را به‌صورت کمّی تشخیص دهید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: شیب مثبت 17 واحد پایه و فشار ریپو در پایان سال",
+     "t": [
+      "بازده اوراق 10سالهٔ خزانه روز 18 دسامبر در 4.98 درصد و بازده 2ساله در 4.81 درصد بسته شد؛ یعنی شیب 2 به 10 سال 0.17 واحد درصد مثبت است. NAI500 گزارش داد این شیب پیش‌تر تا حدود 10 واحد پایه باریک شده بود، در حالی که اختلاف 3ماهه و 10ساله هنوز 45 واحد پایه مثبت است. دادهٔ سایت بازده 10ساله را در 21 دسامبر 5.02 درصد ثبت کرده است.",
+      "در بازار پول، ریپوی دورهٔ گذر سال حدود 4.34 درصد قیمت‌گذاری شد، یعنی 9 واحد پایه بالاتر از سقف دامنهٔ هدف 4.0 تا 4.25 درصد، و بانک‌ها در چند جلسه نزدیک 99 میلیارد دلار از تسهیلات ریپوی دائمی (SRP) وام گرفتند. فدرال رزرو نرخ بهرهٔ ذخایر (IORB) را 4.15 درصد تعیین کرده و خرید اسناد خزانه را برای حفظ ذخایر کافی از سر گرفته است.",
+      "طبق گزارش political.org، فدرال رزرو بین 14 دسامبر و 14 ژانویه حدود 10 میلیارد دلار اسناد کوتاه‌مدت می‌خرد که با 12.4 میلیارد دلار خرید بازسرمایه‌گذاری همراه می‌شود؛ مجموعاً 22.4 میلیارد دلار تقاضای رسمی برای اوراق کوتاه. شاخص دلار نیز در 21 دسامبر 106.16 بود و در یک ماه 2.18 درصد رشد کرده است."
+     ]
+    },
+    {
+     "h": "مفهوم: سه رژیم نقدینگی و سه رفتار منحنی",
+     "t": [
+      "رژیم نقدینگی فراوان: ذخایر بانکی زیاد است، ریپو زیر نرخ ذخایر معامله می‌شود و ترازنامهٔ واسطه‌ها برای نگهداری اوراق بلندمدت جا دارد؛ صرف مدت (Term Premium) فشرده و منحنی بیشتر تابع انتظارات نرخ سیاستی است. رژیم نقدینگی کمیاب: ریپو بالاتر از نرخ ذخایر می‌رود، هزینهٔ تأمین مالی موقعیت‌های اوراق بالا می‌رود و قسمت بلند منحنی برای جذب عرضه صرف بیشتری می‌خواهد. رژیم بحران: نقدینگی بازار و نقدینگی تأمین مالی یکدیگر را تخریب می‌کنند و هجوم به دارایی امن، قسمت کوتاه را به‌شدت پایین می‌کشد.",
+      "پس شیب منحنی فقط پیام رشد یا رکود نیست؛ بخشی از آن قیمت ظرفیت ترازنامه است. همین تمایز توضیح می‌دهد چرا وارونگی طولانی 2022 تا 2024 بدون رکود پایان یافت.",
+      "«بازارهای پول لوله‌کشی نظام مالی‌اند؛ کسی به آن‌ها نگاه نمی‌کند تا روزی که یک لوله بترکد و همه‌ی ساختمان آب بگیرد.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: مارپیچ نقدینگی، اهرم واسطه‌ها و ترازنامهٔ دیلرها",
+     "t": [
+      "برونرمایر و پدرسن (Review of Financial Studies، 2009) نشان دادند وجه تضمین‌ها بی‌ثبات‌کننده‌اند و نقدینگی بازار و نقدینگی تأمین مالی یکدیگر را تقویت می‌کنند؛ نتیجه مارپیچ نقدینگی، خشک‌شدن ناگهانی نقدینگی و فرار به کیفیت است.",
+      "آدریان و شین (Journal of Financial Intermediation، 2010) دریافتند اهرم ارزش‌گذاری‌شده به بازار به‌شدت هم‌چرخه است و ریپو حاشیهٔ اصلی تعدیل ترازنامهٔ واسطه‌هاست؛ به تعبیر آن‌ها نقدینگی کل را می‌توان نرخ تغییر ترازنامهٔ واسطه‌های مالی دانست.",
+      "دو، هبرت و لی (2023) نشان دادند پس از بحران مالی جهانی، دیلرها از موقعیت خالص فروش به خالص خرید اوراق بلندمدت رفتند و بازده‌های مشاهده‌شده از منحنی «خالص فروش» به منحنی «خالص خرید» منتقل شد؛ عرضهٔ اوراق خزانه محرک محتمل این تغییر رژیم است. گانیون و همکاران (2011) نیز نشان دادند خریدهای گستردهٔ فدرال رزرو نرخ‌های بلندمدت را عمدتاً از راه کاهش صرف ریسک و صرف مدت پایین آورد.",
+      "گزارش BIS دربارهٔ تنش سپتامبر 2019 یادآوری می‌کند که دامنهٔ درون‌روزی ریپو معمولاً 10 و حداکثر 20 واحد پایه است، اما در آن رویداد به حدود 700 واحد پایه جهید؛ یعنی گذار از رژیم کمیاب به بحران می‌تواند ناپیوسته باشد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: داشبورد چهارسنجه‌ای تشخیص رژیم",
+     "t": [
+      "فاصلهٔ ریپو از نرخ ذخایر: منفی یعنی فراوانی، مثبت و پایدار یعنی کمیابی، جهش ده‌ها برابری یعنی بحران.",
+      "رفتار ترازنامهٔ بانک مرکزی: ازسرگیری خرید اوراق برای حفظ ذخایر کافی نشانهٔ نزدیک‌شدن به مرز کمیابی است.",
+      "نوع حرکت منحنی: صعود هم‌زمان بازده‌ها با شیب‌دارشدن (Bear Steepening) در رژیم کمیاب معمولاً صرف مدت را نشان می‌دهد، نه فقط انتظارات تورمی.",
+      "نوسان اوراق: شاخص نوسان اوراق را در کنار شیب بخوانید؛ صعود نوسان همراه با گران‌شدن ریپو، نشانهٔ خطر مارپیچ نقدینگی است."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: رژیم کمیاب، نه بحرانی",
+     "t": [
+      "گام 1، تغییر شیب در یک هفته: در 11 دسامبر بازده 10ساله 4.88 و 2ساله 4.74 درصد بود؛ شیب 0.14 واحد درصد. تا 18 دسامبر بازده 10ساله 0.10 و 2ساله 0.07 واحد بالا رفت و شیب 0.03 واحد تندتر شد؛ الگوی شیب‌دارشدن صعودی.",
+      "گام 2، فاصلهٔ ریپو: ریپوی پایان سال 4.34 درصد منهای نرخ ذخایر 4.15 درصد برابر 0.19 واحد درصد است. این عدد مثبت است، پس رژیم فراوان نیست؛ اما در مقایسه با جهش 700 واحد پایه‌ای 2019 حدود 36.84 بار کوچک‌تر است، پس بحرانی هم نیست.",
+      "گام 3، نوسان و انتظارات: شاخص نوسان اوراق از 90.8 به 87.6 رسید، یعنی 3.2 واحد کاهش؛ و قراردادهای آتی میانگین نرخ 4.64 درصد را تا ژوئن 2027 در برابر 4.14 درصد کنونی قیمت‌گذاری کرده‌اند؛ 0.50 واحد درصد افزایش انتظاری.",
+      "نتیجه: ریپوی مثبت، ازسرگیری خرید اوراق و شیب‌دارشدن صعودی کنار نوسان رو به کاهش، تصویر یک رژیم «کمیاب اما کنترل‌شده» را می‌دهد؛ در این رژیم بخشی از شیب مثبت 0.17 واحدی را باید به هزینهٔ ترازنامه نسبت داد، نه فقط به چشم‌انداز رشد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "فشار ریپو در پایان سال و پایان فصل تا حدی فصلی است و می‌تواند پس از عبور از تاریخ ترازنامه برگردد؛ Reuters انتظار دارد نرخ دورهٔ پایان سال به سمت 4.25 درصد عقب بنشیند. سقف بدهی که احتمالاً از فوریه الزام‌آور می‌شود، می‌تواند رژیم را دوباره تغییر دهد.",
+      "مرز رژیم‌ها آستانهٔ ثابتی ندارد و از داده‌های تاریخی مانند 2019 تعمیم داده شده است؛ هر سنجه را در کنار بقیه بخوانید. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "فاصلهٔ نرخ ریپو از نرخ بهرهٔ ذخایر را ثبت کرده‌ام.",
+    "تغییر شیب را به سهم قسمت کوتاه و قسمت بلند تجزیه کرده‌ام.",
+    "اقدامات ترازنامه‌ای بانک مرکزی را در تحلیل گنجانده‌ام.",
+    "نوسان اوراق را هم‌زمان با شیب بررسی کرده‌ام.",
+    "اثر فصلی پایان سال را از تغییر رژیم جدا کرده‌ام."
+   ],
+   "mistakes": [
+    "تفسیر هر شیب‌دارشدن به‌عنوان نشانهٔ رشد اقتصادی.",
+    "نادیده‌گرفتن هزینهٔ ترازنامهٔ دیلرها در قسمت بلند منحنی.",
+    "اشتباه‌گرفتن فشار فصلی ریپو با آغاز بحران نقدینگی.",
+    "اتکا به یک سنجه برای تعیین رژیم."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "صرف مدت؛ بازده اضافی که سرمایه‌گذار برای نگهداری اوراق بلندمدت به جای غلتاندن اوراق کوتاه می‌خواهد."
+    ],
+    [
+     "IORB",
+     "نرخ بهره‌ای که فدرال رزرو به ذخایر بانک‌ها می‌پردازد."
+    ],
+    [
+     "Liquidity Spiral",
+     "مارپیچ نقدینگی؛ تقویت متقابل افت نقدینگی بازار و نقدینگی تأمین مالی."
+    ],
+    [
+     "Bear Steepening",
+     "شیب‌دارشدن منحنی همراه با افزایش بازده‌ها که بیشتر در قسمت بلند رخ می‌دهد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Treasury Yields Snapshot: December 18, 2026",
+   "url": "https://www.advisorperspectives.com/dshort/updates/2026/12/18/treasury-yields-snapshot-december-18-2026",
+   "publisher": "Advisor Perspectives",
+   "date": "2026-12-18",
+   "excerpt": "The yield on the 10-year note finished December 18, 2026 at 4.98% while the 2-year note ended at 4.81%. ... The last time the spread was negative was on September 5, 2024. ... finally settled in positive territory at the end of that year where it has been ever since.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Treasury Rate Regime After the Fed's Hike: Yields Fall on the Week as Futures Price Two More Increases",
+   "url": "https://leprivatebanker.com/2026/12/11/treasury-rate-regime-after-the-feds-hike-yields-fall-on-the-week-as-futures-price-two-more-increases/",
+   "publisher": "The Private Banker",
+   "date": "2026-12-11",
+   "excerpt": "The Federal Reserve raised its policy rate by a quarter point, to 4.00–4.25%, on Wednesday ... the 10-year yield fell 13 basis points to 4.88%, the 2-year fell 5 basis points to 4.74% ... stands at 87.6, the 75th percentile of the past year, from 90.8 and the 78th percentile a week ago ... retail sales on Dec. 16 typically move the 2-year and 10-year yields by about 3 basis points each ... Those contracts imply an average rate of 4.64% by June 2027, against 4.14% now",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Recession Warning Indicator Reappears, Market Interpretation Turns Optimistic",
+   "url": "https://nai500.com/blog/2026/12/recession-warning-indicator-reappears-market-interpretation-turns-optimistic/",
+   "publisher": "NAI500",
+   "date": "2026-12-15",
+   "excerpt": "narrowed to about 10 basis points, just one step away from the first inversion since 2024 ... the spread between three-month and ten-year Treasury yields, which currently remains positive at 45 basis points ... the New York Fed estimates that the probability of a U.S. economic recession in the next twelve months is 16% ... far below the level of more than 70% in 2023 ... From 2022 to 2024, the two-year and ten-year curve remained inverted for two years, and no recession followed.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "US funding markets face modest year-end stress, but debt ceiling risks loom (Reuters)",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-18/us-funding-markets-face-modest-year-end-stress-debt-ceiling-risks-loom",
+   "publisher": "Reuters via Kitco",
+   "date": "2026-12-18",
+   "excerpt": "The market has priced repos at the turn of this year ... at around 4.34% on Wednesday, broker-dealer Curvature Securities said ... or 9 basis points above the Fed's target range of 4.0%-4.25%. ... expects the 'turn' to fall back toward 4.25% as the year comes to a close. ... US banks and other financial institutions borrowed nearly $99 billion from the SRP ... over three trading sessions from the end of November to the beginning of December ... The central bank announced plans last Friday to purchase $10 billion in Treasury securities ... between mid-December and mid-January ... The debt limit is likely to become binding in February",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Implementation Note issued December 9, 2026",
+   "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2026-12-09",
+   "excerpt": "raise the interest rate paid on reserve balances to 4.15 percent, effective December 10, 2026 ... Conduct standing overnight reverse repurchase agreement operations at an offering rate of 4.0 percent ... When appropriate, increase the System Open Market Account holdings of securities through purchases of Treasury bills ... to maintain an ample level of reserves ... Roll over at auction all principal payments from the Federal Reserve's holdings of Treasury securities ... Reinvest all principal payments from the Federal Reserve's holdings of agency securities into Treasury bills.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "New York Fed restarts reserve management purchases, ending four-month pause with $10 billion in Treasury bill buying",
+   "url": "https://political.org/2026/12/11/new-york-fed-restarts-reserve-management-purchases-ending-four-month-pause-with-10-billion-in-treasury-bill-buying/",
+   "publisher": "political.org",
+   "date": "2026-12-11",
+   "excerpt": "\"The Federal Reserve will buy about $10 billion in short-term Treasury securities between December 14 and January 14.\" \"The move means the Fed will again buy Treasury bills in large enough size to grow its overall balance sheet.\" \"It ends a pause that began in mid-August.\" \"The RMPs will be joined by $12.4 billion in reinvestment purchases\" \"Overall Fed holdings stand at $6.7 trillion and could grow by $100 billion to $200 billion due to RMPs.\" \"The program began in December 2025 at about $40 billion a month and held that pace through the period ending April 13.\"",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Market Liquidity and Funding Liquidity",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:22:y:2009:i:6:p:2201-2238",
+   "publisher": "Oxford University Press (EconPapers record)",
+   "date": "2009",
+   "excerpt": "margins are destabilizing and market liquidity and funding liquidity are mutually reinforcing ... [leading to liquidity spirals; the model explains why market liquidity can suddenly dry up and relates to volatility and flight to quality]",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Liquidity and leverage",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinin:v:19:y:2010:i:3:p:418-437",
+   "publisher": "Elsevier (EconPapers record)",
+   "date": "2010",
+   "excerpt": "We document evidence that marked-to-market leverage is strongly procyclical. ... [repos are] the primary margin of adjustment for the aggregate balance sheets of intermediaries. ... Aggregate liquidity can be seen as the rate of change of the aggregate balance sheet of the financial intermediaries.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Intermediary Balance Sheets and the Treasury Yield Curve",
+   "url": "https://ideas.repec.org/p/nbr/nberwo/30222.html",
+   "publisher": "NBER (IDEAS/RePEc); published in Journal of Financial Economics",
+   "date": "2023",
+   "excerpt": "We document a regime change in the Treasury market post-Global Financial Crisis (GFC): dealers switched from net short to net long Treasury bonds. We construct net-long and net-short curves that account for balance sheet and financing costs, and show that actual yields moved from the net short curve pre-GFC to the net long curve post-GFC. Our theory shows the regime shift caused negative swap spreads and co-movement among swap spreads, dealer positions, and covered-interest-parity violations. ... We highlight Treasury supply as a plausible driver of this regime shift.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "The Financial Market Effects of the Federal Reserve's Large-Scale Asset Purchases",
+   "url": "https://www.ijcb.org/journal/v7n1/financial-market-effects-federal-reserves-large-scale-asset-purchases",
+   "publisher": "International Journal of Central Banking",
+   "date": "2011-03-01",
+   "excerpt": "The target federal funds rate has been \"effectively at its lower bound of zero\" since December 2008 ... The authors find \"economically meaningful and long-lasting reductions in longer-term interest rates\" on a range of securities, including securities not included in the purchase programs. The reductions \"primarily reflect lower risk premiums, including term premiums\" rather than \"lower expectations of future short-term interest rates.\"",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "September stress in dollar repo markets: passing or structural?",
+   "url": "https://www.bis.org/publ/qtrpdf/r_qt1912v.htm",
+   "publisher": "Bank for International Settlements",
+   "date": "2019-12-08",
+   "excerpt": "Repo rates typically fluctuate in an intraday range of 10 basis points, or at most 20 basis points. … more than doubled, and the intraday range jumped to about 700 basis points. … draining more than $120 billion of reserves in the 30 days between 14 August and 17 September alone. … the four largest banks held only about 25% of reserves. … reaching about $300 billion at end-June 2019. … the big four banks alone accounted for more than 50% of the total Treasury securities held by banks in the United States. … leveraged players (eg hedge funds) were increasing their demand for Treasury repos",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  }
+ ],
+ "words": 1015,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 319,
+ "queue_by": "omid",
+ "publish_at": "2027-04-16T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}

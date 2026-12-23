@@ -1,0 +1,2180 @@
+{
+ "slug": "a0459-modelling-the-combined-effect-of-cognitive-biases-on-real-perfor",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T13:24:14+00:00",
+ "cat": "psychology",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "SPX",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     4,
+     5
+    ],
+    [
+     3,
+     1,
+     2
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     9,
+     10
+    ],
+    [
+     11
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    [
+     1
+    ]
+   ],
+   [
+    [],
+    [
+     8
+    ],
+    [
+     12
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    9
+   ],
+   [
+    8
+   ],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     {
+      "expr": "17.9 - 11.4",
+      "result": "6.5",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "0.5 × 1.5 - (1 - 0.5)",
+      "result": "0.25",
+      "given": {
+       "hypothetical win rate p": 0.5,
+       "hypothetical payoff ratio R": 1.5,
+       "hypothetical fraction f": 0.08
+      }
+     },
+     {
+      "expr": "1.5 + 1",
+      "result": "2.5",
+      "given": {}
+     },
+     {
+      "expr": "0.5 × (1 - 0.5) × 2.5 × 2.5",
+      "result": "1.5625",
+      "given": {}
+     },
+     {
+      "expr": "0.25 ÷ 1.5625",
+      "result": "0.16",
+      "given": {}
+     },
+     {
+      "expr": "0.08 × 0.25 - 0.08 × 0.08 × 1.5625 ÷ 2",
+      "result": "0.015",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.5 × 1.2 - (1 - 0.5)",
+      "result": "0.1",
+      "given": {
+       "hypothetical payoff ratio with disposition effect": 1.2,
+       "hypothetical win rate p": 0.5,
+       "hypothetical fraction f": 0.08,
+       "hypothetical baseline payoff ratio R": 1.5
+      }
+     },
+     {
+      "expr": "1.2 + 1",
+      "result": "2.2",
+      "given": {}
+     },
+     {
+      "expr": "0.5 × (1 - 0.5) × 2.2 × 2.2",
+      "result": "1.21",
+      "given": {}
+     },
+     {
+      "expr": "0.08 × 0.1 - 0.08 × 0.08 × 1.21 ÷ 2",
+      "result": "0.0041",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.45 × 1.5 - (1 - 0.45)",
+      "result": "0.125",
+      "given": {
+       "hypothetical win rate with attention trading": 0.45,
+       "hypothetical overconfident fraction f": 0.24,
+       "hypothetical payoff ratio R": 1.5,
+       "hypothetical fraction f": 0.08
+      }
+     },
+     {
+      "expr": "0.45 × (1 - 0.45) × 2.5 × 2.5",
+      "result": "1.5469",
+      "given": {}
+     },
+     {
+      "expr": "0.08 × 0.125 - 0.08 × 0.08 × 1.5469 ÷ 2",
+      "result": "0.0050",
+      "given": {}
+     },
+     {
+      "expr": "0.24 × 0.25 - 0.24 × 0.24 × 1.5625 ÷ 2",
+      "result": "0.015",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.45 × 1.2 - (1 - 0.45)",
+      "result": "-0.01",
+      "given": {
+       "hypothetical win rate with attention trading": 0.45,
+       "hypothetical payoff ratio with disposition effect": 1.2,
+       "hypothetical overconfident fraction f": 0.24
+      }
+     },
+     {
+      "expr": "0.45 × (1 - 0.45) × 2.2 × 2.2",
+      "result": "1.1979",
+      "given": {}
+     },
+     {
+      "expr": "0.24 × -0.01 - 0.24 × 0.24 × 1.1979 ÷ 2",
+      "result": "-0.0369",
+      "given": {}
+     },
+     {
+      "expr": "0.015 - 0.0041",
+      "result": "0.0109",
+      "given": {}
+     },
+     {
+      "expr": "0.015 - 0.0050",
+      "result": "0.01",
+      "given": {}
+     },
+     {
+      "expr": "0.015 - 0.0109 - 0.01",
+      "result": "-0.0059",
+      "given": {}
+     },
+     {
+      "expr": "-0.0369 + 0.0059",
+      "result": "-0.031",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "مدل‌سازی اثر ترکیبی تورش‌های شناختی بر عملکرد واقعی",
+   "dek": "آموزش کمی‌سازی اینکه سه تورش رایج، هر کدام یکی از سه پارامتر سیستم معاملاتی (نرخ برد، نسبت سود به زیان و اندازهٔ پوزیشن) را تحریف می‌کنند و چرا اثر هم‌زمان آن‌ها بر رشد هندسی سرمایه بسیار بزرگ‌تر از جمع اثرهای جداگانه است؛ با یک مدل حسابی ساده و دادهٔ پرنوسان دسامبر 2026.",
+   "sections": [
+    {
+     "h": "بستر موضوع: یک ماه با نوسان‌های تند و تغییر سریع احساسات",
+     "t": [
+      "شاخص VIX در 20 نوامبر تا نزدیک 36 بالا رفت و در 10 دسامبر حدود 26 بسته شد؛ عددی که در صدک 93.8 یک سال گذشته قرار داشت. نه روز بعد، در 19 دسامبر، همین شاخص در 17.39 بسته شد و S&P 500 در پنج جلسه 3.33 درصد رشد کرد.",
+      "دادهٔ سایت هم همین جابه‌جایی را نشان می‌دهد: VIX در 21 دسامبر 17.0 بود با تغییر یک‌ماههٔ -52.63 درصد. بیت‌کوین در 22 دسامبر در 48033.77 دلار بسته شد؛ با رشد 6.63 درصدی در یک روز اما تغییر یک‌سالهٔ -45.8 درصد، در حالی که S&P 500 در یک سال 8.48 درصد بالا رفته است.",
+      "چنین بازه‌هایی، که ترس و امید در چند روز جای خود را عوض می‌کنند، محیط ایده‌آلی برای فعال شدن هم‌زمان چند تورش است؛ پرسش این مقاله این است که اثر هم‌زمان آن‌ها چگونه مدل‌سازی می‌شود."
+     ]
+    },
+    {
+     "h": "مفهوم: هر تورش یک پارامتر را تحریف می‌کند",
+     "t": [
+      "عملکرد بلندمدت یک سیستم معاملاتی به رشد هندسی (Geometric Growth) سرمایه بستگی دارد، نه به میانگین ساده. برای معامله‌ای با نرخ برد p، نسبت سود به زیان R و کسر سرمایهٔ درگیر f، تقریب درجهٔ دوم رشد هر معامله چنین است: g ≈ f×μ − f²×σ²/2، که در آن μ = p×R − (1−p) امید ریاضی و σ² = p×(1−p)×(R+1)² واریانس نتیجه است.",
+      "اثر تمایلی (Disposition Effect): فروش زودهنگام برنده‌ها و نگه داشتن بازنده‌ها، R را کوچک می‌کند.",
+      "معاملهٔ برانگیخته از توجه (Attention-Induced Trading): ورود به نمادهای پرسروصدا، p را پایین می‌آورد.",
+      "اعتمادبه‌نفس بیش از حد (Overconfidence): برآورد اغراق‌آمیز از مهارت، f را بزرگ می‌کند.",
+      "«یک معامله‌ی بد درس است؛ دو معامله‌ی بدِ یکسان، عادت.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: سه تورش، سه کانال هزینه",
+     "t": [
+      "اودین (Odean, 1998) با بررسی 10000 حساب کارگزاری نشان داد سرمایه‌گذاران به‌شدت ترجیح می‌دهند برنده‌ها را بفروشند تا بازنده‌ها را، و این رفتار با عملکرد بعدی سبد توجیه نمی‌شود. در پژوهش دیگری (Odean, 1999) بازده میانگین اوراق خریداری‌شده 3.3 درصد کمتر از اوراق فروخته‌شده بود.",
+      "باربر و همکاران (Barber et al., 2022) در دادهٔ کاربران رابین‌هود دریافتند بازده غیرعادی 20 روزهٔ پرخریدترین سهم‌های هر روز به‌طور میانگین -4.7 درصد است؛ شاهدی مستقیم بر کاهش نرخ موفقیت در معاملات برانگیخته از توجه.",
+      "باربر و اودین (Barber & Odean, 2000) در 66465 خانوار نشان دادند پرمعامله‌ترین گروه بازده سالانهٔ 11.4 درصد در برابر 17.9 درصد بازار گرفته است؛ شکافی 6.5 واحد درصدی. همین پژوهشگران (2001) نشان دادند مردان 45 درصد بیشتر از زنان معامله می‌کنند و معامله، بازده خالص آن‌ها را سالانه 2.65 واحد درصد کم می‌کند.",
+      "مک‌لین، تورپ و زیمبا (MacLean, Thorp & Ziemba, 2010) یادآوری می‌کنند که شرط بستن بیش از معیار کلی (Kelly) هیچ‌گاه سودمند نیست؛ ریسک بالا می‌رود و رشد بلندمدت افت می‌کند، و چون محاسبهٔ رشد لگاریتمی به خطای برآورد میانگین بسیار حساس است، اندازهٔ شرط باید کوچک‌تر انتخاب شود."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: آزمون جمع‌پذیری اثر تورش‌ها",
+     "t": [
+      "گام اول: پارامترهای پایه (p، R و f) را از ژورنال معاملات بدون دخالت هیجانی، یا از اجرای قاعده‌مند، برآورد کنید.",
+      "گام دوم: هر تورش را جداگانه اعمال کنید و افت رشد g را نسبت به حالت پایه بسنجید.",
+      "گام سوم: همهٔ تورش‌ها را هم‌زمان اعمال کنید و g ترکیبی را حساب کنید.",
+      "گام چهارم: جملهٔ تعامل (Interaction Term) را بسازید: g ترکیبی منهای پیش‌بینی جمعی (g پایه منهای مجموع افت‌های جداگانه). جملهٔ منفی بزرگ یعنی تورش‌ها یکدیگر را تشدید می‌کنند و اصلاح یکی از آن‌ها ارزش بیشتری از سهم ظاهری‌اش دارد."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: سیستم فرضی در بازار پرنوسان",
+     "t": [
+      "حالت پایهٔ فرضی: نرخ برد 0.5، نسبت سود به زیان 1.5 و کسر سرمایه 0.08 (حدود نصف کلی). امید ریاضی 0.25، واریانس 1.5625، کسر کلی تقریبی 0.16 و رشد هر معامله 0.015 است.",
+      "اثر تمایلی به‌تنهایی (فرضی): R از 1.5 به 1.2 می‌رسد؛ امید ریاضی 0.1، واریانس 1.21 و رشد 0.0041 می‌شود.",
+      "معاملهٔ برانگیخته از توجه به‌تنهایی (فرضی): p از 0.5 به 0.45 می‌رسد؛ امید ریاضی 0.125، واریانس 1.5469 و رشد 0.0050 می‌شود. اعتمادبه‌نفس بیش از حد به‌تنهایی (f فرضی 0.24) با لبهٔ دست‌نخورده همان رشد 0.015 را می‌دهد و ظاهراً بی‌هزینه است.",
+      "هر سه با هم: امید ریاضی به -0.01 و واریانس به 1.1979 می‌رسد و با f برابر 0.24 رشد هر معامله -0.0369 می‌شود. پیش‌بینی جمعی، یعنی 0.015 منهای افت‌های 0.0109 و 0.01، برابر -0.0059 بود؛ پس جملهٔ تعامل -0.031 است؛ یعنی رشد واقعی بیش از پنج برابرِ قدر مطلق پیش‌بینی جمعی، پایین‌تر از آن قرار می‌گیرد.",
+      "درس مدل: اعتمادبه‌نفس بیش از حد به‌تنهایی کم‌هزینه به نظر می‌رسد، اما ضریب تشدید تورش‌های دیگر است؛ وقتی لبه با دو تورش دیگر از بین رفته باشد، اندازهٔ بزرگ پوزیشن زیان را چند برابر می‌کند. در روزی مثل رشد 6.63 درصدی یک‌روزهٔ بیت‌کوین پس از افت سالانهٔ -45.8 درصد، هر سه کانال می‌توانند هم‌زمان فعال شوند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "پارامترهای مثال فرضی‌اند و تقریب درجهٔ دوم برای کسرهای بزرگ یا توزیع‌های دم‌پهن دقیق نیست؛ نتیجهٔ کیفی (تعامل منفی) مهم‌تر از عدد دقیق است.",
+      "برآورد p و R از نمونهٔ کوچک ژورنال خطای زیادی دارد؛ همان حساسیتی که مک‌لین و همکاران دربارهٔ خطای برآورد میانگین هشدار می‌دهند.",
+      "ابزار تعهد پیشینی مؤثر است: در آزمایش فیشباخر و همکاران (Fischbacher et al., 2017) حد ضرر و حد سود خودکار اثر تمایلی را به‌طور معنادار کاهش داد، اما یادآور ساده این اثر را نداشت. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخ برد، نسبت سود به زیان و اندازهٔ پوزیشن را هر ماه از ژورنال استخراج کنید.",
+    "اثر هر تورش را جداگانه و سپس ترکیبی روی رشد هندسی بسنجید.",
+    "کسر سرمایه را زیر کسر کلی برآوردی نگه دارید.",
+    "خروج‌ها را پیش از ورود و به‌صورت سفارش خودکار ثبت کنید.",
+    "در روزهای پرسروصدای خبری، ورود به نمادهای پرتوجه را با قاعدهٔ مکتوب محدود کنید."
+   ],
+   "mistakes": [
+    "جمع زدن هزینهٔ تورش‌ها و نادیده گرفتن جملهٔ تعامل.",
+    "کم‌هزینه دانستن اعتمادبه‌نفس بیش از حد چون در دورهٔ سودده آسیبی نزده است.",
+    "ارزیابی عملکرد با میانگین ساده بازده به‌جای رشد هندسی.",
+    "تکیه بر یادآور ذهنی به‌جای تعهد خودکار خروج."
+   ],
+   "terms": [
+    [
+     "Disposition Effect",
+     "تمایل به فروش زودهنگام دارایی‌های سودده و نگه داشتن طولانی دارایی‌های زیان‌ده."
+    ],
+    [
+     "Kelly Criterion",
+     "کسری از سرمایه که رشد لگاریتمی بلندمدت را بیشینه می‌کند؛ شرط بیش از آن رشد را کاهش و ریسک را افزایش می‌دهد."
+    ],
+    [
+     "Interaction Term",
+     "بخشی از اثر ترکیبی که با جمع اثرهای جداگانه توضیح داده نمی‌شود."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "VIX Today: What Wall Street's Fear Gauge Is Telling Investors This Morning",
+   "url": "https://247wallst.com/investing/2026/12/11/vix-today-what-wall-streets-fear-gauge-is-telling-investors-this-morning/",
+   "publisher": "24/7 Wall St.",
+   "date": "2026-12-11",
+   "excerpt": "closed at about 26 on December 10, up 26.5% from the prior session, as fears about AI funding hit tech stocks. ... The recent peak was almost 36 on November 20. ... The 5.5-point jump pushed the VIX into the 25 to 30 zone, which historically signals high fear. ... Thursday's close ranks in the 93.8 percentile of the past year, well above the 12-month average of about 18.5.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "S&P 500 gains 3.33% for the week as tech rebound offsets rate pressure",
+   "url": "https://journalarta.com/en/2026/12/19/sp-500-gains-3-33-for-the-week-as-tech-rebound-offsets-rate-pressure/",
+   "publisher": "Journal Arta",
+   "date": "2026-12-19",
+   "excerpt": "The S&P 500 ended Friday at 7,301.33 after a three-session advance … up 1.46% for the session and 3.33% over five sessions … The VIX closed Friday at 17.39, down 14.67% for the session … 6.62% below its October 6 one-year high",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Trading Is Hazardous to Your Wealth: The Common Stock Investment Performance of Individual Investors",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v55y2000i2p773-806.html",
+   "publisher": "American Finance Association",
+   "date": "2000-04-01",
+   "excerpt": "Of 66,465 households with accounts at a large discount broker during 1991 to 1996, those that trade most earn an annual return of 11.4 percent, while the market returns 17.9 percent. The average household earns an annual return of 16.4 percent, tilts its common stock investment toward high‐beta, small, value stocks, and turns over 75 percent of its portfolio annually. ... Our central message is that trading is hazardous to your wealth.",
+   "authors": "Brad M. Barber; Terrance Odean",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Boys will be Boys: Gender, Overconfidence, and Common Stock Investment",
+   "url": "https://econpapers.repec.org/RePEc:oup:qjecon:v:116:y:2001:i:1:p:261-292.",
+   "publisher": "Oxford University Press",
+   "date": "2001-02-01",
+   "excerpt": "Using account data for over 35,000 households from a large discount brokerage ... We document that men trade 45 percent more than women. Trading reduces men's net returns by 2.65 percentage points a year as opposed to 1.72 percentage points for women.",
+   "authors": "Brad M. Barber; Terrance Odean",
+   "venue": "Quarterly Journal of Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Good and bad properties of the Kelly criterion (published as: Long-term capital growth: the good and bad properties of the Kelly and fractional Kelly capital growth criteria)",
+   "url": "https://www.stat.berkeley.edu/~aldous/157/Papers/Good_Bad_Kelly.pdf",
+   "publisher": "Quantitative Finance (Taylor & Francis)",
+   "date": "2010-01-01",
+   "excerpt": "We summarize what we regard as the good and bad properties of the Kelly criterion and its variants. ... The main disadvantage of the Kelly criterion is that its suggested wagers may be very large. ... Hence, the Kelly criterion can be very risky in the short term. ... growth is traded off for security with the use of fractional Kelly strategies ... Hence it never pays to bet more than the Kelly strategy because then risk increases (lower security) ... As you exceed the Kelly bets more and more, risk increases and long term growth falls ... Given the extreme sensitivity of E log calculations to errors in mean estimates, these estimates must be accurate and to be on the safe side,the size of the wagers should be reduced.",
+   "authors": "Leonard C. MacLean; Edward O. Thorp; William T. Ziemba",
+   "venue": "Quantitative Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Are Investors Reluctant to Realize Their Losses?",
+   "url": "https://faculty.haas.berkeley.edu/odean/papers/disposition/disposition.html",
+   "publisher": "Wiley (Journal of Finance)",
+   "date": "1998-10-01",
+   "excerpt": "I test the disposition effect, the tendency of investors to hold losing investments too long and sell winning investments too soon, by analysing trading records for 10,000 accounts at a large discount brokerage house. These investors demonstrate a strong preference for realizing winners rather than losers. Their behavior does not appear to be motivated by a desire to rebalance portfolios, or to avoid the higher trading costs of low price stocks. Nor is it justified by subsequent portfolio performance. For taxable investments it is non-optimal and leads to lower after-tax returns. Tax-motivated selling is most evident in December.",
+   "authors": "Terrance Odean",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Do Investors Trade Too Much?",
+   "url": "https://econweb.ucsd.edu/~jandreon/Econ264/papers/Odean%20AER%201999.pdf",
+   "publisher": "American Economic Association",
+   "date": "1999-12-01",
+   "excerpt": "but on average the securities they buy underperform those they sell. ... the average return to a purchased security is 3.3 percent lower than the average return to a security sold. ... There are 97,483 such trades: 49,948 purchases and 47,535 sales. ... The trades file includes the records of all trades made in the 10,000 accounts from January 1987 through December 1993.",
+   "authors": "Terrance Odean",
+   "venue": "American Economic Review",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Attention-Induced Trading and Returns: Evidence from Robinhood Users",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v77y2022i6p3141-3190.html",
+   "publisher": "American Finance Association / Wiley",
+   "date": "2022-12-01",
+   "excerpt": "Average 20‐day abnormal returns are −4.7% for the top stocks purchased each day. ... Robinhood outages disproportionately reduce trading in high‐attention stocks.",
+   "authors": "Brad M. Barber; Xing Huang; Terrance Odean; Christopher Schwarz",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "The Causal Effect of Stop-Loss and Take-Gain Orders on the Disposition Effect",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v30y2017i6p2110-2129..html",
+   "publisher": "Oxford University Press",
+   "date": "2017-06-01",
+   "excerpt": "We investigate whether automatic selling devices causally reduce investors' disposition effect (DE) in a laboratory experiment. ... Investors in the treatment group use stop-loss and take-gain options to automatically sell assets. In addition, we introduce a reminder condition that reminds investors about their selling plan if a limit is hit. Results show that the automatic selling device treatment significantly reduces the DEs, but the reminder treatment does not. Thus, the opportunity to ex ante commit to automatically selling at a loss causally reduces the disposition effect.",
+   "authors": "Urs Fischbacher; Gerson Hoffmann; Simeon Schudy",
+   "venue": "Review of Financial Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 1023,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 459,
+ "queue_by": "omid",
+ "publish_at": "2027-04-15T00:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

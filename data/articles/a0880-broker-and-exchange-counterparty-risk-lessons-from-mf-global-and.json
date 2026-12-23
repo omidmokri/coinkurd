@@ -1,0 +1,1000 @@
+{
+ "slug": "a0880-broker-and-exchange-counterparty-risk-lessons-from-mf-global-and",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T13:26:06+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "BTC"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    []
+   ],
+   [
+    [],
+    [
+     5
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     4
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [],
+    [
+     1,
+     2
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "warn"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [
+    5
+   ],
+   [
+    6
+   ]
+  ],
+  "calcs": [
+   [
+    [
+     {
+      "expr": "0 - -21.6",
+      "result": "21.6",
+      "given": {}
+     },
+     {
+      "expr": "0 - -45.8",
+      "result": "45.8",
+      "given": {}
+     }
+    ],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "38 ÷ 80 × 100",
+      "result": "47.5",
+      "given": {}
+     },
+     {
+      "expr": "15 ÷ 25 × 100",
+      "result": "60",
+      "given": {}
+     },
+     {
+      "expr": "6 ÷ (6 + 5 + 5) × 100",
+      "result": "37.5",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 0.02 × 0.5",
+      "result": "1000",
+      "given": {
+       "hypothetical capital (USD)": 100000,
+       "hypothetical annual failure probability": 0.02,
+       "hypothetical loss given failure": 0.5,
+       "hypothetical cap per intermediary": 0.25,
+       "hypothetical loss given failure (%)": 50,
+       "hypothetical cap per intermediary (%)": 25
+      }
+     },
+     {
+      "expr": "100000 × 0.5",
+      "result": "50000",
+      "given": {}
+     },
+     {
+      "expr": "100000 × 0.25 × 0.5",
+      "result": "12500",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1037 × 48033.77 ÷ 1000000",
+      "result": "49.81",
+      "given": {
+       "USD per million": 1000000
+      }
+     },
+     {
+      "expr": "1037 ÷ 668693 × 100",
+      "result": "0.155",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "6 ÷ 8 × 100",
+      "result": "75",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "ریسک طرف مقابل بروکر و صرافی: درس‌های MF Global و FTX برای نگهداری سرمایه",
+   "dek": "آموزش کمی‌سازی ریسک طرف مقابل کارگزار و صرافی: از تفکیک احتمال ورشکستگی و زیانِ پس از آن تا سقف تمرکز سرمایه نزد هر واسطه، با درس‌های دو ورشکستگی MF Global و FTX و داده‌های همین ماه.",
+   "sections": [
+    {
+     "h": "بستر موضوع: بازار نزولی، گزارش ذخایر و قواعد تازهٔ امانت‌داری",
+     "t": [
+      "بیت‌کوین در ۲۲ دسامبر 48033.77 دلار بسته شد؛ 21.6 درصد پایین‌تر از یک ماه قبل و 45.8 درصد پایین‌تر از یک سال قبل. در چنین دوره‌هایی، فشار برداشت روی واسطه‌ها بیشتر می‌شود و پرسش «پول من نزد چه کسی است؟» از حاشیه به مرکز می‌آید.",
+      "بایننس در گزارش اول دسامبر نسبت ذخیرهٔ بیت‌کوین را 100.15 درصد اعلام کرد؛ مازادی حدود 1037 بیت‌کوین که با قیمت 46900 دلار حدود 48.6 میلیون دلار ارزش‌گذاری شد. هم‌زمان کمیسیون بورس آمریکا (SEC) در اول اکتبر 2026 قواعد تازهٔ امانت‌داری دارایی‌های رمزنگاری را پیشنهاد کرد که مهلت نظرخواهی آن ۷ دسامبر بود.",
+      "«صرافی متمرکز کلید را نگه می‌دارد و تو قول را؛ روز بحران معلوم می‌شود کدام سنگین‌تر بود.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "مفهوم: موجودی شما، ادعایی بر ترازنامهٔ واسطه است",
+     "t": [
+      "وقتی دارایی نزد کارگزار یا صرافی است، آنچه در اختیار دارید مالکیت مستقیم نیست، بلکه ادعایی بر دارایی‌های واسطه است. ریسک طرف مقابل (Counterparty Risk) دو جزء دارد: احتمال ناتوانی واسطه، و زیان پس از ناتوانی که به تفکیک حساب‌ها، استفادهٔ مجدد از وثیقه و نظام حقوقی ورشکستگی بستگی دارد. زیان مورد انتظار حاصل‌ضرب احتمال ناتوانی، نرخ زیان و اندازهٔ ادعاست.",
+      "در MF Global، طبق شکایت نهاد ناظر بازار آتی آمریکا (CFTC)، این شرکت در هفتهٔ آخر اکتبر 2011 وجوه تفکیک‌شدهٔ مشتریان را به‌طور غیرقانونی برای پشتیبانی از عملیات خود و شرکت‌های وابسته به کار برد. یعنی حتی در بازاری با قاعدهٔ رسمی تفکیک، تفکیک فقط تا وقتی کار می‌کند که رعایت شود.",
+      "در FTX، ورشکستگی ۱۱ نوامبر حفره‌ای 8 میلیارد دلاری را در حساب‌ها آشکار کرد و پیش از آن مشتریان 6 میلیارد دلار برداشت کرده بودند. هجوم برداشت در صرافی رمزارز در چند روز رخ می‌دهد و زمان واکنش را به‌شدت کوتاه می‌کند."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: نرخ تعطیلی، رخنه و ساختار تسویه",
+     "t": [
+      "مور، کریستین و شوردی سابقهٔ 80 صرافی بیت‌کوین تأسیس‌شده میان 2010 تا 2015 را بررسی کردند: 38 صرافی بسته شدند و گاهی موجودی مشتریان کاملاً از دست رفت. 25 صرافی دچار رخنهٔ امنیتی شدند که 15 مورد از آن‌ها بعداً بسته شدند؛ تجربهٔ رخنه با 13 برابر شدن بخت تعطیلی در همان فصل همراه بود و هر دو برابر شدن حجم معاملات بخت تعطیلی را 12 درصد کاهش می‌داد.",
+      "در همان پژوهش، از صرافی‌های تعطیل‌شده 6 مورد هیچ جبرانی نکردند، 5 مورد کامل و 5 مورد دیگر بخشی از موجودی مشتریان را بازپرداخت کردند. پس زیان پس از ناتوانی متغیری با دامنهٔ صفر تا صد درصد است، نه عددی ثابت.",
+      "دافی و ژو نشان دادند حتی تسویهٔ مرکزی همیشه ریسک طرف مقابل را کم نمی‌کند: تسویهٔ یک دسته از مشتقات در طرف مقابل مرکزی جداگانه می‌تواند کارایی تهاتر را کاهش دهد و میانگین مواجهه را بالا ببرد. درس عملی این است که برچسب «تسویه‌شده» یا «تفکیک‌شده» جای بررسی ساختار را نمی‌گیرد.",
+      "گواهی ذخایر (Proof of Reserves) یک عکس لحظه‌ای از دارایی‌های درون‌زنجیره‌ای است؛ دارایی‌های فیات و خارج از زنجیره را نمی‌بیند و نمی‌تواند کنترل انحصاری کلیدها را اثبات کند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: پنج کنترل برای نگهداری سرمایه نزد واسطه",
+     "t": [
+      "کنترل اول، سقف تمرکز: برای سرمایه نزد هر واسطه سقف تعیین کنید تا ناتوانی یکی از آن‌ها کل سرمایه را درگیر نکند.",
+      "کنترل دوم، سرمایهٔ کاری در برابر ذخیره: فقط وجهی را نزد صرافی نگه دارید که برای معاملات جاری لازم است؛ باقی را در نگهداری مستقل یا ابزار کم‌ریسک‌تر قرار دهید.",
+      "کنترل سوم، حقوقی: بپرسید ادعای شما در ورشکستگی به چه ارزی و در چه تاریخی تعیین می‌شود. بازیابی 118 تا 142 درصدی مشتریان FTX بر پایهٔ ارزش ادعا در تاریخ درخواست ورشکستگی محاسبه شد، نه بر پایهٔ تعداد سکه‌ها.",
+      "کنترل چهارم، شفافیت دوطرفه: گزارش ذخایر را فقط همراه با اثبات بدهی‌ها و حسابرسی مستقل معتبر بدانید.",
+      "کنترل پنجم، نشانه‌های هشدار: رخنهٔ امنیتی، تأخیر در برداشت و افت حجم معاملات را سیگنال افزایش احتمال ناتوانی بخوانید؛ پژوهش مور و همکاران رابطهٔ رخنه و تعطیلی را بسیار قوی یافته است."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: تمرکز، زیان مورد انتظار و حاشیهٔ ذخیره",
+     "t": [
+      "گام ۱، نرخ‌های تاریخی: نسبت تعطیلی در نمونهٔ مور و همکاران 47.5 درصد است، نسبت تعطیلی پس از رخنه 60 درصد و سهم صرافی‌های بی‌جبران از موارد دارای اطلاع 37.5 درصد. این اعداد مربوط به صرافی‌های 2010 تا 2015 است و احتمال امروز نیست، اما بزرگی دُم ریسک را نشان می‌دهد.",
+      "گام ۲، سبد فرضی: سرمایهٔ فرضی 100000 دلار، احتمال سالانهٔ فرضی ناتوانی هر واسطه 2 درصد و نرخ زیان فرضی 50 درصد. اگر همه نزد یک صرافی باشد، زیان مورد انتظار 1000 دلار و زیان در صورت وقوع 50000 دلار است. با سقف فرضی 25 درصد نزد هر واسطه، زیان مورد انتظار همان 1000 دلار می‌ماند اما بدترین زیانِ یک ناتوانی به 12500 دلار کاهش می‌یابد.",
+      "گام ۳، حاشیهٔ ذخیرهٔ بایننس به قیمت امروز: مازاد 1037 بیت‌کوین با قیمت 48033.77 دلار حدود 49.81 میلیون دلار است. نسبت این مازاد به 668693 بیت‌کوین کیف‌پول‌های بایننس حدود 0.155 درصد است؛ یعنی این حاشیه فقط زیانی در همین حد را می‌پوشاند.",
+      "گام ۴، اندازهٔ هجوم: در FTX برداشت 6 میلیارد دلاری مشتریان معادل 75 درصد حفرهٔ 8 میلیارد دلاری بود که بعداً آشکار شد. کسانی که زودتر خارج شدند زیان را به باقی‌ماندگان منتقل کردند؛ به همین دلیل کنترل‌ها باید پیش از بحران اجرا شده باشند، نه پس از نخستین شایعه."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "پرداخت کامل نهایی در MF Global، شامل 1.212 میلیارد دلار جبران به حکم دادگاه، سال‌ها پس از ورشکستگی 2011 رخ داد؛ در این فاصله سرمایهٔ مشتریان مسدود بود. حتی بازیابی صددرصدی هزینهٔ فرصت و ریسک نقدشوندگی را جبران نمی‌کند.",
+      "تقسیم سرمایه میان چند واسطه زیان مورد انتظار را کم نمی‌کند؛ فقط دُم زیان را کوتاه می‌کند. اگر واسطه‌ها به هم وابسته باشند یا در یک حوزهٔ قضایی فعالیت کنند، ناتوانی‌ها هم‌زمان می‌شوند و این مزیت هم از بین می‌رود.",
+      "نگهداری شخصی نیز ریسک خود را دارد: گم شدن کلید، خطای عملیاتی و حمله‌های فیشینگ. هدف، جابه‌جا کردن آگاهانهٔ ریسک است نه حذف آن. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "برای سرمایه نزد هر کارگزار یا صرافی سقف درصدی تعیین کرده‌اید؟",
+    "می‌دانید ادعای شما در ورشکستگی به چه ارزی و در چه تاریخی تعیین می‌شود؟",
+    "گزارش ذخایر را همراه با اثبات بدهی و تاریخ آن بررسی کرده‌اید؟",
+    "فقط سرمایهٔ کاری لازم برای معاملات جاری را نزد صرافی نگه داشته‌اید؟",
+    "برای رخنهٔ امنیتی یا توقف برداشت، برنامهٔ اقدام از پیش نوشته‌اید؟"
+   ],
+   "mistakes": [
+    "یکی دانستن موجودی حساب صرافی با مالکیت مستقیم دارایی.",
+    "اعتماد کامل به گزارش ذخایر بدون اثبات بدهی‌ها.",
+    "تصور اینکه برچسب «تفکیک‌شده» به معنای ریسک صفر است.",
+    "صبر تا نخستین نشانهٔ تأخیر در برداشت برای خارج کردن سرمایه."
+   ],
+   "terms": [
+    [
+     "Counterparty Risk",
+     "ریسک اینکه طرف مقابل یا واسطه نتواند تعهد خود برای بازگرداندن دارایی یا وجه را انجام دهد."
+    ],
+    [
+     "Segregated funds",
+     "وجوه مشتریان که طبق قاعده باید جدا از دارایی‌های خود کارگزار نگهداری شود."
+    ],
+    [
+     "Proof of Reserves",
+     "گزارشی که دارایی‌های درون‌زنجیره‌ای صرافی را در یک لحظه با موجودی مشتریان مقایسه می‌کند."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Binance reports 100.15% Bitcoin reserve ratio, maintains full asset backing in December",
+   "url": "https://en.coin-turk.com/binance-reports-100-15yuzde-bitcoin-reserve-ratio-maintains-full-asset-backing-in-december/",
+   "publisher": "CoinTurk News",
+   "date": "2026-12-12",
+   "excerpt": "On December 1, Binance recorded a Bitcoin reserve ratio of 100.15%, up slightly from 100.05% observed on November 12. This ratio measures the amount of Bitcoin held by the exchange compared to the total customer balances. ... Customer Bitcoin balances declined by roughly 13,010 BTC, or 1.89%, between the two reporting dates. ... The data reveals that Binance-controlled wallets store approximately 668,693 BTC, with an additional 7,246 BTC held through third-party custodians. The difference translates to a reserve surplus of about 1,037 BTC, valued at around $48.6 million based on a Bitcoin price of $46,900. ... Ethereum reserves are at 100.58%, while BNB and USDC reserves stand at 100.23% and 100.16%, respectively. ... Tether's USDT posts a higher reserve ratio of 102.80%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "SEC and CFTC advance crypto rules for 2027 after Congress stalls on market structure",
+   "url": "https://cryptobriefing.com/sec-cftc-advance-crypto-rules-2027",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-11",
+   "excerpt": "On September 15, 2026, the Senate rejected cloture on the bill by a 49-50 vote. ... The SEC proposed new crypto-asset custody rules on October 1, 2026, with public comments due by December 7, 2026. ... The CFTC issued Staff Letter 26-25 on September 17, 2026, on leveraged crypto trading. ... The FDIC finalized its stablecoin rules under the GENIUS Act on December 10, 2026. [effective January 18, 2027] ... specific attention to Bitcoin and Ethereum",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "ref",
+   "title": "Bankruptcy of FTX",
+   "url": "https://en.wikipedia.org/wiki/Bankruptcy_of_FTX",
+   "publisher": "Wikipedia",
+   "date": "2026-11-30",
+   "excerpt": "On 11 November, FTX, FTX US, Alameda Research, and more than 100 affiliates filed for [bankruptcy] ... exposed an $8 billion hole in FTX's accounts ... $6 billion of customer withdrawals from FTX [within 72 hours] ... customers and digital asset loan creditors will recover between 118% and 142% of their Petition Date claim values",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "web",
+   "title": "Federal Court in New York Orders MF Global Inc. to Pay over $1 Billion in Restitution to Customers of MF Global Inc. (Release 6776-13)",
+   "url": "https://www.cftc.gov/PressRoom/PressReleases/pr6776-13",
+   "publisher": "U.S. Commodity Futures Trading Commission",
+   "date": "2013-11-18",
+   "excerpt": "requiring it to pay $1.212 billion in restitution to customers of MF Global ... also imposes a $100 million civil monetary penalty on MF Global, ... during the last week of October 2011, MF Global unlawfully used customer segregated funds ... The Trustee for MF Global obtained permission from the bankruptcy court to pay restitution in full to customers",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "web",
+   "title": "Proof of Reserves: What It Means for Exchange Trust",
+   "url": "https://www.theblock.co/research/institutional/proof-of-reserves-what-it-means-for-exchange-trust-409524",
+   "publisher": "The Block Research (Eden Au; research commissioned by Binance)",
+   "date": "2026-11-16",
+   "excerpt": "Proving liabilities relies on cryptographic tools such as Merkle trees and often zero-knowledge proofs ... allow each user to verify that their own balance was counted in the total without seeing anyone else's. ... A PoR is a snapshot that only verifies covered onchain assets at a single moment in time. ... doesn't capture fiat or offchain holdings ... [cannot] prove exclusive control of those wallets, whose keys could in theory be duplicated or shared. ... a shortfall of roughly $8 billion [FTX, 2022] ... at or above 100%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Revisiting the Risks of Bitcoin Currency Exchange Closure",
+   "url": "https://janos.szurdi.com/content/academicpapers/toit18.pdf",
+   "publisher": "ACM",
+   "date": "2018",
+   "excerpt": "We examine the track record of 80 Bitcoin exchanges established between 2010 and 2015. We find that nearly half (38) have since closed, with customer account balances sometimes wiped out. Fraudsters are sometimes to blame, but not always. 25 exchanges suffered security breaches, 15 of which subsequently closed. ... We find that experiencing a breach is correlated with a 13-times greater odds that an exchange will close in that same quarter. We find that higher-volume exchanges are less likely to close (each doubling in trade volume corresponds to a 12 percent decrease in the odds of closure). ... Six exchanges have not reimbursed affected customers, while five have fully refunded customers ... five more have partially done so.",
+   "authors": "Tyler Moore, Nicolas Christin, Janos Szurdi",
+   "venue": "ACM Transactions on Internet Technology",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Does a Central Clearing Counterparty Reduce Counterparty Risk?",
+   "url": "https://econpapers.repec.org/RePEc:oup:rasset:v:1:y:2011:i:1:p:74-95.",
+   "publisher": "Oxford University Press (RePEc listing)",
+   "date": "2011-06-01",
+   "excerpt": "We show whether central clearing of a particular class of derivatives lowers counterparty risk. ... reduces netting efficiency, leading to an increase in average exposure to counterparty default. ... clearing different classes of derivatives in separate CCPs always increases counterparty exposures",
+   "authors": "Darrell Duffie, Haoxiang Zhu",
+   "venue": "Review of Asset Pricing Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  }
+ ],
+ "words": 1118,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 880,
+ "queue_by": "editor",
+ "publish_at": "2027-04-13T20:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   }
+  ]
+ }
+}

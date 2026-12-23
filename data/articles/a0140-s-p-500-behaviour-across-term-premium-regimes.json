@@ -1,0 +1,2182 @@
+{
+ "slug": "a0140-s-p-500-behaviour-across-term-premium-regimes",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T13:23:03+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "US10Y",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     7,
+     10
+    ]
+   ],
+   [
+    [
+     5,
+     12
+    ],
+    [
+     15
+    ],
+    [
+     6
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     13
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [
+     16
+    ]
+   ],
+   [
+    [
+     2,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     1,
+     6
+    ]
+   ],
+   [
+    [
+     15
+    ],
+    [
+     9
+    ],
+    [
+     6
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "warn"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [],
+   [
+    16
+   ]
+  ],
+  "calcs": [
+   [
+    [
+     {
+      "expr": "0 - -52.63",
+      "result": "52.63",
+      "given": {}
+     }
+    ],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "5.02 - 0.9048",
+      "result": "4.12",
+      "given": {}
+     },
+     {
+      "expr": "0.9048 ÷ 5.02 × 100",
+      "result": "18.02",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1.5353 - 0.9048",
+      "result": "0.6305",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100 ÷ 38.3",
+      "result": "2.61",
+      "given": {}
+     },
+     {
+      "expr": "2.61 - 2.84",
+      "result": "-0.23",
+      "given": {}
+     },
+     {
+      "expr": "100 ÷ 17.8",
+      "result": "5.62",
+      "given": {}
+     },
+     {
+      "expr": "2.84 - 1.93",
+      "result": "0.91",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "20 × 0.5",
+      "result": "10",
+      "given": {
+       "hypothetical equity duration (years)": 20,
+       "hypothetical term premium rise (pp)": 0.5
+      }
+     },
+     {
+      "expr": "7349.16 × (1 - 10 ÷ 100)",
+      "result": "6614.24",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "4.98 - 4.81",
+      "result": "0.17",
+      "given": {}
+     }
+    ],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "تحلیل رفتار شاخص S&P 500 در رژیم‌های مختلف Term Premium",
+   "dek": "راهنمای نظری و عملی برای اینکه بفهمید افزایش بازده اوراق ده‌ساله از کدام جزء آمده است، انتظار نرخ یا صرف زمانی (Term Premium)، و چرا این تفکیک برای ارزش‌گذاری S&P 500 در شرایط امروز اهمیت دارد.",
+   "sections": [
+    {
+     "h": "بستر موضوع: بازده ۵ درصدی، صرف زمانی مثبت و سهام گران",
+     "t": [
+      "بازده اوراق ده‌سالهٔ خزانهٔ آمریکا در ۲۱ دسامبر 5.02 درصد ثبت شده است. هم‌زمان S&P 500 با 7349.16 واحد بسته شده که 5.22 درصد رشد هفتگی و 8.48 درصد رشد سالانه را نشان می‌دهد و شاخص نوسان VIX با 17 واحد در یک ماه حدود 52.63 درصد کاهش یافته است.",
+      "برآورد صرف زمانی اوراق ده‌ساله در مدل کیم-رایت در ۴ دسامبر 0.9048 درصد بود و صرف زمانی آتی لحظه‌ای ده سال بعد در ۱۱ دسامبر به 1.5353 درصد رسید. یعنی بازار برای نگهداری بدهی بلندمدت، بالاتر از مسیر مورد انتظار نرخ کوتاه‌مدت، جبران مثبت می‌خواهد.",
+      "در سوی دیگر، نسبت CAPE شیلر در ۱۱ دسامبر حدود 38.3 بود، بیش از دو برابر میانگین تاریخی 17.8؛ و تحلیلگران رشد 16.4 درصدی سود را برای سال 2027 انتظار دارند. ترکیب صرف زمانی مثبت و ارزش‌گذاری بالا همان وضعیتی است که تفکیک رژیم‌ها را ضروری می‌کند."
+     ]
+    },
+    {
+     "h": "مفهوم: دو بازده ده‌سالهٔ یکسان با دو پیام متفاوت",
+     "t": [
+      "بازده اسمی ده‌ساله را می‌توان به دو جزء شکست: میانگین نرخ کوتاه‌مدت مورد انتظار در ده سال آینده، و صرف زمانی که جبران پذیرش ریسک نرخ و تورم در افق بلند است. صرف زمانی مستقیم دیده نمی‌شود و از مدل‌های ساختار زمانی برآورد می‌شود؛ مدل کیم-رایت یک مدل سه‌عاملی بدون آربیتراژ است که از 1990 روی بازده خزانه برازش شده است.",
+      "برای سهام، این تفکیک تعیین‌کننده است. اگر بازده به دلیل انتظار رشد قوی‌تر بالا برود، صورت کسر ارزش‌گذاری یعنی سود آینده هم بهتر می‌شود؛ اما اگر بالا رفتن از صرف زمانی بیاید، فقط نرخ تنزیل افزایش یافته و جبرانی در جریان نقدی ندارد. کوکرین در سخنرانی ریاست انجمن مالی آمریکا تغییر نرخ تنزیل را «پرسش محوری» قیمت‌گذاری دارایی‌ها می‌نامد.",
+      "رژیم صرف زمانی منفی یا نزدیک صفر: معمولاً دوره‌های خرید اوراق توسط بانک مرکزی یا تقاضای پناهگاه امن؛ برای نمونه خریدهای 1.725 تریلیون دلاری دسامبر 2008 تا مارس 2010 صرف زمانی ده‌ساله را بین 38 تا 82 واحد پایه کاهش داد.",
+      "رژیم صرف زمانی بالا و رو به افزایش: دوره‌هایی مانند جولای تا اکتبر 2023 که بازده ده‌ساله بیش از 100 واحد پایه بالا رفت و مدل‌های گوناگون بخش مهمی از آن را به صرف زمانی نسبت دادند."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: صرف زمانی چرخه‌ای است و رابطهٔ سهام و اوراق ناپایدار",
+     "t": [
+      "فاما و فرنچ نشان دادند که بازده مورد انتظار سهام و اوراق بلندمدت صرف سررسیدی با الگوی چرخهٔ تجاری دارد: نزدیک اوج‌ها پایین و نزدیک کف‌ها بالا. پیام کلی آن‌ها این است که بازده مورد انتظار وقتی شرایط اقتصادی قوی است کمتر و وقتی ضعیف است بیشتر است.",
+      "کیم و رایت بخش بزرگی از کاهش بازده‌های بلندمدت پس از میانهٔ 2004 را به افت صرف زمانی نسبت دادند و نشان دادند حدود دو سوم افت صرف زمانی اسمی از صرف زمانی واقعی بوده است. دای، سینگلتون و یانگ نیز با مدل تغییر رژیم نشان دادند رفتار صرف ریسک در رژیم‌های پرنوسان و کم‌نوسان تفاوت چشمگیری دارد.",
+      "بیل، بکارت و اینگلبرشت دریافته‌اند که بنیادهای اقتصاد کلان سهم اندکی در توضیح همبستگی بازده سهام و اوراق دارند؛ پس همبستگی این دو دارایی در هر رژیم باید جداگانه سنجیده شود، نه اینکه ثابت فرض شود.",
+      "برآورد صرف زمانی به مدل وابسته است: سه مدل نظام فدرال رزرو همین مفهوم را در تاریخ‌های مختلف حدود 0.6، 0.9 و 1.3 واحد درصد برآورد کرده‌اند. رژیم‌بندی را باید با بیش از یک مدل آزمود."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: رژیم‌بندی و سه پرسش برای سهام",
+     "t": [
+      "گام اول: بازده ده‌ساله را به جزء انتظار نرخ و صرف زمانی تفکیک کنید و تغییر هفتگی هر جزء را جداگانه ثبت کنید.",
+      "گام دوم: رژیم را با آستانه‌های تحلیلی تعریف کنید؛ در این مقاله آستانه‌های فرضی صفر و یک واحد درصد را به کار می‌بریم: زیر صفر «فشرده»، بین صفر و یک «عادی»، بالای یک «پرصرف».",
+      "گام سوم: شکاف بازده سود تعدیل‌شدهٔ چرخه‌ای (معکوس CAPE) را با بازده واقعی اوراق مقایسه کنید؛ در رژیم پرصرف این شکاف حساس‌ترین متغیر ارزش‌گذاری است.",
+      "گام چهارم: سهام با دیرش بالا را جداگانه ببینید. دیچو و همکاران نشان دادند نوسان قیمت و بتای سهام با دیرش سهام همبستگی مثبت دارد؛ بنابراین افزایش صرف زمانی سهام رشدی و بلندمدت‌محور را بیشتر می‌آزماید."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: رژیم فعلی و حساسیت شاخص",
+     "t": [
+      "گام ۱، تفکیک تقریبی: با بازده 5.02 درصد و صرف زمانی 0.9048 درصد، جزء انتظار نرخ حدود 4.12 درصد است و صرف زمانی حدود 18.02 درصد بازده را تشکیل می‌دهد. چون دو عدد در دو تاریخ متفاوت ثبت شده‌اند، این تفکیک تقریبی است.",
+      "گام ۲، تعیین رژیم: صرف زمانی 0.9048 بین آستانه‌های فرضی صفر و یک است، پس رژیم «عادی» است؛ اما صرف زمانی آتی 1.5353 درصد است که 0.6305 واحد درصد بالاتر است و نشان می‌دهد بازار جبران بیشتری برای افق دورتر می‌خواهد و رژیم به مرز «پرصرف» نزدیک است.",
+      "گام ۳، شکاف ارزش‌گذاری: بازده سود معادل CAPE برابر 2.61 درصد است و بازده واقعی ده‌ساله در ۱۸ دسامبر 2.84 درصد بود؛ شکاف منفی 0.23 واحد درصد. با میانگین تاریخی CAPE، همین بازده سود 5.62 درصد می‌شد. بازده واقعی ده‌ساله نیز از 1.93 درصد در پایان 2025 تا 2.84 درصد، یعنی 0.91 واحد درصد بالا رفته است.",
+      "گام ۴، حساسیت فرضی: فرض کنید صرف زمانی 0.5 واحد درصد بالا برود و کامل به نرخ تنزیل سهام منتقل شود، و دیرش فرضی شاخص 20 سال باشد. افت تقریبی 10 درصد است و شاخص 7349.16 به حدود 6614.24 می‌رسد. همین تکان برای اوراقی که حدود 4 درصد افت قیمت به ازای 0.5 واحد درصد افزایش بازده دارد، بسیار کوچک‌تر است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "انتقال کامل صرف زمانی به نرخ تنزیل سهام یک فرض ساده‌کننده است؛ صرف ریسک سهام می‌تواند هم‌زمان در جهت مخالف حرکت کند. پژوهش‌ها نشان می‌دهند پیش‌بینی بازده سهام با متغیرهای ارزش‌گذاری قدرت توضیحی محدودی دارد؛ کوکرین ضریب تعیین 9 درصد را «چشمگیر نیست» می‌داند.",
+      "فاصلهٔ ده‌ساله و دوساله در ۱۸ دسامبر فقط 0.17 واحد درصد بود (4.98 در برابر 4.81). منحنی تقریباً تخت می‌تواند تفکیک انتظار و صرف را ناپایدار کند؛ رژیم را با داده‌های هفتگی به‌روز کنید.",
+      "رژیم‌بندی ابزار فهم شرایط است، نه سیگنال زمان‌بندی؛ آستانه‌ها انتخابی‌اند و با تغییر مدل برآورد صرف زمانی، رژیم یک روز مشخص می‌تواند عوض شود. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "تغییر بازده ده‌ساله را به جزء انتظار نرخ و صرف زمانی تفکیک کرده‌اید؟",
+    "صرف زمانی را با بیش از یک مدل (کیم-رایت، ACM) مقایسه کرده‌اید؟",
+    "تاریخ هر عدد را ثبت کرده‌اید تا تفکیک با داده‌های ناهم‌زمان گمراه نشود؟",
+    "شکاف بازده سود و بازده واقعی اوراق را در رژیم فعلی محاسبه کرده‌اید؟",
+    "حساسیت سهام با دیرش بالا را جدا از کل شاخص سنجیده‌اید؟"
+   ],
+   "mistakes": [
+    "یکسان دانستن هر افزایش بازده با خبر بد برای سهام، بدون تفکیک منشأ آن.",
+    "اتکا به یک مدل صرف زمانی و نادیده گرفتن خطای برآورد.",
+    "فرض همبستگی ثابت میان سهام و اوراق در همهٔ رژیم‌ها.",
+    "استفاده از رژیم‌بندی به‌عنوان سیگنال قطعی ورود یا خروج."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "جبران اضافی که سرمایه‌گذار برای نگهداری اوراق بلندمدت به‌جای تمدید پیاپی اوراق کوتاه‌مدت می‌خواهد."
+    ],
+    [
+     "CAPE",
+     "نسبت قیمت به میانگین ده‌سالهٔ سود واقعی؛ معکوس آن بازده سود تعدیل‌شدهٔ چرخه‌ای است."
+    ],
+    [
+     "Equity duration",
+     "میانگین وزنی زمان دریافت جریان‌های نقدی سهام و معیار حساسیت قیمت آن به نرخ تنزیل."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "web",
+   "title": "Term Premium on a 10 Year Zero Coupon Bond (THREEFYTP10)",
+   "url": "https://fred.stlouisfed.org/graph/?g=1WDhC",
+   "publisher": "Federal Reserve Bank of St. Louis (FRED)",
+   "date": "2026-12-04",
+   "excerpt": "Term Premium on a 10 Year Zero Coupon Bond (THREEFYTP10). Percent, Not Seasonally Adjusted. Daily. 2026-12-04: 0.9048",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "web",
+   "title": "Instantaneous Forward Term Premium 10 Years Hence (THREEFFTP10)",
+   "url": "https://fred.stlouisfed.org/series/THREEFFTP10",
+   "publisher": "Federal Reserve Bank of St. Louis (FRED)",
+   "date": "2026-12-11",
+   "excerpt": "Instantaneous Forward Term Premium 10 Years Hence (THREEFFTP10). Percent, Not Seasonally Adjusted, Daily. 2026-12-11: 1.5353. Kim and Wright (2005) ... fitting a simple three-factor arbitrage-free term structure model to U.S. Treasury yields since 1990",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "web",
+   "title": "Term premium explained (December 2026)",
+   "url": "https://news.ifyouspent.com/en/news/term-premium-explained-december-2026",
+   "publisher": "ifyouspent.com",
+   "date": "2026-12-02",
+   "excerpt": "on December 2, 2025, the same page shows a 10-year yield of 4.17%, split into 3.02% of expected rates and a term premium of 1.15 percentage points. ... is a five-factor, no-arbitrage model of Treasury yields. ... It is a three-factor model fitted to Treasury yields since 1990 ... is a three-factor model re-estimated daily. ... So three Fed-system models put the same concept at roughly 0.6, 0.9 and 1.3 percentage points, on different dates. ... 10-year Treasury yields rose by more than 100 basis points from early July to the end of October 2023 ... a variety of models attributed a significant portion of that year's increase in longer-term yields to higher term premiums. ... the $1.725 trillion in purchases made between December 2008 and March 2010 ... reduced the 10-year term premium by between 38 and 82 basis points. ... would lose roughly 4% of its price if its yield rose by 0.5 percentage point",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "S&P 500 Heads Into 2027 With CAPE Ratio at 38.3",
+   "url": "https://www.heygotrade.com/en/news/sp-500-cape-ratio-valuation-2027/",
+   "publisher": "Gotrade News",
+   "date": "2026-12-16",
+   "excerpt": "The S&P 500's Shiller CAPE ratio stood at roughly 38.3 on Dec. 11, more than twice its 17.8 historical average ... After the CAPE ratio peaked at 44.2 in December 1999 ... The S&P 500 topped out on March 24, 2000, and fell 49% by October 2002. ... the ratio climbed to 38.6 in November 2021",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "TIPS Yields, Dec 2026: 10-Year 2.84%, 5-Year 2.69%, 30-Year 3.22%",
+   "url": "https://www.crowdfundedwealth.com/articles/tips-yields-december-2026-real-yield-curve-5-10-30-year-auctions",
+   "publisher": "Crowdfunded Wealth",
+   "date": "2026-12-20",
+   "excerpt": "On December 18, 2026, the U.S. Treasury's par real yield was 2.69% at 5 years, 2.84% at 10 years and 3.22% at 30 years ... The 10-year real yield was 1.93% on December 31, 2025. ... The 10-year real yield was 2.84% on December 18, 2026, 2.95% on December 3 and 2.60% on October 30. ... On December 18, 2026: 4.98% minus 2.84% is 2.14 points for ten years (our arithmetic).",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "Treasury Yields Snapshot: December 18, 2026",
+   "url": "https://www.advisorperspectives.com/dshort/updates/2026/12/18/treasury-yields-snapshot-december-18-2026",
+   "publisher": "Advisor Perspectives",
+   "date": "2026-12-18",
+   "excerpt": "The yield on the 10-year note finished December 18, 2026 at 4.98% while the 2-year note ended at 4.81%. ... The last time the spread was negative was on September 5, 2024. ... finally settled in positive territory at the end of that year where it has been ever since.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "news",
+   "title": "S&P 500 CY 2027 Earnings Preview: Analysts Expect Earnings Growth of 16.4%",
+   "url": "https://insight.factset.com/sp-500-cy-2027-earnings-preview-analysts-expect-earnings-growth-of-16.4",
+   "publisher": "FactSet Insight",
+   "date": "2026-12-18",
+   "excerpt": "The estimated (year-over-year) earnings growth rate for CY 2027 is 16.4% ... the estimated (year-over-year) revenue growth rate for CY 2027 is 9.9% ... the estimated earnings growth rate for the S&P 500 for CY 2027 would fall to 9.5% from 16.4% ... the “Magnificent 7” companies are expected to report earnings growth of 14.0% for CY 2027 ... the other 493 S&P 500 companies are expected to report earnings growth of 17.3% for CY 2027",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Business conditions and expected returns on stocks and bonds",
+   "url": "https://doi.org/10.1016/0304-405X(89)90095-0",
+   "publisher": "Elsevier",
+   "date": "1989-11-01",
+   "excerpt": "Expected returns on common stocks and long-term bonds contain a term or maturity premium that has a clear business-cycle pattern (low near peaks, high near troughs). Expected returns also contain a risk premium that is related to longer-term aspects of business conditions. The variation through time in this premium is stronger for low-grade bonds than for high-grade bonds and stronger for stocks than for bonds. The general message is that expected returns are lower when economic conditions are strong and higher when conditions are weak.",
+   "authors": "Eugene F. Fama, Kenneth R. French",
+   "venue": "Journal of Financial Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "An arbitrage-free three-factor term structure model and the recent behavior of long-term yields and distant-horizon forward rates",
+   "url": "https://econpapers.repec.org/RePEc:fip:fedgfe:2005-33",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2005-08-01",
+   "excerpt": "This paper reviews a simple three-factor arbitrage-free term structure model estimated by Federal Reserve Board staff and reports results obtained from fitting this model to U.S. Treasury yields since 1990. The model ascribes a large portion of the decline in long-term yields and distant-horizon forward rates since the middle of 2004 to a fall in term premiums. A variant of the model that incorporates inflation data indicates that about two-thirds of the decline in nominal term premiums owes to a fall in real term premiums, but estimated compensation for inflation risk has diminished as well.",
+   "authors": "Don H. Kim, Jonathan H. Wright",
+   "venue": null,
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "The Determinants of Stock and Bond Return Comovements",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:23:y:2010:i:6:p:2374-2428",
+   "publisher": "Oxford University Press / EconPapers",
+   "date": "2010-06-01",
+   "excerpt": "We study the economic sources of stock-bond return comovements and their time variation using a dynamic factor model. ... We find that macroeconomic fundamentals contribute little to explaining stock and bond return correlations ... However, the factor model primarily fails in fitting covariances.",
+   "authors": "Lieven Baele, Geert Bekaert, Koen Inghelbrecht",
+   "venue": "Review of Financial Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Regime Shifts in a Dynamic Term Structure Model of U.S. Treasury Bond Yields",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v20y2007i5p1669-1706.html",
+   "publisher": "Oxford University Press",
+   "date": "2007-09-01",
+   "excerpt": "This article develops and empirically implements an arbitrage-free, dynamic term structure model with 'priced' factor and regime-shift risks. ... regime shifts are governed by a discrete-time Markov process with state-dependent transition probabilities. ... we show a critical role of priced, state-dependent regime-shift risks in capturing the time variations in expected excess returns, and document notable differences in the behaviors of the factor risk component of the expected returns across high and low volatility regimes. ... with the well-known hump being largely a low-volatility regime phenomenon.",
+   "authors": "Qiang Dai, Kenneth J. Singleton, Wei Yang",
+   "venue": "Review of Financial Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Presidential Address: Discount Rates",
+   "url": "https://www.johnhcochrane.com/s/AFA_pres_speech.pdf",
+   "publisher": "The Journal of Finance",
+   "date": "2011-08-01",
+   "excerpt": "Discount-rate variation is the central organizing question of current asset-pricing research. ... Now it seems all price-dividend variation corresponds to discount-rate variation. ... A one percentage point increase in dividend yield forecasts a nearly four percentage point higher return. ... The 9% R2 is not impressive.",
+   "authors": "John H. Cochrane",
+   "venue": null,
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Implied Equity Duration: A New Measure of Equity Risk",
+   "url": "https://ideas.repec.org/a/spr/reaccs/v9y2004i2d10.1023_brast.0000028186.44328.3f.html",
+   "publisher": "Springer",
+   "date": "2004-06-01",
+   "excerpt": "We show that stock price volatility and stock beta are both positively correlated with equity duration. ... Additional analysis shows that the book-to-market ratio provides a crude measure of equity duration and that our more refined measure of equity duration subsumes the Fama and French (1993) book-to-market factor in stock returns.",
+   "authors": "Patricia M. Dechow, Richard G. Sloan, Mark T. Soliman",
+   "venue": "Review of Accounting Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 16
+  }
+ ],
+ "words": 1162,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 140,
+ "queue_by": "omid",
+ "publish_at": "2027-04-14T08:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

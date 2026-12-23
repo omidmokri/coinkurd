@@ -1,0 +1,1569 @@
+{
+ "slug": "a0134-quantifying-the-effect-of-gross-margin-changes-on-trend-persiste",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T13:23:00+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "NVDA",
+  "NDX"
+ ],
+ "snapshot": [
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-21",
+   "close": 141.44,
+   "chg_1d": 0.16,
+   "chg_1w": 14.42,
+   "chg_1m": -3.11,
+   "chg_1y": -18.78,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 27897.92,
+   "chg_1d": 0.26,
+   "chg_1w": 7.5,
+   "chg_1m": 5.21,
+   "chg_1y": 11.51,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     5
+    ],
+    []
+   ],
+   [
+    [
+     7,
+     6
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11,
+     12
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     8
+    ],
+    [],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     5,
+     6
+    ],
+    [
+     3
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     4
+    ],
+    [
+     12
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [
+    7
+   ],
+   [
+    8
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "86.7 - 86.8",
+      "result": "-0.1",
+      "given": {}
+     },
+     {
+      "expr": "63.61 × 86.7 ÷ 100",
+      "result": "55.15",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(63.61 - 13.64) ÷ 13.64 × 100",
+      "result": "366.35",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "68.0 × 87 ÷ 100",
+      "result": "59.16",
+      "given": {}
+     },
+     {
+      "expr": "(68.0 - 63.61) ÷ 63.61 × 100",
+      "result": "6.90",
+      "given": {}
+     },
+     {
+      "expr": "59.16 - 55.15",
+      "result": "4.01",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(790 - 860) ÷ 860 × 100",
+      "result": "-8.14",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "20 × (100 - 38) ÷ 100",
+      "result": "12.4",
+      "given": {
+       "hypothetical margin gap (pp)": 20
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "کمی‌سازی اثر تغییرات حاشیه سود ناخالص بر پایداری روند",
+   "dek": "آموزش کمی‌سازی سطح، تغییر و شتاب حاشیهٔ سود ناخالص و تجزیهٔ رشد سود ناخالص به اثر درآمد و اثر حاشیه، روی گزارش تازهٔ میکرون.",
+   "sections": [
+    {
+     "h": "بستر موضوع: رکورد درآمد میکرون و حاشیهٔ سودی که متوقف شد",
+     "t": [
+      "میکرون در 17 دسامبر درآمد فصل اول سال مالی 2027 را 63.61 میلیارد دلار اعلام کرد، بالاتر از انتظار 62.16 میلیارد دلار و 366 درصد بیشتر از 13.64 میلیارد دلار سال قبل؛ سود هر سهم تعدیل‌شده نیز 39.93 دلار در برابر انتظار 38.44 دلار بود. با این حال سهم پس از بسته شدن بازار 4.3 درصد افت کرد.",
+      "گزارش دیگری نشان می‌دهد سهم که کمی زیر 860 دلار بسته شده بود، پس از ساعات معاملاتی حدود 8 درصد تا نزدیک 790 دلار پایین آمد. توضیح کلیدی در حاشیهٔ سود ناخالص بود: حاشیهٔ ناخالص GAAP برابر 86.7 درصد در برابر 86.8 درصد فصل قبل بود، حاشیهٔ غیر GAAP در 87.0 درصد ثابت ماند و راهنمای فصل بعد نیز حدود 87 درصد اعلام شد.",
+      "در سطح بازار، انویدیا در 141.44 دلار با تغییر هفتگی +14.42 درصد و نزدک 100 در 27897.92 واحد با تغییر هفتگی +7.5 درصد بسته شدند. پرسش این مقاله این است که «جهت» تغییر حاشیهٔ ناخالص، نه سطح آن، چه اندازه بر پایداری روند قیمت اثر دارد."
+     ]
+    },
+    {
+     "h": "مفهوم: سطح، تغییر و شتاب حاشیهٔ سود ناخالص",
+     "t": [
+      "حاشیهٔ سود ناخالص (Gross Margin) نسبت سود ناخالص به درآمد است. سه لایهٔ اطلاعاتی دارد: سطح، که قدرت قیمت‌گذاری را نشان می‌دهد؛ تغییر، یعنی حاشیهٔ امسال منهای حاشیهٔ سال قبل، که پیوتروسکی آن را سیگنال دودویی تعریف کرد و اگر مثبت باشد مقدار یک می‌گیرد؛ و شتاب، یعنی تغییرِ تغییر، که نشان می‌دهد بهبود ادامه دارد یا به سقف رسیده است.",
+      "رشد سود ناخالص را می‌توان به دو جزء تجزیه کرد: اثر درآمد (تغییر درآمد ضربدر حاشیهٔ قبلی) و اثر حاشیه (درآمد جدید ضربدر تغییر حاشیه). وقتی حاشیه ثابت می‌شود، کل رشد از کانال درآمد می‌آید و بازار، که پیش‌تر هر دو موتور را قیمت‌گذاری کرده بود، یک موتور را از دست می‌دهد. به تعبیر همان گزارش، بازار بیشتر به جهت حرکت حاشیه واکنش نشان می‌دهد تا به ارتفاع آن.",
+      "«همبستگی دو نمودار ثابت نمی‌کند یکی دیگری را می‌کشد؛ گاهی هر دو را نیروی سومی می‌کشد که در هیچ نموداری رسم نشده است.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: سودآوری ناخالص بازده را پیش‌بینی می‌کند، اما به میانگین برمی‌گردد",
+     "t": [
+      "نووی‌مارکس نشان داد سودآوری ناخالص نسبت به دارایی‌ها تقریباً هم‌وزن نسبت ارزش دفتری به بازار قدرت توضیح بازده دارد و شرکت‌های سودآور بازده بالاتری از شرکت‌های کم‌سود دارند. پیوتروسکی با ترکیب سیگنال‌هایی از جمله تغییر حاشیهٔ ناخالص، بازده سهام ارزشی را دست‌کم 7.5 درصد در سال افزایش داد و راهبرد بلند و کوتاه او بین 1976 و 1996 بازده سالانهٔ 23 درصد داشت.",
+      "اما سودآوری پایدار نیست. فاما و فرنچ برآورد کردند سودآوری با سرعتی حدود 38 درصد در سال به میانگین برمی‌گردد و این بازگشت وقتی سودآوری از میانگین دورتر است سریع‌تر است. فیرفیلد و یون نیز نشان دادند تجزیهٔ «تغییر» بازده دارایی به تغییر گردش دارایی و تغییر حاشیهٔ سود برای پیش‌بینی تغییر سودآوری سال بعد مفید است، در حالی که تجزیهٔ «سطح» اطلاعات افزوده‌ای نمی‌دهد.",
+      "چوردیا و شیواکومار نشان دادند مومنتوم قیمت را جزء سیستماتیک مومنتوم سود توضیح می‌دهد؛ یعنی پایداری روند قیمت به پایداری خبرهای بنیادی گره خورده است. پدیدهٔ رانش پس از اعلام سود نیز نشان می‌دهد قیمت‌ها دست‌کم 60 روز در جهت غافلگیری سود حرکت می‌کنند، هرچند این رانش عمدتاً در سهام کم‌نقدشونده رخ می‌دهد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: امتیاز پایداری حاشیه برای فیلتر روند",
+     "t": [
+      "گام اول: تغییر سالانه و تغییر فصلی حاشیهٔ ناخالص را حساب کنید و علامت هر دو را ثبت کنید؛ تغییر سالانه نویز فصلی را کم می‌کند و تغییر فصلی نقطهٔ عطف را زودتر نشان می‌دهد.",
+      "گام دوم: فاصلهٔ حاشیهٔ فعلی از میانگین بلندمدت صنعت را بسنجید؛ هر چه فاصله بیشتر باشد، فشار بازگشت به میانگین قوی‌تر است.",
+      "گام سوم: رشد سود ناخالص را به اثر درآمد و اثر حاشیه تجزیه کنید؛ روندی که فقط بر اثر درآمد تکیه دارد، به حجم فروش و قراردادهای از پیش بسته‌شده وابسته‌تر است.",
+      "گام چهارم: اگر شتاب حاشیه صفر یا منفی شد، روند قیمت را «در معرض فرسایش» علامت بزنید، حتی اگر سطح حاشیه رکورد باشد؛ این علامت نشانهٔ کاهش پایداری است، نه پیش‌بینی جهت قیمت."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: تجزیهٔ سود ناخالص میکرون",
+     "t": [
+      "گام 1، سیگنال تغییر حاشیه: تغییر فصلی حاشیهٔ GAAP برابر −0.1 واحد درصد است؛ در منطق پیوتروسکی چنین تغییری سیگنال صفر می‌گیرد. سود ناخالص فصل حدود 55.15 میلیارد دلار است.",
+      "گام 2، رشد سالانهٔ درآمد: از 13.64 به 63.61 میلیارد دلار، یعنی 366.35 درصد، که با رقم گزارش‌شدهٔ 366 درصد همخوان است.",
+      "گام 3، فصل بعد با حاشیهٔ ثابت: با درآمد راهنما 68.0 میلیارد دلار و حاشیهٔ حدود 87 درصد، سود ناخالص 59.16 میلیارد دلار می‌شود؛ رشد درآمد 6.90 درصد است و افزایش سود ناخالص 4.01 میلیارد دلار، که تقریباً تماماً از کانال درآمد می‌آید.",
+      "گام 4، واکنش قیمت: از کمی زیر 860 به حدود 790 دلار، یعنی افت 8.14 درصد؛ بازار با وجود عبور از انتظارات، توقف موتور حاشیه را قیمت‌گذاری کرد.",
+      "گام 5، بازگشت به میانگین: اگر فاصلهٔ فرضی حاشیهٔ یک شرکت از میانگین صنعت 20 واحد درصد باشد، با سرعت بازگشت 38 درصد در سال، فاصلهٔ مورد انتظار سال بعد 12.4 واحد درصد است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "حاشیهٔ GAAP و غیر GAAP را مخلوط نکنید؛ در همین نمونه یکی 0.1 واحد کاهش و دیگری ثبات نشان داد. مقایسه باید همیشه با یک تعریف ثابت انجام شود.",
+      "در شرکت‌هایی که بخش بزرگی از فروش از پیش قرارداد شده، حاشیه کمتر به قیمت لحظه‌ای واکنش نشان می‌دهد؛ برای میکرون بیش از 80 درصد حجم امسال و حدود نیمی از حجم سال بعد قرارداد شده است. این ثبات می‌تواند سیگنال حاشیه را کند کند.",
+      "رانش پس از اعلام سود در سهام نقدشونده ضعیف است و هزینهٔ معامله بخش بزرگی از سود کاغذی راهبردهای مومنتوم سود را می‌بلعد؛ سیگنال حاشیه را بدون محاسبهٔ هزینه به راهبرد تبدیل نکنید. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "تغییر سالانه و فصلی حاشیهٔ ناخالص را با یک تعریف ثابت محاسبه کرده‌ام.",
+    "رشد سود ناخالص را به اثر درآمد و اثر حاشیه تجزیه کرده‌ام.",
+    "فاصلهٔ حاشیه از میانگین صنعت را برای سنجش فشار بازگشت سنجیده‌ام.",
+    "راهنمای حاشیهٔ فصل بعد را با حاشیهٔ فعلی مقایسه کرده‌ام.",
+    "هزینهٔ معامله و نقدشوندگی سهم را پیش از استفاده از سیگنال لحاظ کرده‌ام."
+   ],
+   "mistakes": [
+    "قضاوت بر پایهٔ سطح رکوردی حاشیه بدون توجه به جهت تغییر آن.",
+    "مقایسهٔ حاشیهٔ GAAP یک فصل با حاشیهٔ غیر GAAP فصل دیگر.",
+    "فرض پایداری بی‌پایان حاشیه‌های بسیار بالا.",
+    "تفسیر سیگنال حاشیه به‌عنوان پیش‌بینی قطعی قیمت."
+   ],
+   "terms": [
+    [
+     "Gross Margin",
+     "نسبت سود ناخالص به درآمد؛ نماینده‌ای از قدرت قیمت‌گذاری و ساختار هزینهٔ مستقیم."
+    ],
+    [
+     "Gross Profitability Premium",
+     "بازده اضافی سهام شرکت‌هایی با سود ناخالص بالا نسبت به دارایی‌ها."
+    ],
+    [
+     "Mean Reversion in Profitability",
+     "تمایل سودآوری به بازگشت به میانگین در محیط رقابتی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 141.44 on 2026-12-21; change over 1 day: 0.16%; change over 1 week: 14.42%; change over 1 month: -3.11%; change over 1 year: -18.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 27897.92 on 2026-12-21; change over 1 day: 0.26%; change over 1 week: 7.5%; change over 1 month: 5.21%; change over 1 year: 11.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Micron revenue grows 366% to $63.6B and guides to $68B, shares fall after hours",
+   "url": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/",
+   "publisher": "Stock Analysis",
+   "date": "2026-12-17",
+   "excerpt": "Thursday, December 17, 2026; quarter ended December 3, 2026 (fiscal Q1 FY2027). Revenue: $63.61B actual vs. $62.16B expected (S&P Global Market Intelligence). Revenue rose 366% from $13.64B a year earlier. Adjusted EPS of $39.93 vs. $38.44 expected, a beat of $1.49. Guidance (fiscal Q2): Revenue $68.0B, plus or minus $1.5B, vs. $67.38B expected; Adjusted EPS: $43.50, plus or minus $1.00, vs. $42.25 expected. Micron shares fell 4.3% in after-hours trading, after closing 7.6% higher in the regular session.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Micron beat forecasts, so why did its shares fall 8%? Five clues from the call",
+   "url": "https://investinglive.com/stocks/micron-beat-forecasts-so-why-did-its-shares-fall-8-five-clues-from-the-call/",
+   "publisher": "investingLive",
+   "date": "2026-12-18",
+   "excerpt": "Micron shares fell about 8% to around $790 after hours, after rising more than 7% in Thursday's session ... the stock had closed just under $860 ... More than 80% of this fiscal year's volume is already committed under contract, and so is about half of next year's.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Micron posts record fiscal Q1, but gross margins stall near 87%",
+   "url": "https://cryptobriefing.com/micron-record-q1-gross-margins-stall/",
+   "publisher": "Crypto Briefing",
+   "excerpt": "Revenue for fiscal Q1 2027, the quarter ending December 3, 2026, was $63.61 billion. ... GAAP gross margin was 86.7%, compared with 86.8% in the previous quarter. ... Non-GAAP gross margin held at 87.0%, unchanged from the prior period. ... It guided non-GAAP gross margin to roughly 87% and non-GAAP EPS to $43.50 ± $1.00. ... Markets, though, react to which way margins are moving more than to how high they are.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Value Investing: The Use of Historical Financial Statement Information to Separate Winners from Losers",
+   "url": "https://test2.ivey.uwo.ca/media/3775523/value_investing_the_use_of_historical_financial_statement_information.pdf",
+   "publisher": "Journal of Accounting Research",
+   "date": "2000",
+   "excerpt": "the mean return earned by a high book-to-market investor can be increased by at least 7.5% annually ... generates a 23% annual return between 1976 and 1996 ... I define AMARGIN as the firm's current gross margin ratio ... less the prior year's gross margin ratio. ... The indicator variable F-AMARGIN equals one if AAMARGIN is positive, zero otherwise.",
+   "authors": "Joseph D. Piotroski",
+   "venue": "Journal of Accounting Research, Vol. 38 Supplement",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "The other side of value: The gross profitability premium",
+   "url": "https://doi.org/10.1016/j.jfineco.2013.01.003",
+   "publisher": "Elsevier",
+   "date": "2013-04-01",
+   "excerpt": "Profitability, measured by gross profits-to-assets, has roughly the same power as book-to-market … Profitable firms generate significantly higher returns than unprofitable firms … These results are difficult to reconcile with popular explanations of the value premium",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Forecasting Profitability and Earnings",
+   "url": "https://ideas.repec.org/a/ucp/jnlbus/v73y2000i2p161-75.html",
+   "publisher": "University of Chicago Press",
+   "date": "2000-04-01",
+   "excerpt": "There is a strong presumption in economics that, in a competitive environment, profitability is mean reverting. We provide corroborating evidence. In a simple partial adjustment model, the estimated rate of mean reversion is about 38% per year. But a simple partial adjustment model with a uniform rate of mean reversion misses rich nonlinear patterns in the behavior of profitability. Specifically, we find that mean reversion is faster when profitability is below its mean and when it is further from its mean in either direction. We also show that the mean reversion in profitability produces predictable variation in earnings.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Using Asset Turnover and Profit Margin to Forecast Changes in Profitability",
+   "url": "https://ideas.repec.org/a/spr/reaccs/v6y2001i4d10.1023_a1012430513430.html",
+   "publisher": "Springer",
+   "date": "2001-12-01",
+   "excerpt": "We provide evidence that disaggregating return on assets into asset turnover and profit margin does not provide incremental information for forecasting the change in return on assets one year ahead, but that disaggregating the change in return on assets into the change in asset turnover and the change in profit margin is useful in forecasting the change in return on assets one year ahead.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Earnings and price momentum",
+   "url": "https://dro.deakin.edu.au/articles/journal_contribution/Earnings_and_price_momentum/21028549",
+   "publisher": "Journal of Financial Economics",
+   "date": "2006-06-01",
+   "excerpt": "This paper examines whether earnings momentum and price momentum are related. ... we find that price momentum is captured by the systematic component of earnings momentum. ... returns to the earnings-based zero-investment portfolio are significantly related to future macroeconomic activity.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "Post–earnings-announcement drift",
+   "url": "https://en.wikipedia.org/wiki/Post-earnings-announcement_drift",
+   "publisher": "Wikipedia",
+   "date": "2026-07-25",
+   "excerpt": "the tendency for a stock's cumulative abnormal returns to drift in the direction of an earnings surprise ... PEAD was first documented by Ball and Brown in their seminal 1968 study ... SUE: The difference between actual earnings and expected earnings ... normalized by the standard deviation of earnings ... positive in 41 of the 48 quarters from 1974 to 1985 ... approximately 25-30% of the post-earnings announcement drift occurs during the three-day windows ... generated abnormal returns of approximately 8-9% over a quarter ... tend to drift upwards for at least 60 days following their earnings announcement",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Liquidity and the Post-Earnings-Announcement Drift",
+   "url": "https://ideas.repec.org/a/taf/ufajxx/v65y2009i4p18-32.html",
+   "publisher": "Taylor & Francis / CFA Institute",
+   "date": "2009-07-01",
+   "excerpt": "This study documents that the post-earnings-announcement drift occurs mainly in highly illiquid stocks. A trading strategy that goes long high-earnings-surprise stocks and short low-earnings-surprise stocks provides a monthly value-weighted return of 0.04 percent in the most liquid stocks and 2.43 percent in the most illiquid stocks. The illiquid stocks have high trading costs and high market impact costs. By using a multitude of estimates, the study finds that transaction costs account for 70–100 percent of the paper profits from a long–short strategy designed to exploit the earnings momentum anomaly.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 1084,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 134,
+ "queue_by": "omid",
+ "publish_at": "2027-04-02T08:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "NVDA",
+    "name": "Nvidia",
+    "unit": "USD",
+    "source": "Nvidia · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/NVDA/",
+    "pts": [
+     [
+      "2026-06-24",
+      199.0
+     ],
+     [
+      "2026-06-25",
+      195.74
+     ],
+     [
+      "2026-06-26",
+      192.53
+     ],
+     [
+      "2026-06-29",
+      194.97
+     ],
+     [
+      "2026-06-30",
+      200.09
+     ],
+     [
+      "2026-07-01",
+      197.58
+     ],
+     [
+      "2026-07-02",
+      194.83
+     ],
+     [
+      "2026-07-06",
+      195.55
+     ],
+     [
+      "2026-07-07",
+      196.93
+     ],
+     [
+      "2026-07-08",
+      204.12
+     ],
+     [
+      "2026-07-09",
+      202.78
+     ],
+     [
+      "2026-07-10",
+      210.96
+     ],
+     [
+      "2026-07-13",
+      203.53
+     ],
+     [
+      "2026-07-14",
+      211.8
+     ],
+     [
+      "2026-07-15",
+      212.5
+     ],
+     [
+      "2026-07-16",
+      207.4
+     ],
+     [
+      "2026-07-17",
+      202.81
+     ],
+     [
+      "2026-07-20",
+      203.28
+     ],
+     [
+      "2026-07-21",
+      207.29
+     ],
+     [
+      "2026-07-22",
+      212.06
+     ],
+     [
+      "2026-07-23",
+      208.76
+     ],
+     [
+      "2026-07-24",
+      206.84
+     ],
+     [
+      "2026-07-27",
+      196.51
+     ],
+     [
+      "2026-07-28",
+      197.01
+     ],
+     [
+      "2026-07-29",
+      190.01
+     ],
+     [
+      "2026-07-30",
+      195.04
+     ],
+     [
+      "2026-07-31",
+      200.75
+     ],
+     [
+      "2026-08-03",
+      206.64
+     ],
+     [
+      "2026-08-04",
+      211.94
+     ],
+     [
+      "2026-08-05",
+      219.22
+     ],
+     [
+      "2026-08-06",
+      218.99
+     ],
+     [
+      "2026-08-07",
+      223.96
+     ],
+     [
+      "2026-08-10",
+      217.55
+     ],
+     [
+      "2026-08-11",
+      217.5
+     ],
+     [
+      "2026-08-12",
+      224.09
+     ],
+     [
+      "2026-08-13",
+      225.3
+     ],
+     [
+      "2026-08-14",
+      225.16
+     ],
+     [
+      "2026-08-17",
+      225.01
+     ],
+     [
+      "2026-08-18",
+      219.74
+     ],
+     [
+      "2026-08-19",
+      217.56
+     ],
+     [
+      "2026-08-20",
+      216.85
+     ],
+     [
+      "2026-08-21",
+      214.72
+     ],
+     [
+      "2026-08-24",
+      208.48
+     ],
+     [
+      "2026-08-25",
+      213.05
+     ],
+     [
+      "2026-08-26",
+      209.66
+     ],
+     [
+      "2026-08-27",
+      227.98
+     ],
+     [
+      "2026-08-28",
+      217.55
+     ],
+     [
+      "2026-08-31",
+      220.78
+     ],
+     [
+      "2026-09-01",
+      217.44
+     ],
+     [
+      "2026-09-02",
+      224.41
+     ],
+     [
+      "2026-09-03",
+      228.45
+     ],
+     [
+      "2026-09-04",
+      230.36
+     ],
+     [
+      "2026-09-08",
+      225.73
+     ],
+     [
+      "2026-09-09",
+      223.67
+     ],
+     [
+      "2026-09-10",
+      218.36
+     ],
+     [
+      "2026-09-11",
+      218.29
+     ],
+     [
+      "2026-09-14",
+      210.96
+     ],
+     [
+      "2026-09-15",
+      212.17
+     ],
+     [
+      "2026-09-16",
+      213.9
+     ],
+     [
+      "2026-09-17",
+      219.34
+     ],
+     [
+      "2026-09-18",
+      222.27
+     ],
+     [
+      "2026-09-21",
+      227.38
+     ],
+     [
+      "2026-09-22",
+      228.87
+     ],
+     [
+      "2026-09-23",
+      225.51
+     ],
+     [
+      "2026-09-24",
+      224.58
+     ],
+     [
+      "2026-09-25",
+      225.07
+     ],
+     [
+      "2026-09-28",
+      228.86
+     ],
+     [
+      "2026-09-29",
+      227.21
+     ],
+     [
+      "2026-09-30",
+      228.38
+     ],
+     [
+      "2026-10-01",
+      230.86
+     ],
+     [
+      "2026-10-02",
+      233.95
+     ],
+     [
+      "2026-10-05",
+      238.9
+     ],
+     [
+      "2026-10-06",
+      239.24
+     ],
+     [
+      "2026-10-07",
+      237.47
+     ],
+     [
+      "2026-10-08",
+      230.48
+     ],
+     [
+      "2026-10-09",
+      229.28
+     ],
+     [
+      "2026-10-12",
+      226.32
+     ],
+     [
+      "2026-10-13",
+      228.52
+     ],
+     [
+      "2026-10-14",
+      221.3
+     ],
+     [
+      "2026-10-15",
+      217.23
+     ],
+     [
+      "2026-10-16",
+      214.13
+     ],
+     [
+      "2026-10-19",
+      217.09
+     ],
+     [
+      "2026-10-20",
+      216.47
+     ],
+     [
+      "2026-10-21",
+      221.97
+     ],
+     [
+      "2026-10-22",
+      212.21
+     ],
+     [
+      "2026-10-23",
+      210.96
+     ],
+     [
+      "2026-10-26",
+      216.0
+     ],
+     [
+      "2026-10-27",
+      217.94
+     ],
+     [
+      "2026-10-28",
+      215.38
+     ],
+     [
+      "2026-10-29",
+      213.66
+     ],
+     [
+      "2026-10-30",
+      204.64
+     ],
+     [
+      "2026-11-02",
+      202.06
+     ],
+     [
+      "2026-11-03",
+      206.69
+     ],
+     [
+      "2026-11-04",
+      200.13
+     ],
+     [
+      "2026-11-05",
+      181.6
+     ],
+     [
+      "2026-11-06",
+      186.64
+     ],
+     [
+      "2026-11-09",
+      178.67
+     ],
+     [
+      "2026-11-10",
+      168.89
+     ],
+     [
+      "2026-11-11",
+      173.73
+     ],
+     [
+      "2026-11-12",
+      166.19
+     ],
+     [
+      "2026-11-13",
+      162.85
+     ],
+     [
+      "2026-11-16",
+      156.14
+     ],
+     [
+      "2026-11-17",
+      155.46
+     ],
+     [
+      "2026-11-18",
+      150.96
+     ],
+     [
+      "2026-11-19",
+      145.98
+     ],
+     [
+      "2026-11-20",
+      125.53
+     ],
+     [
+      "2026-11-23",
+      165.05
+     ],
+     [
+      "2026-11-24",
+      155.38
+     ],
+     [
+      "2026-11-25",
+      149.3
+     ],
+     [
+      "2026-11-27",
+      150.49
+     ],
+     [
+      "2026-11-30",
+      152.55
+     ],
+     [
+      "2026-12-01",
+      156.67
+     ],
+     [
+      "2026-12-02",
+      151.72
+     ],
+     [
+      "2026-12-03",
+      150.57
+     ],
+     [
+      "2026-12-04",
+      138.81
+     ],
+     [
+      "2026-12-07",
+      130.87
+     ],
+     [
+      "2026-12-08",
+      129.86
+     ],
+     [
+      "2026-12-09",
+      132.82
+     ],
+     [
+      "2026-12-10",
+      125.57
+     ],
+     [
+      "2026-12-11",
+      127.53
+     ],
+     [
+      "2026-12-14",
+      123.62
+     ],
+     [
+      "2026-12-15",
+      119.22
+     ],
+     [
+      "2026-12-16",
+      123.28
+     ],
+     [
+      "2026-12-17",
+      137.77
+     ],
+     [
+      "2026-12-18",
+      141.22
+     ],
+     [
+      "2026-12-21",
+      141.44
+     ]
+    ]
+   },
+   {
+    "id": "NDX",
+    "name": "Nasdaq 100",
+    "unit": "pts",
+    "source": "Nasdaq 100 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5ENDX/",
+    "pts": [
+     [
+      "2026-06-24",
+      29220.06
+     ],
+     [
+      "2026-06-25",
+      29440.32
+     ],
+     [
+      "2026-06-26",
+      29118.24
+     ],
+     [
+      "2026-06-29",
+      29774.75
+     ],
+     [
+      "2026-06-30",
+      30276.35
+     ],
+     [
+      "2026-07-01",
+      29809.13
+     ],
+     [
+      "2026-07-02",
+      29329.21
+     ],
+     [
+      "2026-07-06",
+      29697.87
+     ],
+     [
+      "2026-07-07",
+      29173.02
+     ],
+     [
+      "2026-07-08",
+      29252.56
+     ],
+     [
+      "2026-07-09",
+      29727.1
+     ],
+     [
+      "2026-07-10",
+      29825.11
+     ],
+     [
+      "2026-07-13",
+      29264.1
+     ],
+     [
+      "2026-07-14",
+      29586.29
+     ],
+     [
+      "2026-07-15",
+      29502.6
+     ],
+     [
+      "2026-07-16",
+      29025.77
+     ],
+     [
+      "2026-07-17",
+      28592.66
+     ],
+     [
+      "2026-07-20",
+      28604.23
+     ],
+     [
+      "2026-07-21",
+      29155.18
+     ],
+     [
+      "2026-07-22",
+      28998.1
+     ],
+     [
+      "2026-07-23",
+      28454.81
+     ],
+     [
+      "2026-07-24",
+      28128.34
+     ],
+     [
+      "2026-07-27",
+      28039.21
+     ],
+     [
+      "2026-07-28",
+      27763.13
+     ],
+     [
+      "2026-07-29",
+      27192.31
+     ],
+     [
+      "2026-07-30",
+      28106.35
+     ],
+     [
+      "2026-07-31",
+      28274.2
+     ],
+     [
+      "2026-08-03",
+      28776.8
+     ],
+     [
+      "2026-08-04",
+      29733.16
+     ],
+     [
+      "2026-08-05",
+      29487.79
+     ],
+     [
+      "2026-08-06",
+      29373.33
+     ],
+     [
+      "2026-08-07",
+      29722.3
+     ],
+     [
+      "2026-08-10",
+      29621.8
+     ],
+     [
+      "2026-08-11",
+      29525.48
+     ],
+     [
+      "2026-08-12",
+      29742.6
+     ],
+     [
+      "2026-08-13",
+      30084.5
+     ],
+     [
+      "2026-08-14",
+      30046.14
+     ],
+     [
+      "2026-08-17",
+      29995.38
+     ],
+     [
+      "2026-08-18",
+      29490.96
+     ],
+     [
+      "2026-08-19",
+      29426.02
+     ],
+     [
+      "2026-08-20",
+      29213.16
+     ],
+     [
+      "2026-08-21",
+      29308.86
+     ],
+     [
+      "2026-08-24",
+      29023.18
+     ],
+     [
+      "2026-08-25",
+      29209.23
+     ],
+     [
+      "2026-08-26",
+      29224.52
+     ],
+     [
+      "2026-08-27",
+      29641.56
+     ],
+     [
+      "2026-08-28",
+      29433.43
+     ],
+     [
+      "2026-08-31",
+      29456.97
+     ],
+     [
+      "2026-09-01",
+      29077.22
+     ],
+     [
+      "2026-09-02",
+      29143.33
+     ],
+     [
+      "2026-09-03",
+      29482.32
+     ],
+     [
+      "2026-09-04",
+      29544.15
+     ],
+     [
+      "2026-09-08",
+      29507.7
+     ],
+     [
+      "2026-09-09",
+      29421.55
+     ],
+     [
+      "2026-09-10",
+      29103.51
+     ],
+     [
+      "2026-09-11",
+      29368.44
+     ],
+     [
+      "2026-09-14",
+      29127.16
+     ],
+     [
+      "2026-09-15",
+      28937.84
+     ],
+     [
+      "2026-09-16",
+      28945.06
+     ],
+     [
+      "2026-09-17",
+      29446.98
+     ],
+     [
+      "2026-09-18",
+      29644.17
+     ],
+     [
+      "2026-09-21",
+      30482.35
+     ],
+     [
+      "2026-09-22",
+      30732.4
+     ],
+     [
+      "2026-09-23",
+      30470.29
+     ],
+     [
+      "2026-09-24",
+      30478.86
+     ],
+     [
+      "2026-09-25",
+      30608.13
+     ],
+     [
+      "2026-09-28",
+      30276.81
+     ],
+     [
+      "2026-09-29",
+      30339.33
+     ],
+     [
+      "2026-09-30",
+      30408.5
+     ],
+     [
+      "2026-10-01",
+      30501.56
+     ],
+     [
+      "2026-10-02",
+      30807.93
+     ],
+     [
+      "2026-10-05",
+      31076.44
+     ],
+     [
+      "2026-10-06",
+      31224.47
+     ],
+     [
+      "2026-10-07",
+      31160.08
+     ],
+     [
+      "2026-10-08",
+      30725.81
+     ],
+     [
+      "2026-10-09",
+      30883.15
+     ],
+     [
+      "2026-10-12",
+      30664.7
+     ],
+     [
+      "2026-10-13",
+      30569.48
+     ],
+     [
+      "2026-10-14",
+      29950.82
+     ],
+     [
+      "2026-10-15",
+      29935.6
+     ],
+     [
+      "2026-10-16",
+      29187.55
+     ],
+     [
+      "2026-10-19",
+      29529.35
+     ],
+     [
+      "2026-10-20",
+      29490.28
+     ],
+     [
+      "2026-10-21",
+      29822.52
+     ],
+     [
+      "2026-10-22",
+      28958.69
+     ],
+     [
+      "2026-10-23",
+      28957.53
+     ],
+     [
+      "2026-10-26",
+      29273.4
+     ],
+     [
+      "2026-10-27",
+      29651.44
+     ],
+     [
+      "2026-10-28",
+      29813.16
+     ],
+     [
+      "2026-10-29",
+      29402.51
+     ],
+     [
+      "2026-10-30",
+      28384.85
+     ],
+     [
+      "2026-11-02",
+      27989.82
+     ],
+     [
+      "2026-11-03",
+      28180.26
+     ],
+     [
+      "2026-11-04",
+      28437.17
+     ],
+     [
+      "2026-11-05",
+      26629.81
+     ],
+     [
+      "2026-11-06",
+      26989.99
+     ],
+     [
+      "2026-11-09",
+      27907.63
+     ],
+     [
+      "2026-11-10",
+      27740.79
+     ],
+     [
+      "2026-11-11",
+      28374.25
+     ],
+     [
+      "2026-11-12",
+      28289.19
+     ],
+     [
+      "2026-11-13",
+      27943.74
+     ],
+     [
+      "2026-11-16",
+      27197.15
+     ],
+     [
+      "2026-11-17",
+      27001.78
+     ],
+     [
+      "2026-11-18",
+      27116.26
+     ],
+     [
+      "2026-11-19",
+      26517.05
+     ],
+     [
+      "2026-11-20",
+      25028.98
+     ],
+     [
+      "2026-11-23",
+      26746.1
+     ],
+     [
+      "2026-11-24",
+      26214.17
+     ],
+     [
+      "2026-11-25",
+      26046.9
+     ],
+     [
+      "2026-11-27",
+      26726.39
+     ],
+     [
+      "2026-11-30",
+      27065.43
+     ],
+     [
+      "2026-12-01",
+      27523.77
+     ],
+     [
+      "2026-12-02",
+      27367.56
+     ],
+     [
+      "2026-12-03",
+      27610.99
+     ],
+     [
+      "2026-12-04",
+      26895.39
+     ],
+     [
+      "2026-12-07",
+      26454.18
+     ],
+     [
+      "2026-12-08",
+      26691.38
+     ],
+     [
+      "2026-12-09",
+      26852.44
+     ],
+     [
+      "2026-12-10",
+      25980.12
+     ],
+     [
+      "2026-12-11",
+      26312.85
+     ],
+     [
+      "2026-12-14",
+      25951.63
+     ],
+     [
+      "2026-12-15",
+      25728.48
+     ],
+     [
+      "2026-12-16",
+      26252.68
+     ],
+     [
+      "2026-12-17",
+      27406.29
+     ],
+     [
+      "2026-12-18",
+      27826.76
+     ],
+     [
+      "2026-12-21",
+      27897.92
+     ]
+    ]
+   }
+  ]
+ }
+}

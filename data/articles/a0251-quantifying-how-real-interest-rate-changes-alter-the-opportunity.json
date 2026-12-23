@@ -1,0 +1,2219 @@
+{
+ "slug": "a0251-quantifying-how-real-interest-rate-changes-alter-the-opportunity",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T13:23:22+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "GOLD",
+  "US10Y",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-22",
+   "close": 3607.3,
+   "chg_1d": -0.79,
+   "chg_1w": -3.5,
+   "chg_1m": 2.61,
+   "chg_1y": -17.78,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     7
+    ],
+    [
+     4,
+     5,
+     8,
+     2,
+     6
+    ],
+    [
+     10,
+     8,
+     3
+    ]
+   ],
+   [
+    [
+     13
+    ],
+    [
+     16
+    ],
+    [
+     15
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     14
+    ],
+    [
+     12,
+     9
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     16
+    ],
+    [
+     11,
+     9
+    ],
+    [
+     10,
+     3
+    ],
+    []
+   ],
+   [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     14,
+     1
+    ],
+    [
+     11,
+     8
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     1,
+     4,
+     2
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    5
+   ],
+   [],
+   [
+    16
+   ],
+   [
+    11,
+    9
+   ],
+   [
+    14
+   ]
+  ],
+  "mistakes": [
+   [
+    15
+   ],
+   [
+    3,
+    10
+   ],
+   [
+    13
+   ],
+   [
+    11
+   ]
+  ],
+  "terms": [
+   [
+    4
+   ],
+   [],
+   [
+    16
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "3607.3 × 2.84 ÷ 100",
+      "result": "102.45",
+      "given": {}
+     },
+     {
+      "expr": "102.45 ÷ 12",
+      "result": "8.54",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2.84 - 1.93",
+      "result": "0.91",
+      "given": {}
+     },
+     {
+      "expr": "3607.3 × 0.91 ÷ 100",
+      "result": "32.83",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2.84 + 2.14",
+      "result": "4.98",
+      "given": {}
+     },
+     {
+      "expr": "4.98 + 0.12",
+      "result": "5.1",
+      "given": {
+       "هزینهٔ انبارداری و بیمه (درصد سالانه، فرضی)": 0.12
+      }
+     },
+     {
+      "expr": "3607.3 × (1 + 5.1 ÷ 100)",
+      "result": "3791.27",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "25 × 42 ÷ 100",
+      "result": "10.5",
+      "given": {
+       "افزایش فرضی بازده دوساله (واحد پایه)": 25
+      }
+     },
+     {
+      "expr": "3607.3 × 10.5 ÷ 100 ÷ 100",
+      "result": "3.79",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.82 × 0.82 × 100",
+      "result": "67.2",
+      "given": {}
+     },
+     {
+      "expr": "2.95 - 1.94",
+      "result": "1.01",
+      "given": {}
+     },
+     {
+      "expr": "28.7 ÷ 1.01",
+      "result": "28.42",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "کمی‌سازی اثر تغییرات نرخ بهره واقعی بر فرصت هزینه نگهداری طلا",
+   "dek": "آموزش کمی‌سازی هزینهٔ فرصت نگه‌داری یک اونس طلا بر حسب بازده واقعی اوراق تورم‌محور آمریکا (TIPS)؛ از تعریف «حمل خالص» تا محاسبهٔ دلاری اثر هر واحد درصد تغییر نرخ واقعی، گام‌به‌گام روی دادهٔ امروز.",
+   "sections": [
+    {
+     "h": "بستر موضوع: بازده واقعی ده‌ساله نزدیک 2.9 درصد و طلای زیر فشار",
+     "t": [
+      "قرارداد آتی طلای کامکس در 22 دسامبر روی 3607.3 دلار بسته شد. در 21 دسامبر طلای نقدی 0.9 درصد افت کرد و به 3625.57 دلار رسید، هم‌زمان با اینکه بازده ده‌سالهٔ خزانه به بالای 5 درصد برگشت و معامله‌گران احتمال 85 درصدی برای افزایش 25 واحد پایه‌ای نرخ فدرال رزرو در ژانویه را قیمت کردند.",
+      "بازده واقعی اوراق ده‌سالهٔ تورم‌محور (DFII10) در 18 دسامبر 2.84 درصد بود؛ این نرخ در 31 دسامبر 2025 برابر 1.93 درصد بود و در 3 دسامبر به 2.95 درصد، بالاترین سطح سال، رسید. در همان روز 18 دسامبر، بازده اسمی 4.98 درصد و تورم سربه‌سر ضمنی 2.14 واحد درصد بود. بازده اسمی ده‌ساله در 21 دسامبر روی 5.02 درصد بسته شد و به نوشتهٔ تیپس‌واچ، بازده واقعی ده‌ساله فقط از 1 نوامبر تا اوایل دسامبر 28 واحد پایه بالا رفته بود.",
+      "در طرف دیگر، تقاضای غیرحساس به نرخ پررنگ است: خرید خالص بانک‌های مرکزی و نهادهای رسمی حدود 321 تن در یک فصل برآورد شده که بزرگ‌ترین حجم فصلی از سه‌ماههٔ چهارم 2024 است. طلا اکنون 28.7 درصد زیر اوج بسته‌شدن 5318.40 دلاری 29 ژانویه است و شاخص دلار در یک سال 7.85 درصد بالا رفته است."
+     ]
+    },
+    {
+     "h": "مفهوم: هزینهٔ فرصت، نرخ واقعی و حمل خالص طلا",
+     "t": [
+      "طلا جریان نقدی ندارد؛ پس هزینهٔ فرصت نگه‌داری آن بازده واقعی بدون ریسکی است که دارنده از دست می‌دهد. نزدیک‌ترین نمایندهٔ بازاری این نرخ، بازده اوراق TIPS هم‌سررسید با افق سرمایه‌گذار است. آنگ، بکارت و وی نشان دادند تغییر نرخ اسمی باید از تغییر نرخ واقعی، تورم مورد انتظار یا صرف ریسک تورم بیاید و منحنی نرخ واقعی غیرشرطی آمریکا تقریباً مسطح و حدود 1.3 درصد بوده است.",
+      "«حمل خالص» (Net Carry) طلا را می‌توان چنین نوشت: بازده واقعی منهای نرخ اجارهٔ طلا (Lease Rate) منهای هزینهٔ انبارداری و بیمه. نرخ اجاره همان درآمدی است که دارندهٔ بزرگ با قرض‌دادن طلا به دست می‌آورد و پژوهش‌ها نشان می‌دهند بازده تسهیلات (Convenience Yield) طلا با نرخ اجاره بهتر از اسپرد تعدیل‌شده با بهره تقریب زده می‌شود.",
+      "یک احتیاط: بازده TIPS عین نرخ واقعی خالص نیست. گورکایناک، ساک و رایت در برآورد منحنی TIPS کوشیدند صرف نقدشوندگی این اوراق را جدا و انتظارات تورمی زیربنایی را استخراج کنند؛ بنابراین در تحلیل حساس، بخشی از تغییر بازده TIPS ممکن است تغییر نقدشوندگی باشد نه تغییر هزینهٔ واقعی پول."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: همبستگی قوی، اما ناپایدار",
+     "t": [
+      "ارب و هاروی با داده‌های پایان ماه از آغاز معاملات TIPS در 1997 همبستگی بازده واقعی ده‌سالهٔ TIPS و قیمت واقعی طلا را منفی 0.82 به دست آوردند؛ اما در نمونهٔ بلندتر بریتانیا این همبستگی به منفی 0.31 رسید و فقط 9 درصد از تغییرات قیمت واقعی طلا را توضیح داد. آن‌ها همچنین هشدار دادند قیمت واقعی بالای طلا در گذشته با بازده پایین بعدی همراه بوده است.",
+      "هنسون و استاین نشان دادند در روزهای اعلام تصمیم فدرال رزرو، افزایش 100 واحد پایه‌ای بازده اسمی دوساله با افزایش 42 واحد پایه‌ای نرخ واقعی پیشین ده‌ساله همراه است؛ یعنی سیاست پولی کانال مستقیمی به نرخ واقعی بلندمدت و در نتیجه به هزینهٔ فرصت طلا دارد.",
+      "بائور و لوسی نشان دادند طلا به‌طور میانگین پوشش ریسک سهام و در شرایط حدی پناهگاه امن است، اما این خاصیت کوتاه‌عمر است. گزارش کیتکو از ساکسوبانک نیز یادآوری می‌کند که در 2022 و 2023 قیمت طلا از بازده واقعی جدا شد و در 2026 حتی جریان صندوق‌های طلا هم این جدایی را نشان داد که عمدتاً به نگرانی‌های مالی دولت‌ها نسبت داده شد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: از نرخ واقعی تا دلارِ هزینه به ازای هر اونس",
+     "t": [
+      "سررسید مرجع را با افق نگه‌داری هم‌خوان کنید: برای افق کوتاه بازده واقعی پنج‌ساله و برای افق بلند ده‌ساله؛ در 18 دسامبر این دو 2.69 و 2.84 درصد بودند.",
+      "هزینهٔ فرصت دلاری را حساب کنید: قیمت طلا ضربدر بازده واقعی؛ سپس نرخ اجاره را کم و هزینهٔ انبارداری را اضافه کنید تا حمل خالص به دست آید.",
+      "حساسیت را با رگرسیون غلتان بسنجید: بازده ماهانهٔ واقعی طلا را روی تغییر بازده واقعی برآورد و ضریب را در پنجره‌های جداگانه مقایسه کنید، چون رابطه در دوره‌هایی مانند 2022 و 2023 شکسته است.",
+      "متغیرهای کنترلی را کنار بگذارید نه: تقاضای بانک‌های مرکزی و شاخص دلار، بخشی از حرکت طلا را مستقل از نرخ واقعی توضیح می‌دهند.",
+      "«در جهانی که پول با یک کلیک ساخته می‌شود، کمیابی به بزرگ‌ترین روایت اقتصادی بدل می‌شود.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: قیمت دلاری هر واحد درصد نرخ واقعی",
+     "t": [
+      "گام 1، هزینهٔ فرصت سالانه: با قیمت 3607.3 دلار و بازده واقعی 2.84 درصد، نگه‌داری یک اونس سالانه 102.45 دلار درآمد واقعی از دست رفته دارد؛ یعنی 8.54 دلار در ماه.",
+      "گام 2، اثر افزایش نرخ واقعی در سال 2026: بازده واقعی از 1.93 به 2.84 درصد رسیده، یعنی 0.91 واحد درصد؛ این افزایش به‌تنهایی هزینهٔ فرصت سالانهٔ هر اونس را 32.83 دلار بالا برده است.",
+      "گام 3، بازده سربه‌سر اسمی: برای اینکه نگه‌داری طلا هم‌تراز اوراق اسمی شود، باید حدود 2.84 درصد نرخ واقعی به‌اضافهٔ 2.14 درصد تورم سربه‌سر، یعنی 4.98 درصد، رشد کند. با هزینهٔ انبارداری و بیمهٔ فرضی 0.12 درصد، آستانه 5.1 درصد و قیمت معادل یک سال بعد 3791.27 دلار است.",
+      "گام 4، حساسیت به تصمیم فدرال رزرو: اگر در روز تصمیم بازده دوساله 25 واحد پایه بالا رود (فرضی)، با ضریب هنسون و استاین نرخ واقعی پیشین ده‌ساله حدود 10.5 واحد پایه افزایش می‌یابد و هزینهٔ فرصت سالانهٔ هر اونس 3.79 دلار بیشتر می‌شود.",
+      "گام 5، قدرت توضیحی: مجذور همبستگی منفی 0.82 برابر 67.2 درصد است؛ یعنی در نمونهٔ آمریکا از 1997 حدود دوسوم تغییرات قیمت واقعی طلا با بازده واقعی هم‌حرکت بوده، در برابر 9 درصد در نمونهٔ بلند بریتانیا. یک نسبت ساده‌انگارانه نیز نشان می‌دهد طلا از اوج 29 ژانویه 28.7 درصد افت کرده، در حالی که بازده واقعی از 1.94 به 2.95 درصد، یعنی 1.01 واحد درصد، رسیده است؛ معادل 28.42 درصد افت به ازای هر واحد درصد. بخشی از این عدد به دلار قوی و عوامل دیگر مربوط است و نباید آن را ضریب علّی خواند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "ناپایداری رابطه: همبستگی منفی 0.82 به نمونهٔ پس از 1997 تعلق دارد و در نمونهٔ بلند بریتانیا تا منفی 0.31 ضعیف می‌شود؛ استفادهٔ مکانیکی از یک ضریب ثابت، ریسک مدل است.",
+      "جداشدن طلا از نرخ واقعی: در دوره‌هایی که خرید بانک‌های مرکزی یا نگرانی مالی غالب است، طلا ممکن است با وجود بازده واقعی بالا افت نکند؛ تقاضای رسمی فعلی چنین ریسکی را برای مدل‌های تک‌عاملی بالا می‌برد.",
+      "عدم تطابق داده‌ها: قیمت طلا، بازده اسمی و بازده واقعی در این مثال از روزهای متفاوت (18 تا 22 دسامبر) آمده‌اند و هزینهٔ انبارداری و تغییر بازده دوساله فرضی‌اند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "سررسید TIPS را با افق نگه‌داری هم‌خوان کرده‌اید.",
+    "هزینهٔ فرصت را به دلار به ازای هر اونس تبدیل کرده‌اید، نه فقط درصد.",
+    "نرخ اجاره و هزینهٔ انبارداری را در حمل خالص وارد کرده‌اید.",
+    "ضریب حساسیت را در پنجره‌های غلتان و دوره‌های جداشدن آزموده‌اید.",
+    "روزهای تصمیم فدرال رزرو را جداگانه بررسی کرده‌اید."
+   ],
+   "mistakes": [
+    "یکی دانستن بازده TIPS با نرخ واقعی خالص و نادیده گرفتن صرف نقدشوندگی.",
+    "نسبت دادن کل افت طلا به نرخ واقعی و فراموش کردن دلار و تقاضای رسمی.",
+    "استفاده از بازده اسمی به جای بازده واقعی برای هزینهٔ فرصت.",
+    "فرض ثابت بودن همبستگی منفی طلا و نرخ واقعی."
+   ],
+   "terms": [
+    [
+     "Real Yield",
+     "بازده واقعی؛ بازده اوراق تورم‌محور که پس از جبران تورم به دارنده می‌رسد."
+    ],
+    [
+     "Opportunity Cost of Gold",
+     "هزینهٔ فرصت طلا؛ درآمد واقعی بدون ریسکی که با نگه‌داری طلای بی‌بهره از دست می‌رود."
+    ],
+    [
+     "Lease Rate",
+     "نرخ اجارهٔ طلا؛ نرخی که دارندهٔ طلا با قرض‌دادن فلز دریافت می‌کند و تقریبی از بازده تسهیلات آن است."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3607.3 on 2026-12-22; change over 1 day: -0.79%; change over 1 week: -3.5%; change over 1 month: 2.61%; change over 1 year: -17.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "web",
+   "title": "Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity, Inflation-Indexed (DFII10)",
+   "url": "https://fred.stlouisfed.org/series/DFII10",
+   "publisher": "Federal Reserve Bank of St. Louis (FRED)",
+   "date": "2026-12-18",
+   "excerpt": "DFII10, 10-year inflation-indexed Treasury yield: 2026-12-18: 2.84 Percent, Not Seasonally Adjusted, Daily",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "TIPS Yields, Dec 2026: 10-Year 2.84%, 5-Year 2.69%, 30-Year 3.22%",
+   "url": "https://www.crowdfundedwealth.com/articles/tips-yields-december-2026-real-yield-curve-5-10-30-year-auctions",
+   "publisher": "Crowdfunded Wealth",
+   "date": "2026-12-20",
+   "excerpt": "On December 18, 2026, the U.S. Treasury's par real yield was 2.69% at 5 years, 2.84% at 10 years and 3.22% at 30 years ... The 10-year real yield was 1.93% on December 31, 2025. ... The 10-year real yield was 2.84% on December 18, 2026, 2.95% on December 3 and 2.60% on October 30. ... On December 18, 2026: 4.98% minus 2.84% is 2.14 points for ten years (our arithmetic).",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Real yields continue a relentless climb higher",
+   "url": "https://tipswatch.com/2026/12/06/real-yields-continue-a-relentless-climb-higher/",
+   "publisher": "Tipswatch",
+   "date": "2026-12-07",
+   "excerpt": "The 10-year real yield, for example, has increased 28 basis points since November 1. ... currently at 2.90% for a 10-year TIPS, versus 5.01% nominal for a 10-year T-note. The inflation-breakeven rate, which equates to inflation expectations, is 2.11%.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Gold slips to near three-week low as rate-hike bets lift yields",
+   "url": "https://www.khaleejtimes.com/business/gold-slips-to-near-three-week-low-as-rate-hike-bets-lift-yields",
+   "publisher": "Khaleej Times",
+   "date": "2026-12-21",
+   "excerpt": "Monday, 21 December 2026. Spot gold fell 0.9% to $3,625.57 per ounce by 1648 GMT ... spot silver fell 1.8% to $42.13 ... The benchmark 10-year US Treasury yield rose to a near two-week high above 5% ... Traders see an 85% chance of a 25-basis-point US rate hike in January",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "web",
+   "title": "Gold and real yields (insight, 2026.12.07)",
+   "url": "https://stockhub.kr/en/insights/gold-realyield-20261207",
+   "publisher": "StockHub",
+   "date": "2026-12-07",
+   "excerpt": "COMEX gold futures (GC=F) closed at $3,793.30 per ounce on December 6. That sits 28.7% below the January 29 closing peak of $5,318.40. ... Still, US Treasury 10-year real yields returned to a 2026 high of 2.95% on Dec 3. Real yields sit 1.01 percentage points above January 2 levels (1.94%). ... If 10-year real yields hold above 3.00% post-FOMC/CPI, review the thesis.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "ETF flows show gold price decoupled from real yields as fiscal concerns now drive investor demand – Saxo Bank's Hansen",
+   "url": "https://www.kitco.com/news/article/2026-09-22/etf-flows-show-gold-price-decoupled-real-yields-fiscal-concerns-now-drive",
+   "publisher": "Kitco News",
+   "date": "2026-09-22",
+   "excerpt": "The 10-year real yield reached its highest level in more than 20 years on Friday at 2.63% ... In 2022-23, the gold price decoupled from real yields, while ETF holdings did not. Today, it is not just the gold price that has decoupled from real yields ... attributed mainly to fiscal concerns.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "news",
+   "title": "All that glitters: BOK, other central banks ramp up gold purchases despite price slump",
+   "url": "https://www.koreajoongangdaily.com/business/all-that-glitters-bok-other-central-banks-ramp-up-gold-purchases-despite-price-slumpnbsp/13025962",
+   "publisher": "Korea JoongAng Daily",
+   "date": "2026-12-16",
+   "excerpt": "Central banks around the world are aggressively buying gold even as international gold prices have fallen nearly 35 percent ... The BOK purchased 350 kilograms (772 pounds) of domestically produced gold through the Korea Exchange's gold market ... the central bank's gold holdings increased from 104.4 metric tons to 104.75 metric tons ... Net gold purchases by central banks and other official institutions totaled an estimated 321 metric tons ... It marked the largest quarterly purchase volume since the fourth quarter of 2024. ... Western countries, including the United States and European nations, froze approximately $300 billion ... Over the course of last year and this year, France sold 129 metric tons of gold stored in New York ... The Netherlands this year relocated 86 metric tons of gold previously stored in the United States and Canada to London.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The Golden Dilemma",
+   "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P113_The_golden_dilemma.pdf",
+   "publisher": "CFA Institute",
+   "date": "2013-07-01",
+   "excerpt": "Month-end observations since the inception of TIPS trading in 1997 are used. … The correlation between 10-year TIPS real yields and the real price of gold is –0.82. … A longer data sample from the United Kingdom shows that the correlation between real yields and the real price of gold falls to –0.31 … explained 9% of the variation in the U.K. real price of gold. … Investors face the following dilemma: The real price of gold is historically very high and may revert to the mean",
+   "authors": "Claude B. Erb, Campbell R. Harvey",
+   "venue": "Financial Analysts Journal, vol. 69, no. 4",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Is Gold a Hedge or a Safe Haven? An Analysis of Stocks, Bonds and Gold",
+   "url": "https://doi.org/10.1111/j.1540-6288.2010.00244.x",
+   "publisher": "Wiley",
+   "date": "2010-05-01",
+   "excerpt": "constant and time-varying relationships between gold returns and stock and bond returns ... gold is a hedge against stocks on average and a safe haven in extreme stock market conditions ... the safe haven property is short-lived.",
+   "authors": "Dirk G. Baur, Brian M. Lucey",
+   "venue": "The Financial Review, vol. 45, no. 2",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "The Term Structure of Real Rates and Expected Inflation",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:63:y:2008:i:2:p:797-849",
+   "publisher": "Wiley / American Finance Association",
+   "date": "2008-04-01",
+   "excerpt": "Changes in nominal interest rates must be due to either movements in real interest rates, expected inflation, or the inflation risk premium. We develop a term structure model with regime switches, time-varying prices of risk, and inflation to identify these components of the nominal yield curve. We find that the unconditional real rate curve in the United States is fairly flat around 1.3%. In one real rate regime, the real term structure is steeply downward sloping. An inflation risk premium that increases with maturity fully accounts for the generally upward sloping nominal term structure.",
+   "authors": "Andrew Ang, Geert Bekaert, Min Wei",
+   "venue": "Journal of Finance, vol. 63, no. 2",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Monetary policy and long-term real rates",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:115:y:2015:i:3:p:429-448",
+   "publisher": "Journal of Financial Economics",
+   "date": "2015-03-01",
+   "excerpt": "A 100 basis-point increase in the 2-year nominal yield on an FOMC announcement day is associated with a 42 basis-point increase in the 10-year forward real rate.",
+   "authors": "Samuel G. Hanson, Jeremy C. Stein",
+   "venue": "Journal of Financial Economics, vol. 115, no. 3",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "The TIPS Yield Curve and Inflation Compensation",
+   "url": "https://econpapers.repec.org/RePEc:aea:aejmac:v:2:y:2010:i:1:p:70-92",
+   "publisher": "American Economic Association (EconPapers listing)",
+   "date": "2010-01-01",
+   "excerpt": "For over ten years, the Treasury has issued index-linked debt. ... We attempt to estimate the TIPS liquidity premium and to extract underlying inflation expectations.",
+   "authors": "Refet S. Gürkaynak, Brian Sack, Jonathan H. Wright",
+   "venue": "American Economic Journal: Macroeconomics, vol. 2, no. 1",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "On the lease rate, convenience yield and speculative effects in the gold futures market",
+   "url": "https://inderscience.com/offers.php?id=58766",
+   "publisher": "Inderscience",
+   "date": "2014-10-21",
+   "excerpt": "we conclude that the convenience yield of gold is better approximated by the lease rate than the interest adjusted spread ... lease rates are negatively related to inventories",
+   "authors": null,
+   "venue": "International Journal of Monetary Economics and Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 16
+  }
+ ],
+ "words": 1244,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 251,
+ "queue_by": "omid",
+ "publish_at": "2027-04-18T08:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "GOLD",
+    "name": "Gold (ounce)",
+    "unit": "USD/oz",
+    "source": "COMEX gold futures · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/GC%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      4047.6
+     ],
+     [
+      "2026-06-25",
+      4096.3
+     ],
+     [
+      "2026-06-28",
+      4038.9
+     ],
+     [
+      "2026-06-29",
+      4038.5
+     ],
+     [
+      "2026-06-30",
+      4082.4
+     ],
+     [
+      "2026-07-01",
+      4125.7
+     ],
+     [
+      "2026-07-05",
+      4167.5
+     ],
+     [
+      "2026-07-06",
+      4157.4
+     ],
+     [
+      "2026-07-07",
+      4082.4
+     ],
+     [
+      "2026-07-08",
+      4140.8
+     ],
+     [
+      "2026-07-09",
+      4113.7
+     ],
+     [
+      "2026-07-12",
+      4005.7
+     ],
+     [
+      "2026-07-13",
+      4069.7
+     ],
+     [
+      "2026-07-14",
+      4051.8
+     ],
+     [
+      "2026-07-15",
+      3992.1
+     ],
+     [
+      "2026-07-16",
+      4018.8
+     ],
+     [
+      "2026-07-19",
+      4015.9
+     ],
+     [
+      "2026-07-20",
+      4076.4
+     ],
+     [
+      "2026-07-21",
+      4151.9
+     ],
+     [
+      "2026-07-22",
+      4050.2
+     ],
+     [
+      "2026-07-23",
+      4070.8
+     ],
+     [
+      "2026-07-26",
+      4077.0
+     ],
+     [
+      "2026-07-27",
+      4038.7
+     ],
+     [
+      "2026-07-28",
+      4036.3
+     ],
+     [
+      "2026-07-29",
+      4100.1
+     ],
+     [
+      "2026-07-30",
+      4107.0
+     ],
+     [
+      "2026-08-02",
+      4090.5
+     ],
+     [
+      "2026-08-03",
+      4152.6
+     ],
+     [
+      "2026-08-04",
+      4305.2
+     ],
+     [
+      "2026-08-05",
+      4299.6
+     ],
+     [
+      "2026-08-06",
+      4399.7
+     ],
+     [
+      "2026-08-09",
+      4419.7
+     ],
+     [
+      "2026-08-10",
+      4441.1
+     ],
+     [
+      "2026-08-11",
+      4467.5
+     ],
+     [
+      "2026-08-12",
+      4420.4
+     ],
+     [
+      "2026-08-13",
+      4437.3
+     ],
+     [
+      "2026-08-16",
+      4473.7
+     ],
+     [
+      "2026-08-17",
+      4420.6
+     ],
+     [
+      "2026-08-18",
+      4545.3
+     ],
+     [
+      "2026-08-19",
+      4571.4
+     ],
+     [
+      "2026-08-20",
+      4680.6
+     ],
+     [
+      "2026-08-23",
+      4697.8
+     ],
+     [
+      "2026-08-24",
+      4694.5
+     ],
+     [
+      "2026-08-25",
+      4653.3
+     ],
+     [
+      "2026-08-26",
+      4664.0
+     ],
+     [
+      "2026-08-27",
+      4529.9
+     ],
+     [
+      "2026-08-30",
+      4481.5
+     ],
+     [
+      "2026-08-31",
+      4396.4
+     ],
+     [
+      "2026-09-01",
+      4414.6
+     ],
+     [
+      "2026-09-02",
+      4539.9
+     ],
+     [
+      "2026-09-03",
+      4476.6
+     ],
+     [
+      "2026-09-07",
+      4439.0
+     ],
+     [
+      "2026-09-08",
+      4460.7
+     ],
+     [
+      "2026-09-09",
+      4407.3
+     ],
+     [
+      "2026-09-10",
+      4408.9
+     ],
+     [
+      "2026-09-13",
+      4351.9
+     ],
+     [
+      "2026-09-14",
+      4332.8
+     ],
+     [
+      "2026-09-15",
+      4387.5
+     ],
+     [
+      "2026-09-16",
+      4399.7
+     ],
+     [
+      "2026-09-17",
+      4424.9
+     ],
+     [
+      "2026-09-20",
+      4383.9
+     ],
+     [
+      "2026-09-21",
+      4376.4
+     ],
+     [
+      "2026-09-22",
+      4318.4
+     ],
+     [
+      "2026-09-23",
+      4298.0
+     ],
+     [
+      "2026-09-24",
+      4321.2
+     ],
+     [
+      "2026-09-27",
+      4168.4
+     ],
+     [
+      "2026-09-28",
+      4179.7
+     ],
+     [
+      "2026-09-29",
+      4186.7
+     ],
+     [
+      "2026-09-30",
+      4202.3
+     ],
+     [
+      "2026-10-01",
+      4162.3
+     ],
+     [
+      "2026-10-04",
+      4156.8
+     ],
+     [
+      "2026-10-05",
+      4187.1
+     ],
+     [
+      "2026-10-06",
+      4140.7
+     ],
+     [
+      "2026-10-07",
+      4157.0
+     ],
+     [
+      "2026-10-08",
+      4216.3
+     ],
+     [
+      "2026-10-11",
+      4190.6
+     ],
+     [
+      "2026-10-12",
+      4177.3
+     ],
+     [
+      "2026-10-13",
+      4107.9
+     ],
+     [
+      "2026-10-14",
+      4170.1
+     ],
+     [
+      "2026-10-15",
+      4181.1
+     ],
+     [
+      "2026-10-18",
+      4160.1
+     ],
+     [
+      "2026-10-19",
+      4142.6
+     ],
+     [
+      "2026-10-20",
+      4150.0
+     ],
+     [
+      "2026-10-21",
+      4060.4
+     ],
+     [
+      "2026-10-22",
+      4007.9
+     ],
+     [
+      "2026-10-25",
+      4038.4
+     ],
+     [
+      "2026-10-26",
+      4074.6
+     ],
+     [
+      "2026-10-27",
+      4051.6
+     ],
+     [
+      "2026-10-28",
+      4031.4
+     ],
+     [
+      "2026-10-29",
+      3898.9
+     ],
+     [
+      "2026-11-02",
+      3969.6
+     ],
+     [
+      "2026-11-03",
+      3940.4
+     ],
+     [
+      "2026-11-04",
+      4073.0
+     ],
+     [
+      "2026-11-05",
+      4113.5
+     ],
+     [
+      "2026-11-06",
+      4074.9
+     ],
+     [
+      "2026-11-09",
+      4114.5
+     ],
+     [
+      "2026-11-10",
+      4030.2
+     ],
+     [
+      "2026-11-11",
+      4000.5
+     ],
+     [
+      "2026-11-12",
+      3885.3
+     ],
+     [
+      "2026-11-13",
+      3886.3
+     ],
+     [
+      "2026-11-16",
+      3853.0
+     ],
+     [
+      "2026-11-17",
+      3864.2
+     ],
+     [
+      "2026-11-18",
+      3741.9
+     ],
+     [
+      "2026-11-19",
+      3685.5
+     ],
+     [
+      "2026-11-20",
+      3515.4
+     ],
+     [
+      "2026-11-23",
+      3651.4
+     ],
+     [
+      "2026-11-24",
+      3561.9
+     ],
+     [
+      "2026-11-25",
+      3535.8
+     ],
+     [
+      "2026-11-27",
+      3639.6
+     ],
+     [
+      "2026-11-30",
+      3665.8
+     ],
+     [
+      "2026-12-01",
+      3627.7
+     ],
+     [
+      "2026-12-02",
+      3679.5
+     ],
+     [
+      "2026-12-03",
+      3770.9
+     ],
+     [
+      "2026-12-04",
+      3783.3
+     ],
+     [
+      "2026-12-07",
+      3784.8
+     ],
+     [
+      "2026-12-08",
+      3797.1
+     ],
+     [
+      "2026-12-09",
+      3801.8
+     ],
+     [
+      "2026-12-10",
+      3745.8
+     ],
+     [
+      "2026-12-11",
+      3743.7
+     ],
+     [
+      "2026-12-14",
+      3689.6
+     ],
+     [
+      "2026-12-15",
+      3738.1
+     ],
+     [
+      "2026-12-16",
+      3638.8
+     ],
+     [
+      "2026-12-17",
+      3734.6
+     ],
+     [
+      "2026-12-18",
+      3677.9
+     ],
+     [
+      "2026-12-21",
+      3635.9
+     ],
+     [
+      "2026-12-22",
+      3607.3
+     ]
+    ]
+   },
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}

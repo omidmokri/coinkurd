@@ -1,0 +1,1546 @@
+{
+ "slug": "a0816-labour-productivity-and-unit-labour-costs-implications-for-profi",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T13:25:43+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     7,
+     6,
+     2,
+     1
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10,
+     7
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   [
+    [
+     3,
+     4
+    ],
+    [
+     3
+    ],
+    [
+     5
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     8
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [],
+   [
+    8
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "-2.0 + 4.9",
+      "result": "2.9",
+      "given": {}
+     },
+     {
+      "expr": "3.4 - 2.4",
+      "result": "1.0",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100 - 60",
+      "result": "40",
+      "given": {
+       "قیمت فرضی": 100,
+       "هزینهٔ واحد کار فرضی": 60
+      }
+     },
+     {
+      "expr": "60 × (1 - 2.0 ÷ 100)",
+      "result": "58.8",
+      "given": {
+       "هزینهٔ واحد کار فرضی": 60
+      }
+     },
+     {
+      "expr": "100 - 58.8",
+      "result": "41.2",
+      "given": {
+       "قیمت فرضی": 100
+      }
+     },
+     {
+      "expr": "(41.2 - 40) ÷ 40 × 100",
+      "result": "3",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "14.9 - 12.6",
+      "result": "2.3",
+      "given": {}
+     },
+     {
+      "expr": "14.9 - 13.3",
+      "result": "1.6",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100 ÷ 16.9",
+      "result": "5.92",
+      "given": {}
+     },
+     {
+      "expr": "5.92 - 5.02",
+      "result": "0.90",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "بهره‌وری نیروی کار و هزینه واحد کار: پیامد برای حاشیه سود و تورم",
+   "dek": "آموزش کمی‌سازی رابطهٔ بهره‌وری، دستمزد و هزینهٔ واحد کار: بیاموزید که چرا جهش 4.9 درصدی بهره‌وری آمریکا در فصل سوم 2026 هم‌زمان حاشیهٔ سود را بالا نگه می‌دارد و فشار دستمزدی بر تورم را کم می‌کند، و این عددها را چگونه به ارزش‌گذاری بازار سهام وصل کنید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: بهره‌وری 4.9 درصدی در یک «رشد بدون اشتغال»",
+     "t": [
+      "ادارهٔ آمار کار آمریکا (BLS) در 8 دسامبر 2026 برآورد بازبینی‌شدهٔ فصل سوم را منتشر کرد: بهره‌وری نیروی کار در بخش تجاری غیرکشاورزی با نرخ سالانه 4.9 درصد رشد کرد، چون تولید 4.9 درصد بالا رفت و ساعات کار تغییری نکرد. هزینهٔ واحد کار (Unit Labor Cost) در همین فصل 2.0 درصد کاهش یافت و بهره‌وری نسبت به فصل مشابه سال قبل 2.4 درصد بیشتر بود.",
+      "این تصویر با بازار کار هم‌خوان است. Fortune در 19 دسامبر نوشت اقتصاد آمریکا در «رشد بدون اشتغال» گرفتار است؛ نرخ بیکاری با کوچک‌شدن نیروی کار از 4.1 به 4% رسید. در همین حال تورم هستهٔ PCE در اکتبر 3.3 درصد بود و فدرال رزرو نرخ را به 4.00 تا 4.25 درصد رساند. بازده 10 سالهٔ خزانه روز 21 دسامبر 5.02 درصد و S&P 500 در 7349.16 واحد بسته شد."
+     ]
+    },
+    {
+     "h": "مفهوم: اتحاد هزینهٔ واحد کار",
+     "t": [
+      "هزینهٔ واحد کار برابر است با جبران خدمات ساعتی تقسیم بر بهره‌وری، یعنی هزینهٔ نیروی کار برای تولید یک واحد ستانده. در نرخ رشد، این اتحاد تقریباً به این شکل درمی‌آید: رشد هزینهٔ واحد کار ≈ رشد دستمزد ساعتی منهای رشد بهره‌وری. پس دستمزد بالاتر تا وقتی بهره‌وری هم‌پای آن رشد کند، فشار هزینه‌ای ایجاد نمی‌کند.",
+      "از سوی دیگر، قیمت محصول را می‌توان حاصل‌ضرب هزینهٔ واحد کار در یک «حاشیهٔ افزوده» (markup) دانست. اگر هزینهٔ واحد کار کاهش یابد و بنگاه قیمت را ثابت نگه دارد، حاشیه بزرگ می‌شود؛ اگر رقابت قیمت را پایین بیاورد، کاهش هزینه به تورم کمتر منتقل می‌شود. بنابراین یک عدد واحد، هم برای سهام و هم برای سیاست پولی خبر دارد."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: انتقال هزینهٔ کار به قیمت ضعیف شده است",
+     "t": [
+      "Peneva و Rudd (2017) با یک مدل VAR با پارامترهای متغیر در زمان نشان دادند در سال‌های اخیر شواهد اندکی وجود دارد که حرکت‌های مستقل هزینهٔ کار اثر مادی بر تورم قیمت‌ها گذاشته باشند. یعنی زنجیرهٔ «دستمزد ← قیمت» در آمریکا ضعیف‌تر از تصور رایج است.",
+      "Bernanke و Blanchard (2025) در تحلیل تورم دوران همه‌گیری دریافتند بیشتر جهش تورم از شوک‌های قیمتی، به شرط دستمزد معین، آمده است و نه از داغ شدن بازار کار؛ اما بازار کار تنگ اثر ماندگارتری بر رشد دستمزد و تورم دارد. پیام این دو مطالعه برای امروز این است که کاهش هزینهٔ واحد کار ضدتورمی است، ولی سرعت انتقالش به قیمت مصرف‌کننده محدود است.",
+      "عرضهٔ نیروی کار هم مهم است. Furlanetto و Robstad (2019) با دادهٔ نروژ نشان دادند شوک مهاجرت بیکاری را کاهش می‌دهد، اثر کوچک مثبتی بر قیمت‌ها دارد و به‌دلیل افت شدت سرمایه، بهره‌وری را پایین می‌آورد. اکنون که برآوردها از مهاجرت خالص منفی سالانه 200,000 نفر در آمریکا خبر می‌دهند، می‌توان انتظار داشت ترکیب سرمایه به ازای هر کارگر تغییر کند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: از گزارش BLS تا حاشیهٔ سود و بازده",
+     "t": [
+      "گام 1: رشد بهره‌وری را به دو جزء تولید و ساعات تفکیک کنید. رشد ناشی از ثابت ماندن ساعات با رشد ناشی از افزایش تولید، پیام متفاوتی برای اشتغال دارد.",
+      "گام 2: رشد دستمزد ساعتی ضمنی را از اتحاد هزینهٔ واحد کار بازسازی کنید و با شاخص هزینهٔ اشتغال (ECI) مقایسه کنید. ECI در سپتامبر رشد سالانه 3.4 درصدی جبران خدمات را نشان داد.",
+      "گام 3: حاشیهٔ سود گزارش‌شده را کنار هزینهٔ واحد کار بگذارید. FactSet حاشیهٔ سود خالص برآوردی S&P 500 در فصل چهارم 2026 را 14.9 درصد اعلام کرده که از میانگین پنج‌ساله 12.6 درصد بالاتر است.",
+      "گام 4: بازده سود سهام (معکوس P/E) را با بازده اوراق 10 ساله مقایسه کنید تا ببینید بازار چه اندازه از این حاشیهٔ بالا را قیمت‌گذاری کرده است."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: دستمزد ضمنی، حاشیهٔ فرضی و صرف سهام",
+     "t": [
+      "دستمزد ضمنی: با رشد بهره‌وری 4.9 درصد و تغییر هزینهٔ واحد کار -2.0 درصد، رشد سالانهٔ جبران خدمات ساعتی تقریباً 2.9 درصد است. در مقیاس سالانه نیز رشد 3.4 درصدی ECI منهای رشد 2.4 درصدی بهره‌وری، رشد تقریبی 1.0 درصدی هزینهٔ واحد کار را نشان می‌دهد؛ این فقط تقریب است چون پوشش دو آمار یکی نیست.",
+      "حاشیهٔ فرضی: بنگاهی فرضی را در نظر بگیرید که با قیمت 100 واحد می‌فروشد و هزینهٔ واحد کارش 60 واحد است. با کاهش 2.0 درصدی هزینهٔ واحد کار و قیمت ثابت، این هزینه به 58.8 می‌رسد و حاشیهٔ پس از هزینهٔ کار از 40 به 41.2 واحد، یعنی 3 درصد، بالا می‌رود.",
+      "حاشیهٔ واقعی بازار: حاشیهٔ خالص 14.9 درصدی فصل چهارم 2.3 واحد درصد بالاتر از میانگین پنج‌ساله و 1.6 واحد بالاتر از رقم سال قبل (13.3 درصد) است.",
+      "قیمت‌گذاری بازار: P/E پیش‌نگر 16.9 یعنی بازده سود حدود 5.92 درصد. در برابر بازده 5.02 درصدی اوراق 10 ساله، صرف بازده سود تنها حدود 0.90 واحد درصد است؛ بخش بزرگی از جذابیت حاشیهٔ بالا از قبل در مقایسه با اوراق جذب شده است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "آمار بهره‌وری فصلی پرنوسان و مشمول بازبینی است؛ همین گزارش برآورد بازبینی‌شده است. یک فصل 4.9 درصدی را نباید روند بلندمدت فرض کرد، به‌ویژه وقتی رشد سالانه 2.4 درصد است.",
+      "طبق Peneva و Rudd، حتی کاهش هزینهٔ واحد کار لزوماً سریع به تورم پایین‌تر منتقل نمی‌شود؛ بنابراین نتیجه‌گیری مستقیم دربارهٔ مسیر نرخ بهره از یک گزارش هزینهٔ کار خطاست.",
+      "حاشیهٔ بالا هم به بهره‌وری بستگی دارد و هم به قدرت قیمت‌گذاری؛ اگر رقابت یا کاهش تقاضا قیمت‌ها را پایین بیاورد، مزیت هزینه‌ای به سود تبدیل نمی‌شود. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "رشد بهره‌وری را به تولید و ساعات کار تفکیک کنید.",
+    "رشد دستمزد ضمنی را از اتحاد هزینهٔ واحد کار حساب و با ECI مقایسه کنید.",
+    "بین ارقام فصلیِ سالانه‌شده و ارقام سال‌به‌سال تمایز بگذارید.",
+    "حاشیهٔ سود گزارش‌شده را کنار مسیر هزینهٔ واحد کار بخوانید.",
+    "بازده سود سهام را با بازده اوراق 10 ساله مقایسه کنید."
+   ],
+   "mistakes": [
+    "برابر دانستن رشد دستمزد با فشار تورمی، بدون در نظر گرفتن رشد بهره‌وری.",
+    "تعمیم یک فصل استثنایی بهره‌وری به روند چندساله.",
+    "مقایسهٔ مستقیم آمارهایی با پوشش متفاوت بدون ذکر تقریبی بودن نتیجه.",
+    "نادیده گرفتن اثر کاهش نیروی کار و مهاجرت بر بهره‌وری و ساعات کار."
+   ],
+   "terms": [
+    [
+     "Unit Labor Cost (هزینهٔ واحد کار)",
+     "هزینهٔ نیروی کار برای تولید یک واحد ستانده؛ برابر جبران خدمات ساعتی تقسیم بر بهره‌وری."
+    ],
+    [
+     "Labor Productivity (بهره‌وری نیروی کار)",
+     "ستانده به ازای هر ساعت کار؛ BLS آن را برای بخش تجاری غیرکشاورزی به‌صورت فصلی منتشر می‌کند."
+    ],
+    [
+     "Markup (حاشیهٔ افزوده)",
+     "نسبت قیمت به هزینهٔ نهایی یا واحد؛ تعیین می‌کند کاهش هزینه به سود بیشتر بدل شود یا به قیمت پایین‌تر."
+    ],
+    [
+     "Passthrough (انتقال هزینه)",
+     "میزانی که تغییر هزینهٔ کار به تورم قیمت‌ها منتقل می‌شود."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Productivity and Costs, Third Quarter 2026, Revised",
+   "url": "https://www.bls.gov/news.release/archives/prod2_12082026.htm",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "date": "2026-12-08",
+   "excerpt": "Tuesday, December 8, 2026 ... Nonfarm business sector labor productivity increased 4.9 percent in the third quarter of 2026 ... as output increased 4.9 percent and hours worked were unchanged. ... Unit labor costs in the nonfarm business sector decreased 2.0 percent in the third quarter of 2026 ... nonfarm business sector labor productivity increased 2.4 percent in the third quarter of 2026",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Employment Cost Index — September 2026",
+   "url": "https://www.bls.gov/news.release/archives/eci_10302026.htm",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "date": "2026-10-30",
+   "excerpt": "Compensation costs for civilian workers increased 0.8 percent, seasonally adjusted, for the 3-month period ... Wages and salaries increased 0.7 percent, and benefit costs increased 0.9 percent from June 2026. ... Compensation costs for civilian workers increased 3.4 percent, not seasonally adjusted, ... Wages and salaries increased 3.1 percent, and benefit costs increased 3.9 percent over the year.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "web",
+   "title": "FactSet Earnings Insight, December 18, 2026",
+   "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826.pdf",
+   "publisher": "FactSet",
+   "date": "2026-12-18",
+   "excerpt": "December 18, 2026. The estimated net profit margin for the S&P 500 for Q4 2026 is 14.9%, which is below the previous quarter's net profit margin of 15.1% ... above the year-ago net profit margin of 13.3% ... above the 5-year average of 12.6% ... Information Technology (33.3% vs. 28.9%) ... Information Technology (33.3% vs. 25.9%) ... [CY 2027 net profit margin estimate of 16.4%] it will mark the highest annual net profit margin reported by the index since FactSet began tracking this metric in 2008. ... The forward 12-month P/E ratio for the S&P 500 is 16.9. This P/E ratio is below the 5-year average of 19.7 and below the 10-year average of 19.1.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Inflation Eased, but the Fed Raised Rates. This Week’s Economic Data Show Why Families Still Feel Squeezed",
+   "url": "https://247wallst.com/investing/2026/12/12/inflation-eased-but-the-fed-raised-rates-this-weeks-economic-data-show-why-families-still-feel-squeezed/",
+   "publisher": "24/7 Wall St.",
+   "date": "2026-12-12",
+   "excerpt": "core PCE, rose 3.3% year over year in October ... Unemployment fell to 4.0%, the low of the past year ... unanimously raised its benchmark target range by 0.25 percentage point to 4.00% to 4.25%. Dec. 9, 2026: Fed rate decision.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "The US economy is in a jobless expansion as net immigration turns negative",
+   "url": "https://fortune.com/2026/12/19/us-economy-jobs-trend-pace-negative-payrolls-gdp-growth-net-immigration-loss-labor-force-unemployment-rate/",
+   "publisher": "Fortune",
+   "date": "2026-12-19",
+   "excerpt": "the number of people leaving the country topped the number coming in by 28,344. … U.S. net immigration will be negative—200,000 per year over the next two years … push the breakeven pace of employment gains over the next three years to -12,000. … near the breakeven pace, which they put at 20,000 a month … the unemployment rate edged down to 4% from 4.1% in October as the labor force contracted. … The declines in the labor force underline that the economy is mired in a jobless expansion.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "The Passthrough of Labor Costs to Price Inflation",
+   "url": "https://ideas.repec.org/a/wly/jmoncb/v49y2017i8p1777-1802.html",
+   "publisher": "Wiley (IDEAS/RePEc record)",
+   "date": "2017",
+   "excerpt": "We use a time‐varying parameter/stochastic volatility VAR framework to assess how the passthrough of labor costs to price inflation has evolved over time in U.S. data. We find little evidence that independent movements in labor costs have had a material effect on price inflation in recent years, even for compensation measures where some degree of passthrough to prices still appears to be present. Our results cast doubt on explanations of recent inflation behavior that appeal to such mechanisms as downward nominal wage rigidity or a differential contribution of long‐term and short‐term unemployed workers to wage and price pressures.",
+   "authors": "Ekaterina V. Peneva, Jeremy B. Rudd",
+   "venue": "Journal of Money, Credit and Banking",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "What Caused the US Pandemic-Era Inflation?",
+   "url": "https://ideas.repec.org/a/aea/aejmac/v17y2025i3p1-35.html",
+   "publisher": "American Economic Journal: Macroeconomics",
+   "date": "2025",
+   "excerpt": "We estimate a simple dynamic model of prices, wages, and short-run and long-run inflation expectations that allows us to analyze and quantify the sources of recent US inflation. We find that, contrary to early concerns that inflation would be spurred by overheated labor markets, most of the inflation surge resulted from shocks to prices given wages. Although tight labor markets have, thus far, not been the primary driver of inflation, we find that they have a relatively more persistent effect on wage growth and inflation. Controlling inflation will, thus, ultimately require achieving a better balance of labor demand and supply.",
+   "authors": "Ben S. Bernanke, Olivier J. Blanchard",
+   "venue": "American Economic Journal: Macroeconomics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Immigration and the macroeconomy: some new empirical evidence",
+   "url": "https://econpapers.repec.org/RePEc:red:issued:18-245",
+   "publisher": "Review of Economic Dynamics",
+   "date": "2019",
+   "excerpt": "We propose a new SVAR identification scheme that enables us to disentangle immigration shocks from other macroeconomic shocks in a sign-restricted model estimated on Norwegian data over the period 1990Q1 - 2014Q2. … We find that domestic labor supply shocks and immigration shocks are well identified and are the dominant drivers of immigration dynamics. An exogenous immigration shock lowers unemployment (even among native workers), has a small positive effect on prices and on public finances, no impact on house prices and household credit, and a negative effect on productivity driven by a large decline in capital intensity.",
+   "authors": "Francesco Furlanetto, Ørjan Robstad",
+   "venue": "Review of Economic Dynamics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  }
+ ],
+ "words": 1039,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 816,
+ "queue_by": "editor",
+ "publish_at": "2027-04-03T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   }
+  ]
+ }
+}

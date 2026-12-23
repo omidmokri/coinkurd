@@ -1,0 +1,2195 @@
+{
+ "slug": "a0313-measuring-the-spillover-of-federal-reserve-policy-shocks-to-emer",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T13:23:37+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "DXY",
+  "US10Y",
+  "KOSPI"
+ ],
+ "snapshot": [
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "KOSPI",
+   "name": "KOSPI (Korea)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 5290.34,
+   "chg_1d": 2.72,
+   "chg_1w": 3.1,
+   "chg_1m": 8.63,
+   "chg_1y": 27.68,
+   "source": "KOSPI (Korea) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EKS11/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     5,
+     6
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     8,
+     12
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     12,
+     15
+    ],
+    [
+     14,
+     13
+    ]
+   ],
+   [
+    [
+     6,
+     5
+    ],
+    [
+     8
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     7,
+     10
+    ]
+   ],
+   [
+    [
+     6,
+     5
+    ],
+    [
+     8
+    ],
+    [
+     8,
+     14
+    ],
+    [
+     8
+    ],
+    [
+     7,
+     3,
+     4
+    ]
+   ],
+   [
+    [
+     8,
+     11
+    ],
+    [
+     10
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    6,
+    5
+   ],
+   [
+    8
+   ],
+   [
+    8,
+    1
+   ],
+   [
+    14
+   ],
+   [
+    7,
+    10
+   ]
+  ],
+  "mistakes": [
+   [
+    6
+   ],
+   [
+    11
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    12
+   ]
+  ],
+  "terms": [
+   [
+    6
+   ],
+   [
+    11
+   ],
+   [
+    8
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "4.64 - 4.14",
+      "result": "0.50",
+      "given": {}
+     },
+     {
+      "expr": "0.50 × 100",
+      "result": "50",
+      "given": {}
+     },
+     {
+      "expr": "50 ÷ 25",
+      "result": "2",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "16 - 12",
+      "result": "4",
+      "given": {}
+     },
+     {
+      "expr": "12 ÷ 16 × 100",
+      "result": "75",
+      "given": {}
+     },
+     {
+      "expr": "219 - 12",
+      "result": "207",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2.1 ÷ 2.46",
+      "result": "0.85",
+      "given": {}
+     },
+     {
+      "expr": "9.49 ÷ 2.46",
+      "result": "3.86",
+      "given": {}
+     },
+     {
+      "expr": "1000 - 787",
+      "result": "213",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.47 + 0.60",
+      "result": "1.07",
+      "given": {}
+     },
+     {
+      "expr": "-1.07 - 1.07",
+      "result": "-2.14",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "101 ÷ 281 × 100",
+      "result": "35.94",
+      "given": {}
+     },
+     {
+      "expr": "281 - 101",
+      "result": "180",
+      "given": {}
+     },
+     {
+      "expr": "27.68 - -0.76",
+      "result": "28.44",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "اندازه‌گیری سرایت شوک‌های سیاستی از فدرال رزرو به بازارهای نوظهور",
+   "dek": "آموزش کمی‌سازی سرایت شوک سیاستی فدرال رزرو به بازارهای نوظهور: از جزء غافلگیری در قیمت‌گذاری آتی‌ها تا تفکیک بازده اوراق دلاری، ارز محلی و جریان سرمایه، با داده‌های دسامبر 2026.",
+   "sections": [
+    {
+     "h": "بستر موضوع: افزایش نرخ دسامبر و فشار تازه بر دارایی‌های نوظهور",
+     "t": [
+      "فدرال رزرو در نشست دسامبر 2026 با رأی یکپارچه دامنهٔ هدف نرخ وجوه فدرال را 25 واحد پایه بالا برد و به 4.00 تا 4.25 درصد رساند. پس از این تصمیم، قراردادهای آتی میانگین نرخ را تا ژوئن 2027 حدود 4.64 درصد قیمت‌گذاری کردند، در برابر 4.14 درصد کنونی؛ یعنی بازار هنوز انقباض بیشتری انتظار دارد.",
+      "واکنش بازارهای نوظهور یکدست نبود. شاخص ارزهای نوظهور حدود 0.1 درصد افت کرد و رند آفریقای جنوبی 0.5 درصد در برابر دلار ضعیف شد، اما شاخص سهام نوظهور 0.3 درصد بالا رفت. در جریان سرمایه، صندوق‌های اوراق بدهی نوظهور در دورهٔ اخیر 24.2 میلیارد دلار خروجی ثبت کردند و ورود خالص به سهام و اوراق این بازارها تا پایان نوامبر به 101 میلیارد دلار رسید، در برابر 281 میلیارد دلار در دورهٔ مشابه سال قبل.",
+      "در همین حال شاخص دلار در 21 دسامبر روی 106.16 و بازده اوراق 10 سالهٔ آمریکا روی 5.02 درصد بسته شد؛ دلار نسبت به یک ماه پیش 2.18 درصد و نسبت به یک سال پیش 7.85 درصد قوی‌تر است. این دو متغیر، کانال‌های اصلی انتقال شوک سیاستی آمریکا به بیرون‌اند."
+     ]
+    },
+    {
+     "h": "مفهوم: شوک سیاستی، جزء غافلگیری و کانال‌های سرایت",
+     "t": [
+      "«شوک سیاستی» (Monetary Policy Shock) بخشی از تصمیم بانک مرکزی است که بازار پیش‌تر قیمت نکرده بود. افزایشی که کاملاً انتظار می‌رفت، در قیمت‌ها از قبل وجود دارد و سرایت معنادار را باید با تغییر انتظارات مسیر آینده سنجید، نه با خود تصمیم. به همین دلیل، مسیر ضمنی قراردادهای آتی پیش و پس از اعلام، متغیر ورودی اصلی هر مدل سرایت است.",
+      "دست‌کم سه کانال سرایت شناخته شده است: کانال نرخ و صرف ریسک (بازده اوراق دلاری بازارهای نوظهور = بازده خزانه + اسپرد)، کانال ارزی (تقویت دلار و افت ارز محلی) و کانال ریسک‌پذیری و اهرم واسطه‌ها (کاهش جریان سرمایهٔ بانکی و پرتفویی). برای اندازه‌گیری، هر کانال را جدا تجزیه می‌کنیم تا معلوم شود شوک از کجا وارد شده است.",
+      "«چرخهٔ مالی جهانی» (Global Financial Cycle) چارچوب نظری این بحث است: انقباض پولی آمریکا هم‌حرکتی متغیرهای مالی بین‌المللی را بالا می‌برد و واسطه‌های مالی جهانی را به کاهش اهرم وامی‌دارد، حتی در کشورهایی که نرخ ارز شناور دارند."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: از چرخهٔ مالی جهانی تا تمایز بنیادها",
+     "t": [
+      "میراندا-آگریپینو و ری (Review of Economic Studies، 2020) نشان می‌دهند انقباض پولی آمریکا به کاهش معنادار اهرم واسطه‌های مالی جهانی می‌انجامد و کشورهایی با نرخ ارز شناور نیز در معرض سرریزهای مالی مشابه‌اند؛ یعنی رژیم ارزی شناور به‌تنهایی سپر کامل نیست.",
+      "برونو و شین (Journal of Monetary Economics، 2015) کانال ریسک‌پذیری را با داده نشان دادند: شوک انقباضی آمریکا جریان سرمایهٔ بانکی فرامرزی را کاهش می‌دهد و این کاهش با تقویت دلار همراه است. نیلی (Journal of Banking & Finance، 2015) هم نشان داد اعلام‌های سیاست نامتعارف فدرال در 2008 تا 2009 بازده بلندمدت اوراق بین‌المللی و ارزش دلار را به‌طور معناداری پایین آورد؛ پس جهت سرایت در دو سوی چرخه قرینه است.",
+      "دربارهٔ تفاوت میان کشورها، دو یافته مکمل‌اند. آیزنمن، بینیچی و هاچیسون (NBER، 2014) کشورها را به گروه «مقاوم» با مازاد حساب جاری، ذخایر بالا و بدهی خارجی کم، و گروه «شکننده» تقسیم کردند. آیکن‌گرین و گوپتا (Emerging Markets Review، 2015) نیز دریافتند در دورهٔ «گفت‌وگوی کاهش خرید اوراق» کشورهایی که بازار بزرگ‌تر و نقدشونده‌تر و ورود سرمایهٔ بیشتری در سال‌های قبل داشتند، فشار بیشتری بر ارز، ذخایر و سهام دیدند، چون سرمایه‌گذاران می‌توانستند آسان‌تر پرتفوی خود را جابه‌جا کنند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: چهار سنجه برای ردیابی سرایت",
+     "t": [
+      "سنجهٔ غافلگیری: تفاوت میانگین نرخ ضمنی آتی‌ها برای افق 6 ماهه با نرخ فعلی، بر حسب تعداد افزایش‌های 25 واحد پایه‌ای. تغییر این عدد پس از اعلام، اندازهٔ شوک واقعی است.",
+      "تجزیهٔ بازده اوراق دلاری: تغییر بازده شاخص را به سهم اسپرد و سهم بازده خزانه تقسیم کنید؛ هرچه سهم اسپرد بزرگ‌تر باشد، شوک بیشتر از کانال صرف ریسک عبور کرده است.",
+      "حساسیت ارزی: نسبت تغییر جزء ارزی شاخص اوراق محلی به تغییر شاخص دلار در همان دوره را حساب کنید؛ ضریب نزدیک به 1 یعنی ارزهای نوظهور تقریباً هم‌پای دلار عقب نشسته‌اند.",
+      "جریان سرمایه و موقعیت‌گیری: ورود خالص امسال را با سال قبل مقایسه کنید و داده‌های موقعیت را کنار آن بگذارید؛ به گزارش BNY، ارزهای نوظهور در کم‌وزن‌ترین موقعیت از نیمهٔ اول 2020 قرار دارند و به برآورد آن، بازار پیش از تثبیت قیمت‌گذاری فدرال به معاملات کری بازنمی‌گردد."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: تجزیهٔ گام‌به‌گام سرایت در دسامبر 2026",
+     "t": [
+      "گام 1، اندازهٔ شوک انتظاری: میانگین نرخ ضمنی ژوئن 2027 یعنی 4.64 درصد منهای نرخ فعلی 4.14 درصد برابر 0.50 واحد درصد یا 50 واحد پایه است؛ تقسیم آن بر گام 25 واحد پایه‌ای دسامبر یعنی بازار معادل 2 افزایش دیگر را قیمت کرده است.",
+      "گام 2، تجزیهٔ اوراق دلاری: در نوامبر بازده شاخص EMBI GD حدود 16 واحد پایه بالا رفت و به 7.25 درصد رسید، در حالی که اسپرد آن حدود 12 واحد پایه گشاد شد و به 219 واحد پایه رسید. پس سهم بازده خزانه 4 واحد پایه و سهم اسپرد 75 درصد افزایش بازده بوده است؛ اسپرد آغاز ماه هم 207 واحد پایه بوده است.",
+      "گام 3، حساسیت ارزی: جزء ارزی شاخص GBI-EM GD در نوامبر 2.1 درصد افت کرد و شاخص دلار 2.46 درصد بالا رفت؛ نسبت این دو 0.85 است. برای پیسوی کلمبیا که 9.49 درصد تضعیف شد، همین نسبت 3.86 است؛ نمونه‌ای از کشوری با بنیاد «شکننده‌تر» که صرف ریسکش از 787 به بالای 1000 واحد پایه رسید، یعنی دست‌کم 213 واحد پایه افزایش.",
+      "گام 4، کنترل جمع بازده: بازده اوراق ارز محلی منفی 1.07 درصد بود، در حالی که کری 0.47 و قیمت 0.60 درصد مثبت بودند؛ مجموع این دو 1.07 درصد است و بنابراین سهم ارز حدود منفی 2.14 درصد می‌شود که با افت 2.1 درصدی جزء ارزی سازگار است. یعنی تمام زیان، از کانال ارزی آمده است.",
+      "گام 5، جریان و ناهمگونی: ورود خالص 101 میلیارد دلاری امسال 35.94 درصد رقم 281 میلیارد دلاری سال قبل و 180 میلیارد دلار کمتر است. در سهام هم واکنش ناهمگون است: بازده یک‌سالهٔ کاسپی 27.68 درصد و نیفتی -0.76 درصد است؛ شکافی 28.44 واحد درصدی که نشان می‌دهد سرایت روی همهٔ بازارها یک ضریب ندارد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "هم‌زمانی دو رویداد علیت نیست. افت ارزهای نوظهور در نوامبر بخشی از تقویت گستردهٔ دلار، قیمت کالاها و رویدادهای داخلی هر کشور است؛ بدون پنجرهٔ زمانی کوتاه پیرامون اعلام، سهم شوک فدرال بیش‌برآورد می‌شود.",
+      "همبستگی در دوره‌های پرنوسان به‌طور مکانیکی بالا می‌رود. پیش از نتیجه‌گیری دربارهٔ «سرایت»، اثر ناهمسانی واریانس را کنترل کنید و ضریب‌ها را در چند زیربازه بسنجید، چون نوسان تحقق‌یافتهٔ ارزهای پربازده به گزارش BNY از نوسان ضمنی بیشتر بوده است.",
+      "هیچ‌یک از ضرایب بالا پیش‌بینی قیمت یا پیشنهاد موقعیت نیست؛ این‌ها ابزار سنجش‌اند و با هر دادهٔ تازه تغییر می‌کنند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "مسیر ضمنی آتی‌های نرخ فدرال را پیش و پس از هر نشست ثبت کنید و شوک را بر حسب تعداد گام 25 واحد پایه‌ای بیان کنید.",
+    "تغییر بازده EMBI را به سهم اسپرد و سهم خزانه تجزیه کنید.",
+    "نسبت افت جزء ارزی GBI-EM به تغییر شاخص دلار را ماهانه بسنجید.",
+    "کشورها را با حساب جاری، ذخایر و بدهی خارجی به گروه مقاوم و شکننده تقسیم کنید.",
+    "جریان صندوق‌های اوراق و سهام نوظهور را کنار داده‌های موقعیت‌گیری بخوانید."
+   ],
+   "mistakes": [
+    "یکی گرفتن تصمیم پیش‌بینی‌شده با شوک سیاستی.",
+    "فرض اینکه نرخ ارز شناور اقتصاد را از سرریز مالی آمریکا کاملاً جدا می‌کند.",
+    "استفاده از یک ضریب سرایت برای همهٔ بازارهای نوظهور، بدون توجه به عمق بازار و بنیادهای کلان.",
+    "نادیده گرفتن کانال اهرم بانکی و تمرکز صرف بر بازده اوراق."
+   ],
+   "terms": [
+    [
+     "Monetary Policy Shock",
+     "بخش پیش‌بینی‌نشدهٔ تصمیم یا پیام بانک مرکزی که با تغییر قیمت ابزارهای نرخ بهره پیرامون اعلام سنجیده می‌شود."
+    ],
+    [
+     "Global Financial Cycle",
+     "هم‌حرکتی جهانی قیمت دارایی‌ها، جریان سرمایه و اهرم واسطه‌ها که سیاست پولی آمریکا یکی از محرک‌های اصلی آن است."
+    ],
+    [
+     "EMBI Spread",
+     "اختلاف بازده اوراق دلاری دولت‌های نوظهور با اوراق خزانهٔ آمریکا با سررسید مشابه؛ معیار صرف ریسک اعتباری این کشورها."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "KOSPI (Korea) — KOSPI (Korea) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EKS11/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "KOSPI (Korea) (pts), source KOSPI (Korea) · Yahoo Finance: daily close 5290.34 on 2026-12-21; change over 1 day: 2.72%; change over 1 week: 3.1%; change over 1 month: 8.63%; change over 1 year: 27.68%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Nifty 50 (India) — Nifty 50 (India) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENSEI/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nifty 50 (India) (pts), source Nifty 50 (India) · Yahoo Finance: daily close 25562.55 on 2026-12-21; change over 1 day: -0.65%; change over 1 week: -1.42%; change over 1 month: 0.19%; change over 1 year: -0.76%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Federal Reserve rate decision: A 25 basis point rate hike and hawkish forecasts",
+   "url": "https://investinglive.com/central-banks/federal-reserve-rate-decision",
+   "publisher": "investingLive",
+   "date": "2026-12-09",
+   "excerpt": "The Fed hikes rates to 4.00-4.25%, as expected. ... Unanimous decision. ... USD/JPY traded at 161.25 before the announcement and quickly to 161.58 afterwards.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Treasury Rate Regime After the Fed's Hike: Yields Fall on the Week as Futures Price Two More Increases",
+   "url": "https://leprivatebanker.com/2026/12/11/treasury-rate-regime-after-the-feds-hike-yields-fall-on-the-week-as-futures-price-two-more-increases/",
+   "publisher": "The Private Banker",
+   "date": "2026-12-11",
+   "excerpt": "The Federal Reserve raised its policy rate by a quarter point, to 4.00–4.25%, on Wednesday ... the 10-year yield fell 13 basis points to 4.88%, the 2-year fell 5 basis points to 4.74% ... stands at 87.6, the 75th percentile of the past year, from 90.8 and the 78th percentile a week ago ... retail sales on Dec. 16 typically move the 2-year and 10-year yields by about 3 basis points each ... Those contracts imply an average rate of 4.64% by June 2027, against 4.14% now",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Emerging markets lose their shine as Fed tests two-year rally",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-16/emerging-markets-lose-their-shine-fed-tests-two-year-rally",
+   "publisher": "Reuters via Kitco News",
+   "date": "2026-12-16",
+   "excerpt": "drained $24.2 billion from emerging market debt funds … investors put $1.4 billion back in last week … put a net $101 billion into emerging market stocks and bonds through November … down from $281 billion in the same period last year … had only recovered roughly 43% of the 2022-2024 outflows … futures implied a 50% chance of back-to-back Fed hikes",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Emerging Market Debt Commentary: November 2026",
+   "url": "https://ssga.com/us/en/institutional/insights/emerging-market-debt-commentary-nov-2026",
+   "publisher": "State Street Investment Management",
+   "date": "2026-12-18",
+   "excerpt": "Hard currency sovereign spreads widened over the month, with lower-rated issuers lagging. ... The spread component was the principal detractor (-0.63%), with the EMBI GD spread widening by around 12 bps to 219 bps. ... The index yield rose 16 bps to 7.25%. ... The treasury component offered little offset (+0.09%). ... EM hard currency sovereign debt returned -0.54% (in USD terms) in November 2026. ... The investment grade sub-index (-0.34%) outperformed its high yield counterpart (-0.72%). ... EM local currency debt returned -1.07% (in USD terms) in November 2026. ... both carry (+0.47%) and price returns (+0.60%) were supportive. ... with the currency component of the JP Morgan GBI-EM GD Index falling 2.1%. ... The US dollar index rose 2.46% in November. ... The Colombian peso depreciated against the US dollar by around 9.49% in November. ... the country risk premium climbed from 787 bps at end of October to above 1,000 bps.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "Fed's 2027 rate path pressures emerging-market currencies",
+   "url": "https://finimize.com/content/feds-2027-rate-path-pressures-emerging-market-currencies",
+   "publisher": "Finimize",
+   "date": "2026-12-10",
+   "excerpt": "its emerging-market currency index slipped about 0.1% ... its emerging-market equities index rose 0.3% ... the South African rand fell 0.5% versus the dollar ... the Fed's latest projections hinted US interest rates could still be rising in 2027",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "news",
+   "title": "EM FX: Low carry positioning and Dollar pressure - BNY",
+   "url": "https://www.mitrade.com/insights/news/live-news/article-6-2305883-20261209",
+   "publisher": "Mitrade (BNY iFlow commentary)",
+   "date": "2026-12-09",
+   "excerpt": "our data show that EM currencies are now at their worst-held position since H1 2020. ... The main drag on our EUR-funded basket of BRL, COP and ZAR remains high realized volatility relative to implied. ... Over the last six weeks, these carry names continued to move more than options markets have priced ... The input of the dollar into EM FX financial conditions remains very high ... We believe Fed pricing will have to stabilize before the market returns to carry.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "U.S. Monetary Policy and the Global Financial Cycle",
+   "url": "https://econpapers.repec.org/RePEc:oup:restud:v:87:y:2020:i:6:p:2754-2776.",
+   "publisher": "The Review of Economic Studies",
+   "date": "2020-11-01",
+   "excerpt": "induce comovements in the international financial variables ... decreases significantly after a U.S. monetary tightening ... Monetary contractions in the US lead to significant deleveraging of global financial intermediaries ... Countries with floating exchange rate regimes are subject to similar financial spillovers.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Capital flows and the risk-taking channel of monetary policy",
+   "url": "https://econpapers.repec.org/RePEc:eee:moneco:v:71:y:2015:i:c:p:119-132",
+   "publisher": "Elsevier",
+   "date": "2015",
+   "excerpt": "\"Adjustments in bank leverage act as the linchpin in the monetary transmission mechanism\" \"that works through fluctuations in risk-taking.\" \"we find evidence of monetary policy spillovers on cross-border bank capital flows\" \"A contractionary shock to US monetary policy leads to a decrease in cross-border banking capital flows\" \"Such a decrease in bank capital flows is associated with an appreciation of the US dollar.\"",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Tapering talk: The impact of expectations of reduced Federal Reserve security purchases on emerging markets",
+   "url": "https://econpapers.repec.org/RePEc:eee:ememar:v:25:y:2015:i:c:p:1-15",
+   "publisher": "Elsevier (EconPapers record)",
+   "date": "2015",
+   "excerpt": "had a large negative impact on the exchange rate and financial markets in emerging markets ... countries with larger and more liquid markets and larger inflows of capital in prior years ... experienced more pressure on their exchange rate, foreign reserves, and equity prices ... investors being able to rebalance their portfolios more easily",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "The Transmission of Federal Reserve Tapering News to Emerging Financial Markets",
+   "url": "https://nber.org/papers/w19980",
+   "publisher": "National Bureau of Economic Research",
+   "date": "2014-03-01",
+   "excerpt": "\"robust\" fundamentals (current account surpluses, high international reserves and low external debt) ... \"fragile\" ... the exchange rates of the robust group (and lesser extend equity prices and CDS spreads) ... appear to be quite similar",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Unconventional monetary policy had large international effects",
+   "url": "https://econpapers.repec.org/RePEc:eee:jbfina:v:52:y:2015:i:c:p:101-111",
+   "publisher": "Elsevier",
+   "date": "2015-03-01",
+   "excerpt": "The Federal Reserve's unconventional monetary policy announcements in 2008–2009 substantially reduced international long-term bond yields and the spot value of the dollar. These changes closely followed announcements and were very unlikely to have occurred by chance. ... The jump depreciations of the USD are fairly consistent with estimates of the impacts of previous equivalent monetary policy shocks.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 15
+  }
+ ],
+ "words": 1293,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 313,
+ "queue_by": "omid",
+ "publish_at": "2027-04-04T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   },
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "KOSPI",
+    "name": "KOSPI (Korea)",
+    "unit": "pts",
+    "source": "KOSPI (Korea) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EKS11/",
+    "pts": [
+     [
+      "2026-06-19",
+      9052.42
+     ],
+     [
+      "2026-06-22",
+      9114.55
+     ],
+     [
+      "2026-06-23",
+      8203.84
+     ],
+     [
+      "2026-06-24",
+      8471.02
+     ],
+     [
+      "2026-06-25",
+      8930.3
+     ],
+     [
+      "2026-06-26",
+      8411.21
+     ],
+     [
+      "2026-06-29",
+      8394.65
+     ],
+     [
+      "2026-06-30",
+      8476.48
+     ],
+     [
+      "2026-07-01",
+      8303.41
+     ],
+     [
+      "2026-07-02",
+      7648.09
+     ],
+     [
+      "2026-07-03",
+      8088.34
+     ],
+     [
+      "2026-07-06",
+      8051.33
+     ],
+     [
+      "2026-07-07",
+      7656.31
+     ],
+     [
+      "2026-07-08",
+      7246.79
+     ],
+     [
+      "2026-07-09",
+      7291.91
+     ],
+     [
+      "2026-07-10",
+      7475.94
+     ],
+     [
+      "2026-07-13",
+      6806.93
+     ],
+     [
+      "2026-07-14",
+      6856.83
+     ],
+     [
+      "2026-07-15",
+      7284.41
+     ],
+     [
+      "2026-07-16",
+      6820.6
+     ],
+     [
+      "2026-07-20",
+      6516.27
+     ],
+     [
+      "2026-07-21",
+      6747.95
+     ],
+     [
+      "2026-07-22",
+      6797.7
+     ],
+     [
+      "2026-07-23",
+      7096.89
+     ],
+     [
+      "2026-07-24",
+      6690.62
+     ],
+     [
+      "2026-07-27",
+      6755.75
+     ],
+     [
+      "2026-07-28",
+      6023.66
+     ],
+     [
+      "2026-07-29",
+      5663.24
+     ],
+     [
+      "2026-07-30",
+      5593.56
+     ],
+     [
+      "2026-07-31",
+      6595.45
+     ],
+     [
+      "2026-08-03",
+      6257.45
+     ],
+     [
+      "2026-08-04",
+      6358.95
+     ],
+     [
+      "2026-08-05",
+      6598.26
+     ],
+     [
+      "2026-08-06",
+      6296.38
+     ],
+     [
+      "2026-08-07",
+      6258.77
+     ],
+     [
+      "2026-08-10",
+      6299.66
+     ],
+     [
+      "2026-08-11",
+      6345.53
+     ],
+     [
+      "2026-08-12",
+      6579.04
+     ],
+     [
+      "2026-08-13",
+      6813.34
+     ],
+     [
+      "2026-08-14",
+      6977.94
+     ],
+     [
+      "2026-08-18",
+      6869.83
+     ],
+     [
+      "2026-08-19",
+      6471.17
+     ],
+     [
+      "2026-08-20",
+      6852.58
+     ],
+     [
+      "2026-08-21",
+      6912.95
+     ],
+     [
+      "2026-08-24",
+      6696.96
+     ],
+     [
+      "2026-08-25",
+      6742.74
+     ],
+     [
+      "2026-08-26",
+      6808.21
+     ],
+     [
+      "2026-08-27",
+      6912.37
+     ],
+     [
+      "2026-08-28",
+      6788.88
+     ],
+     [
+      "2026-08-31",
+      6820.02
+     ],
+     [
+      "2026-09-01",
+      6835.8
+     ],
+     [
+      "2026-09-02",
+      6562.72
+     ],
+     [
+      "2026-09-03",
+      6579.48
+     ],
+     [
+      "2026-09-04",
+      6687.21
+     ],
+     [
+      "2026-09-07",
+      6995.39
+     ],
+     [
+      "2026-09-08",
+      6954.52
+     ],
+     [
+      "2026-09-09",
+      7051.64
+     ],
+     [
+      "2026-09-10",
+      7033.92
+     ],
+     [
+      "2026-09-11",
+      6909.91
+     ],
+     [
+      "2026-09-14",
+      6684.37
+     ],
+     [
+      "2026-09-15",
+      6627.26
+     ],
+     [
+      "2026-09-16",
+      6717.97
+     ],
+     [
+      "2026-09-17",
+      6715.41
+     ],
+     [
+      "2026-09-18",
+      6894.23
+     ],
+     [
+      "2026-09-21",
+      7007.72
+     ],
+     [
+      "2026-09-22",
+      7017.91
+     ],
+     [
+      "2026-09-23",
+      7080.92
+     ],
+     [
+      "2026-09-28",
+      6889.74
+     ],
+     [
+      "2026-09-29",
+      6870.81
+     ],
+     [
+      "2026-09-30",
+      6838.04
+     ],
+     [
+      "2026-10-01",
+      6971.35
+     ],
+     [
+      "2026-10-02",
+      7003.74
+     ],
+     [
+      "2026-10-06",
+      6941.39
+     ],
+     [
+      "2026-10-07",
+      6803.9
+     ],
+     [
+      "2026-10-08",
+      6625.93
+     ],
+     [
+      "2026-10-12",
+      6384.24
+     ],
+     [
+      "2026-10-13",
+      6035.35
+     ],
+     [
+      "2026-10-14",
+      6008.81
+     ],
+     [
+      "2026-10-15",
+      5554.22
+     ],
+     [
+      "2026-10-16",
+      5668.05
+     ],
+     [
+      "2026-10-19",
+      5768.01
+     ],
+     [
+      "2026-10-20",
+      5552.74
+     ],
+     [
+      "2026-10-21",
+      5735.66
+     ],
+     [
+      "2026-10-22",
+      5533.77
+     ],
+     [
+      "2026-10-23",
+      5550.3
+     ],
+     [
+      "2026-10-26",
+      5469.47
+     ],
+     [
+      "2026-10-27",
+      5638.34
+     ],
+     [
+      "2026-10-28",
+      6012.44
+     ],
+     [
+      "2026-10-29",
+      5937.66
+     ],
+     [
+      "2026-10-30",
+      5730.74
+     ],
+     [
+      "2026-11-02",
+      5859.08
+     ],
+     [
+      "2026-11-03",
+      5648.79
+     ],
+     [
+      "2026-11-04",
+      5683.8
+     ],
+     [
+      "2026-11-05",
+      5383.8
+     ],
+     [
+      "2026-11-06",
+      5059.69
+     ],
+     [
+      "2026-11-09",
+      5018.85
+     ],
+     [
+      "2026-11-10",
+      5239.13
+     ],
+     [
+      "2026-11-11",
+      5375.36
+     ],
+     [
+      "2026-11-12",
+      5342.73
+     ],
+     [
+      "2026-11-13",
+      5290.53
+     ],
+     [
+      "2026-11-16",
+      5100.5
+     ],
+     [
+      "2026-11-17",
+      4968.48
+     ],
+     [
+      "2026-11-18",
+      5067.44
+     ],
+     [
+      "2026-11-19",
+      5137.89
+     ],
+     [
+      "2026-11-20",
+      4869.96
+     ],
+     [
+      "2026-11-23",
+      4708.54
+     ],
+     [
+      "2026-11-24",
+      5006.03
+     ],
+     [
+      "2026-11-25",
+      4697.51
+     ],
+     [
+      "2026-11-26",
+      4711.21
+     ],
+     [
+      "2026-11-27",
+      4915.68
+     ],
+     [
+      "2026-11-30",
+      5221.17
+     ],
+     [
+      "2026-12-01",
+      5284.58
+     ],
+     [
+      "2026-12-02",
+      5348.86
+     ],
+     [
+      "2026-12-03",
+      5518.27
+     ],
+     [
+      "2026-12-04",
+      5241.55
+     ],
+     [
+      "2026-12-07",
+      5223.94
+     ],
+     [
+      "2026-12-08",
+      5328.41
+     ],
+     [
+      "2026-12-09",
+      5260.88
+     ],
+     [
+      "2026-12-10",
+      5351.09
+     ],
+     [
+      "2026-12-11",
+      5064.32
+     ],
+     [
+      "2026-12-14",
+      5131.24
+     ],
+     [
+      "2026-12-15",
+      5010.04
+     ],
+     [
+      "2026-12-16",
+      5039.69
+     ],
+     [
+      "2026-12-17",
+      5153.66
+     ],
+     [
+      "2026-12-18",
+      5150.48
+     ],
+     [
+      "2026-12-21",
+      5290.34
+     ]
+    ]
+   }
+  ]
+ }
+}

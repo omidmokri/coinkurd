@@ -1,0 +1,2237 @@
+{
+ "slug": "a0375-quantifying-the-effect-of-leverage-on-the-return-distribution-an",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T13:23:56+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "SPX",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     8
+    ],
+    [
+     7
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [
+     13
+    ],
+    [
+     8
+    ],
+    [
+     14,
+     7
+    ],
+    [
+     12
+    ],
+    []
+   ],
+   [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     13
+    ],
+    [
+     2,
+     3,
+     8
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    13
+   ],
+   [
+    8
+   ],
+   [
+    14,
+    7
+   ],
+   [
+    12
+   ],
+   [
+    5,
+    4
+   ]
+  ],
+  "mistakes": [
+   [],
+   [
+    7
+   ],
+   [
+    9
+   ],
+   [
+    4
+   ]
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    10
+   ],
+   [
+    13
+   ],
+   [
+    12
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "100 ÷ 10",
+      "result": "10",
+      "given": {}
+     },
+     {
+      "expr": "100 ÷ 60",
+      "result": "1.67",
+      "given": {}
+     }
+    ],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "6.63 × 10",
+      "result": "66.3",
+      "given": {}
+     },
+     {
+      "expr": "6.63 × 20",
+      "result": "132.6",
+      "given": {
+       "hypothetical leverage": 20
+      }
+     }
+    ],
+    [
+     {
+      "expr": "-21.6 × 3",
+      "result": "-64.8",
+      "given": {}
+     },
+     {
+      "expr": "-21.6 × 5",
+      "result": "-108",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(40000 - 40000 ÷ 50) ÷ (1 - 0.5 ÷ 100)",
+      "result": "39396.98",
+      "given": {}
+     },
+     {
+      "expr": "(40000 - 39396.98) ÷ 40000 × 100",
+      "result": "1.51",
+      "given": {}
+     },
+     {
+      "expr": "100 ÷ 50",
+      "result": "2",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "17 ÷ 100",
+      "result": "0.17",
+      "given": {}
+     },
+     {
+      "expr": "0.17 × 0.17",
+      "result": "0.0289",
+      "given": {}
+     },
+     {
+      "expr": "(2 - 2 × 2) ÷ 2 × 0.0289",
+      "result": "-0.0289",
+      "given": {}
+     },
+     {
+      "expr": "0.0289 × 100",
+      "result": "2.89",
+      "given": {}
+     },
+     {
+      "expr": "(3 - 3 × 3) ÷ 2 × 0.0289",
+      "result": "-0.0867",
+      "given": {}
+     },
+     {
+      "expr": "0.0867 × 100",
+      "result": "8.67",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2 × 0.06 - 2 × 2 × 0.0289 ÷ 2",
+      "result": "0.0622",
+      "given": {
+       "hypothetical annual excess return": 0.06
+      }
+     },
+     {
+      "expr": "0.0622 × 100",
+      "result": "6.22",
+      "given": {}
+     },
+     {
+      "expr": "4 × 0.06 - 4 × 4 × 0.0289 ÷ 2",
+      "result": "0.0088",
+      "given": {}
+     },
+     {
+      "expr": "0.0088 × 100",
+      "result": "0.88",
+      "given": {}
+     },
+     {
+      "expr": "0.06 ÷ 0.0289",
+      "result": "2.08",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "کمی‌سازی اثر اهرم بر توزیع بازده و دم‌های سنگین",
+   "dek": "آموزش کمی‌سازی این‌که اهرم چگونه میانگین و انحراف معیار را مقیاس می‌دهد، آستانهٔ نابودی حساب را به دم توزیع می‌برد و از مسیر واریانس تحقق‌یافته رشد مرکب را می‌فرساید؛ با محاسبه روی دادهٔ امروز بیت‌کوین و S&P 500.",
+   "sections": [
+    {
+     "h": "بستر موضوع: تخلیهٔ تاریخی اهرم و بازگشت دوبارهٔ آن",
+     "t": [
+      "بر پایهٔ گزارش Cointribune، از آغاز فصل چهارم 2026 حدود 9.97 میلیارد دلار موقعیت خرید (Long) بیت‌کوین لیکویید شده است؛ رقمی بیش از سه برابرِ 3.09 میلیارد دلارِ فصل سوم. با این حال، موقعیت‌های باز (Open Interest) پس از آخرین سقوط 9 درصد افزایش یافته است؛ یعنی بازار پس از پاک‌سازی، دوباره اهرم گرفته است.",
+      "Crypto Briefing گزارش می‌دهد نسبت اهرم تخمینی (بدهی قرضی معامله‌گران نسبت به ذخایر صرافی‌ها) در 3 دسامبر به 0.281 رسید که بالاترین سطح از نوامبر 2022 بود و تا 8 دسامبر به 0.259 کاهش یافت.",
+      "در بازار سهام آمریکا نیز به گزارش Wolf Street بر پایهٔ دادهٔ FINRA، بدهی مارجین در نوامبر 88 میلیارد دلار، معادل 6.1 درصد، کم شد و به 1.36 تریلیون دلار رسید؛ پس از اوجی برابر 1.50 تریلیون دلار در ژوئن 2026.",
+      "هم‌زمان، بیت‌کوین در 22 دسامبر با رشد روزانهٔ 6.63 درصد در 48033.77 بسته شد، در حالی که تغییر یک‌ماهه‌اش -21.6 درصد است. چنین نوسانی دقیقاً جایی است که اثر اهرم بر توزیع بازده باید عددی دیده شود، نه شهودی."
+     ]
+    },
+    {
+     "h": "مفهوم: اهرم شکل توزیع را عوض نمی‌کند، جای آستانهٔ نابودی را عوض می‌کند",
+     "t": [
+      "برای یک دورهٔ منفرد، بازده موقعیت اهرمی تقریباً برابر L ضرب در بازده دارایی است (پیش از هزینهٔ تأمین مالی). پس میانگین و انحراف معیار هر دو L برابر می‌شوند، اما چولگی (Skewness) و کشیدگی (Kurtosis) که نسبت‌هایی بی‌مقیاس‌اند تغییری نمی‌کنند. آنچه تغییر می‌کند جای مرز نابودی است: وجه تضمین وقتی کامل از بین می‌رود که حرکت مخالف به 1/L برسد؛ با اهرم 10 برابر حرکت 10 درصدی و با اهرم 60 برابر حرکت حدود 1.67 درصدی.",
+      "بنابراین با بالا رفتن L، پرسش ریسک از «مرکز توزیع» به «احتمال دم چپ فراتر از 1/L» منتقل می‌شود. در همین نقطه است که دم‌های سنگین اهمیت پیدا می‌کنند: Cont در سال 2001 مجموعه‌ای از «واقعیت‌های آشکار» (Stylized Facts) بازده دارایی‌ها را معرفی کرد و بازبینی سال 2024 از 11 واقعیت او، برای هشت مورد شواهد قطعی یافت.",
+      "در افق چنددوره‌ای، اثر دومی هم ظاهر می‌شود. Avellaneda و Zhang نشان می‌دهند ارزش یک ابزار با ضریب β از رابطهٔ Lt/L0 = (St/S0)^β · exp{((1−β)r − f)t + ((β−β²)/2)∫σ² ds} پیروی می‌کند؛ برای β بزرگ‌تر از یک، ضریب واریانس منفی است و دارنده در معرض منفی واریانس تحقق‌یافته قرار می‌گیرد. یعنی هزینهٔ نوسان با مجذور اهرم رشد می‌کند، نه با خود آن."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: از ETFهای اهرمی تا لیکوییدیشن فیوچرز بیت‌کوین",
+     "t": [
+      "Cheng و Madhavan در Journal of Investment Management مثالی ساده می‌آورند: اگر شاخص روز اول 10 درصد بیفتد، صندوق دو برابری به ارزش 80 دلار می‌رسد و با رشد 10 درصدی روز بعد فقط به 96 دلار برمی‌گردد. به تعبیر آن‌ها، اگر نوسان به اندازهٔ کافی بالا باشد، سرمایه‌گذار میانه در بلندمدت با فرسایش ارزش روبه‌رو می‌شود.",
+      "Avellaneda و Zhang در دادهٔ سال 2008 نشان دادند بیشتر ETFهای اهرمی از راهبرد ایستای متناظر عقب ماندند؛ همان پیامد ضریب منفی واریانس.",
+      "پژوهش «Liquidation, Leverage and Optimal Margin in Bitcoin Futures Markets» با نظریهٔ مقدار حدی تعمیم‌یافته (GEV) نشان می‌دهد لیکوییدیشن اجباری روزانه نسبت به موقعیت‌های باز در BitMEX به‌طور میانگین 3.51 درصد برای خرید و 1.89 درصد برای فروش بوده، معامله‌گرانِ لیکوییدشده به‌طور میانگین اهرم 60 برابر داشته‌اند و برای رساندن احتمال روزانهٔ کال مارجین به 1 درصد، وجه تضمین باید 33 درصد (اهرم 3 برابر) برای خرید و 20 درصد (اهرم 5 برابر) برای فروش باشد. نویسندگان تصریح می‌کنند فرض نرمال بودن بازده، وجه تضمین بهینه را به‌طور معناداری کمتر از واقع برآورد می‌کند.",
+      "MacLean، Thorp و Ziemba در بررسی معیار کلی (Kelly) نتیجه می‌گیرند که فراتر رفتن از اندازهٔ کلی هم ریسک را بالا می‌برد و هم رشد بلندمدت را کاهش می‌دهد، و چون محاسبهٔ E log به خطای برآورد میانگین بسیار حساس است، اندازهٔ موقعیت باید کوچک‌تر گرفته شود."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سه عدد برای هر سطح اهرم",
+     "t": [
+      "عدد اول، فاصلهٔ واقعی تا لیکوییدیشن است که به سبب وجه تضمین نگهداری (Maintenance Margin) کمتر از 1/L است. راهنمای Bybit قیمت لیکوییدیشن خرید را با کسر سهم اهرم و تقسیم بر (1 منهای نرخ وجه تضمین نگهداری) به دست می‌دهد.",
+      "عدد دوم، کشش واریانس سالانه است: (L−L²)/2 ضرب در σ². این جمله برای L بزرگ‌تر از یک همواره منفی است و با مجذور اهرم بزرگ می‌شود.",
+      "عدد سوم، احتمال دمی است که از آستانهٔ 1/L عبور کند. برای برآورد آن به جای توزیع نرمال باید از روش‌های نظریهٔ مقدار حدی استفاده کرد؛ این نظریه به تعبیر پژوهش Springer پایهٔ محکمی برای مدل‌سازی رویدادهای نادر و حدی فراهم می‌کند و روش آستانه از داده کارآمدتر استفاده می‌کند.",
+      "در نهایت، رشد مرکب مورد انتظار را می‌توان با g(L) = Lμ − L²σ²/2 تقریب زد که بیشینه‌اش در μ/σ² است؛ اما چون μ با خطا برآورد می‌شود، کسری از این مقدار (Fractional Kelly) عاقلانه‌تر است.",
+      "«زنجیره‌ی لیکوییدیشن نشان می‌دهد بازار چطور اشتباه یک نفر را به ضرر هزار نفر تبدیل می‌کند.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: بیت‌کوین، S&P 500 و VIX",
+     "t": [
+      "گام 1: بیت‌کوین در 22 دسامبر 6.63 درصد رشد کرد. روی وجه تضمینِ موقعیتی با اهرم 10 برابر، این حرکت 66.3 درصد بازده (یا زیان برای موقعیت فروش) است و با اهرم 20 برابر به 132.6 درصد می‌رسد؛ یعنی موقعیت فروشِ 20 برابری در یک روز بیش از کل وجه تضمین را از دست می‌داد.",
+      "گام 2: تغییر یک‌ماهه -21.6 درصد است. ضرب ایستا در اهرم 3 برابر منفی 64.8 درصد و در اهرم 5 برابر منفی 108 درصد می‌دهد؛ دومی یعنی نابودی کامل پیش از پایان ماه، صرف‌نظر از مسیر.",
+      "گام 3: با فرمول ساده‌شدهٔ Bybit برای ورود خرید در 40000 با اهرم 50 برابر و نرخ وجه تضمین نگهداری 0.5 درصد (بدون وجه اضافه و کارمزد)، قیمت لیکوییدیشن 39396.98 است؛ یعنی فاصلهٔ واقعی 1.51 درصد است، نه 2 درصد اسمی.",
+      "گام 4: S&P 500 در 21 دسامبر در 7349.16 بسته شد و VIX در 17.0 بود. اگر نوسان ضمنی 17 درصد را جانشین σ سالانه کنیم، σ برابر 0.17 و σ² برابر 0.0289 است. کشش واریانس برای اهرم 2 برابر منفی 0.0289 یعنی 2.89 درصد در سال و برای اهرم 3 برابر منفی 0.0867 یعنی 8.67 درصد در سال است؛ سه برابر شدن اهرم، هزینهٔ نوسان را بیش از سه برابر می‌کند.",
+      "گام 5: با بازده مازاد فرضی 0.06 در سال، رشد مرکب مورد انتظار در اهرم 2 برابر 0.0622 (6.22 درصد) و در اهرم 4 برابر فقط 0.0088 (0.88 درصد) است؛ اهرم بهینهٔ نظری 2.08 برابر به دست می‌آید. دو برابر کردن اهرم از 2 به 4 رشد را حدود هفت برابر کوچک می‌کند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "فرض نرمال بودن، احتمال عبور از آستانهٔ 1/L را کم برآورد می‌کند؛ پژوهش فیوچرز بیت‌کوین نشان می‌دهد این فرض وجه تضمین بهینه را به‌طور معناداری کمتر از واقع نشان می‌دهد.",
+      "ضرب ساده‌ی تغییر ماهانه در L مسیر را نادیده می‌گیرد؛ بازده واقعی ابزار اهرمی به واریانس تحقق‌یافتهٔ مسیر بستگی دارد و در بازار پرنوسان از حاصل‌ضرب ایستا عقب می‌ماند.",
+      "نوسان ضمنی همان نوسان تحقق‌یافته نیست و رژیم نوسان سریع عوض می‌شود: تغییر یک‌ماههٔ VIX برابر -52.63 درصد بوده است، پس σ امروز برای ماه آینده تضمینی ندارد.",
+      "کاهش 9.97 میلیارد دلاری موقعیت‌های خرید در یک فصل نشان می‌دهد لیکوییدیشن‌ها خوشه‌ای رخ می‌دهند و دم توزیع در زمان استرس پهن‌تر می‌شود. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "آستانهٔ 1/L را پس از کسر وجه تضمین نگهداری و کارمزد حساب کنید.",
+    "کشش واریانس (L−L²)/2·σ² را با نوسان تحقق‌یافته و ضمنی هر دو برآورد کنید.",
+    "احتمال دم را با توزیع تجربی یا نظریهٔ مقدار حدی بسنجید، نه با توزیع نرمال.",
+    "اهرم را کسری از μ/σ² بگیرید، چون μ با خطا برآورد می‌شود.",
+    "نسبت اهرم کل بازار و موقعیت‌های باز را پیش از افزایش اهرم شخصی بررسی کنید."
+   ],
+   "mistakes": [
+    "این تصور که اهرم فقط بازده را بزرگ می‌کند و شکل ریسک را دست‌نخورده می‌گذارد.",
+    "استفاده از انحراف معیار روزانه با فرض نرمال برای تعیین فاصلهٔ استاپ یا لیکوییدیشن.",
+    "نگه‌داشتن ابزار اهرمی روزانه برای ماه‌ها با انتظار بازدهی برابر L ضرب در بازده شاخص.",
+    "افزایش اهرم پس از یک پاک‌سازی بزرگ به این گمان که خطر تمام شده است."
+   ],
+   "terms": [
+    [
+     "Volatility Drag",
+     "کاهش رشد مرکب ناشی از نوسان؛ برای ابزار با ضریب β متناسب با (β−β²)/2 ضرب در واریانس."
+    ],
+    [
+     "Heavy Tails",
+     "دم‌هایی پهن‌تر از توزیع نرمال که احتمال حرکت‌های بزرگ را بیشتر می‌کنند؛ از واقعیت‌های آشکار بازده دارایی‌ها."
+    ],
+    [
+     "Maintenance Margin",
+     "حداقل وجه تضمینی که اگر حساب به زیر آن برسد، موقعیت لیکویید می‌شود."
+    ],
+    [
+     "Fractional Kelly",
+     "اندازهٔ موقعیتی کوچک‌تر از اندازهٔ کلی که رشد را با امنیت بیشتر معاوضه می‌کند."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin leverage rebounds despite historic liquidations",
+   "url": "https://cointribune.com/en/bitcoin-leverage-rebounds-despite-historic-liquidations",
+   "publisher": "Cointribune",
+   "date": "2026-12-11",
+   "excerpt": "Nearly 10 billion dollars of long positions on bitcoin have been liquidated since October ... The fourth quarter of 2026 shows the second highest amount of long liquidations in Bitcoin history. Despite this historic purge, open interest increased by 9% after the last crash. ... have reached $9.97 billion since the start of the fourth quarter. This amount is more than triple the $3.09 billion recorded between July and September.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin open interest rose 5% in BTC terms while dollar value fell 41%, Maartunn says",
+   "url": "https://cryptobriefing.com/bitcoin-open-interest-btc-terms-leverage-high/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-09",
+   "excerpt": "Bitcoin open interest has climbed 5% in BTC terms since Oct. 21 ... Measured in US dollars, the same open interest has fallen 41% over that stretch. ... In coin terms, the figure now stands at 337,788 BTC. ... Open interest on major platforms fell between 32% and 42% over the past 30 days ... Estimated leverage, a measure of how much borrowed exposure traders carry relative to exchange reserves ... peaked at 0.281 on Dec. 3. ... That was the highest reading since November 2022. ... By Dec. 8, the ratio had eased to 0.259.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Margin Debt Plunged as Semiconductor Stocks Crashed amid Forced Selling due to Sky-High Leverage",
+   "url": "https://wolfstreet.com/2026/12/14/margin-debt-plunged-as-semiconductor-stocks-crashed-amid-forced-selling-due-to-sky-high-leverage/",
+   "publisher": "Wolf Street",
+   "date": "2026-12-14",
+   "excerpt": "Margin debt plunged by $88 billion, or by 6.1%, in November, to a still astronomical $1.36 trillion, according to FINRA. ... Margin debt had exploded through June 2026, hitting a peak of $1.50 trillion, up by 50% from a year earlier",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Liquidation, Leverage and Optimal Margin in Bitcoin Futures Markets",
+   "url": "https://arxiv.org/abs/2102.04591",
+   "publisher": "arXiv",
+   "date": "2021-02-09",
+   "excerpt": "Using the generalized extreme value theory to characterize tail distributions, we address liquidation, leverage, and optimal margins for bitcoin long and short futures positions. The empirical analysis of perpetual bitcoin futures on BitMEX shows that (1) daily forced liquidations to out- standing futures are substantial at 3.51%, and 1.89% for long and short; (2) investors got forced liquidation do trade aggressively with average leverage of 60X; and (3) exchanges should elevate current 1% margin requirement to 33% (3X leverage) for long and 20% (5X leverage) for short to reduce the daily margin call probability to 1%. Our results further suggest normality assumption on return significantly underestimates optimal margins.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Path-dependence of Leveraged ETF returns",
+   "url": "https://math.nyu.edu/~avellane/LeveragedETF20090515.pdf",
+   "publisher": "Courant Institute of Mathematical Sciences, NYU",
+   "date": "2009-05-19",
+   "excerpt": "Lt/L0 = (St/S0)^β · exp{((1−β)r − f)t + β∫λ ds + ((β−β²)/2)∫σ² ds} ... the holder of an LETF has negative exposure to the realized variance of the underlying asset ... In 2008, most leveraged ETFs underperformed the corresponding static strategies.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Dynamics of Leveraged and Inverse Exchange-Traded Funds",
+   "url": "https://joim.com/wp-content/uploads/emember/downloads/p0283.pdf",
+   "publisher": "Journal of Investment Management",
+   "date": "2009-10-01",
+   "excerpt": "Doubling the index's 10% fall on the first day pushes the fund's NAV to $80. ... The next day, the fund's NAV climbs to $96 upon doubling the index's 10% gain. ... Specifically, if volatility is sufficiently high, the median investor will experience a long-run erosion in value in a leveraged or inverse ETF.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Empirical properties of asset returns: stylized facts and statistical issues",
+   "url": "https://econpapers.repec.org/RePEc:taf:quantf:v:1:y:2001:i:2:p:223-236",
+   "publisher": "Taylor & Francis",
+   "date": "2001-02-01",
+   "excerpt": "We present a set of stylized empirical facts emerging from the statistical analysis of price variations",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Revisiting Cont's Stylized Facts for Modern Stock Markets",
+   "url": "https://arxiv.org/abs/2311.07738v2",
+   "publisher": "arXiv",
+   "date": "2024-05-20",
+   "excerpt": "In 2001, Rama Cont introduced a now-widely used set of 'stylized facts' ... We test both of these propositions by attempting to replicate each of Cont's 11 stylized facts ... We find conclusive evidence for eight of Cont's original facts and no support for the remaining three.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Good and bad properties of the Kelly criterion (published as: Long-term capital growth: the good and bad properties of the Kelly and fractional Kelly capital growth criteria)",
+   "url": "https://www.stat.berkeley.edu/~aldous/157/Papers/Good_Bad_Kelly.pdf",
+   "publisher": "Quantitative Finance (Taylor & Francis)",
+   "date": "2010-01-01",
+   "excerpt": "We summarize what we regard as the good and bad properties of the Kelly criterion and its variants. ... The main disadvantage of the Kelly criterion is that its suggested wagers may be very large. ... Hence, the Kelly criterion can be very risky in the short term. ... growth is traded off for security with the use of fractional Kelly strategies ... Hence it never pays to bet more than the Kelly strategy because then risk increases (lower security) ... As you exceed the Kelly bets more and more, risk increases and long term growth falls ... Given the extreme sensitivity of E log calculations to errors in mean estimates, these estimates must be accurate and to be on the safe side,the size of the wagers should be reduced.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "ref",
+   "title": "Unified Trading Risk Management — Liquidation Process",
+   "url": "https://www.bybit.com/en/help-center/article/UTA-Trading-Rules-Liquidation-Process",
+   "publisher": "Bybit Help Center",
+   "date": "2026-12-22",
+   "excerpt": "Liquidation Price (Long) = [(Entry Price × Position Size) − (Entry Price × Position Size ÷ Leverage) − (Extra Margin Added ÷ ( 1 − Taker Fee Rate)) − MM Deduction] ÷ [Position Size − (Position Size × MM Rate)] ... Liquidation Price (Short) = [(Entry Price × Position Size) + (Entry Price × Position Size ÷ Leverage) + (Extra Margin Added ÷ ( 1 + Taker Fee Rate)) + MM Deduction] ÷ [Position Size + (Position Size × MM Rate)] ... Trader A initially placed a long entry of 1 BTC at 40,000 USDT with 50x leverage. Subsequently, he manually added 3,000 USDT more to his position margin. Assuming the maintenance margin rate is 0.5% and the taker fee rate is 0.0550%. ... Fee to Close = 1 x 40,000 × (1 − 1 ÷ 50) × 0.055% = 21.56 USDT ... Maintenance Margin = (40,000 x 0.5%) − 0 + 21.56 = 221.56 USDT ... Liquidation Price = [(40,000 × 1) − (40,000 × 1 ÷ 50) − (3,000 ÷ ( 1 − 0.0550%)) − 0] ÷ [1 − (1 × 0.5%)] = 36,380.25 USDT",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "An Application of Extreme Value Theory for Measuring Financial Risk",
+   "url": "https://doc.rero.ch/record/321846/files/10614_2006_Article_9025.pdf",
+   "publisher": "Springer",
+   "date": "2006-05-01",
+   "excerpt": "Assessing the probability of rare and extreme events is an important issue in the risk management of financial portfolios. Extreme value theory provides the solid fundamentals needed for the statistical modelling of such events and the computation of extreme risk measures. The focus of the paper is on the use of extreme value theory to compute tail risk measures and the related confidence intervals, applying it to several major stock market indices. ... However, the threshold method uses data more efficiently and, for that reason, seems to become the method of choice in recent applications.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  }
+ ],
+ "words": 1382,
+ "read_min": 7,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 375,
+ "queue_by": "omid",
+ "publish_at": "2027-04-08T20:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

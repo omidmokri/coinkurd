@@ -1,6 +1,2249 @@
 {
- "updated_at": "2026-12-23T13:02:00Z",
+ "updated_at": "2026-12-23T13:27:47Z",
  "items": [
+  {
+   "slug": "a0380-filtering-trades-with-forward-looking-risk-measures",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "risk",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "VIX",
+    "BTC"
+   ],
+   "title": {
+    "fa": "استراتژی‌های فیلتر کردن معاملات با معیارهای پیش‌نگر ریسک"
+   },
+   "dek": {
+    "fa": "راهنمای نظری و عملی ساختن یک «دروازهٔ ریسک» برای معاملات با معیارهای پیش‌نگر مانند VIX، صرف ریسک واریانس، شیب ساختار زمانی نوسان و چولگی؛ با محاسبهٔ گام‌به‌گام حرکت مورد انتظار، فاصلهٔ حد ضرر و اندازهٔ موقعیت روی دادهٔ امروز."
+   },
+   "read_min": 5,
+   "n_refs": 14,
+   "publish_at": "2027-04-18T16:30:00Z",
+   "queue_n": 380,
+   "created_at": "2026-12-23T13:23:57+00:00"
+  },
+  {
+   "slug": "a0320-regime-switching-models-for-detecting-shifts-in-the-stock-bond-c",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "macro",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "US10Y",
+    "VIX"
+   ],
+   "title": {
+    "fa": "مدل‌های رژیم‌سوئیچینگ برای تشخیص تغییر رژیم همبستگی اوراق و سهام"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی تشخیص تغییر رژیم همبستگی سهام و اوراق با مدل مارکوف دووضعیتی همیلتون؛ از ماتریس انتقال و طول عمر مورد انتظار رژیم تا یک گام فیلتر همیلتون و اثر آن بر واریانس پرتفوی، روی دادهٔ امروز."
+   },
+   "read_min": 5,
+   "n_refs": 12,
+   "publish_at": "2027-04-18T12:30:00Z",
+   "queue_n": 320,
+   "created_at": "2026-12-23T13:23:40+00:00"
+  },
+  {
+   "slug": "a0251-quantifying-how-real-interest-rate-changes-alter-the-opportunity",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "commodities",
+   "level": "advanced",
+   "markets": [
+    "GOLD",
+    "US10Y",
+    "DXY"
+   ],
+   "title": {
+    "fa": "کمی‌سازی اثر تغییرات نرخ بهره واقعی بر فرصت هزینه نگهداری طلا"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی هزینهٔ فرصت نگه‌داری یک اونس طلا بر حسب بازده واقعی اوراق تورم‌محور آمریکا (TIPS)؛ از تعریف «حمل خالص» تا محاسبهٔ دلاری اثر هر واحد درصد تغییر نرخ واقعی، گام‌به‌گام روی دادهٔ امروز."
+   },
+   "read_min": 6,
+   "n_refs": 16,
+   "publish_at": "2027-04-18T08:30:00Z",
+   "queue_n": 251,
+   "created_at": "2026-12-23T13:23:22+00:00"
+  },
+  {
+   "slug": "a0142-modelling-event-risk-around-inflation-and-employment-reports",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "stocks",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "VIX",
+    "US10Y"
+   ],
+   "title": {
+    "fa": "مدل‌سازی ریسک رویداد در اطراف گزارش‌های تورم و اشتغال"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی ریسک رویداد شاخص سهام در روزهای انتشار CPI و گزارش اشتغال با مدل «پخش عادی به‌اضافهٔ پرش رویداد»؛ از استانداردسازی غافلگیری تا واریانس اضافهٔ روز خبر و ارزش در معرض ریسک روز رویداد، گام‌به‌گام روی دادهٔ امروز."
+   },
+   "read_min": 5,
+   "n_refs": 17,
+   "publish_at": "2027-04-18T04:30:00Z",
+   "queue_n": 142,
+   "created_at": "2026-12-23T13:23:03+00:00"
+  },
+  {
+   "slug": "a0053-quantifying-the-effect-of-japanese-verbal-intervention-on-the-im",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "forex",
+   "level": "advanced",
+   "markets": [
+    "USDJPY",
+    "DXY"
+   ],
+   "title": {
+    "fa": "کمی‌سازی اثر مداخلات کلامی بانک مرکزی ژاپن بر ساختار نوسان ضمنی"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی اینکه هشدارهای کلامی مقام‌های ژاپنی درباره ین چگونه در سطح، ساختار زمانی و چولگی نوسان ضمنی USD/JPY قیمت می‌خورد؛ با استخراج «واریانس رویداد» و مقایسهٔ آن با جابه‌جایی واقعی مداخلهٔ ژوئیه، گام‌به‌گام روی دادهٔ امروز."
+   },
+   "read_min": 7,
+   "n_refs": 16,
+   "publish_at": "2027-04-18T00:30:00Z",
+   "queue_n": 53,
+   "created_at": "2026-12-23T13:22:43+00:00"
+  },
+  {
+   "slug": "a0882-account-base-currency-risk-how-local-currency-moves-change-a-tra",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "risk",
+   "level": "intermediate",
+   "markets": [
+    "USDJPY",
+    "EURUSD",
+    "DXY"
+   ],
+   "title": {
+    "fa": "ریسک ارز پایه حساب: اثر نوسان ارز محلی بر بازده دلاری معامله‌گر"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی اثر نوسان ارز محلی بر بازده دلاری معامله‌گر: از فرمول بازده ترکیبی و نوسان ترکیبی تا اندازهٔ ریسک و هزینهٔ تقریبی پوشش، با داده‌های یک سال اخیر ین و یورو."
+   },
+   "read_min": 5,
+   "n_refs": 11,
+   "publish_at": "2027-04-17T20:30:00Z",
+   "queue_n": 882,
+   "created_at": "2026-12-23T13:26:07+00:00"
+  },
+  {
+   "slug": "a0823-balance-sheet-recessions-and-private-deleveraging-japan-in-the-1",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "macro",
+   "level": "advanced",
+   "markets": [
+    "N225",
+    "USDJPY"
+   ],
+   "title": {
+    "fa": "رکودهای ترازنامه‌ای و دوره‌های اهرم‌زدایی خصوصی: ژاپن دهه ۱۹۹۰"
+   },
+   "dek": {
+    "fa": "درک کنید که چرا ژاپن پس از ترکیدن حباب 1990 با وجود نرخ‌های پایین سال‌ها رشد نکرد، و چگونه با تراز بخش‌ها، رشد اعتبار و یک ترازنامهٔ فرضی، طول دورهٔ اهرم‌زدایی را کمّی کنید."
+   },
+   "read_min": 4,
+   "n_refs": 9,
+   "publish_at": "2027-04-17T16:30:00Z",
+   "queue_n": 823,
+   "created_at": "2026-12-23T13:25:46+00:00"
+  },
+  {
+   "slug": "a0752-lme-stocks-and-shortage-events-the-cash-to-3m-and-tom-next-sprea",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "commodities",
+   "level": "advanced",
+   "markets": [
+    "COPPER"
+   ],
+   "title": {
+    "fa": "ذخایر LME و رویدادهای کمبود: اسپرد Cash-to-3M و Tom-Next در مس"
+   },
+   "dek": {
+    "fa": "بیاموزید که اسپرد نقد تا سه‌ماهه و تام‌نکست مس در LME چگونه از وضعیت موجودی خبر می‌دهند و چطور با دادهٔ این هفته بازده رفاهی ضمنی و هزینهٔ جلوبردن موقعیت را کمّی کنید."
+   },
+   "read_min": 5,
+   "n_refs": 10,
+   "publish_at": "2027-04-17T12:30:00Z",
+   "queue_n": 752,
+   "created_at": "2026-12-23T13:25:26+00:00"
+  },
+  {
+   "slug": "a0643-tick-size-and-spreads-in-low-priced-stocks-evidence-from-the-tic",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "stocks",
+   "level": "advanced",
+   "markets": [
+    "RUT"
+   ],
+   "title": {
+    "fa": "اندازه تیک و اسپرد در سهام کم‌قیمت: شواهد برنامه آزمایشی Tick Size Pilot"
+   },
+   "dek": {
+    "fa": "درک کنید که چرا بزرگ‌کردن گام قیمت در برنامهٔ آزمایشی SEC اسپرد سفارش‌های کوچک را بالا برد ولی عمق سفارش‌های بزرگ را افزایش داد، و چگونه تیک نسبی و هزینهٔ رفت‌وبرگشت را برای سهام کم‌قیمت محاسبه کنید."
+   },
+   "read_min": 5,
+   "n_refs": 8,
+   "publish_at": "2027-04-17T08:30:00Z",
+   "queue_n": 643,
+   "created_at": "2026-12-23T13:25:06+00:00"
+  },
+  {
+   "slug": "a0553-corporate-profit-repatriation-to-the-us-and-the-effect-of-the-20",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "forex",
+   "level": "advanced",
+   "markets": [
+    "DXY",
+    "EURUSD"
+   ],
+   "title": {
+    "fa": "بازگشت سود شرکت‌ها به آمریکا (Repatriation) و اثر قانون مالیاتی ۲۰۱۷ بر دلار"
+   },
+   "dek": {
+    "fa": "درک کنید که چرا بازگشت صدها میلیارد دلار سود شرکت‌های آمریکایی در 2005 و 2018 اثر ارزی کوچکی داشت و چگونه با ضریب سهم غیر دلاری، جریان خالص تقاضای دلار را کمّی کنید."
+   },
+   "read_min": 5,
+   "n_refs": 10,
+   "publish_at": "2027-04-17T04:30:00Z",
+   "queue_n": 553,
+   "created_at": "2026-12-23T13:24:46+00:00"
+  },
+  {
+   "slug": "a0460-comprehensive-behavioural-risk-management-strategies-for-active",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "psychology",
+   "level": "advanced",
+   "markets": [
+    "BTC",
+    "SPX"
+   ],
+   "title": {
+    "fa": "استراتژی‌های جامع مدیریت ریسک رفتاری برای معامله‌گران فعال"
+   },
+   "dek": {
+    "fa": "راهنمای نظری و عملی ساختن یک سامانهٔ مدیریت ریسک رفتاری برای معامله‌گر فعال: از تعهد پیشینی و سقف زیان روزانه تا کنترل ریسک پس از سود و زیان، با محاسبهٔ گام‌به‌گام روی دادهٔ لیکوئیدیشن‌های دسامبر 2026."
+   },
+   "read_min": 5,
+   "n_refs": 12,
+   "publish_at": "2027-04-17T00:30:00Z",
+   "queue_n": 460,
+   "created_at": "2026-12-23T13:24:15+00:00"
+  },
+  {
+   "slug": "a0379-analysing-dynamic-correlation-behaviour-during-periods-of-market",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "risk",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "VIX",
+    "BTC"
+   ],
+   "title": {
+    "fa": "تحلیل رفتار همبستگی‌های پویا در دوره‌های تنش بازار"
+   },
+   "dek": {
+    "fa": "درک کنید که چرا همبستگی میان دارایی‌ها در روزهای تنش جهش می‌کند، چگونه مدل همبستگی شرطی پویا (DCC) این جهش را روزبه‌روز به‌روزرسانی می‌کند و این تغییر با دادهٔ دسامبر 2026 چه اثری بر ریسک یک سبد دوداراییه دارد."
+   },
+   "read_min": 5,
+   "n_refs": 12,
+   "publish_at": "2027-04-16T20:30:00Z",
+   "queue_n": 379,
+   "created_at": "2026-12-23T13:23:57+00:00"
+  },
+  {
+   "slug": "a0319-analysing-yield-curve-behaviour-across-market-liquidity-regimes",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "macro",
+   "level": "advanced",
+   "markets": [
+    "US10Y",
+    "DXY"
+   ],
+   "title": {
+    "fa": "تحلیل رفتار منحنی بازده در رژیم‌های مختلف نقدینگی بازار"
+   },
+   "dek": {
+    "fa": "بیاموزید که شیب و نوسان منحنی بازده خزانهٔ آمریکا در رژیم‌های نقدینگی فراوان، کمیاب و بحرانی چگونه رفتار متفاوتی دارد و چگونه با نرخ ریپو، ذخایر و خریدهای فدرال رزرو رژیم کنونی را به‌صورت کمّی تشخیص دهید."
+   },
+   "read_min": 5,
+   "n_refs": 13,
+   "publish_at": "2027-04-16T16:30:00Z",
+   "queue_n": 319,
+   "created_at": "2026-12-23T13:23:39+00:00"
+  },
+  {
+   "slug": "a0250-analysing-the-effect-of-unexpected-supply-shocks-on-the-futures",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "commodities",
+   "level": "advanced",
+   "markets": [
+    "BRENT",
+    "OIL"
+   ],
+   "title": {
+    "fa": "تحلیل اثر شوک‌های عرضه غیرمنتظره بر ساختار ترم و نوسان"
+   },
+   "dek": {
+    "fa": "درک کنید که شوک عرضهٔ غیرمنتظره چگونه ابتدا شیب جلوی منحنی قراردادهای آتی را تند می‌کند، چرا نوسان قیمت به شیب منحنی و ظرفیت مازاد وابسته است، و چگونه این دو را با دادهٔ نفت برنت و WTI در دسامبر 2026 کمّی کنید."
+   },
+   "read_min": 4,
+   "n_refs": 12,
+   "publish_at": "2027-04-16T12:30:00Z",
+   "queue_n": 250,
+   "created_at": "2026-12-23T13:23:21+00:00"
+  },
+  {
+   "slug": "a0141-measuring-the-effect-of-real-interest-rate-changes-on-real-estat",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "stocks",
+   "level": "advanced",
+   "markets": [
+    "US10Y",
+    "SPX"
+   ],
+   "title": {
+    "fa": "اندازه‌گیری اثر تغییرات نرخ بهره واقعی بر سهام املاک و مستغلات"
+   },
+   "dek": {
+    "fa": "بیاموزید که چگونه تغییر نرخ بهرهٔ واقعی از راه نرخ سرمایه‌گذاری (Cap Rate) و اهرم مالی به قیمت سهام صندوق‌های املاک و مستغلات (REIT) منتقل می‌شود و چگونه این اثر را با بازده امروز اوراق تورم‌محور آمریکا گام‌به‌گام اندازه بگیرید."
+   },
+   "read_min": 5,
+   "n_refs": 11,
+   "publish_at": "2027-04-16T08:30:00Z",
+   "queue_n": 141,
+   "created_at": "2026-12-23T13:23:03+00:00"
+  },
+  {
+   "slug": "a0052-hedging-strategies-for-long-term-carry-positions-when-volatility",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "forex",
+   "level": "advanced",
+   "markets": [
+    "USDJPY",
+    "DXY",
+    "VIX"
+   ],
+   "title": {
+    "fa": "استراتژی‌های هجینگ برای پوزیشن‌های بلندمدت حمل در شرایط افزایش نوسان"
+   },
+   "dek": {
+    "fa": "راهنمای نظری و عملی پوشش ریسک پوزیشن‌های حمل ارزی؛ از نسبت حمل به نوسان و اندازه‌گیری بر پایهٔ نوسان تا بیمهٔ دم با اختیار معامله، روی دادهٔ امروز دلار/ین."
+   },
+   "read_min": 5,
+   "n_refs": 13,
+   "publish_at": "2027-04-16T04:30:00Z",
+   "queue_n": 52,
+   "created_at": "2026-12-23T13:22:43+00:00"
+  },
+  {
+   "slug": "a0960-big-five-personality-traits-and-trading-behaviour-research-evide",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "psychology",
+   "level": "intermediate",
+   "markets": [
+    "BTC",
+    "VIX",
+    "SPX"
+   ],
+   "title": {
+    "fa": "ویژگی‌های شخصیتی پنج‌عاملی و رفتار معاملاتی: شواهد پژوهشی درباره روان‌رنجوری و برون‌گرایی"
+   },
+   "dek": {
+    "fa": "درک کنید که روان‌رنجوری و برون‌گرایی چگونه با اندازهٔ ریسک، قیمت پرداختی و افق سرمایه‌گذاری ارتباط دارند و چطور می‌توان نیمرخ شخصیت را به قاعدهٔ اجرایی اندازهٔ پوزیشن تبدیل کرد."
+   },
+   "read_min": 4,
+   "n_refs": 9,
+   "publish_at": "2027-04-16T00:30:00Z",
+   "queue_n": 960,
+   "created_at": "2026-12-23T13:26:28+00:00"
+  },
+  {
+   "slug": "a0881-customer-asset-segregation-and-compensation-funds-sipc-and-simil",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "risk",
+   "level": "intermediate",
+   "markets": [
+    "SPX",
+    "BTC"
+   ],
+   "title": {
+    "fa": "جداسازی دارایی مشتری و صندوق‌های جبران خسارت: SIPC و قواعد مشابه"
+   },
+   "dek": {
+    "fa": "درک کنید که جداسازی دارایی مشتری و صندوق جبران خسارت SIPC در ورشکستگی کارگزار چه چیزی را پوشش می‌دهند و چه چیزی را نه؛ با سناریوهای عددی و مقایسه با صرافی‌های رمزارز."
+   },
+   "read_min": 4,
+   "n_refs": 9,
+   "publish_at": "2027-04-15T20:30:00Z",
+   "queue_n": 881,
+   "created_at": "2026-12-23T13:26:07+00:00"
+  },
+  {
+   "slug": "a0822-the-btfp-and-the-discount-window-the-federal-reserve-s-emergency",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "macro",
+   "level": "advanced",
+   "markets": [
+    "US10Y",
+    "DXY"
+   ],
+   "title": {
+    "fa": "تسهیلات BTFP و پنجره تنزیل: ابزارهای نقدینگی اضطراری فدرال رزرو"
+   },
+   "dek": {
+    "fa": "درک کنید که پنجرهٔ تنزیل و تسهیلات BTFP چگونه کار می‌کنند، چرا ارزش‌گذاری وثیقه به ارزش اسمی و ننگ استقراض اهمیت دارند و چگونه ساختار نرخ‌های امروز فدرال رزرو را برای سنجش تنش نقدینگی بخوانیم."
+   },
+   "read_min": 4,
+   "n_refs": 9,
+   "publish_at": "2027-04-15T16:30:00Z",
+   "queue_n": 822,
+   "created_at": "2026-12-23T13:25:45+00:00"
+  },
+  {
+   "slug": "a0751-silver-as-a-by-product-of-lead-zinc-and-copper-mines-why-silver",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "commodities",
+   "level": "advanced",
+   "markets": [
+    "SILVER",
+    "COPPER",
+    "GOLD"
+   ],
+   "title": {
+    "fa": "نقره به‌عنوان محصول جانبی معادن سرب، روی و مس: چرا عرضه نقره به قیمت آن کم‌کشش است"
+   },
+   "dek": {
+    "fa": "درک کنید که چرا بیشتر نقرهٔ جهان همراه فلزات دیگر استخراج می‌شود و این ساختار چگونه کشش عرضهٔ نقره را پایین نگه می‌دارد؛ با برآورد کمی روی دادهٔ امروز."
+   },
+   "read_min": 4,
+   "n_refs": 11,
+   "publish_at": "2027-04-15T12:30:00Z",
+   "queue_n": 751,
+   "created_at": "2026-12-23T13:25:26+00:00"
+  },
+  {
+   "slug": "a0642-luld-trading-pauses-and-market-wide-circuit-breakers-mechanics-a",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "stocks",
+   "level": "intermediate",
+   "markets": [
+    "SPX",
+    "VIX",
+    "NVDA"
+   ],
+   "title": {
+    "fa": "توقف‌های معاملاتی LULD و مدارشکن‌های بازار: سازوکار و رفتار قیمت پس از توقف"
+   },
+   "dek": {
+    "fa": "درک کنید که سازوکار حد بالا و پایین (LULD) برای تک‌سهم‌ها و مدارشکن‌های سراسری بازار آمریکا چگونه کار می‌کنند، فاصلهٔ امروز شاخص تا آستانه‌های توقف را چگونه بر حسب انحراف معیار بسنجید، و پژوهش‌ها دربارهٔ قیمت و نقدشوندگی پس از توقف چه می‌گویند."
+   },
+   "read_min": 5,
+   "n_refs": 10,
+   "publish_at": "2027-04-15T08:30:00Z",
+   "queue_n": 642,
+   "created_at": "2026-12-23T13:25:05+00:00"
+  },
+  {
+   "slug": "a0552-the-dollar-s-share-of-global-reserves-cofer-and-the-de-dollarisa",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "forex",
+   "level": "advanced",
+   "markets": [
+    "DXY",
+    "USDJPY",
+    "GOLD"
+   ],
+   "title": {
+    "fa": "سهم دلار در ذخایر جهانی (COFER) و ادعای دلارزدایی: داده‌ها چه می‌گویند"
+   },
+   "dek": {
+    "fa": "راهنمای نظری و عملی خواندن دادهٔ COFER صندوق بین‌المللی پول: چگونه کاهش سهم دلار را به اثر ارزش‌گذاری نرخ ارز، فروش فعال و بازنگری داده تفکیک کنیم و چرا یک فصل افت، به‌تنهایی دلیل «دلارزدایی» نیست؛ با دادهٔ فصل سوم 2026 که 21 دسامبر منتشر شد."
+   },
+   "read_min": 5,
+   "n_refs": 12,
+   "publish_at": "2027-04-15T04:30:00Z",
+   "queue_n": 552,
+   "created_at": "2026-12-23T13:24:46+00:00"
+  },
+  {
+   "slug": "a0459-modelling-the-combined-effect-of-cognitive-biases-on-real-perfor",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "psychology",
+   "level": "advanced",
+   "markets": [
+    "BTC",
+    "SPX",
+    "VIX"
+   ],
+   "title": {
+    "fa": "مدل‌سازی اثر ترکیبی تورش‌های شناختی بر عملکرد واقعی"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی اینکه سه تورش رایج، هر کدام یکی از سه پارامتر سیستم معاملاتی (نرخ برد، نسبت سود به زیان و اندازهٔ پوزیشن) را تحریف می‌کنند و چرا اثر هم‌زمان آن‌ها بر رشد هندسی سرمایه بسیار بزرگ‌تر از جمع اثرهای جداگانه است؛ با یک مدل حسابی ساده و دادهٔ پرنوسان دسامبر 2026."
+   },
+   "read_min": 5,
+   "n_refs": 12,
+   "publish_at": "2027-04-15T00:30:00Z",
+   "queue_n": 459,
+   "created_at": "2026-12-23T13:24:14+00:00"
+  },
+  {
+   "slug": "a0378-modelling-the-opportunity-cost-of-holding-liquidity-across-regim",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "risk",
+   "level": "advanced",
+   "markets": [
+    "US10Y",
+    "VIX"
+   ],
+   "title": {
+    "fa": "مدل‌سازی هزینه فرصت و نگهداری نقدینگی در رژیم‌های مختلف"
+   },
+   "dek": {
+    "fa": "راهنمای نظری و عملی تعیین اندازهٔ بهینهٔ نقدینگی با مدل موجودی بامول-توبین: چرا موجودی نقد عملیاتی با ریشهٔ دوم نرخ بهره کوچک می‌شود، چگونه آن را در رژیم نرخ صفر 2020، اوج 2023 و نرخ امروز حساب کنیم و چرا لایهٔ احتیاطی نقدینگی تابع رژیم نوسان است نه نرخ."
+   },
+   "read_min": 5,
+   "n_refs": 12,
+   "publish_at": "2027-04-14T20:30:00Z",
+   "queue_n": 378,
+   "created_at": "2026-12-23T13:23:57+00:00"
+  },
+  {
+   "slug": "a0318-measuring-how-supply-shocks-move-inflation-expectations-and-the",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "macro",
+   "level": "advanced",
+   "markets": [
+    "BRENT",
+    "OIL",
+    "US10Y"
+   ],
+   "title": {
+    "fa": "اندازه‌گیری اثر شوک‌های عرضه بر انتظارات تورمی و منحنی"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی مسیر انتقال یک شوک عرضهٔ نفت از قیمت برنت به تورم مصرف‌کننده، انتظارات خانوارها، نرخ‌های تورم سربه‌سر و در نهایت بازده اسمی؛ با تفکیک شوک عرضه از شوک تقاضا و آزمون «لنگر» انتظارات روی داده‌های هفتهٔ پایانی دسامبر 2026."
+   },
+   "read_min": 5,
+   "n_refs": 17,
+   "publish_at": "2027-04-14T16:30:00Z",
+   "queue_n": 318,
+   "created_at": "2026-12-23T13:23:39+00:00"
+  },
+  {
+   "slug": "a0249-forecasting-oil-price-moves-from-futures-curve-changes-and-inven",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "commodities",
+   "level": "advanced",
+   "markets": [
+    "BRENT",
+    "OIL"
+   ],
+   "title": {
+    "fa": "مدل‌های پیش‌بینی حرکت نفت بر اساس تغییرات منحنی آتی و موجودی"
+   },
+   "dek": {
+    "fa": "بیاموزید که سه خانوادهٔ مدل پیش‌بینی نفت، یعنی پیش‌بینی بدون تغییر، قیمت آتی و مدل‌های اسپرد و موجودی، هر کدام چه اطلاعاتی دارند و چرا شواهد پژوهشی نسبت به قدرت پیش‌بینی منحنی آتی محتاط است."
+   },
+   "read_min": 5,
+   "n_refs": 13,
+   "publish_at": "2027-04-14T12:30:00Z",
+   "queue_n": 249,
+   "created_at": "2026-12-23T13:23:21+00:00"
+  },
+  {
+   "slug": "a0140-s-p-500-behaviour-across-term-premium-regimes",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "stocks",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "US10Y",
+    "VIX"
+   ],
+   "title": {
+    "fa": "تحلیل رفتار شاخص S&P 500 در رژیم‌های مختلف Term Premium"
+   },
+   "dek": {
+    "fa": "راهنمای نظری و عملی برای اینکه بفهمید افزایش بازده اوراق ده‌ساله از کدام جزء آمده است، انتظار نرخ یا صرف زمانی (Term Premium)، و چرا این تفکیک برای ارزش‌گذاری S&P 500 در شرایط امروز اهمیت دارد."
+   },
+   "read_min": 6,
+   "n_refs": 16,
+   "publish_at": "2027-04-14T08:30:00Z",
+   "queue_n": 140,
+   "created_at": "2026-12-23T13:23:03+00:00"
+  },
+  {
+   "slug": "a0051-how-shifts-in-market-expectations-of-the-ecb-rate-path-move-eur",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "forex",
+   "level": "advanced",
+   "markets": [
+    "EURUSD",
+    "DXY"
+   ],
+   "title": {
+    "fa": "تأثیر تغییرات انتظارات بازار از مسیر نرخ بهره ECB بر EUR/USD"
+   },
+   "dek": {
+    "fa": "درک کنید که چرا نرخ یورو به دلار بیش از خودِ تصمیم بانک مرکزی اروپا به تغییر «مسیر مورد انتظار» نرخ واکنش می‌دهد، و چگونه می‌توان غافلگیری سیاستی را با داده‌های همین هفته به عدد تبدیل کرد."
+   },
+   "read_min": 6,
+   "n_refs": 14,
+   "publish_at": "2027-04-14T04:30:00Z",
+   "queue_n": 51,
+   "created_at": "2026-12-23T13:22:42+00:00"
+  },
+  {
+   "slug": "a0959-emotional-spillover-from-personal-life-into-trading-evidence-on",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "psychology",
+   "level": "intermediate",
+   "markets": [
+    "SPX",
+    "VIX"
+   ],
+   "title": {
+    "fa": "سرریز هیجان از زندگی شخصی به معامله: شواهد اثر رویدادهای زندگی بر تصمیم مالی"
+   },
+   "dek": {
+    "fa": "درک کنید که هیجانی که از زندگی شخصی، مانند سوگ، جدایی، بی‌خوابی یا فشار کاری، به میز معامله می‌آید چگونه قیمت‌گذاری ذهنی و ریسک‌پذیری را جابه‌جا می‌کند، و چگونه می‌توان برای آن یک پروتکل کمی تعریف کرد."
+   },
+   "read_min": 5,
+   "n_refs": 10,
+   "publish_at": "2027-04-14T00:30:00Z",
+   "queue_n": 959,
+   "created_at": "2026-12-23T13:26:27+00:00"
+  },
+  {
+   "slug": "a0880-broker-and-exchange-counterparty-risk-lessons-from-mf-global-and",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "risk",
+   "level": "advanced",
+   "markets": [
+    "BTC"
+   ],
+   "title": {
+    "fa": "ریسک طرف مقابل بروکر و صرافی: درس‌های MF Global و FTX برای نگهداری سرمایه"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی ریسک طرف مقابل کارگزار و صرافی: از تفکیک احتمال ورشکستگی و زیانِ پس از آن تا سقف تمرکز سرمایه نزد هر واسطه، با درس‌های دو ورشکستگی MF Global و FTX و داده‌های همین ماه."
+   },
+   "read_min": 5,
+   "n_refs": 8,
+   "publish_at": "2027-04-13T20:30:00Z",
+   "queue_n": 880,
+   "created_at": "2026-12-23T13:26:06+00:00"
+  },
+  {
+   "slug": "a0821-private-credit-and-leveraged-loans-the-hidden-corporate-debt-ris",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "macro",
+   "level": "advanced",
+   "markets": [
+    "US10Y",
+    "SPX"
+   ],
+   "title": {
+    "fa": "اعتبار خصوصی (Private Credit) و وام‌های اهرمی: ریسک پنهان بدهی شرکتی در نرخ بالا"
+   },
+   "dek": {
+    "fa": "درک کنید که چرا نرخ نکول اعتبار خصوصی در نوامبر 2026 پایین آمد ولی فشار واقعی بر وام‌گیرندگان اهرمی کم نشد، نکول‌های «نرم» مانند پرداخت غیرنقدی بهره و تمدید سررسید چگونه ریسک را پنهان می‌کنند، و چگونه پوشش بهره را در سناریوی نرخ بالا گام‌به‌گام بسنجید."
+   },
+   "read_min": 5,
+   "n_refs": 9,
+   "publish_at": "2027-04-13T16:30:00Z",
+   "queue_n": 821,
+   "created_at": "2026-12-23T13:25:45+00:00"
+  },
+  {
+   "slug": "a0750-commodity-etfs-and-futures-uso-tracking-error-and-its-restructur",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "commodities",
+   "level": "advanced",
+   "markets": [
+    "OIL",
+    "BRENT"
+   ],
+   "title": {
+    "fa": "ETFهای کالایی و آتی: خطای ردیابی USO و تغییر ساختار پس از ۲۰۲۰"
+   },
+   "dek": {
+    "fa": "درک کنید که چرا صندوقی مانند USO نفت فیزیکی نگه نمی‌دارد و بازدهش می‌تواند فرسنگ‌ها با قیمت نقدی نفت فاصله بگیرد، ساختار بازار آتی (کانتانگو و بک‌وارداسیون) و غلتاندن قراردادها چه سهمی در این فاصله دارند، و پس از بحران 2020 چه چیزی در ساختار صندوق تغییر کرد."
+   },
+   "read_min": 5,
+   "n_refs": 8,
+   "publish_at": "2027-04-13T12:30:00Z",
+   "queue_n": 750,
+   "created_at": "2026-12-23T13:25:25+00:00"
+  },
+  {
+   "slug": "a0641-opening-and-closing-auctions-on-nyse-and-nasdaq-moc-order-imbala",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "stocks",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "NDX",
+    "VIX"
+   ],
+   "title": {
+    "fa": "حراج بازگشایی و بسته‌شدن در NYSE و نزدک: عدم تعادل سفارش MOC و حرکت قیمت پایان روز"
+   },
+   "dek": {
+    "fa": "بیاموزید که حراج‌های بازگشایی و بسته‌شدن در بورس‌های آمریکا چگونه قیمت پایانی را تعیین می‌کنند، پیام عدم تعادل سفارش (Imbalance) چه اطلاعاتی می‌دهد، و چگونه اندازهٔ یک عدم تعادل MOC را نسبت به حجم معمول حراج، روی دادهٔ هفتهٔ سررسید بزرگ دسامبر 2026 کمّی کنید."
+   },
+   "read_min": 5,
+   "n_refs": 10,
+   "publish_at": "2027-04-13T08:30:00Z",
+   "queue_n": 641,
+   "created_at": "2026-12-23T13:25:05+00:00"
+  },
+  {
+   "slug": "a0551-foreign-purchases-of-treasuries-in-tic-data-and-their-support-fo",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "forex",
+   "level": "advanced",
+   "markets": [
+    "DXY",
+    "US10Y"
+   ],
+   "title": {
+    "fa": "جریان خرید خارجی اوراق خزانه در داده‌های TIC و پشتیبانی آن از دلار"
+   },
+   "dek": {
+    "fa": "درک کنید که داده‌های ماهانهٔ TIC دربارهٔ تقاضای خارجی برای اوراق خزانهٔ آمریکا چه می‌گویند، چرا تفکیک خریدار رسمی و خصوصی و اسناد کوتاه‌مدت و بلندمدت اهمیت دارد، و چگونه با دادهٔ اکتبر 2026 و حراج دسامبر ارتباط این جریان‌ها با دلار را کمّی بسنجید."
+   },
+   "read_min": 6,
+   "n_refs": 9,
+   "publish_at": "2027-04-13T04:30:00Z",
+   "queue_n": 551,
+   "created_at": "2026-12-23T13:24:45+00:00"
+  },
+  {
+   "slug": "a0458-behaviour-under-ambiguity-and-conflicting-information",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "psychology",
+   "level": "advanced",
+   "markets": [
+    "VIX",
+    "DXY",
+    "US10Y"
+   ],
+   "title": {
+    "fa": "تحلیل رفتار در شرایط ابهام و اطلاعات متناقض"
+   },
+   "dek": {
+    "fa": "درک کنید که وقتی داده‌ها هم‌زمان دو جهت مخالف را نشان می‌دهند، ذهن معامله‌گر چه خطاهای نظام‌مندی مرتکب می‌شود، و چگونه با وزن‌دهی صریح به اعتبار هر نشانه، روی گزارش اشتغال نوامبر 2026 داوری شفاف و قابل بازبینی بسازید."
+   },
+   "read_min": 5,
+   "n_refs": 11,
+   "publish_at": "2027-04-13T00:30:00Z",
+   "queue_n": 458,
+   "created_at": "2026-12-23T13:24:14+00:00"
+  },
+  {
+   "slug": "a0377-measuring-event-risk-and-its-effect-on-optimal-portfolio-structu",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "risk",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "VIX",
+    "BTC"
+   ],
+   "title": {
+    "fa": "اندازه‌گیری ریسک رویداد و تأثیر آن بر ساختار بهینه پرتفوی"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی ریسک رویداد: بیاموزید که چگونه حرکت ضمنی اختیار معامله، توزیع واکنش‌های تاریخی و قید جهش را برای تعیین اندازهٔ موقعیت و وزن بهینهٔ سهام در هفتهٔ پرتقویم پایان دسامبر 2026 به کار ببرید."
+   },
+   "read_min": 5,
+   "n_refs": 13,
+   "publish_at": "2027-04-12T20:30:00Z",
+   "queue_n": 377,
+   "created_at": "2026-12-23T13:23:56+00:00"
+  },
+  {
+   "slug": "a0317-trading-strategies-based-on-real-interest-rate-divergence",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "macro",
+   "level": "advanced",
+   "markets": [
+    "USDJPY",
+    "US10Y",
+    "EURUSD"
+   ],
+   "title": {
+    "fa": "استراتژی‌های معاملاتی مبتنی بر واگرایی نرخ بهره واقعی"
+   },
+   "dek": {
+    "fa": "راهنمای نظری و عملی واگرایی نرخ بهرهٔ واقعی: بیاموزید که چگونه نرخ واقعی آمریکا، ژاپن و منطقهٔ یورو را پس از تصمیم‌های دسامبر 2026 محاسبه کنید، سیگنال واگرایی بسازید و ریسک سقوط معاملات بهره‌ای را کمی کنید."
+   },
+   "read_min": 5,
+   "n_refs": 16,
+   "publish_at": "2027-04-12T16:30:00Z",
+   "queue_n": 317,
+   "created_at": "2026-12-23T13:23:39+00:00"
+  },
+  {
+   "slug": "a0248-measuring-volatility-spillovers-between-energy-and-commodity-cur",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "commodities",
+   "level": "advanced",
+   "markets": [
+    "BRENT",
+    "TSX",
+    "DXY"
+   ],
+   "title": {
+    "fa": "اندازه‌گیری سرایت نوسان بین بازار انرژی و بازار ارزهای کالامحور"
+   },
+   "dek": {
+    "fa": "راهنمای نظری و عملی سنجش سرایت نوسان: درک کنید که چرا جهش برنت در دسامبر 2026 به دلار کانادا و کرون نروژ منتقل نشد و چگونه با شاخص Diebold–Yilmaz و کشش‌های تجربی، انتقال شوک انرژی به ارزهای کالامحور را کمی کنید."
+   },
+   "read_min": 5,
+   "n_refs": 14,
+   "publish_at": "2027-04-12T12:30:00Z",
+   "queue_n": 248,
+   "created_at": "2026-12-23T13:23:21+00:00"
+  },
+  {
+   "slug": "a0139-quantifying-the-effect-of-share-buybacks-on-excess-returns-versu",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "stocks",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "AAPL"
+   ],
+   "title": {
+    "fa": "کمی‌سازی اثر بازخرید سهام بر بازده اضافی نسبت به شاخص"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی اثر بازخرید سهام: بیاموزید که چگونه بازخرید خالص، اثر مکانیکی بر سود هر سهم و بازده غیرعادی تعدیل‌شده با عوامل را از هم جدا کنید، با دادهٔ رکورد بازخرید S&P 500 در 2026."
+   },
+   "read_min": 5,
+   "n_refs": 10,
+   "publish_at": "2027-04-12T08:30:00Z",
+   "queue_n": 139,
+   "created_at": "2026-12-23T13:23:02+00:00"
+  },
+  {
+   "slug": "a0050-modeling-price-gap-risk-around-key-macroeconomic-data-releases",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "forex",
+   "level": "advanced",
+   "markets": [
+    "EURUSD",
+    "DXY"
+   ],
+   "title": {
+    "fa": "مدل‌سازی ریسک شکاف قیمتی در زمان انتشار داده‌های کلیدی اقتصاد کلان"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی ریسک شکاف قیمتی: بیاموزید که چرا حد ضرر در لحظهٔ انتشار CPI و PCE تضمین قیمت نیست و چگونه با سناریوی شکاف، اندازهٔ پوزیشن EUR/USD را پیش از انتشار PCE نوامبر تعدیل کنید."
+   },
+   "read_min": 6,
+   "n_refs": 12,
+   "publish_at": "2027-04-12T04:30:00Z",
+   "queue_n": 50,
+   "created_at": "2026-12-23T13:22:42+00:00"
+  },
+  {
+   "slug": "a0958-deliberate-practice-in-trading-building-skill-with-fast-feedback",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "psychology",
+   "level": "intermediate",
+   "markets": [
+    "SPX",
+    "BTC"
+   ],
+   "title": {
+    "fa": "تمرین آگاهانه (Deliberate Practice) در معامله‌گری: ساخت مهارت با بازخورد سریع"
+   },
+   "dek": {
+    "fa": "بیاموزید که تمرین آگاهانه در معامله‌گری چه شرایطی دارد، چرا بازخورد سود و زیان برای یادگیری کند و پرنویز است و چگونه با بازخورد فرایندمحور، مهارت را با هزینهٔ کمتر بسازید."
+   },
+   "read_min": 5,
+   "n_refs": 9,
+   "publish_at": "2027-04-12T00:30:00Z",
+   "queue_n": 958,
+   "created_at": "2026-12-23T13:26:27+00:00"
+  },
+  {
+   "slug": "a0879-timeframe-mismatch-between-analysis-and-stop-loss-the-risk-of-an",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "risk",
+   "level": "advanced",
+   "markets": [
+    "BTC",
+    "VIX"
+   ],
+   "title": {
+    "fa": "ناسازگاری تایم‌فریم تحلیل و حد ضرر: ریسک انتخاب افق زمانی نامتناسب"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی ناسازگاری میان افق فرضیه، تایم‌فریم تحلیل و فاصلهٔ حد ضرر، با محاسبهٔ گام‌به‌گام روی سقوط دسامبر بیت‌کوین و شواهد پژوهشی دربارهٔ ارزش حد ضرر در افق‌های مختلف."
+   },
+   "read_min": 5,
+   "n_refs": 10,
+   "publish_at": "2027-04-11T20:30:00Z",
+   "queue_n": 879,
+   "created_at": "2026-12-23T13:26:06+00:00"
+  },
+  {
+   "slug": "a0820-ted-and-fra-ois-spreads-gauges-of-banking-and-funding-stress",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "macro",
+   "level": "advanced",
+   "markets": [
+    "US10Y",
+    "DXY",
+    "VIX"
+   ],
+   "title": {
+    "fa": "اسپرد TED و FRA-OIS: سنجه‌های تنش بانکی و تأمین مالی"
+   },
+   "dek": {
+    "fa": "راهنمای نظری و عملی سنجش تنش تأمین مالی دلار با اسپرد TED، لایبور-OIS و FRA-OIS، و جایگزین‌های آن‌ها پس از توقف لایبور، با محاسبه روی تنش پایان سال 2026 در بازار ریپو."
+   },
+   "read_min": 5,
+   "n_refs": 11,
+   "publish_at": "2027-04-11T16:30:00Z",
+   "queue_n": 820,
+   "created_at": "2026-12-23T13:25:45+00:00"
+  },
+  {
+   "slug": "a0749-energy-stocks-versus-crude-oil-why-oil-companies-decouple-from-t",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "commodities",
+   "level": "advanced",
+   "markets": [
+    "BRENT",
+    "OIL",
+    "US10Y"
+   ],
+   "title": {
+    "fa": "سهام انرژی در برابر نفت خام: چرا شرکت‌های نفتی از قیمت نفت فاصله می‌گیرند"
+   },
+   "dek": {
+    "fa": "درک کنید که چرا ارزش شرکت‌های نفتی به قیمت مورد انتظار چندساله، هزینهٔ سربه‌سر، نرخ بهره و منشأ شوک وابسته است و چگونه شکاف دسامبر 2026 میان برنت و صندوق XLE را با عدد بسنجید."
+   },
+   "read_min": 5,
+   "n_refs": 11,
+   "publish_at": "2027-04-11T12:30:00Z",
+   "queue_n": 749,
+   "created_at": "2026-12-23T13:25:25+00:00"
+  },
+  {
+   "slug": "a0640-dark-pools-and-off-exchange-trading-volume-share-and-impact-on-p",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "stocks",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "NDX"
+   ],
+   "title": {
+    "fa": "دارک‌پول‌ها و معاملات خارج از بورس: سهم حجم و اثر بر کشف قیمت"
+   },
+   "dek": {
+    "fa": "بیاموزید که نیمی از حجم سهام آمریکا اکنون خارج از بورس اجرا می‌شود، این حجم چگونه میان دارک‌پول‌ها و درونی‌سازی تقسیم می‌شود و پژوهش‌ها دربارهٔ اثر آن بر کشف قیمت چه می‌گویند."
+   },
+   "read_min": 6,
+   "n_refs": 9,
+   "publish_at": "2027-04-11T08:30:00Z",
+   "queue_n": 640,
+   "created_at": "2026-12-23T13:25:05+00:00"
+  },
+  {
+   "slug": "a0550-federal-reserve-swap-lines-with-central-banks-and-containing-dol",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "forex",
+   "level": "advanced",
+   "markets": [
+    "DXY",
+    "EURUSD",
+    "USDJPY"
+   ],
+   "title": {
+    "fa": "خطوط سواپ فدرال رزرو با بانک‌های مرکزی و مهار کمبود دلار در بحران‌ها"
+   },
+   "dek": {
+    "fa": "درک کنید که خطوط سواپ ارزی فدرال رزرو چگونه کار می‌کنند، چرا برای هزینهٔ تأمین دلار خارج از آمریکا سقف می‌سازند و چگونه با دادهٔ هفتگی ترازنامهٔ فدرال رزرو و انحراف از برابری نرخ بهرهٔ پوشش‌یافته می‌توان نشانهٔ کمبود دلار را از «دلار قوی» تشخیص داد."
+   },
+   "read_min": 5,
+   "n_refs": 14,
+   "publish_at": "2027-04-11T04:30:00Z",
+   "queue_n": 550,
+   "created_at": "2026-12-23T13:24:45+00:00"
+  },
+  {
+   "slug": "a0457-measuring-the-effect-of-mental-accounting-on-risk-and-return-ass",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "psychology",
+   "level": "advanced",
+   "markets": [
+    "BTC",
+    "SPX",
+    "GOLD"
+   ],
+   "title": {
+    "fa": "اندازه‌گیری اثر حسابداری ذهنی بر ارزیابی ریسک و بازده"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی حسابداری ذهنی: چگونه تفکیک دارایی‌ها در «حساب‌های» جداگانه، با تابع ارزش زیان‌گریز، دریافت ما از ریسک و بازده یک سبد واحد را تغییر می‌دهد و چگونه این اثر را با عدد اندازه بگیریم."
+   },
+   "read_min": 5,
+   "n_refs": 13,
+   "publish_at": "2027-04-11T00:30:00Z",
+   "queue_n": 457,
+   "created_at": "2026-12-23T13:24:14+00:00"
+  },
+  {
+   "slug": "a0376-risk-management-strategies-when-asset-correlations-rise",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "risk",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "BTC",
+    "GOLD"
+   ],
+   "title": {
+    "fa": "استراتژی‌های مدیریت ریسک در شرایط افزایش همبستگی دارایی‌ها"
+   },
+   "dek": {
+    "fa": "راهنمای نظری و عملی مدیریت ریسک سبد وقتی همبستگی دارایی‌ها بالا می‌رود: از سنجش همبستگی شرطی و نسبت تنوع‌بخشی تا هدف‌گذاری نوسان و آزمون فشار با دادهٔ این هفتهٔ بازارها."
+   },
+   "read_min": 5,
+   "n_refs": 15,
+   "publish_at": "2027-04-10T20:30:00Z",
+   "queue_n": 376,
+   "created_at": "2026-12-23T13:23:56+00:00"
+  },
+  {
+   "slug": "a0316-quantifying-the-effect-of-ecb-balance-sheet-changes-on-bond-yiel",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "macro",
+   "level": "advanced",
+   "markets": [
+    "EURUSD",
+    "US10Y"
+   ],
+   "title": {
+    "fa": "کمی‌سازی اثر تغییرات ترازنامه بانک مرکزی اروپا بر بازده اوراق"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی اثر خرید و کوچک‌سازی ترازنامهٔ بانک مرکزی اروپا بر بازده اوراق دولتی: از کشش‌های برآوردشده در پژوهش‌ها تا تبدیل سناریوی کاهش موجودی به واحد پایهٔ بازده بوند آلمان و اسپرد ایتالیا."
+   },
+   "read_min": 5,
+   "n_refs": 13,
+   "publish_at": "2027-04-10T16:30:00Z",
+   "queue_n": 316,
+   "created_at": "2026-12-23T13:23:38+00:00"
+  },
+  {
+   "slug": "a0247-strategies-for-filtering-technical-breakouts-with-fundamental-su",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "commodities",
+   "level": "advanced",
+   "markets": [
+    "BRENT",
+    "OIL",
+    "NATGAS"
+   ],
+   "title": {
+    "fa": "استراتژی‌های فیلتر کردن شکست‌های تکنیکال با داده‌های بنیادی عرضه"
+   },
+   "dek": {
+    "fa": "بیاموزید که چگونه شکست یک سطح تکنیکال در نفت و گاز را با داده‌های هفتگی موجودی، غافلگیری نسبت به انتظار بازار و ظرفیت مازاد تولید محک بزنید تا شکست‌های کاذب، به‌ویژه در بازارهای کم‌عمق پایان سال، را از حرکت‌های پشتیبانی‌شده جدا کنید."
+   },
+   "read_min": 5,
+   "n_refs": 14,
+   "publish_at": "2027-04-10T12:30:00Z",
+   "queue_n": 247,
+   "created_at": "2026-12-23T13:23:20+00:00"
+  },
+  {
+   "slug": "a0138-filtering-momentum-signals-with-credit-market-data",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "stocks",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "RUT"
+   ],
+   "title": {
+    "fa": "استراتژی‌های فیلتر کردن سیگنال‌های مومنتوم با داده‌های اعتباری"
+   },
+   "dek": {
+    "fa": "راهنمای نظری و عملی برای اینکه چگونه اسپرد اوراق پربازده، شاخص شرایط مالی و اعتبار تک‌تک شرکت‌ها را به فیلتری برای سیگنال‌های مومنتوم سهام تبدیل کنیم تا ریسک سقوط مومنتوم (momentum crash) کمتر شود؛ با محاسبهٔ گام‌به‌گام روی داده‌های همین ماه."
+   },
+   "read_min": 5,
+   "n_refs": 11,
+   "publish_at": "2027-04-10T08:30:00Z",
+   "queue_n": 138,
+   "created_at": "2026-12-23T13:23:02+00:00"
+  },
+  {
+   "slug": "a0049-measuring-institutional-buying-or-selling-pressure-through-large",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "forex",
+   "level": "advanced",
+   "markets": [
+    "EURUSD",
+    "USDJPY",
+    "DXY"
+   ],
+   "title": {
+    "fa": "اندازه‌گیری فشار فروش یا خرید نهادی از طریق داده‌های سفارشات بزرگ"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی فشار خرید و فروش نهادی در بازار ارز با سه لایه داده: جریان سفارش (order flow)، عدم‌تعادل سفارش‌ها و موقعیت‌های گزارش تعهدات معامله‌گران (COT)، همراه با محاسبهٔ گام‌به‌گام روی موقعیت‌های یورو و ین در هفتهٔ منتهی به 14 دسامبر."
+   },
+   "read_min": 5,
+   "n_refs": 13,
+   "publish_at": "2027-04-10T04:30:00Z",
+   "queue_n": 49,
+   "created_at": "2026-12-23T13:22:42+00:00"
+  },
+  {
+   "slug": "a0957-how-loneliness-and-isolation-affect-the-home-trader-s-emotions-a",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "psychology",
+   "level": "intermediate",
+   "markets": [
+    "BTC",
+    "VIX"
+   ],
+   "title": {
+    "fa": "اثر تنهایی و انزوای معامله‌گر خانگی بر هیجان و ریسک"
+   },
+   "dek": {
+    "fa": "درک کنید که چرا انزوای ادراک‌شده (Perceived Social Isolation) کارکردهای اجرایی و خودتنظیمی را تضعیف می‌کند، این ضعف در معامله‌گری خانگی چگونه به هیجان و ریسک‌پذیری بیشتر ترجمه می‌شود، و چگونه با قواعد ازپیش‌تعیین‌شده آن را کمّی و مهار کنیم."
+   },
+   "read_min": 5,
+   "n_refs": 11,
+   "publish_at": "2027-04-10T00:30:00Z",
+   "queue_n": 957,
+   "created_at": "2026-12-23T13:26:27+00:00"
+  },
+  {
+   "slug": "a0878-sequence-of-returns-risk-how-the-order-of-losses-affects-an-acco",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "risk",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "VIX"
+   ],
+   "title": {
+    "fa": "ریسک توالی بازده: اثر ترتیب زیان‌ها بر حساب در حال برداشت"
+   },
+   "dek": {
+    "fa": "بیاموزید که چرا در حسابی که از آن برداشت منظم می‌شود، دو مسیر با بازده‌های یکسان اما ترتیب متفاوت به ثروت نهایی متفاوتی می‌رسند، و چگونه این ریسک را با محاسبهٔ گام‌به‌گام روی بازده یک‌سالهٔ S&P 500 کمّی کنید."
+   },
+   "read_min": 5,
+   "n_refs": 8,
+   "publish_at": "2027-04-09T20:30:00Z",
+   "queue_n": 878,
+   "created_at": "2026-12-23T13:26:05+00:00"
+  },
+  {
+   "slug": "a0819-the-german-yield-curve-and-the-debt-brake-what-higher-defence-an",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "macro",
+   "level": "advanced",
+   "markets": [
+    "EURUSD",
+    "DAX"
+   ],
+   "title": {
+    "fa": "منحنی بازده آلمان و ترمز بدهی: پیامد افزایش هزینه‌های دفاعی و زیرساختی برای Bund"
+   },
+   "dek": {
+    "fa": "درک کنید که چگونه معافیت هزینه‌های دفاعی از ترمز بدهی و صندوق ویژهٔ زیرساخت، عرضهٔ اوراق دولتی آلمان را به رکورد تازه رسانده و این افزایش عرضه از مسیر صرف دوره (term premium) بر شیب منحنی Bund اثر می‌گذارد؛ همراه با محاسبهٔ گام‌به‌گام روی ارقام همین هفته."
+   },
+   "read_min": 6,
+   "n_refs": 12,
+   "publish_at": "2027-04-09T16:30:00Z",
+   "queue_n": 819,
+   "created_at": "2026-12-23T13:25:44+00:00"
+  },
+  {
+   "slug": "a0748-gasoline-crack-and-the-rbob-spread-driving-season-and-refinery-m",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "commodities",
+   "level": "advanced",
+   "markets": [
+    "OIL",
+    "BRENT"
+   ],
+   "title": {
+    "fa": "کرک بنزین و اسپرد RBOB: فصل رانندگی و حاشیه پالایشگاه‌ها"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی کرک بنزین با قراردادهای RBOB و نفت WTI، تفکیک آن از کرک دیزل و اسپرد 3:2:1، و درک این‌که چرا تغییر فرمول بنزین تابستانی و فصل رانندگی، حاشیهٔ پالایشگاه را در طول سال جابه‌جا می‌کند."
+   },
+   "read_min": 6,
+   "n_refs": 10,
+   "publish_at": "2027-04-09T12:30:00Z",
+   "queue_n": 748,
+   "created_at": "2026-12-23T13:25:24+00:00"
+  },
+  {
+   "slug": "a0639-payment-for-order-flow-pfof-and-retail-execution-quality",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "stocks",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "VIX"
+   ],
+   "title": {
+    "fa": "پرداخت برای جریان سفارش (PFOF) و کیفیت اجرای معامله‌گران خرد"
+   },
+   "dek": {
+    "fa": "بیاموزید که پرداخت برای جریان سفارش چگونه کار می‌کند، چرا در سهام کوچک و در اختیار معامله بزرگ است، و چگونه هزینهٔ واقعی اجرا را با اسپرد مؤثر، بهبود قیمت و گزارش‌های Rule 605 به عدد تبدیل کنیم."
+   },
+   "read_min": 5,
+   "n_refs": 8,
+   "publish_at": "2027-04-09T08:30:00Z",
+   "queue_n": 639,
+   "created_at": "2026-12-23T13:25:04+00:00"
+  },
+  {
+   "slug": "a0549-the-plaza-accord-and-coordinated-intervention-when-multilateral",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "forex",
+   "level": "advanced",
+   "markets": [
+    "USDJPY",
+    "DXY"
+   ],
+   "title": {
+    "fa": "توافق پلازا و مداخلات هماهنگ: شرایط موفقیت مداخله چندجانبه در بازار ارز"
+   },
+   "dek": {
+    "fa": "راهنمای نظری و عملی برای فهم این‌که چرا مداخلهٔ هماهنگ سال 1985 دلار را برگرداند، مداخلهٔ ین در 2026 چه اندازه‌ای داشت و کدام شرایط، یعنی علنی بودن، حجم، هماهنگی و سازگاری با سیاست پولی، موفقیت مداخلهٔ چندجانبه را تعیین می‌کند."
+   },
+   "read_min": 5,
+   "n_refs": 11,
+   "publish_at": "2027-04-09T04:30:00Z",
+   "queue_n": 549,
+   "created_at": "2026-12-23T13:24:44+00:00"
+  },
+  {
+   "slug": "a0456-temporal-distancing-strategies-to-reduce-emotional-trading-decis",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "psychology",
+   "level": "advanced",
+   "markets": [
+    "BTC",
+    "VIX"
+   ],
+   "title": {
+    "fa": "استراتژی‌های فاصله‌گذاری زمانی برای کاهش تصمیم‌های هیجانی"
+   },
+   "dek": {
+    "fa": "درک کنید که چگونه سه ابزار زمانی، یعنی طولانی‌تر کردن افق ارزیابی، حذف فشار زمانی و تعهد پیشاپیش، تصمیم را از اوج برانگیختگی هیجانی دور می‌کنند؛ با شواهد آزمایشگاهی و محاسبه روی نوسان این هفتهٔ بیت‌کوین."
+   },
+   "read_min": 5,
+   "n_refs": 11,
+   "publish_at": "2027-04-09T00:30:00Z",
+   "queue_n": 456,
+   "created_at": "2026-12-23T13:24:13+00:00"
+  },
+  {
+   "slug": "a0375-quantifying-the-effect-of-leverage-on-the-return-distribution-an",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "risk",
+   "level": "advanced",
+   "markets": [
+    "BTC",
+    "SPX",
+    "VIX"
+   ],
+   "title": {
+    "fa": "کمی‌سازی اثر اهرم بر توزیع بازده و دم‌های سنگین"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی این‌که اهرم چگونه میانگین و انحراف معیار را مقیاس می‌دهد، آستانهٔ نابودی حساب را به دم توزیع می‌برد و از مسیر واریانس تحقق‌یافته رشد مرکب را می‌فرساید؛ با محاسبه روی دادهٔ امروز بیت‌کوین و S&P 500."
+   },
+   "read_min": 7,
+   "n_refs": 14,
+   "publish_at": "2027-04-08T20:30:00Z",
+   "queue_n": 375,
+   "created_at": "2026-12-23T13:23:56+00:00"
+  },
+  {
+   "slug": "a0315-modelling-event-risk-around-key-macroeconomic-data-releases",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "macro",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "VIX",
+    "DXY"
+   ],
+   "title": {
+    "fa": "مدل‌سازی ریسک رویداد در اطراف داده‌های کلیدی اقتصاد کلان"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی ریسک رویداد: بیاموزید که چگونه غافلگیری دادهٔ کلان را استاندارد کنید، بازنگری داده‌های قبلی را در محاسبه بیاورید، مسیر دوطرفهٔ قیمت پس از انتشار را بسنجید و با بودجهٔ زیان رویداد، اندازهٔ موقعیت را پیش از گزارش اشتغال و تورم دسامبر 2026 تنظیم کنید."
+   },
+   "read_min": 5,
+   "n_refs": 12,
+   "publish_at": "2027-04-08T16:30:00Z",
+   "queue_n": 315,
+   "created_at": "2026-12-23T13:23:38+00:00"
+  },
+  {
+   "slug": "a0246-quantifying-the-effect-of-changes-in-extraction-costs-on-the-pri",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "commodities",
+   "level": "advanced",
+   "markets": [
+    "GOLD",
+    "PLAT"
+   ],
+   "title": {
+    "fa": "کمی‌سازی اثر تغییرات هزینه‌های استخراج بر کف قیمتی فلزات"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی کف هزینه‌ای فلزات: بیاموزید که چگونه از منحنی هزینه، سهم انرژی و هزینهٔ تمام‌شدهٔ پایدار (AISC) کف قیمتی آلومینیوم، طلا و پلاتین را تخمین بزنید و چرا شواهد پژوهشی نشان می‌دهد تغییر هزینه به هزینهٔ نهایی قوی‌تر از قیمت تعادلی منتقل می‌شود."
+   },
+   "read_min": 5,
+   "n_refs": 11,
+   "publish_at": "2027-04-08T12:30:00Z",
+   "queue_n": 246,
+   "created_at": "2026-12-23T13:23:20+00:00"
+  },
+  {
+   "slug": "a0137-short-term-price-movement-prediction-models-based-on-institution",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "stocks",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "NDX"
+   ],
+   "title": {
+    "fa": "مدل‌های پیش‌بینی حرکت کوتاه‌مدت بر اساس داده‌های جریان سفارشات نهادی"
+   },
+   "dek": {
+    "fa": "راهنمای نظری و عملی مدل‌های جریان سفارش: بیاموزید که چگونه عدم‌توازن سفارش، عمق دفتر سفارش و ردپای معاملات بلوکی نهادی، حرکت کوتاه‌مدت قیمت را توضیح می‌دهند و چرا در بازاری که نقدینگی بالای دفتر سفارش قراردادهای آتی S&P 500 به 1.5 میلیون دلار رسیده، اثر هر واحد جریان سفارش چند برابر می‌شود."
+   },
+   "read_min": 6,
+   "n_refs": 10,
+   "publish_at": "2027-04-08T08:30:00Z",
+   "queue_n": 137,
+   "created_at": "2026-12-23T13:23:01+00:00"
+  },
+  {
+   "slug": "a0048-analysing-persistent-deviations-from-purchasing-power-parity-in",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "forex",
+   "level": "advanced",
+   "markets": [
+    "GBPUSD",
+    "DXY"
+   ],
+   "title": {
+    "fa": "تحلیل انحرافات پایدار از برابری قدرت خرید در رژیم‌های تورمی بالا"
+   },
+   "dek": {
+    "fa": "درک کنید که چرا برابری قدرت خرید در اقتصادهای با تورم بالا بهتر از اقتصادهای کم‌تورم برقرار است، اما همچنان می‌تواند برای چند سال انحراف پایدار نشان دهد؛ و بیاموزید با دادهٔ تورم نوامبر 2026 ترکیه و بریتانیا، انحراف نرخ واقعی لیر را گام‌به‌گام محاسبه و نیمه‌عمر آن را تخمین بزنید."
+   },
+   "read_min": 5,
+   "n_refs": 11,
+   "publish_at": "2027-04-08T04:30:00Z",
+   "queue_n": 48,
+   "created_at": "2026-12-23T13:22:41+00:00"
+  },
+  {
+   "slug": "a0956-group-decision-making-in-the-trading-room-groupthink-and-how-to",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "psychology",
+   "level": "intermediate",
+   "markets": [
+    "GBPUSD",
+    "BTC"
+   ],
+   "title": {
+    "fa": "تصمیم‌گیری گروهی در اتاق معامله: تفکر گروهی و راه‌های کاهش آن"
+   },
+   "dek": {
+    "fa": "بیاموزید که چرا میز معامله‌ای که همهٔ اعضایش هم‌نظرند، در عمل کمتر از جمع دانسته‌های اعضایش می‌داند؛ و چگونه با همبستگی خطا، تعداد مؤثر نظرهای مستقل، مخالف‌خوان چرخشی و پیش‌مرگ‌نگری (Premortem)، تفکر گروهی را در تصمیم‌های اتاق معامله کمّی و مهار کنید."
+   },
+   "read_min": 6,
+   "n_refs": 11,
+   "publish_at": "2027-04-08T00:30:00Z",
+   "queue_n": 956,
+   "created_at": "2026-12-23T13:26:26+00:00"
+  },
+  {
+   "slug": "a0877-the-time-diversification-myth-does-equity-risk-fall-over-long-ho",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "risk",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "VIX",
+    "US10Y"
+   ],
+   "title": {
+    "fa": "افسانه تنوع‌بخشی زمانی: آیا ریسک سهام در افق بلند کاهش می‌یابد"
+   },
+   "dek": {
+    "fa": "درک کنید که چرا کاهش نوسان «میانگین سالانه» در افق بلند به معنای کاهش ریسک ثروت پایانی نیست و شواهد دو قرن داده دربارهٔ ریسک بلندمدت سهام چه می‌گوید."
+   },
+   "read_min": 5,
+   "n_refs": 10,
+   "publish_at": "2027-04-07T20:30:00Z",
+   "queue_n": 877,
+   "created_at": "2026-12-23T13:26:05+00:00"
+  },
+  {
+   "slug": "a0818-fiscal-multipliers-and-budget-deficits-growth-and-inflation-effe",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "macro",
+   "level": "advanced",
+   "markets": [
+    "US10Y",
+    "DXY"
+   ],
+   "title": {
+    "fa": "ضریب فزاینده مالی و کسری بودجه: اثر بر رشد و تورم در شرایط اشتغال کامل"
+   },
+   "dek": {
+    "fa": "درک کنید که چرا ضریب فزایندهٔ مالی در اقتصادی نزدیک به اشتغال کامل کوچک‌تر است، چگونه کسری بودجه از کانال نرخ بهره و واکنش بانک مرکزی به تورم منتقل می‌شود و این سازوکار با داده‌های امروز آمریکا چه تصویری می‌سازد."
+   },
+   "read_min": 5,
+   "n_refs": 12,
+   "publish_at": "2027-04-07T16:30:00Z",
+   "queue_n": 818,
+   "created_at": "2026-12-23T13:25:44+00:00"
+  },
+  {
+   "slug": "a0747-oil-options-and-skew-pricing-upside-spike-risk-versus-crash-risk",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "commodities",
+   "level": "advanced",
+   "markets": [
+    "BRENT",
+    "OIL"
+   ],
+   "title": {
+    "fa": "اختیارهای نفت و اسکیو: قیمت‌گذاری ریسک افزایش ناگهانی در برابر سقوط"
+   },
+   "dek": {
+    "fa": "بیاموزید که اسکیو نوسان در اختیارهای نفت چگونه سهم ریسک جهش عرضه‌محور و سقوط تقاضامحور را نشان می‌دهد و چگونه می‌توان از قیمت کال و پوت خارج از پول احتمال ضمنی هر دم را استخراج کرد."
+   },
+   "read_min": 5,
+   "n_refs": 12,
+   "publish_at": "2027-04-07T12:30:00Z",
+   "queue_n": 747,
+   "created_at": "2026-12-23T13:25:24+00:00"
+  },
+  {
+   "slug": "a0638-nbbo-and-reg-nms-the-order-pricing-structure-of-the-us-stock-mar",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "stocks",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "NDX",
+    "VIX"
+   ],
+   "title": {
+    "fa": "NBBO و قانون Reg NMS: ساختار قیمت‌گذاری سفارش در بازار سهام آمریکا"
+   },
+   "dek": {
+    "fa": "درک کنید که NBBO، قیمت حفاظت‌شده، گام قیمت و کارمزد دسترسی چگونه هزینهٔ اجرای سفارش را در بازار سهام آمریکا می‌سازند و لغو قاعدهٔ تریدترو در دسامبر 2026 چه چیزی را تغییر می‌دهد."
+   },
+   "read_min": 5,
+   "n_refs": 9,
+   "publish_at": "2027-04-07T08:30:00Z",
+   "queue_n": 638,
+   "created_at": "2026-12-23T13:25:04+00:00"
+  },
+  {
+   "slug": "a0548-elections-and-political-risk-pricing-in-fx-options-gbp-and-mxn-c",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "forex",
+   "level": "advanced",
+   "markets": [
+    "GBPUSD",
+    "DXY"
+   ],
+   "title": {
+    "fa": "انتخابات و قیمت‌گذاری ریسک سیاسی در اختیارهای ارزی: مطالعه موردی GBP و MXN"
+   },
+   "dek": {
+    "fa": "بیاموزید که بازار اختیار ارز چگونه ریسک انتخابات و تصمیم‌های سیاسی را در نوسان ضمنی و ریسک‌ریورسال قیمت‌گذاری می‌کند و چگونه می‌توان قیمت جهش یک رخداد را از ساختار زمانی نوسان استخراج کرد."
+   },
+   "read_min": 5,
+   "n_refs": 14,
+   "publish_at": "2027-04-07T04:30:00Z",
+   "queue_n": 548,
+   "created_at": "2026-12-23T13:24:44+00:00"
+  },
+  {
+   "slug": "a0455-quantifying-the-effect-of-fomo-on-trade-entry-quality",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "psychology",
+   "level": "advanced",
+   "markets": [
+    "BTC",
+    "ETH"
+   ],
+   "title": {
+    "fa": "کمی‌سازی تأثیر FOMO و ترس از دست دادن بر کیفیت ورود به معامله"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی اینکه ورودِ دنبال‌کننده (Chasing Entry) پس از یک جهش قیمتی، چگونه نسبت بازده به ریسک، اندازهٔ مجاز پوزیشن و نرخ برد سربه‌سر را تغییر می‌دهد؛ با یک کارت امتیاز سه‌شاخصه و محاسبهٔ گام‌به‌گام روی کندل روزانهٔ اخیر بیت‌کوین."
+   },
+   "read_min": 6,
+   "n_refs": 9,
+   "publish_at": "2027-04-07T00:30:00Z",
+   "queue_n": 455,
+   "created_at": "2026-12-23T13:24:13+00:00"
+  },
+  {
+   "slug": "a0374-liquidity-adjusted-risk-position-sizing-models",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "risk",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "VIX",
+    "BTC"
+   ],
+   "title": {
+    "fa": "مدل‌های Position Sizing مبتنی بر ریسک تعدیل‌شده با نقدینگی"
+   },
+   "dek": {
+    "fa": "راهنمای نظری و عملی تعیین اندازهٔ پوزیشن وقتی عمق بازار نازک است: چگونه هزینهٔ اثر قیمتی، سقف مشارکت در حجم و ارزش در معرض ریسک تعدیل‌شده با نقدینگی (L-VaR) را وارد فرمول اندازهٔ پوزیشن کنید، با محاسبهٔ گام‌به‌گام روی دادهٔ امروز VIX و بیت‌کوین."
+   },
+   "read_min": 5,
+   "n_refs": 11,
+   "publish_at": "2027-04-06T20:30:00Z",
+   "queue_n": 374,
+   "created_at": "2026-12-23T13:23:55+00:00"
+  },
+  {
+   "slug": "a0314-how-changes-in-potential-growth-move-the-natural-rate-of-interes",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "macro",
+   "level": "advanced",
+   "markets": [
+    "US10Y",
+    "DXY"
+   ],
+   "title": {
+    "fa": "تحلیل اثر تغییرات رشد بالقوه بر نرخ بهره طبیعی"
+   },
+   "dek": {
+    "fa": "بیاموزید که رشد بالقوه از دو جزء نیروی کار و بهره‌وری ساخته می‌شود و چرا شوک منفی عرضهٔ نیروی کار ناشی از مهاجرت، نرخ بهرهٔ طبیعی (r*) را در جهتی مخالف جهش بهره‌وری حرکت می‌دهد؛ با محاسبهٔ گام‌به‌گام بر پایهٔ پیش‌بینی‌های دسامبر فدرال رزرو و برآوردهای تازهٔ مهاجرت."
+   },
+   "read_min": 6,
+   "n_refs": 13,
+   "publish_at": "2027-04-06T16:30:00Z",
+   "queue_n": 314,
+   "created_at": "2026-12-23T13:23:38+00:00"
+  },
+  {
+   "slug": "a0245-the-copper-to-gold-ratio-as-a-gauge-of-market-risk-appetite",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "commodities",
+   "level": "advanced",
+   "markets": [
+    "COPPER",
+    "GOLD",
+    "US10Y"
+   ],
+   "title": {
+    "fa": "تحلیل رفتار نسبت مس به طلا به عنوان شاخص ریسک‌پذیری بازار"
+   },
+   "dek": {
+    "fa": "درک کنید که نسبت مس به طلا چگونه تقاضای صنعتی را در برابر تقاضای پناهگاهی قرار می‌دهد، چرا با بازده اوراق ده‌سالهٔ آمریکا هم‌جهت تفسیر می‌شود و چگونه با دادهٔ امروز، تغییر هفتگی، ماهانه و سالانهٔ آن را گام‌به‌گام محاسبه و واگرایی‌اش را بسنجید."
+   },
+   "read_min": 5,
+   "n_refs": 10,
+   "publish_at": "2027-04-06T12:30:00Z",
+   "queue_n": 245,
+   "created_at": "2026-12-23T13:23:20+00:00"
+  },
+  {
+   "slug": "a0136-measuring-volatility-spillover-from-large-cap-to-small-cap-stock",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "stocks",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "RUT",
+    "VIX"
+   ],
+   "title": {
+    "fa": "اندازه‌گیری سرایت نوسان از سهام بزرگ به سهام کوچک"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی جهت و شدت انتقال نوسان از S&P 500 به راسل 2000 با شاخص سرایت جهت‌دار دیبولد و ییلماز، نسبت انتقال حرکت و نوسان ضمنی VIX؛ همراه با محاسبهٔ گام‌به‌گام روی دادهٔ هفتهٔ اخیر که در آن VIX از 25.40 به 17.00 رسید."
+   },
+   "read_min": 5,
+   "n_refs": 12,
+   "publish_at": "2027-04-06T08:30:00Z",
+   "queue_n": 136,
+   "created_at": "2026-12-23T13:23:01+00:00"
+  },
+  {
+   "slug": "a0047-mean-reversion-strategies-in-european-cross-currency-pairs",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "forex",
+   "level": "advanced",
+   "markets": [
+    "EURUSD",
+    "GBPUSD",
+    "DXY"
+   ],
+   "title": {
+    "fa": "استراتژی‌های بازگشت به میانگین در جفت‌ارزهای متقاطع اروپایی"
+   },
+   "dek": {
+    "fa": "راهنمای نظری و عملی بازگشت به میانگین در جفت‌ارزهای متقاطع اروپایی مانند EUR/GBP و EUR/CHF: بیاموزید که چرا نرخ متقاطع از دو پای دلاری خود آرام‌تر است، نیمه‌عمر انحراف را چطور تخمین بزنید و هزینهٔ حمل را در محاسبه بیاورید."
+   },
+   "read_min": 5,
+   "n_refs": 12,
+   "publish_at": "2027-04-06T04:30:00Z",
+   "queue_n": 47,
+   "created_at": "2026-12-23T13:22:41+00:00"
+  },
+  {
+   "slug": "a0955-external-accountability-the-effect-of-reporting-to-a-coach-or-pe",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "psychology",
+   "level": "intermediate",
+   "markets": [
+    "BTC"
+   ],
+   "title": {
+    "fa": "مسئولیت‌پذیری بیرونی: اثر گزارش‌دهی به مربی یا همکار بر انضباط معاملاتی"
+   },
+   "dek": {
+    "fa": "درک کنید که گزارش‌دهی منظم به یک مربی یا همکار چگونه پایبندی به برنامهٔ معاملاتی را تغییر می‌دهد، شواهد پژوهشی دربارهٔ ثبت و اعلام پیشرفت چه می‌گویند و چگونه هزینهٔ انحراف از برنامه را با واحد R اندازه بگیرید."
+   },
+   "read_min": 4,
+   "n_refs": 9,
+   "publish_at": "2027-04-06T00:30:00Z",
+   "queue_n": 955,
+   "created_at": "2026-12-23T13:26:26+00:00"
+  },
+  {
+   "slug": "a0876-bootstrapping-returns-to-assess-strategy-robustness-the-block-me",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "risk",
+   "level": "advanced",
+   "markets": [
+    "BTC",
+    "SPX",
+    "VIX"
+   ],
+   "title": {
+    "fa": "بوت‌استرپ بازده برای ارزیابی پایداری استراتژی: روش بلوکی و حفظ خودهمبستگی"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی پایداری یک استراتژی معاملاتی با بوت‌استرپ بلوکی: درک کنید که چرا بازنمونه‌گیری سادهٔ بازده‌ها خوشه‌بندی نوسان و خودهمبستگی را از بین می‌برد و چگونه طول بلوک، فاصلهٔ اطمینان و احتمال شکست را تغییر می‌دهد."
+   },
+   "read_min": 4,
+   "n_refs": 11,
+   "publish_at": "2027-04-05T20:30:00Z",
+   "queue_n": 876,
+   "created_at": "2026-12-23T13:26:05+00:00"
+  },
+  {
+   "slug": "a0817-immigration-and-us-labor-supply-the-effect-on-the-monthly-breake",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "macro",
+   "level": "advanced",
+   "markets": [
+    "US10Y",
+    "DXY",
+    "SPX"
+   ],
+   "title": {
+    "fa": "مهاجرت و عرضه نیروی کار آمریکا: اثر بر نرخ اشتغال سربه‌سر ماهانه"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی نرخ اشتغال سربه‌سر ماهانه در آمریکا: بیاموزید که چگونه کاهش مهاجرت خالص، رشد نیروی کار را پایین می‌آورد و چرا عدد اشتغال غیرکشاورزی را باید با این معیار تازه سنجید، نه با معیارهای سال‌های قبل."
+   },
+   "read_min": 5,
+   "n_refs": 12,
+   "publish_at": "2027-04-05T16:30:00Z",
+   "queue_n": 817,
+   "created_at": "2026-12-23T13:25:43+00:00"
+  },
+  {
+   "slug": "a0746-wti-turning-negative-in-april-2020-physical-delivery-cushing-and",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "commodities",
+   "level": "advanced",
+   "markets": [
+    "OIL",
+    "BRENT",
+    "US10Y"
+   ],
+   "title": {
+    "fa": "منفی شدن نفت WTI در آوریل ۲۰۲۰: تحویل فیزیکی، کوشینگ و سررسید قرارداد"
+   },
+   "dek": {
+    "fa": "درک کنید که چرا قرارداد آتی نفت WTI در ۲۰ آوریل ۲۰۲۰ زیر صفر تسویه شد، چگونه تحویل فیزیکی در کوشینگ و ظرفیت انبار قیمت سررسید را می‌سازد، و ساختار امروز منحنی WTI با آن روز چه تفاوتی دارد."
+   },
+   "read_min": 6,
+   "n_refs": 13,
+   "publish_at": "2027-04-05T12:30:00Z",
+   "queue_n": 746,
+   "created_at": "2026-12-23T13:25:23+00:00"
+  },
+  {
+   "slug": "a0637-long-dated-leaps-options-on-stocks-a-leveraged-alternative-to-bu",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "stocks",
+   "level": "intermediate",
+   "markets": [
+    "AAPL",
+    "VIX",
+    "SPX"
+   ],
+   "title": {
+    "fa": "اختیارهای بلندمدت LEAPS روی سهام: جایگزین اهرمی خرید سهام و هزینه زمانی آن"
+   },
+   "dek": {
+    "fa": "راهنمای نظری و عملی اختیار خرید بلندمدت LEAPS به‌عنوان جایگزین خرید مستقیم سهام: تفکیک ارزش ذاتی و زمانی، سنجش اهرم و نقطهٔ سربه‌سر، و محاسبهٔ گام‌به‌گام هزینهٔ زمانی با دادهٔ امروز سهم اپل."
+   },
+   "read_min": 5,
+   "n_refs": 11,
+   "publish_at": "2027-04-05T08:30:00Z",
+   "queue_n": 637,
+   "created_at": "2026-12-23T13:25:04+00:00"
+  },
+  {
+   "slug": "a0547-how-us-tariff-announcements-affect-the-currencies-of-us-trading",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "forex",
+   "level": "advanced",
+   "markets": [
+    "DXY",
+    "TSX",
+    "SSEC"
+   ],
+   "title": {
+    "fa": "اثر اعلام تعرفه‌های تجاری بر ارزهای شرکای تجاری آمریکا: CNY، MXN و CAD"
+   },
+   "dek": {
+    "fa": "بیاموزید که اعلام تعرفهٔ آمریکا از چه کانال‌هایی به یوان، پزوی مکزیک و دلار کانادا می‌رسد، چرا نظریه «جبران کامل» با تضعیف ارز را پیش‌بینی می‌کند اما داده‌ها جبرانی جزئی نشان می‌دهند، و چگونه این شکاف را با ارقام دسامبر 2026 گام‌به‌گام بسنجید."
+   },
+   "read_min": 6,
+   "n_refs": 14,
+   "publish_at": "2027-04-05T04:30:00Z",
+   "queue_n": 547,
+   "created_at": "2026-12-23T13:24:44+00:00"
+  },
+  {
+   "slug": "a0454-modelling-the-effect-of-representativeness-bias-on-choosing-comp",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "psychology",
+   "level": "advanced",
+   "markets": [
+    "BTC",
+    "SPX",
+    "VIX"
+   ],
+   "title": {
+    "fa": "مدل‌سازی اثر تورش نمایندگی بر انتخاب استراتژی‌های پیچیده"
+   },
+   "dek": {
+    "fa": "درک کنید که چرا ظاهر «حرفه‌ای» یک استراتژی پیچیده و بک‌تست کوتاه و درخشانش، احتمال موفقیت را در ذهن ما بیش از واقع بالا می‌برد، و چگونه با نرخ پایه، شمار پیکربندی‌های آزموده‌شده و قاعدهٔ بیز این تورش را کمّی کنیم."
+   },
+   "read_min": 6,
+   "n_refs": 12,
+   "publish_at": "2027-04-05T00:30:00Z",
+   "queue_n": 454,
+   "created_at": "2026-12-23T13:24:13+00:00"
+  },
+  {
+   "slug": "a0373-measuring-risk-spillover-from-the-bond-market-to-other-assets",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "risk",
+   "level": "advanced",
+   "markets": [
+    "US10Y",
+    "SPX",
+    "GOLD"
+   ],
+   "title": {
+    "fa": "اندازه‌گیری سرایت ریسک از بازار اوراق به سایر دارایی‌ها"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی سرایت ریسک از بازار اوراق خزانه به سهام، طلا و اعتبار شرکتی: از تجزیهٔ واریانس دیبولد-ییلماز و CoVaR تا محاسبهٔ حساسیت‌ها با جهش بازده 10 ساله به بالای 5 درصد در دسامبر 2026."
+   },
+   "read_min": 5,
+   "n_refs": 14,
+   "publish_at": "2027-04-04T20:30:00Z",
+   "queue_n": 373,
+   "created_at": "2026-12-23T13:23:55+00:00"
+  },
+  {
+   "slug": "a0313-measuring-the-spillover-of-federal-reserve-policy-shocks-to-emer",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "macro",
+   "level": "advanced",
+   "markets": [
+    "DXY",
+    "US10Y",
+    "KOSPI"
+   ],
+   "title": {
+    "fa": "اندازه‌گیری سرایت شوک‌های سیاستی از فدرال رزرو به بازارهای نوظهور"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی سرایت شوک سیاستی فدرال رزرو به بازارهای نوظهور: از جزء غافلگیری در قیمت‌گذاری آتی‌ها تا تفکیک بازده اوراق دلاری، ارز محلی و جریان سرمایه، با داده‌های دسامبر 2026."
+   },
+   "read_min": 6,
+   "n_refs": 15,
+   "publish_at": "2027-04-04T16:30:00Z",
+   "queue_n": 313,
+   "created_at": "2026-12-23T13:23:37+00:00"
+  },
+  {
+   "slug": "a0244-modelling-event-risk-around-weekly-us-oil-inventory-data",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "commodities",
+   "level": "advanced",
+   "markets": [
+    "OIL",
+    "BRENT",
+    "NATGAS"
+   ],
+   "title": {
+    "fa": "مدل‌سازی ریسک رویداد در اطراف داده‌های موجودی هفتگی نفت آمریکا"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی ریسک رویداد در انتشار هفتگی موجودی نفت آمریکا: ساختن غافلگیری ترکیبی نفت خام و فرآورده‌ها، اصلاح اثر خطای اندازه‌گیری بر ضریب واکنش قیمت، و تعیین اندازهٔ پوزیشن برای پنجرهٔ رویداد با اعداد گزارش 16 دسامبر."
+   },
+   "read_min": 5,
+   "n_refs": 10,
+   "publish_at": "2027-04-04T12:30:00Z",
+   "queue_n": 244,
+   "created_at": "2026-12-23T13:23:19+00:00"
+  },
+  {
+   "slug": "a0135-behaviour-of-consumer-discretionary-stocks-across-consumer-confi",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "stocks",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "AMZN",
+    "RUT"
+   ],
+   "title": {
+    "fa": "تحلیل رفتار سهام مصرفی اختیاری در چرخه‌های اعتماد مصرف‌کننده"
+   },
+   "dek": {
+    "fa": "درک کنید که افت 10.2 واحدی شاخص اعتماد مصرف‌کنندهٔ کنفرانس بورد در دسامبر برای سهام مصرفی اختیاری چه معنایی دارد، پژوهش‌ها دربارهٔ رابطهٔ اعتماد مصرف‌کننده و بازده سهام چه می‌گویند و چگونه می‌توان این سیگنال را بدون پیش‌بینی قیمت در تحلیل بخش به کار گرفت."
+   },
+   "read_min": 5,
+   "n_refs": 11,
+   "publish_at": "2027-04-04T08:30:00Z",
+   "queue_n": 135,
+   "created_at": "2026-12-23T13:23:01+00:00"
+  },
+  {
+   "slug": "a0046-quantifying-the-impact-of-chinese-industrial-production-news-on",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "forex",
+   "level": "advanced",
+   "markets": [
+    "ASX",
+    "SSEC",
+    "COPPER"
+   ],
+   "title": {
+    "fa": "کمی‌سازی اثر اخبار تولید صنعتی چین بر AUD و NZD"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی اثر غافلگیری دادهٔ تولید صنعتی چین بر دلار استرالیا و دلار نیوزیلند: از ساختن غافلگیری استانداردشده تا جدا کردن سهم عامل دلار آمریکا از سهم خبر چین، با اعداد انتشار 15 دسامبر و حرکت‌های همین هفته."
+   },
+   "read_min": 5,
+   "n_refs": 14,
+   "publish_at": "2027-04-04T04:30:00Z",
+   "queue_n": 46,
+   "created_at": "2026-12-23T13:22:41+00:00"
+  },
+  {
+   "slug": "a0954-identifying-with-a-position-and-trader-identity-why-public-opini",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "psychology",
+   "level": "intermediate",
+   "markets": [
+    "BTC",
+    "ETH"
+   ],
+   "title": {
+    "fa": "همانندسازی با موقعیت و هویت معامله‌گر: چرا نظر دادن عمومی تغییر عقیده را سخت‌تر می‌کند"
+   },
+   "dek": {
+    "fa": "درک کنید که وقتی یک موقعیت معاملاتی به بخشی از هویت و اعتبار عمومی معامله‌گر تبدیل می‌شود، تعهد فزاینده و سوگیری تأیید چگونه تغییر عقیده را گران‌تر می‌کنند، و چگونه می‌توان هزینهٔ این چسبندگی را روی دادهٔ امروز بیت‌کوین عدد گذاشت."
+   },
+   "read_min": 5,
+   "n_refs": 12,
+   "publish_at": "2027-04-04T00:30:00Z",
+   "queue_n": 954,
+   "created_at": "2026-12-23T13:26:25+00:00"
+  },
+  {
+   "slug": "a0875-naive-1-n-diversification-versus-optimization-the-findings-of-de",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "risk",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "NDX",
+    "GOLD"
+   ],
+   "title": {
+    "fa": "تنوع‌بخشی ساده 1/N در برابر بهینه‌سازی: یافته‌های DeMiguel و همکاران"
+   },
+   "dek": {
+    "fa": "درک کنید که چرا در آزمون خارج از نمونهٔ دمیگل، گارلاپی و اوپال هیچ‌یک از 14 مدل بهینه‌سازی به‌طور پایدار از وزن برابر 1/N بهتر نبود، این یافته در برابر نقد کریتزمن و همکاران تا کجا دوام می‌آورد و چگونه می‌توان هزینهٔ خطای برآورد را روی دادهٔ امروز بازار عدد گذاشت."
+   },
+   "read_min": 5,
+   "n_refs": 12,
+   "publish_at": "2027-04-03T20:30:00Z",
+   "queue_n": 875,
+   "created_at": "2026-12-23T13:26:04+00:00"
+  },
+  {
+   "slug": "a0816-labour-productivity-and-unit-labour-costs-implications-for-profi",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "macro",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "US10Y"
+   ],
+   "title": {
+    "fa": "بهره‌وری نیروی کار و هزینه واحد کار: پیامد برای حاشیه سود و تورم"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی رابطهٔ بهره‌وری، دستمزد و هزینهٔ واحد کار: بیاموزید که چرا جهش 4.9 درصدی بهره‌وری آمریکا در فصل سوم 2026 هم‌زمان حاشیهٔ سود را بالا نگه می‌دارد و فشار دستمزدی بر تورم را کم می‌کند، و این عددها را چگونه به ارزش‌گذاری بازار سهام وصل کنید."
+   },
+   "read_min": 5,
+   "n_refs": 10,
+   "publish_at": "2027-04-03T16:30:00Z",
+   "queue_n": 816,
+   "created_at": "2026-12-23T13:25:43+00:00"
+  },
+  {
+   "slug": "a0745-the-goldman-roll-window-in-oil-futures-price-pressure-on-index-f",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "commodities",
+   "level": "advanced",
+   "markets": [
+    "OIL",
+    "BRENT"
+   ],
+   "title": {
+    "fa": "پنجره رول گلدمن در آتی‌های نفت: فشار قیمت در روزهای جابه‌جایی صندوق‌های شاخصی"
+   },
+   "dek": {
+    "fa": "راهنمای نظری و عملی رول گلدمن: درک کنید که صندوق‌های ردیاب S&P GSCI در کدام روزهای ماه و با چه آهنگی قراردادهای نفت را جابه‌جا می‌کنند، این جریان قابل‌پیش‌بینی چه اثری بر اسپرد تقویمی دارد و با دادهٔ WTI و برنت دسامبر 2026 و وزن‌های 2027 آن را کمی کنید."
+   },
+   "read_min": 5,
+   "n_refs": 12,
+   "publish_at": "2027-04-03T12:30:00Z",
+   "queue_n": 745,
+   "created_at": "2026-12-23T13:25:23+00:00"
+  },
+  {
+   "slug": "a0636-value-decay-of-vix-etns-such-as-vxx-the-roll-cost-in-vix-futures",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "stocks",
+   "level": "advanced",
+   "markets": [
+    "VIX",
+    "SPX"
+   ],
+   "title": {
+    "fa": "فرسایش ارزش ETNهای VIX مانند VXX: هزینه رول در کانتانگوی آتی‌های VIX"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی هزینهٔ رول: بیاموزید که چرا محصولی مانند VXX که هر روز آتی ماه اول را به ماه دوم منتقل می‌کند، در منحنی کانتانگو حتی با VIX ثابت ارزش از دست می‌دهد، و این فرسایش را با دادهٔ دسامبر 2026 و یک منحنی فرضی گام‌به‌گام حساب کنید."
+   },
+   "read_min": 5,
+   "n_refs": 10,
+   "publish_at": "2027-04-03T08:30:00Z",
+   "queue_n": 636,
+   "created_at": "2026-12-23T13:25:03+00:00"
+  },
+  {
+   "slug": "a0546-eur-chf-and-european-safe-haven-demand-the-franc-versus-euro-are",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "forex",
+   "level": "advanced",
+   "markets": [
+    "EURUSD",
+    "STOXX"
+   ],
+   "title": {
+    "fa": "EUR/CHF و تقاضای امن اروپایی: فرانک در برابر ریسک‌های حاکمیتی منطقه یورو"
+   },
+   "dek": {
+    "fa": "درک کنید که چرا EUR/CHF دماسنج ریسک حاکمیتی منطقهٔ یورو است و چگونه اسپرد اوراق ایتالیا و آلمان، اختلاف نرخ بهرهٔ دو بانک مرکزی و موقعیت سفته‌بازان را در دسامبر 2026 در یک چارچوب کمی کنار هم بگذارید."
+   },
+   "read_min": 5,
+   "n_refs": 13,
+   "publish_at": "2027-04-03T04:30:00Z",
+   "queue_n": 546,
+   "created_at": "2026-12-23T13:24:43+00:00"
+  },
+  {
+   "slug": "a0453-trader-behaviour-under-low-liquidity-and-high-slippage",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "psychology",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "VIX"
+   ],
+   "title": {
+    "fa": "تحلیل رفتار معامله‌گران در شرایط نقدینگی پایین و لغزش بالا"
+   },
+   "dek": {
+    "fa": "درک کنید که چرا کم‌عمق شدن دفتر سفارش فقط هزینهٔ اجرا را بالا نمی‌برد، بلکه تصمیم‌گیری معامله‌گر را هم زیر فشار زمان و هیجان تغییر می‌دهد؛ با دادهٔ عمق آتی‌های S&P 500 و افت VIX در دسامبر 2026، لغزش را به زبان ریسک حساب کنید."
+   },
+   "read_min": 6,
+   "n_refs": 11,
+   "publish_at": "2027-04-03T00:30:00Z",
+   "queue_n": 453,
+   "created_at": "2026-12-23T13:24:12+00:00"
+  },
+  {
+   "slug": "a0372-hedging-strategies-combining-futures-options-and-vix-products",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "risk",
+   "level": "advanced",
+   "markets": [
+    "SPX",
+    "VIX"
+   ],
+   "title": {
+    "fa": "استراتژی‌های هجینگ با ترکیب آتی، اختیار و محصولات VIX"
+   },
+   "dek": {
+    "fa": "راهنمای نظری و عملی برای ساختن پوشش ریسک لایه‌ای با قرارداد آتی شاخص، اختیار فروش و قرارداد آتی VIX، همراه با محاسبهٔ گام‌به‌گام روی سطح امروز S&P 500 و VIX."
+   },
+   "read_min": 5,
+   "n_refs": 12,
+   "publish_at": "2027-04-02T20:30:00Z",
+   "queue_n": 372,
+   "created_at": "2026-12-23T13:23:54+00:00"
+  },
+  {
+   "slug": "a0312-filtering-yield-curve-moves-with-volatility-regimes",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "macro",
+   "level": "advanced",
+   "markets": [
+    "US10Y",
+    "VIX"
+   ],
+   "title": {
+    "fa": "استراتژی‌های فیلتر کردن حرکات منحنی با رژیم‌های نوسان"
+   },
+   "dek": {
+    "fa": "راهنمای نظری و عملی برای تشخیص سیگنال از نویز در منحنی بازده؛ با تبدیل شاخص MOVE به آستانهٔ واحد پایه و مقایسهٔ یک حرکت واحد در رژیم آرام و پرتلاطم."
+   },
+   "read_min": 5,
+   "n_refs": 12,
+   "publish_at": "2027-04-02T16:30:00Z",
+   "queue_n": 312,
+   "created_at": "2026-12-23T13:23:37+00:00"
+  },
+  {
+   "slug": "a0243-measuring-the-effect-of-official-purchases-and-strategic-reserve",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "commodities",
+   "level": "advanced",
+   "markets": [
+    "GOLD",
+    "DXY"
+   ],
+   "title": {
+    "fa": "اندازه‌گیری اثر خریدهای دولتی و ذخایر استراتژیک بر عرضه طلا"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی سهم خرید بانک‌های مرکزی از جریان عرضهٔ طلا با نسبت جذب رسمی، پوشش تولید معدن و عرضهٔ شناور، روی داده‌های سه‌ماههٔ سوم 2026."
+   },
+   "read_min": 5,
+   "n_refs": 13,
+   "publish_at": "2027-04-02T12:30:00Z",
+   "queue_n": 243,
+   "created_at": "2026-12-23T13:23:19+00:00"
+  },
+  {
+   "slug": "a0134-quantifying-the-effect-of-gross-margin-changes-on-trend-persiste",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "stocks",
+   "level": "advanced",
+   "markets": [
+    "NVDA",
+    "NDX"
+   ],
+   "title": {
+    "fa": "کمی‌سازی اثر تغییرات حاشیه سود ناخالص بر پایداری روند"
+   },
+   "dek": {
+    "fa": "آموزش کمی‌سازی سطح، تغییر و شتاب حاشیهٔ سود ناخالص و تجزیهٔ رشد سود ناخالص به اثر درآمد و اثر حاشیه، روی گزارش تازهٔ میکرون."
+   },
+   "read_min": 5,
+   "n_refs": 12,
+   "publish_at": "2027-04-02T08:30:00Z",
+   "queue_n": 134,
+   "created_at": "2026-12-23T13:23:00+00:00"
+  },
+  {
+   "slug": "a0045-position-management-when-safe-haven-currency-correlations-rise",
+   "date": "2026-12-23",
+   "author": "Omid Dabbaghchi Mokri",
+   "cat": "forex",
+   "level": "advanced",
+   "markets": [
+    "USDJPY",
+    "GOLD",
+    "DXY"
+   ],
+   "title": {
+    "fa": "مدیریت پوزیشن در شرایط افزایش همبستگی ارزهای امن (Safe-Haven)"
+   },
+   "dek": {
+    "fa": "بیاموزید که وقتی ین، فرانک سوئیس و طلا هم‌زمان به یک عامل مشترک واکنش نشان می‌دهند، چگونه با «تعداد مؤثر شرط‌ها» و بودجهٔ ریسک خوشه‌ای اندازهٔ پوزیشن را بازتنظیم کنید."
+   },
+   "read_min": 6,
+   "n_refs": 14,
+   "publish_at": "2027-04-02T04:30:00Z",
+   "queue_n": 45,
+   "created_at": "2026-12-23T13:22:40+00:00"
+  },
   {
    "slug": "a0953-fatigue-from-a-long-bear-market-psychological-capitulation-and-s",
    "date": "2026-12-23",

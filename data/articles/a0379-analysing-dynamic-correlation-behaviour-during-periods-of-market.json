@@ -1,0 +1,2119 @@
+{
+ "slug": "a0379-analysing-dynamic-correlation-behaviour-during-periods-of-market",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T13:23:57+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "VIX",
+  "BTC"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     5,
+     4,
+     7
+    ],
+    [
+     1,
+     2,
+     3,
+     5
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     8
+    ],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [
+     2
+    ]
+   ],
+   [
+    [
+     6,
+     8
+    ],
+    [
+     9
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [
+     {
+      "expr": "(7349.16 ÷ 7066.17 - 1) × 100",
+      "result": "4.00",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "1 - 0.05 - 0.93",
+      "result": "0.02",
+      "given": {
+       "hypothetical alpha": 0.05,
+       "hypothetical beta": 0.93,
+       "hypothetical long-run correlation": 0.2,
+       "hypothetical previous correlation": 0.3,
+       "hypothetical standardized shock": -3
+      }
+     },
+     {
+      "expr": "0.02 × 0.2 + 0.05 × (-3) × (-3) + 0.93 × 0.3",
+      "result": "0.733",
+      "given": {
+       "hypothetical alpha": 0.05,
+       "hypothetical beta": 0.93,
+       "hypothetical long-run correlation": 0.2,
+       "hypothetical previous correlation": 0.3,
+       "hypothetical standardized shock": -3
+      }
+     }
+    ],
+    [
+     {
+      "expr": "0.02 × 1 + 0.05 × (-3) × (-3) + 0.93 × 1",
+      "result": "1.4",
+      "given": {
+       "hypothetical alpha": 0.05,
+       "hypothetical beta": 0.93,
+       "hypothetical long-run correlation": 0.2,
+       "hypothetical previous correlation": 0.3,
+       "hypothetical standardized shock": -3
+      }
+     },
+     {
+      "expr": "0.733 ÷ 1.4",
+      "result": "0.52",
+      "given": {
+       "hypothetical alpha": 0.05,
+       "hypothetical beta": 0.93,
+       "hypothetical long-run correlation": 0.2,
+       "hypothetical previous correlation": 0.3,
+       "hypothetical standardized shock": -3
+      }
+     }
+    ],
+    [
+     {
+      "expr": "0.5 × (1 + 0.3)",
+      "result": "0.65",
+      "given": {
+       "equal weight": 0.5,
+       "hypothetical previous correlation": 0.3
+      }
+     },
+     {
+      "expr": "0.5 × (1 + 0.52)",
+      "result": "0.76",
+      "given": {
+       "equal weight": 0.5
+      }
+     },
+     {
+      "expr": "(0.76 ÷ 0.65 - 1) × 100",
+      "result": "16.92",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.93 × 0.93",
+      "result": "0.86",
+      "given": {
+       "hypothetical alpha": 0.05,
+       "hypothetical beta": 0.93,
+       "hypothetical long-run correlation": 0.2,
+       "hypothetical previous correlation": 0.3,
+       "hypothetical standardized shock": -3
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "تحلیل رفتار همبستگی‌های پویا در دوره‌های تنش بازار",
+   "dek": "درک کنید که چرا همبستگی میان دارایی‌ها در روزهای تنش جهش می‌کند، چگونه مدل همبستگی شرطی پویا (DCC) این جهش را روزبه‌روز به‌روزرسانی می‌کند و این تغییر با دادهٔ دسامبر 2026 چه اثری بر ریسک یک سبد دوداراییه دارد.",
+   "sections": [
+    {
+     "h": "بستر موضوع: از هفتهٔ ترس دسامبر تا بازگشت آرامش",
+     "t": [
+      "در هفتهٔ 7 تا 11 دسامبر، S&P 500 با افت 3.16 درصدی در 7066.17 واحد بسته شد و بخش فناوری 6.60 درصد افت کرد. شاخص ترس VIX روز 10 دسامبر با جهش 26.5 درصدی به حدود 26 رسید؛ رقمی در صدک 93.8 سال گذشته و بالاتر از میانگین 12ماههٔ حدود 18.5. بدهی حساب‌های اعتباری (Margin Debt) نیز در نوامبر 88 میلیارد دلار، یعنی 6.1 درصد، کاهش یافت که نشانهٔ فروش اجباری است.",
+      "ده روز بعد تصویر برعکس شد: S&P 500 در 21 دسامبر به 7349.16 رسید، یعنی 4.00 درصد بالاتر از بسته‌شدن 11 دسامبر، و VIX در 17.0 بسته شد. بیت‌کوین در 22 دسامبر 48033.77 دلار بود با تغییر یک‌ماههٔ -21.6 درصد.",
+      "بررسی Bitwise از 2020 تا نوامبر 2026 نشان می‌دهد در روزهایی که نزدک 100 کمتر از 1 درصد حرکت کرده، بیت‌کوین و QQQ فقط در 54 درصد موارد هم‌جهت بوده‌اند؛ اما در هر سه روزی که QQQ بیش از 5 درصد جابه‌جا شد، بیت‌کوین هم‌جهت حرکت کرد. این دقیقاً همان پدیدهٔ جهش همبستگی در روزهای حدی است."
+     ]
+    },
+    {
+     "h": "مفهوم: همبستگی شرطی، نه یک عدد ثابت",
+     "t": [
+      "همبستگی ایستا میانگین بلندمدت است و در روزهای عادی برآورد می‌شود؛ اما ریسک سبد در روزهای تنش تعیین می‌شود. همبستگی شرطی پویا (Dynamic Conditional Correlation) همبستگی را تابعی از شوک‌های اخیر می‌داند: اگر دو دارایی هم‌زمان شوک هم‌جهت بزرگ بگیرند، همبستگی امروز بالا می‌رود و به‌تدریج به میانگین بلندمدت بازمی‌گردد.",
+      "در مدل DCC، ماتریس Q به این صورت به‌روز می‌شود: Q امروز برابر است با (1 − α − β) ضرب در همبستگی بلندمدت، به‌علاوهٔ α ضرب در حاصل‌ضرب شوک‌های استانداردشدهٔ دیروز، به‌علاوهٔ β ضرب در Q دیروز. همبستگی از تقسیم عنصر غیرقطری بر ریشهٔ حاصل‌ضرب عناصر قطری به دست می‌آید. α سرعت واکنش و β ماندگاری را تعیین می‌کند.",
+      "«در دوران پول فراوان، هر دارایی داستان خودش را دارد؛ وقتی چشمه‌ی نقدینگی خشک شود، همه‌ی داستان‌ها به یک فصل می‌رسند.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: همبستگی در دُم منفی، سوگیری نوسان و ارزش تنوع",
+     "t": [
+      "انگل (Journal of Business & Economic Statistics، 2002) خانوادهٔ مدل‌های DCC را معرفی کرد که انعطاف GARCH تک‌متغیره را با مدل صرفه‌جویانهٔ همبستگی ترکیب می‌کند و با روش دومرحله‌ای ساده برآورد می‌شود.",
+      "لونگن و سولنیک (Journal of Finance، 2001) نشان دادند فرض نرمال‌بودن چندمتغیره در دُم منفی رد می‌شود اما در دُم مثبت نه؛ همبستگی به خود نوسان وابسته نیست بلکه به روند بازار وابسته است و در بازار نزولی افزایش می‌یابد، نه در بازار صعودی.",
+      "فوربس و ریگوبون (Journal of Finance، 2002) هشدار دادند که ناهمسانی واریانس، آزمون‌های سرایت مبتنی بر ضریب همبستگی را سوگیر می‌کند؛ پس از اصلاح، افزایش همبستگی غیرشرطی تقریباً ناپدید شد و آن‌ها آن را «وابستگی متقابل» نامیدند. انگ و بکرت (Review of Financial Studies، 2002) نیز نشان دادند با وجود افزایش همبستگی در بازارهای نزولی پرنوسان، تنوع‌بخشی بین‌المللی همچنان ارزشمند است.",
+      "در مقابل، کانلی، استیورز و سان (2005) دریافتند با افزایش عدم‌قطعیت بازار سهام، همبستگی آتی سهام و اوراق کاهش می‌یابد و منافع تنوع‌بخشی سهام و اوراق بیشتر می‌شود؛ یعنی همهٔ همبستگی‌ها در تنش بالا نمی‌روند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: پایش همبستگی در سه لایه",
+     "t": [
+      "همبستگی شرطی روزانه را با مدلی مانند DCC به‌روز کنید و آن را با میانگین بلندمدت مقایسه کنید؛ فاصلهٔ این دو، شاخص تنش سبد است.",
+      "همبستگی را جداگانه برای روزهای نزولی و صعودی بسنجید، چون شواهد لونگن و سولنیک عدم‌تقارن آشکاری نشان می‌دهد.",
+      "پیش از نتیجه‌گیری دربارهٔ سرایت، اثر افزایش نوسان را تعدیل کنید تا جهش ظاهری همبستگی را با تغییر واقعی اشتباه نگیرید.",
+      "جفت‌دارایی‌هایی را که در تنش واگرا می‌شوند (مانند سهام و اوراق در دوره‌های عدم‌قطعیت) جدا کنید و سهم آن‌ها را در سناریوی تنش بسنجید."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: یک روز تنش و جهش همبستگی DCC",
+     "t": [
+      "فرض‌ها (فرضی): α برابر 0.05، β برابر 0.93، همبستگی بلندمدت 0.2، همبستگی دیروز 0.3 و واریانس‌های استانداردشده برابر یک. گام 1: وزن میانگین بلندمدت 0.02 است. گام 2: روزی مانند 10 دسامبر را فرض کنید که هر دو دارایی شوک استانداردشدهٔ -3 بگیرند؛ عنصر غیرقطری Q به 0.733 می‌رسد.",
+      "گام 3: هر دو عنصر قطری 1.4 می‌شوند و چون برابرند، ریشهٔ حاصل‌ضربشان همان 1.4 است؛ پس همبستگی امروز 0.52 است. یک روز تنش، همبستگی را از 0.3 به 0.52 رسانده است.",
+      "گام 4، اثر بر ریسک: در سبد مساوی‌وزن دو دارایی با واریانس استانداردشدهٔ یک، واریانس سبد برابر 0.5 ضرب در (1 + همبستگی) است؛ با همبستگی 0.3 برابر 0.65 و با 0.52 برابر 0.76، یعنی 16.92 درصد افزایش واریانس بدون هیچ تغییری در نوسان تک‌تک دارایی‌ها.",
+      "گام 5، بازگشت: با β برابر 0.93، اثر شوک در هر روز آرام با همین ضریب کوچک می‌شود و پس از دو روز آرام حدود 0.86 آن باقی می‌ماند؛ به همین دلیل پس از آرام‌شدن VIX به 17.0، همبستگی کم‌کم به سمت میانگین برمی‌گردد اما نه فوری."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "پارامترهای α و β برآوردی‌اند و در رژیم‌های مختلف تغییر می‌کنند؛ عدد 0.52 در این مثال فقط برای نمایش سازوکار است. همبستگی بالا در روزهای حدی بر نمونه‌های بسیار کم تکیه دارد؛ نمونهٔ Bitwise تنها سه روز با حرکت بیش از 5 درصد داشت.",
+      "همبستگی فقط وابستگی خطی را می‌سنجد و ریسک دُم مشترک را کامل نشان نمی‌دهد؛ سناریوهای تنش را جداگانه اجرا کنید. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "همبستگی شرطی را روزانه به‌روز و با میانگین بلندمدت مقایسه کرده‌ام.",
+    "همبستگی روزهای نزولی و صعودی را جداگانه سنجیده‌ام.",
+    "اثر افزایش نوسان را پیش از نتیجه‌گیری دربارهٔ سرایت تعدیل کرده‌ام.",
+    "واریانس سبد را با همبستگی دوران تنش دوباره محاسبه کرده‌ام.",
+    "دارایی‌هایی را که در تنش واگرا می‌شوند شناسایی کرده‌ام."
+   ],
+   "mistakes": [
+    "استفاده از همبستگی میانگین چندساله برای سنجش ریسک روزهای بحران.",
+    "اشتباه‌گرفتن جهش همبستگی ناشی از نوسان بالا با سرایت واقعی.",
+    "فرض اینکه همهٔ همبستگی‌ها در تنش بالا می‌روند.",
+    "نتیجه‌گیری از تعداد بسیار کم روزهای حدی."
+   ],
+   "terms": [
+    [
+     "DCC",
+     "همبستگی شرطی پویا؛ مدلی که همبستگی را با شوک‌های اخیر روزبه‌روز به‌روز می‌کند."
+    ],
+    [
+     "Contagion",
+     "سرایت؛ افزایش معنادار هم‌حرکتی بازارها پس از یک شوک، فراتر از وابستگی عادی."
+    ],
+    [
+     "Interdependence",
+     "وابستگی متقابل؛ هم‌حرکتی پایداری که در دوره‌های آرام هم وجود دارد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "VIX Today: What Wall Street's Fear Gauge Is Telling Investors This Morning",
+   "url": "https://247wallst.com/investing/2026/12/11/vix-today-what-wall-streets-fear-gauge-is-telling-investors-this-morning/",
+   "publisher": "24/7 Wall St.",
+   "date": "2026-12-11",
+   "excerpt": "closed at about 26 on December 10, up 26.5% from the prior session, as fears about AI funding hit tech stocks. ... The recent peak was almost 36 on November 20. ... The 5.5-point jump pushed the VIX into the 25 to 30 zone, which historically signals high fear. ... Thursday's close ranks in the 93.8 percentile of the past year, well above the 12-month average of about 18.5.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Stock Market This Week (December 7–11, 2026)",
+   "url": "https://tapeboard.com/blog/weekly-recap-2026-12-11",
+   "publisher": "Tapeboard",
+   "date": "2026-12-11",
+   "excerpt": "The S&P 500 (^GSPC) closed at 7066.17, down 3.16% on the week and +3.03% YTD. ... VIX (^VIX) closed at 23.25, up 7.29% on the week, reflecting elevated options-implied volatility as equities declined. ... Technology (XLK) dropped 6.60% on the week despite being +8.16% YTD. ... The Russell 2000 (^RUT) underperformed the S&P 500 (^GSPC) by 1.41 percentage points on the week",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin made more gains on days when Nasdaq 100 remained flat: Bitwise",
+   "url": "https://www.fxstreet.com/cryptocurrencies/news/bitcoin-made-more-gains-on-days-when-nasdaq-100-remained-flat-bitwise-202612030504",
+   "publisher": "FXStreet",
+   "date": "2026-12-03",
+   "excerpt": "Bitcoin (BTC) made most of its gains from January 2020 to late November 2026 on days when the Nasdaq-100 moved less than 1% ... QQQ moved less than 1% in either direction on 58% of the sessions studied. ... On those days, Bitcoin and QQQ moved in the same direction just 54% of the time. ... In the past decade, there hasn't been a single day when the 90-day correlation was 'high,' ... Bitcoin moved in the same direction as QQQ on all three days when the fund shifted by more than 5%. ... The Nasdaq-100 moved 5% or more in either direction on about 1% of the days the report studied. ... Hougan added that those sessions accounted for just 3.4% of Bitcoin's total price movement over the period. ... Hougan added that holding Bitcoin only on the 98 days when the Nasdaq-100 swung at least 3% would have produced a 59% loss.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Margin Debt Plunged as Semiconductor Stocks Crashed amid Forced Selling due to Sky-High Leverage",
+   "url": "https://wolfstreet.com/2026/12/14/margin-debt-plunged-as-semiconductor-stocks-crashed-amid-forced-selling-due-to-sky-high-leverage/",
+   "publisher": "Wolf Street",
+   "date": "2026-12-14",
+   "excerpt": "Margin debt plunged by $88 billion, or by 6.1%, in November, to a still astronomical $1.36 trillion, according to FINRA. ... Margin debt had exploded through June 2026, hitting a peak of $1.50 trillion, up by 50% from a year earlier",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Dynamic Conditional Correlation: A Simple Class of Multivariate Generalized Autoregressive Conditional Heteroskedasticity Models",
+   "url": "https://ideas.repec.org/a/bes/jnlbes/v20y2002i3p339-50.html",
+   "publisher": "American Statistical Association",
+   "date": "2002-07-01",
+   "excerpt": "A new class of multivariate models called dynamic conditional correlation models is proposed. These have the flexibility of univariate GARCH models coupled with parsimonious parametric models for the correlations. They are not linear but can often be estimated very simply with univariate or two-step methods.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Extreme Correlation of International Equity Markets",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:56:y:2001:i:2:p:649-676",
+   "publisher": "Journal of Finance",
+   "date": "2001-04-01",
+   "excerpt": "Empirically, we reject the null hypothesis of multivariate normality for the negative tail, but not for the positive tail. We also find that correlation is not related to market volatility per se but to the market trend. Correlation increases in bear markets, but not in bull markets.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "No Contagion, Only Interdependence: Measuring Stock Market Comovements",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:57:y:2002:i:5:p:2223-2261",
+   "publisher": "Wiley / American Finance Association",
+   "date": "2002-10-01",
+   "excerpt": "Heteroskedasticity biases tests for contagion based on correlation coefficients. ... there was virtually no increase in unconditional correlation coefficients (i.e., no contagion) ... which we call interdependence.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "International Asset Allocation With Regime Shifts",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:15:y:2002:i:4:p:1137-1187",
+   "publisher": "EconPapers/RePEc",
+   "date": "2002-10-01",
+   "excerpt": "Correlations between international equity market returns tend to increase in highly volatile bear markets, which has led some to doubt the benefits of international diversification. This article solves the dynamic portfolio choice problem of a U.S. investor faced with a time-varying investment opportunity set modeled using a regime-switching process which may be characterized by correlations and volatilities that increase in bad times. International diversification is still valuable with regime changes and currency hedging imparts further benefit. The costs of ignoring the regimes are small for all-equity portfolios but increase when a conditionally risk-free asset can be held.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Stock Market Uncertainty and the Stock-Bond Return Relation",
+   "url": "https://ideas.repec.org/a/cup/jfinqa/v40y2005i01p161-194_00.html",
+   "publisher": "Cambridge University Press",
+   "date": "2005",
+   "excerpt": "we find a negative relation between the uncertainty measures and the future correlation of stock and bond returns ... bond returns tend to be high (low) relative to stock returns during days when implied volatility increases ... stock-bond diversification benefits increase with stock market uncertainty",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 985,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 379,
+ "queue_by": "omid",
+ "publish_at": "2027-04-16T20:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   },
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   }
+  ]
+ }
+}

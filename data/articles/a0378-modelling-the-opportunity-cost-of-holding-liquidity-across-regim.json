@@ -1,0 +1,1670 @@
+{
+ "slug": "a0378-modelling-the-opportunity-cost-of-holding-liquidity-across-regim",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T13:23:57+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3,
+     6
+    ],
+    [
+     7,
+     6,
+     1
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   [
+    [],
+    [
+     12
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     10
+    ],
+    [
+     9
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     6
+    ],
+    [
+     2,
+     8,
+     6,
+     7
+    ]
+   ],
+   [
+    [],
+    [
+     11
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    12
+   ],
+   [
+    11
+   ],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [
+     {
+      "expr": "4.255 - 3.7",
+      "result": "0.555",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "(0 + 0.25) ÷ 2",
+      "result": "0.125",
+      "given": {
+       "upper bound 1/4 percent as decimal": 0.25
+      }
+     },
+     {
+      "expr": "0.125 ÷ 100",
+      "result": "0.00125",
+      "given": {}
+     },
+     {
+      "expr": "2 × 20 × 120000 ÷ 0.00125",
+      "result": "3840000000",
+      "given": {
+       "hypothetical annual withdrawals Y (USD)": 120000,
+       "hypothetical cost per conversion b (USD)": 20
+      }
+     },
+     {
+      "expr": "(60000 + 3840000000 ÷ 60000) ÷ 2",
+      "result": "62000",
+      "given": {
+       "initial guess for the square root": 60000
+      }
+     },
+     {
+      "expr": "(62000 + 3840000000 ÷ 62000) ÷ 2",
+      "result": "61967.74",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(5.25 + 5.5) ÷ 2",
+      "result": "5.375",
+      "given": {
+       "5-1/4 percent as decimal": 5.25,
+       "5-1/2 percent as decimal": 5.5
+      }
+     },
+     {
+      "expr": "5.375 ÷ 100",
+      "result": "0.05375",
+      "given": {}
+     },
+     {
+      "expr": "2 × 20 × 120000 ÷ 0.05375",
+      "result": "89302325.58",
+      "given": {
+       "hypothetical annual withdrawals Y (USD)": 120000,
+       "hypothetical cost per conversion b (USD)": 20
+      }
+     },
+     {
+      "expr": "(9000 + 89302325.58 ÷ 9000) ÷ 2",
+      "result": "9461.24",
+      "given": {
+       "initial guess for the square root": 9000
+      }
+     },
+     {
+      "expr": "(9461.24 + 89302325.58 ÷ 9461.24) ÷ 2",
+      "result": "9450.00",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.255 ÷ 100",
+      "result": "0.04255",
+      "given": {}
+     },
+     {
+      "expr": "2 × 20 × 120000 ÷ 0.04255",
+      "result": "112808460.63",
+      "given": {
+       "hypothetical annual withdrawals Y (USD)": 120000,
+       "hypothetical cost per conversion b (USD)": 20
+      }
+     },
+     {
+      "expr": "(10000 + 112808460.63 ÷ 10000) ÷ 2",
+      "result": "10640.42",
+      "given": {
+       "initial guess for the square root": 10000
+      }
+     },
+     {
+      "expr": "(10640.42 + 112808460.63 ÷ 10640.42) ÷ 2",
+      "result": "10621.15",
+      "given": {}
+     },
+     {
+      "expr": "10621.15 ÷ 2",
+      "result": "5310.58",
+      "given": {}
+     },
+     {
+      "expr": "0.04255 × 5310.58",
+      "result": "225.97",
+      "given": {}
+     },
+     {
+      "expr": "20 × 120000 ÷ 10621.15",
+      "result": "225.96",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.255 ÷ 0.125",
+      "result": "34.04",
+      "given": {
+       "2020 midpoint rate (%)": 0.125
+      }
+     },
+     {
+      "expr": "61967.74 ÷ 10621.15",
+      "result": "5.83",
+      "given": {
+       "2020 optimal withdrawal (USD)": 61967.74,
+       "today's optimal withdrawal (USD)": 10621.15
+      }
+     },
+     {
+      "expr": "5.83 × 5.83",
+      "result": "33.99",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "10000 × 36 ÷ 17",
+      "result": "21176.47",
+      "given": {
+       "hypothetical precautionary buffer (USD)": 10000
+      }
+     },
+     {
+      "expr": "10000 × 4.255 ÷ 100",
+      "result": "425.50",
+      "given": {}
+     },
+     {
+      "expr": "10000 × 3.7 ÷ 100",
+      "result": "370",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "مدل‌سازی هزینه فرصت و نگهداری نقدینگی در رژیم‌های مختلف",
+   "dek": "راهنمای نظری و عملی تعیین اندازهٔ بهینهٔ نقدینگی با مدل موجودی بامول-توبین: چرا موجودی نقد عملیاتی با ریشهٔ دوم نرخ بهره کوچک می‌شود، چگونه آن را در رژیم نرخ صفر 2020، اوج 2023 و نرخ امروز حساب کنیم و چرا لایهٔ احتیاطی نقدینگی تابع رژیم نوسان است نه نرخ.",
+   "sections": [
+    {
+     "h": "بستر موضوع: نرخ اوراق سه‌ماهه بالای 4 درصد و تورم 3.7 درصد",
+     "t": [
+      "فدرال رزرو در 9 دسامبر 2026 دامنهٔ هدف نرخ وجوه فدرال را یک چهارم واحد درصد بالا برد و به 4 تا 4-1/4 درصد رساند. در حراج 7 دسامبر، اوراق 13 هفته‌ای با نرخ 4.255 درصد فروخته شد و موجودی اوراق کوتاه‌مدت خزانه در پایان نوامبر به 7.61 هزار میلیارد دلار رسید.",
+      "تورم سالانهٔ مصرف‌کننده تا نوامبر 3.7 درصد بود؛ پس نقد بی‌بهره سالانه همین مقدار قدرت خرید از دست می‌دهد، در حالی که نقدینگی سرمایه‌گذاری‌شده در اوراق سه‌ماهه بازده واقعی تقریبی 0.555 واحد درصد دارد. بازده 10 ساله نیز در 21 دسامبر 5.02 درصد بود.",
+      "هم‌زمان رژیم نوسان به‌سرعت عوض شد: VIX در 20 نوامبر نزدیک 36 بود و در 21 دسامبر به 17.0 رسید، با تغییر یک‌ماههٔ -52.63 درصد."
+     ]
+    },
+    {
+     "h": "مفهوم: دو لایهٔ نقدینگی با دو قیمت متفاوت",
+     "t": [
+      "نقدینگی هر سبد یا کسب‌وکار دو لایه دارد. لایهٔ عملیاتی (Transactions Demand) برای پرداخت‌ها و ورود و خروج‌های برنامه‌ریزی‌شده است و هزینهٔ فرصت آن نرخ بهره‌ای است که از دست می‌رود. لایهٔ احتیاطی (Precautionary Demand) ضربه‌گیر رویدادهای پیش‌بینی‌نشده است و اندازه‌اش را ریسک تعیین می‌کند، نه نرخ.",
+      "مدل بامول-توبین: اگر Y کل برداشت سالانه، b هزینهٔ ثابت هر تبدیل دارایی به نقد و i نرخ بهره باشد، اندازهٔ بهینهٔ هر برداشت C برابر ریشهٔ دوم 2bY/i است و موجودی میانگین نقد C/2 یا معادل آن Y/2N است که N تعداد برداشت‌هاست.",
+      "پیام کلیدی: موجودی بهینه با ریشهٔ دوم نرخ تغییر می‌کند؛ یعنی کشش آن نسبت به نرخ بهره منفی یک دوم است و جهش نرخ، نقد عملیاتی را کم‌تر از نسبت مستقیم کاهش می‌دهد.",
+      "«بهره‌ی مرکب در آغاز به چشم نمی‌آید و در پایان باورکردنی نیست؛ صبر همان پلی است که این دو را به هم می‌رساند.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: تقاضای پول به نرخ حساس است، نقد احتیاطی به ریسک",
+     "t": [
+      "ایرلند (Ireland, 2009) نشان داد داده‌های آمریکا پس از 1980 یک رابطهٔ پایدار بلندمدت تقاضای پول به شکل نیمه‌لگاریتمی کیگن با نیمه‌کشش بهره‌ای کمتر از 2 ترسیم می‌کنند و هزینهٔ رفاهی انحراف‌های اندک از قاعدهٔ نرخ اسمی صفر فریدمن «کاملاً کوچک» است.",
+      "لوکاس (Lucas, 2000) با دادهٔ 1900 تا 1994 برآورد کرد کاهش تورم سالانه از 10 درصد به صفر کمی کمتر از 1 درصد درآمد واقعی ارزش دارد؛ یعنی هزینهٔ نگهداری پول در رژیم‌های تورم بالا قابل اندازه‌گیری و معنادار است.",
+      "بیتس، کاهله و استولتز (Bates, Kahle & Stulz, 2009) دریافتند نسبت نقد به دارایی شرکت‌های صنعتی آمریکا از 1980 تا 2006 بیش از دو برابر شد، به این دلیل که جریان نقدی شرکت‌ها پرریسک‌تر شد؛ انگیزهٔ احتیاطی نقش مهمی داشت و شواهد سازگاری برای نقش تضاد نمایندگی یافت نشد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: ماتریس دو در دو رژیم نرخ و رژیم نوسان",
+     "t": [
+      "رژیم نرخ را از نرخ اوراق کوتاه‌مدت تعیین کنید و لایهٔ عملیاتی را با قاعدهٔ ریشهٔ دوم به‌روز کنید.",
+      "رژیم نوسان را از سطح VIX یا نوسان جریان نقدی خود تعیین کنید و لایهٔ احتیاطی را با آن تنظیم کنید؛ این لایه را با بالا رفتن نرخ کوچک نکنید.",
+      "هزینهٔ فرصت کل را جمع دو جزء بسنجید: نرخ بهره ضرب در موجودی میانگین عملیاتی، به‌علاوهٔ فاصلهٔ بازده لایهٔ احتیاطی با نرخ بدون ریسک.",
+      "لایهٔ احتیاطی را در ابزار نقدشونده و بهره‌دار نگه دارید تا هزینهٔ فرصت آن به جای نرخ اسمی کامل، فقط به اختلاف کوچک بازده محدود شود."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: یک حساب فرضی در سه رژیم نرخ",
+     "t": [
+      "فرض‌ها (فرضی): برداشت سالانهٔ 120000 دلار و هزینهٔ ثابت 20 دلار برای هر تبدیل. رژیم 2020: دامنهٔ 0 تا 1/4 درصد، میانهٔ 0.125 درصد. حاصل 2bY/i برابر 3840000000 است و ریشهٔ دوم آن با دو گام نیوتن از حدس اولیهٔ 60000 به 61967.74 دلار می‌رسد؛ یعنی تقریباً نیمی از برداشت سال در هر بار.",
+      "رژیم 2023: دامنهٔ 5-1/4 تا 5-1/2 درصد، میانهٔ 5.375 درصد. حاصل 2bY/i برابر 89302325.58 و اندازهٔ بهینهٔ برداشت 9450.00 دلار است.",
+      "رژیم امروز با نرخ اوراق 13 هفته‌ای 4.255 درصد: حاصل 2bY/i برابر 112808460.63 و اندازهٔ بهینه 10621.15 دلار است. موجودی میانگین 5310.58 دلار، هزینهٔ فرصت سالانه 225.97 دلار و هزینهٔ تبدیل 225.96 دلار است؛ برابری تقریبی این دو جزء ویژگی نقطهٔ بهینه است.",
+      "آزمون قاعدهٔ ریشهٔ دوم: نرخ امروز 34.04 برابر نرخ 2020 است، اما برداشت بهینه فقط 5.83 برابر کوچک‌تر شده؛ و 5.83 به توان دو تقریباً 33.99 است.",
+      "لایهٔ احتیاطی: اگر قاعدهٔ فرضی شما ضربه‌گیر 10000 دلاری را در VIX برابر 17.0 تعریف کند و آن را متناسب با VIX تغییر دهد، در سطح نزدیک 36 ماه گذشته به 21176.47 دلار می‌رسید. چنین لایه‌ای در اوراق سه‌ماهه سالانه 425.50 دلار بهره می‌گیرد؛ همان مبلغ به‌صورت نقد بی‌بهره، با تورم 3.7 درصد، سالانه 370 دلار قدرت خرید از دست می‌دهد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "مدل بامول-توبین جریان خروجی یکنواخت و هزینهٔ تبدیل ثابت را فرض می‌کند؛ در روزهای بحران هزینهٔ تبدیل (اسپرد، لغزش و تأخیر تسویه) جهش می‌کند و همین دلیل وجود لایهٔ احتیاطی است.",
+      "کوچک کردن ضربه‌گیر احتیاطی فقط به این دلیل که نرخ بهره بالا رفته، دو رژیم مستقل را با هم اشتباه می‌گیرد؛ شواهد بیتس و همکاران نشان می‌دهد نقد احتیاطی تابع ریسک جریان نقدی است.",
+      "اعداد مثال فرضی‌اند و برای حساب واقعی باید هزینهٔ تبدیل، مالیات و ریسک نکول ابزار نگهداری نقد جداگانه سنجیده شود. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "نقدینگی را به دو لایهٔ عملیاتی و احتیاطی تفکیک کنید.",
+    "لایهٔ عملیاتی را با هر تغییر رژیم نرخ و قاعدهٔ ریشهٔ دوم بازبینی کنید.",
+    "لایهٔ احتیاطی را بر پایهٔ نوسان و ریسک جریان نقدی تنظیم کنید.",
+    "نقد احتیاطی را در ابزار کوتاه‌مدت، نقدشونده و بهره‌دار نگه دارید.",
+    "بازده واقعی نقد را با کم کردن تورم از نرخ اوراق کوتاه‌مدت پایش کنید."
+   ],
+   "mistakes": [
+    "نگه داشتن کل نقدینگی به‌صورت بی‌بهره در رژیم نرخ بالا.",
+    "کوچک کردن خطی نقد عملیاتی متناسب با افزایش نرخ.",
+    "حذف ضربه‌گیر احتیاطی وقتی نوسان بازار موقتاً آرام شده است.",
+    "نادیده گرفتن هزینهٔ تبدیل در روزهای کم‌نقدشوندگی."
+   ],
+   "terms": [
+    [
+     "Baumol-Tobin Model",
+     "مدل موجودی تقاضای پول که اندازهٔ بهینهٔ برداشت نقد را از توازن هزینهٔ تبدیل و هزینهٔ فرصت بهره به دست می‌دهد."
+    ],
+    [
+     "Precautionary Cash",
+     "نقدینگی نگه‌داشته‌شده برای رویدادهای پیش‌بینی‌نشده که اندازه‌اش تابع ریسک جریان نقدی است."
+    ],
+    [
+     "Interest Semi-elasticity",
+     "درصد تغییر تقاضای پول به ازای یک واحد تغییر نرخ بهره در شکل نیمه‌لگاریتمی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Federal Reserve issues FOMC statement",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2026-12-09",
+   "excerpt": "December 09, 2026 ... The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent ... Inflation remains elevated. ... approved the following statement for release by a 12-0 vote",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Federal Reserve issues FOMC statement (March 15, 2020)",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a.htm",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2020-03-15",
+   "excerpt": "the Committee decided to lower the target range for the federal funds rate to 0 to 1/4 percent. ... the Committee will increase its holdings of Treasury securities by at least $500 billion and its holdings of agency mortgage-backed securities by at least $200 billion.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Federal Reserve issues FOMC statement (July 26, 2023)",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20230726a.htm",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2023-07-26",
+   "excerpt": "the Committee decided to raise the target range for the federal funds rate to 5-1/4 to 5-1/2 percent",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "The Treasury Market Last Week: T-Bills, Notes, and Bonds",
+   "url": "https://wolfstreet.com/2026/12/13/the-treasury-market-last-week-t-bills-notes-and-bonds/",
+   "publisher": "Wolf Street",
+   "date": "2026-12-13",
+   "excerpt": "US Government sold $703 billion of Treasury securities during the week, spread over nine auctions ... [of which] $585 billion [were T-bills] ... 13-week, Dec-07, $102 billion, high rate 4.255% ... The total amount of T-bills outstanding at the end of November jumped to $7.61 trillion. ... The share of T-bills of total marketable Treasury securities jumped to 23.4% at the end of November ... the 10-year Treasury note sold at the auction on Wednesday at a yield of 4.977% ... The 30-year Treasury bond sold at the auction on Thursday at a yield of 5.30%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Consumer prices up 3.7 percent over the year ended November 2026",
+   "url": "https://www.bls.gov/opub/ted/2026/consumer-prices-up-3-7-percent-over-the-year-ended-november-2026.htm",
+   "publisher": "U.S. Bureau of Labor Statistics (The Economics Daily)",
+   "date": "2026-12-17",
+   "excerpt": "Over the year ending November 2026, consumer prices increased 3.7 percent ... the price index for all items less food and energy increased 2.9 percent. ... The energy index increased 13.9 percent over the year ending November 2026. ... In the same period, the food index increased 3.4 percent.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "VIX Today: What Wall Street's Fear Gauge Is Telling Investors This Morning",
+   "url": "https://247wallst.com/investing/2026/12/11/vix-today-what-wall-streets-fear-gauge-is-telling-investors-this-morning/",
+   "publisher": "24/7 Wall St.",
+   "date": "2026-12-11",
+   "excerpt": "closed at about 26 on December 10, up 26.5% from the prior session, as fears about AI funding hit tech stocks. ... The recent peak was almost 36 on November 20. ... The 5.5-point jump pushed the VIX into the 25 to 30 zone, which historically signals high fear. ... Thursday's close ranks in the 93.8 percentile of the past year, well above the 12-month average of about 18.5.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Inflation and Welfare",
+   "url": "https://econpapers.repec.org/RePEc:ecm:emetrp:v:68:y:2000:i:2:p:247-274",
+   "publisher": "The Econometric Society",
+   "date": "2000-03-01",
+   "excerpt": "This paper reviews research on the welfare cost of inflation. [Abstract summary as read on the page: new estimates from U.S. time series for 1900-94; reducing annual inflation from 10 percent to zero is worth slightly less than one percent of real income; aggregate evidence alone may not reliably measure the gains from reaching a zero nominal interest rate.]",
+   "authors": "Robert E. Lucas Jr.",
+   "venue": "Econometrica, vol. 68, no. 2",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "On the Welfare Cost of Inflation and the Recent Behavior of Money Demand",
+   "url": "https://econpapers.repec.org/RePEc:aea:aecrev:v:99:y:2009:i:3:p:1040-52",
+   "publisher": "American Economic Association (EconPapers listing)",
+   "date": "2009-06-01",
+   "excerpt": "Post-1980 US data trace out a stable long-run money demand relationship of Cagan's semi-log form ... with an interest semielasticity below 2 ... yields estimates of the welfare costs of modest departures from Friedman's zero nominal interest rate rule ... quite small",
+   "authors": "Peter N. Ireland",
+   "venue": "American Economic Review, vol. 99, no. 3, pp. 1040-52",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Why Do U.S. Firms Hold So Much More Cash than They Used To?",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:64:y:2009:i:5:p:1985-2021",
+   "publisher": "American Finance Association (EconPapers listing)",
+   "date": "2009-10-01",
+   "excerpt": "more than doubles from 1980 to 2006 ... can retire all debt obligations with its cash holdings ... Cash ratios increase because firms' cash flows become riskier. ... plays an important role in explaining the increase in cash ratios ... we find no consistent evidence that agency conflicts contribute to the increase",
+   "authors": "Thomas W. Bates; Kathleen M. Kahle; René M. Stulz",
+   "venue": "Journal of Finance, vol. 64, no. 5, pp. 1985-2021",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "Baumol–Tobin model",
+   "url": "https://en.wikipedia.org/wiki/Baumol%E2%80%93Tobin_model",
+   "publisher": "Wikipedia",
+   "date": "2026-12-23",
+   "excerpt": "Solving this for N we get the optimal number of withdrawals ... Using the fact that average money holdings are equal to M = Y/2N we obtain the optimal demand for money function ... Baumol, William J. (1952). \"The Transactions Demand for Cash: An Inventory Theoretic Approach.\" Quarterly Journal of Economics, 66 (4): 545–556. ... Tobin, James (1956). \"The Interest Elasticity of the Transactions Demand for Cash.\" Review of Economics and Statistics, 38 (3): 241–247.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 1008,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 378,
+ "queue_by": "omid",
+ "publish_at": "2027-04-14T20:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,988 @@
+{
+ "slug": "a0643-tick-size-and-spreads-in-low-priced-stocks-evidence-from-the-tic",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T13:25:06+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "RUT"
+ ],
+ "snapshot": [
+  {
+   "id": "RUT",
+   "name": "Russell 2000",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 2695.66,
+   "chg_1d": 0.32,
+   "chg_1w": 2.87,
+   "chg_1m": 1.53,
+   "chg_1y": 7.49,
+   "source": "Russell 2000 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ERUT/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     3
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [],
+    [
+     5
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4
+    ],
+    [
+     6,
+     8
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     4
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [],
+   [
+    4
+   ],
+   [
+    4
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "0.01 ÷ 5 × 100",
+      "result": "0.2",
+      "given": {
+       "hypothetical share price (USD)": 5,
+       "one-cent tick (USD)": 0.01
+      }
+     },
+     {
+      "expr": "0.05 ÷ 5 × 100",
+      "result": "1",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "0.03 × 1000",
+      "result": "30",
+      "given": {
+       "hypothetical natural spread (USD)": 0.03,
+       "hypothetical order (shares)": 1000
+      }
+     },
+     {
+      "expr": "0.05 × 1000",
+      "result": "50",
+      "given": {}
+     },
+     {
+      "expr": "50 ÷ 30",
+      "result": "1.67",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(1.67 - 1) × 100",
+      "result": "67",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1000 × (1 + 335 ÷ 100)",
+      "result": "4350",
+      "given": {
+       "hypothetical pre-pilot depth (shares)": 1000
+      }
+     },
+     {
+      "expr": "1658 ÷ (1 + 25.46 ÷ 100)",
+      "result": "1321.54",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "5 × 1.75 ÷ 100",
+      "result": "0.0875",
+      "given": {}
+     },
+     {
+      "expr": "5 × 3.2 ÷ 100",
+      "result": "0.16",
+      "given": {}
+     },
+     {
+      "expr": "0.005 ÷ 5 × 100",
+      "result": "0.1",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "اندازه تیک و اسپرد در سهام کم‌قیمت: شواهد برنامه آزمایشی Tick Size Pilot",
+   "dek": "درک کنید که چرا بزرگ‌کردن گام قیمت در برنامهٔ آزمایشی SEC اسپرد سفارش‌های کوچک را بالا برد ولی عمق سفارش‌های بزرگ را افزایش داد، و چگونه تیک نسبی و هزینهٔ رفت‌وبرگشت را برای سهام کم‌قیمت محاسبه کنید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: سهام کوچک در بازار کم‌عمق پایان سال",
+     "t": [
+      "شاخص راسل 2000 در 21 دسامبر در 2695.66 بسته شد؛ رشد یک‌هفته‌ای 2.87 درصد و یک‌ساله 7.49 درصد. هم‌زمان، فصل تعطیلات بازار را کم‌عمق کرده است: با کاهش خریدار و فروشنده، فاصلهٔ قیمت خرید و فروش (Bid-Ask Spread) باز می‌شود و لغزش سفارش‌های بازار، به‌ویژه در سهام کوچک، بیشتر می‌شود.",
+      "شمار تقسیم معکوس سهام (Reverse Split)، که معمولاً سهام کم‌قیمت برای بالا بردن قیمت اسمی انجام می‌دهند، در 2026 به 260 مورد رسید، در برابر 347 مورد در 2025. تغییر قیمت اسمی مستقیماً «اندازهٔ نسبی تیک» را عوض می‌کند و همین، پرسش قدیمی ساختار بازار را زنده نگه می‌دارد: کوچک‌ترین گام قیمت چقدر باید باشد؟"
+     ]
+    },
+    {
+     "h": "مفهوم: تیک اسمی، تیک نسبی و اسپرد محدودشده",
+     "t": [
+      "اندازهٔ تیک (Tick Size) کوچک‌ترین فاصلهٔ مجاز میان دو قیمت پیشنهادی است. آنچه برای هزینهٔ معامله مهم است تیک نسبی است، یعنی تیک تقسیم بر قیمت سهم. در سهمی پنج‌دلاری، تیک یک‌سنتی 0.2 درصد قیمت است اما تیک پنج‌سنتی 1 درصد.",
+      "وقتی اسپرد طبیعی سهم از تیک کوچک‌تر باشد، اسپرد «محدود به تیک» (Tick-Constrained) می‌شود: بازارساز نمی‌تواند تنگ‌تر از یک تیک قیمت بدهد. در عوض، تیک بزرگ‌تر به سفارش‌های محدود در هر سطح قیمت ارزش بیشتری می‌دهد و عمق دفتر سفارش را بالا می‌برد. این همان مبادلهٔ میان هزینهٔ سفارش کوچک و ظرفیت سفارش بزرگ است."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: آزمایش طبیعی SEC روی 1,200 سهم",
+     "t": [
+      "برنامهٔ آزمایشی تیک (Tick Size Pilot) از 3 اکتبر 2016 تا 2 اکتبر 2018 اجرا شد. سه گروه آزمون هر کدام 400 سهم داشتند و گروه نخست با گام قیمت 0.05 دلاری کوتیشن می‌داد. برنامه قاعدهٔ «Trade-at» را هم آزمود؛ قاعده‌ای که به مراکز معاملاتیِ بدون کوتیشن اجازهٔ تطبیق قیمت با کوتیشن‌های حمایت‌شده را نمی‌داد.",
+      "گزارش ارزیابی نشان داد اسپرد کوتیشن‌شدهٔ گروه‌های 1 و 2 حدود 14 درصد و گروه 3 حدود 23.58 درصد افزایش یافت، در حالی که گروه کنترل تنها 0.73 درصد تغییر کرد. عمق در بهترین قیمت ملی (NBBO) در گروه‌های 1 و 2 به ترتیب 335 و 369 درصد بالا رفت و در گروه کنترل 25.46 درصد. افزایش اسپرد مؤثر وزنی گروه 1 اما از نظر آماری معنادار نبود.",
+      "چانگ، لی و روش (2020) با دفاتر سفارش همهٔ بورس‌ها نشان دادند که نقدشوندگی برای سفارش‌های بزرگ، از جمله عمق تجمعی و اثر قیمتی چند معامله، بهبود یافت. آلبوکرکی، سانگ و یائو (2020) دریافتند قیمت سهام کم‌اسپرد در گروه‌های آزمون بین 1.75 تا 3.2 درصد نسبت به گروه کنترل کاهش یافت و افزایش ارزش فعلی هزینهٔ معامله تنها بخش کوچکی از آن را توضیح می‌داد؛ یعنی اصطکاک معاملاتی بر هزینهٔ سرمایه اثر دارد.",
+      "این یافته با پژوهش آمیهود (2002) هم‌خوان است که بازده مورد انتظار سهام را تا حدی صرف عدم‌نقدشوندگی می‌داند و اثر آن را در سهام شرکت‌های کوچک قوی‌تر می‌یابد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: تیک بهینه برای اندازهٔ سفارش شما",
+     "t": [
+      "تیک نسبی را برای هر سهم محاسبه کنید و اسپرد واقعی را با آن مقایسه کنید؛ اگر اسپرد معمولاً برابر یک تیک است، سهم محدود به تیک است.",
+      "برای سفارش‌های کوچک، اسپرد کوتیشن‌شده معیار اصلی هزینه است؛ برای سفارش‌های بزرگ، عمق تجمعی و اثر قیمتی چند معامله اهمیت دارد.",
+      "مصوبهٔ SEC در 2024، با تاریخ اجرای نوامبر 2025، گام 0.005 دلاری را برای سهام با قیمت 1.00 دلار و بیشتر، بر پایهٔ میانگین زمانی اسپرد کوتیشن‌شده، پیش‌بینی کرده و سقف کارمزد دسترسی را به 0.001 دلار در هر سهم کاهش داده است؛ پس اندازهٔ تیک هر سهم دوره‌ای بازتعیین می‌شود."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: هزینهٔ رفت‌وبرگشت در سهم پنج‌دلاری فرضی",
+     "t": [
+      "گام 1، اسپرد محدودشده: سهم فرضی پنج‌دلاری با اسپرد طبیعی 0.03 دلار را در نظر بگیرید. با تیک یک‌سنتی، عبور از اسپرد برای 1,000 سهم فرضی 30 دلار هزینه دارد؛ با تیک پنج‌سنتی حداقل اسپرد 0.05 دلار و هزینه 50 دلار می‌شود، یعنی 1.67 برابر.",
+      "گام 2، چرا میانگین فقط 14 درصد بود: بسیاری از سهام آزمون پیش از برنامه اسپردی بزرگ‌تر از 0.05 دلار داشتند و محدود نشدند؛ افزایش 67 درصدی فقط برای سهام کم‌اسپرد رخ می‌دهد و همین گروه بیشترین افت قیمت را تجربه کرد.",
+      "گام 3، عمق: اگر عمق پیش از برنامه در بهترین قیمت 1,000 سهم فرضی باشد، افزایش 335 درصدی آن را به 4,350 سهم می‌رساند. عمق گروه کنترل پس از افزایش 25.46 درصدی به 1,658 سهم رسید؛ پس عمق پیشین آن حدود 1321.54 سهم بود.",
+      "گام 4، اثر ارزش‌گذاری: کاهش 1.75 تا 3.2 درصدی قیمت برای سهم پنج‌دلاری فرضی معادل 0.0875 تا 0.16 دلار است. با قاعدهٔ 0.005 دلاری امروز، تیک نسبی همین سهم 0.1 درصد است، یک‌دهم تیک گروه نخست آزمون."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "در سهام کم‌قیمت، هزینهٔ معامله بخش بزرگی از بازده انتظاری را می‌بلعد؛ معامله‌گری که با سفارش بازار و حجم کوچک وارد می‌شود، کل اسپرد را می‌پردازد و در روزهای کم‌عمق مثل فصل تعطیلات، لغزش بیشتری هم متحمل می‌شود.",
+      "نتایج برنامهٔ آزمایشی دربارهٔ سهام گروه‌های آزمون و دورهٔ 2016 تا 2018 است و مستقیماً به هر سهم یا هر دورهٔ دیگری تعمیم‌پذیر نیست. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "تیک نسبی (تیک تقسیم بر قیمت) هر سهم را حساب کنید.",
+    "بررسی کنید اسپرد سهم معمولاً برابر یک تیک است یا بزرگ‌تر از آن.",
+    "هزینهٔ سفارش را با اسپرد برای حجم کوچک و با عمق تجمعی برای حجم بزرگ بسنجید.",
+    "بعد از تقسیم یا تقسیم معکوس سهم، تیک نسبی جدید را دوباره محاسبه کنید.",
+    "در روزهای کم‌حجم، به‌جای سفارش بازار از سفارش محدود استفاده کنید."
+   ],
+   "mistakes": [
+    "مقایسهٔ اسپرد دلاری دو سهم با قیمت‌های بسیار متفاوت بدون تبدیل به درصد.",
+    "تعمیم میانگین افزایش اسپرد به سهامی که اسپردشان محدود به تیک است.",
+    "نادیده‌گرفتن عمق دفتر سفارش هنگام اجرای سفارش‌های بزرگ.",
+    "فرض ثابت ماندن اندازهٔ تیک، در حالی که قاعدهٔ جدید آن را دوره‌ای بازتعیین می‌کند."
+   ],
+   "terms": [
+    [
+     "Tick Size",
+     "کوچک‌ترین گام مجاز قیمت در کوتیشن و سفارش."
+    ],
+    [
+     "Tick-Constrained Spread",
+     "اسپردی که به‌دلیل اندازهٔ تیک نمی‌تواند از یک تیک تنگ‌تر شود."
+    ],
+    [
+     "Trade-at",
+     "قاعده‌ای که مراکز بدون کوتیشن را از تطبیق قیمت با کوتیشن‌های حمایت‌شده منع می‌کند."
+    ],
+    [
+     "NBBO Depth",
+     "حجم سفارش‌های موجود در بهترین قیمت خرید و فروش ملی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Russell 2000 — Russell 2000 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ERUT/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Russell 2000 (pts), source Russell 2000 · Yahoo Finance: daily close 2695.66 on 2026-12-21; change over 1 day: 0.32%; change over 1 week: 2.87%; change over 1 month: 1.53%; change over 1 year: 7.49%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Stock Split Trends: Splits Hit Five-Year High, Reverse Splits Cool",
+   "url": "https://www.advisorperspectives.com/commentaries/2026/12/14/stock-split-trends-splits-hit-five-year-high-reverse-splits-cool?topic=liquidity",
+   "publisher": "Advisor Perspectives",
+   "date": "2026-12-14",
+   "excerpt": "Total stock split volume has slowed markedly in 2026 compared to 2025’s decade-high record of 410 announcements. ... Traditional forward splits have surged to 78 year-to-date, the highest annual tally since 2021 ... 2021 logged an impressive 87 traditional splits, outpacing the 68 reverse splits recorded that year. ... Reverse splits have eased to 260 from 347 in 2025",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "How to Trade Thin Holiday Markets: Low Volume, Wide Spreads, and Fake Breakouts",
+   "url": "https://www.trade-ideas.com/2026/12/18/holiday-trading-low-volume-markets/",
+   "publisher": "Trade Ideas",
+   "date": "2026-12-18",
+   "excerpt": "\"Pre-market and after-hours trading is even thinner, with volume and liquidity dipping lower outside regular hours.\" \"Wider spreads: With fewer buyers and sellers, the gap between the bid and the ask can widen.\" \"More slippage: Market orders tend to fill farther from the price you saw, especially in smaller stocks.\" \"Size smaller: Wider spreads and bigger swings mean the same share count carries more risk.\"",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "web",
+   "title": "Assessment of the Plan to Implement a Tick Size Pilot Program",
+   "url": "https://www.nyse.com/publicdocs/nyse/Tick_Pilot_Assessment.pdf",
+   "publisher": "Rosenblatt Securities for the Plan Participants (NYSE)",
+   "date": "2018-08-02",
+   "excerpt": "began October 3, 2016 and is scheduled to end on October 2, 2018 ... so that each Test Group contained 400 securities. ... Test Group One features a minimum quoting increment of $0.05, ... each with a roughly 14% increase in quoted average spread during the Pilot period compared with the Pre-Pilot period ... quoted spread up 24% ... 23.58% ... a 0.73% increase for the Control Group ... Test Groups 1 and 2 show increases of 335% and 369%, respectively. ... The Control Group experienced a 25.46% increase in average NBBO depth, to 1,658 shares, ... A difference-in-difference analysis shows modest increases in share-weighted average effective spreads for Test Group 1 ... None of the changes is statistically significant, however. ... This means that non-quoting trading centers cannot price-match protected quotations.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "paper",
+   "title": "Tick size, liquidity for small and large orders, and price informativeness: Evidence from the Tick Size Pilot Program",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:136:y:2020:i:3:p:879-899",
+   "date": "2020-06-01",
+   "excerpt": "Tick size, liquidity for small and large orders, and price informativeness: Evidence from the Tick Size Pilot Program ... liquidity for large orders (e.g., the cumulative depth and the price impact of multiple trades) improves",
+   "authors": "Kee H. Chung, Albert Lee, Dominik Rösch",
+   "venue": "Journal of Financial Economics 136(3), 879-899",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "The price effects of liquidity shocks: A study of the SEC's tick size experiment",
+   "url": "https://ideas.repec.org/a/eee/jfinec/v138y2020i3p700-724.html",
+   "date": "2020-12-01",
+   "excerpt": "Do stock prices of publicly listed companies respond to changes in transaction costs? Using the SEC's pilot program that increased the tick size for approximately 1,200 randomly chosen stocks, we find a stock price decrease between 1.75% and 3.2% for small spread stocks affected by the larger tick size relative to a control group. We find that the increase in the present value of transaction costs accounts for a small percentage of the price decrease. We study channels of price variation due to changes in expected returns: information risk, investor horizon, and liquidity risk. The evidence suggests that trading frictions affect the cost of capital.",
+   "authors": "Rui Albuquerque, Shiyun Song, Chen Yao",
+   "venue": "Journal of Financial Economics 138(3), 700-724",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Illiquidity and stock returns: cross-section and time-series effects",
+   "url": "https://www.cis.upenn.edu/~mkearns/finread/amihud.pdf",
+   "publisher": "Journal of Financial Markets (Elsevier)",
+   "date": "2002",
+   "excerpt": "\"This paper shows that over time, expected market illiquidity positively affects ex ante stock excess return,\" \"suggesting that expected stock excess return partly represents an illiquidity premium.\" \"Also, stock returns are negatively related over time to contemporaneous unexpected illiquidity.\" \"The illiquidity measure here is the average across stocks of the daily ratio of absolute stock return to dollar volume,\" \"Illiquidity affects more strongly small firm stocks\"",
+   "authors": "Yakov Amihud",
+   "venue": "Journal of Financial Markets 5(1), 31-56",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "web",
+   "title": "SEC Adopts Rules to Amend Minimum Pricing Increments and Access Fee Caps and to Enhance the Transparency of Better Priced Orders (Press Release 2024-137)",
+   "url": "https://sec.gov/newsroom/press-releases/2024-137",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "date": "2024-09-18",
+   "excerpt": "Washington D.C., Sept. 18, 2024 ... a new, additional $0.005 minimum pricing increment for quotations and orders in NMS stocks that are priced at, or greater than, $1.00 per share ... will be based on the Time Weighted Average Quoted Spread for the relevant NMS stock ... reduce the access fee caps for protected quotations in NMS stocks that are priced $1.00 or more to $0.001 per share ... the compliance date will be the first business day of November 2025",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  }
+ ],
+ "words": 972,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 643,
+ "queue_by": "editor",
+ "publish_at": "2027-04-17T08:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "RUT",
+    "name": "Russell 2000",
+    "unit": "pts",
+    "source": "Russell 2000 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5ERUT/",
+    "pts": [
+     [
+      "2026-06-24",
+      2986.63
+     ],
+     [
+      "2026-06-25",
+      3007.86
+     ],
+     [
+      "2026-06-26",
+      3010.08
+     ],
+     [
+      "2026-06-29",
+      3010.42
+     ],
+     [
+      "2026-06-30",
+      3024.37
+     ],
+     [
+      "2026-07-01",
+      3012.59
+     ],
+     [
+      "2026-07-02",
+      2996.11
+     ],
+     [
+      "2026-07-06",
+      3009.54
+     ],
+     [
+      "2026-07-07",
+      2982.49
+     ],
+     [
+      "2026-07-08",
+      2956.39
+     ],
+     [
+      "2026-07-09",
+      2992.54
+     ],
+     [
+      "2026-07-10",
+      2977.81
+     ],
+     [
+      "2026-07-13",
+      2953.17
+     ],
+     [
+      "2026-07-14",
+      2964.76
+     ],
+     [
+      "2026-07-15",
+      2976.26
+     ],
+     [
+      "2026-07-16",
+      2974.57
+     ],
+     [
+      "2026-07-17",
+      2962.22
+     ],
+     [
+      "2026-07-20",
+      2942.43
+     ],
+     [
+      "2026-07-21",
+      2987.4
+     ],
+     [
+      "2026-07-22",
+      2959.94
+     ],
+     [
+      "2026-07-23",
+      2940.16
+     ],
+     [
+      "2026-07-24",
+      2930.0
+     ],
+     [
+      "2026-07-27",
+      2948.04
+     ],
+     [
+      "2026-07-28",
+      2953.8
+     ],
+     [
+      "2026-07-29",
+      2906.31
+     ],
+     [
+      "2026-07-30",
+      2946.1
+     ],
+     [
+      "2026-07-31",
+      2931.34
+     ],
+     [
+      "2026-08-03",
+      2981.91
+     ],
+     [
+      "2026-08-04",
+      3036.98
+     ],
+     [
+      "2026-08-05",
+      3019.19
+     ],
+     [
+      "2026-08-06",
+      3001.55
+     ],
+     [
+      "2026-08-07",
+      3034.49
+     ],
+     [
+      "2026-08-10",
+      3017.4
+     ],
+     [
+      "2026-08-11",
+      3027.12
+     ],
+     [
+      "2026-08-12",
+      3045.48
+     ],
+     [
+      "2026-08-13",
+      3052.85
+     ],
+     [
+      "2026-08-14",
+      3068.42
+     ],
+     [
+      "2026-08-17",
+      3057.54
+     ],
+     [
+      "2026-08-18",
+      3017.89
+     ],
+     [
+      "2026-08-19",
+      3032.94
+     ],
+     [
+      "2026-08-20",
+      2992.43
+     ],
+     [
+      "2026-08-21",
+      3017.87
+     ],
+     [
+      "2026-08-24",
+      2995.08
+     ],
+     [
+      "2026-08-25",
+      3010.02
+     ],
+     [
+      "2026-08-26",
+      3005.9
+     ],
+     [
+      "2026-08-27",
+      3014.34
+     ],
+     [
+      "2026-08-28",
+      2972.37
+     ],
+     [
+      "2026-08-31",
+      2956.45
+     ],
+     [
+      "2026-09-01",
+      2920.13
+     ],
+     [
+      "2026-09-02",
+      2953.17
+     ],
+     [
+      "2026-09-03",
+      2968.27
+     ],
+     [
+      "2026-09-04",
+      2975.65
+     ],
+     [
+      "2026-09-08",
+      2960.2
+     ],
+     [
+      "2026-09-09",
+      2921.24
+     ],
+     [
+      "2026-09-10",
+      2890.95
+     ],
+     [
+      "2026-09-11",
+      2903.94
+     ],
+     [
+      "2026-09-14",
+      2892.24
+     ],
+     [
+      "2026-09-15",
+      2870.29
+     ],
+     [
+      "2026-09-16",
+      2858.81
+     ],
+     [
+      "2026-09-17",
+      2874.63
+     ],
+     [
+      "2026-09-18",
+      2860.4
+     ],
+     [
+      "2026-09-21",
+      2875.36
+     ],
+     [
+      "2026-09-22",
+      2889.92
+     ],
+     [
+      "2026-09-23",
+      2838.66
+     ],
+     [
+      "2026-09-24",
+      2835.57
+     ],
+     [
+      "2026-09-25",
+      2837.55
+     ],
+     [
+      "2026-09-28",
+      2817.91
+     ],
+     [
+      "2026-09-29",
+      2807.92
+     ],
+     [
+      "2026-09-30",
+      2796.86
+     ],
+     [
+      "2026-10-01",
+      2806.63
+     ],
+     [
+      "2026-10-02",
+      2832.9
+     ],
+     [
+      "2026-10-05",
+      2847.14
+     ],
+     [
+      "2026-10-06",
+      2830.3
+     ],
+     [
+      "2026-10-07",
+      2793.2
+     ],
+     [
+      "2026-10-08",
+      2794.13
+     ],
+     [
+      "2026-10-09",
+      2806.98
+     ],
+     [
+      "2026-10-12",
+      2794.48
+     ],
+     [
+      "2026-10-13",
+      2783.37
+     ],
+     [
+      "2026-10-14",
+      2729.53
+     ],
+     [
+      "2026-10-15",
+      2767.27
+     ],
+     [
+      "2026-10-16",
+      2721.37
+     ],
+     [
+      "2026-10-19",
+      2728.3
+     ],
+     [
+      "2026-10-20",
+      2773.42
+     ],
+     [
+      "2026-10-21",
+      2781.02
+     ],
+     [
+      "2026-10-22",
+      2784.03
+     ],
+     [
+      "2026-10-23",
+      2775.9
+     ],
+     [
+      "2026-10-26",
+      2786.42
+     ],
+     [
+      "2026-10-27",
+      2818.87
+     ],
+     [
+      "2026-10-28",
+      2830.51
+     ],
+     [
+      "2026-10-29",
+      2859.22
+     ],
+     [
+      "2026-10-30",
+      2811.84
+     ],
+     [
+      "2026-11-02",
+      2805.88
+     ],
+     [
+      "2026-11-03",
+      2812.45
+     ],
+     [
+      "2026-11-04",
+      2856.95
+     ],
+     [
+      "2026-11-05",
+      2729.89
+     ],
+     [
+      "2026-11-06",
+      2754.11
+     ],
+     [
+      "2026-11-09",
+      2840.81
+     ],
+     [
+      "2026-11-10",
+      2821.38
+     ],
+     [
+      "2026-11-11",
+      2846.26
+     ],
+     [
+      "2026-11-12",
+      2799.06
+     ],
+     [
+      "2026-11-13",
+      2790.49
+     ],
+     [
+      "2026-11-16",
+      2742.94
+     ],
+     [
+      "2026-11-17",
+      2701.87
+     ],
+     [
+      "2026-11-18",
+      2714.31
+     ],
+     [
+      "2026-11-19",
+      2655.11
+     ],
+     [
+      "2026-11-20",
+      2581.79
+     ],
+     [
+      "2026-11-23",
+      2669.66
+     ],
+     [
+      "2026-11-24",
+      2684.94
+     ],
+     [
+      "2026-11-25",
+      2704.06
+     ],
+     [
+      "2026-11-27",
+      2750.3
+     ],
+     [
+      "2026-11-30",
+      2751.26
+     ],
+     [
+      "2026-12-01",
+      2766.06
+     ],
+     [
+      "2026-12-02",
+      2781.24
+     ],
+     [
+      "2026-12-03",
+      2778.7
+     ],
+     [
+      "2026-12-04",
+      2772.91
+     ],
+     [
+      "2026-12-07",
+      2725.26
+     ],
+     [
+      "2026-12-08",
+      2716.49
+     ],
+     [
+      "2026-12-09",
+      2734.86
+     ],
+     [
+      "2026-12-10",
+      2653.03
+     ],
+     [
+      "2026-12-11",
+      2646.16
+     ],
+     [
+      "2026-12-14",
+      2620.58
+     ],
+     [
+      "2026-12-15",
+      2585.55
+     ],
+     [
+      "2026-12-16",
+      2606.77
+     ],
+     [
+      "2026-12-17",
+      2667.86
+     ],
+     [
+      "2026-12-18",
+      2687.17
+     ],
+     [
+      "2026-12-21",
+      2695.66
+     ]
+    ]
+   }
+  ]
+ }
+}

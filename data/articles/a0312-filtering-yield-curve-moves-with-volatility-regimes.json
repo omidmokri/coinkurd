@@ -1,0 +1,1598 @@
+{
+ "slug": "a0312-filtering-yield-curve-moves-with-volatility-regimes",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T13:23:37+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     4
+    ],
+    [
+     3,
+     1,
+     6
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     7
+    ],
+    []
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11,
+     12
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [],
+    [],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     3,
+     4
+    ],
+    [
+     7
+    ],
+    [],
+    [
+     4
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     9
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    7
+   ],
+   [
+    9
+   ],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "(4.98 - 4.81) × 100",
+      "result": "17",
+      "given": {}
+     },
+     {
+      "expr": "(4.88 - 4.74) × 100",
+      "result": "14",
+      "given": {}
+     },
+     {
+      "expr": "17 - 14",
+      "result": "3",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "15.87 × 15.87",
+      "result": "251.9",
+      "given": {
+       "approx. square root of trading days": 15.87,
+       "assumed trading days per year": 252
+      }
+     },
+     {
+      "expr": "55 ÷ 15.87",
+      "result": "3.47",
+      "given": {}
+     },
+     {
+      "expr": "115 ÷ 15.87",
+      "result": "7.25",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2.236 × 2.236",
+      "result": "5.00",
+      "given": {
+       "approx. square root of 5 days": 2.236
+      }
+     },
+     {
+      "expr": "3.47 × 2.236",
+      "result": "7.76",
+      "given": {}
+     },
+     {
+      "expr": "7.25 × 2.236",
+      "result": "16.21",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "13 ÷ 7.76",
+      "result": "1.68",
+      "given": {}
+     },
+     {
+      "expr": "13 ÷ 16.21",
+      "result": "0.80",
+      "given": {}
+     },
+     {
+      "expr": "1.5 × 7.76",
+      "result": "11.64",
+      "given": {
+       "hypothetical z threshold": 1.5
+      }
+     },
+     {
+      "expr": "1.5 × 16.21",
+      "result": "24.32",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(5.031 - 5.007) × 100",
+      "result": "2.4",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     {
+      "expr": "1.5 × 1",
+      "result": "1.5",
+      "given": {
+       "hypothetical z threshold": 1.5
+      }
+     }
+    ]
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "استراتژی‌های فیلتر کردن حرکات منحنی با رژیم‌های نوسان",
+   "dek": "راهنمای نظری و عملی برای تشخیص سیگنال از نویز در منحنی بازده؛ با تبدیل شاخص MOVE به آستانهٔ واحد پایه و مقایسهٔ یک حرکت واحد در رژیم آرام و پرتلاطم.",
+   "sections": [
+    {
+     "h": "بستر موضوع: بازده ده‌ساله حول 5 درصد و منحنی تقریباً تخت",
+     "t": [
+      "پس از افزایش یک‌چهارم واحد درصدی نرخ فدرال رزرو در دسامبر، منحنی بازده آمریکا حرکت‌های کوچک اما پرسروصدایی داشته است. در هفتهٔ منتهی به 11 دسامبر، بازده ده‌ساله 13 واحد پایه پایین آمد و به 4.88 درصد رسید و بازده دوساله 5 واحد پایه کاهش یافت و 4.74 درصد شد. همان گزارش یادآوری می‌کند که دادهٔ خرده‌فروشی معمولاً بازده دوساله و ده‌ساله را هر کدام حدود 3 واحد پایه جابه‌جا می‌کند.",
+      "در 18 دسامبر بازده ده‌ساله 4.98 درصد و دوساله 4.81 درصد بسته شد. بازده ده‌ساله در دادهٔ سایت در 2026-12-21 برابر 5.02 درصد است و بازار، به گزارش یک بانک ژاپنی، 80 درصد احتمال افزایش 25 واحد پایه‌ای دیگر در 27 ژانویه را قیمت‌گذاری کرده و بازده ده‌ساله را نزدیک سطح 5.00 درصد می‌بیند.",
+      "هم‌زمان نوسان سهام به‌شدت فروکش کرده است: شاخص VIX در 17.0 واحد بسته شد، با تغییر هفتگی −30.92 درصد و تغییر یک‌ماهه −52.63 درصد. پرسش این مقاله این است که در چنین تغییر رژیمی، کدام حرکت منحنی سیگنال است و کدام نویز."
+     ]
+    },
+    {
+     "h": "مفهوم: آستانهٔ متغیر با رژیم نوسان",
+     "t": [
+      "فیلتر کردن حرکات منحنی یعنی هر تغییر بازده یا اسپرد را نه با یک عدد ثابت، بلکه با «نوسان مورد انتظار همان رژیم» مقایسه کنیم. نسبت تغییر به نوسان مورد انتظار، یک امتیاز استاندارد (z) می‌سازد. حرکت 13 واحد پایه‌ای در رژیم آرام می‌تواند رخدادی معنادار باشد و در رژیم پرتلاطم صرفاً نویز روزمره.",
+      "برای سنجش رژیم نوسان اوراق، شاخص MOVE معیار رایج است؛ این شاخص که گاهی «VIX اوراق» نامیده می‌شود، نوسان ضمنی بازده را از سبدی از اختیارهای یک‌ماههٔ خارج از بورس روی اوراق 2، 5، 10 و 30 ساله اندازه می‌گیرد و از حدود 55 در اواخر 2025 به 115 در اوایل 2026 رسید. همان منبع تأکید می‌کند که همبستگی MOVE و VIX ناقص است و نباید سیگنال مستقل تلقی شود.",
+      "«نوسان، اختلاف‌نظر بازار با خودش است؛ هر چه آینده مبهم‌تر، این گفت‌وگو پرسروصداتر.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: رژیم‌ها در نرخ بهره واقعی‌اند",
+     "t": [
+      "انگ و بکرت با داده‌های آمریکا، آلمان و بریتانیا نشان دادند مدل‌های تغییر رژیم (Regime-Switching) خارج از نمونه بهتر از مدل‌های تک‌رژیمی پیش‌بینی می‌کنند و افزودن اطلاعات اسپرد زمانی و نرخ کوتاه‌مدت بین‌المللی، طبقه‌بندی رژیم‌ها را بهتر می‌کند؛ رژیم‌ها در آمریکا با چرخه‌های تجاری هم‌خوانی معقولی دارند.",
+      "دای، سینگلتون و یانگ در یک مدل ساختار زمانی بدون آربیتراژ با فرایند مارکوف نشان دادند رفتار بازده مازاد مورد انتظار در رژیم‌های کم‌نوسان و پرنوسان تفاوت چشمگیری دارد و «کوهان» معروف منحنی عمدتاً پدیدهٔ رژیم کم‌نوسان است. پیام عملی: حرکت‌های انحنا را در رژیم پرنوسان با احتیاط بیشتری تفسیر کنید.",
+      "بلیس با مرور یافته‌های لیترمن و شاینکمن یادآوری می‌کند که عامل اول، یعنی جابه‌جایی موازی، به‌طور میانگین 89.5 درصد تغییرات بازده را توضیح می‌دهد و عامل سوم را می‌توان انحنا تفسیر کرد. پس فیلتر باید ابتدا جزء موازی را جدا کند و سپس شیب و انحنا را بسنجد. فلمینگ، کربی و اوستدیک نیز نشان دادند راهبردهای زمان‌بندی نوسان، حتی با لحاظ خطای برآورد و هزینهٔ معامله، از سبدهای ایستا بهتر عمل می‌کنند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: فیلتر سه‌مرحله‌ای برای منحنی",
+     "t": [
+      "مرحلهٔ اول، تعیین رژیم: سطح MOVE را با بازهٔ تاریخی خودش مقایسه کنید و هر جهش هفتگی بزرگ را علامت گذار رژیم بدانید؛ برای نمونه، در سپتامبر 2026 این شاخص در یک هفته حدود 29.69 درصد بالا رفت.",
+      "مرحلهٔ دوم، تبدیل به واحد پایه: نوسان سالانهٔ ضمنی را با تقسیم بر جذر تعداد روزهای معاملاتی به نوسان روزانه و سپس با ضرب در جذر تعداد روزها به افق هفتگی تبدیل کنید.",
+      "مرحلهٔ سوم، آستانه‌گذاری: فقط حرکت‌هایی را سیگنال بدانید که امتیاز z آن‌ها از یک ضریب از پیش تعیین‌شده بیشتر باشد و برای شیب و انحنا آستانهٔ جداگانه تعریف کنید.",
+      "در روز انتشار داده، حرکت را با واکنش معمول به همان داده بسنجید؛ تغییری هم‌اندازهٔ واکنش عادی به خرده‌فروشی، اطلاعات تازه‌ای دربارهٔ رژیم نمی‌دهد."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: یک حرکت، دو تفسیر",
+     "t": [
+      "گام 1، اسپرد دو و ده‌ساله: در 18 دسامبر برابر 17 واحد پایه و در 11 دسامبر برابر 14 واحد پایه بود؛ تغییر هفتگی شیب فقط 3 واحد پایه است، هم‌اندازهٔ واکنش معمول به یک دادهٔ خرده‌فروشی.",
+      "گام 2، تبدیل MOVE: با فرض متعارف 252 روز معاملاتی، جذر آن حدود 15.87 است (آزمون: 15.87 × 15.87 = 251.9). اگر MOVE را نوسان سالانه به واحد پایه بگیریم، در سطح 55 نوسان روزانه 3.47 و در سطح 115 برابر 7.25 واحد پایه می‌شود.",
+      "گام 3، افق هفتگی: جذر 5 روز حدود 2.236 است (آزمون: 2.236 × 2.236 = 5.00). نوسان هفتگی در رژیم آرام 7.76 و در رژیم پرتلاطم 16.21 واحد پایه است.",
+      "گام 4، امتیاز z کاهش 13 واحد پایه‌ای بازده ده‌ساله: در رژیم آرام 1.68 و در رژیم پرتلاطم 0.80. با آستانهٔ فرضی 1.5، حد سیگنال در رژیم آرام 11.64 و در رژیم پرتلاطم 24.32 واحد پایه است؛ همان حرکت در اولی سیگنال و در دومی نویز است.",
+      "گام 5، حرکت درون‌روزی: در 1 دسامبر بازده ده‌ساله پس از انتشار داده از 5.007 به 5.031 درصد رفت، یعنی 2.4 واحد پایه، که حتی از نوسان روزانهٔ رژیم آرام کمتر است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "MOVE نوسان ضمنی سبدی از سررسیدهاست، نه نوسان اسپرد؛ نوسان شیب معمولاً با نوسان سطح برابر نیست. استفادهٔ مستقیم از آن برای آستانهٔ اسپرد، بدون برآورد جداگانه، فیلتر را بیش از حد سخت‌گیر می‌کند.",
+      "رژیم‌ها با تأخیر شناسایی می‌شوند و مدل تغییر رژیم ممکن است گشتاورهای نمونه را به‌خوبی بازتولید نکند. آستانهٔ ثابت را در زمان گذار رژیم با احتیاط به کار ببرید و نتیجه را با دادهٔ نوسان تحقق‌یافته کنترل کنید.",
+      "همچنین مقدار 1.5 برای آستانه و تبدیل جذر زمان فرض‌های ساده‌سازی‌اند؛ دنباله‌های پهن توزیع تغییرات بازده یعنی حرکت‌های بزرگ بیش از آنچه این فرمول می‌گوید رخ می‌دهند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "رژیم نوسان اوراق را پیش از تفسیر هر حرکت منحنی مشخص کرده‌ام.",
+    "جزء موازی را از شیب و انحنا جدا کرده‌ام.",
+    "آستانهٔ سیگنال را بر حسب امتیاز z و نه عدد ثابت واحد پایه تعریف کرده‌ام.",
+    "حرکت روز انتشار داده را با واکنش معمول به همان داده مقایسه کرده‌ام.",
+    "برای نوسان اسپرد برآورد جداگانه دارم."
+   ],
+   "mistakes": [
+    "استفاده از یک آستانهٔ ثابت واحد پایه در همهٔ رژیم‌ها.",
+    "خواندن هر تغییر کوچک شیب به‌عنوان شروع شیب‌دار شدن یا تخت شدن منحنی.",
+    "یکی گرفتن VIX و MOVE برای تعیین رژیم اوراق.",
+    "نادیده گرفتن دنباله‌های پهن و تأخیر در شناسایی رژیم."
+   ],
+   "terms": [
+    [
+     "MOVE Index",
+     "شاخص نوسان ضمنی بازده اوراق خزانهٔ آمریکا بر پایهٔ اختیارهای یک‌ماهه روی چند سررسید."
+    ],
+    [
+     "Regime-Switching Model",
+     "مدلی که پارامترهای نرخ بهره را میان چند حالت پنهان با احتمال انتقال تغییر می‌دهد."
+    ],
+    [
+     "z-score Filter",
+     "نسبت تغییر مشاهده‌شده به نوسان مورد انتظار رژیم جاری برای جدا کردن سیگنال از نویز."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Treasury Yields Snapshot: December 18, 2026",
+   "url": "https://www.advisorperspectives.com/dshort/updates/2026/12/18/treasury-yields-snapshot-december-18-2026",
+   "publisher": "Advisor Perspectives",
+   "date": "2026-12-18",
+   "excerpt": "The yield on the 10-year note finished December 18, 2026 at 4.98% while the 2-year note ended at 4.81%. ... The last time the spread was negative was on September 5, 2024. ... finally settled in positive territory at the end of that year where it has been ever since.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Treasury Rate Regime After the Fed's Hike: Yields Fall on the Week as Futures Price Two More Increases",
+   "url": "https://leprivatebanker.com/2026/12/11/treasury-rate-regime-after-the-feds-hike-yields-fall-on-the-week-as-futures-price-two-more-increases/",
+   "publisher": "The Private Banker",
+   "date": "2026-12-11",
+   "excerpt": "The Federal Reserve raised its policy rate by a quarter point, to 4.00–4.25%, on Wednesday ... the 10-year yield fell 13 basis points to 4.88%, the 2-year fell 5 basis points to 4.74% ... stands at 87.6, the 75th percentile of the past year, from 90.8 and the 78th percentile a week ago ... retail sales on Dec. 16 typically move the 2-year and 10-year yields by about 3 basis points each ... Those contracts imply an average rate of 4.64% by June 2027, against 4.14% now",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "U.S. 10-Year Treasury Yield Returns to 5% and Markets Price In Further Fed Hikes",
+   "url": "https://ctol.digital/news/us-treasury-yields-5-percent-fed-hikes-2027-refinancing-hurdle-rates/",
+   "publisher": "CTOL Digital Solutions",
+   "date": "2026-12-01",
+   "excerpt": "The 10-year yield was already trading at 5.007% shortly before the release of U.S. economic data at 10 a.m. Eastern time. It subsequently rose to 5.031%, while the two-year yield advanced from 4.802% to 4.832% ... On Monday, two-year Treasuries yielded 4.74%, five-year securities 4.76% and 30-year bonds 5.31%.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "FX Daily Snapshot – 21 December 2026",
+   "url": "https://mufgresearch.com/fx/fx-daily-snapshot-21-december-2026",
+   "publisher": "MUFG Research",
+   "date": "2026-12-21",
+   "excerpt": "The market is 80% priced for a 25bp rate hike on 27th January ... and then at a little over 50% for another hike in March ... the 10-year yield trading close to the 5.00% level ... while the MoM core PCE is set to moderate from 0.3% to 0.2%, the annual rate is set to remain at 3.3%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "What's the MOVE Index and Why It Might Matter?",
+   "url": "https://advisorservices.schwab.com/story/whats-move-index-and-why-it-might-matter",
+   "publisher": "Charles Schwab Advisor Services",
+   "date": "2026-09-09",
+   "excerpt": "It's sometimes called the \"VIX for bonds,\" according to the Intercontinental Exchange (ICE). ... the MOVE measures the implied yield volatility of a basket of one-month, over-the-counter options on 2-year, 5-year, 10-year, and 30-year Treasuries. It's updated at the end of each trading day. ... from around 55 in late 2025 to 115 in early 2026 ... The MOVE/VIX correlation is imperfect and best used as one input among several, not a standalone trading signal.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Treasury Volatility Eyes Biggest Jump in Year as Bonds Churn",
+   "url": "https://news.bgov.com/international-trade/treasury-volatility-eyes-biggest-jump-in-year-as-bonds-churn-1",
+   "publisher": "Bloomberg Government",
+   "date": "2026-09-25",
+   "excerpt": "The ICE BofA MOVE Index, a gauge of bond-market volatility, has surged about 29.69% this week ... the biggest increase since the so-called Liberation Day last April",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Regime Switches in Interest Rates",
+   "url": "https://ideas.repec.org/a/bes/jnlbes/v20y2002i2p163-82.html",
+   "publisher": "American Statistical Association",
+   "date": "2002-04-01",
+   "excerpt": "We examine the econometric performance of regime-switching models for interest rate data from the United States, Germany, and the United Kingdom. Regime-switching models forecast better out-of-sample than single-regime models, including an affine multifactor model, but do not always match moments very well. Regime-switching models incorporating international short-rate and term spread information forecast better, match sample moments better, and classify regimes better than univariate regime-switching models. Finally, the regimes in interest rates correspond reasonably well with business cycles, at least in the United States.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Regime Shifts in a Dynamic Term Structure Model of U.S. Treasury Bond Yields",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v20y2007i5p1669-1706.html",
+   "publisher": "Oxford University Press",
+   "date": "2007-09-01",
+   "excerpt": "This article develops and empirically implements an arbitrage-free, dynamic term structure model with 'priced' factor and regime-shift risks. ... regime shifts are governed by a discrete-time Markov process with state-dependent transition probabilities. ... we show a critical role of priced, state-dependent regime-shift risks in capturing the time variations in expected excess returns, and document notable differences in the behaviors of the factor risk component of the expected returns across high and low volatility regimes. ... with the well-known hump being largely a low-volatility regime phenomenon.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Movements in the Term Structure of Interest Rates",
+   "url": "https://www.atlantafed.org/-/media/documents/research/publications/economic-review/1997/04/bliss.pdf",
+   "publisher": "Federal Reserve Bank of Atlanta",
+   "date": "1997",
+   "excerpt": "They [Litterman and Scheinkman] determined that three factors explain the majority of movements in interest rates for various maturities. ... the first one accounted for an average of 89.5 percent of the observed variation in yield changes ... hedging based on three factors will improve hedge performance relative to Macaulay duration. ... Macaulay duration is predicated on the assumption that interest rates for all maturities move up and down in parallel. Clearly, they do not do so. ... Factor 3 may be interpreted as a \"hump\" or \"curvature\" factor.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "The Economic Value of Volatility Timing",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:56:y:2001:i:1:p:329-352",
+   "publisher": "American Finance Association / Wiley",
+   "date": "2001-02-01",
+   "excerpt": "Numerous studies report that standard volatility models have low explanatory power, leading some researchers to question whether these models have economic value. We examine this question by using conditional meanm‐variance analysis to assess the value of volatility timing to short‐horizon investors. We find that the volatility timing strategies outperform the unconditionally efficient static portfolios that have the same target expected return and volatility. This finding is robust to estimation risk and transaction costs.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 1087,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 312,
+ "queue_by": "omid",
+ "publish_at": "2027-04-02T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

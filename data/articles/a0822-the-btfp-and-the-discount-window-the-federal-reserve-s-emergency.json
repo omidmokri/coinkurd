@@ -1,0 +1,1553 @@
+{
+ "slug": "a0822-the-btfp-and-the-discount-window-the-federal-reserve-s-emergency",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T13:25:45+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     1,
+     9
+    ]
+   ],
+   [
+    [
+     2
+    ],
+    [
+     4,
+     5,
+     7
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     7
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     2,
+     3
+    ],
+    [
+     5
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     1,
+     2,
+     6
+    ]
+   ],
+   [
+    [
+     6,
+     7
+    ],
+    [
+     4
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "warn"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    2
+   ],
+   [
+    4
+   ],
+   [
+    6
+   ],
+   [
+    2
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "4.25 - 4.15",
+      "result": "0.10",
+      "given": {}
+     },
+     {
+      "expr": "4.34 - 4.25",
+      "result": "0.09",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100 - 85",
+      "result": "15",
+      "given": {
+       "hypothetical par (USD m)": 100,
+       "hypothetical market value (USD m)": 85
+      }
+     },
+     {
+      "expr": "15 ÷ 85 × 100",
+      "result": "17.65",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100 × 4.25 ÷ 100",
+      "result": "4.25",
+      "given": {
+       "hypothetical loan (USD m)": 100
+      }
+     },
+     {
+      "expr": "62 ÷ 100",
+      "result": "0.62",
+      "given": {}
+     },
+     {
+      "expr": "100 × 0.62 ÷ 100",
+      "result": "0.62",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "44 ÷ 100",
+      "result": "0.44",
+      "given": {}
+     },
+     {
+      "expr": "126 ÷ 100",
+      "result": "1.26",
+      "given": {}
+     },
+     {
+      "expr": "4.25 + 0.44",
+      "result": "4.69",
+      "given": {}
+     },
+     {
+      "expr": "4.25 + 1.26",
+      "result": "5.51",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "تسهیلات BTFP و پنجره تنزیل: ابزارهای نقدینگی اضطراری فدرال رزرو",
+   "dek": "درک کنید که پنجرهٔ تنزیل و تسهیلات BTFP چگونه کار می‌کنند، چرا ارزش‌گذاری وثیقه به ارزش اسمی و ننگ استقراض اهمیت دارند و چگونه ساختار نرخ‌های امروز فدرال رزرو را برای سنجش تنش نقدینگی بخوانیم.",
+   "sections": [
+    {
+     "h": "بستر موضوع: افزایش نرخ و فشار پایان سال در بازار ریپو",
+     "t": [
+      "فدرال رزرو در 9 دسامبر بازهٔ هدف نرخ وجوه فدرال را به 4 تا 4.25 درصد رساند و هم‌زمان نرخ اعتبار اولیه (Primary Credit)، یعنی نرخ پنجرهٔ تنزیل، را به 4.25 درصد، نرخ بهرهٔ ذخایر (IORB) را به 4.15 درصد و نرخ تسهیلات ریپوی دائمی را به 4.25 درصد افزایش داد.",
+      "به گزارش رویترز، ریپوی سررسید پایان سال در حدود 4.34 درصد قیمت‌گذاری شد، یعنی 9 واحد پایه بالاتر از سقف بازهٔ هدف، و بانک‌ها و نهادهای مالی طی سه جلسهٔ معاملاتی نزدیک به 99 میلیارد دلار از تسهیلات ریپوی دائمی گرفتند.",
+      "بازدهی اوراق 10 ساله در دادهٔ سایت روی 5.02 درصد ایستاده است. در چنین محیطی، ارزش بازار اوراق بلندمدت در ترازنامهٔ بانک‌ها زیر فشار است و پرسش از ابزارهای نقدینگی اضطراری دوباره به میان می‌آید. شاخص دلار نیز روی 106.16 بسته شده و در یک ماه 2.18 درصد قوی‌تر شده است."
+     ]
+    },
+    {
+     "h": "مفهوم: پنجرهٔ تنزیل در برابر BTFP",
+     "t": [
+      "پنجرهٔ تنزیل (Discount Window) ابزار دائمی وام‌دهندهٔ نهایی است: بانک سالم در برابر وثیقه، معمولاً یک‌شبه یا کوتاه‌مدت، با نرخ اعتبار اولیه وام می‌گیرد و وثیقه بر پایهٔ ارزش بازار و با کسر حاشیه سنجیده می‌شود.",
+      "تسهیلات تأمین مالی مدت‌دار بانک‌ها (BTFP) در مارس 2023 پس از ورشکستگی سیلیکون‌ولی بانک ایجاد شد. ویژگی کلیدی آن ارزش‌گذاری وثیقه به ارزش اسمی (Par) بود؛ وام‌ها تا یک سال و با نرخ سوآپ یک‌سالهٔ شبانه (OIS) به‌علاوهٔ 10 واحد پایه داده می‌شد و از 24 ژانویهٔ 2024 کف این نرخ برابر IORB شد.",
+      "تفاوت اصلی در این است که BTFP زیان تحقق‌نیافتهٔ اوراق را از معادلهٔ وثیقه حذف می‌کرد؛ بانکی که مجبور به فروش اوراق نبود، زیان را شناسایی نمی‌کرد."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: ننگ پنجرهٔ تنزیل و کارنامهٔ BTFP",
+     "t": [
+      "آرمانتیه و همکاران (2015) نشان دادند در بحران 2007–2008 بانک‌ها حاضر بودند به‌طور میانگین حدود 44 واحد پایه، و پس از ورشکستگی لیمن 126 واحد پایه، بیشتر بپردازند تا از پنجرهٔ تنزیل وام نگیرند؛ این ننگ (Stigma) هزینهٔ استقراض برخی بانک‌ها را به اندازهٔ 32 واحد پایه از بازده دارایی پیش از مالیات بالا برد.",
+      "آرسنو، کلی، کوتیدیس و زیمر (2025) گزارش می‌کنند که مانده BTFP در فوریهٔ 2024 به اوج 168 میلیارد دلار رسید، استقراض از آن به‌طور میانگین 62 واحد پایه ارزان‌تر از پنجرهٔ تنزیل بود و همهٔ مانده‌ها به‌طور کامل بازپرداخت شد. به نظر آن‌ها برنامه از یک بحران سیستمی بالقوه جلوگیری کرد.",
+      "برونرمایر و پدرسن (2009) سازوکار نظری این ابزارها را توضیح می‌دهند: نقدشوندگی بازار و نقدینگی تأمین مالی یکدیگر را تقویت می‌کنند و حاشیه‌های وثیقه در شرایط تنش بی‌ثبات‌کننده‌اند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: خواندن نشانه‌های تنش نقدینگی",
+     "t": [
+      "فاصلهٔ نرخ ریپوی بازار با نرخ تسهیلات ریپوی دائمی و نرخ اعتبار اولیه را پایش کنید؛ عبور ریپو از این نرخ‌ها یعنی استفاده از تسهیلات فدرال به‌صرفه شده است.",
+      "حجم استفاده از ابزارهای اضطراری را با هدف آن‌ها مقایسه کنید: استفادهٔ فصلی و پایان‌سال با استفادهٔ ناشی از فرار سپرده تفاوت ماهوی دارد.",
+      "اثر قیمت‌گذاری را جدا کنید: بخشی از استقراض از BTFP انگیزهٔ مالی داشت، یعنی وام ارزان و سپرده‌گذاری نزد فدرال رزرو با نرخ IORB.",
+      "بالا بودن مانده یک تسهیلات لزوماً نشانهٔ بحران نیست؛ طراحی قیمت آن می‌تواند استقراض را بدون تنش واقعی بالا ببرد."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: هزینهٔ نقدینگی برای یک بانک فرضی",
+     "t": [
+      "گام 1، ساختار نرخ‌ها: فاصلهٔ نرخ اعتبار اولیه با IORB برابر 0.10 واحد درصد است و ریپوی پایان سال 0.09 واحد درصد بالاتر از نرخ تسهیلات ریپوی دائمی قیمت خورد؛ به همین دلیل تسهیلات فدرال در آن روزها جایگزین ارزان‌تری بود.",
+      "گام 2، اثر ارزش‌گذاری اسمی: بانکی فرضی اوراقی با ارزش اسمی 100 میلیون دلار دارد که ارزش بازارش 85 میلیون دلار است. ارزش‌گذاری به ارزش اسمی 15 میلیون دلار وثیقهٔ بیشتر می‌سازد، یعنی 17.65 درصد بیش از ارزش بازار.",
+      "گام 3، هزینهٔ بهره: وام فرضی یک‌سالهٔ 100 میلیون دلاری با نرخ اعتبار اولیهٔ امروز 4.25 میلیون دلار بهره دارد؛ اگر شکاف میانگین 62 واحد پایه‌ای دورهٔ BTFP تکرار شود، صرفه‌جویی 0.62 میلیون دلار است.",
+      "گام 4، هزینهٔ مؤثر با احتساب ننگ: اگر حق‌بیمهٔ ننگ 44 واحد پایه‌ای دورهٔ بحران را به نرخ امروز اضافه کنیم، هزینهٔ مؤثر پنجرهٔ تنزیل 4.69 درصد و با رقم پس از لیمن 5.51 درصد می‌شود؛ هر دو بالاتر از بازدهی 5.02 درصدی اوراق 10 ساله یا نزدیک به آن."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "ارقام ننگ از بحران 2007–2008 و شکاف هزینهٔ BTFP از دورهٔ 2023–2024 آمده‌اند؛ تعمیم مستقیم آن‌ها به امروز تنها یک سناریوی آموزشی است، نه برآورد بازار فعلی.",
+      "BTFP دیگر وام تازه نمی‌دهد و هر ابزار مشابه آینده ممکن است شرایط متفاوتی داشته باشد؛ تحلیل باید بر سند رسمی شرایط هر تسهیلات تکیه کند.",
+      "استفاده از تسهیلات اضطراری را به‌تنهایی نشانهٔ قطعی بحران بانکی ندانید. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخ اعتبار اولیه، IORB و نرخ تسهیلات ریپوی دائمی را پس از هر جلسهٔ فدرال ثبت کنید.",
+    "فاصلهٔ ریپوی بازار با این نرخ‌ها را در پایان ماه و پایان سال پایش کنید.",
+    "زیان تحقق‌نیافتهٔ اوراق در ترازنامهٔ بانک‌ها را از گزارش‌های رسمی دنبال کنید.",
+    "شرایط وثیقه و قیمت هر تسهیلات اضطراری را از سند رسمی آن بخوانید.",
+    "استفادهٔ فصلی از تسهیلات را از استفادهٔ ناشی از فرار سپرده جدا کنید."
+   ],
+   "mistakes": [
+    "یکی‌دانستن هر افزایش استقراض از فدرال رزرو با بحران بانکی.",
+    "نادیده‌گرفتن اثر ننگ در تحلیل هزینهٔ واقعی پنجرهٔ تنزیل.",
+    "فرض اینکه BTFP یا ابزار مشابهی همچنان وام تازه می‌دهد.",
+    "خلط ارزش اسمی و ارزش بازار وثیقه در برآورد ظرفیت استقراض."
+   ],
+   "terms": [
+    [
+     "Discount Window",
+     "ابزار دائمی فدرال رزرو برای وام کوتاه‌مدت به بانک‌ها در برابر وثیقه با نرخ اعتبار اولیه."
+    ],
+    [
+     "BTFP",
+     "تسهیلات اضطراری 2023 که وام تا یک سال با وثیقهٔ ارزش‌گذاری‌شده به ارزش اسمی می‌داد."
+    ],
+    [
+     "Stigma",
+     "هزینهٔ اعتباری و آبرویی که بانک‌ها از افشای استقراض از وام‌دهندهٔ نهایی انتظار دارند."
+    ],
+    [
+     "IORB",
+     "نرخ بهره‌ای که فدرال رزرو به ذخایر بانک‌ها می‌پردازد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Implementation Note issued December 9, 2026",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2026-12-09",
+   "excerpt": "Undertake open market operations as necessary to maintain the federal funds rate in a target range of 4 to 4-1/4 percent. ... The Board of Governors of the Federal Reserve System voted unanimously to raise the interest rate paid on reserve balances to 4.15 percent, effective December 10, 2026. ... Conduct standing overnight repurchase agreement operations at a rate of 4.25 percent. ... Conduct standing overnight reverse repurchase agreement operations at an offering rate of 4.0 percent. ... voted unanimously to approve a 1/4 percentage point increase in the primary credit rate to 4.25 percent, effective December 10, 2026.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "US funding markets face modest year-end stress, but debt ceiling risks loom (Reuters)",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-18/us-funding-markets-face-modest-year-end-stress-debt-ceiling-risks-loom",
+   "publisher": "Reuters via Kitco",
+   "date": "2026-12-18",
+   "excerpt": "The market has priced repos at the turn of this year ... at around 4.34% on Wednesday, broker-dealer Curvature Securities said ... or 9 basis points above the Fed's target range of 4.0%-4.25%. ... expects the 'turn' to fall back toward 4.25% as the year comes to a close. ... US banks and other financial institutions borrowed nearly $99 billion from the SRP ... over three trading sessions from the end of November to the beginning of December ... The central bank announced plans last Friday to purchase $10 billion in Treasury securities ... between mid-December and mid-January ... The debt limit is likely to become binding in February",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "ref",
+   "title": "Bank Term Funding Program",
+   "url": "https://www.federalreserve.gov/financial-stability/bank-term-funding-program.htm",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2024-03-11",
+   "excerpt": "any collateral eligible for purchase by the Federal Reserve Banks in open market operations ... These assets are valued at par. ... up to one year in length ... The BTFP ceased extending new loans on March 11, 2024.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "ref",
+   "title": "Bank Term Funding Program: Term Sheet (updated January 24, 2024)",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/files/monetary20240124a1.pdf",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2024-01-24",
+   "excerpt": "The rate for term advances will be the one-year overnight index swap rate plus 10 basis points ... provided that the rate may not be lower than the IORB rate in effect on the day the advance is made ... Advances will be made available to eligible borrowers for a term of up to one year. ... The collateral valuation will be par value. Margin will be 100% of par value. ... Advances can be requested under the Program until March 11, 2024.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Discount window stigma during the 2007–2008 financial crisis",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:118:y:2015:i:2:p:317-335",
+   "publisher": "Elsevier (EconPapers record)",
+   "date": "2015-11-01",
+   "excerpt": "We provide empirical evidence for the existence, magnitude, and economic cost of stigma associated with banks borrowing from the Federal Reserve's Discount Window (DW) during the 2007–2008 financial crisis. We find that banks were willing to pay a premium of around 44 basis points (bps) across funding sources (126bps after the bankruptcy of Lehman Brothers) to avoid borrowing from the DW. DW stigma is economically relevant as it increased some banks' borrowing cost by 32bps of their pre-tax return on assets (ROA) during the crisis.",
+   "authors": "Olivier Armantier, Eric Ghysels, Asani Sarkar, Jeffrey Shrader",
+   "venue": "Journal of Financial Economics 118(2), 317-335",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "The Federal Reserve's Response to the 2023 Banking Turmoil: The Bank Term Funding Program",
+   "url": "https://www.federalreserve.gov/econres/feds/files/2025099pap.pdf",
+   "publisher": "Board of Governors of the Federal Reserve System (FEDS 2025-099)",
+   "date": "2025-01-01",
+   "excerpt": "The Bank Term Funding Program (BTFP) was an emergency liquidity facility set up by the Federal Reserve in March 2023 following the failure of Silicon Valley Bank which experienced a classic bank run driven by weak fundamentals. ... The BTFP successfully acted as a backstop source of funding for depository institutions with large unrealized securities losses and heavy reliance on uninsured deposits and, in doing so, helped to avert a potential systemic banking crisis. The program ceased issuing new loans in March 2024 and closed one year later as the last loans matured. All outstanding loan balances were repaid in full. ... BTFP balances climbed to a peak program level of $168 billion in February 2024. ... On average, borrowing from the BTFP was 62 basis points cheaper than the discount window ... There were concerns about financially-motivated borrowing from the BTFP, whereby a borrower could borrow funds cheaply from the BTFP and deposit those funds with the Federal Reserve to earn a risk free return on the IORB rate.",
+   "authors": "David M. Arseneau, Elizabeth Klee, Antonis Kotidis, Michael Siemer",
+   "venue": "Finance and Economics Discussion Series 2025-099",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Market Liquidity and Funding Liquidity",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:22:y:2009:i:6:p:2201-2238",
+   "publisher": "Oxford University Press (EconPapers record)",
+   "date": "2009",
+   "excerpt": "margins are destabilizing and market liquidity and funding liquidity are mutually reinforcing ... [leading to liquidity spirals; the model explains why market liquidity can suddenly dry up and relates to volatility and flight to quality]",
+   "authors": "Markus K. Brunnermeier, Lasse Heje Pedersen",
+   "venue": "Review of Financial Studies 22(6)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  }
+ ],
+ "words": 942,
+ "read_min": 4,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 822,
+ "queue_by": "editor",
+ "publish_at": "2027-04-15T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}

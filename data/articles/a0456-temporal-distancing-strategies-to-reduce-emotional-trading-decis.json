@@ -1,0 +1,1591 @@
+{
+ "slug": "a0456-temporal-distancing-strategies-to-reduce-emotional-trading-decis",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T13:24:13+00:00",
+ "cat": "psychology",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [],
+    [
+     4
+    ],
+    [
+     7,
+     10
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     8
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     10
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     7
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    []
+   ],
+   [
+    [
+     1
+    ],
+    [
+     4
+    ],
+    [],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     3
+    ],
+    [
+     6
+    ],
+    [
+     5,
+     7
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    5
+   ],
+   [
+    10
+   ],
+   [
+    7
+   ],
+   [
+    11
+   ],
+   [
+    8
+   ]
+  ],
+  "mistakes": [
+   [
+    5
+   ],
+   [
+    10
+   ],
+   [
+    7
+   ],
+   [
+    6
+   ]
+  ],
+  "terms": [
+   [
+    4
+   ],
+   [
+    10
+   ],
+   [
+    5
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "10000 × 6.63 ÷ 100",
+      "result": "663",
+      "given": {
+       "hypothetical capital (USD)": 10000
+      }
+     },
+     {
+      "expr": "10000 × 8.41 ÷ 100",
+      "result": "841",
+      "given": {}
+     },
+     {
+      "expr": "10000 × -21.6 ÷ 100",
+      "result": "-2160",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2 × 2160",
+      "result": "4320",
+      "given": {
+       "hypothetical loss-aversion weight": 2
+      }
+     }
+    ],
+    [
+     {
+      "expr": "24 × 30",
+      "result": "720",
+      "given": {
+       "hypothetical days in month": 30,
+       "hours per day": 24
+      }
+     },
+     {
+      "expr": "720 ÷ 30",
+      "result": "24",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "17.9 - 11.4",
+      "result": "6.5",
+      "given": {}
+     },
+     {
+      "expr": "10000 × 6.5 ÷ 100",
+      "result": "650",
+      "given": {
+       "hypothetical capital (USD)": 10000
+      }
+     },
+     {
+      "expr": "17.9 - 16.4",
+      "result": "1.5",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "استراتژی‌های فاصله‌گذاری زمانی برای کاهش تصمیم‌های هیجانی",
+   "dek": "درک کنید که چگونه سه ابزار زمانی، یعنی طولانی‌تر کردن افق ارزیابی، حذف فشار زمانی و تعهد پیشاپیش، تصمیم را از اوج برانگیختگی هیجانی دور می‌کنند؛ با شواهد آزمایشگاهی و محاسبه روی نوسان این هفتهٔ بیت‌کوین.",
+   "sections": [
+    {
+     "h": "بستر موضوع: یک دارایی، سه افق زمانی و سه احساس متضاد",
+     "t": [
+      "بیت‌کوین در 22 دسامبر 2026 با رشد روزانهٔ 6.63 درصد در 48033.77 بسته شد؛ تغییر یک‌هفته‌ای آن 8.41 درصد است، اما تغییر یک‌ماهه -21.6 درصد و تغییر یک‌ساله -45.8 درصد است. معامله‌گری که هر روز حساب را نگاه می‌کند امروز سود می‌بیند و کسی که ماهانه ارزیابی می‌کند زیانی سنگین.",
+      "در همین فاصله، شاخص VIX در 21 دسامبر به 17.0 رسید و تغییر یک‌هفته‌ای آن -30.92 درصد بود؛ یعنی فضای هیجانی بازار در چند روز چرخش تندی داشته است.",
+      "هزینهٔ تصمیم‌های شتاب‌زده در اهرم دیده می‌شود: به گزارش Cointribune، از آغاز فصل چهارم 2026 حدود 9.97 میلیارد دلار موقعیت خرید بیت‌کوین لیکویید شده و با این حال موقعیت‌های باز پس از آخرین سقوط 9 درصد بالا رفته است."
+     ]
+    },
+    {
+     "h": "مفهوم: فاصلهٔ زمانی میان محرک، ارزیابی و اجرا",
+     "t": [
+      "فاصله‌گذاری زمانی یعنی طراحی عمدی وقفه میان سه لحظه: لحظه‌ای که قیمت محرک هیجان می‌شود، لحظه‌ای که نتیجه ارزیابی می‌شود و لحظه‌ای که سفارش اجرا می‌شود. هدف، حذف احساس نیست؛ جابه‌جا کردن تصمیم به زمانی است که برانگیختگی فیزیولوژیک فروکش کرده است.",
+      "سه سازوکار اصلی وجود دارد. نخست، افق ارزیابی: Benartzi و Thaler نشان دادند سرمایه‌گذاران به زیان بسیار حساس‌تر از سودند و حتی سرمایه‌گذار بلندمدت پرتفوی را مکرر ارزیابی می‌کند؛ ترکیب این دو را «زیان‌گریزی نزدیک‌بینانه» (Myopic Loss Aversion) نامیدند.",
+      "دوم، فشار زمانی: تصمیمی که زیر ساعت شمارش‌گر گرفته شود ساختار ریسک‌پذیری را تغییر می‌دهد. سوم، تعهد پیشاپیش (Pre-commitment): تصمیم فروش در زیان پیش از ورود و در حالت آرام گرفته می‌شود و اجرای آن به سازوکار خودکار سپرده می‌شود."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: از پوست تا پرتفوی",
+     "t": [
+      "Lo و Repin در اندازه‌گیری فیزیولوژیک 10 معامله‌گر حرفه‌ای در جلسات واقعی، همبستگی معناداری میان پاسخ الکترودرمال و رویدادهای گذرای بازار و میان متغیرهای قلبی‌عروقی و نوسان بازار یافتند؛ یعنی بدن پیش از ذهن به حرکت قیمت واکنش نشان می‌دهد.",
+      "Lo، Repin و Steenbarger در نمونهٔ 80 معامله‌گر روزانه طی پنج هفته نشان دادند افرادی که واکنش هیجانی شدیدتری به سود و زیان داشتند، به‌طور معناداری عملکرد معاملاتی بدتری داشتند.",
+      "Gneezy و Potters در آزمایشی کنترل‌شده نشان دادند هرچه بازده‌ها مکررتر ارزیابی شوند، سرمایه‌گذاران ریسک‌گریزتر می‌شوند. Haigh و List همین آزمایش را با معامله‌گران CBOT تکرار کردند و دریافتند حرفه‌ای‌ها حتی بیش از دانشجویان رفتار سازگار با زیان‌گریزی نزدیک‌بینانه نشان می‌دهند؛ پس تجربه به‌تنهایی جای قاعدهٔ زمانی را نمی‌گیرد.",
+      "Kocher، Pahlke و Trautmann نشان دادند فشار زمانی بر نگرش ریسک در حوزهٔ سود اثری ندارد اما در حوزهٔ زیان ریسک‌گریزی را بالا می‌برد و آزمودنی‌ها هم‌زمان زیان‌گریزتر و سودجوتر می‌شوند. Fischbacher و همکاران نیز نشان دادند امکان تعهد پیشاپیش به فروش خودکار در زیان، اثر تمایلی (Disposition Effect) را به‌طور علّی کاهش می‌دهد، اما یادآوری صرف چنین اثری ندارد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: چهار لایهٔ فاصله‌گذاری",
+     "t": [
+      "لایهٔ ارزیابی: پنجرهٔ بررسی سود و زیان را با افق راهبرد هم‌اندازه کنید؛ راهبرد چندهفته‌ای با نگاه ساعتی ارزیابی نمی‌شود.",
+      "لایهٔ وقفهٔ اجرا: برای هر تصمیمی که خارج از برنامهٔ مکتوب است، فاصلهٔ ثابتی میان تصمیم و ارسال سفارش بگذارید تا فشار زمانیِ خودساخته حذف شود.",
+      "لایهٔ تعهد پیشاپیش: حد زیان و حد سود را پیش از ورود ثبت و به‌صورت سفارش خودکار اجرا کنید؛ یادآور کافی نیست.",
+      "لایهٔ بسامد معامله: تعداد تصمیم‌ها را کم کنید. Barber و Odean در دادهٔ 66465 خانوار نشان دادند پرمعامله‌ترین‌ها سالانه 11.4 درصد بازده گرفتند در حالی که بازار 17.9 درصد بازده داشت.",
+      "«جهان مالی فردا بیست‌وچهارساعته، بی‌مرز و آنی است؛ در چنین جهانی، کندی عاقلانه یک مزیت رقابتی است.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: یک موقعیت فرضی در سه افق ارزیابی",
+     "t": [
+      "گام 1: سرمایهٔ فرضی 10000 دلار در بیت‌کوین. با ارزیابی روزانه، روز 22 دسامبر سودی برابر 663 دلار دیده می‌شود؛ با ارزیابی هفتگی 841 دلار سود؛ و با ارزیابی ماهانه 2160 دلار زیان.",
+      "گام 2: اگر وزن روانی زیان را به‌طور فرضی دو برابر سود بگیریم (ضریب زیان‌گریزی فرضی 2)، ارزیابی ماهانه حسی معادل 4320 دلار زیان ایجاد می‌کند؛ این همان سازوکاری است که Benartzi و Thaler توصیف کردند: حساسیت بیشتر به زیان از سود.",
+      "گام 3: تعداد نقطه‌های تصمیم در یک ماه 30 روزه با نگاه ساعتی 720 و با نگاه روزانه 30 است؛ کاهش بسامد نگاه از ساعتی به روزانه، دفعات مواجهه با محرک را 24 برابر کم می‌کند.",
+      "گام 4: هزینهٔ معامله‌گری بیش از حد در دادهٔ Barber و Odean: فاصلهٔ بازده بازار و پرمعامله‌ترین خانوارها 6.5 واحد درصد در سال است. روی همان سرمایهٔ فرضی 10000 دلاری، این فاصله 650 دلار در سال می‌شود؛ خانوار میانگین با 16.4 درصد، 1.5 واحد درصد عقب‌تر از بازار بود."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "فاصله‌گذاری زمانی با بی‌عملی یکی نیست. اگر قاعدهٔ وقفه، اجرای حد زیانِ از پیش تعیین‌شده را هم به تأخیر بیندازد، همان خطایی تکرار می‌شود که تعهد پیشاپیش برای حذفش طراحی شده است.",
+      "افق ارزیابی طولانی در ابزار اهرمی خطرناک است؛ در بازاری که 9.97 میلیارد دلار موقعیت خرید در یک فصل لیکویید شده، کنترل ریسک باید خودکار و پیوسته باشد، حتی اگر ارزیابی عملکرد ماهانه باشد.",
+      "تجربه جایگزین قاعده نیست: معامله‌گران حرفه‌ای CBOT نیز زیان‌گریزی نزدیک‌بینانهٔ شدیدتری از دانشجویان نشان دادند.",
+      "نتایج آزمایشگاهی در محیط کنترل‌شده به دست آمده‌اند و اندازهٔ اثر در بازار واقعی می‌تواند متفاوت باشد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "افق ارزیابی سود و زیان را مکتوب و با افق راهبرد هم‌اندازه کنید.",
+    "حد زیان را پیش از ورود ثبت کنید و به سفارش خودکار بسپارید.",
+    "برای تصمیم‌های خارج از برنامه، وقفهٔ ثابت پیش از اجرا تعیین کنید.",
+    "تعداد دفعات نگاه به حساب و تعداد معاملات ماهانه را بشمارید و ثبت کنید.",
+    "در روزهای نوسان شدید، شدت واکنش هیجانی خود را در ژورنال یادداشت کنید."
+   ],
+   "mistakes": [
+    "ارزیابی ساعتی راهبردی که برای چند هفته طراحی شده است.",
+    "اتکا به یادآور به‌جای سفارش خودکار برای اجرای حد زیان.",
+    "تصمیم‌گیری زیر فشار زمانی پس از یک حرکت تند قیمت.",
+    "این باور که تجربهٔ حرفه‌ای به‌تنهایی سوگیری‌های زمانی را خنثی می‌کند."
+   ],
+   "terms": [
+    [
+     "Myopic Loss Aversion",
+     "ترکیب حساسیت بیشتر به زیان با ارزیابی مکرر نتایج که ریسک‌پذیری را کاهش می‌دهد."
+    ],
+    [
+     "Pre-commitment",
+     "گرفتن تصمیم پیش از رویداد و سپردن اجرای آن به سازوکاری خودکار."
+    ],
+    [
+     "Evaluation Period",
+     "بازه‌ای که سرمایه‌گذار پس از آن نتیجه را می‌سنجد و بر ریسک‌پذیری او اثر می‌گذارد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin leverage rebounds despite historic liquidations",
+   "url": "https://cointribune.com/en/bitcoin-leverage-rebounds-despite-historic-liquidations",
+   "publisher": "Cointribune",
+   "date": "2026-12-11",
+   "excerpt": "Nearly 10 billion dollars of long positions on bitcoin have been liquidated since October ... The fourth quarter of 2026 shows the second highest amount of long liquidations in Bitcoin history. Despite this historic purge, open interest increased by 9% after the last crash. ... have reached $9.97 billion since the start of the fourth quarter. This amount is more than triple the $3.09 billion recorded between July and September.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "paper",
+   "title": "Myopic Loss Aversion and the Equity Premium Puzzle",
+   "url": "https://ideas.repec.org/a/oup/qjecon/v110y1995i1p73-92..html",
+   "publisher": "Oxford University Press",
+   "date": "1995-02-01",
+   "excerpt": "distinctly more sensitive to losses than to gains ... even long-term investors are assumed to evaluate their portfolios frequently ... myopic loss aversion ... if investors evaluate their portfolios annually.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "paper",
+   "title": "An Experiment on Risk Taking and Evaluation Periods",
+   "url": "https://ideas.repec.org/a/oup/qjecon/v112y1997i2p631-645..html",
+   "publisher": "Oxford University Press",
+   "date": "1997-05-01",
+   "excerpt": "Does the period over which individuals evaluate outcomes influence their investment in risky assets? Results from this study show that the more frequently returns are evaluated, the more risk averse investors will be. The results are in line with the behavioral hypothesis of \"myopic loss aversion,\" which assumes that people are myopic in evaluating outcomes over time, and are more sensitive to losses than to gains.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Do Professional Traders Exhibit Myopic Loss Aversion? An Experimental Analysis",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v60y2005i1p523-534.html",
+   "publisher": "American Finance Association / Wiley",
+   "date": "2005-02-01",
+   "excerpt": "Using traders recruited from the CBOT, we do indeed find behavioral differences between professionals and students, but rather than discovering that the anomaly is muted, we find that traders exhibit behavior consistent with MLA to a greater extent than students.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Tempus Fugit: Time Pressure in Risky Decisions",
+   "url": "https://econpapers.repec.org/RePEc:inm:ormnsc:v:59:y:2013:i:10:p:2380-2391",
+   "publisher": "INFORMS (EconPapers record)",
+   "date": "2013",
+   "excerpt": "In two experiments we find that time pressure has no effect on risk attitudes for gains ... increases risk aversion for losses ... subjects become simultaneously more loss averse and more gain seeking under time pressure",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Fear and Greed in Financial Markets: A Clinical Study of Day-Traders",
+   "url": "https://www.nber.org/papers/w11243",
+   "publisher": "American Economic Association / NBER",
+   "date": "2005-05-01",
+   "excerpt": "We investigate several possible links between psychological factors and trading performance in a sample of 80 anonymous day-traders. Using daily emotional-state surveys over a five-week period as well as personality inventory surveys, we construct measures of personality traits and emotional states for each subject and correlate these measures with daily normalized profits-and-losses records. We find that subjects whose emotional reaction to monetary gains and losses was more intense on both the positive and negative side exhibited significantly worse trading performance.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Psychophysiology of Real-Time Financial Risk Processing",
+   "url": "https://web.mit.edu/Alo/www/Papers/repin.html",
+   "publisher": "MIT Press",
+   "date": "2002-04-01",
+   "excerpt": "A longstanding controversy in economics and finance is whether financial markets are governed by rational forces or by emotional responses. We study the importance of emotion in the decisionmaking process of professional securities traders by measuring their physiological characteristics, e.g., skin conductance, blood volume pulse, etc., during live trading sessions while simultaneously capturing real-time prices from which market events can be detected. In a sample of 10 traders, we find significant correlation between electrodermal responses and transient market events, and between changes in cardiovascular variables and market volatility. We also observe differences in these correlations among the 10 traders which may be systematically related to the traders' levels of experience.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The Causal Effect of Stop-Loss and Take-Gain Orders on the Disposition Effect",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v30y2017i6p2110-2129..html",
+   "publisher": "Oxford University Press",
+   "date": "2017-06-01",
+   "excerpt": "We investigate whether automatic selling devices causally reduce investors' disposition effect (DE) in a laboratory experiment. ... Investors in the treatment group use stop-loss and take-gain options to automatically sell assets. In addition, we introduce a reminder condition that reminds investors about their selling plan if a limit is hit. Results show that the automatic selling device treatment significantly reduces the DEs, but the reminder treatment does not. Thus, the opportunity to ex ante commit to automatically selling at a loss causally reduces the disposition effect.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Trading Is Hazardous to Your Wealth: The Common Stock Investment Performance of Individual Investors",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v55y2000i2p773-806.html",
+   "publisher": "American Finance Association",
+   "date": "2000",
+   "excerpt": "Of 66,465 households with accounts at a large discount broker during 1991 to 1996, those that trade most earn an annual return of 11.4 percent, while the market returns 17.9 percent. The average household earns an annual return of 16.4 percent, tilts its common stock investment toward high‐beta, small, value stocks, and turns over 75 percent of its portfolio annually. ... Our central message is that trading is hazardous to your wealth.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1001,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 456,
+ "queue_by": "omid",
+ "publish_at": "2027-04-09T00:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

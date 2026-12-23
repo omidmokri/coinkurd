@@ -1,0 +1,1606 @@
+{
+ "slug": "a0818-fiscal-multipliers-and-budget-deficits-growth-and-inflation-effe",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T13:25:44+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     4,
+     5,
+     7,
+     6
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11,
+     12
+    ]
+   ],
+   [
+    [
+     5,
+     9
+    ],
+    [
+     5
+    ],
+    [
+     11
+    ],
+    [
+     8,
+     12
+    ]
+   ],
+   [
+    [
+     4,
+     5,
+     3
+    ],
+    [
+     10
+    ],
+    [
+     11,
+     1
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     11,
+     3
+    ],
+    [
+     8,
+     5
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    5
+   ],
+   [],
+   [
+    11
+   ],
+   [
+    8
+   ],
+   []
+  ],
+  "mistakes": [
+   [
+    9
+   ],
+   [],
+   [
+    10
+   ],
+   [
+    3
+   ]
+  ],
+  "terms": [
+   [
+    10
+   ],
+   [
+    11
+   ],
+   [
+    5
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "4.0 - 4.2",
+      "result": "-0.2",
+      "given": {}
+     },
+     {
+      "expr": "(184 ÷ 173 - 1) × 100",
+      "result": "6.36",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1 × 0.6",
+      "result": "0.6",
+      "given": {
+       "hypothetical extra spending (% of GDP)": 1,
+       "hypothetical multiplier": 0.6
+      }
+     },
+     {
+      "expr": "1 - 0.6",
+      "result": "0.4",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "5.02 + 25 ÷ 100",
+      "result": "5.27",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "120.2 - 100.6",
+      "result": "19.6",
+      "given": {}
+     },
+     {
+      "expr": "19.6 × 3",
+      "result": "58.8",
+      "given": {}
+     },
+     {
+      "expr": "19.6 × 4",
+      "result": "78.4",
+      "given": {}
+     },
+     {
+      "expr": "133.1 - 120.2",
+      "result": "12.9",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.6 - 4.1",
+      "result": "0.5",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "ضریب فزاینده مالی و کسری بودجه: اثر بر رشد و تورم در شرایط اشتغال کامل",
+   "dek": "درک کنید که چرا ضریب فزایندهٔ مالی در اقتصادی نزدیک به اشتغال کامل کوچک‌تر است، چگونه کسری بودجه از کانال نرخ بهره و واکنش بانک مرکزی به تورم منتقل می‌شود و این سازوکار با داده‌های امروز آمریکا چه تصویری می‌سازد.",
+   "sections": [
+    {
+     "h": "بستر موضوع: کسری 588 میلیارد دلاری در اقتصادی با بیکاری 4 درصد",
+     "t": [
+      "کسری بودجهٔ فدرال آمریکا در دو ماه نخست سال مالی 2027 به 588 میلیارد دلار رسید؛ کسری نوامبر به‌تنهایی 184 میلیارد دلار بود، در برابر 173 میلیارد دلار یک سال پیش، و هزینهٔ بهرهٔ بدهی با 17 درصد رشد به 216 میلیارد دلار رسید.",
+      "این کسری در حالی است که نرخ بیکاری نوامبر 4.0 درصد بود و میانهٔ پیش‌بینی فدرال رزرو برای نرخ بیکاری بلندمدت 4.2 درصد است. تورم سالانهٔ CPI به 3.7 درصد رسیده و فدرال رزرو در 9 دسامبر دامنهٔ نرخ وجوه فدرال را 1/4 واحد درصد افزایش داد.",
+      "بازار اوراق نیز این ترکیب را قیمت می‌گذارد: بازده 10 ساله در 5.02 درصد است و شاخص دلار با 106.16 واحد، 7.85 درصد بالاتر از یک سال پیش قرار دارد."
+     ]
+    },
+    {
+     "h": "مفهوم: ضریب فزاینده و شرط اشتغال کامل",
+     "t": [
+      "ضریب فزایندهٔ مالی (Fiscal Multiplier) تغییر تولید به ازای یک واحد تغییر در مخارج دولت یا مالیات است. ضریب بزرگ‌تر از 1 یعنی مخارج دولت تقاضای بخش خصوصی را هم بالا می‌کشد و ضریب کوچک‌تر از 1 یعنی بخشی از آن جایگزین مخارج خصوصی می‌شود (Crowding Out).",
+      "در اشتغال کامل، ظرفیت خالی اندکی برای پاسخ تولید وجود دارد؛ پس تقاضای اضافی بیشتر به قیمت‌ها و نرخ بهره منتقل می‌شود. اگر بانک مرکزی برای مهار تورم نرخ را بالا ببرد، اثر انبساطی بودجه بخشی خنثی می‌شود و ضریب مؤثر کوچک‌تر می‌شود.",
+      "کانال دوم، نرخ بهرهٔ بلندمدت است: کسری و بدهی بیشتر، عرضهٔ اوراق را بالا می‌برد و بازده لازم برای جذب آن را افزایش می‌دهد؛ این هزینه با بالا رفتن بدهی، خود به کسری آینده بازمی‌گردد."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: ضریب در رونق و رکود",
+     "t": [
+      "آئورباخ و گورودنیچنکو (2012) با مدل‌های تغییر رژیم نشان دادند که سیاست مالی در رکود به‌مراتب مؤثرتر از رونق است؛ یعنی اندازهٔ ضریب به وضعیت چرخهٔ اقتصادی بستگی دارد.",
+      "رامی و زبیری (2018) با داده‌های تاریخی آمریکا ضریب مخارج دولت را بدون توجه به میزان ظرفیت خالی اقتصاد کمتر از 1 برآورد کردند؛ تنها در وضعیت نرخ بهرهٔ نزدیک به صفر، برخی تصریح‌ها ضریب را تا 1.5 نشان دادند.",
+      "لاوباخ (2009) برآورد کرد که هر یک واحد درصد افزایش در کسری پیش‌بینی‌شده نسبت به تولید، حدود 25 واحد پایه و هر یک واحد درصد افزایش در نسبت بدهی، 3 تا 4 واحد پایه نرخ بهرهٔ بلندمدت را بالا می‌برد. بون (1998) نیز نشان داد که مازاد اولیهٔ آمریکا تابعی فزاینده از نسبت بدهی به تولید است، یعنی دولت در گذشته در برابر انباشت بدهی واکنش اصلاحی داشته است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: چهار پرسش پیش از تفسیر کسری",
+     "t": [
+      "اقتصاد کجای چرخه است؟ فاصلهٔ نرخ بیکاری از سطح بلندمدت را بسنجید؛ هرچه این فاصله کمتر باشد، ضریب کوچک‌تر و سهم تورم بیشتر است.",
+      "بانک مرکزی چه می‌کند؟ مسیر پیش‌بینی‌شدهٔ نرخ وجوه فدرال را ببینید؛ سیاست پولی انقباضی بخشی از اثر بودجه را خنثی می‌کند.",
+      "هزینهٔ تأمین مالی چقدر است؟ اثر کسری و بدهی بر بازده بلندمدت را با ضرایب تجربی برآورد کنید.",
+      "پایداری بدهی چگونه است؟ مسیر نسبت بدهی به تولید را در سناریوهای مختلف نرخ بهره بررسی کنید."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: یک درصد تولید مخارج اضافی در اشتغال کامل",
+     "t": [
+      "گام 1، چرخه: بیکاری 4.0 درصد در برابر 4.2 درصد بلندمدت، شکاف -0.2 واحد درصد است؛ اقتصاد در اشتغال کامل یا کمی فراتر از آن قرار دارد. کسری نوامبر نیز نسبت به سال قبل 6.36 درصد بزرگ‌تر شده است.",
+      "گام 2، اثر بر تولید: فرض کنید مخارج اضافی فرضی برابر 1 درصد تولید باشد. با ضریب فرضی 0.6 (در دامنهٔ کمتر از 1)، تولید 0.6 درصد بالا می‌رود و معادل 0.4 درصد تولید از تقاضای خصوصی جانشین می‌شود؛ ضریب 1.5 تنها در وضعیت نرخ نزدیک صفر گزارش شده که امروز برقرار نیست.",
+      "گام 3، اثر بر نرخ: با ضریب 25 واحد پایه برای هر واحد درصد کسری، همین 1 درصد کسری اضافی بازده 10 ساله را از 5.02 به حدود 5.27 درصد می‌رساند.",
+      "گام 4، اثر بدهی: افزایش نسبت بدهی در سناریوی پایهٔ CBO از 100.6 به 120.2 درصد، یعنی 19.6 واحد، با ضریب 3 تا 4 واحد پایه، بین 58.8 و 78.4 واحد پایه فشار بر نرخ بلندمدت ایجاد می‌کند. در سناریوی نرخ‌های 150 واحد پایه بالاتر، بدهی به 133.1 درصد می‌رسد، یعنی 12.9 واحد بیشتر از سناریوی پایه.",
+      "گام 5، واکنش پولی: میانهٔ پیش‌بینی نرخ وجوه فدرال از 4.1 در 2026 به 4.6 در 2027 می‌رسد، یعنی 0.5 واحد درصد انقباض بیشتر؛ با تورم 3.7 درصدی، بخشی از تحریک مالی با نرخ بالاتر جبران می‌شود و سهم تورم از ضریب بیشتر از سهم تولید است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "ضریب‌های برآوردشده در رکود را به اقتصاد در اشتغال کامل تعمیم ندهید؛ شواهد نشان می‌دهد اثر بودجه در رونق ضعیف‌تر است.",
+      "ضرایب نرخ بهره میانگین تاریخی‌اند و در دوره‌های تنش بازار اوراق می‌توانند بسیار بزرگ‌تر شوند؛ هزینهٔ بهرهٔ رو به رشد خود کسری را بزرگ‌تر می‌کند.",
+      "پیش‌بینی‌های CBO و فدرال رزرو مشروط به فرض‌هایشان است و با تغییر سیاست یا شوک‌ها بازنگری می‌شوند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "فاصلهٔ نرخ بیکاری از سطح بلندمدت را سنجیده‌اید؟",
+    "مسیر پیش‌بینی‌شدهٔ سیاست پولی را در برآورد ضریب لحاظ کرده‌اید؟",
+    "اثر کسری و بدهی بر بازده بلندمدت را جداگانه برآورد کرده‌اید؟",
+    "سناریوهای مختلف نرخ بهره را برای مسیر بدهی بررسی کرده‌اید؟",
+    "بین ضریب مخارج و ضریب مالیات تمایز قائل شده‌اید؟"
+   ],
+   "mistakes": [
+    "استفاده از ضریب دورهٔ رکود برای اقتصاد در اشتغال کامل.",
+    "نادیده‌گرفتن واکنش انقباضی بانک مرکزی به تحریک مالی.",
+    "فرض اینکه هر دلار کسری لزوماً یک دلار رشد تولید می‌سازد.",
+    "بی‌توجهی به هزینهٔ رو به رشد بهره در محاسبهٔ کسری آینده."
+   ],
+   "terms": [
+    [
+     "Fiscal Multiplier",
+     "تغییر تولید به ازای یک واحد تغییر در مخارج دولت یا مالیات."
+    ],
+    [
+     "Crowding Out",
+     "جایگزینی تقاضای بخش خصوصی با مخارج دولت از راه نرخ بهرهٔ بالاتر یا کمبود ظرفیت."
+    ],
+    [
+     "Full Employment",
+     "وضعیتی که نرخ بیکاری نزدیک سطح بلندمدت است و ظرفیت خالی اندکی در اقتصاد باقی مانده است."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "US budget deficit hits $588B in first two months of fiscal 2027 as interest costs climb 17%",
+   "url": "https://stockanalysis.com/news/us-budget-deficit-november-2026/",
+   "publisher": "StockAnalysis",
+   "date": "2026-12-09",
+   "excerpt": "Dec 9, 2026 10:48 AM ET ... the US budget deficit reached $588B in the first two months of fiscal 2027 ... In November alone, the deficit was $184B, up from $173B a year earlier. ... Interest on the federal debt rose by $32B, or 17%, to $216B. ... Spending rose 10% to $1.3T, with large gains in the biggest programs.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "The Employment Situation — November 2026",
+   "url": "https://www.bls.gov/news.release/empsit.nr0.htm",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "date": "2026-12-04",
+   "excerpt": "November 2026: total nonfarm payroll employment essentially unchanged (-6,000); unemployment rate 4.0 percent. ... The change in total nonfarm payroll employment for September was revised down by 57,000, from +60,000 to +3,000, and the change for October was revised down by 21,000, from +165,000 to +144,000. With these revisions, employment in September and October combined is 78,000 lower than previously reported. Monthly revisions result from additional reports received from businesses and government agencies since the last published estimates and from the recalculation of seasonal factors.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Summary of Economic Projections, December 9, 2026 (Table 1)",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+   "publisher": "Federal Open Market Committee",
+   "date": "2026-12-09",
+   "excerpt": "Unemployment rate | 4.1 | 4.2 | 4.2 | 4.2 | 4.2; Core PCE inflation | 3.3 | 2.7 | 2.3 | 2.0 |; Federal funds rate | 4.1 | 4.6 | 4.1 | 3.6 | 3.4 (columns: 2026 | 2027 | 2028 | 2029 | Longer run; median)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Federal Reserve issues FOMC statement, December 9, 2026",
+   "url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2026-12-09",
+   "excerpt": "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent ... The Committee is continuing its policy of maintaining ample reserves in the banking system.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Consumer Price Index — November 2026",
+   "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "date": "2026-12-10",
+   "excerpt": "Thursday, December 10, 2026 … The Consumer Price Index for All Urban Consumers (CPI-U) decreased 0.1 percent on a seasonally adjusted basis in November … Over the last 12 months, the all items index increased 3.7 percent before seasonal adjustment. … The index for all items less food and energy rose 0.2 percent in November … The all items less food and energy index rose 2.9 percent over the year.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "web",
+   "title": "Projections of Deficits and Debt Under Two Scenarios With Higher Interest Rates",
+   "url": "https://www.cbo.gov/publication/62809",
+   "publisher": "Congressional Budget Office",
+   "date": "2026-10-08",
+   "excerpt": "debt held by the public rises from 100.6 percent of gross domestic product (GDP) in 2026 to 120.2 percent in 2036. ... all interest rates are 150 basis points higher over the 2026–2036 period. ... In 2036, debt held by the public reaches 133.1 percent of GDP. ... all interest rates are 50 basis points higher over the 2026–2036 period. ... In 2036, debt held by the public reaches 124.4 percent of GDP.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Measuring the Output Responses to Fiscal Policy",
+   "url": "https://econpapers.repec.org/RePEc:aea:aejpol:v:4:y:2012:i:2:p:1-27",
+   "publisher": "American Economic Association (EconPapers record)",
+   "date": "2012",
+   "excerpt": "fiscal policy being considerably more effective in recessions than in expansions",
+   "authors": "Alan J. Auerbach, Yuriy Gorodnichenko",
+   "venue": "American Economic Journal: Economic Policy, 4(2), 1-27",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Government Spending Multipliers in Good Times and in Bad: Evidence from US Historical Data",
+   "url": "https://econpapers.repec.org/RePEc:ucp:jpolec:doi:10.1086/696277",
+   "publisher": "University of Chicago Press (EconPapers record)",
+   "date": "2018",
+   "excerpt": "periods of economic slack or when interest rates are near the zero lower bound … we estimate multipliers that are below unity irrespective of the amount of slack in the economy … the results are more mixed for the zero lower bound state, with a few specifications implying multipliers as high as 1.5",
+   "authors": "Valerie A. Ramey, Sarah Zubairy",
+   "venue": "Journal of Political Economy, 126(2), 850-901",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "New Evidence on the Interest Rate Effects of Budget Deficits and Debt",
+   "url": "https://econpapers.repec.org/RePEc:tpr:jeurec:v:7:y:2009:i:4:p:858-885",
+   "publisher": "MIT Press",
+   "date": "2009",
+   "excerpt": "about 25 basis points per percentage point increase in the projected deficit/GDP ratio ... 3 to 4 basis points for the debt/GDP ratio ... the estimated effects of government deficits and debt on interest rates are statistically significant",
+   "authors": "Thomas Laubach",
+   "venue": "Journal of the European Economic Association, 7(4), 858-885",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "The Behavior of U. S. Public Debt and Deficits",
+   "url": "https://econpapers.repec.org/RePEc:oup:qjecon:v:113:y:1998:i:3:p:949-963",
+   "publisher": "Oxford University Press",
+   "date": "1998",
+   "excerpt": "How do governments react to the accumulation of debt? Do they take corrective measures, or do they let the debt grow? Whereas standard time series tests cannot reject a unit root in the U. S. debt-GDP ratio, this paper provides evidence of corrective action: the U. S. primary surplus is an increasing function of the debt-GDP ratio. The debt-GDP ratio displays mean-reversion if one controls for war-time spending and for cyclical fluctuations. The positive response of the primary surplus to changes in debt also shows that U. S. fiscal policy is satisfying an intertemporal budget constraint.",
+   "authors": "Henning Bohn",
+   "venue": "Quarterly Journal of Economics, 113(3), 949-963",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 949,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 818,
+ "queue_by": "editor",
+ "publish_at": "2027-04-07T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}
