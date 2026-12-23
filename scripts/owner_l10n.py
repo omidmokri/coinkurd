@@ -59,6 +59,9 @@ _lock = threading.Lock()
 FA_DIG = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩٫٬", "01234567890123456789.,")
 NUM = re.compile(r"\d+(?:[.,]\d+)*")
 ARAB = re.compile(r"[\u0600-\u06ff]")
+# letters of other alphabets (Greek, Cyrillic, Hebrew, Indic, Thai, Japanese, Chinese, Korean): a free model writing
+# Sorani now and then slips a Hebrew or Bengali syllable into a word ("سوانسۆן"); such a translation is redone
+STRAY = re.compile(r"[\u0370-\u03ff\u0400-\u04ff\u0590-\u05ff\u0900-\u0dff\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]")
 
 
 def west(s):
@@ -283,6 +286,8 @@ def check_article(src, tr, lg):
             return f"arabic letters #{i}"
         if lg == "ckb" and len(b) > 40 and not ARAB.search(b):
             return f"not Sorani #{i}"
+        if any(c not in a for c in STRAY.findall(b)):
+            return f"letters of another alphabet #{i}"
         if b.count("[") > a.count("[") + 1 or b.count("(") > a.count("(") + 2:
             return f"added brackets #{i}"
         if lg == "ckb" and ("\u0647\u200c" in b or re.search("[\u0643\u064a]", b)):
