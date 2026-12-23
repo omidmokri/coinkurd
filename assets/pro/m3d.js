@@ -600,6 +600,17 @@
     L.forEach(function (x) { var r = clamp(Math.cbrt(x.usd / 2e4), 0.18, 1.6); _v.set(V.X(x.t), V.Y(x.p), x.side === 'long' ? -0.6 : 0.6); _s.set(r, r, r); _m4.compose(_v, _q, _s); m.setMatrixAt(m.count, _m4); m.setColorAt(m.count, gc); m.userData.t[m.count] = x.t; m.userData.info[m.count] = { k: 'l', x: x }; m.count++; });
     done(m); V.root.add(m); V.timed.push(m); V.pick.push(m);
   }
+  /* Liang-Barsky: the part of the segment (x1,y1)-(x2,y2) inside the box, or null */
+  function clipSeg(x1, y1, x2, y2, bx0, by0, bx1, by1) {
+    if (![x1, y1, x2, y2].every(isFinite)) return null;
+    var dx = x2 - x1, dy = y2 - y1, t0 = 0, t1 = 1, P = [-dx, dx, -dy, dy], Q = [x1 - bx0, bx1 - x1, y1 - by0, by1 - y1];
+    for (var i = 0; i < 4; i++) {
+      if (P[i] === 0) { if (Q[i] < 0) return null; continue; }
+      var r = Q[i] / P[i];
+      if (P[i] < 0) { if (r > t1) return null; if (r > t0) t0 = r; } else { if (r < t0) return null; if (r < t1) t1 = r; }
+    }
+    return [x1 + t0 * dx, y1 + t0 * dy, x1 + t1 * dx, y1 + t1 * dy];
+  }
   /* the reader's own drawings on this coin: lines at their prices, and how many lie outside the view's range */
   function drawings() {
     var D = A.DRAW ? A.DRAW() : null, list = D && D[V.M.sym] ? D[V.M.sym] : [], E = V.ext, X = V.X, Y = V.Y, out = 0, byCol = {};
@@ -613,7 +624,12 @@
         var y = Y(ps[0].p), xa = dr.k === 'hray' ? clamp(X(ps[0].t), E.x0, E.x1) : E.x0; pos.push(xa, y, 0.02, E.x1, y, 0.02);
         label(E.x1, y, 0.02, ltr(esc(fp(ps[0].p))), 'm3d-dr', 1).el.style.setProperty('--c', c);
       } else {
-        for (var i = 1; i < ps.length; i++) pos.push(clamp(X(ps[i - 1].t), E.x0, E.x1), Y(ps[i - 1].p), 0.02, clamp(X(ps[i].t), E.x0, E.x1), Y(ps[i].p), 0.02);
+        /* each piece is cut where it leaves the box of this view (time and price), never squashed against its edge */
+        var ya = Math.min(Y(E.lo), Y(E.hi)), yb = Math.max(Y(E.lo), Y(E.hi));
+        for (var i = 1; i < ps.length; i++) {
+          var c2 = clipSeg(X(ps[i - 1].t), Y(ps[i - 1].p), X(ps[i].t), Y(ps[i].p), E.x0, ya, E.x1, yb);
+          if (c2) pos.push(c2[0], c2[1], 0.02, c2[2], c2[3], 0.02);
+        }
       }
     });
     Object.keys(byCol).forEach(function (c) { if (byCol[c].length) V.root.add(lines(byCol[c], null, { color: c, opacity: 0.95 })); });
@@ -1315,6 +1331,7 @@
       }
       if (C.ahead) coneOf();
       enterOne(camName);
+      if (V.wantMany) { V.wantMany = false; V.cam_ = 'turned'; enterMany(); }
     }, function (e) {
       if (!V || V.gen !== my) return; loading(false);
       msg(String(e && e.message) === 'nodata' ? T('m3_noData') : T('m3_fail', { e: String(e && e.message || e) }), function () { msg(''); startOne(camName); });
@@ -1341,14 +1358,14 @@
   function css() {
     if ($('#m3d-css')) return; var l = d.createElement('link'); l.id = 'm3d-css'; l.rel = 'stylesheet'; l.href = '/assets/pro/m3d.css?v=' + P.M3D_V; d.head.appendChild(l);
   }
-  function open(cell) {
+  function open(cell, wantMany) {
     A = P.app; if (!A || !cell) return;
     if (V) { if (V.cell === cell && V.cell.cfg.sym === (V.M && V.M.sym)) return close(); close(); }
     C = cfg(); css();
     var grid = $('#pm-grid'); if (!grid) return;
     var el = h('<div class="m3d" role="region"></div>'); el.setAttribute('aria-label', T('m3Title')); el.dir = A.RTL() ? 'rtl' : 'ltr';
     grid.classList.add('m3d-host'); grid.appendChild(el);
-    V = { cell: cell, el: el, labels: [], pick: [], timed: [], play: { on: false, j: 2, shown: -2 }, gen: 0, cache: {}, mode: 'one', cam_: C.cam };
+    V = { cell: cell, el: el, labels: [], pick: [], timed: [], play: { on: false, j: 2, shown: -2 }, gen: 0, cache: {}, mode: 'one', cam_: C.cam, wantMany: !!wantMany };
     buildUi(); V.cv = V.ui.cv; V.lab = V.ui.lab; paintUi();
     var b3 = $('#pm-3d'); if (b3) { b3.classList.add('on'); b3.setAttribute('aria-pressed', 'true'); }
     if (!glOk()) { msg(T('m3_noGL')); return; }
@@ -1400,8 +1417,8 @@
   /* the chart's coin or timeframe changes under an open view: follow it */
   function hook() {
     A = P.app; if (!A || !A.on) return;
-    A.on('sym', function (cell) { if (V && V.cell === cell && V.M && cell.cfg.sym !== V.M.sym) { close(); open(cell); } });
-    A.on('tf', function (cell) { if (V && V.cell === cell && V.M && V.mode === 'one' && cell.tfSec && cell.tfSec() !== V.M.tfSec) { close(); open(cell); } });
+    A.on('sym', function (cell) { if (V && V.cell === cell && V.M && cell.cfg.sym !== V.M.sym) { var wm = V.mode === 'many'; close(); open(cell, wm); } });
+    A.on('tf', function (cell) { if (V && V.cell === cell && V.M && cell.tfSec && cell.tfSec() !== V.M.tfSec) { var wm = V.mode === 'many'; close(); open(cell, wm); } });
   }
   hook();
 })();
