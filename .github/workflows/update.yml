@@ -695,7 +695,7 @@ jobs:
             echo "outside the article window 08:30-10:00 UTC (now $((now / 60)):$((now % 60)) UTC)"; exit 0
           fi
           today=$(date -u +%F)
-          if [ -f data/articles/index.json ] && python3 -c "import json,sys;sys.exit(0 if any(x.get('date')=='$today' for x in json.load(open('data/articles/index.json')).get('items',[])) else 1)"; then
+          if [ -f data/articles/index.json ] && python3 -c "import json,sys;sys.exit(0 if any(x.get('date')=='$today' and not x.get('queue_n') for x in json.load(open('data/articles/index.json')).get('items',[])) else 1)"; then
             echo "today's article is already published"; exit 0
           fi
           runs=$(gh run list --repo "${{ github.repository }}" --workflow articles.yml -L 20 \
@@ -720,8 +720,11 @@ jobs:
         run: |
           today=$(date -u +%F)
           qd=$(TZ=America/Los_Angeles date +%F)
-          if ! { [ -f data/articles/index.json ] && python3 -c "import json,sys;sys.exit(0 if any(x.get('date')=='$today' for x in json.load(open('data/articles/index.json')).get('items',[])) else 1)"; }; then
+          if ! { [ -f data/articles/index.json ] && python3 -c "import json,sys;sys.exit(0 if any(x.get('date')=='$today' and not x.get('queue_n') for x in json.load(open('data/articles/index.json')).get('items',[])) else 1)"; }; then
             echo "today's daily article comes first"; exit 0
+          fi
+          if [ "$(python3 scripts/articles_queue.py --left 2>/dev/null || echo 0)" != "0" ]; then
+            echo "the owner's queue of articles is not finished; it uses the leftover quota first"; exit 0
           fi
           if [ -f data/articles/_extra.json ] && python3 -c "import json,sys;d=json.load(open('data/articles/_extra.json'));sys.exit(0 if d.get('quota_day')=='$qd' and d.get('spent') else 1)"; then
             echo "the keys were spent this quota day ($qd); the extra articles wait for the next"; exit 0
@@ -737,6 +740,32 @@ jobs:
           gh workflow run articles.yml --repo "${{ github.repository }}" --ref main -f mode=live -f count=1 -f extra=1 \
             && echo "extra article dispatched" \
             || echo "::warning::could not dispatch the extra article; the next sync run tries again"
+
+      # The owner's queue of 1000 articles (2026-12-23, scripts/articles_queue.py): four writers side by side, each on its
+      # own slice of the key pool, started again 60 minutes after the last run ends while titles are left and the keys
+      # still have quota this quota day. While the queue is unfinished it takes the extra articles' place.
+      - name: Start the queue writers (the owner's 1000 articles)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          qd=$(TZ=America/Los_Angeles date +%F)
+          left=$(python3 scripts/articles_queue.py --left 2>/dev/null || echo 0)
+          if [ "$left" = "0" ]; then echo "the queue is finished (or not there)"; exit 0; fi
+          if [ -f data/articles/queue/_spent.json ] && python3 -c "import json,sys;d=json.load(open('data/articles/queue/_spent.json'));sys.exit(0 if d.get('quota_day')=='$qd' else 1)"; then
+            echo "the keys were spent this quota day ($qd); the queue waits for the next"; exit 0
+          fi
+          runs=$(gh run list --repo "${{ github.repository }}" --workflow articles-queue.yml -L 3 --json status,updatedAt || echo "")
+          if [ -z "$runs" ]; then echo "::warning::could not read the queue runs"; exit 0; fi
+          going=$(echo "$runs" | jq '[.[] | select(.status != "completed")] | length')
+          if [ "$going" != "0" ]; then echo "the queue writers are running"; exit 0; fi
+          last=$(echo "$runs" | jq -r '[.[].updatedAt] | max // ""')
+          if [ -n "$last" ] && [ $(( $(date +%s) - $(date -d "$last" +%s) )) -lt 3600 ]; then
+            echo "the last queue run ended at $last; the next starts 60 minutes after it"; exit 0
+          fi
+          gh workflow run articles-queue.yml --repo "${{ github.repository }}" --ref main \
+            && echo "queue writers dispatched ($left titles left)" \
+            || echo "::warning::could not dispatch the queue writers"
 
       - name: Start next run
         if: always()

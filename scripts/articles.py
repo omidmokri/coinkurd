@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Author: Omid Dabbaghchi Mokri
 """
 Articles for /learn/articles/ — written by the owner's free Gemini keys, every claim tied to a source that was checked.
 
@@ -75,12 +76,25 @@ _used = {"calls": 0, "models": {}}
 DEADLINE = time.time() + float(os.environ.get("ARTICLE_SECONDS", "2400"))   # the whole run stops asking after this
 
 
+def shard_keys(ks):
+    """parallel writers (ARTICLE_KEY_SHARD="i/K") each take their own slice of the key pool, so they do not wait on
+    each other's per-minute limits; with fewer keys than writers every writer uses them all"""
+    sh = os.environ.get("ARTICLE_KEY_SHARD", "")
+    m = re.fullmatch(r"(\d+)/(\d+)", sh.strip())
+    if not m or not ks:
+        return ks
+    i, k = int(m.group(1)), int(m.group(2))
+    if k < 2 or len(ks) < k:
+        return ks
+    return [x for j, x in enumerate(ks) if j % k == i]
+
+
 def gem(prompt, as_json=True, tools=None, think="low", max_tokens=16384, temperature=0.4, models=None, timeout=150):
     """one answer from the first model and key that can give it. Returns (parsed or text, raw response).
 
     A key that is only busy this minute is passed over at once for the next one (the pool is large); a model whose every
     key is busy gets one more round after a short pause, then the next model is tried."""
-    ks = ai.keys()
+    ks = shard_keys(ai.keys())
     if not ks:
         raise RuntimeError("no Gemini key in the environment")
     last_err = None
@@ -330,6 +344,21 @@ def _fmt(x, d=2):
     return None if x is None else round(x, d)
 
 
+SERIES = {}          # market id -> [[date, close], ...] (last ~6 months of daily closes) for the article's chart
+SERIES_DAYS = 126
+
+
+def _series(mid, bars):
+    pts = []
+    for b in bars[-SERIES_DAYS:]:
+        try:
+            pts.append([dt.datetime.fromtimestamp(b[0], dt.timezone.utc).date().isoformat(), float(b[4])])
+        except Exception:  # noqa: BLE001
+            continue
+    if len(pts) >= 20:
+        SERIES[mid] = pts
+
+
 def market_context():
     """figures the article may use, each with where it came from"""
     out = []
@@ -345,6 +374,7 @@ def market_context():
         if not url:
             continue
         name = (it.get("name") or {}).get("en") or it["id"]
+        _series(it["id"], bars)
         last = bars[-1]
         out.append({"id": it["id"], "name": name, "group": it.get("group"), "unit": it.get("unit"),
                     "date": dt.datetime.fromtimestamp(last[0], dt.timezone.utc).date().isoformat(),
@@ -357,6 +387,7 @@ def market_context():
             bars += load(f, []) or []
         if not bars:
             continue
+        _series(c, bars)
         last = bars[-1]
         out.append({"id": c, "name": {"BTC": "Bitcoin", "ETH": "Ethereum", "SOL": "Solana", "BNB": "BNB", "XRP": "XRP"}[c],
                     "group": "crypto", "unit": "USDT",
@@ -606,8 +637,81 @@ Answer as JSON:
     return p
 
 
+CAT_MARKETS = {"forex": ["DXY", "EURUSD", "USDJPY"], "stocks": ["SPX", "NDX", "VIX"], "indices": ["SPX", "NDX", "VIX"],
+               "commodities": ["GOLD", "OIL", "SILVER"], "macro": ["US10Y", "DXY", "SPX"], "risk": ["SPX", "VIX", "GOLD"],
+               "psychology": ["SPX", "VIX", "BTC"], "method": ["SPX", "VIX", "GOLD"], "crypto": ["BTC", "ETH", "SPX"]}
+
+
+def plan_fixed(q, ctx, past, today):
+    """the plan for a subject the site's owner chose (his queue of titles): the subject is his, the angle is tied to now"""
+    prompt = f"""You are the editor-in-chief of entekhab.net, a respected financial-education site for Persian- and Kurdish-speaking
+traders. Today is {today}. The site's owner, Omid Dabbaghchi Mokri, has fixed the subject of this article. His Persian title:
+«{q["title"]}»
+Category: {q["cat"]}.
+
+Plan an article on exactly this subject (do not change or widen it). It must be:
+- TIMELY: open from what the markets are doing now (the figures, calendar, Fed expectations and headlines below) and tie the
+  subject to it, so the reader sees why it matters this week.
+- EDUCATIONAL and PRACTICAL at a high level (intermediate to advanced): the concept in depth, the research evidence, an
+  analytical framework, a worked example on today's figures, risk execution and mistakes to avoid, a checklist.
+- SOLID: built on established, well-cited research and standard methods; never on one day's hype. Original: a fresh angle,
+  not repeating the past articles below.
+
+Market figures (from the site's data; each has its source):
+{json.dumps(ctx["markets"], ensure_ascii=False)}
+
+Fed expectations: {json.dumps(ctx["fed"], ensure_ascii=False)}
+Economic calendar (last 3 days and next 7): {json.dumps(ctx["calendar"], ensure_ascii=False)}
+Headlines (last ~60 hours; index = position): {json.dumps([f"{i}: {h['title']} ({h['publisher']}, {h['date']})" for i, h in enumerate(ctx["news"])], ensure_ascii=False)}
+
+Past articles (do not repeat their angle): {json.dumps([p.get("title", {}).get("en") for p in past], ensure_ascii=False)}
+
+Answer as JSON:
+{{"title": "a faithful English translation of the owner's title (max 110 chars)",
+  "dek": "one sentence (max 200 chars) that starts with 'Learn how', 'Understand how', 'A theoretical and practical guide to' or 'How to quantify', on what the reader will learn",
+  "cat": "{q["cat"]}",
+  "markets": ["2 or 3 market ids from the figures that fit the subject best, e.g. GOLD, SPX, DXY, EURUSD, BTC"],
+  "level": "intermediate" or "advanced",
+  "why_now": "2-3 sentences: what in the data or news ties this subject to this week",
+  "outline": ["6 section headings in this order: context now, the concept, empirical research, analytical framework / application, worked example on today's figures, risk execution and mistakes to avoid"],
+  "concepts": ["3 to 5 encyclopedia concepts to define, as Wikipedia article titles"],
+  "classic_papers": ["2 or 3 well-known, highly cited peer-reviewed papers on the concept, as 'Title' only - papers you are sure exist"],
+  "paper_queries": ["3 short academic search queries for peer-reviewed evidence on the concept"],
+  "web_questions": ["2 or 3 precise questions about the latest facts this article needs (this week's events, official statements, data releases)"],
+  "news": [indexes of up to 6 headlines above that the article should draw on]}}"""
+    p, _ = gem(prompt, think="medium", temperature=0.5)
+    if not isinstance(p, dict) or not p.get("title"):
+        raise RuntimeError("plan came back empty")
+    p["cat"] = q["cat"] if q["cat"] in CATS else "macro"
+    have = {m["id"] for m in ctx["markets"]}
+    mk = [str(m).upper() for m in p.get("markets") or [] if str(m).upper() in have]
+    for m in CAT_MARKETS.get(p["cat"], []):
+        if len(mk) >= 2:
+            break
+        if m in have and m not in mk:
+            mk.append(m)
+    p["markets"] = mk[:3]
+    if p.get("level") not in ("intermediate", "advanced"):
+        p["level"] = "advanced"
+    return p
+
+
+def chart_series(markets, ctx):
+    """up to three lines of real daily closes for the article's chart, with their sources"""
+    by = {m["id"]: m for m in ctx["markets"]}
+    lines = []
+    for mid in markets:
+        if mid in by and mid in SERIES:
+            m = by[mid]
+            lines.append({"id": mid, "name": m["name"], "unit": m.get("unit"), "source": m.get("source"), "url": m.get("url"),
+                          "pts": SERIES[mid]})
+        if len(lines) >= 3:
+            break
+    return {"days": SERIES_DAYS, "lines": lines} if lines else None
+
+
 # --------------------------------------------------------------------------------------------- 4. write
-def write(p, sources, ctx, today):
+def write(p, sources, ctx, today, words="1,400 to 2,000"):
     srcs = [{"id": s["id"], "type": s["kind"], "title": s["title"], "publisher": s.get("publisher"), "date": s.get("date"),
              "excerpt": s["excerpt"]} for s in sources]
     prompt = f"""Write today's article for entekhab.net ({today}). Audience: Persian- and Kurdish-speaking traders, intermediate to
@@ -663,7 +767,7 @@ Use "li" for list items (consecutive li blocks form a list), "tip" for a highlig
 "calc" is optional: only + - * / and brackets on plain numbers; every number in "expr" comes from the block's cited
 excerpts or from "given" (e.g. {{"hypothetical account (USD)": 10000, "risk per trade (%)": 1}}); "result" is written
 with the decimals the text uses. Omit "calc" when the block computes nothing.
-Aim for 1,400 to 2,000 words in total."""
+Aim for {words} words in total."""
     a, _ = gem(prompt, think="high", temperature=0.5, max_tokens=24000)
     if not isinstance(a, dict) or not a.get("sections"):
         raise RuntimeError("article came back empty")
@@ -1016,10 +1120,11 @@ def collect(p, ctx, today):
     return out
 
 
-def one(outdir, ctx, today, past):
+def one(outdir, ctx, today, past, q=None):
+    """one article; q = an item of the owner's queue of titles (scripts/articles_queue.py), or None for the site's own pick"""
     cats = [x.get("cat") for x in past[:2] if x.get("cat")]
-    print("planning…")
-    p = plan(ctx, past, today, cats)
+    print("planning…" + (f" queue #{q['n']}: {q['title']}" if q else ""))
+    p = plan_fixed(q, ctx, past, today) if q else plan(ctx, past, today, cats)
     print(f"  subject: {p['title']} [{p['cat']}]")
     sources = collect(p, ctx, today)
     kinds = {k: sum(1 for s in sources if s["kind"] == k) for k in ("paper", "ref", "web", "news", "data")}
@@ -1028,7 +1133,7 @@ def one(outdir, ctx, today, past):
         raise RuntimeError(f"too few checked sources ({kinds}); no article today rather than a weak one")
     by_id = {s["id"]: s for s in sources}
     print("writing…")
-    a = write(p, sources, ctx, today)
+    a = write(p, sources, ctx, today, words="1,000 to 1,500" if q else "1,400 to 2,000")
     print("verifying…")
     report = verify(a, by_id)
     print("  verification:", report)
@@ -1046,7 +1151,11 @@ def one(outdir, ctx, today, past):
     for lg in LANGS:
         print(f"translating to {lg}…")
         tr[lg] = strip_marks(translate(a, lg))
-    slug = f"{today}-{slugify(a['title'])}"
+    if q:
+        tr["fa"]["title"] = q["title"]          # the owner's own words, exactly
+        slug = f"a{int(q['n']):04d}-{slugify(a['title'])}"
+    else:
+        slug = f"{today}-{slugify(a['title'])}"
     art = {
         "slug": slug, "date": today, "author": "Omid Dabbaghchi Mokri", "created_at": iso(now()), "cat": p["cat"], "level": p.get("level"),
         "markets": [m for m in p.get("markets") or [] if isinstance(m, str)][:6],
@@ -1062,6 +1171,17 @@ def one(outdir, ctx, today, past):
         "check": report, "models": dict(_used["models"]),
         "method": "machine-written from checked sources; every block verified against the sources it cites",
     }
+    ser = chart_series(art["markets"], ctx)
+    if ser:
+        art["series"] = ser
+    if q:
+        # hidden until scripts/articles_queue.py --collect gives it its slot (one every 4 hours)
+        art.update({"queue_n": int(q["n"]), "queue_by": q.get("by"), "publish_at": "pending"})
+        os.makedirs(outdir, exist_ok=True)
+        with open(os.path.join(outdir, f"{slug}.json"), "w", encoding="utf-8") as fh:
+            json.dump(art, fh, ensure_ascii=False, indent=1)
+        print(f"written: {slug} ({words} words, {len(refs)} sources), waiting for its slot")
+        return slug
     os.makedirs(outdir, exist_ok=True)
     with open(os.path.join(outdir, f"{slug}.json"), "w", encoding="utf-8") as fh:
         json.dump(art, fh, ensure_ascii=False, indent=1)
@@ -1142,7 +1262,7 @@ def main():
         return
     if args.daily:
         idx = load(os.path.join(args.out, "index.json"), {}) or {}
-        if any(x.get("date") == today for x in idx.get("items") or []):
+        if any(x.get("date") == today and not x.get("queue_n") for x in idx.get("items") or []):
             print(f"today's article ({today}) is already published; nothing to do")
             return
     print(ai.pool_note())

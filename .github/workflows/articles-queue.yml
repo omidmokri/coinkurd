@@ -1,0 +1,177 @@
+# Author: Omid Dabbaghchi Mokri
+# The owner's queue of 1000 articles for /learn/articles/ (his message of 2026-12-23): his 500 titles plus 500 more in
+# the same spirit, in Persian under his name, each with a chart of real prices, shown on the site one every 4 hours.
+# He asked for speed and parallel work: four writers run side by side, each on its own slice of the free Gemini key
+# pool (scripts/articles_queue.py --write i/4). Every article still passes scripts/articles.py's checks (numbers from
+# source excerpts, calculations re-done, links opened). A last job takes the writers' articles, gives each its 4-hour
+# slot (hidden until then, scripts/article_sched.py) and commits. The update.yml chain starts this workflow again
+# 60 minutes after a run ends, while titles are left and the keys have quota. Nothing is paid.
+name: Articles queue
+
+on:
+  schedule:
+    - cron: "20 */6 * * *"      # backup only; the update.yml chain is the usual start
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "articles per writer (four writers)"
+        default: "6"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: articles-queue
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+  # every free Gemini key in this repository's secrets, as one pool for scripts/ai.py
+  ALI_API_KEY: ${{ secrets.ALI_API_KEY }}
+  AZARI_API_KEY: ${{ secrets.AZARI_API_KEY }}
+  HAMA_ADI_KEY: ${{ secrets.HAMA_ADI_KEY }}
+  HANA_ADI_KEY: ${{ secrets.HANA_ADI_KEY }}
+  HANA2_ADI_KEY: ${{ secrets.HANA2_ADI_KEY }}
+  KURD_ADI_KEY: ${{ secrets.KURD_ADI_KEY }}
+  MOKRI_API_KEY: ${{ secrets.MOKRI_API_KEY }}
+  OMID_API_KEY: ${{ secrets.OMID_API_KEY }}
+  SALAH_API_KEY: ${{ secrets.SALAH_API_KEY }}
+  SARA_API_KEY: ${{ secrets.SARA_API_KEY }}
+  ALI_PRO_KEY: ${{ secrets.ALI_PRO_KEY }}   # Gemini Pro account key, added 2026-12-13
+  # The owner's own numbered keys (he names them OMID01_ADI_KEY, OMID02_ADI_KEY …). Fifteen are listed so he
+  # can keep adding them in his own naming without this file changing again.
+  OMID01_ADI_KEY: ${{ secrets.OMID01_ADI_KEY }}
+  OMID02_ADI_KEY: ${{ secrets.OMID02_ADI_KEY }}
+  OMID03_ADI_KEY: ${{ secrets.OMID03_ADI_KEY }}
+  OMID04_ADI_KEY: ${{ secrets.OMID04_ADI_KEY }}
+  OMID05_ADI_KEY: ${{ secrets.OMID05_ADI_KEY }}
+  OMID06_ADI_KEY: ${{ secrets.OMID06_ADI_KEY }}
+  OMID07_ADI_KEY: ${{ secrets.OMID07_ADI_KEY }}
+  OMID08_ADI_KEY: ${{ secrets.OMID08_ADI_KEY }}
+  OMID09_ADI_KEY: ${{ secrets.OMID09_ADI_KEY }}
+  OMID10_ADI_KEY: ${{ secrets.OMID10_ADI_KEY }}
+  OMID11_ADI_KEY: ${{ secrets.OMID11_ADI_KEY }}
+  OMID12_ADI_KEY: ${{ secrets.OMID12_ADI_KEY }}
+  OMID13_ADI_KEY: ${{ secrets.OMID13_ADI_KEY }}
+  OMID14_ADI_KEY: ${{ secrets.OMID14_ADI_KEY }}
+  OMID15_ADI_KEY: ${{ secrets.OMID15_ADI_KEY }}
+  # Ten spare slots for keys added later: make a secret named KEY01_API_KEY … KEY10_API_KEY in
+  # Settings -> Secrets and variables -> Actions and it joins the pool by itself. A slot with no secret behind
+  # it arrives empty, and scripts/ai.py passes over anything not shaped like a Gemini key, so the unused ones
+  # cost nothing and nothing here has to change again.
+  KEY01_API_KEY: ${{ secrets.KEY01_API_KEY }}
+  KEY02_API_KEY: ${{ secrets.KEY02_API_KEY }}
+  KEY03_API_KEY: ${{ secrets.KEY03_API_KEY }}
+  KEY04_API_KEY: ${{ secrets.KEY04_API_KEY }}
+  KEY05_API_KEY: ${{ secrets.KEY05_API_KEY }}
+  KEY06_API_KEY: ${{ secrets.KEY06_API_KEY }}
+  KEY07_API_KEY: ${{ secrets.KEY07_API_KEY }}
+  KEY08_API_KEY: ${{ secrets.KEY08_API_KEY }}
+  KEY09_API_KEY: ${{ secrets.KEY09_API_KEY }}
+  KEY10_API_KEY: ${{ secrets.KEY10_API_KEY }}
+
+jobs:
+  titles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Bring the queue to 1000 titles (the owner's 500 plus new ones, no repeats)
+        timeout-minutes: 18
+        continue-on-error: true
+        run: python scripts/articles_queue.py --titles
+      - name: Commit the queue
+        run: |
+          git config user.name  "Omid Dabbaghchi Mokri"
+          git config user.email "omidmokri@users.noreply.github.com"
+          git add data/articles/queue
+          git diff --cached --quiet && echo "queue unchanged" && exit 0
+          git commit -q -m "articles queue: titles $(date -u +'%Y-%m-%d %H:%M UTC')"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase --autostash -X theirs origin main && git push -q origin HEAD:main && exit 0
+            sleep 7
+          done
+          echo "::warning::could not push the queue"
+
+  write:
+    needs: titles
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 58
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Write this writer's share of the queue
+        timeout-minutes: 52
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/aq/w${{ matrix.shard }}
+          python scripts/articles_queue.py --write "${{ matrix.shard }}/4" --count "${{ inputs.count || '6' }}" \
+            --seconds 2880 --out /tmp/aq/w${{ matrix.shard }} 2>&1 | tee /tmp/aq/w${{ matrix.shard }}/_run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aq-w${{ matrix.shard }}
+          path: /tmp/aq/w${{ matrix.shard }}
+          if-no-files-found: ignore
+          retention-days: 7
+
+  collect:
+    needs: write
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: aq-w*
+          path: /tmp/aq
+        continue-on-error: true
+      - name: Take the new articles, give each its 4-hour slot, rebuild the index
+        run: |
+          mkdir -p /tmp/aq
+          python scripts/articles_queue.py --collect /tmp/aq
+          python scripts/articles_queue.py --status
+      - name: Check the pages build (nothing published early)
+        run: python scripts/build_articles.py
+      - name: Commit
+        run: |
+          git config user.name  "Omid Dabbaghchi Mokri"
+          git config user.email "omidmokri@users.noreply.github.com"
+          git add data/articles
+          git diff --cached --quiet && echo "nothing new" && exit 0
+          git commit -q -m "articles queue: $(date -u +'%Y-%m-%d %H:%M UTC')"
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main
+            if git rebase -q -X theirs origin/main; then
+              python scripts/articles_queue.py --reindex     # the index is rebuilt from the files, so nothing is lost
+              git add data/articles/index.json
+              git commit -q --amend --no-edit || true
+              git push -q origin HEAD:main && { echo "pushed=1" >> "$GITHUB_ENV"; break; }
+            else
+              git rebase --abort || true
+            fi
+            sleep 8
+          done
+      - name: Ask for the page rebuild
+        if: env.pushed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "${{ github.repository }}" --ref main || echo "::warning::could not ask for the rebuild"

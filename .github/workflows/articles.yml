@@ -150,8 +150,12 @@ jobs:
           git add data/articles
           git diff --cached --quiet && echo "nothing new" && exit 0
           git commit -m "articles: $(date -u +'%Y-%m-%d %H:%M UTC')"
-          for i in 1 2 3; do
-            git pull --rebase --autostash -X theirs origin main && git push && { echo "pushed=1" >> "$GITHUB_ENV"; break; }
+          for i in 1 2 3 4; do
+            if git pull -q --rebase --autostash -X theirs origin main; then
+              # the owner's queue writers commit articles too: the index is rebuilt from the files so none is lost
+              python scripts/articles_queue.py --reindex && git add data/articles/index.json && { git commit -q --amend --no-edit || true; }
+              git push && { echo "pushed=1" >> "$GITHUB_ENV"; break; }
+            fi
             sleep 5
           done
 
