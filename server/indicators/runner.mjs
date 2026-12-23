@@ -644,6 +644,8 @@ const api = http.createServer(async (req, res) => {
       let e = {}; try { e = page ? await page.evaluate(([a, b]) => (window.__lerrOf ? window.__lerrOf(a, b) : {}), [s, tf]) : {}; } catch { }
       return send(res, req, 200, { s, tf, errs: e }, { 'cache-control': 'no-store' });
     }
+    // the live bid of gold and silver for the price chip in the site's header: tiny, read every few seconds (Omid Dabbaghchi Mokri)
+    if (p[1] === 'spot' && p.length === 2) return send(res, req, 200, { q: MK.spotNow() }, { 'cache-control': 'public, max-age=5' });
     if (p[1] === 'candles' && p.length === 2) {
       if (!ORIGINS.includes(req.headers.origin)) return send(res, req, 403, { error: 'forbidden' });
       const [st, o] = await liveCandles(u.searchParams.get('s') || '', u.searchParams.get('tf') || '');
