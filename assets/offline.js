@@ -102,6 +102,91 @@
       persist();
     }
   }
+  /* ---------- the bridge to the Entekhab app's nearby (Bluetooth) network: the same code as in assets/chat/chat.js ---------- */
+  (function (w) {
+    if (w.ekMesh) { return; }
+    var M = w.ekMesh = {
+      port: null, st: null, fns: [], ok: false,
+      on: function (fn) { M.fns.push(fn); if (M.ok) { fn({ t: 'port' }); if (M.st) { fn(M.st); } } },
+      send: function (o) {
+        try {
+          if (M.port) { M.port.postMessage(JSON.stringify(o)); return true; }
+          if (M.ok && w.chrome && w.chrome.webview) { w.chrome.webview.postMessage(JSON.stringify(o)); return true; }
+        } catch (e) { }
+        return false;
+      }
+    };
+    function got(data) {
+      var o = null; try { o = typeof data === 'string' && data.length < 400000 ? JSON.parse(data) : null; } catch (e) { }
+      if (!o || typeof o.t !== 'string') { return; }
+      if (o.t === 'st') { M.st = o; }
+      for (var i = 0; i < M.fns.length; i++) { try { M.fns[i](o); } catch (e) { } }
+    }
+    function ready() { M.ok = true; for (var i = 0; i < M.fns.length; i++) { try { M.fns[i]({ t: 'port' }); } catch (e) { } } M.send({ t: 'st' }); }
+    if (!/Entekhab(App|Win)\//.test(navigator.userAgent)) { return; }
+    /* Android: the app gives this page (only https://entekhab.net) one message port; a frame inside the page cannot */
+    w.addEventListener('message', function (ev) {
+      if (ev.source !== null || ev.data !== 'ekmesh1' || !ev.ports || ev.ports.length !== 1) { return; }
+      if (M.port) { try { M.port.close(); } catch (e) { } }
+      M.port = ev.ports[0]; M.port.onmessage = function (m) { got(m.data); }; ready();
+    });
+    /* Windows (WebView2): the app answers only https://entekhab.net through chrome.webview */
+    if (w.chrome && w.chrome.webview && w.chrome.webview.addEventListener) {
+      w.chrome.webview.addEventListener('message', function (ev) { if (ev.data === 'ekmesh1') { if (!M.ok) { ready(); } return; } if (M.ok) { got(ev.data); } });
+      try { w.chrome.webview.postMessage('{"t":"hello"}'); } catch (e) { }
+    }
+  })(w);
+  /* ---------- the site copy from phones nearby (Entekhab app, Bluetooth) - Omid Dabbaghchi Mokri ----------
+     The app may hold a newer signed copy of the site that it got from another phone with no internet
+     (scripts/mesh_bundle.py makes it). When that copy is newer than what this browser last saved, its files go into the
+     same offline store the service worker reads (sw.js). They are checked twice: the app checked the signature and
+     every file, and this page checks the signature and every file again before saving. */
+  var MESH_PUB = '', CACHE = { p: 'ek-v1-pages', d: 'ek-v1-data', s: 'ek-v1-static' }, meshBusy = false, meshWait = {};
+  function hex(b) { var s = ''; b = new Uint8Array(b); for (var i = 0; i < b.length; i++) { s += ('0' + b[i].toString(16)).slice(-2); } return s; }
+  function unb64(s) { var r = atob(s), u = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) { u[i] = r.charCodeAt(i); } return u; }
+  function meshMeta() { return caches.open('ek-v1-meta').then(function (c) { return c.match('/__ek/meta'); }).then(function (r) { return r ? r.json() : {}; }).catch(function () { return {}; }); }
+  function meshFile(h) { return new Promise(function (ok) { meshWait[h] = ok; w.ekMesh.send({ t: 'uf', h: h }); setTimeout(function () { if (meshWait[h]) { delete meshWait[h]; ok(null); } }, 30000); }); }
+  function meshTake(o) {
+    if (meshBusy || !o.v || typeof o.m !== 'string' || typeof o.s !== 'string' || MESH_PUB.length !== 128 || !w.caches || !w.crypto || !crypto.subtle) { return; }
+    meshBusy = true;
+    var man, key, pub = new Uint8Array(65); pub[0] = 4; for (var i = 0; i < 64; i++) { pub[i + 1] = parseInt(MESH_PUB.substr(i * 2, 2), 16); }
+    meshMeta().then(function (m) {
+      if (o.v <= (m.mv || 0) || o.v * 1000 <= Math.max(m.w || 0, m.t || 0)) { throw 0; }   /* not newer than what is saved */
+      return crypto.subtle.importKey('raw', pub, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+    }).then(function (k) {
+      key = k;
+      return crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, unb64(o.s), new TextEncoder().encode(o.m));
+    }).then(function (good) {
+      if (!good) { throw 0; }
+      man = JSON.parse(o.m);
+      if (man.v !== o.v || !Array.isArray(man.files) || man.files.length > 300) { throw 0; }
+      var chain = Promise.resolve();
+      man.files.forEach(function (f) {
+        if (!/^[0-9a-f]{64}$/.test(f.h) || !/^\/[a-z0-9\/._-]{0,160}$/.test(f.p) || f.p.indexOf('..') >= 0) { return; }
+        chain = chain.then(function () { return meshFile(f.h); }).then(function (b64) {
+          if (!b64) { throw 0; }
+          var raw = unb64(b64);
+          return crypto.subtle.digest('SHA-256', raw).then(function (d) {
+            if (hex(d) !== f.h) { throw 0; }
+            var name = /\/$|\.html$/.test(f.p) ? CACHE.p : /^\/data\/.*\.json$/.test(f.p) ? CACHE.d : CACHE.s;
+            return caches.open(name).then(function (c) { return c.put(location.origin + f.p, new Response(raw, { headers: { 'content-type': String(f.t || 'application/octet-stream') } })); });
+          });
+        });
+      });
+      return chain;
+    }).then(function () {
+      return caches.open('ek-v1-meta').then(function (c) {
+        return meshMeta().then(function (m) { m.mv = o.v; m.t = Math.max(m.t || 0, o.v * 1000); return c.put('/__ek/meta', new Response(JSON.stringify(m), { headers: { 'content-type': 'application/json' } })); });
+      });
+    }).catch(function () { }).then(function () { meshBusy = false; });
+  }
+  var meshSeen = 0;
+  w.ekMesh.on(function (o) {
+    if (o.t === 'port') { w.ekMesh.send({ t: 'uq' }); }
+    else if (o.t === 'st' && o.uv && o.uv !== meshSeen) { meshSeen = o.uv; w.ekMesh.send({ t: 'uq' }); }
+    else if (o.t === 'uv') { meshTake(o); }
+    else if (o.t === 'ufd' && typeof o.h === 'string' && meshWait[o.h]) { var f = meshWait[o.h]; delete meshWait[o.h]; f(typeof o.d === 'string' ? o.d : null); }
+  });
   w.ekOffline = { lastSync: lastSync };
   if (d.readyState === 'loading') { d.addEventListener('DOMContentLoaded', boot); } else { boot(); }
 })();

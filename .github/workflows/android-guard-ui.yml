@@ -26,7 +26,7 @@ jobs:
       - name: Build (release sources, unsigned copy into the log)
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q aapt apksigner zipalign dalvik-exchange android-sdk-platform-23 imagemagick
+          sudo apt-get install -y -q aapt apksigner zipalign dalvik-exchange android-sdk-platform-23 android-framework-res imagemagick
           keytool -genkeypair -keystore /tmp/test.p12 -storetype PKCS12 -storepass testpass -keypass testpass -alias entekhab \
             -keyalg RSA -keysize 2048 -validity 2 -dname "CN=entekhab test"
           mkdir -p /tmp/out && cd android

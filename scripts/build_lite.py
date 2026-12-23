@@ -52,7 +52,7 @@ VER = "1"                       # bump with any change to the lite script or wor
 # folders that are not pages of the site (code, data, apps, vendored games, the lite copy itself)
 SKIP_TOP = {".git", ".github", OUT, "assets", "data", "scripts", "tests", "tts", "tts_check", "node_modules", "__pycache__",
             "_episode", "_world_post", "android", "windows", "chrome-extension", "cloudflare", "server", "entekhab-bot",
-            "i18n", "api", "content"}
+            "i18n", "api", "content", "offline"}
 SKIP_FILES = {"404.html", "offline.html"}
 SKIP_RE = re.compile(r"^(?:games/[^/]+/|google[0-9a-f]+\.html$|.*/(?:test|preview)[^/]*\.html$)")
 

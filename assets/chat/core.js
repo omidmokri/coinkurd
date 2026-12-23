@@ -341,7 +341,10 @@
       if (!this._match(S.filters, e)) { return; }         // a relay sending what we did not ask for
       this._mark(e.id);
       S.onEvent(e, R.url);
+      /* a live event (after the relay's stored ones) can be handed on to the phones around */
+      if (this.meshFwd && S.live && S.live[R.url]) { this.meshFwd(e); }
     } else if (m[0] === 'EOSE' && (S = this.subs[m[1]])) {
+      (S.live || (S.live = {}))[R.url] = 1;
       if (S.onEose) { S.onEose(R.url); }
     } else if (m[0] === 'OK' && typeof m[1] === 'string') {
       var cb = this._ok && this._ok[m[1]];
@@ -352,6 +355,10 @@
     for (var i = 0; i < filters.length; i++) {
       var f = filters[i], ok = true;
       if (f.kinds && f.kinds.indexOf(e.kind) < 0) { ok = false; }
+      if (f.authors && f.authors.indexOf(e.pubkey) < 0) { ok = false; }
+      if (f.ids && f.ids.indexOf(e.id) < 0) { ok = false; }
+      if (f.since && e.created_at < f.since) { ok = false; }
+      if (f.until && e.created_at > f.until) { ok = false; }
       for (var k in f) {
         if (ok && k[0] === '#') {
           var want = f[k], name = k.slice(1), hit = false;
@@ -396,14 +403,30 @@
     this.onState();
   };
   /* publish to urls; cb(url, ok, reason) once per relay that answers */
-  Pool.prototype.publish = function (e, urls, cb) {
+  Pool.prototype.publish = function (e, urls, cb, noMesh) {
     this._mark(e.id);
     if (cb) { this._ok = this._ok || {}; this._ok[e.id] = cb; var o = this._ok; setTimeout(function () { delete o[e.id]; }, 15000); }
+    /* the same event also goes to the phones around (the nearby network); "mesh:" counts as a relay that took it */
+    if (!noMesh && this.meshOut && this.meshOut(e) && cb) { setTimeout(function () { cb('mesh:', true, ''); }, 0); }
     for (var i = 0; i < urls.length; i++) {
       var R = this.relays[urls[i]] || this._ensure(urls[i]);
       R.hold = Date.now() + 30000;   /* keep this relay (and retry it) until the message has had time to go out */
       this._send(R, ['EVENT', e]);
     }
+  };
+  /* an event from the nearby network (Bluetooth, through the Entekhab app): checked exactly like one from a relay
+     (signature, then the filters it must match) and given to every subscription that asked for it */
+  Pool.prototype.meshIn = function (e) {
+    if (!e || typeof e !== 'object' || typeof e.id !== 'string' || this.seen[e.id] || !Array.isArray(e.tags)) { return false; }
+    var t = Date.now(), vb = this._vb;
+    if (t - vb.t > 1000) { vb.t = t; vb.n = 0; }
+    if (++vb.n > this.verifyBudget) { return false; }
+    if (!verify(e)) { return false; }
+    this._mark(e.id);
+    var hit = false;
+    for (var id in this.subs) { var S = this.subs[id]; if (this._match(S.filters, e)) { hit = true; S.onEvent(e, 'mesh:'); } }
+    if (this.onMeshIn) { this.onMeshIn(e, hit); }
+    return true;
   };
   /* the connection came back: reconnect every wanted relay now instead of waiting out its back-off */
   Pool.prototype.kick = function () {

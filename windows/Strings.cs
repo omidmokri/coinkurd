@@ -25,6 +25,9 @@ namespace Entekhab
             ["noCheck"]     = new[] { "پشکنین سەرکەوتوو نەبوو؛ پاشان هەوڵ بدەرەوە.", "بررسی انجام نشد؛ بعداً دوباره امتحان کنید.", "تعذّر التحقق؛ حاول لاحقًا.", "Could not check right now; try again later." },
             ["offTitle"]    = new[] { "پەیوەندی نییە",                     "اتصال برقرار نیست",                 "لا يوجد اتصال",                    "You are offline" },
             ["retry"]       = new[] { "دووبارە هەوڵ بدە",                  "تلاش دوباره",                       "أعد المحاولة",                     "Try again" },
+            // nearby (Bluetooth) chat (Mesh.cs) — Omid Dabbaghchi Mokri
+            ["meshMsg"] = new[] { "نامەی تایبەتی نوێ لە نزیکەوە", "پیام خصوصی تازه از نزدیک", "رسالة خاصة جديدة من قريب", "New private message nearby" },
+            ["meshMsgBody"] = new[] { "بۆ خوێندنەوە چاتەکە بکەرەوە", "برای خواندن، چت را باز کنید", "افتح الدردشة للقراءة", "Open the chat to read it" },
             // firewall and file check (Security.cs, SecurityForm.cs) — Omid Dabbaghchi Mokri
             ["secMenu"] = new[] { "فایەروۆڵ و پشکنینی فایل…", "فایروال و بررسی فایل…", "جدار الحماية وفحص الملفات…", "Firewall and file check…" },
             ["secTitle"] = new[] { "ئینتیخاب — فایەروۆڵ و پشکنینی فایل", "انتخاب — فایروال و بررسی فایل", "انتخاب — جدار الحماية وفحص الملفات", "Entekhab — firewall and file check" },

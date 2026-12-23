@@ -40,3 +40,20 @@ Author: Omid Dabbaghchi Mokri. Tray menu → "Firewall and file check…" (`Secu
 CI (`.github/workflows/windows-app.yml`) runs `Entekhab.exe --fwtest report.json` on a real Windows machine before
 anything is published: a copy of curl.exe must lose and regain its internet, and the EICAR test fingerprint must come
 back as harmful.
+
+## Nearby chat over Bluetooth (no internet) — Omid Dabbaghchi Mokri
+
+The same network as the Android app (`Mesh.cs`, `MeshCore.cs`, `MeshEvent.cs`, `MeshUpdate.cs`; frames byte for byte
+the same, proven by `windows/meshtest` against `tests/data/mesh-frames.txt` written by the Android code). Off until the
+person turns it on in the chat. Uses Windows' own Bluetooth LE (WinRT) from .NET Framework 4.8:
+
+* the laptop always **looks** (scans and connects to phones and laptops running the app);
+* it is also **seen** (a GATT server that advertises) when its Bluetooth adapter and driver can act as a peripheral
+  (`BluetoothAdapter.IsPeripheralRoleSupported`; most Intel and Realtek adapters on Windows 10 2004+ and 11 can).
+  A laptop that can only look still joins the network, because phones advertise.
+* runs while the app is open (also minimised to the tray); a private message for you while the window is in the
+  background shows one tray notice.
+* The page talks to the app only through `chrome.webview` and only from `https://entekhab.net`.
+
+CI cannot test real Bluetooth on a cloud Windows machine (it has no radio): `--meshtest` checks the page-to-app bridge
+in the real window and that the app answers «no Bluetooth here» without failing.

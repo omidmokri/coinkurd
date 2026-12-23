@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Author: Omid Dabbaghchi Mokri. Tests for the nearby mesh code that the Windows app shares with Android (runs anywhere). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../MeshCore.cs" />
+    <Compile Include="../MeshEvent.cs" />
+    <Compile Include="../MeshUpdate.cs" />
+    <Compile Include="MeshTest.cs" />
+  </ItemGroup>
+</Project>

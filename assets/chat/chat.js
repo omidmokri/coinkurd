@@ -100,6 +100,25 @@
     from_far: ['از دور', 'لە دوورەوە', 'from afar'],
     w_tok: ['توکن ecash', 'تۆکنی ecash', 'Ecash token'], w_fail: ['کیف پول بار نشد؛ دوباره امتحان کنید.', 'جزدانەکە بار نەبوو؛ دووبارە هەوڵ بدە.', 'The wallet did not load; try again.'],
     you: ['شما', 'تۆ', 'you'],
+    near: ['نزدیک من · بلوتوث', 'نزیکی من · بلوتوس', 'Nearby · Bluetooth'],
+    near_note: ['بدون اینترنت؛ فقط گوشی‌ها و لپ‌تاپ‌های نزدیک (و هر کدام به نزدیکان خودش) می‌بینند', 'بێ ئینتەرنێت؛ تەنها مۆبایل و لاپتۆپەکانی نزیک (و هەریەکە بۆ نزیکەکانی خۆی) دەیبینن', 'No internet; only phones and laptops nearby (each passing it to its own neighbours) see it'],
+    near_ok: ['به گوشی‌های نزدیک رسید', 'گەیشتە مۆبایلەکانی نزیک', 'reached nearby phones'],
+    near_n: ['📶 بلوتوث: {1} دستگاه', '📶 بلوتوس: {1} ئامێر', '📶 Bluetooth: {1} devices'],
+    near_off: ['📶 بلوتوث خاموش', '📶 بلوتوس کوژاوە', '📶 Bluetooth off'],
+    near_app: ['چت بلوتوثی (بدون اینترنت) در اپ انتخاب کار می‌کند: اندروید و ویندوز.', 'چاتی بلوتوسی (بێ ئینتەرنێت) لە ئەپی هەڵبژاردن کار دەکات: ئەندرۆید و ویندۆز.', 'Bluetooth chat (no internet) works in the Entekhab app: Android and Windows.'],
+    near_get: ['دریافت اپ', 'وەرگرتنی ئەپ', 'Get the app'],
+    near_on: ['روشن کردن چت بلوتوثی', 'هەڵکردنی چاتی بلوتوسی', 'Turn on Bluetooth chat'],
+    near_stop: ['خاموش کردن چت بلوتوثی', 'کوژاندنەوەی چاتی بلوتوسی', 'Turn off Bluetooth chat'],
+    near_why: ['گوشی‌ها و لپ‌تاپ‌هایی که اپ انتخاب دارند، پیام‌ها را بدون اینترنت به هم می‌رسانند؛ هر دستگاه پیام را به نزدیکان خودش هم می‌دهد، پس پیام تا چند دستگاه آن‌طرف‌تر هم می‌رود. پیام خصوصی و گروه همان رمزنگاری سرتاسری را دارند.', 'مۆبایل و لاپتۆپەکانی خاوەن ئەپی هەڵبژاردن نامەکان بێ ئینتەرنێت بە یەک دەگەیەنن؛ هەر ئامێرێک نامەکە دەداتە نزیکەکانی خۆیشی، کەواتە نامەکە بۆ چەند ئامێر ئەولاتریش دەچێت. نامەی تایبەت و گرووپ هەمان نهێنیکاریی سەرتاسەرییان هەیە.', 'Phones and laptops with the Entekhab app pass messages to each other with no internet; each one hands them to its own neighbours, so a message travels several devices further. Private messages and groups keep the same end-to-end encryption.'],
+    near_nohw: ['این دستگاه بلوتوث کم‌مصرف (BLE) ندارد.', 'ئەم ئامێرە بلوتوسی کەمخەرج (BLE)ی نییە.', 'This device has no Bluetooth Low Energy.'],
+    near_denied: ['اجازهٔ دستگاه‌های نزدیک داده نشد. از تنظیمات اپ اجازه بدهید.', 'ڕێگەی ئامێرە نزیکەکان نەدرا. لە ڕێکخستنەکانی ئەپەوە ڕێگە بدە.', 'Nearby-devices permission was not given. Allow it in the app settings.'],
+    near_set: ['تنظیمات اپ', 'ڕێکخستنەکانی ئەپ', 'App settings'],
+    near_btoff: ['بلوتوث خاموش است.', 'بلوتوس کوژاوەتەوە.', 'Bluetooth is off.'],
+    near_loc: ['اندروید ۶ تا ۱۱ فقط وقتی «مکان» گوشی روشن است دستگاه‌های بلوتوثی نزدیک را نشان می‌دهد؛ آن را روشن کنید. موقعیت شما هیچ‌جا فرستاده نمی‌شود.', 'ئەندرۆیدی ٦ تا ١١ تەنها کاتێک «شوێن»ی مۆبایل هەڵکراوە ئامێرە بلوتوسییە نزیکەکان پیشان دەدات؛ هەڵیبکە. شوێنت هیچ کوێیەک نانێردرێت.', 'Android 6 to 11 only show nearby Bluetooth devices while the phone\'s Location is on; turn it on. Your position is never sent anywhere.'],
+    near_wait: ['در حال روشن شدن…', 'هەڵدەکرێت…', 'Turning on…'],
+    near_none: ['چت بلوتوثی روشن است؛ هنوز دستگاه دیگری در دسترس نیست. پیام‌هایتان نگه داشته می‌شود و به اولین دستگاهی که نزدیک شود می‌رسد.', 'چاتی بلوتوسی هەڵکراوە؛ هێشتا ئامێرێکی تر لە نزیک نییە. نامەکانت هەڵدەگیرێن و دەگەنە یەکەم ئامێر کە نزیک بێتەوە.', 'Bluetooth chat is on; no other device in range yet. Your messages are kept and reach the first device that comes near.'],
+    near_some: ['{1} دستگاه در دسترس', '{1} ئامێر لە نزیکە', '{1} devices in range'],
+    near_fail: ['بلوتوث این دستگاه آماده نیست؛ یک بار خاموش و روشنش کنید.', 'بلوتوسی ئەم ئامێرە ئامادە نییە؛ جارێک بیکوژێنەوە و هەڵیبکەرەوە.', 'This device\'s Bluetooth is not ready; turn it off and on once.'],
     sent: ['رسید', 'گەیشت', 'delivered'], queued: ['در صف؛ با برگشتن اینترنت فرستاده می‌شود', 'لە ڕیزدایە؛ کە ئینتەرنێت گەڕایەوە دەنێردرێت', 'waiting; it goes out when you are back online'], failed: ['نرسید؛ دوباره بفرستید', 'نەگەیشت؛ دووبارە بینێرە', 'not delivered; send again'],
     slow: ['کمی آهسته‌تر؛ چند ثانیه صبر کنید.', 'کەمێک هێواشتر؛ چەند چرکەیەک چاوەڕێ بکە.', 'A little slower; wait a few seconds.'],
     toolong: ['پیام بیش از {1} نویسه است.', 'نامەکە لە {1} پیت زیاترە.', 'The message is longer than {1} characters.'],
@@ -219,6 +238,82 @@
   var floodNote = {};
   var hiddenNew = 0;
   var pool = new C.Pool({ onState: function () { schedule(statusLine); } });
+  /* ---------------- the nearby network (Bluetooth), in the Entekhab app (Android, Windows) - Omid Dabbaghchi Mokri ----------------
+     The app passes the chat's own signed events between phones and laptops with no internet. Every event the page
+     publishes also goes to them, and every event from them is checked like one from a relay (Pool.meshIn). A device
+     that is online carries what it hears nearby to the relays and live relay messages to the devices around, so one
+     phone with internet connects a whole room. The nearby channel (~near) never leaves the room. */
+  (function (w) {
+    if (w.ekMesh) { return; }
+    var M = w.ekMesh = {
+      port: null, st: null, fns: [], ok: false,
+      on: function (fn) { M.fns.push(fn); if (M.ok) { fn({ t: 'port' }); if (M.st) { fn(M.st); } } },
+      send: function (o) {
+        try {
+          if (M.port) { M.port.postMessage(JSON.stringify(o)); return true; }
+          if (M.ok && w.chrome && w.chrome.webview) { w.chrome.webview.postMessage(JSON.stringify(o)); return true; }
+        } catch (e) { }
+        return false;
+      }
+    };
+    function got(data) {
+      var o = null; try { o = typeof data === 'string' && data.length < 400000 ? JSON.parse(data) : null; } catch (e) { }
+      if (!o || typeof o.t !== 'string') { return; }
+      if (o.t === 'st') { M.st = o; }
+      for (var i = 0; i < M.fns.length; i++) { try { M.fns[i](o); } catch (e) { } }
+    }
+    function ready() { M.ok = true; for (var i = 0; i < M.fns.length; i++) { try { M.fns[i]({ t: 'port' }); } catch (e) { } } M.send({ t: 'st' }); }
+    if (!/Entekhab(App|Win)\//.test(navigator.userAgent)) { return; }
+    /* Android: the app gives this page (only https://entekhab.net) one message port; a frame inside the page cannot */
+    w.addEventListener('message', function (ev) {
+      if (ev.source !== null || ev.data !== 'ekmesh1' || !ev.ports || ev.ports.length !== 1) { return; }
+      if (M.port) { try { M.port.close(); } catch (e) { } }
+      M.port = ev.ports[0]; M.port.onmessage = function (m) { got(m.data); }; ready();
+    });
+    /* Windows (WebView2): the app answers only https://entekhab.net through chrome.webview */
+    if (w.chrome && w.chrome.webview && w.chrome.webview.addEventListener) {
+      w.chrome.webview.addEventListener('message', function (ev) { if (ev.data === 'ekmesh1') { if (!M.ok) { ready(); } return; } if (M.ok) { got(ev.data); } });
+      try { w.chrome.webview.postMessage('{"t":"hello"}'); } catch (e) { }
+    }
+  })(win);
+  var NEAR = '~near', MS = { run: false, want: false, n: 0, st: null }, limF = { t: 0, n: 0 }, limG = { t: 0, n: 0 };
+  function meshOk() { return !!(win.ekMesh && win.ekMesh.ok); }
+  function meshRun() { return meshOk() && MS.run; }
+  function lim(b, max) { var t = Date.now(); if (t - b.t > 60000) { b.t = t; b.n = 0; } return ++b.n <= max; }
+  var MESH_KINDS = [0, 1, 3, 6, 7, 42, 1059, 20000, 20001];
+  pool.meshOut = function (e) {
+    if (!meshRun() || MESH_KINDS.indexOf(e.kind) < 0) { return 0; }
+    var d = JSON.stringify(e); if (d.length > 96000) { return 0; }
+    win.ekMesh.send({ t: 'pub', d: d });
+    return MS.n;
+  };
+  /* live relay messages (public channel, rooms, private and group) go on to the devices around */
+  pool.meshFwd = function (e) {
+    if (!meshRun() || !MS.n || [20000, 42, 1059].indexOf(e.kind) < 0 || !lim(limF, 30)) { return; }
+    var d = JSON.stringify(e); if (d.length <= 96000) { win.ekMesh.send({ t: 'pub', d: d }); }
+  };
+  /* what is heard nearby goes on to the relays when this device is online; the nearby channel stays nearby */
+  pool.onMeshIn = function (e) {
+    if (navigator.onLine === false || !pool.status().open || e.kind === 20001) { return; }
+    var g = C.tag(e, 'g');
+    if (e.kind === 20000 && (!g || !C.ghValid(g))) { return; }
+    if (!lim(limG, 60)) { return; }
+    pool.publish(e, e.kind === 20000 ? geoUrls(g) : dmUrls(), null, true);
+  };
+  function meshMsg(o) {
+    if (o.t === 'port') { subInbox(); if (cur && cur.near) { win.ekMesh.send({ t: 'kept' }); } return; }
+    if (o.t === 'st') {
+      var was = MS.run;
+      MS.st = o; MS.run = !!o.run; MS.want = !!o.want; MS.n = +o.n || 0;
+      if (MS.run && !was) { win.ekMesh.send({ t: 'kept' }); obxFlush(); }
+      schedule(statusLine); if (cur && cur.near && view === 'chan') { schedule(renderList); }
+      return;
+    }
+    if (o.t === 'ev' && typeof o.d === 'string' && o.d.length < 100000) {
+      var e = null; try { e = JSON.parse(o.d); } catch (x) { }
+      if (e) { pool.meshIn(e); }
+    }
+  }
 
   /* ---------------- small DOM helpers ---------------- */
   function el(tag, cls, text) { var e = doc.createElement(tag); if (cls) { e.className = cls; } if (text !== undefined && text !== null) { e.textContent = text; } return e; }
@@ -240,6 +335,7 @@
   }
   function dmUrls() { return RELAYS.dm.map(C.relayUrl).filter(Boolean); }
   function geoUrls(gh) {
+    if (gh === NEAR) { return []; }
     var u = RELAYS.geo.length ? C.nearest(RELAYS.geo, gh, 5) : [];
     return u.length ? u : dmUrls();
   }
@@ -286,7 +382,7 @@
   function onGeo(e) {
     if (!cur || C.tag(e, 'g') !== cur.gh) { return; }
     var t = C.now();
-    if (e.created_at > t + 300 || e.created_at < t - 3600) { return; }
+    if (e.created_at > t + 300 || e.created_at < t - (cur.near ? 21600 : 3600)) { return; }
     if (muted[e.pubkey]) { return; }
     chan.people[e.pubkey] = Math.max(chan.people[e.pubkey] || 0, e.created_at);
     if (e.kind === 20001) { schedule(statusLine); return; }
@@ -308,6 +404,20 @@
     mine[idFor(cur.gh).pub] = cur.gh;
     pool.sub('geo', dmUrls(), [{ kinds: [42], '#e': [C.roomId(r)], since: C.now() - 86400, limit: 200 }], onRoom);
     clearTimeout(presT);
+    showChan(); renderRooms(); closeSide();
+  }
+  /* ---------------- the nearby channel (Bluetooth, no internet; Entekhab app) - Omid Dabbaghchi Mokri ----------------
+     Everyone with the app within reach (and their neighbours, and theirs) talks here; nothing of it goes to a relay. */
+  function joinNear(quiet) {
+    cur = { gh: NEAR, near: true, tp: false, base: NEAR, name: '' };
+    ls.set('ek_chat_last', JSON.stringify(cur));
+    chan = { msgs: [], seen: {}, people: {} };
+    if (!ls.get('ek_chat_near')) { ls.set('ek_chat_near', '1'); }
+    mine[idFor(NEAR).pub] = NEAR;
+    subInbox();
+    pool.sub('geo', [], [{ kinds: [20000, 20001], '#g': [NEAR], since: C.now() - 21600 }], onGeo);
+    if (meshOk()) { win.ekMesh.send({ t: 'kept' }); if (!quiet && !MS.want) { win.ekMesh.send({ t: 'on' }); } }
+    presence();
     showChan(); renderRooms(); closeSide();
   }
   function onRoom(e) {
@@ -430,6 +540,7 @@
       top.appendChild(el('time', 'ch-time', (C.now() - n.at > 72000 ? dday(n.at) + ' ' : '') + hhmm(n.at)));
       if (n.me && n.st === 1) { top.appendChild(el('span', 'ch-ok', '✓')).title = T('sent'); }
       if (n.me && n.st === 3) { top.appendChild(el('span', 'ch-note', '⏳ ' + T('queued'))); }
+      if (n.me && n.st === 4) { top.appendChild(el('span', 'ch-ok ch-okn', '📶')).title = T('near_ok'); }
       row.appendChild(top);
       var body = el('p', 'ch-text'); body.dir = 'auto';
       n.text.split(/((?:^|\s)#[\p{L}\p{M}\p{N}_\u200c]{2,30})/u).forEach(function (part, k) {   /* hashtags keep their # on the right side in right-to-left text */
@@ -479,6 +590,8 @@
     Object.keys(groups).forEach(function (a) { var id = idFor('g:' + a); mine[id.pub] = 'g:' + a; pubs.push(id.pub); });
     roomsUsed().forEach(function (r) { var id = idFor('r:' + r); mine[id.pub] = 'r:' + r; pubs.push(id.pub); });   /* private messages started from a room */
     if (ls.get('ek_chat_feed')) { var fid = idFor('f:me'); mine[fid.pub] = 'f:me'; pubs.push(fid.pub); }   /* and from the feed */
+    if (ls.get('ek_chat_near')) { var nid = idFor(NEAR); mine[nid.pub] = NEAR; pubs.push(nid.pub); }   /* and from the nearby channel */
+    if (meshOk()) { win.ekMesh.send({ t: 'me', p: pubs.slice(0, 64) }); }   /* public keys only: a private message to them while the app is closed shows a notice */
     if (!pubs.length) { return; }
     pool.sub('dm', dmUrls(), [{ kinds: [1059], '#p': pubs, since: C.now() - 3 * 24 * 3600, limit: 300 }], onWrap);
   }
@@ -736,7 +849,7 @@
     if (outbox.length > 100) { outbox.splice(0, outbox.length - 100); }
     obxSave();
     parts.forEach(function (w, i) {
-      setTimeout(function () { pool.publish(w, urls, function (u, ok) { if (ok) { obxDone(w.id); } }); }, 300 + i * 250);
+      setTimeout(function () { pool.publish(w, urls, function (u, ok) { if (ok) { obxDone(w.id, u); } }); }, 300 + i * 250);
     });
   }
   /* pictures: redrawn and shrunk here (which also drops their hidden location data) */
@@ -854,14 +967,21 @@
     if (ls.set(OBX, JSON.stringify(outbox))) { return; }
     ls.set(OBX, JSON.stringify(outbox.filter(function (o) { return o.e.content.length < 8000; })));
   }
-  function obxDone(id) {
+  function obxDone(id, u) {
+    /* the phones around took it: shown as "reached nearby", but it stays in the outbox until a relay has it too
+       (a message only for the nearby channel has no relay, so the phones around are where it is going) */
+    if (u === 'mesh:') {
+      for (var i = 0; i < outbox.length; i++) {
+        if (outbox[i].e.id === id && outbox[i].u.length) { var pi = pend[id]; if (pi && pi.st !== 1 && pi.st !== 4) { pi.st = 4; schedule(renderList); } return; }
+      }
+    }
     var n = outbox.length; outbox = outbox.filter(function (o) { return o.e.id !== id; }); if (outbox.length !== n) { obxSave(); }
     var it = pend[id]; if (it) { delete pend[id]; if (it.st !== 1) { it.st = 1; schedule(renderList); } }
   }
   function obxQueued(id) { for (var i = 0; i < outbox.length; i++) { if (outbox[i].e.id === id) { return true; } } return false; }
   function sendQ(e, urls) {
     if (!obxQueued(e.id)) { outbox.push({ e: e, u: urls.slice(0, 12), t: Date.now() }); if (outbox.length > 100) { outbox.shift(); } obxSave(); }
-    pool.publish(e, urls, function (u, ok) { if (ok) { obxDone(e.id); } });
+    pool.publish(e, urls, function (u, ok) { if (ok) { obxDone(e.id, u); } });
   }
   /* relays drop a public channel message (a short-lived kind) that is more than a minute old, so one that waited is
      signed again with the time it really goes out; private and group messages are kept by relays and go as they are */
@@ -877,13 +997,13 @@
   }
   function obxFlush() {
     outbox = outbox.filter(obxKeep); outbox.forEach(obxFresh); obxSave();
-    outbox.slice().forEach(function (o) { var id = o.e.id; pool.publish(o.e, o.u, function (u, ok) { if (ok) { obxDone(id); } }); });
+    outbox.slice().forEach(function (o) { var id = o.e.id; pool.publish(o.e, o.u, function (u, ok) { if (ok) { obxDone(id, u); } }); });
   }
   function track(item, e, urls) {
     pend[e.id] = item;
     sendQ(e, urls);
     if (navigator.onLine === false) { item.st = 3; }
-    setTimeout(function () { if (item.st !== 1) { item.st = obxQueued(e.id) ? 3 : 2; schedule(renderList); } }, 12000);
+    setTimeout(function () { if (item.st !== 1 && item.st !== 4) { item.st = obxQueued(e.id) ? 3 : 2; schedule(renderList); } }, 12000);
   }
   win.addEventListener('online', function () { pool.kick(); obxFlush(); schedule(statusLine); });
   /* anything still waiting is offered again every 45 seconds while online (a relay that answered late, a slow start) */
@@ -895,7 +1015,7 @@
     var title = $('ch-title'), sub = $('ch-sub');
     title.textContent = ''; sub.textContent = '';
     /* what is open, for the round icon beside the title on wide screens */
-    $('ch-app').setAttribute('data-v', view === 'chan' ? (cur ? (cur.room ? 'room' : 'chan') : 'none') : view);
+    $('ch-app').setAttribute('data-v', view === 'chan' ? (cur ? (cur.room ? 'room' : cur.near ? 'near' : 'chan') : 'none') : view);
     $('ch-back').hidden = view === 'chan';
     $('ch-gbar').hidden = view !== 'grp';
     $('ch-att').hidden = $('ch-mic').hidden = view === 'chan';
@@ -925,6 +1045,11 @@
       sub.appendChild(el('span', 'ch-far', T('r_note')));
       $('ch-in').placeholder = T('r_ph');
       $('ch-levels').textContent = '';
+    } else if (cur && cur.near) {
+      title.appendChild(el('span', 'ch-tlab', T('near')));
+      sub.appendChild(el('span', 'ch-far', T('near_note')));
+      $('ch-in').placeholder = T('placeholder');
+      $('ch-levels').textContent = '';
     } else if (cur) {
       var lev = levelOf(cur.gh.length);
       title.appendChild(el('span', 'ch-tlab', cur.name || T(lev)));
@@ -941,10 +1066,35 @@
     $('ch-send').disabled = view === 'chan' && !cur;
     statusLine();
   }
+  /* what the nearby channel needs before it can work, in plain words, with the one button that fixes it */
+  function nearCard() {
+    var box = el('div', 'ch-near'), st = MS.st || {};
+    box.appendChild(el('p', 'ch-near-why', T('near_why')));
+    function btn(label, fn, pri) { var b = el('button', 'ch-btn' + (pri ? ' ch-pri' : ''), label); b.type = 'button'; b.addEventListener('click', fn); box.appendChild(b); return b; }
+    if (!meshOk()) {
+      box.appendChild(el('p', 'ch-near-st', T('near_app')));
+      var a = el('a', 'ch-btn ch-pri', T('near_get')); a.href = '/app/'; box.appendChild(a);
+      return box;
+    }
+    var line = '';
+    if (st.hw === false) { line = T('near_nohw'); }
+    else if (st.denied) { line = T('near_denied'); }
+    else if (st.bt === false && st.perm) { line = T('near_btoff'); }
+    else if (MS.run && st.loc === false) { line = T('near_loc'); }
+    else if (MS.run && st.p) { line = T('near_fail'); }
+    else if (MS.run) { line = MS.n ? T('near_some', num(MS.n)) : T('near_none'); }
+    else if (MS.want) { line = T('near_wait'); }
+    if (line) { box.appendChild(el('p', 'ch-near-st' + (MS.run && MS.n ? ' on' : ''), line)); }
+    if (st.hw === false) { return box; }
+    if (st.denied) { btn(T('near_set'), function () { win.ekMesh.send({ t: 'settings' }); }, true); }
+    if (!MS.run) { btn(T('near_on'), function () { win.ekMesh.send({ t: 'on' }); }, !st.denied); }
+    else { btn(T('near_stop'), function () { win.ekMesh.send({ t: 'off' }); }, false); }
+    return box;
+  }
   function levelOf(n) { for (var k in C.LEVELS) { if (C.LEVELS[k] === n) { return k; } } return 'block'; }
   function levels() {
     var box = $('ch-levels'); box.textContent = '';
-    if (!cur) { return; }
+    if (!cur || cur.near || cur.room) { return; }
     Object.keys(C.LEVELS).forEach(function (k) {
       var n = C.LEVELS[k];
       if (n > cur.base.length) { return; }
@@ -966,6 +1116,7 @@
       for (var p in chan.people) { if (t - chan.people[p] < 600) { n++; } }
       st.appendChild(el('span', 'ch-ppl', n === 1 ? T('people1') : T('people', num(n))));
     }
+    if (meshOk()) { st.appendChild(el('span', 'ch-bt' + (MS.run ? ' on' : ''), MS.run ? T('near_n', num(MS.n)) : T('near_off'))); }
     var mc = Object.keys(muted).length;
     $('ch-mutes').textContent = mc ? T('muted_n', num(mc)) : '';
   }
@@ -977,13 +1128,14 @@
     var wasW = !!list.querySelector('.ch-welcome'), wy = list.scrollTop;
     list.textContent = '';
     if (!msgs.length) {
-      list.appendChild(el('p', 'ch-empty', view === 'dm' ? T('dm_empty') : view === 'grp' ? T('g_empty') : cur ? T(cur.room ? 'r_empty' : 'empty') : ''));
+      if (!(view === 'chan' && cur && cur.near)) { list.appendChild(el('p', 'ch-empty', view === 'dm' ? T('dm_empty') : view === 'grp' ? T('g_empty') : cur ? T(cur.room ? 'r_empty' : 'empty') : '')); }
       if (view === 'chan' && !cur) {
         var w = $('ch-welcome-t').content.cloneNode(true), ws = w.querySelectorAll('[data-lang]');
         for (var i = 0; i < ws.length; i++) { ws[i].hidden = ws[i].getAttribute('data-lang') !== lang; }
         list.appendChild(w); wireWelcome(list); list.scrollTop = wasW ? wy : 0; return;   /* the welcome reads from its top */
       }
     }
+    if (view === 'chan' && cur && cur.near && (!meshRun() || !msgs.length)) { list.insertBefore(nearCard(), list.firstChild); }
     var frag = doc.createDocumentFragment(), prev = null, avs = view !== 'dm';
     list.classList.toggle('ch-avs', avs);
     msgs.forEach(function (m) {
@@ -1005,6 +1157,7 @@
       if (m.me && m.st === 1) { top.appendChild(el('span', 'ch-ok', '✓')).title = T('sent'); }
       if (m.me && m.st === 2) { top.appendChild(el('span', 'ch-bad', T('failed'))); }
       if (m.me && m.st === 3) { top.appendChild(el('span', 'ch-note', '⏳ ' + T('queued'))); }
+      if (m.me && m.st === 4) { top.appendChild(el('span', 'ch-ok ch-okn', '📶')).title = T('near_ok'); }
       row.appendChild(top);
       var toks = m.text.match(TOKEN_RE), invs = m.text.match(GINV_RE), rest = m.text;
       if (toks) { rest = rest.replace(TOKEN_RE, ''); } if (invs) { rest = rest.replace(GINV_RE, ''); } rest = rest.trim();
@@ -1092,6 +1245,7 @@
     var r = root.querySelector('[data-act="rooms"]'); if (r) { r.addEventListener('click', function () { openSide(); $('ch-rooms').scrollIntoView({ block: 'nearest' }); }); }
     var fb = root.querySelector('[data-act="feed"]'); if (fb) { fb.addEventListener('click', openFeed); }
     var g = root.querySelector('[data-act="help"]'); if (g) { g.addEventListener('click', openHelp); }
+    var nb = root.querySelector('[data-act="near"]'); if (nb) { nb.addEventListener('click', function () { joinNear(false); }); }
   }
 
   /* ---------------- the guide (Help button, welcome screen, first-visit tip) ---------------- */
@@ -1257,6 +1411,8 @@
   setInterval(function () { if (!doc.hidden) { statusLine(); } }, 30000);
 
   /* ---------------- start ---------------- */
+  win.ekMesh.on(meshMsg);
+  var nbtn = $('ch-near-btn'); if (nbtn) { nbtn.addEventListener('click', function () { joinNear(false); }); }
   $('ch-nojs-t').hidden = true;
   app.hidden = false;
   if (!ls.get('ek_chat_help')) { $('ch-tip').hidden = false; }
@@ -1269,7 +1425,9 @@
     var qr = /^room-([a-z]{2,4})$/.exec(q);
     if (qr && C.ROOMS.indexOf(qr[1]) >= 0) { joinRoom(qr[1]); }
     else if (C.ghValid(q) && q.length <= 8) { join(q, true, q, ''); }
+    else if (q === 'near') { joinNear(false); }
     else if (lastC && typeof lastC.room === 'string' && C.ROOMS.indexOf(lastC.room) >= 0) { joinRoom(lastC.room); }
+    else if (lastC && lastC.near) { joinNear(true); }
     else if (lastC && C.ghValid(lastC.gh) && lastC.gh.length <= 8) {
       join(lastC.gh, lastC.tp, C.ghValid(lastC.base) ? lastC.base : lastC.gh, typeof lastC.name === 'string' ? cleanNick(lastC.name) : '');
     }

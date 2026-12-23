@@ -1,0 +1,810 @@
+{
+ "slug": "2026-12-22-decomposing-real-yield-differentials-in-macro-currency-markets",
+ "date": "2026-12-22",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-22T23:51:34+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "USDJPY",
+  "US10Y",
+  "DXY",
+  "EURUSD"
+ ],
+ "snapshot": [
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-21",
+   "close": 1.0707,
+   "chg_1d": 0.03,
+   "chg_1w": -0.44,
+   "chg_1m": -2.58,
+   "chg_1y": -9.16,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-21",
+   "close": 161.623,
+   "chg_1d": 0.08,
+   "chg_1w": -0.15,
+   "chg_1m": 1.88,
+   "chg_1y": 3.63,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.01,
+   "chg_1d": 0.62,
+   "chg_1w": 3.11,
+   "chg_1m": -0.83,
+   "chg_1y": 21.72,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     7,
+     8
+    ],
+    [
+     7
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [
+     7
+    ],
+    [],
+    [
+     12
+    ]
+   ],
+   [
+    [
+     3,
+     4,
+     7
+    ],
+    [
+     7
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     7,
+     9
+    ],
+    [
+     4
+    ],
+    [
+     12
+    ],
+    [
+     15
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    7
+   ],
+   [
+    8
+   ],
+   [
+    12
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "5.01 - 3.7",
+      "result": "1.31",
+      "given": {
+       "US expected inflation (%)": 3.7
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1.10 - 3.20",
+      "result": "-2.1",
+      "given": {
+       "hypothetical foreign nominal yield (%)": 1.1,
+       "hypothetical foreign inflation (%)": 3.2
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1.31 + 2.10",
+      "result": "3.41",
+      "given": {
+       "foreign real yield (%)": -2.1
+      }
+     }
+    ],
+    [
+     {
+      "expr": "50000 × 1 ÷ 100",
+      "result": "500",
+      "given": {
+       "hypothetical account balance (USD)": 50000.0,
+       "risk percentage": 1.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Decomposing Real Yield Differentials in Macro Currency Markets",
+   "dek": "Learn to separate nominal bond yields into real rates and breakeven inflation to evaluate exchange rate sensitivity during major central bank policy shifts.",
+   "sections": [
+    {
+     "h": "Macro Context: Fixed Income Yields and Global Inflation Dynamics",
+     "t": [
+      "The benchmark United States 10-year Treasury yield closed at 5.01% on December 21, 2026, while short-term 2-year Treasury note yields traded at 4.848% and 30-year bond yields reached 5.409%. At the same time, the US Dollar Index recorded a daily close of 106.16, and the EUR/USD exchange rate closed at 1.0707.",
+      "In monetary policy prediction markets, probability data from Kalshi indicates an 83.1% market-implied chance of a 25 basis point rate hike at the January 27, 2027 Federal Reserve meeting, alongside a 14.4% chance of holding rates unchanged. Investors are closely evaluating upcoming macroeconomic releases, including the United States personal consumption expenditures index where economists anticipate headline year-over-year inflation of 3.7%. Meanwhile, US consumer confidence weakened to 92.2 in December from 102.4 in November.",
+      "The benchmark 10-year government bond yield in China fell to record low levels around 1.5%, driven by heavy household saving and subdued nominal growth."
+     ]
+    },
+    {
+     "h": "Theoretical Framework: Real Interest Rate Parity and Fisher Decomposition",
+     "t": [
+      "An exchange rate represents the rate at which one currency can be exchanged for another currency. The Fisher equation establishes that the real interest rate approximately equals the nominal interest rate minus the expected inflation rate.",
+      "When market participants focus strictly on nominal interest rates, they risk mispricing real purchasing power. If an economy maintains high nominal bond yields alongside high domestic inflation, its net real yield can remain depressed or negative.",
+      "Research on monetary policy rules highlights the instability caused by ignoring basic macroeconomics. Academic evaluation demonstrates that monetary frameworks failing to satisfy policy discipline create exchange rate instability and unanchored inflation expectations."
+     ]
+    },
+    {
+     "h": "Empirical Research: Relative Price Adjustments and Exchange Rate Dynamics",
+     "t": [
+      "Empirical research demonstrates that bilateral real exchange rate fluctuations depend on relative price series choices and deviations from the law of one price for traded goods.",
+      "Regarding macroeconomic news releases, Andersen et al. (1997) showed that dollar exchange rates react systematically to real economic activity surprises, such as non-farm payroll reports, whereas exchange rates generally do not react systematically to inflation releases alone. Conversely, fixed income interest rates respond to both economic activity and inflation data, demonstrating that bond and currency markets process inflation signals differently.",
+      "Modern general equilibrium models resolve traditional exchange rate puzzles by incorporating financial market friction. Research shows that financial shocks generate persistent near-martingale exchange rate behavior while maintaining macro comovement. Additionally, systematic deviations from covered interest rate parity occur due to commercial bank balance sheet constraints at quarter-ends.",
+      "Financial globalization increases the vulnerability of domestic monetary conditions to foreign cross-border shocks, even as central banks with floating exchange rates retain independent short-term policy rate control."
+     ]
+    },
+    {
+     "h": "Practical Application: Constructing a Real Yield Spread Matrix",
+     "t": [
+      "To implement real rate decomposition in professional currency analysis, traders must establish a structured framework that computes net real rate differentials rather than relying on standard nominal interest rate differentials.",
+      "Select matched maturities for both sovereign debt issuers, such as 10-year government bond yields, to maintain duration comparability.",
+      "Obtain market-implied inflation expectations or consensus core consumer price index forecasts for both currency zones.",
+      "Apply the Fisher equation by subtracting expected inflation from nominal bond yields to establish the net real interest rate for each country.",
+      "Subtract the foreign real rate from the domestic real rate to determine the net real yield differential.",
+      "Adjust the calculated real spread for cross-currency basis costs and potential quarter-end covered interest rate parity anomalies."
+     ]
+    },
+    {
+     "h": "Worked Example: Decomposing Yield Spreads and Position Sizing",
+     "t": [
+      "Consider an analytical scenario where a trader evaluates the US real yield using the 10-year US Treasury yield of 5.01% and an expected US inflation rate of 3.7%. Applying the Fisher equation yields the US real interest rate.",
+      "Next, assume a hypothetical foreign economy has a nominal 10-year government yield of 1.10% and an expected inflation rate of 3.20%. Subtracting expected inflation from the nominal yield yields the foreign real interest rate.",
+      "The real yield differential between the United States and the foreign economy is calculated by subtracting the foreign real rate from the US real rate.",
+      "To calculate position risk on a trade based on this real spread, assume a hypothetical account size of 50,000 USD with a maximum risk allocation of 1% per position. The total monetary risk allowance is calculated below."
+     ]
+    },
+    {
+     "h": "Execution Pitfalls: Nominal Traps, Liquidity Constraints, and Regulatory Skew",
+     "t": [
+      "Relying strictly on nominal interest rate differentials creates a nominal trap. A currency with a high nominal rate can experience real depreciation if domestic inflation exceeds nominal interest earnings.",
+      "Trading takes place amid holiday-shortened trading weeks.",
+      "Quarter-end banking regulations affecting commercial bank balance sheets cause systematic deviations from covered interest rate parity for forward contracts.",
+      "Unconventional monetary policy measures and asset purchases can segment bond markets, decoupling short-term central bank policy rates from long-term real yields."
+     ]
+    }
+   ],
+   "checklist": [
+    "Decompose nominal sovereign bond yields into real yields by subtracting breakeven inflation rates.",
+    "Evaluate relative price shifts and economic activity reports alongside headline inflation releases.",
+    "Monitor quarter-end financial calendar dates for potential covered interest rate parity breakdowns.",
+    "Calculate absolute risk parameters relative to account balance before opening macro currency positions."
+   ],
+   "mistakes": [
+    "Confusing high nominal interest rates with positive real returns during periods of elevated domestic inflation.",
+    "Ignoring banking regulation constraints that cause quarter-end covered interest rate parity deviations.",
+    "Assuming spot exchange rates react symmetrically to inflation surprises and real growth data."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate",
+     "The rate of interest an investor or lender receives after allowing for inflation, approximately calculated as the nominal interest rate minus the inflation rate."
+    ],
+    [
+     "Exchange Rate",
+     "The rate at which one national or supra-national currency can be exchanged for another currency."
+    ],
+    [
+     "Covered Interest Rate Parity Deviation",
+     "A financial market anomaly where pricing in forward exchange contracts deviates from the covered interest rate parity condition, showing a causal effect of banking regulation."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "تجزیه دیفرانسیل بازده واقعی در بازارهای کلان ارز",
+   "dek": "یاد بگیرید چگونه بازده اسمی اوراق قرضه را به نرخ‌های واقعی و تورم نقطه‌به‌نقطه (Breakeven Inflation) تفکیک کنید تا حساسیت نرخ ارز را در طول تغییرات سیاست‌های پولی بانک‌های مرکزی بزرگ ارزیابی نمایید.",
+   "sections": [
+    {
+     "h": "بستر کلان: بازدهی اوراق با درآمد ثابت و دینامیک تورم جهانی",
+     "t": [
+      "بازده اوراق قرضه ۱۰ ساله خزانه‌داری ایالات متحده به عنوان شاخص، در ۲۱ دسامبر ۲۰۲۶ در سطح 5.01% بسته شد، در حالی که بازده اوراق کوتاه‌مدت ۲ ساله خزانه‌داری در سطح 4.848% معامله شد و بازده اوراق ۳۰ ساله به 5.409% رسید. در همان زمان، شاخص دلار آمریکا بسته شدن روزانه 106.16 را ثبت کرد و نرخ برابری EUR/USD در 1.0707 بسته شد.",
+      "در بازارهای پیش‌بینی سیاست پولی، داده‌های احتمالی Kalshi نشان‌دهنده احتمال 83.1 درصدی بازار برای افزایش ۲۵ واحد پایه‌ای نرخ بهره در نشست ۲۷ ژانویه ۲۰۲۷ فدرال رزرو است، همراه با احتمال 14.4 درصدی برای ثابت ماندن نرخ‌ها. سرمایه‌گذاران به‌دقت در حال ارزیابی انتشار داده‌های کلان اقتصادی آتی هستند، از جمله شاخص هزینه‌های مصرف شخصی ایالات متحده که اقتصاددانان انتظار تورم سالانه headline معادل 3.7% را دارند. در همین حال، اعتماد مصرف‌کننده در ایالات متحده از 102.4 در ماه نوامبر به 92.2 در دسامبر تضعیف شد.",
+      "بازده اوراق قرضه ۱۰ ساله دولتی چین به عنوان شاخص، تحت تاثیر پس‌انداز سنگین خانوارها و رشد اسمی ضعیف، به سطوح بی‌سابقه پایین یعنی حدود 1.5% کاهش یافت."
+     ]
+    },
+    {
+     "h": "چارچوب نظری: برابری نرخ بهره واقعی و تجزیه فیشر",
+     "t": [
+      "نرخ ارز نشان‌دهنده نرخی است که با آن یک ارز می‌تواند با ارز دیگری مبادله شود. معادله فیشر بیان می‌کند که نرخ بهره واقعی تقارباً برابر است با نرخ بهره اسمی منهای نرخ تورم انتزاعی (مورد انتظار).",
+      "هنگامی که فعالان بازار صرفاً بر نرخ‌های بهره اسمی تمرکز می‌کنند، ریسک قیمت‌گذاری نادرست قدرت خرید واقعی ایجاد می‌شود. اگر یک اقتصاد بازده اسمی اوراق قرضه بالایی را همراه با تورم داخلی بالا حفظ کند، بازده واقعی خالص آن می‌تواند کاهش یافته یا منفی باقی بماند.",
+      "پژوهش‌ها در مورد قواعد سیاست پولی، بی‌ثباتی ناشی از نادیده گرفتن اقتصاد کلان پایه را برجسته می‌کند. ارزیابی‌های آکادمیک نشان می‌دهد چارچوب‌های پولی که در برآوردن انضباط سیاستی ناموفق هستند، باعث ایجاد بی‌ثباتی نرخ ارز و از بین رفتن لنگر انتظارات تورمی می‌شوند."
+     ]
+    },
+    {
+     "h": "تحقیقات تجربی: تعدیل قیمت‌های نسبی و دینامیک نرخ ارز",
+     "t": [
+      "تحقیقات تجربی نشان می‌دهد که نوسانات نرخ ارز واقعی دوجانبه به انتخاب سری‌های قیمت نسبی و انحراف از قانون قیمت واحد برای کالاهای تجاری بستگی دارد.",
+      "در رابطه با انتشار اخبار کلان اقتصادی، Andersen و همکاران (۱۹۹۷) نشان دادند که نرخ ارز دلار به شکل سیستماتیک به غافلگیری‌های فعالیت‌های اقتصادی واقعی مانند گزارش‌های اشتغال بخش غیرکشاورزی (Non-Farm Payrolls) واکنش نشان می‌دهد، در حالی که نرخ ارز عموماً به داده‌های تورم به تنهایی واکنش سیستماتیک نشان نمی‌دهد. برعکس، نرخ‌های بهره درآمد ثابت هم به داده‌های فعالیت اقتصادی و هم به داده‌های تورم پاسخ می‌دهند، که نشان می‌دهد بازارهای اوراق قرضه و ارز سیگنال‌های تورمی را به متفاوتی پردازش می‌کنند.",
+      "مدل‌های تعادل عمومی مدرن، معماهای سنتی نرخ ارز را با وارد کردن اصطکاک بازار مالی حل می‌کنند. تحقیقات نشان می‌دهد که شوک‌های مالی رفتار پایدار شبه-مارتینگلی در نرخ ارز ایجاد می‌کنند و در عین حال هم‌حرکتی کلان را حفظ می‌نمایند. علاوه بر این، انحرافات سیستماتیک از برابری پوشش‌داده‌شده نرخ بهره (CIP) به دلیل محدودیت‌های ترازنامه‌ای بانک‌های تجاری در پایان فصل رخ می‌دهد.",
+      "جهانی‌شدن مالی آسیب‌پذیری شرایط پولی داخلی را در برابر شوک‌های برون‌مرزی خارجی افزایش می‌دهد، حتی اگر بانک‌های مرکزی با نرخ ارز شناور، کنترل مستقل نرخ بهره سیاستی کوتاه‌مدت را حفظ کنند."
+     ]
+    },
+    {
+     "h": "کاربرد عملی: ساخت ماتریس اسپرد بازده واقعی",
+     "t": [
+      "برای اجرای تجزیه نرخ واقعی در تحلیل حرفه‌ای ارز، معامله‌گران باید چارچوبی ساختاریافته ایجاد کنند که دیفرانسیل نرخ واقعی خالص را محاسبه کند، به جای اینکه بر دیفرانسیل‌های استاندارد نرخ بهره اسمی تکیه کنند.",
+      "سررسیدهای همسان را برای هر دو صادرکننده بدهی حاکمیتی، مانند بازده اوراق قرضه ۱۰ ساله دولتی انتخاب کنید تا مقایسه‌پذیری دوران (Duration) حفظ شود.",
+      "انتظارات تورمی ضمنی بازار یا پیش‌بینی‌های اجماع برای شاخص قیمت مصرف‌کننده هسته (Core CPI) را برای هر دو حوزه ارزی به دست آورید.",
+      "معادله فیشر را با کسر تورم مورد انتظار از بازده اسمی اوراق قرضه اعمال کنید تا نرخ بهره واقعی خالص برای هر کشور تعیین شود.",
+      "نرخ واقعی خارجی را از نرخ واقعی داخلی کسر کنید تا دیفرانسیل بازده واقعی خالص تعیین شود.",
+      "اسپرد واقعی محاسبه‌شده را برای هزینه‌های بیسیس کراس-کارنسی (Cross-Currency Basis) و آنومالی‌های احتمالی برابری پوشش‌داده‌شده نرخ بهره در پایان فصل تعدیل کنید."
+     ]
+    },
+    {
+     "h": "نمونه عملی: تجزیه اسپرد بازده و تعیین حجم پوزیشن",
+     "t": [
+      "سناریوی تحلیلی را در نظر بگیرید که در آن یک معامله‌گر بازده واقعی ایالات متحده را با استفاده از بازده ۵.۰۱ درصدی اوراق ۱۰ ساله خزانه‌داری ایالات متحده و نرخ تورم مورد انتظار ۳.۷ درصدی ایالات متحده ارزیابی می‌کند. اعمال معادله فیشر، نرخ بهره واقعی ایالات متحده را به دست می‌دهد.",
+      "سپس فرض کنید یک اقتصاد خارجی فرضی دارای بازده اسمی ۱۰ ساله دولتی 1.10% و نرخ تورم مورد انتظار 3.20% است. کسر تورم مورد انتظار از بازده اسمی، نرخ بهره واقعی خارجی را نتیجه می‌دهد.",
+      "دیفرانسیل بازده واقعی بین ایالات متحده و اقتصاد خارجی با کسر نرخ واقعی خارجی از نرخ واقعی ایالات متحده محاسبه می‌شود.",
+      "برای محاسبه ریسک پوزیشن در یک معامله بر اساس این اسپرد واقعی، حجم حساب فرضی 50,000 USD را با حداکثر تخصیص ریسک 1% در هر پوزیشن در نظر بگیرید. حد مجاز ریسک پولی کلی در ادامه محاسبه می‌شود."
+     ]
+    },
+    {
+     "h": "دام‌های معاملاتی: تله‌های اسمی، محدودیت‌های نقدشوندگی و انحرافات رگولاتوری",
+     "t": [
+      "اتکای صرف به دیفرانسیل‌های نرخ بهره اسمی یک تله اسمی (Nominal Trap) ایجاد می‌کند. ارزی با نرخ اسمی بالا در صورتی که تورم داخلی از درآمد بهره اسمی فراتر رود، می‌تواند کاهش ارزش واقعی (Real Depreciation) را تجربه کند.",
+      "معاملات در میان هفته‌های معاملاتی کوتاه شده به دلیل تعطیلات انجام می‌شود.",
+      "مقررات بانکی پایان فصل که ترازنامه بانک‌های تجاری را تحت تاثیر قرار می‌دهند، باعث انحرافات سیستماتیک از برابری پوشش‌داده‌شده نرخ بهره برای قراردادهای آتی (Forward) می‌شوند.",
+      "اقدامات غیرمتعارف سیاست پولی و خرید دارایی‌ها می‌توانند بازارهای اوراق قرضه را قطعه‌قطعه کرده و نرخ‌های سیاستی کوتاه‌مدت بانک مرکزی را از بازدهی‌های واقعی بلندمدت جدا سازند."
+     ]
+    }
+   ],
+   "checklist": [
+    "بازده اوراق قرضه اسمی حاکمیتی را با کسر نرخ‌های تورم نقطه به نقطه به بازده واقعی تجزیه کنید.",
+    "تغییرات قیمت نسبی و گزارش‌های فعالیت اقتصادی را همراه با انتشار تورم headline ارزیابی کنید.",
+    "تاریخ‌های تقویم مالی پایان فصل را برای شکست‌های احتمالی برابری پوشش‌داده‌شده نرخ بهره زیر نظر بگیرید.",
+    "پارامترهای ریسک مطلق را نسبت به موجودی حساب قبل از باز کردن پوزیشن‌های کلان ارزی محاسبه کنید."
+   ],
+   "mistakes": [
+    "اشتباه گرفتن نرخ‌های بهره اسمی بالا با بازدهی‌های واقعی مثبت در طول دوره‌های تورم داخلی بالا.",
+    "نادیده گرفتن محدودیت‌های مقررات بانکی که باعث انحراف در برابری پوشش‌داده‌شده نرخ بهره در پایان فصل می‌شود.",
+    "فرض اینکه نرخ‌های ارز نقدی (Spot) به صورت متقارن به غافلگیری‌های تورمی و داده‌های رشد واقعی واکنش نشان می‌دهند."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate",
+     "نرخ بهره‌ای که یک سرمایه‌گذار یا وام‌دهنده پس از کسر تورم دریافت می‌کند، که تقریباً به عنوان نرخ بهره اسمی منهای نرخ تورم محاسبه می‌شود."
+    ],
+    [
+     "Exchange Rate",
+     "نرخی که با آن یک ارز ملی یا فرا-ملی می‌تواند با ارز دیگری مبادله شود."
+    ],
+    [
+     "Covered Interest Rate Parity Deviation",
+     "یک آنومالی در بازار مالی که در آن قیمت‌گذاری در قراردادهای آتی ارز از شرط برابری پوشش‌داده‌شده نرخ بهره انحراف پیدا می‌کند، که نشان‌دهنده اثر علی مقررات بانکی است."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی جیاوازییەکانی داھاتی ڕاستەقینە لە بازاڕەکانی دراوی ماکرۆدا",
+   "dek": "فێربە چۆن داھاتی داراییەکانی حکومەت لە ناودێرەوە بۆ ڕێژەی ڕاستەقینە و هەڵئاوسانی هاوسەنگ جیابکەیتەوە بۆ هەڵسەنگاندنی هەستیاریی نرخەکانی ئاڵوگۆڕ لە کاتی گۆڕانکارییە گەورەکانی سیاسەتی بانکی ناوەندیدا.",
+   "sections": [
+    {
+     "h": "سیاقی ماکرۆ: داھاتەکانی داھاتی جێگیر و دینامیکی هەڵئاوسانی جیهانی",
+     "t": [
+      "داھاتی پێوەر لە سندۆقی 10 ساڵەی گەنجینەی United States لە 21ی کانوونی یەکەمی 2026 لەسەر 5.01% داخرا، لە کاتێکدا داھاتی سندۆقی کورتخایەنی 2 ساڵەی گەنجینە لە 4.848% مامەڵەی پێوەکرا و داھاتی سندۆقی 30 ساڵە گەیشتە 5.409%. لە هەمان کاتدا، ئیندێکسی دۆلاری ئەمریکی داخرانی ڕۆژانەی 106.16ی تۆمارکرد، و نرخی ئاڵوگۆڕی EUR/USD لەسەر 1.0707 داخرا.",
+      "لە بازاڕەکانی پێشبینیکردنی سیاسەتی نەختینەییدا، داتای ئەگەری لە Kalshi ئاماژە بە ئەگەری 83.1%ی بازاڕ دەکات بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27ی کانوونی دووەمی 2027ی Federal Reserve، لەگەڵ ئەگەری 14.4% بۆ هێشتنەوەی ڕێژەکان وەک خۆی. وەبەرهێنەران بە وردی هەڵسەنگاندن بۆ بڵاوکراوە ماکرۆئابوورییەکانی داهاتوو دەکەن، لەوانە ئیندێکسی خەرجییەکانی بەکاربردنی کەسیی United States کە ئابووریناسان پێشبینی هەڵئاوسانی ساڵانەی 3.7% دەکەن. لە هەمان کاتدا، متمانەی بەکاربهێنەرانی ئەمریکا بۆ 92.2 لە مانگی کانوونی یەکەمدا دابەزی لە 102.4ی مانگی تشرینی دووەمدا.",
+      "داھاتی پێوەری سندۆقی 10 ساڵەی حکومی لە China دابەزی بۆ نزمترین ئاستی مێژوویی لە دەوروبەری 1.5%، بەهۆی پاشەکەوتی زۆری ماڵان و گەشەی ناودێری کەمبووەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی تیۆری: هاوسەنگی ڕێژەی سوودی ڕاستەقینە و شیکردنەوەی Fisher",
+     "t": [
+      "نرخی ئاڵوگۆڕ بریتییە لەو ڕێژەیەی کە دراوێک دەکرێت بە دراوێکی تر ئاڵوگۆڕ بكرێت. هاوکێشەی Fisher ئەوە جێگیر دەکات کە ڕێژەی سوودی ڕاستەقینە بە نزیکەیی یەکسانە بە ڕێژەی سوودی ناودێر منهای ڕێژەی هەڵئاوسانی پێشبینیکراو.",
+      "کاتێک بەشداربووانی بازاڕ تەنها سەرنج دەخەنە سەر ڕێژەکانی سوودی ناودێر، تووشی مەترسی تسعیرکردنی هەڵەی توانای کڕینی ڕاستەقینە دەبنەوە. ئەگەر ئابوورییەک داھاتی ناودێری بەرزی سندۆقەکان لەگەڵ هەڵئاوسانی ناوخۆیی بەرزدا بهێڵێتەوە، داھاتی ڕاستەقینەی تۆڕی دەکرێت بە نزم یان نەرێنی بێنێتەوە.",
+      "توێژینەوەکانی سەر ڕێساکانی سیاسەتی نەختینەیی تیشک دەخەنە سەر ناپەیوەستیی دروستبوو بەهۆی پشتگوێخستنی ئابووریی ماکرۆی بنەڕەتی. هەڵسەنگاندنی ئەکادیمی نیشانی دەدات کە چوارچێوە نەختینەییەکان کە سەرکەوتوو نین لە جێبەجێکردنی دیسپلینی سیاسەت، ناپەیوەستی لە نرخەکانی ئاڵوگۆڕ و چاوەڕوانییەکانی هەڵئاوسانی بێ لەنگەر دروست دەکەن."
+     ]
+    },
+    {
+     "h": "توێژینەوەی ئەزموونی: گۆڕانکارییەکانی نرخی ڕێژەیی و دینامیکی نرخی ئاڵوگۆڕ",
+     "t": [
+      "توێژینەوە ئەزموونییەکان نیشانی دەدەن کە گۆڕانکارییەکانی نرخی ئاڵوگۆڕی ڕاستەقینەی دوولایەنە بەستراوەتەوە بە هەڵبژاردنی زنجیرەی نرخە ڕێژەیییەکان و لادان لە یاسای یەک نرخ بۆ کەلوپەلە مامەڵەپێکراوەکان.",
+      "سەبارەت بە هەواڵە ماکرۆئابوورییەکان، Andersen et al. (1997) نیشانیاندا کە نرخەکانی ئاڵوگۆڕی دۆلار بە شێوەیەکی سیستماتیک وەڵامی سوپرایزەکانی چالاکی ئابووری ڕاستەقینە دەدەنەوە، وەک ڕاپۆرتەکانی مووچەی کەرتی غیرە-کشتوکاڵی، لە کاتێکدا نرخەکانی ئاڵوگۆڕ بەگشتی بە تەنها وەڵامی بڵاوکراوەکانی هەڵئاوسان نادەنەوە. بە پێچەوانەوە، ڕێژەکانی سوودی داھاتی جێگیر وەڵامی هەردوو داتای چالاکی ئابووری و هەڵئاوسان دەدەنەوە، ئەمەش نیشانی دەدات کە بازاڕەکانی سندۆق و دراو بە شێوەیەکی جیاواز ئاماژەکانی هەڵئاوسان ڕێکدەخەن.",
+      "مودێلە هاوچەرخەکانی هاوسەنگی گشتی کێشە نەریتییەکانی نرخی ئاڵوگۆڕ چارەسەر دەکەن بە تێکەڵکردنی لێکخشاندنی بازاڕی دارایی. توێژینەوەکان نیشانی دەدەن کە شۆکە داراییەکان ڕەفتاری بەردەوامی نزیک-مارتینگەیڵ لە نرخەکانی ئاڵوگۆڕدا دروست دەکەن لە کاتێکدا هاوڕێڕەویی ماکرۆ دەپارێزن. جگە لەوەش، لادانی سیستماتیک لە هاوسەنگی ڕێژەی سوودی داپۆشراو ڕوودەدات بەهۆی ئاستەنگەکانی هاوسەنگی دارایی بانکە بازرگانییەکان لە کۆتایی چوارەکەکاندا.",
+      "بەجیهانیبوونی دارایی بەربەستەکانی مەرجە نەختینەیییە ناوخۆییەکان بۆ شۆکە دەرەکییە دەربەستەکان زیاتر دەکات، تەنانەت کاتێک بانکە ناوەندییەکان بە نرخەکانی ئاڵوگۆڕی سۆگەندەیی کۆنتڕۆڵی سەربەخۆی ڕێژەی سیاسەتی کورتخایەن دەپارێزن."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی کرداری: دروستکردنی ماتریسی جیاوازی داھاتی ڕاستەقینە",
+     "t": [
+      "بۆ جێبەجێکردنی شیکردنەوەی ڕێژەی ڕاستەقینە لە شیکاری پیشەیی دراودا، پێویستە مامەڵەکاران چوارچێوەیەکی ڕێکخراو دابنێن کە جیاوازییەکانی ڕێژەی ڕاستەقینەی تۆڕ دەژمێرێت لەبری پشتبەستن بە جیاوازییەکانی ڕێژەی سوودی ناودێری ئاسایی.",
+      "ماوەی گەیشتن بە کۆتایی هاوتا هەڵبژێرە بۆ هەردوو دەرکەرانی قەرزی سەروەری، وەک داھاتی سندۆقی حکومی 10 ساڵە، بۆ پاراستنی بەراوردکاری ماوە.",
+      "چاوەڕوانییەکانی هەڵئاوسانی بازاڕ-بەستراو یان پێشبینییەکانی ئیندێکسی نرخی بەکاربەری بنەڕەتی بۆ هەردوو ناوچەی دراو دەستبکەوێت.",
+      "هاوکێشەی Fisher جێبەجێ بکە بە دەرکردنی هەڵئاوسانی پێشبینیکراو لە داھاتی ناودێری سندۆقەکان بۆ دیاریکردنی ڕێژەی سوودی ڕاستەقینەی تۆڕ بۆ هەر وڵاتێک.",
+      "ڕێژەی ڕاستەقینەی دەرەکی لە ڕێژەی ڕاستەقینەی ناوخۆیی دەربکە بۆ دیاریکردنی جیاوازی داھاتی ڕاستەقینەی تۆڕ.",
+      "جیاوازی ڕاستەقینەی هەژمارکراو ڕێکبکەرەوە بۆ تێچوونی بنەمای دراوە جیاوازەکان و ناڕێکییەکانی ئەگەری هاوسەنگی ڕێژەی سوودی داپۆشراوی کۆتایی چوارەک."
+     ]
+    },
+    {
+     "h": "نموونەی کرداری: شیکردنەوەی جیاوازی داھات و قەبارەبەندکردنی پۆزیشن",
+     "t": [
+      "سناریۆیەکی شیکاری لەبەرچاو بگرە کە تێیدا مامەڵەکارێک هەڵسەنگاندن بۆ داھاتی ڕاستەقینەی US دەکات بە بەکارهێنانی داھاتی 10 ساڵەی گەنجینەی US کە 5.01%ە و ڕێژەی هەڵئاوسانی پێشبینیکراوی US کە 3.7%ە. جێبەجێکردنی هاوکێشەی Fisher ڕێژەی سوودی ڕاستەقینەی US بەدەستەوە دەدات.",
+      "دوپات، فەرز بکە ئابوورییەکی دەرەکی گریمانەیی داھاتی حکومی 10 ساڵەی ناودێری 1.10%ە و ڕێژەی هەڵئاوسانی پێشبینیکراوی 3.20%ە. دەرکردنی هەڵئاوسانی پێشبینیکراو لە داھاتی ناودێر ڕێژەی سوودی ڕاستەقینەی دەرەکی بەدەستەوە دەدات.",
+      "جیاوازی داھاتی ڕاستەقینە لە نێوان United States و ئابووری دەرەکیدا دەژمێردرێت بە دەرکردنی ڕێژەی ڕاستەقینەی دەرەکی لە ڕێژەی ڕاستەقینەی US.",
+      "بۆ هەژمارکردنی مەترسی پۆزیشن لەسەر مامەڵەیەک کە بەپێی ئەم جیاوازییە ڕاستەقینەیە، فەرز بکە قەبارەی هەژمارێکی گریمانەیی 50,000 USD بێت لەگەڵ زۆرترین تەرخانکردنی مەترسی 1% بۆ هەر پۆزیشنێک. ڕێگەپێدانی کۆی مەترسی دارایی لە خوارەوە دەژمێردرێت."
+     ]
+    },
+    {
+     "h": "داوەکانی جێبەجێکردن: داوە ناودێرەکان، ئاستەنگەکانی نەقدینەیی، و لادانی ڕێکخراوەیی",
+     "t": [
+      "پشتبەستنی تەواو بە جیاوازییەکانی ڕێژەی سوودی ناودێر داوێکی ناودێر دروست دەکات. دراوێک بە ڕێژەی ناودێری بەرزەوە دەکرێت تووشی دابەزینی ڕاستەقینە بێت ئەگەر هەڵئاوسانی ناوخۆیی لە قازانجی سوودی ناودێر زیاتر بێت.",
+      "مامەڵەکردن لە ناوەڕاستی هەفتەکانی مامەڵەکردنی کورتکراوە بەهۆی پشووەکانەوە بەڕێوەدەچێت.",
+      "ڕێساکانی بانکی کۆتایی چوارەک کە کاریگەرییان لەسەر هاوسەنگی دارایی بانکە بازرگانییەکان هەیە، دەبنە هۆی لادانی سیستماتیک لە هاوسەنگی ڕێژەی سوودی داپۆشراو بۆ گرێبەستە ئایندەیییەکان.",
+      "ڕێکارەکانی سیاسەتی نەختینەیی نانەریتی و کڕینی داراییەکان دەتوانن بازاڕەکانی سندۆق کەرت بکەن، بەمەش ڕێژەکانی سیاسەتی بانکی ناوەندی کورتخایەن لە داھاتە ڕاستەقینەکانی درێژخایەن جیادەکەنەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "داھاتی ناودێری سندۆقە سەروەرییەکان بە دەرکردنی ڕێژەکانی هەڵئاوسانی هاوسەنگ شیکاربکەوە بۆ داھاتی ڕاستەقینە.",
+    "هەڵسەنگاندن بۆ گۆڕانکارییە ڕێژەیییەکانی نرخ و ڕاپۆرتەکانی چالاکی ئابووری لەگەڵ بڵاوکراوەکانی هەڵئاوسانی گشتیدا بکە.",
+    "چاوgroupڕێی بەروارەکانی ڕۆژژمێری دارایی کۆتایی چوارەک بکە بۆ داڕمانی ئەگەری لە هاوسەنگی ڕێژەی سوودی داپۆشراودا.",
+    "پارامەترەکانی مەترسی ڕەها بە بەراورد لەگەڵ هاوسەنگی هەژماردا بژمێرە بەرلە بەستنی پۆزیشنەکانی دراوی ماکرۆ."
+   ],
+   "mistakes": [
+    "تێکەڵکردنی ڕێژەکانی سوودی ناودێری بەرز لەگەڵ گەڕانەوە ڕاستەقینە ئەرێنییەکان لە کاتی سەردەمەکانی هەڵئاوسانی ناوخۆیی بەرزدا.",
+    "پشتگوێخستنی ئاستەنگەکانی ڕێسای بانکی کە دەبنە هۆی لادانی هاوسەنگی ڕێژەی سوودی داپۆشراوی کۆتایی چوارەک.",
+    "گریمانەکردنی ئەوەی نرخەکانی ئاڵوگۆڕی دەستبەجێ بە شێوەیەکی هاوژوانییانه وەڵامی سوپرایزەکانی هەڵئاوسان و داتاکانی گەشەی ڕاستەقینە دەدەنەوە."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate",
+     "ڕێژەی سوودێک کە وەبەرهێنەر یان قەرزدەر وەریگرتووە دوای ڕەچاوکردنی هەڵئاوسان، کە بە نزیکەیی وەک ڕێژەی سوودی ناودێر منهای ڕێژەی هەڵئاوسان دەژمێردرێت."
+    ],
+    [
+     "Exchange Rate",
+     "ڕێژەیەک کە تێیدا دراوێکی نیشتمانی یان سەروو-نیشتمانی دەکرێت بە دراوێکی تر ئاڵوگۆڕ بكرێت."
+    ],
+    [
+     "Covered Interest Rate Parity Deviation",
+     "ناڕێکییەکی بازاڕی دارایی کە تێیدا تسعیرکردن لە گرێبەستەکانی ئاڵوگۆڕی ئایندەدا لە مەرجی هاوسەنگی ڕێژەی سوودی داپۆشراو لادەدات، کە کاریگەریی هۆکاری ڕێساکانی بانکی نیشان دەدات."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-22T23:48:07+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-21",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.0707 on 2026-12-21; change over 1 day: 0.03%; change over 1 week: -0.44%; change over 1 month: -2.58%; change over 1 year: -9.16%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-22T23:48:07+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 5.01 on 2026-12-21; change over 1 day: 0.62%; change over 1 week: 3.11%; change over 1 month: -0.83%; change over 1 year: 21.72%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-22T23:48:08+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+   "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-22T08:42: 10-year yield remains above 5% as investors look ahead to a key inflation gauge. The article's own text: U.S. Treasury yields were little changed on Tuesday as investors looked ahead to a key inflation gauge amid a holiday-shortened trading week. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu The 10-year Treasury note yield rose less than 1 basis point to 5.011%. The 30-year Treasury bond yield was up less than 1 basis point at 5.409%. The 2-year Treasury note yield was down less than 1 basis point to 4.848%. One basis point is equal to 0.01%, and yields and prices move in opposite directions. Wednesday will bring November's personal consumption expenditures index, the Federal Reserve's preferred inflation gauge, which investors will watch closely for clues on the central bank's future monetary policy. Economists polled by Dow Jones are expecting headline PCE to show a flat month-over-month reading but a year-over-year gain of 3.7%. The Fed is widely expected to hike rates with traders pricing in an 85% chance of a quarter-percentage-point hike in January, bringing the Fed funds target range to 4.25% to 4.5%, according to the CME FedWatch Tool . Investors assessed the latest consumer confidence reading on Tuesday, which showed a weakening to 92.2 in December from 102.4 in November, according to The…",
+   "checked": {
+    "at": "2026-12-22T23:48:28+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-22",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 83.1, \"hold\": 14.4, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 60.4, \"hold\": 34.3, \"cut 25bp\": 3.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-22T23:48:28+00:00",
+    "status": 429
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
+   "url": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-22T02:48: China's record-low bond yields are stoking worries of a Japan-style stagnation. The article's own text: With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu China's relentless bond rally is flashing an ominous signal for the world's second-largest economy: the risk of a prolonged stagnation similar to the one that haunted Japan for decades. The yield on China's benchmark 10-year government bond has fallen to record lows of around 1.5%, with some market forecasts pointing to a further decline to 1.2% in 2027. Bond yields move inversely to prices. While policymakers elsewhere are grappling with stubborn inflation and economies staring at higher-for-longer interest rates, Beijing faces an almost opposite situation: households unwilling to spend, businesses reluctant to borrow and a protracted property slump that has eroded consumer confidence. \"Investors are increasingly pricing an extended period of subdued nominal growth, low inflation and accommodative monetary conditions,\" said Rushabh Amin, senior portfolio manager at Allspring Global Investments. China's bond market underscores a growing imbalance in its economy: while its export machine and…",
+   "checked": {
+    "at": "2026-12-22T23:48:28+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Real interest rate",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Real_interest_rate",
+   "date": "2026-11-29",
+   "excerpt": "The real interest rate is the rate of interest an investor, saver or lender receives after allowing for inflation. It can be described more formally by the Fisher equation, which states that the real interest rate is approximately the nominal interest rate minus the inflation rate.",
+   "checked": {
+    "at": "2026-12-22T23:48:29+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Exchange rate",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Exchange_rate",
+   "date": "2026-12-16",
+   "excerpt": "In finance, an exchange rate is the rate at which one currency will be exchanged for another currency. Currencies are most commonly national currencies, but may be sub-national as in the case of Hong Kong or supra-national as in the case of the euro.",
+   "checked": {
+    "at": "2026-12-22T23:48:29+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Exchange rate and inflation under weak monetary policy: Turkey verifies theory",
+   "url": "https://doi.org/10.1093/epolic/eiad020",
+   "publisher": "Economic Policy",
+   "authors": [
+    "Refet S. Gürkaynak",
+    "Burçin Kısacıkoğlu",
+    "Sang Seok Lee"
+   ],
+   "date": "2023",
+   "cited_by": 94,
+   "excerpt": "SUMMARY For the academic audience, this paper presents the outcome of a well-identified, large change in the monetary policy rule from the lens of a standard New Keynesian model and asks whether the model properly captures the effects. For policymakers, it presents a cautionary tale of the dismal effects of ignoring basic macroeconomics. In doing so, it also clarifies how neo-Fisherian disinflation may work or fail, in theory and in practice. The Turkish monetary policy experiment of the past decade, stemming from a belief of the government that higher interest rates cause higher inflation, provides an unfortunately clean exogenous variance in the policy rule. The mandate to keep rates low, and the frequent policymaker turnover orchestrated by the government to enforce this, led to the Taylor principle not being satisfied and eventually a negative coefficient on inflation in the policy rule. In such an environment, was the exchange rate still a random walk? Was inflation anchored? Does the “standard model” suffice to explain the broad contours of macroeconomic outcomes in an emerging economy with large identifying variance in the policy rule? There are no surprises for students of open-economy macroeconomics; the answers are no, no and yes.",
+   "checked": {
+    "at": "2026-12-22T23:48:30+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "U.S. real exchange rate fluctuations and relative price fluctuations",
+   "url": "https://doi.org/10.1016/j.jmoneco.2005.05.011",
+   "publisher": "Journal of Monetary Economics",
+   "authors": [
+    "Caroline M. Betts",
+    "Timothy Jerome Kehoe"
+   ],
+   "date": "2006",
+   "cited_by": 140,
+   "excerpt": "Traditional theory attributes fluctuations in real exchange rates to changes in the relative price of nontraded goods. This paper studies the relation between the United States’ bilateral real exchange rate and the associated bilateral relative price of nontraded goods for five of its most important trade relationships. We find that this relation depends crucially on the choice of price series used to measure relative prices and on the choice of trade partner. The relation is stronger when we measure relative prices using producer prices rather than consumer prices. The relation is stronger the more important is the trade relationship between the United States and a trade partner. Even in cases where there is a strong relation between the real exchange rate and the relative price of nontraded goods, however, a large fraction of real exchange rate fluctuations is due to deviations from the law of one price for traded goods.",
+   "checked": {
+    "at": "2026-12-22T23:48:29+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The Reaction of Exchange Rates and Interest Rates to News Releases",
+   "url": "https://doi.org/10.1002/(sici)1099-1158(199704)2:2<87::aid-ijfe39>3.0.co;2-8",
+   "publisher": "International Journal of Finance & Economics",
+   "authors": [
+    "Hali J. Edison"
+   ],
+   "date": "1997",
+   "cited_by": 70,
+   "excerpt": "This paper examines the response of exchange rates and interest rates—US and foreign—to economic news. The news is associated with the surprise component of the monthly release of six US macroeconomic variables. The results suggest that dollar exchange rates systematically react to news about real economic activity—a surprise of 100 000 on non-farm payroll employment leads to a 0.2% appreciation of the exchange rate. In general, exchange rates do not react systematically to news on inflation. In contrast, US interest rates respond to both types of news, although the response continues to be extremely small, of the order of 1 to 2 basis points. Finally, Japanese interest rates systematically react, but to a very minor extent, to news about US real economic activity, while German rates, in general, do not. © 1997 John Wiley & Sons, Ltd.",
+   "checked": {
+    "at": "2026-12-22T23:48:29+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Deviations from Covered Interest Rate Parity",
+   "url": "https://doi.org/10.1111/jofi.12620",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Wenxin Du",
+    "ALEXANDER TEPPER",
+    "Adrien Verdelhan"
+   ],
+   "date": "2018",
+   "cited_by": 872,
+   "excerpt": "We find that deviations from the covered interest rate parity (CIP) condition imply large, persistent, and systematic arbitrage opportunities in one of the largest asset markets in the world. Contrary to the common view, these deviations for major currencies are not explained away by credit risk or transaction costs. They are particularly strong for forward contracts that appear on banks' balance sheets at the end of the quarter, pointing to a causal effect of banking regulation on asset prices. The CIP deviations also appear significantly correlated with other fixed income spreads and with nominal interest rates.",
+   "checked": {
+    "at": "2026-12-22T23:48:29+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Exchange Rate Disconnect in General Equilibrium",
+   "url": "https://doi.org/10.1086/714447",
+   "publisher": "Journal of Political Economy",
+   "authors": [
+    "Oleg Itskhoki",
+    "Dmitry Mukhin"
+   ],
+   "date": "2021",
+   "cited_by": 399,
+   "excerpt": "We propose a dynamic general equilibrium model of exchange rate determination that accounts for all major exchange rate puzzles, including Meese-Rogoff, Backus-Smith, purchasing power parity, and uncovered interest rate parity puzzles. We build on a standard international real business cycle model with home bias in consumption, augmented with shocks in the financial market that result in a volatile near-martingale behavior of exchange rates and ensure their empirically relevant comovement with macroeconomic variables, both nominal and real. Combining financial shocks with conventional productivity and monetary shocks allows the model to reproduce the exchange rate disconnect properties without compromising the fit of the business cycle moments.",
+   "checked": {
+    "at": "2026-12-22T23:48:29+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Financial Globalization and Monetary Policy",
+   "url": "https://doi.org/10.17016/ifdp.2010.1002",
+   "publisher": "International Finance Discussion Paper",
+   "authors": [
+    "Steven B. Kamin"
+   ],
+   "date": "2010",
+   "cited_by": 35,
+   "excerpt": "This paper reviews the available evidence and previous research on potential effects of financial globalization, that is, the international integration of financial markets. In particular, we address the questions: Has financial globalization materially increased the influence of external developments on domestic monetary conditions? And, has it reduced the influence of central banks over financial and economic conditions in their own country? We find that central banks with floating currencies retain the ability to independently determine short-term interest rates and thus influence broader financial conditions and macroeconomic performance in their economies. However, domestic financial conditions appear to have become more vulnerable to a wide range of external shocks, complicating the task of making appropriate monetary policy decisions. Moreover, the financial crisis has highlighted the importance of cross-border channels for the transmission of liquidity and credit shocks. With financial transactions increasingly being undertaken in vehicle currencies such as dollars and euros, the liquidity provision and the lender-of-last resort functions of many central banks are being challenged. Accordingly, international arrangements for liquidity provision may become increasingly important in the future.",
+   "checked": {
+    "at": "2026-12-22T23:48:30+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "An Analysis of the Literature on International Unconventional Monetary Policy",
+   "url": "https://doi.org/10.1257/jel.20201493",
+   "publisher": "Journal of Economic Literature",
+   "authors": [
+    "Saroj Bhattarai",
+    "Christopher J. Neely"
+   ],
+   "date": "2022",
+   "cited_by": 125,
+   "excerpt": "This paper evaluates the literature on international unconventional monetary policies (UMPs). Introducing market segmentation, limits-to-arbitrage, and time-consistent policy in standard models permits a theoretical role for UMP. Empirical studies provide compelling evidence that UMPs influenced international asset prices and tail risk in the desired manner. Calibrated modeling and vector autoregressive (VAR) exercises imply that these policies also improved macroeconomic outcomes. We assess the recent debate on the empirical evidence and discuss central bank assessments of UMP. Despite qualified successes, we recommend that UMP be reserved for crises and/or when the zero bound constrains conventional monetary policy. (JEL E31, E43, E44, E52, E58, G12, G21)",
+   "checked": {
+    "at": "2026-12-22T23:48:29+00:00",
+    "status": 302
+   },
+   "n": 15
+  }
+ ],
+ "words": 905,
+ "read_min": 4,
+ "check": {
+  "supported": 25,
+  "partial": 10,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.6-flash": 7
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites"
+}

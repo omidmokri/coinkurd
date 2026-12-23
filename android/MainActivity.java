@@ -2,7 +2,13 @@
 package net.entekhab.app;
 
 import android.annotation.SuppressLint;
+import android.Manifest;
 import android.app.Activity;
+import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothManager;
+import android.content.pm.PackageManager;
+import android.location.LocationManager;
+import android.provider.Settings;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.res.ColorStateList;
@@ -31,6 +37,8 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
+import android.webkit.WebMessage;
+import android.webkit.WebMessagePort;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Button;
@@ -45,6 +53,10 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.OutputStream;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 import java.nio.charset.Charset;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -60,12 +72,16 @@ import java.util.Locale;
  *    access, no geolocation, camera or microphone, no mixed content, no cleartext traffic.
  *  - TLS errors are never bypassed (onReceivedSslError is not overridden → the load is cancelled).
  *  - Remote debugging is off; third-party cookies are off; Safe Browsing is on (manifest).
+ *  - The nearby (Bluetooth) chat talks to the page through one message port given only to https://entekhab.net
+ *    (postWebMessage with that target origin); the port carries chat events and on/off requests, nothing else.
  */
-public class MainActivity extends Activity {
+public class MainActivity extends Activity implements MeshService.Listener {
 
     private static final String HOME = "https://entekhab.net/";
     private static final int REQ_FILE = 41;
     private static final int REQ_SAVE = 42;
+    private static final int REQ_BT = 43;
+    private static final int REQ_BT_ON = 44;
     private static final int BG = 0xFF0A0A0A;
     private static final int ACCENT = 0xFFF7931A;
     private static final int MUTED = 0xFF9A948C;
@@ -97,6 +113,8 @@ public class MainActivity extends Activity {
     private String failedUrl;
     private String version = "1";
     private boolean revealed;
+    private WebMessagePort meshPort;
+    private boolean meshAsked;
 
     private final Runnable revealTask = new Runnable() {
         @Override public void run() { reveal(); }
@@ -139,6 +157,7 @@ public class MainActivity extends Activity {
             web.loadUrl(deep != null ? deep : HOME);
         }
         ui.postDelayed(revealTask, 8000);                 // never keep the splash forever
+        if (MeshService.wanted(this) && meshPerms()) MeshService.start(this);   // the user left the nearby chat on
     }
 
     @Override
@@ -174,6 +193,8 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (MeshService.listener == this) MeshService.listener = null;
+        if (meshPort != null) { try { meshPort.close(); } catch (Exception ignored) { } meshPort = null; }
         ui.removeCallbacksAndMessages(null);
         if (fileCb != null) { fileCb.onReceiveValue(null); fileCb = null; }
         destroyWebView();
@@ -194,6 +215,10 @@ public class MainActivity extends Activity {
                 fileCb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, data));
                 fileCb = null;
             }
+            return;
+        }
+        if (req == REQ_BT_ON) {
+            if (res == RESULT_OK) meshOn(); else toPage(meshState());
             return;
         }
         if (req == REQ_SAVE) {
@@ -371,6 +396,7 @@ public class MainActivity extends Activity {
             if ("https".equals(u.getScheme()) && inApp(u)) {
                 lastUrl = url;
                 v.evaluateJavascript(HOOK, null);
+                attachMesh(v);
                 // the phone guard speaks the language the reader chose on the site
                 v.evaluateJavascript("(function(){try{return localStorage.getItem('ek_ar')==='1'?'ar':(localStorage.getItem('ck_lang')||'')}catch(e){return ''}})()",
                         new ValueCallback<String>() {
@@ -742,6 +768,140 @@ public class MainActivity extends Activity {
     private int dp(int v) {
         return Math.round(v * getResources().getDisplayMetrics().density);
     }
+
+    // ───────────────────────────────────────────────────────────── nearby (Bluetooth) chat bridge
+
+    /** Give this page (only if it is https://entekhab.net) one message port for the nearby chat. */
+    private void attachMesh(WebView v) {
+        if (Build.VERSION.SDK_INT < 23) return;
+        try {
+            if (meshPort != null) { try { meshPort.close(); } catch (Exception ignored) { } }
+            WebMessagePort[] ch = v.createWebMessageChannel();
+            final WebMessagePort mine = ch[0];
+            meshPort = mine;
+            mine.setWebMessageCallback(new WebMessagePort.WebMessageCallback() {
+                @Override public void onMessage(WebMessagePort port, WebMessage m) {
+                    if (port == meshPort && m != null) fromPage(m.getData());
+                }
+            });
+            v.postWebMessage(new WebMessage("ekmesh1", new WebMessagePort[] { ch[1] }), Uri.parse("https://entekhab.net"));
+            MeshService.listener = this;
+            toPage(meshState());
+        } catch (Exception ignored) { }
+    }
+
+    private void fromPage(String data) {
+        if (data == null || data.length() > 200000) return;
+        try {
+            JSONObject o = new JSONObject(data);
+            String t = o.optString("t");
+            MeshService s = MeshService.live;
+            switch (t) {
+                case "on": meshAsked = true; meshOn(); break;
+                case "off": MeshService.stop(this); ui.postDelayed(new Runnable() { @Override public void run() { toPage(meshState()); } }, 400); break;
+                case "st": toPage(meshState()); break;
+                case "pub": if (s != null) s.publish(o.optString("d")); break;
+                case "kept":
+                    if (s != null) for (String e : s.kept()) toPage("{\"t\":\"ev\",\"d\":" + JSONObject.quote(e) + "}");
+                    break;
+                case "me": {
+                    JSONArray a = o.optJSONArray("p");
+                    Set<String> p = new HashSet<>();
+                    for (int i = 0; a != null && i < a.length() && i < 64; i++) { String k = a.optString(i); if (k.matches("[0-9a-f]{64}")) p.add(k); }
+                    if (s != null) s.setMine(p);
+                    break;
+                }
+                case "settings":
+                    try { startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); } catch (Exception ignored) { }
+                    break;
+                default:
+                    if (t.startsWith("u") && s != null) { String r = s.updFromPage(o); if (r != null) toPage(r); }
+            }
+        } catch (Exception ignored) { }
+    }
+
+    private void toPage(final String json) {
+        if (Looper.myLooper() != Looper.getMainLooper()) { ui.post(new Runnable() { @Override public void run() { toPage(json); } }); return; }
+        if (meshPort == null || Build.VERSION.SDK_INT < 23) return;
+        try { meshPort.postMessage(new WebMessage(json)); } catch (Exception ignored) { }
+    }
+
+    @Override public void onMeshEvent(String json) { toPage("{\"t\":\"ev\",\"d\":" + JSONObject.quote(json) + "}"); }
+
+    @Override public void onMeshState() { toPage(meshState()); }
+
+    private String[] meshNeeds() {
+        List<String> p = new ArrayList<>();
+        if (Build.VERSION.SDK_INT >= 31) {
+            p.add("android.permission.BLUETOOTH_SCAN"); p.add("android.permission.BLUETOOTH_CONNECT"); p.add("android.permission.BLUETOOTH_ADVERTISE");
+        } else if (Build.VERSION.SDK_INT >= 23) {
+            p.add(Manifest.permission.ACCESS_FINE_LOCATION);
+        }
+        return p.toArray(new String[0]);
+    }
+
+    private boolean meshPerms() {
+        if (Build.VERSION.SDK_INT < 23) return true;
+        for (String p : meshNeeds()) if (checkSelfPermission(p) != PackageManager.PERMISSION_GRANTED) return false;
+        return true;
+    }
+
+    private BluetoothAdapter adapter() {
+        try { BluetoothManager bm = (BluetoothManager) getSystemService(BLUETOOTH_SERVICE); return bm == null ? null : bm.getAdapter(); }
+        catch (Exception e) { return null; }
+    }
+
+    /** Android 6 to 11 only show nearby Bluetooth devices while the phone's location is on. */
+    private boolean locOk() {
+        if (Build.VERSION.SDK_INT < 23 || Build.VERSION.SDK_INT >= 31) return true;
+        try {
+            LocationManager lm = (LocationManager) getSystemService(LOCATION_SERVICE);
+            return lm != null && (lm.isProviderEnabled(LocationManager.GPS_PROVIDER) || lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER));
+        } catch (Exception e) { return true; }
+    }
+
+    private void meshOn() {
+        if (!meshPerms()) {
+            List<String> ask = new ArrayList<>();
+            for (String p : meshNeeds()) ask.add(p);
+            if (Build.VERSION.SDK_INT >= 33) ask.add("android.permission.POST_NOTIFICATIONS");
+            requestPermissions(ask.toArray(new String[0]), REQ_BT);
+            return;
+        }
+        BluetoothAdapter a = adapter();
+        if (a == null) { toPage(meshState()); return; }
+        if (!a.isEnabled()) {
+            try { startActivityForResult(new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE), REQ_BT_ON); return; }
+            catch (Exception ignored) { }
+        }
+        MeshService.start(this);
+        ui.postDelayed(new Runnable() { @Override public void run() { toPage(meshState()); } }, 600);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
+        if (req != REQ_BT) { super.onRequestPermissionsResult(req, perms, res); return; }
+        if (meshPerms()) meshOn(); else toPage(meshState());
+    }
+
+    private String meshState() {
+        MeshService s = MeshService.live;
+        BluetoothAdapter a = adapter();
+        boolean denied = meshAsked && !meshPerms();
+        return "{\"t\":\"st\",\"v\":1,\"api\":" + Build.VERSION.SDK_INT
+                + ",\"want\":" + MeshService.wanted(this)
+                + ",\"run\":" + (s != null && s.on())
+                + ",\"n\":" + (s == null ? 0 : s.neighbours())
+                + ",\"perm\":" + meshPerms()
+                + ",\"denied\":" + denied
+                + ",\"hw\":" + (a != null)
+                + ",\"bt\":" + (a != null && a.isEnabled())
+                + ",\"loc\":" + locOk()
+                + ",\"p\":" + JSONObject.quote(s == null ? "" : s.problem)
+                + (s == null ? "" : "," + s.upd.stateJson())
+                + "}";
+    }
+
 
     private void toast(String s) {
         Toast.makeText(this, s, Toast.LENGTH_SHORT).show();

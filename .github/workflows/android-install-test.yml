@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [24, 33]
+        api: [24, 33, 34]
     steps:
       - uses: actions/checkout@v4
       - name: Enable KVM

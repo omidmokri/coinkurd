@@ -340,6 +340,7 @@ body.ch-noscroll{overflow:hidden}
     font-size:1.15rem;font-weight:800;color:#1a1206;background:linear-gradient(160deg,var(--c-o2),var(--c-o));box-shadow:0 8px 20px -10px rgba(247,147,26,.8)}
   .ch-app[data-v=room] .ch-head::before{content:"#"}
   .ch-app[data-v=chan] .ch-head::before{content:"📍"}
+  .ch-app[data-v=near] .ch-head::before{content:"📶"}
   .ch-app[data-v=dm] .ch-head::before{content:"🔒"}
   .ch-app[data-v=grp] .ch-head::before{content:"👥"}
   .ch-app[data-v=feed] .ch-head::before{content:"📰"}
@@ -394,3 +395,15 @@ html.ch-live #ask-fab{opacity:0;pointer-events:none;transform:scale(.85)}
 .ch-mfile small{opacity:.7;flex:0 0 auto}
 .ch-media .ch-note{display:block;margin-top:4px;color:var(--c-mute);font-size:.82rem}
 .ch-media .ch-bad{color:#e74c3c;font-size:.88rem}
+
+/* the nearby (Bluetooth) channel - Omid Dabbaghchi Mokri */
+.ch-bt{font-size:.8rem;color:var(--c-mute);padding:1px 9px;border-radius:999px;border:1px solid var(--c-line);white-space:nowrap}
+.ch-bt.on{color:#93c5fd;border-color:rgba(147,197,253,.35);background:rgba(59,130,246,.08)}
+.ch-okn{color:#93c5fd}
+.ch-near{margin:14px auto 10px;max-width:520px;padding:16px 16px 14px;border:1px solid rgba(147,197,253,.28);border-radius:16px;
+  background:linear-gradient(180deg,rgba(59,130,246,.10),rgba(59,130,246,.03));display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:start}
+.ch-near-why{margin:0;color:var(--c-ink);font-size:.9rem;line-height:1.85}
+.ch-near-st{margin:0;color:#ffd79a;font-size:.86rem;font-weight:600}
+.ch-near-st.on{color:#93c5fd}
+.ch-near .ch-btn{justify-content:center;text-align:center;text-decoration:none}
+.ch-near a.ch-btn{color:var(--c-ink)}.ch-near a.ch-pri,.ch-near a.ch-pri:visited,.ch-near a.ch-pri:hover{color:#1a1206}

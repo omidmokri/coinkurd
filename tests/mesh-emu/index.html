@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Author: Omid Dabbaghchi Mokri. The Bluetooth test page, loaded inside the real Android app on two emulators.
+     It speaks to the app through the same bridge code as the chat (bridge.js is cut from assets/chat/chat.js by the
+     workflow), turns the nearby network on, sends its signed message, and reports what it hears to the runner. -->
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>mesh test</title></head>
+<body style="background:#111;color:#eee;font:16px sans-serif"><pre id="log"></pre>
+<script src="bridge.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), dev = q.get('dev'), other = dev === 'a' ? 'b' : 'a', log = document.getElementById('log');
+  function say(k, v) { log.textContent += k + ' ' + (v || '') + '\n'; fetch('/r?d=' + dev + '&k=' + k + '&v=' + encodeURIComponent(String(v || '').slice(0, 300))).catch(function () { }); }
+  var M = window.ekMesh, mine = null, dm = null, sent = false, seen = {};
+  say('load', /Entekhab(App|Win)\//.test(navigator.userAgent) ? 'app' : 'browser');
+  Promise.all([fetch('ev-' + dev + '.json').then(function (r) { return r.ok ? r.text() : null; }), dev === 'a' ? fetch('dm-a.json').then(function (r) { return r.text(); }) : null]).then(function (x) { mine = x[0]; dm = x[1]; });
+  M.on(function (o) {
+    if (o.t === 'port') { say('port', 'ok'); M.send({ t: 'on' }); M.send({ t: 'kept' }); return; }
+    if (o.t === 'st') {
+      say('st', JSON.stringify(o));
+      if (o.run && o.n > 0 && mine && !sent) { sent = true; M.send({ t: 'pub', d: mine }); if (dm) { M.send({ t: 'pub', d: dm }); } say('sent', JSON.parse(mine).id); }
+      if (o.uv) { say('uv', o.uv); }
+      return;
+    }
+    if (o.t === 'ev') {
+      var e = JSON.parse(o.d);
+      if (seen[e.id]) { return; } seen[e.id] = 1;
+      say('got', e.kind + ' ' + e.id + ' ' + (e.kind === 1059 ? '(sealed)' : e.content));
+    }
+  });
+  setInterval(function () { M.send({ t: 'st' }); M.send({ t: 'kept' }); }, 3000);   /* kept: what arrived before this page listened */
+})();
+</script></body></html>
