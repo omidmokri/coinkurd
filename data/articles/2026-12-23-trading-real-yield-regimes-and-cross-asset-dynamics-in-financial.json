@@ -1,0 +1,2268 @@
+{
+ "slug": "2026-12-23-trading-real-yield-regimes-and-cross-asset-dynamics-in-financial",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T18:38:56+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "GOLD",
+  "US10Y",
+  "OIL",
+  "BRENT",
+  "DXY",
+  "EURUSD"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-22",
+   "close": 3607.3,
+   "chg_1d": -0.79,
+   "chg_1w": -3.5,
+   "chg_1m": 2.61,
+   "chg_1y": -17.78,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.069,
+   "chg_1d": -0.16,
+   "chg_1w": -0.4,
+   "chg_1m": -2.28,
+   "chg_1y": -9.14,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.01,
+   "chg_1d": 0.62,
+   "chg_1w": 3.11,
+   "chg_1m": -0.83,
+   "chg_1y": 21.72,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-22",
+   "close": 84.34,
+   "chg_1d": 2.93,
+   "chg_1w": 10.86,
+   "chg_1m": 0.43,
+   "chg_1y": 48.85,
+   "source": "WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/"
+  },
+  {
+   "id": "BRENT",
+   "name": "Brent crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-22",
+   "close": 93.9,
+   "chg_1d": 3.63,
+   "chg_1w": 12.9,
+   "chg_1m": 1.44,
+   "chg_1y": 55.28,
+   "source": "Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [],
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     11,
+     12
+    ],
+    [
+     13
+    ],
+    []
+   ],
+   [
+    [],
+    [
+     11
+    ],
+    [
+     11
+    ],
+    []
+   ],
+   [
+    [],
+    [
+     6,
+     4
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    7
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [
+     {
+      "expr": "5.032 - 3.8",
+      "result": "1.232",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "50000 × 1 ÷ 100",
+      "result": "500",
+      "given": {
+       "hypothetical portfolio size (USD)": 50000.0,
+       "risk percentage (%)": 1.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "3607.3 × 2 ÷ 100",
+      "result": "72.146",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "3607.3 - 72.146",
+      "result": "3535.154",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "500 ÷ 72.146",
+      "result": "6.93",
+      "given": {
+       "risk allowance (USD)": 500.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Trading Real Yield Regimes and Cross Asset Dynamics in Financial Markets",
+   "dek": "Learn how real yield mechanics and energy price movements affect gold and currency valuations to improve multi asset position sizing.",
+   "sections": [
+    {
+     "h": "The Macro Setup: 5% Yields, 3.8% PCE Inflation, and Energy Shocks",
+     "t": [
+      "The United States 10-year Treasury note yield rose to 5.032%, maintaining its position above 5.02% as inflationary pressures resurfaced.",
+      "The Personal Consumption Expenditures price index, which serves as the Federal Reserve's preferred measure of inflation, increased by 3.8% on a year-over-year basis in November. Core inflation, which excludes volatile food and energy components, accelerated to 3.4% year-over-year, reaching its highest level in three years and exceeding consensus projections.",
+      "These elevated inflation metrics have strengthened market expectations for additional monetary tightening. Target rate probabilities indicated an 85.2% probability of a 25 basis point interest rate hike at the January 27, 2027 meeting, moving the target range above the current 4.0% to 4.25% band.",
+      "Brent crude oil rose to 93.9 USD per barrel, reflecting a 1-week gain of 12.9%, while WTI crude oil advanced to 84.34 USD per barrel."
+     ]
+    },
+    {
+     "h": "The Mechanism: Understanding Real Yields and Opportunity Cost in Commodities",
+     "t": [
+      "United States Treasury securities are debt obligations issued by the Department of the Treasury to fund public expenditure, managed by the Bureau of the Fiscal Service since 2012.",
+      "As defined by the Fisher equation in monetary economics, the real interest rate represents the financial return earned by an investor after adjusting for inflation. It is approximated by subtracting the expected or current rate of inflation from the nominal sovereign bond yield.",
+      "Physical commodities such as gold generate no coupon payments or dividend yields. When nominal bond yields outpace inflation, real yields expand, increasing the opportunity cost of holding non-yielding instruments relative to government debt.",
+      "Subtracting the 3.8% headline PCE inflation rate from the 5.032% 10-year Treasury yield produces an estimated real yield of 1.232%. When real yields remain positive and expanding, non-yielding assets encounter strong structural valuation pressure."
+     ]
+    },
+    {
+     "h": "What the Academic Research Says: Gibson's Paradox and Asset Correlation Regimes",
+     "t": [
+      "Academic research confirms that sovereign yield spreads reflect structural market risks. Duffie, Pedersen, and Singleton (2003) modeled sovereign bond dynamics and demonstrated how yield spreads incorporate compensation for credit restructuring, default risk, and secondary market illiquidity.",
+      "Empirical evidence demonstrates that external macro shocks alter sovereign yield curves unevenly across maturities. A study on bond market dynamics examining geopolitical shocks found that yield curve responses are asymmetrical, driving structural flattening at the long end of the curve."
+     ]
+    },
+    {
+     "h": "Framework: Calculating TIPS Real Yield Implied Prices for Gold and Currencies",
+     "t": [
+      "Traders evaluating gold, which traded at 3607.3 USD per ounce, and currency pairs such as EUR/USD, which recorded a close of 1.069, must structure their analysis around real yield divergence.",
+      "Monitoring the US Dollar index, which closed at 106.16, provides a secondary verification measure for international liquidity conditions alongside real rate movements.",
+      "First, measure the change in the benchmark 10-year nominal yield relative to published inflation gauges to confirm whether real yields are expanding. Second, evaluate central bank rate probability shifts to determine if interest rate differentials favor the domestic currency. Third, calculate stop-loss distances and position sizing using volatility metrics rather than static point balances."
+     ]
+    },
+    {
+     "h": "Worked Example: Risk Sizing Gold (GOLD) and EUR/USD Under a Hawkish Fed Regime",
+     "t": [
+      "Consider a hypothetical trading portfolio of 50,000 USD with a strict risk limit of 1.0% per transaction, equivalent to a maximum loss of 500 USD.",
+      "The stop-loss distance equals 72.146 USD per ounce.",
+      "Subtracting this distance from the entry price sets the stop-loss order at 3535.154 USD per ounce.",
+      "Dividing the 500 USD maximum risk allowance by the 72.146 USD stop distance yields a maximum position size of 6.93 ounces of gold."
+     ]
+    },
+    {
+     "h": "Common Pitfalls: Mistaking Nominal Yield Surges for Inflation Hedges",
+     "t": [
+      "A primary error in multi-asset trading is purchasing inflation-sensitive commodities solely due to rising headline consumer prices. If nominal sovereign yields increase faster than inflation rates, real yields broaden, creating a headwind for bullion despite elevated headline figures.",
+      "Energy supply shocks, such as Brent crude rising to 93.9 USD per barrel, can induce cost-push inflation while simultaneously suppressing consumer confidence, which weakened to 92.2 in December from 102.4 in November."
+     ]
+    }
+   ],
+   "checklist": [
+    "Subtract headline or core PCE inflation rates from nominal Treasury yields to determine the direction of real interest rates.",
+    "Verify central bank policy expectations through market-implied probabilities prior to establishing currency positions.",
+    "Calculate stop-loss levels based on fixed percentage thresholds from market entry prices to maintain risk controls.",
+    "Adjust lot sizes dynamically whenever energy market volatility expands across spot currency pairs."
+   ],
+   "mistakes": [
+    "Executing long commodity positions during inflation releases without verifying if real yields are expanding.",
+    "Interpreting nominal yield increases as economic growth signals without adjusting for baseline inflation metrics.",
+    "Maintaining static position sizes during macro shocks without adjusting for wider volatility-based stop distances."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate",
+     "The rate of interest received by an investor after adjusting for inflation, approximated by subtracting inflation from nominal yields."
+    ],
+    [
+     "Treasury Security",
+     "A debt instrument issued by the United States Department of the Treasury to finance public spending."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "معامله‌گری در رژیم‌های بازده حقیقی و دینامیک بین‌بازاری در بازارهای مالی",
+   "dek": "بیاموزید که چگونه مکانیسم بازده حقیقی و تحرکات قیمت انرژی بر ارزش‌گذاری طلا و ارزها تأثیر می‌گذارند تا حجم‌سپاری موقعیت‌ها در سبدهای چنددارایی بهبود یابد.",
+   "sections": [
+    {
+     "h": "وضعیت کلان: بازدهی ۵ درصدی، تورم ۳.۸ درصدی PCE و شوک‌های انرژی",
+     "t": [
+      "بازده اوراق ۱۰ ساله خزانه داری ایالات متحده به 5.032% رسید و با بازگشت فشارهای تورمی، موقعیت خود را بالای 5.02% حفظ کرد.",
+      "شاخص قیمت هزینه‌های مصرف شخصی (PCE)، که مقیاس تورمی محبوب فدرال رزرو است، در ماه نوامبر به صورت سالانه 3.8% افزایش یافت. تورم هسته (Core)، که بخش‌های نوسانی خوراکی و انرژی را حذف می‌کند، به 3.4% سالانه شتاب گرفت که بالاترین سطح آن در سه سال اخیر بوده و از پیش‌بینی‌های اجماع بازار فراتر رفته است.",
+      "این معیارهای تورمی بالا، انتظارات بازار را برای انقباض شدیدتر سیاست پولی تقویت کرده است. احتمالات نرخ هدف نشان‌دهنده احتمال 85.2% برای افزایش ۲۵ نقطه پایه‌ای نرخ بهره در جلسه ۲۷ ژانویه ۲۰۲۷ بود که محدوده هدف را به بالاتر از باند کنونی 4.0% تا 4.25% منتقل می‌کند.",
+      "نفت خام Brent به 93.9 USD به ازای هر بشکه رسید که نشان‌دهنده رشد ۱ هفته‌ای 12.9% است، در حالی که نفت خام WTI به 84.34 USD به ازای هر بشکه افزایش یافت."
+     ]
+    },
+    {
+     "h": "مکانیسم: درک بازده حقیقی و هزینه فرصت در کالاها (کمودیتی‌ها)",
+     "t": [
+      "اوراق بهادار خزانه داری ایالات متحده، تعهدات بدهی منتشرشده توسط وزارت خزانه داری برای تأمین مالی هزینه‌های عمومی هستند که از سال ۲۰۱۲ توسط اداره خدمات مالی اداره می‌شوند.",
+      "طبق معادله فیشر در اقتصاد پولی، نرخ بهره حقیقی نشان‌دهنده بازده مالی کسب‌شده توسط سرمایه‌گذار پس از کسر تورم است. این نرخ با کسر کردن نرخ تورم متوقع یا کنونی از بازده اسمی اوراق قرضه دولتی برآورد می‌شود.",
+      "کالاهای فیزیکی مانند طلا هیچ سود کوپن یا بازده سود سهامی ایجاد نمی‌کنند. هنگامی که بازده اسمی اوراق قرضه از تورم پیشی می‌گیرد، بازده حقیقی گسترش یافته و هزینه فرصت نگهداری ابزارهای بدون بازده را نسبت به بدهی‌های دولتی افزایش می‌دهد.",
+      "کسر کردن نرخ تورم شاخص PCE برابر 3.8% از بازده 5.032% اوراق ۱۰ ساله خزانه داری، بازده حقیقی برآوردی 1.232% را به دست می‌دهد. زمانی که بازدهی حقیقی مثبت و در حال گسترش باقی می‌ماند، دارایی‌های بدون بازده با فشار ساختاری شدیدی در ارزش‌گذاری مواجه می‌شوند."
+     ]
+    },
+    {
+     "h": "یافته‌های پژوهش‌های دانشگاهی: پارادوکس گیبسون و رژیم‌های همبستگی دارایی‌ها",
+     "t": [
+      "پژوهش‌های دانشگاهی تأیید می‌کنند که اسپرد بازده اوراق دولتی منعکس‌کننده ریسک‌های ساختاری بازار است. Duffie، Pedersen و Singleton (2003) دینامیک اوراق قرضه دولتی را مدلسازی کرده و نشان دادند که چگونه اسپرد بازده، جبران ریسک تجدید ساختار اعتباری، ریسک نکول و عدم نقدشوندگی بازار ثانویه را در بر می‌گیرد.",
+      "شواهد تجربی نشان می‌دهد که شوک‌های کلان خارجی، منحنی بازده اوراق دولتی را به صورت ناهمگون در سررسیدهای مختلف تغییر می‌دهند. مطالعه‌ای روی دینامیک بازار اوراق قرضه با بررسی شوک‌های ژئوپلیتیک نشان داد که پاسخ‌های منحنی بازده غیرمتقارن بوده و باعث تخت‌شدن (flattening) ساختاری در بخش بلندمدت منحنی می‌شود."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: محاسبه قیمت‌های ضمنی طلا و ارزها بر اساس بازده حقیقی TIPS",
+     "t": [
+      "معامله‌گرانی که طلا (معامله‌شده در 3607.3 USD به ازای هر اونس) و جفت‌ارزهایی مانند EUR/USD (با قیمت پایانی ثبت‌شده 1.069) را تحلیل می‌کنند، باید تحلیل خود را حول واگرایی بازده حقیقی ساختاردهی کنند.",
+      "پایش شاخص دلار آمریکا (US Dollar index) که در 106.16 بسته شد، همراه با تحرکات نرخ حقیقی، یک معیار تایید ثانویه برای شرایط نقدشوندگی بین‌المللی فراهم می‌کند.",
+      "نخست، تغییرات بازده اسمی ۱۰ ساله شاخص را نسبت به سنجه‌های تورمی منتشرشده اندازه‌گیری کنید تا گسترش بازده حقیقی تأیید شود. دوم، تغییرات احتمال نرخ سیاست‌گذاری بانک مرکزی را ارزیابی کنید تا مشخص شود آیا دیفرانسیل نرخ بهره به نفع ارز داخلی است یا خیر. سوم، فاصله حد زیان (stop-loss) و حجم‌سپاری موقعیت را به جای مانده‌حساب‌های نقطه‌ای ثابت، با استفاده از معیارهای نوسان‌پذیری محاسبه کنید."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: مدیریت ریسک طلا (GOLD) و EUR/USD در رژیم هاوکیش فدرال رزرو",
+     "t": [
+      "یک سبد معاملاتی فرضـی 50,000 USD با حد ریسک سخت‌گیرانه 1.0% در هر معامله را در نظر بگیرید که معادل حداکثر زیان 500 USD است.",
+      "فاصله حد زیان برابر با 72.146 USD به ازای هر اونس است.",
+      "کسر کردن این فاصله از قیمت ورود، سفارش حد زیان را در 3535.154 USD به ازای هر اونس قرار می‌دهد.",
+      "تقسیم حد مجاز ریسک 500 USD بر فاصله حد زیان 72.146 USD، حداکثر حجم موقعیت را 6.93 اونس طلا تعیین می‌کند."
+     ]
+    },
+    {
+     "h": "اشتباهات رایج: اشتباه گرفتن جهش بازده اسمی به عنوان پوشش تورمی",
+     "t": [
+      "یک خطای بنیادی در معاملات چنددارایی، خرید کالاهای حساس به تورم صرفاً به دلیل رشد شاخص‌های اصلی قیمت مصرف‌کننده است. اگر بازده اسمی اوراق دولتی سریع‌تر از نرخ تورم افزایش یابد، بازده حقیقی گسترش یافته و علیرغم آمار بالای تورم شاخص، یک فشار کاهشی (headwind) برای طلا ایجاد می‌کند.",
+      "شوک‌های عرضه انرژی، مانند رسیدن نفت خام Brent به 93.9 USD به ازای هر بشکه، می‌توانند باعث تورم فشار سمت هزینه شوند و هم‌زمان اعتماد مصرف‌کننده را تضعیف کنند؛ شاخصی که از 102.4 در نوامبر به 92.2 در دسامبر کاهش یافت."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخ تورم شاخص یا هسته PCE را از بازده اسمی اوراق خزانه داری کسر کنید تا جهت نرخ بهره حقیقی تعیین شود.",
+    "پیش از اتخاذ موقعیت‌های ارزی، انتظارات سیاست بانک مرکزی را از طریق احتمالات ضمنی بازار بررسی و تأیید کنید.",
+    "سطوح حد زیان را بر اساس آستانه‌های درصدی ثابت از قیمت ورود به بازار محاسبه کنید تا کنترل ریسک حفظ شود.",
+    "هر زمان که نوسانات بازار انرژی در جفت‌ارزهای نقدی گسترش یافت، حجم معاملات (lot sizes) را به صورت پویا تعدیل کنید."
+   ],
+   "mistakes": [
+    "اجرای موقعیت‌های خرید (long) در کالاها هنگام انتشار آمار تورم، بدون تأیید گسترش بازده حقیقی.",
+    "تفسیر افزایش بازده اسمی به عنوان سیگنال رشد اقتصادی، بدون تعدیل آن با معیارهای تورم پایه.",
+    "حفظ حجم ثابت موقعیت‌ها در زمان شوک‌های کلان، بدون تعدیل فاصله حد زیان بر اساس نوسانات گسترده‌تر."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate",
+     "نرخ بهره دریافتی توسط سرمایه‌گذار پس از تعدیل تورم، که با کسر تورم از بازده اسمی برآورد می‌شود."
+    ],
+    [
+     "Treasury Security",
+     "یک ابزار بدهی منتشرشده توسط وزارت خزانه داری ایالات متحده برای تأمین مالی هزینه‌های عمومی."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مامەڵەکردن بە ڕژێمەکانی داھاتی ڕاستەقینە و دینامیکیی نێوان داراییەکان لە بازاڕە داراییەکاندا",
+   "dek": "فێربە چۆن میکانیزمی داھاتی ڕاستەقینە و جووڵەی نرخەکانی ئانارژی کار دەکەنە سەر نرخاندنی زێڕ و دراوەکان بۆ باشترکردنی قەبارەی پۆزیشن لە گەلێک دارایی جیاوازدا.",
+   "sections": [
+    {
+     "h": "سازدانی ماکرۆ: داھاتی 5%، هەڵاوسانی PCEی 3.8%، و شوکەکانی ئانارژی",
+     "t": [
+      "داھاتی سندەقی 10 ساڵەی گەنجینەی ویلایەتە یەکگرتووەکان بەرزبووەوە بۆ 5.032%، و شوێنی خۆی لە سەرووی 5.02% هێشتەوە لەگەڵ سەر هەڵدانەوەی گوشارەکانی هەڵاوسان.",
+      "شاخصی نرخی خەرجییەکانی بەکاربردنی کەسی (PCE)، کە پێوەری پەسەندکراوی بەنکی ناوەندیی ئەمریکایە (Federal Reserve) بۆ هەڵاوسان، بە ڕێژەی 3.8% لەسەر بنەمای ساڵانە لە مانگی تشرینی دووەمدا زیادی کرد. هەڵاوسانی بنەڕەتی، کە بەشە توندەکانی خۆراک و ئانارژی دەردەکات، خێرا بوو بۆ 3.4%ی ساڵانە، کە گەیشتە بەرزترین ئاستی خۆی لە سێ ساڵدا و لە پێشبینییە گشتییەکان تێپەڕی.",
+      "ئەم پێوەرە بەرزانەی هەڵاوسان چاوەڕوانییەکانی بازاڕیان بۆ توندکردنەوەی زیاتری نەقدی بەهێزتر کردووە. ئەگەرەکانی ڕێژەی ئامانج ئاماژەیان بە ڕێژەی 85.2% دا بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27ی کانوونی دووەمی 2027، کە مەودای ئامانج لە سەرووی مەودای ئێستای 4.0% بۆ 4.25% دەجووڵێنێت.",
+      "نەوتی خاوی Brent بەرزبووەوە بۆ 93.9 USD بۆ هر بەرمیلێک، کە دەسکەوتی 1 هەفتەیی 12.9% دەنوێنێت، لە کاتێکدا نەوتی خاوی WTI پێشڕەویی کرد بۆ 84.34 USD بۆ هر بەرمیلێک."
+     ]
+    },
+    {
+     "h": "میکانیزمەکە: تێگەیشتن لە داھاتی ڕاستەقینە و تێچووی دەرفەت لە کالا بنەڕەتییەکاندا",
+     "t": [
+      "بەڵگەنامەکانی گەنجینەی ویلایەتە یەکگرتووەکان (Treasury securities) پابەندبوونی قەرزن کە لەلایەن وەزارەتی گەنجینەوە دەردەکرێن بۆ دابینکردنی بودجەی خەرجییە گشتییەکان، کە لە ساڵی 2012ەوە لەلایەن فەرمانگەی خزمەتگوزاریی داراییەوە بەڕێوە دەبرێن.",
+      "وەک چۆن لەلایەن هاوکێشەی Fisher لە ئابووریی نەقدیدا پێناسە کراوە، ڕێژەی سوودی ڕاستەقینە نوێنەرایەتیی گەڕانەوەی دارایی دەکات کە وەبەرهێنەرێک بەدەستی دەهێنێت دوای ڕێکخستن بۆ هەڵاوسان. بە دەرکردنی ڕێژەی چاوەڕوانکراو یاخود ئێستای هەڵاوسان لە داھاتی ناوی بڵندماوەی دەوڵەتی مەزەندە دەکرێت.",
+      "کالا فیزیکییەکان وەک زێڕ هیچ پارەدانێکی کۆپۆن یان داھاتی قازانجی پشک (dividend yields) بەرهەم ناهێنن. کاتێک داھاتی ناویی سندەقەکان لە هەڵاوسان خێراتر دەبێت، داھاتە ڕاستەقینەکان فراوان دەبن، کە تێچووی دەرفەتی ڕاگرتنی ئامرازە بێ-داھاتەکان بەرامبەر بە قەرزی دەوڵەتی بەرز دەکاتەوە.",
+      "دەرکردنی ڕێژەی هەڵاوسانی گشتیی PCEی 3.8% لە داھاتی سندەقی 10 ساڵەی گەنجینەی 5.032% داھاتێکی ڕاستەقینەی مەزەندەکراوی 1.232% بەرهەم دەهێنێت. کاتێک داھاتە ڕاستەقینەکان بە ئەرێنی و فراوانبوون دەمێننەوە، داراییە بێ-داھاتەکان رووبەڕووی گوشاری پێکهاتەیی بەهێزی نرخاندن دەبنەوە."
+     ]
+    },
+    {
+     "h": "توێژینەوە ئەکادیمییەکان چی دەڵێن: پارادۆکسی Gibson و ڕژێمەکانی هاوپێوەندیی داراییەکان",
+     "t": [
+      "توێژینەوە ئەکادیمییەکان پشتڕاستی دەکەنەوە کە جیاوازیی داھاتی دەوڵەتی رەنگدانەوەی مەترسییە پێکهاتەیییەکانی بازاڕە. Duffie, Pedersen, و Singleton (2003) مۆدێلی دینامیکیی سندەقی دەوڵەتییان دروست کرد و نیشانیان دا چۆن جیاوازیی داھاتەکان قەرەبووی ڕێکخستنەوەی قەرز، مەترسیی پەککەوتن، و کەمبەرهەمیی نەقدینەیی بازاڕی دووەمی تێدا دەگونجێندرێت.",
+      "بەڵگە ئەزموونییەکان نیشان دەدەن کە شوکە دەرەکییە ماکرۆکان کێنڤی داھاتی دەوڵەتی بە شێوەیەکی نایەکسان لە سەرانسەری ماوەکاندا دەگۆڕن. توێژینەوەیەک لەسەر دینامیکیی بازاڕی سندەقەکان لە پشکنینی شوکە جیۆپۆلیتیکییەکاندا دۆزییەوە کە وەڵامەکانی کێنڤی داھات ئاسیboundaryن، کە دەبێتە هۆی تەختبوونی پێکهاتەیی لە کۆتایی درێژخایەنی کێنڤەکەدا."
+     ]
+    },
+    {
+     "h": "چوارچێوە: هەژمارکردنی نرخە شاردراوەکانی زێڕ و دراوەکان لەسەر بنەمای داھاتی ڕاستەقینەی TIPS",
+     "t": [
+      "موعامەلەکارانێک کە هەڵسەنگاندن بۆ زێڕ دەکەن، کە بە 3607.3 USD بۆ هر ئۆنسێک مامەڵەی پێوەکراوە، و جووتە دراوەکانی وەک EUR/USD، کە داخرانی 1.069ی تۆمار کردووە، دەبێت شیکارییەکانیان لە دەوری جیاوازیی داھاتی ڕاستەقینە دابڕێژنه.",
+      "چاودێریکردنی شاخصی دۆلاری ئەمریکی، کە لە 106.16 داخرا، پێوەرێکی پشتڕاستکردنەوەی دووەمی دابین دەکات بۆ بارودۆخی نەقدینەی نێودەوڵەتی لەگەڵ جووڵەی ڕێژە ڕاستەقینەکاندا.",
+      "یەکەم، پێوانی گۆڕانکاری لە داھاتی ناویی بنەڕەتیی 10 ساڵە بە بەراورد بە پێوەرە بڵاوکراوەکانی هەڵاوسان بۆ پشتڕاستکردنەوەی ئەوەی ئایا داھاتە ڕاستەقینەکان فراوان دەبن یان نا. دووەم، هەڵسەنگاندن بۆ گۆڕانکارییەکانی ئەگەری ڕێژەی بنکی ناوەندی بکە بۆ دیاریکردنی ئەوەی ئایا جیاوازیی ڕێژەی سوود لە قازانجی دراوی ناوخۆییدایە یان نا. سێیەم، هەژمارکردنی مەودای stop-loss و قەبارەی پۆزیشن بکە بە بەکارهێنانی پێوەرەکانی توندی جووڵە (volatility) لەبری هاوسەنگیی خاڵی جێگیر."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسێسکراو: قەبارەدارکردنی مەترسیی زێڕ (GOLD) و EUR/USD لە ژێر ڕژێمی توندی Fedدا",
+     "t": [
+      "پۆرتفۆلیۆیەکی ڕاستەقینەی مامەڵەکردنی 50,000 USD لەبەرچاو بگرە بە سنووری مەترسیی توندی 1.0% بۆ هەر مامەڵەیەک، کە هاوتابێت بە زەرەری زۆرترین 500 USD.",
+      "مەودای stop-loss یەکسانە بە 72.146 USD بۆ هر ئۆنسێک.",
+      "دەرکردنی ئەم مەودایە لە نرخی چوونه‌ژووره‌وه‌ فەرمانی stop-loss لە 3535.154 USD بۆ هر ئۆنسێک دادەمەزرێنێت.",
+      "دابەشکردنی زۆرترین بڕی ڕێگەپێدراوی مەترسیی 500 USD بەسەر مەودای وەستانی 72.146 USD قەبارەی زۆرترین پۆزیشنی 6.93 ئۆنس زێڕ بەدەستەوە دەدات."
+     ]
+    },
+    {
+     "h": "کۆسپە باوەکان: تێکەڵکردنی بەرزبوونی داھاتی ناوی لەگەڵ پاراستن لە هەڵاوسان",
+     "t": [
+      "هەڵەی سەرەکی لە مامەڵەکردنی گەلێک دارایی جیاوازدا بریتییە لە کڕینی کالای هەستیار بەرامبەر هەڵاوسان تەنها بەهۆی بەرزبوونەوەی نرخەکانی بەکاربەری گشتی. ئەگەر داھاتی ناویی دەوڵەتی خێراتر لە ڕێژەی هەڵاوسان بەرز بێتەوە، داھاتە ڕاستەقینەکان فراوان دەبن، کە رێگری لە زێڕ دەکات سەرباری ژمارە بەرزەکانی هەڵاوسانی گشتی.",
+      "شوکەکانی دابینکردنی ئانارژی، وەک بەرزبوونەوەی نەوتی خاوی Brent بۆ 93.9 USD بۆ هر بەرمیلێک، دەتوانن ببنە هۆی هەڵاوسانی پاڵنراو بە تێچوو و لە هەمان کاتدا متمانەی بەکاربەر دابەزێنن، کە لە 102.4ی تشرینی دووەمەوە بۆ 92.2 لە کانونی دووەمدا دابەزی."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەکانی هەڵاوسانی گشتی یان بنەڕەتیی PCE لە داھاتی ناویی گەنجینە دەربکە بۆ دیاریکردنی ئاراستەی ڕێژەکانی سوودی ڕاستەقینە.",
+    "چاوەڕوانییەکانی سیاسەتی بنکی ناوەندی لە ڕێگەی ئەگەرهێنراوەکانی بازاڕەوە پشتڕاست بکەرەوە پێش دامەزراندنی پۆزیشنی دراوەکان.",
+    "ئاستەکانی stop-loss لەسەر بنەمای سنووری ڕێژەی سەدی جێگیر لە نرخەکانی چوونه‌ژووره‌وه‌ی بازاڕ هەژمار بکە بۆ پاراستنی کۆنترۆڵی مەترسی.",
+    "قەبارەکانی ڵۆت (lot sizes) بە شێوەیەکی دینامیکی ڕێکبخە کاتێک توندیی جووڵەی بازاڕی ئانارژی لە سەرانسەری جووتە دراوە دەستبەجێکاندا فراوان دەبێت."
+   ],
+   "mistakes": [
+    "ئەنجامدانی پۆزیشنی کڕین (long) لە کالا بنەڕەتییەکاندا لە کاتی بڵاوبوونەوەی هەڵاوساندا بێ پشتڕاستکردنەوەی ئەوەی ئایا داھاتە ڕاستەقینەکان فراوان دەبن یان نا.",
+    "لیکدانەوەی بەرزبوونەوەی داھاتی ناوی وەک ئاماژەی گەشەی ئابووری بێ ڕێکخستن بۆ پێوەرەکانی هەڵاوسانی بنەڕەتی.",
+    "پاراستنی قەبارەی پۆزیشنی جێگیر لە کاتی شوکە ماکرۆکاندا بێ ڕێکخستن بۆ مەودای فراوانتری stop-loss لەسەر بنەمای توندی جووڵە."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate",
+     "ڕێژەی سوودی وەرگیراو لەلایەن وەبەرهێنەرێکەوە دوای ڕێکخستن بۆ هەڵاوسان، کە بە دەرکردنی هەڵاوسان لە داھاتی ناوی مەزەندە دەکرێت."
+    ],
+    [
+     "Treasury Security",
+     "ئامرازێکی قەرزە کە لەلایەن وەزارەتی گەنجینەی ویلایەتە یەکگرتووەکانەوە دەردەکرێت بۆ دابینکردنی بودجەی خەرجییە گشتییەکان."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "Fed's preferred inflation gauge was 3.8% in November, higher than expected, adding to pressure on Fed",
+   "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-23",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-23T13:37: Fed's preferred inflation gauge was 3.8% in November, higher than expected, adding to pressure on Fed. The article's own text: Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Inflation remained elevated in November as core inflation hit a multiyear high, placing more pressure on the Federal Reserve to keep raising rates in the new year. The personal consumption expenditures price index , the Fed's preferred inflation gauge, showed a seasonally adjusted annual inflation rate of 3.8%, higher than the 3.7% that economists polled by Dow Jones had expected. October's inflation figure was revised higher to 3.9%. Excluding food and energy, the core PCE rose to a three-year high of 3.4%, the Commerce Department reported Wednesday. The Dow Jones consensus estimate for core inflation was also 3.3%. The core reading is viewed as a more dependable indicator of longer-term trends. U.S. equity futures took a hit after the release of the hotter-than-expected inflation data, while Treasury yields moved higher. The 10-year Treasury note yield rose above 5.02%. Concerns about sticky inflation have weighed on the market this month, with investors fearing that more interest rate hikes from the Fed would spur a slowdown in…",
+   "checked": {
+    "at": "2026-12-23T18:36:22+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Treasury yields are little changed ahead of PCE inflation data",
+   "url": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-23",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-23T10:06: Treasury yields are little changed ahead of PCE inflation data. The article's own text: Investors assessed the Federal Reserve's preferred inflation gauge that came in hotter than expected. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Treasury yields ticked higher Wednesday after the Federal Reserve's preferred inflation gauge came in hotter than expected, adding to the view that the central bank's next move is higher. The yield on the 10-year Treasury note — the benchmark for mortgages, auto loans and credit card debt — rose more than 2 basis points to 5.032%. The yield on the 2-year Treasury note, which typically reflects short-term Federal Reserve interest rate expectations, inched higher by 2 basis points to 4.863%. The longer-dated 30-year Treasury bond yield was up more than 2 basis points at 5.43%. One basis point is equal to 0.01%, and yields and prices move in opposite directions. November's personal consumption expenditures price index showed a 3.8% rise on a year over year basis, hotter than the Dow Jones consensus estimate of a 3.7% gain. Core inflation accelerated to a three-year high, the inflation measure showed. The measure, which strips out volatile food and energy prices, jumped 3.4% on a year over year basis, the biggest such increase since November 2023.…",
+   "checked": {
+    "at": "2026-12-23T18:36:22+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-23",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 85.2, \"hold\": 12.3, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 60.4, \"hold\": 34.3, \"cut 25bp\": 3.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-23T18:36:22+00:00",
+    "status": 429
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+   "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-22T08:42: 10-year yield remains above 5% as investors look ahead to a key inflation gauge. The article's own text: U.S. Treasury yields were little changed on Tuesday as investors looked ahead to a key inflation gauge amid a holiday-shortened trading week. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu The 10-year Treasury note yield rose less than 1 basis point to 5.011%. The 30-year Treasury bond yield was up less than 1 basis point at 5.409%. The 2-year Treasury note yield was down less than 1 basis point to 4.848%. One basis point is equal to 0.01%, and yields and prices move in opposite directions. Wednesday will bring November's personal consumption expenditures index, the Federal Reserve's preferred inflation gauge, which investors will watch closely for clues on the central bank's future monetary policy. Economists polled by Dow Jones are expecting headline PCE to show a flat month-over-month reading but a year-over-year gain of 3.7%. The Fed is widely expected to hike rates with traders pricing in an 85% chance of a quarter-percentage-point hike in January, bringing the Fed funds target range to 4.25% to 4.5%, according to the CME FedWatch Tool . Investors assessed the latest consumer confidence reading on Tuesday, which showed a weakening to 92.2 in December from 102.4 in November, according to The…",
+   "checked": {
+    "at": "2026-12-23T18:36:23+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "WTI crude oil — WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "WTI crude oil (USD/bbl), source WTI crude oil · Yahoo Finance: daily close 84.34 on 2026-12-22; change over 1 day: 2.93%; change over 1 week: 10.86%; change over 1 month: 0.43%; change over 1 year: 48.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T18:35:41+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "Brent crude oil — Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Brent crude oil (USD/bbl), source Brent crude oil · Yahoo Finance: daily close 93.9 on 2026-12-22; change over 1 day: 3.63%; change over 1 week: 12.9%; change over 1 month: 1.44%; change over 1 year: 55.28%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T18:35:41+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "United States Treasury security",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/United_States_Treasury_security",
+   "date": "2026-12-20",
+   "excerpt": "United States Treasury securities, also called Treasuries or Treasurys, are government debt instruments issued by the United States Department of the Treasury to finance government spending as a supplement to taxation. Since 2012, the U.S. government debt has been managed by the Bureau of the Fiscal Service, succeeding the Bureau of the Public Debt.",
+   "checked": {
+    "at": "2026-12-23T18:36:23+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Real interest rate",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Real_interest_rate",
+   "date": "2026-11-29",
+   "excerpt": "The real interest rate is the rate of interest an investor, saver or lender receives after allowing for inflation. It can be described more formally by the Fisher equation, which states that the real interest rate is approximately the nominal interest rate minus the inflation rate.",
+   "checked": {
+    "at": "2026-12-23T18:36:23+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Modeling Sovereign Yield Spreads: A Case Study of Russian Debt",
+   "url": "https://doi.org/10.1111/1540-6261.00520",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Darrell Duffie",
+    "Lasse Heje Pedersen",
+    "Kenneth J. Singleton"
+   ],
+   "date": "2003",
+   "cited_by": 465,
+   "excerpt": "We construct a model for pricing sovereign debt that accounts for the risks of both default and restructuring, and allows for compensation for illiquidity. Using a new and relatively efficient method, we estimate the model using Russian dollar‐denominated bonds. We consider the determinants of the Russian yield spread, the yield differential across different Russian bonds, and the implications for market integration, relative liquidity, relative expected recovery rates, and implied expectations of different default scenarios.",
+   "checked": {
+    "at": "2026-12-23T18:36:23+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Geopolitical Risks and Yield Dynamics in the Australian Sovereign Bond Market",
+   "url": "https://doi.org/10.3390/jrfm16030144",
+   "publisher": "Journal of risk and financial management",
+   "authors": [
+    "Milan Christian de Wet"
+   ],
+   "date": "2023",
+   "cited_by": 28,
+   "excerpt": "Geopolitical risks and shocks such as military conflicts, terrorist attacks, and war tensions are known to cause significant economic downturns. The main purpose of this paper is to determine the dynamics between Australian sovereign bond yields and geopolitical risk. This is achieved by employing a quantile regression analysis. The findings of this study indicate that the impact of geopolitical risk on Australian sovereign yield dynamics is asymmetrical. Furthermore, an increase in geopolitical risk only impacts short-term yields at extreme regimes. However, the impact is, by and large, insignificant. On the other hand, an increase in geopolitical risk does have a statistically significant positive impact on medium- and long-term yields across most quantiles. Lastly, an increase in geopolitical risk tends to result in a steeper yield curve at the belly of the curve but causes the yield curve to flatten at the long end. This study is the first study that holistically examines the dynamics between geopolitical risk and Australian sovereign bond yields. The study thereby contributes to the body of knowledge on Australian bond yields, specifically, and adds to the sparse body of knowledge on the dynamics between geopolitical risk and sovereign bond yields. The findings of this study have implications for monetary policy makers, given that shifts in sovereign bond yields could…",
+   "checked": {
+    "at": "2026-12-23T18:36:23+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3607.3 on 2026-12-22; change over 1 day: -0.79%; change over 1 week: -3.5%; change over 1 month: 2.61%; change over 1 year: -17.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T18:35:40+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.069 on 2026-12-22; change over 1 day: -0.16%; change over 1 week: -0.4%; change over 1 month: -2.28%; change over 1 year: -9.14%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T18:35:40+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T18:35:40+00:00",
+    "status": 200
+   },
+   "n": 13
+  }
+ ],
+ "words": 742,
+ "read_min": 4,
+ "check": {
+  "supported": 27,
+  "partial": 4,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 4
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "GOLD",
+    "name": "Gold (ounce)",
+    "unit": "USD/oz",
+    "source": "COMEX gold futures · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/GC%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      4047.6
+     ],
+     [
+      "2026-06-25",
+      4096.3
+     ],
+     [
+      "2026-06-28",
+      4038.9
+     ],
+     [
+      "2026-06-29",
+      4038.5
+     ],
+     [
+      "2026-06-30",
+      4082.4
+     ],
+     [
+      "2026-07-01",
+      4125.7
+     ],
+     [
+      "2026-07-05",
+      4167.5
+     ],
+     [
+      "2026-07-06",
+      4157.4
+     ],
+     [
+      "2026-07-07",
+      4082.4
+     ],
+     [
+      "2026-07-08",
+      4140.8
+     ],
+     [
+      "2026-07-09",
+      4113.7
+     ],
+     [
+      "2026-07-12",
+      4005.7
+     ],
+     [
+      "2026-07-13",
+      4069.7
+     ],
+     [
+      "2026-07-14",
+      4051.8
+     ],
+     [
+      "2026-07-15",
+      3992.1
+     ],
+     [
+      "2026-07-16",
+      4018.8
+     ],
+     [
+      "2026-07-19",
+      4015.9
+     ],
+     [
+      "2026-07-20",
+      4076.4
+     ],
+     [
+      "2026-07-21",
+      4151.9
+     ],
+     [
+      "2026-07-22",
+      4050.2
+     ],
+     [
+      "2026-07-23",
+      4070.8
+     ],
+     [
+      "2026-07-26",
+      4077.0
+     ],
+     [
+      "2026-07-27",
+      4038.7
+     ],
+     [
+      "2026-07-28",
+      4036.3
+     ],
+     [
+      "2026-07-29",
+      4100.1
+     ],
+     [
+      "2026-07-30",
+      4107.0
+     ],
+     [
+      "2026-08-02",
+      4090.5
+     ],
+     [
+      "2026-08-03",
+      4152.6
+     ],
+     [
+      "2026-08-04",
+      4305.2
+     ],
+     [
+      "2026-08-05",
+      4299.6
+     ],
+     [
+      "2026-08-06",
+      4399.7
+     ],
+     [
+      "2026-08-09",
+      4419.7
+     ],
+     [
+      "2026-08-10",
+      4441.1
+     ],
+     [
+      "2026-08-11",
+      4467.5
+     ],
+     [
+      "2026-08-12",
+      4420.4
+     ],
+     [
+      "2026-08-13",
+      4437.3
+     ],
+     [
+      "2026-08-16",
+      4473.7
+     ],
+     [
+      "2026-08-17",
+      4420.6
+     ],
+     [
+      "2026-08-18",
+      4545.3
+     ],
+     [
+      "2026-08-19",
+      4571.4
+     ],
+     [
+      "2026-08-20",
+      4680.6
+     ],
+     [
+      "2026-08-23",
+      4697.8
+     ],
+     [
+      "2026-08-24",
+      4694.5
+     ],
+     [
+      "2026-08-25",
+      4653.3
+     ],
+     [
+      "2026-08-26",
+      4664.0
+     ],
+     [
+      "2026-08-27",
+      4529.9
+     ],
+     [
+      "2026-08-30",
+      4481.5
+     ],
+     [
+      "2026-08-31",
+      4396.4
+     ],
+     [
+      "2026-09-01",
+      4414.6
+     ],
+     [
+      "2026-09-02",
+      4539.9
+     ],
+     [
+      "2026-09-03",
+      4476.6
+     ],
+     [
+      "2026-09-07",
+      4439.0
+     ],
+     [
+      "2026-09-08",
+      4460.7
+     ],
+     [
+      "2026-09-09",
+      4407.3
+     ],
+     [
+      "2026-09-10",
+      4408.9
+     ],
+     [
+      "2026-09-13",
+      4351.9
+     ],
+     [
+      "2026-09-14",
+      4332.8
+     ],
+     [
+      "2026-09-15",
+      4387.5
+     ],
+     [
+      "2026-09-16",
+      4399.7
+     ],
+     [
+      "2026-09-17",
+      4424.9
+     ],
+     [
+      "2026-09-20",
+      4383.9
+     ],
+     [
+      "2026-09-21",
+      4376.4
+     ],
+     [
+      "2026-09-22",
+      4318.4
+     ],
+     [
+      "2026-09-23",
+      4298.0
+     ],
+     [
+      "2026-09-24",
+      4321.2
+     ],
+     [
+      "2026-09-27",
+      4168.4
+     ],
+     [
+      "2026-09-28",
+      4179.7
+     ],
+     [
+      "2026-09-29",
+      4186.7
+     ],
+     [
+      "2026-09-30",
+      4202.3
+     ],
+     [
+      "2026-10-01",
+      4162.3
+     ],
+     [
+      "2026-10-04",
+      4156.8
+     ],
+     [
+      "2026-10-05",
+      4187.1
+     ],
+     [
+      "2026-10-06",
+      4140.7
+     ],
+     [
+      "2026-10-07",
+      4157.0
+     ],
+     [
+      "2026-10-08",
+      4216.3
+     ],
+     [
+      "2026-10-11",
+      4190.6
+     ],
+     [
+      "2026-10-12",
+      4177.3
+     ],
+     [
+      "2026-10-13",
+      4107.9
+     ],
+     [
+      "2026-10-14",
+      4170.1
+     ],
+     [
+      "2026-10-15",
+      4181.1
+     ],
+     [
+      "2026-10-18",
+      4160.1
+     ],
+     [
+      "2026-10-19",
+      4142.6
+     ],
+     [
+      "2026-10-20",
+      4150.0
+     ],
+     [
+      "2026-10-21",
+      4060.4
+     ],
+     [
+      "2026-10-22",
+      4007.9
+     ],
+     [
+      "2026-10-25",
+      4038.4
+     ],
+     [
+      "2026-10-26",
+      4074.6
+     ],
+     [
+      "2026-10-27",
+      4051.6
+     ],
+     [
+      "2026-10-28",
+      4031.4
+     ],
+     [
+      "2026-10-29",
+      3898.9
+     ],
+     [
+      "2026-11-02",
+      3969.6
+     ],
+     [
+      "2026-11-03",
+      3940.4
+     ],
+     [
+      "2026-11-04",
+      4073.0
+     ],
+     [
+      "2026-11-05",
+      4113.5
+     ],
+     [
+      "2026-11-06",
+      4074.9
+     ],
+     [
+      "2026-11-09",
+      4114.5
+     ],
+     [
+      "2026-11-10",
+      4030.2
+     ],
+     [
+      "2026-11-11",
+      4000.5
+     ],
+     [
+      "2026-11-12",
+      3885.3
+     ],
+     [
+      "2026-11-13",
+      3886.3
+     ],
+     [
+      "2026-11-16",
+      3853.0
+     ],
+     [
+      "2026-11-17",
+      3864.2
+     ],
+     [
+      "2026-11-18",
+      3741.9
+     ],
+     [
+      "2026-11-19",
+      3685.5
+     ],
+     [
+      "2026-11-20",
+      3515.4
+     ],
+     [
+      "2026-11-23",
+      3651.4
+     ],
+     [
+      "2026-11-24",
+      3561.9
+     ],
+     [
+      "2026-11-25",
+      3535.8
+     ],
+     [
+      "2026-11-27",
+      3639.6
+     ],
+     [
+      "2026-11-30",
+      3665.8
+     ],
+     [
+      "2026-12-01",
+      3627.7
+     ],
+     [
+      "2026-12-02",
+      3679.5
+     ],
+     [
+      "2026-12-03",
+      3770.9
+     ],
+     [
+      "2026-12-04",
+      3783.3
+     ],
+     [
+      "2026-12-07",
+      3784.8
+     ],
+     [
+      "2026-12-08",
+      3797.1
+     ],
+     [
+      "2026-12-09",
+      3801.8
+     ],
+     [
+      "2026-12-10",
+      3745.8
+     ],
+     [
+      "2026-12-11",
+      3743.7
+     ],
+     [
+      "2026-12-14",
+      3689.6
+     ],
+     [
+      "2026-12-15",
+      3738.1
+     ],
+     [
+      "2026-12-16",
+      3638.8
+     ],
+     [
+      "2026-12-17",
+      3734.6
+     ],
+     [
+      "2026-12-18",
+      3677.9
+     ],
+     [
+      "2026-12-21",
+      3635.9
+     ],
+     [
+      "2026-12-22",
+      3607.3
+     ]
+    ]
+   },
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "OIL",
+    "name": "WTI oil",
+    "unit": "USD/bbl",
+    "source": "FRED DCOILWTICO",
+    "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+    "pts": [
+     [
+      "2026-06-24",
+      71.92
+     ],
+     [
+      "2026-06-25",
+      69.23
+     ],
+     [
+      "2026-06-28",
+      70.75
+     ],
+     [
+      "2026-06-29",
+      69.5
+     ],
+     [
+      "2026-06-30",
+      68.58
+     ],
+     [
+      "2026-07-01",
+      68.69
+     ],
+     [
+      "2026-07-05",
+      68.55
+     ],
+     [
+      "2026-07-06",
+      70.44
+     ],
+     [
+      "2026-07-07",
+      73.52
+     ],
+     [
+      "2026-07-08",
+      72.08
+     ],
+     [
+      "2026-07-09",
+      71.41
+     ],
+     [
+      "2026-07-12",
+      78.14
+     ],
+     [
+      "2026-07-13",
+      79.34
+     ],
+     [
+      "2026-07-14",
+      79.6
+     ],
+     [
+      "2026-07-15",
+      78.95
+     ],
+     [
+      "2026-07-16",
+      82.49
+     ],
+     [
+      "2026-07-19",
+      83.23
+     ],
+     [
+      "2026-07-20",
+      84.91
+     ],
+     [
+      "2026-07-21",
+      86.83
+     ],
+     [
+      "2026-07-22",
+      92.19
+     ],
+     [
+      "2026-07-23",
+      89.31
+     ],
+     [
+      "2026-07-26",
+      82.61
+     ],
+     [
+      "2026-07-27",
+      79.26
+     ],
+     [
+      "2026-07-28",
+      84.46
+     ],
+     [
+      "2026-07-29",
+      83.59
+     ],
+     [
+      "2026-07-30",
+      84.67
+     ],
+     [
+      "2026-08-02",
+      80.34
+     ],
+     [
+      "2026-08-03",
+      75.77
+     ],
+     [
+      "2026-08-04",
+      75.22
+     ],
+     [
+      "2026-08-05",
+      77.29
+     ],
+     [
+      "2026-08-06",
+      78.18
+     ],
+     [
+      "2026-08-09",
+      82.13
+     ],
+     [
+      "2026-08-10",
+      83.2
+     ],
+     [
+      "2026-08-11",
+      83.27
+     ],
+     [
+      "2026-08-12",
+      81.25
+     ],
+     [
+      "2026-08-13",
+      82.4
+     ],
+     [
+      "2026-08-16",
+      84.5
+     ],
+     [
+      "2026-08-17",
+      84.94
+     ],
+     [
+      "2026-08-18",
+      85.83
+     ],
+     [
+      "2026-08-19",
+      87.83
+     ],
+     [
+      "2026-08-20",
+      87.06
+     ],
+     [
+      "2026-08-23",
+      85.01
+     ],
+     [
+      "2026-08-24",
+      82.36
+     ],
+     [
+      "2026-08-25",
+      82.23
+     ],
+     [
+      "2026-08-26",
+      83.53
+     ],
+     [
+      "2026-08-27",
+      83.4
+     ],
+     [
+      "2026-08-30",
+      85.76
+     ],
+     [
+      "2026-08-31",
+      90.22
+     ],
+     [
+      "2026-09-01",
+      91.01
+     ],
+     [
+      "2026-09-02",
+      91.3
+     ],
+     [
+      "2026-09-03",
+      91.48
+     ],
+     [
+      "2026-09-07",
+      93.03
+     ],
+     [
+      "2026-09-08",
+      96.05
+     ],
+     [
+      "2026-09-09",
+      102.48
+     ],
+     [
+      "2026-09-10",
+      100.05
+     ],
+     [
+      "2026-09-13",
+      101.39
+     ],
+     [
+      "2026-09-14",
+      105.83
+     ],
+     [
+      "2026-09-15",
+      102.43
+     ],
+     [
+      "2026-09-16",
+      101.91
+     ],
+     [
+      "2026-09-17",
+      100.3
+     ],
+     [
+      "2026-09-20",
+      95.78
+     ],
+     [
+      "2026-09-21",
+      94.59
+     ],
+     [
+      "2026-09-22",
+      92.16
+     ],
+     [
+      "2026-09-23",
+      94.61
+     ],
+     [
+      "2026-09-24",
+      92.41
+     ],
+     [
+      "2026-09-27",
+      92.6
+     ],
+     [
+      "2026-09-28",
+      89.38
+     ],
+     [
+      "2026-09-29",
+      90.42
+     ],
+     [
+      "2026-09-30",
+      92.87
+     ],
+     [
+      "2026-10-01",
+      91.11
+     ],
+     [
+      "2026-10-04",
+      89.43
+     ],
+     [
+      "2026-10-05",
+      89.44
+     ],
+     [
+      "2026-10-06",
+      88.28
+     ],
+     [
+      "2026-10-07",
+      91.49
+     ],
+     [
+      "2026-10-08",
+      91.85
+     ],
+     [
+      "2026-10-11",
+      93.74
+     ],
+     [
+      "2026-10-12",
+      94.14
+     ],
+     [
+      "2026-10-13",
+      95.09
+     ],
+     [
+      "2026-10-14",
+      97.97
+     ],
+     [
+      "2026-10-15",
+      101.41
+     ],
+     [
+      "2026-10-18",
+      103.66
+     ],
+     [
+      "2026-10-19",
+      101.79
+     ],
+     [
+      "2026-10-20",
+      97.15
+     ],
+     [
+      "2026-10-21",
+      99.47
+     ],
+     [
+      "2026-10-22",
+      103.27
+     ],
+     [
+      "2026-10-25",
+      101.76
+     ],
+     [
+      "2026-10-26",
+      99.9
+     ],
+     [
+      "2026-10-27",
+      102.78
+     ],
+     [
+      "2026-10-28",
+      102.0
+     ],
+     [
+      "2026-10-29",
+      104.12
+     ],
+     [
+      "2026-11-02",
+      96.46
+     ],
+     [
+      "2026-11-03",
+      96.09
+     ],
+     [
+      "2026-11-04",
+      88.12
+     ],
+     [
+      "2026-11-05",
+      90.52
+     ],
+     [
+      "2026-11-06",
+      90.83
+     ],
+     [
+      "2026-11-09",
+      86.85
+     ],
+     [
+      "2026-11-10",
+      86.04
+     ],
+     [
+      "2026-11-11",
+      86.53
+     ],
+     [
+      "2026-11-12",
+      88.74
+     ],
+     [
+      "2026-11-13",
+      88.56
+     ],
+     [
+      "2026-11-16",
+      85.72
+     ],
+     [
+      "2026-11-17",
+      86.01
+     ],
+     [
+      "2026-11-18",
+      83.26
+     ],
+     [
+      "2026-11-19",
+      83.21
+     ],
+     [
+      "2026-11-20",
+      83.98
+     ],
+     [
+      "2026-11-23",
+      80.17
+     ],
+     [
+      "2026-11-24",
+      82.05
+     ],
+     [
+      "2026-11-25",
+      83.68
+     ],
+     [
+      "2026-11-27",
+      83.08
+     ],
+     [
+      "2026-11-30",
+      82.4
+     ],
+     [
+      "2026-12-01",
+      86.41
+     ],
+     [
+      "2026-12-02",
+      86.99
+     ],
+     [
+      "2026-12-03",
+      84.36
+     ],
+     [
+      "2026-12-04",
+      83.15
+     ],
+     [
+      "2026-12-07",
+      81.59
+     ],
+     [
+      "2026-12-08",
+      82.29
+     ],
+     [
+      "2026-12-09",
+      82.01
+     ],
+     [
+      "2026-12-10",
+      81.91
+     ],
+     [
+      "2026-12-11",
+      77.2
+     ],
+     [
+      "2026-12-14",
+      77.52
+     ],
+     [
+      "2026-12-15",
+      76.08
+     ],
+     [
+      "2026-12-16",
+      78.34
+     ],
+     [
+      "2026-12-17",
+      81.51
+     ],
+     [
+      "2026-12-18",
+      81.25
+     ],
+     [
+      "2026-12-21",
+      81.94
+     ],
+     [
+      "2026-12-22",
+      84.34
+     ]
+    ]
+   }
+  ]
+ }
+}
