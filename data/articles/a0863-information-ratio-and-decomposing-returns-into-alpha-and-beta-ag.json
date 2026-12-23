@@ -1,0 +1,1617 @@
+{
+ "slug": "a0863-information-ratio-and-decomposing-returns-into-alpha-and-beta-ag",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T12:59:43+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "NDX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 27897.92,
+   "chg_1d": 0.26,
+   "chg_1w": 7.5,
+   "chg_1m": 5.21,
+   "chg_1y": 11.51,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     4
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     6
+    ],
+    []
+   ],
+   [
+    [
+     5
+    ],
+    [
+     7
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     8,
+     11
+    ]
+   ],
+   [
+    [
+     1,
+     2
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     3,
+     11
+    ],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [
+    5
+   ],
+   [
+    6
+   ],
+   [
+    6
+   ],
+   [
+    11
+   ]
+  ],
+  "mistakes": [
+   [],
+   [
+    6
+   ],
+   [
+    7
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "terms": [
+   [
+    6
+   ],
+   [
+    5
+   ],
+   [
+    7
+   ],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "11.51 - 8.48",
+      "result": "3.03",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "11.51 - 4",
+      "result": "7.51",
+      "given": {
+       "نرخ بدون ریسک فرضی (%)": 4,
+       "بتای فرضی پرتفوی نسبت به شاخص مرجع": 1.15
+      }
+     },
+     {
+      "expr": "8.48 - 4",
+      "result": "4.48",
+      "given": {}
+     },
+     {
+      "expr": "1.15 × 4.48",
+      "result": "5.152",
+      "given": {}
+     },
+     {
+      "expr": "7.51 - 5.152",
+      "result": "2.358",
+      "given": {}
+     },
+     {
+      "expr": "1.15 - 1",
+      "result": "0.15",
+      "given": {}
+     },
+     {
+      "expr": "0.15 × 4.48",
+      "result": "0.672",
+      "given": {}
+     },
+     {
+      "expr": "2.358 + 0.672",
+      "result": "3.03",
+      "given": {}
+     },
+     {
+      "expr": "0.672 ÷ 3.03 × 100",
+      "result": "22",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "3.03 ÷ 6",
+      "result": "0.505",
+      "given": {
+       "ردیابی خطای فرضی (%)": 6
+      }
+     },
+     {
+      "expr": "2.358 ÷ 6",
+      "result": "0.393",
+      "given": {}
+     },
+     {
+      "expr": "(2 ÷ 0.505) × (2 ÷ 0.505)",
+      "result": "15.68",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.05 × 10",
+      "result": "0.5",
+      "given": {
+       "ضریب اطلاعات فرضی": 0.05,
+       "پهنای فرضی": 100,
+       "ضریب انتقال فرضی": 0.6
+      }
+     },
+     {
+      "expr": "0.6 × 0.5",
+      "result": "0.3",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "expr": "100 - 92.61",
+      "result": "7.39",
+      "given": {}
+     }
+    ],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "نسبت اطلاعات و تجزیه بازده به آلفا و بتا در برابر شاخص مرجع",
+   "dek": "بیاموزید که چگونه بازده یک پرتفوی را در برابر شاخص مرجع به سهم بتا و سهم آلفا تفکیک کنید و با نسبت اطلاعات (Information Ratio) بسنجید که آیا بازده مازاد، مهارت تکرارپذیر است یا صرفاً ریسک بازار بیشتر.",
+   "sections": [
+    {
+     "h": "بستر موضوع: سالی که برتری بر شاخص بیشتر از جنس بتا بود",
+     "t": [
+      "در دادهٔ ثبت‌شدهٔ سایت تا 21 دسامبر 2026، شاخص S&P 500 در 7349.16 واحد بسته شده و بازده یک‌سالهٔ آن 8.48% بوده است؛ در همین بازه نزدک 100 با 11.51% جلو افتاده است. هر سبدی که وزن بیشتری در سهام فناوری داشته، روی کاغذ «از بازار بهتر» بوده، اما پرسش اصلی این است که چه بخشی از این برتری از انتخاب هوشمندانه آمده و چه بخشی صرفاً از پذیرش ریسک سیستماتیک بیشتر.",
+      "جریان سرمایه هم همین تمرکز را نشان می‌دهد: در سال 2026 حدود 2 تریلیون دلار وارد صندوق‌های قابل‌معاملهٔ آمریکا شده و به ازای هر 1 دلاری که به صندوق‌های شرکت‌های کوچک رفته، 41 دلار به شرکت‌های بزرگ رسیده است. در چنین بازاری، مقایسهٔ بازده خام با شاخص مرجع به‌آسانی گمراه‌کننده می‌شود.",
+      "گزارش SPIVA نیمهٔ 2026 نیز یادآوری می‌کند که 67% صندوق‌های فعال سهام بزرگ آمریکا در شش ماه نخست سال از S&P 500 عقب مانده‌اند؛ این نسبت در افق بیست‌ساله به 92.61% می‌رسد."
+     ]
+    },
+    {
+     "h": "مفهوم: آلفای جنسن، بازده فعال و نسبت اطلاعات",
+     "t": [
+      "در مدل تک‌عاملی، بازده مازاد پرتفوی (بازده منهای نرخ بدون ریسک) به دو جزء تجزیه می‌شود: بتا ضربدر بازده مازاد شاخص مرجع، و یک عرض از مبدأ که جنسن آن را «بازده افزایشی متوسط در واحد زمان» تعریف کرد که «صرفاً ناشی از توان مدیر در پیش‌بینی قیمت‌ها» است؛ همان آلفای جنسن.",
+      "بازده فعال (Active Return) تفاوت سادهٔ بازده پرتفوی و شاخص است و ردیابی خطا (Tracking Error) انحراف معیار همین تفاوت است. نسبت اطلاعات، بازده فعال تقسیم بر ردیابی خطاست. گودوین نشان داد که ساده‌ترین تعریف این نسبت برای سرمایه‌گذار مفیدتر است و آن را به آمارهٔ t پیوند داد: نسبت اطلاعات سالانه ضربدر جذر تعداد سال‌ها تقریباً همان آمارهٔ t برای معناداری بازده فعال است.",
+      "اگر بتای پرتفوی بیشتر از یک باشد، بخشی از بازده فعال صرفاً پاداش بتای اضافه است. برای جداکردن مهارت، نسبت اطلاعات را یک بار روی بازده فعال خام و یک بار روی آلفای تعدیل‌شده با بتا حساب کنید."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: مهارت کمیاب، قید زیاد، آمار پرخطا",
+     "t": [
+      "جنسن با بررسی 115 صندوق سرمایه‌گذاری در دورهٔ 1945 تا 1964 نتیجه گرفت که این صندوق‌ها به‌طور میانگین نتوانسته‌اند قیمت‌ها را چنان پیش‌بینی کنند که از سیاست «خرید بازار و نگهداری» بهتر عمل کنند.",
+      "کلارک، دسیلوا و تورلی قانون بنیادی مدیریت فعال گرینولد را با «ضریب انتقال» (Transfer Coefficient) تعمیم دادند: در دنیای بدون قید این ضریب 1.0 است، اما قیدهای عملی آن را به بازهٔ 0.3 تا 0.8 می‌رسانند؛ یعنی بخش بزرگی از دانش مدیر هرگز به وزن‌های پرتفوی منتقل نمی‌شود.",
+      "برک و گرین توضیح می‌دهند که حتی با وجود مهارت، رقابت در جذب سرمایه و بازده کاهشی مقیاس، برتری را از بین می‌برد؛ به‌طوری که کالیبراسیون آن‌ها با اکثریت 80 درصدی مدیرانی که دست‌کم هزینه‌شان را درمی‌آورند سازگار است. پستور، استمبا و تیلور نیز بازده کاهشی در سطح صنعت را تأیید می‌کنند.",
+      "بیکر، بردلی و ورگلر نشان می‌دهند خود الزام شکست‌دادن شاخص ثابت، مدیران را از سهام کم‌بتا با آلفای بالا دور می‌کند؛ و لو هشدار می‌دهد که خودهمبستگی بازده‌های ماهانه می‌تواند نسبت شارپ سالانه را تا 65 درصد بیش‌برآورد کند؛ همین خطر برای نسبت اطلاعات سالانه‌شده هم برقرار است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: چهار گام تفکیک مهارت از ریسک",
+     "t": [
+      "گام اول: شاخص مرجع درست را انتخاب کنید؛ پرتفوی فناوری‌محور را با S&P 500 سنجیدن، بخشی از بتا و سبک را به اشتباه آلفا جلوه می‌دهد.",
+      "گام دوم: با رگرسیون بازده‌های مازاد ماهانه، بتا و آلفای جنسن را برآورد کنید و بازده فعال را به «سهم بتای اضافه» و «سهم آلفا» تفکیک کنید.",
+      "گام سوم: نسبت اطلاعات را هم روی بازده فعال و هم روی آلفا حساب کنید و آن را به آمارهٔ t تبدیل کنید تا معلوم شود چند سال داده لازم است.",
+      "گام چهارم: با قانون بنیادی، انتظار خود را واقع‌بینانه کنید: نسبت اطلاعات تقریباً برابر ضریب انتقال ضربدر ضریب اطلاعات (IC) ضربدر جذر پهنا (تعداد تصمیم‌های مستقل) است."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: نزدک 100 به‌عنوان یک «پرتفوی فعال» در برابر S&P 500",
+     "t": [
+      "فرض کنید پرتفویی دقیقاً بازده یک‌سالهٔ نزدک 100 یعنی 11.51% را داشته و شاخص مرجعش S&P 500 با 8.48% باشد. بازده فعال خام برابر 3.03 واحد درصد است.",
+      "با نرخ بدون ریسک فرضی 4% و بتای فرضی 1.15، بازده مازاد پرتفوی 7.51% و بازده مازاد شاخص 4.48% است. سهم بتا 5.152% و آلفای جنسن 2.358% می‌شود. سهم بتای اضافه (0.15 ضربدر 4.48) برابر 0.672% است و جمع آن با آلفا دقیقاً همان 3.03 را می‌سازد؛ یعنی حدود 22% از برتری ظاهری فقط پاداش بتای بیشتر بوده است.",
+      "با ردیابی خطای فرضی 6%، نسبت اطلاعات روی بازده فعال 0.505 و روی آلفا 0.393 است. چون آمارهٔ t تقریباً نسبت اطلاعات ضربدر جذر سال‌هاست، برای رسیدن به t برابر 2 با نسبت 0.505 حدود 15.68 سال داده لازم است.",
+      "در قانون بنیادی، اگر ضریب اطلاعات فرضی 0.05 و پهنای فرضی 100 تصمیم مستقل در سال باشد (جذر آن 10)، نسبت اطلاعات نظری 0.5 است؛ با ضریب انتقال فرضی 0.6 که در بازهٔ گزارش‌شدهٔ 0.3 تا 0.8 قرار دارد، به 0.3 کاهش می‌یابد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "نسبت اطلاعات بالا در یک سال، با توجه به خطای برآورد و خودهمبستگی بازده‌ها، شاهد کافی برای مهارت نیست؛ اگر در افق بیست‌ساله تنها 7.39% صندوق‌های بزرگ از شاخص جلو زده‌اند، احتمال پیشین مهارت پایدار پایین است.",
+      "امید دباغچی مکری این نکته را چنین بیان کرده است: «معامله‌گر حرفه‌ای با پیش‌بینی پول درنمی‌آورد؛ با آماده‌بودن برای اشتباه پیش‌بینی‌اش زنده می‌ماند.» در سنجش عملکرد هم، ردیابی خطا همان اندازهٔ خطای پیش‌بینی است و باید پیش از نتیجه دیده شود.",
+      "شاخص مرجع نامناسب، بتای ناپایدار در بازارهای پرنوسان و نادیده‌گرفتن کارمزد، سه منبع اصلی آلفای کاذب‌اند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "شاخص مرجع با سبک و بتای پرتفوی هم‌خوان است.",
+    "بازده فعال به سهم بتای اضافه و آلفای جنسن تفکیک شده است.",
+    "نسبت اطلاعات هم روی بازده فعال و هم روی آلفا محاسبه شده است.",
+    "آمارهٔ t و طول دورهٔ لازم برای معناداری برآورد شده است.",
+    "خودهمبستگی بازده‌ها پیش از سالانه‌سازی بررسی شده است."
+   ],
+   "mistakes": [
+    "برتری ناشی از بتای بیشتر در بازار صعودی را مهارت مدیر دانستن.",
+    "قضاوت دربارهٔ مهارت از روی یک سال نسبت اطلاعات خوب.",
+    "نادیده‌گرفتن قیدهای پرتفوی که ضریب انتقال را پایین می‌آورد.",
+    "تعمیم عملکرد گذشته به آینده بدون درنظرگرفتن بازده کاهشی مقیاس."
+   ],
+   "terms": [
+    [
+     "Information Ratio",
+     "بازده فعال تقسیم بر ردیابی خطا؛ معیار کارایی ریسک فعال نسبت به شاخص مرجع."
+    ],
+    [
+     "Jensen's Alpha",
+     "عرض از مبدأ رگرسیون بازده مازاد پرتفوی بر بازده مازاد بازار؛ بخشی از بازده که بتا توضیح نمی‌دهد."
+    ],
+    [
+     "Transfer Coefficient",
+     "میزان انتقال پیش‌بینی‌های مدیر به وزن‌های واقعی پرتفوی در قانون بنیادی تعمیم‌یافته."
+    ],
+    [
+     "Tracking Error",
+     "انحراف معیار تفاوت بازده پرتفوی و شاخص مرجع."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 27897.92 on 2026-12-21; change over 1 day: 0.26%; change over 1 week: 7.5%; change over 1 month: 5.21%; change over 1 year: 11.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "web",
+   "title": "SPIVA U.S. Mid-Year 2026",
+   "url": "https://www.spglobal.com/spdji/en/documents/spiva/spiva-us-mid-year-2026.pdf",
+   "publisher": "S&P Dow Jones Indices",
+   "excerpt": "In our largest and most closely watched comparison, 67% of all active large-cap U.S. equity funds underperformed the S&P 500. ... All Large-Cap Funds S&P 500 67.18 78.69 76.63 89.32 83.33 90.49 92.61",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "ETF flows hit $2 trillion as investors pile into large caps and bonds",
+   "url": "https://www.investmentnews.com/equities/etf-flows-top-2-trillion-as-investors-pile-into-large-caps-and-bonds/269545",
+   "publisher": "InvestmentNews",
+   "date": "2026-12-17",
+   "excerpt": "Investors steered roughly $2 trillion into US-listed exchange-traded funds and products in 2026 ... The total is nearly 40% above 2025's level ... Equity funds took in about $1.3 trillion, roughly 70% of the total, up from $921.4 billion in 2025 ... Small-cap funds drew just $20.8 billion, about 30% below their five-year average ... For every $1 flowing into small caps, $41 went into large caps ... technology funds gathered about $91 billion, a record for the sector",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "paper",
+   "title": "The Performance of Mutual Funds in the Period 1945–1964",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:23:y:1968:i:2:p:389-416",
+   "date": "1968",
+   "excerpt": "has been that of evaluating the \"performance\" of portfolios of risky investments ... the performance of 115 open end mutual funds in the period 1945-1964 ... were on average not able to predict security prices well enough to outperform a buy-the-market-and-hold policy ... it represents the average incremental rate of return on the portfolio per unit time ... which is due solely to the manager's ability to forecast future security prices",
+   "authors": "Michael C. Jensen",
+   "venue": "Journal of Finance 23(2), 389-416",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "The Information Ratio",
+   "url": "https://ideas.repec.org/a/taf/ufajxx/v54y1998i4p34-43.html",
+   "date": "1998",
+   "excerpt": "Despite the widespread use of information ratios to gauge the performance of active money managers, confusion persists over how to calculate an information ratio, how to interpret it, and what constitutes a “good” one. The argument here is that the simplest form and interpretation of the ratio is the most useful for investors. This article clarifies the relationship between an information ratio and a t-statistic,",
+   "authors": "Thomas H. Goodwin",
+   "venue": "Financial Analysts Journal 54(4), 34-43",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Portfolio Constraints and the Fundamental Law of Active Management",
+   "url": "https://ideas.repec.org/a/taf/ufajxx/v58y2002i5p48-66.html",
+   "date": "2002",
+   "excerpt": "The 'fundamental law of active management' gives the maximum expected value added for an actively managed portfolio ... The transfer coefficient turns out to be a simple scaling factor in the generalized fundamental law ... In an ideal world without any constraints, a well-constructed portfolio has a transfer coefficient of 1.0 ... In practice, managers often work under constraints that produce transfer coefficients ranging from 0.3 to 0.8.",
+   "authors": "Roger Clarke, Harindra de Silva, Steven Thorley",
+   "venue": "Financial Analysts Journal 58(5), 48-66",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Benchmarks as Limits to Arbitrage: Understanding the Low-Volatility Anomaly",
+   "url": "https://rpc.cfainstitute.org/research/financial-analysts-journal/2011/benchmarks-as-limits-to-arbitrage-understanding-the-low-volatility-anomaly",
+   "publisher": "CFA Institute",
+   "date": "2011-01-01",
+   "excerpt": "Contrary to basic finance principles, high-beta and high-volatility stocks have long underperformed low-beta and low-volatility stocks. This anomaly may be partly explained by the fact that the typical institutional investor's mandate to beat a fixed benchmark discourages arbitrage activity in both high-alpha, low-beta stocks and low-alpha, high-beta stocks.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Mutual Fund Flows and Performance in Rational Markets",
+   "url": "https://www.nber.org/papers/w9275",
+   "publisher": "NBER / Journal of Political Economy",
+   "date": "2004",
+   "excerpt": "In the model, investments with active managers do not outperform passive benchmarks because of the competitive market for capital provision, combined with decreasing returns to scale in active portfolio management. Consequently, past performance cannot be used to predict future returns, or to infer the average skill level of active managers. ... Calibrating the model to the fund flows and survivorship rates, we find these features of the data are consistent with the vast majority (80%) of active managers having at least enough skill to make back their fees.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Scale and Skill in Active Management",
+   "url": "https://www.nber.org/papers/w19891",
+   "publisher": "NBER / Journal of Financial Economics",
+   "date": "2015",
+   "excerpt": "We find strong evidence of decreasing returns at the industry level: As the size of the active mutual fund industry increases, a fund's ability to outperform passive benchmarks declines. At the fund level, all methods considered indicate decreasing returns, but estimates that avoid econometric biases are insignificant. We also find that the active management industry has become more skilled over time. This upward trend in skill coincides with industry growth, which precludes the skill improvement from boosting fund performance.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The Statistics of Sharpe Ratios",
+   "url": "https://econpapers.repec.org/RePEc:taf:ufajxx:v:58:y:2002:i:4:p:36-52",
+   "publisher": "Taylor & Francis",
+   "date": "2002",
+   "excerpt": "I derive explicit expressions for the statistical distribution of the Sharpe ratio using standard asymptotic theory under several sets of assumptions for the return-generating process—independently and identically distributed returns, stationary returns, and with time aggregation. I show that monthly Sharpe ratios cannot be annualized by multiplying by √12 except under very special circumstances ... I find that the annual Sharpe ratio for a hedge fund can be overstated by as much as 65 percent because of the presence of serial correlation in monthly returns, and once this serial correlation is properly taken into account, the rankings of hedge funds based on Sharpe ratios can change dramatically.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1080,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 863,
+ "queue_by": "editor",
+ "publish_at": "2027-03-08T08:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "NDX",
+    "name": "Nasdaq 100",
+    "unit": "pts",
+    "source": "Nasdaq 100 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5ENDX/",
+    "pts": [
+     [
+      "2026-06-24",
+      29220.06
+     ],
+     [
+      "2026-06-25",
+      29440.32
+     ],
+     [
+      "2026-06-26",
+      29118.24
+     ],
+     [
+      "2026-06-29",
+      29774.75
+     ],
+     [
+      "2026-06-30",
+      30276.35
+     ],
+     [
+      "2026-07-01",
+      29809.13
+     ],
+     [
+      "2026-07-02",
+      29329.21
+     ],
+     [
+      "2026-07-06",
+      29697.87
+     ],
+     [
+      "2026-07-07",
+      29173.02
+     ],
+     [
+      "2026-07-08",
+      29252.56
+     ],
+     [
+      "2026-07-09",
+      29727.1
+     ],
+     [
+      "2026-07-10",
+      29825.11
+     ],
+     [
+      "2026-07-13",
+      29264.1
+     ],
+     [
+      "2026-07-14",
+      29586.29
+     ],
+     [
+      "2026-07-15",
+      29502.6
+     ],
+     [
+      "2026-07-16",
+      29025.77
+     ],
+     [
+      "2026-07-17",
+      28592.66
+     ],
+     [
+      "2026-07-20",
+      28604.23
+     ],
+     [
+      "2026-07-21",
+      29155.18
+     ],
+     [
+      "2026-07-22",
+      28998.1
+     ],
+     [
+      "2026-07-23",
+      28454.81
+     ],
+     [
+      "2026-07-24",
+      28128.34
+     ],
+     [
+      "2026-07-27",
+      28039.21
+     ],
+     [
+      "2026-07-28",
+      27763.13
+     ],
+     [
+      "2026-07-29",
+      27192.31
+     ],
+     [
+      "2026-07-30",
+      28106.35
+     ],
+     [
+      "2026-07-31",
+      28274.2
+     ],
+     [
+      "2026-08-03",
+      28776.8
+     ],
+     [
+      "2026-08-04",
+      29733.16
+     ],
+     [
+      "2026-08-05",
+      29487.79
+     ],
+     [
+      "2026-08-06",
+      29373.33
+     ],
+     [
+      "2026-08-07",
+      29722.3
+     ],
+     [
+      "2026-08-10",
+      29621.8
+     ],
+     [
+      "2026-08-11",
+      29525.48
+     ],
+     [
+      "2026-08-12",
+      29742.6
+     ],
+     [
+      "2026-08-13",
+      30084.5
+     ],
+     [
+      "2026-08-14",
+      30046.14
+     ],
+     [
+      "2026-08-17",
+      29995.38
+     ],
+     [
+      "2026-08-18",
+      29490.96
+     ],
+     [
+      "2026-08-19",
+      29426.02
+     ],
+     [
+      "2026-08-20",
+      29213.16
+     ],
+     [
+      "2026-08-21",
+      29308.86
+     ],
+     [
+      "2026-08-24",
+      29023.18
+     ],
+     [
+      "2026-08-25",
+      29209.23
+     ],
+     [
+      "2026-08-26",
+      29224.52
+     ],
+     [
+      "2026-08-27",
+      29641.56
+     ],
+     [
+      "2026-08-28",
+      29433.43
+     ],
+     [
+      "2026-08-31",
+      29456.97
+     ],
+     [
+      "2026-09-01",
+      29077.22
+     ],
+     [
+      "2026-09-02",
+      29143.33
+     ],
+     [
+      "2026-09-03",
+      29482.32
+     ],
+     [
+      "2026-09-04",
+      29544.15
+     ],
+     [
+      "2026-09-08",
+      29507.7
+     ],
+     [
+      "2026-09-09",
+      29421.55
+     ],
+     [
+      "2026-09-10",
+      29103.51
+     ],
+     [
+      "2026-09-11",
+      29368.44
+     ],
+     [
+      "2026-09-14",
+      29127.16
+     ],
+     [
+      "2026-09-15",
+      28937.84
+     ],
+     [
+      "2026-09-16",
+      28945.06
+     ],
+     [
+      "2026-09-17",
+      29446.98
+     ],
+     [
+      "2026-09-18",
+      29644.17
+     ],
+     [
+      "2026-09-21",
+      30482.35
+     ],
+     [
+      "2026-09-22",
+      30732.4
+     ],
+     [
+      "2026-09-23",
+      30470.29
+     ],
+     [
+      "2026-09-24",
+      30478.86
+     ],
+     [
+      "2026-09-25",
+      30608.13
+     ],
+     [
+      "2026-09-28",
+      30276.81
+     ],
+     [
+      "2026-09-29",
+      30339.33
+     ],
+     [
+      "2026-09-30",
+      30408.5
+     ],
+     [
+      "2026-10-01",
+      30501.56
+     ],
+     [
+      "2026-10-02",
+      30807.93
+     ],
+     [
+      "2026-10-05",
+      31076.44
+     ],
+     [
+      "2026-10-06",
+      31224.47
+     ],
+     [
+      "2026-10-07",
+      31160.08
+     ],
+     [
+      "2026-10-08",
+      30725.81
+     ],
+     [
+      "2026-10-09",
+      30883.15
+     ],
+     [
+      "2026-10-12",
+      30664.7
+     ],
+     [
+      "2026-10-13",
+      30569.48
+     ],
+     [
+      "2026-10-14",
+      29950.82
+     ],
+     [
+      "2026-10-15",
+      29935.6
+     ],
+     [
+      "2026-10-16",
+      29187.55
+     ],
+     [
+      "2026-10-19",
+      29529.35
+     ],
+     [
+      "2026-10-20",
+      29490.28
+     ],
+     [
+      "2026-10-21",
+      29822.52
+     ],
+     [
+      "2026-10-22",
+      28958.69
+     ],
+     [
+      "2026-10-23",
+      28957.53
+     ],
+     [
+      "2026-10-26",
+      29273.4
+     ],
+     [
+      "2026-10-27",
+      29651.44
+     ],
+     [
+      "2026-10-28",
+      29813.16
+     ],
+     [
+      "2026-10-29",
+      29402.51
+     ],
+     [
+      "2026-10-30",
+      28384.85
+     ],
+     [
+      "2026-11-02",
+      27989.82
+     ],
+     [
+      "2026-11-03",
+      28180.26
+     ],
+     [
+      "2026-11-04",
+      28437.17
+     ],
+     [
+      "2026-11-05",
+      26629.81
+     ],
+     [
+      "2026-11-06",
+      26989.99
+     ],
+     [
+      "2026-11-09",
+      27907.63
+     ],
+     [
+      "2026-11-10",
+      27740.79
+     ],
+     [
+      "2026-11-11",
+      28374.25
+     ],
+     [
+      "2026-11-12",
+      28289.19
+     ],
+     [
+      "2026-11-13",
+      27943.74
+     ],
+     [
+      "2026-11-16",
+      27197.15
+     ],
+     [
+      "2026-11-17",
+      27001.78
+     ],
+     [
+      "2026-11-18",
+      27116.26
+     ],
+     [
+      "2026-11-19",
+      26517.05
+     ],
+     [
+      "2026-11-20",
+      25028.98
+     ],
+     [
+      "2026-11-23",
+      26746.1
+     ],
+     [
+      "2026-11-24",
+      26214.17
+     ],
+     [
+      "2026-11-25",
+      26046.9
+     ],
+     [
+      "2026-11-27",
+      26726.39
+     ],
+     [
+      "2026-11-30",
+      27065.43
+     ],
+     [
+      "2026-12-01",
+      27523.77
+     ],
+     [
+      "2026-12-02",
+      27367.56
+     ],
+     [
+      "2026-12-03",
+      27610.99
+     ],
+     [
+      "2026-12-04",
+      26895.39
+     ],
+     [
+      "2026-12-07",
+      26454.18
+     ],
+     [
+      "2026-12-08",
+      26691.38
+     ],
+     [
+      "2026-12-09",
+      26852.44
+     ],
+     [
+      "2026-12-10",
+      25980.12
+     ],
+     [
+      "2026-12-11",
+      26312.85
+     ],
+     [
+      "2026-12-14",
+      25951.63
+     ],
+     [
+      "2026-12-15",
+      25728.48
+     ],
+     [
+      "2026-12-16",
+      26252.68
+     ],
+     [
+      "2026-12-17",
+      27406.29
+     ],
+     [
+      "2026-12-18",
+      27826.76
+     ],
+     [
+      "2026-12-21",
+      27897.92
+     ]
+    ]
+   }
+  ]
+ }
+}

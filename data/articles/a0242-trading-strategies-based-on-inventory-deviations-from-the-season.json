@@ -1,0 +1,1624 @@
+{
+ "slug": "a0242-trading-strategies-based-on-inventory-deviations-from-the-season",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T12:57:34+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "NATGAS",
+  "OIL"
+ ],
+ "snapshot": [
+  {
+   "id": "NATGAS",
+   "name": "Natural gas",
+   "group": "commodity",
+   "unit": "USD/MMBtu",
+   "date": "2026-12-22",
+   "close": 3.579,
+   "chg_1d": 2.29,
+   "chg_1w": -7.09,
+   "chg_1m": 4.93,
+   "chg_1y": -10.17,
+   "source": "Natural gas · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NG%3DF/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI oil",
+   "group": "energy",
+   "unit": "USD/bbl",
+   "date": "2026-12-15",
+   "close": 77.73,
+   "chg_1m": -15.47,
+   "source": "FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   [
+    [
+     3,
+     4
+    ],
+    [
+     9
+    ],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     3,
+     8
+    ],
+    [
+     5,
+     11
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [
+     3,
+     4
+    ],
+    [
+     3
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     1,
+     3,
+     12
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     1,
+     3,
+     12
+    ]
+   ],
+   [
+    [
+     3,
+     11
+    ],
+    [
+     11,
+     12
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    9
+   ],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "3756 - 3537",
+      "result": "219",
+      "given": {}
+     },
+     {
+      "expr": "219 ÷ 3537 × 100",
+      "result": "6.19",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "219 ÷ 150",
+      "result": "1.46",
+      "given": {
+       "hypothetical seasonal standard deviation (Bcf)": 150
+      }
+     }
+    ],
+    [
+     {
+      "expr": "55 - 43",
+      "result": "12",
+      "given": {}
+     },
+     {
+      "expr": "12 ÷ 219 × 100",
+      "result": "5.48",
+      "given": {}
+     },
+     {
+      "expr": "219 ÷ 12",
+      "result": "18.25",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "3.897 - 3.607",
+      "result": "0.29",
+      "given": {}
+     },
+     {
+      "expr": "0.29 ÷ 3.897 × 100",
+      "result": "7.44",
+      "given": {}
+     },
+     {
+      "expr": "3.579 × 10000",
+      "result": "35790",
+      "given": {}
+     },
+     {
+      "expr": "0.29 × 10000",
+      "result": "2900",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2.1 × 1000000 + 860000",
+      "result": "2960000",
+      "given": {
+       "barrels in one million": 1000000
+      }
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical account (USD)": 100000,
+       "hypothetical risk per trade (%)": 1
+      }
+     },
+     {
+      "expr": "1000 ÷ 10000",
+      "result": "0.1",
+      "given": {}
+     },
+     {
+      "expr": "0.1 ÷ 3.579 × 100",
+      "result": "2.79",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "استراتژی‌های معاملاتی مبتنی بر انحراف موجودی از میانگین فصلی",
+   "dek": "بیاموزید که چگونه انحراف موجودی گاز و نفت از میانگین پنج‌سالهٔ فصلی را به سنجه‌ای کمی تبدیل کنید، آن را از غافلگیری هفتگی گزارش جدا کنید و با نظریهٔ انبارداری و دادهٔ این هفته بخوانید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: مازاد 219 میلیارد فوت‌مکعبی گاز و کسری اندک نفت خام",
+     "t": [
+      "گزارش هفتگی ذخیره‌سازی گاز آمریکا در هفتهٔ منتهی به 11 دسامبر برداشت 55 میلیارد فوت‌مکعب (Bcf) را نشان داد و موجودی کل را به 3,756 Bcf رساند؛ رقمی که 219 Bcf بالاتر از میانگین پنج‌سالهٔ 3,537 Bcf و حتی بالاتر از دامنهٔ تاریخی پنج‌ساله است. انجمن گاز آمریکا (AGA) همین وضعیت را 6.2 درصد بالاتر از میانگین و 4.2 درصد بالاتر از سال قبل گزارش کرد.",
+      "واکنش قیمت سریع بود: قرارداد آتی ژانویهٔ 2027 در 17 دسامبر روی 3.607 دلار بر میلیون بی‌تی‌یو (MMBtu) بسته شد که 7.44 درصد پایین‌تر از تسویهٔ 3.897 دلاری روز قبل بود. طبق دادهٔ سایت، گاز طبیعی در 22 دسامبر روی 3.579 بسته شد و تغییر یک‌هفته‌ای آن -7.09 درصد بود.",
+      "در نفت خام تصویر برعکس است: نفت WTI طبق دادهٔ سایت در 15 دسامبر روی 77.73 دلار بسته شد و موجودی تجاری آمریکا با افت 2.1 میلیون بشکه به 422.5 میلیون بشکه رسید و حدود 1 درصد زیر میانگین پنج‌ساله قرار دارد، در حالی که بنزین حدود 2 درصد بالاتر و تقطیرها حدود 5 درصد پایین‌تر از میانگین‌اند. این مقاله نشان می‌دهد چگونه می‌توان از «انحراف از میانگین فصلی» یک متغیر قابل‌سنجش ساخت."
+     ]
+    },
+    {
+     "h": "مفهوم: انحراف فصلی، نه سطح خام موجودی",
+     "t": [
+      "موجودی گاز و فرآورده‌های نفتی چرخهٔ فصلی شدیدی دارد: در تابستان تزریق و در زمستان برداشت می‌شود. بنابراین سطح خام موجودی به‌تنهایی اطلاعات کمی دارد؛ آنچه معنا دارد فاصلهٔ موجودی امروز از میانگین همان هفته در سال‌های قبل است. این فاصله را می‌توان به‌صورت مطلق (Bcf)، درصدی یا استانداردشده (z-score) بیان کرد.",
+      "نظریهٔ انبارداری (Theory of Storage) پایهٔ نظری این سنجه است: اختلاف قیمت آتی و نقدی (بیس) با نرخ بهره، هزینهٔ انبارداری و بازده رفاهی (Convenience Yield) توضیح داده می‌شود. وقتی موجودی بالاتر از نرمال فصلی است، ارزش نگهداری کالای فیزیکی و در نتیجه بازده رفاهی کاهش می‌یابد.",
+      "«وقتی همه یک داستان را تعریف می‌کنند، قیمت دیگر آن داستان را نمی‌شنود؛ از پیش خورده است.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: موجودی، بازده رفاهی و صرف ریسک",
+     "t": [
+      "Gorton، Hayashi و Rouwenhorst در Review of Finance (2013) با داده‌های 31 قرارداد آتی کالا و موجودی فیزیکی بین 1971 تا 2010 نشان دادند صرف ریسک قراردادهای آتی کالا در طول زمان به سطح موجودی فیزیکی وابسته است و بازده رفاهی تابعی نزولی و غیرخطی از موجودی است. آن‌ها شواهدی نیافتند که موقعیت فعالان بازار آتی صرف ریسک را پیش‌بینی کند.",
+      "Fama و French در Journal of Business (1987) تغییر بیس را در پاسخ به نرخ بهره و الگوهای فصلی بازده رفاهی تأیید کردند و برای 10 کالا از 21 کالا قدرت پیش‌بینی و برای پنج کالا صرف ریسک متغیر در زمان یافتند؛ یعنی بُعد فصلی بخشی ذاتی از قیمت‌گذاری است، نه نویز.",
+      "Xiaoyi Mu در Energy Economics (2007) نشان داد غافلگیری آب‌وهوایی هم بر میانگین شرطی و هم بر نوسان شرطی قیمت گاز اثر معنادار دارد و نوسان در روز انتشار گزارش ذخیره‌سازی به‌طور محسوسی بالاتر است. پس هر راهبرد مبتنی بر موجودی باید با دو جزء جداگانه کار کند: سطح انحراف و غافلگیری گزارش."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: چهار متغیر برای یک راهبرد انحراف فصلی",
+     "t": [
+      "متغیر اول، انحراف سطح: موجودی منهای میانگین پنج‌سالهٔ همان هفته، تقسیم بر همان میانگین. این متغیر وضعیت ساختاری بازار و احتمال کاهش بازده رفاهی را نشان می‌دهد.",
+      "متغیر دوم، غافلگیری هفتگی: تغییر گزارش‌شده منهای انتظار بازار. این جزء کوتاه‌مدت است و طبق شواهد، نوسان روز انتشار را بالا می‌برد.",
+      "متغیر سوم، شکل منحنی آتی: انحراف موجودی باید با بیس و اختلاف قراردادها خوانده شود؛ AGA گزارش داد در 10 دسامبر میانگین قراردادهای 12 ماه آینده 0.90 دلار پایین‌تر از قرارداد نزدیک بسته شد. در زمستان، صرف فصلی می‌تواند اثر مازاد موجودی را بر شکل منحنی بپوشاند.",
+      "متغیر چهارم، اندازهٔ موقعیت: هر قرارداد آتی هنری‌هاب معادل 10,000 MMBtu است؛ بنابراین ریسک هر حرکت قیمتی باید به دلار و نسبت به سرمایه محاسبه شود، نه به تعداد قرارداد."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: گاز طبیعی در برابر نفت خام",
+     "t": [
+      "گام 1، انحراف مطلق و درصدی گاز: 3,756 منهای 3,537 برابر 219 Bcf است؛ تقسیم آن بر میانگین پنج‌ساله، انحراف 6.19 درصد را می‌دهد که با رقم 6.2 درصد AGA هم‌خوان است.",
+      "گام 2، انحراف استانداردشده: اگر انحراف معیار تاریخی موجودی در این هفتهٔ سال را به‌صورت فرضی 150 Bcf در نظر بگیریم، z-score برابر 1.46 می‌شود؛ یعنی موجودی حدود یک‌ونیم انحراف معیار بالاتر از نرمال فصلی است. عدد 150 صرفاً فرضی است و باید از دادهٔ تاریخی EIA محاسبه شود.",
+      "گام 3، غافلگیری هفتگی: برداشت 55 Bcf در برابر انتظار 43 Bcf، غافلگیری 12 Bcf به نفع کاهش موجودی است. این عدد تنها 5.48 درصد از مازاد فصلی را جبران می‌کند؛ اگر چنین برداشت مازادی هر هفته تکرار شود، بستن کامل فاصله 18.25 هفته طول می‌کشد که از پایان فصل برداشت فراتر است.",
+      "گام 4، اندازهٔ واکنش قیمت: افت 3.897 به 3.607 دلار یعنی 0.29 دلار یا 7.44 درصد. ارزش اسمی یک قرارداد با قیمت 3.579 دلار برابر 35,790 دلار است، و همین حرکت 0.29 دلاری روی یک قرارداد 2,900 دلار تغییر ارزش می‌سازد.",
+      "گام 5، مقایسه با نفت خام: انحراف نفت خام حدود 1 درصد منفی است، اما در همان هفته افت 2.1 میلیون بشکه‌ای در برابر انتظار افزایش 860,000 بشکه‌ای، غافلگیری 2,960,000 بشکه‌ای ساخت. نتیجه آنکه در نفت خام سیگنال سطح ضعیف و سیگنال غافلگیری قوی است، و در گاز برعکس.",
+      "گام 6، کنترل ریسک فرضی: با سرمایهٔ فرضی 100,000 دلار و ریسک 1 درصد، سقف زیان 1,000 دلار است که روی یک قرارداد معادل فاصلهٔ حد ضرر 0.1 دلار یا 2.79 درصد از قیمت 3.579 دلار است؛ یعنی کمتر از نصف حرکت یک‌روزهٔ 17 دسامبر."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "انحراف فصلی متغیری کُند است و ممکن است ماه‌ها پایدار بماند؛ گام 3 نشان داد حتی غافلگیری‌های پی‌درپی مازاد را در یک فصل نمی‌بندد. استفادهٔ زمان‌بندی‌شده از آن بدون توجه به آب‌وهوا و شکل منحنی، ریسک بالایی دارد.",
+      "میانگین پنج‌ساله خود متغیر است و سال‌های غیرعادی را در بر دارد؛ همچنین قیمت روز گزارش نوسان بیشتری دارد و لغزش اجرای سفارش در این روزها بالاتر است. افزون بر این، در زمستان تقاضای گرمایشی در سرمای غیرعادی می‌تواند قیمت را مستقل از سطح انبار بالا ببرد.",
+      "این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "انحراف موجودی را نسبت به میانگین همان هفته در پنج سال گذشته بسنجید، نه نسبت به سطح خام.",
+    "غافلگیری گزارش (تغییر واقعی منهای انتظار) را جدا از انحراف سطح ثبت کنید.",
+    "انحراف را با بیس و اختلاف قراردادهای نزدیک و دور هم‌زمان بخوانید.",
+    "پیش‌بینی آب‌وهوا را به‌عنوان متغیر کنترل کنار سیگنال موجودی قرار دهید.",
+    "اندازهٔ موقعیت را با ارزش اسمی قرارداد و فاصلهٔ حد ضرر به دلار محاسبه کنید."
+   ],
+   "mistakes": [
+    "مقایسهٔ موجودی زمستان با موجودی تابستان بدون تعدیل فصلی.",
+    "یکی‌گرفتن غافلگیری یک هفته با تغییر وضعیت ساختاری بازار.",
+    "نادیده‌گرفتن نوسان بالای روز انتشار گزارش و لغزش اجرای سفارش.",
+    "تعمیم سیگنال گاز به نفت خام، در حالی که وضعیت انبار دو بازار متفاوت است."
+   ],
+   "terms": [
+    [
+     "Convenience Yield",
+     "بازده رفاهی؛ منفعت ضمنی نگهداری کالای فیزیکی که با افزایش موجودی به‌صورت غیرخطی کاهش می‌یابد."
+    ],
+    [
+     "Theory of Storage",
+     "نظریهٔ انبارداری؛ توضیح بیس با نرخ بهره، هزینهٔ انبارداری و بازده رفاهی."
+    ],
+    [
+     "Seasonal Deviation",
+     "انحراف فصلی؛ فاصلهٔ موجودی جاری از میانگین همان هفته در سال‌های گذشته، به‌صورت مطلق، درصدی یا استانداردشده."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Natural gas — Natural gas · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NG%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Natural gas (USD/MMBtu), source Natural gas · Yahoo Finance: daily close 3.579 on 2026-12-22; change over 1 day: 2.29%; change over 1 week: -7.09%; change over 1 month: 4.93%; change over 1 year: -10.17%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "WTI oil — FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-15",
+   "excerpt": "WTI oil (USD/bbl), source FRED DCOILWTICO: daily close 77.73 on 2026-12-15; change over 1 month: -15.47%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Natural Gas Storage Hits a 10-Year Mid-December High as January Futures Drop 7.44%",
+   "url": "https://energynewsbeat.co/enb-publisher-picks/natural-gas-storage-hits-a-10-year-mid-december-high-as-january-futures-drop-7-44/",
+   "publisher": "Energy News Beat",
+   "date": "2026-12-18",
+   "excerpt": "Stocks fell by 55 Bcf during the week ... 153 Bcf higher than last year at this time and 219 Bcf above the five-year average of 3,537 Bcf. At 3,756 Bcf, total working gas is above the five-year historical range. ... January 2027 futures settled Thursday, December 17, at $3.607/MMBtu ... lost 29.00 cents per million British thermal units, or 7.44% ... from the $3.897 settle on December 16 ... the lowest settlement since December 8, 2026",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Natural Gas Market Indicators – December 17, 2026",
+   "url": "https://aga.org/research-policy/resource-library/natural-gas-market-indicators-december-17-2026/",
+   "publisher": "American Gas Association",
+   "date": "2026-12-17",
+   "excerpt": "reaching an 11-month high of $3.97/MMBtu on December 10 before easing to $3.90/MMBtu on December 16. On December 10, the strip settled $0.90/MMBtu below the prompt month, its largest discount since January 28, 2026. ... Henry Hub spot prices will average $3.03/MMBtu for the 2026-2027 winter ... Net withdrawals from lower 48 underground storage totaled 55 Bcf for the week ending December 11 ... leaving inventories 6.2% above average and 4.2% above year-ago levels.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "US Natural Gas Stocks Fall (news stream)",
+   "url": "https://tradingeconomics.com/united-states/natural-gas-stocks-change/news/511166",
+   "publisher": "Trading Economics",
+   "date": "2026-12-17",
+   "excerpt": "fell by 55 billion cubic feet (bcf) to 3,756 bcf ... exceeding market expectations of a 43 bcf drawdown",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Weekly Crude Oil Storage as of December 11, 2026",
+   "url": "https://www.oilandgas360.com/crude-inventories-12-11/",
+   "publisher": "Oil & Gas 360",
+   "date": "2026-12-16",
+   "excerpt": "At 422.5 million barrels, U.S. crude oil inventories are 1% below the five-year average ... decreased by 2.1 million barrels from the previous week. ... Total motor gasoline inventories increased by 3.1 from last week ... are about 2% above the five year average ... Distillate fuel inventories increased by 0.6 from last week ... are about 5% below the five year average",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "US crude stocks fall, gasoline and distillate inventories rise, EIA says",
+   "url": "https://boereport.com/2026/12/16/us-crude-stocks-fall-gasoline-and-distillate-inventories-rise-eia-says-5/amp/",
+   "publisher": "BOE Report (Reuters)",
+   "date": "2026-12-16",
+   "excerpt": "Crude inventories fell by 2.1 million barrels to 422.5 million barrels in the week ended December 11 … compared with analysts' expectations in a Reuters poll for an 860,000-barrel rise … Global Brent futures were up $2.44 a barrel to $85.61 … US West Texas Intermediate futures were at $78.06 a barrel, up $1.98",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "The Fundamentals of Commodity Futures Returns",
+   "url": "https://econpapers.repec.org/RePEc:oup:revfin:v:17:y:2013:i:1:p:35-105",
+   "publisher": "Oxford University Press",
+   "date": "2013-01-01",
+   "excerpt": "Commodity futures risk premiums vary across commodities and over time depending on the level of physical inventories. The convenience yield is a decreasing, nonlinear function of inventories. Price measures, such as the futures basis, prior futures returns, prior spot returns, and spot price volatilities reflect the state of inventories and are informative about commodity futures risk premiums. We verify these theoretical predictions using a comprehensive data set on 31 commodity futures and physical inventories between 1971 and 2010. We find no evidence that the positions of participants in futures markets predict risk premiums on commodity futures.",
+   "authors": "Gary B. Gorton, Fumio Hayashi, K. Geert Rouwenhorst",
+   "venue": "Review of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Commodity Futures Prices: Some Evidence on Forecast Power, Premiums, and the Theory of Storage",
+   "url": "https://doi.org/10.1086/296385",
+   "publisher": "University of Chicago Press",
+   "date": "1987-01-01",
+   "excerpt": "The theory of storage explains the difference between contemporaneous futures and spot prices (the basis) [in terms of] interest rates, warehousing costs, and convenience yields ... We find evidence of forecast power for 10 of 21 commodities and time-varying expected premiums for five commodities.",
+   "authors": "Eugene F. Fama, Kenneth R. French",
+   "venue": "Journal of Business",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Commodity Futures Prices: Some Evidence on Forecast Power, Premiums, and the Theory of Storage (abstract)",
+   "url": "https://ideas.repec.org/a/ucp/jnlbus/v60y1987i1p55-73.html",
+   "publisher": "Journal of Business",
+   "date": "1987-01-01",
+   "excerpt": "We examine two models of commodity futures prices. The theory of storage explains the difference between contemporaneous futures and spot prices (the basis) ... We find evidence of variation in the basis in response to both interest rates and seasonals in convenience yields. ... We find evidence of forecast power for 10 of 21 commodities and time-varying expected premiums for five commodities.",
+   "authors": "Eugene F. Fama, Kenneth R. French",
+   "venue": "Journal of Business",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Weather, Storage, and Natural Gas Price Dynamics: Fundamentals and Volatility",
+   "url": "https://iaee.org/en/students/best_papers/Xiaoyi_Mu2.pdf",
+   "publisher": "Elsevier (published version); IAEE (paper text)",
+   "date": "2007",
+   "excerpt": "the weather surprise variable has a significant effect on the conditional volatility of natural gas prices ... volatility is considerably higher on Monday and the day when natural gas storage report is released ... a significant impact of the weather surprise on both the conditional mean and conditional volatility",
+   "authors": "Xiaoyi Mu",
+   "venue": "Energy Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "Natural Gas futures product overview",
+   "url": "https://www.cmegroup.com/education/courses/introduction-to-natural-gas/nat-gas-product-overview.html",
+   "publisher": "CME Group",
+   "date": "2026-12-23",
+   "excerpt": "Each Henry Hub futures contract represents 10,000 million British thermal units of deliverable natural gas. ... minimum tick price of $.001 per MMBtu ... Heating demand drives natural gas price higher during unusually cold winters.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 1174,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 242,
+ "queue_by": "omid",
+ "publish_at": "2027-03-31T12:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "NATGAS",
+    "name": "Natural gas",
+    "unit": "USD/MMBtu",
+    "source": "Natural gas · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/NG%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      3.343
+     ],
+     [
+      "2026-06-25",
+      3.231
+     ],
+     [
+      "2026-06-28",
+      3.181
+     ],
+     [
+      "2026-06-29",
+      3.275
+     ],
+     [
+      "2026-06-30",
+      3.22
+     ],
+     [
+      "2026-07-01",
+      3.196
+     ],
+     [
+      "2026-07-05",
+      3.245
+     ],
+     [
+      "2026-07-06",
+      3.265
+     ],
+     [
+      "2026-07-07",
+      3.212
+     ],
+     [
+      "2026-07-08",
+      3.012
+     ],
+     [
+      "2026-07-09",
+      2.94
+     ],
+     [
+      "2026-07-12",
+      2.897
+     ],
+     [
+      "2026-07-13",
+      2.904
+     ],
+     [
+      "2026-07-14",
+      2.924
+     ],
+     [
+      "2026-07-15",
+      2.858
+     ],
+     [
+      "2026-07-16",
+      2.911
+     ],
+     [
+      "2026-07-19",
+      2.86
+     ],
+     [
+      "2026-07-20",
+      2.865
+     ],
+     [
+      "2026-07-21",
+      2.925
+     ],
+     [
+      "2026-07-22",
+      2.916
+     ],
+     [
+      "2026-07-23",
+      2.871
+     ],
+     [
+      "2026-07-26",
+      2.767
+     ],
+     [
+      "2026-07-27",
+      2.662
+     ],
+     [
+      "2026-07-28",
+      2.725
+     ],
+     [
+      "2026-07-29",
+      2.758
+     ],
+     [
+      "2026-07-30",
+      2.747
+     ],
+     [
+      "2026-08-02",
+      2.781
+     ],
+     [
+      "2026-08-03",
+      2.682
+     ],
+     [
+      "2026-08-04",
+      2.688
+     ],
+     [
+      "2026-08-05",
+      2.64
+     ],
+     [
+      "2026-08-06",
+      2.662
+     ],
+     [
+      "2026-08-09",
+      2.794
+     ],
+     [
+      "2026-08-10",
+      2.767
+     ],
+     [
+      "2026-08-11",
+      2.804
+     ],
+     [
+      "2026-08-12",
+      2.727
+     ],
+     [
+      "2026-08-13",
+      2.733
+     ],
+     [
+      "2026-08-16",
+      2.69
+     ],
+     [
+      "2026-08-17",
+      2.776
+     ],
+     [
+      "2026-08-18",
+      2.814
+     ],
+     [
+      "2026-08-19",
+      2.733
+     ],
+     [
+      "2026-08-20",
+      2.773
+     ],
+     [
+      "2026-08-23",
+      2.782
+     ],
+     [
+      "2026-08-24",
+      2.77
+     ],
+     [
+      "2026-08-25",
+      2.842
+     ],
+     [
+      "2026-08-26",
+      2.907
+     ],
+     [
+      "2026-08-27",
+      2.888
+     ],
+     [
+      "2026-08-30",
+      2.935
+     ],
+     [
+      "2026-08-31",
+      2.904
+     ],
+     [
+      "2026-09-01",
+      2.956
+     ],
+     [
+      "2026-09-02",
+      2.913
+     ],
+     [
+      "2026-09-03",
+      2.975
+     ],
+     [
+      "2026-09-07",
+      2.916
+     ],
+     [
+      "2026-09-08",
+      2.822
+     ],
+     [
+      "2026-09-09",
+      2.834
+     ],
+     [
+      "2026-09-10",
+      2.831
+     ],
+     [
+      "2026-09-13",
+      2.896
+     ],
+     [
+      "2026-09-14",
+      2.919
+     ],
+     [
+      "2026-09-15",
+      2.891
+     ],
+     [
+      "2026-09-16",
+      2.901
+     ],
+     [
+      "2026-09-17",
+      2.912
+     ],
+     [
+      "2026-09-20",
+      2.836
+     ],
+     [
+      "2026-09-21",
+      2.965
+     ],
+     [
+      "2026-09-22",
+      3.023
+     ],
+     [
+      "2026-09-23",
+      3.297
+     ],
+     [
+      "2026-09-24",
+      3.196
+     ],
+     [
+      "2026-09-27",
+      3.0
+     ],
+     [
+      "2026-09-28",
+      3.011
+     ],
+     [
+      "2026-09-29",
+      3.026
+     ],
+     [
+      "2026-09-30",
+      2.967
+     ],
+     [
+      "2026-10-01",
+      3.035
+     ],
+     [
+      "2026-10-04",
+      3.066
+     ],
+     [
+      "2026-10-05",
+      3.114
+     ],
+     [
+      "2026-10-06",
+      3.203
+     ],
+     [
+      "2026-10-07",
+      3.168
+     ],
+     [
+      "2026-10-08",
+      3.22
+     ],
+     [
+      "2026-10-11",
+      3.167
+     ],
+     [
+      "2026-10-12",
+      3.283
+     ],
+     [
+      "2026-10-13",
+      3.198
+     ],
+     [
+      "2026-10-14",
+      3.236
+     ],
+     [
+      "2026-10-15",
+      3.116
+     ],
+     [
+      "2026-10-18",
+      3.058
+     ],
+     [
+      "2026-10-19",
+      2.963
+     ],
+     [
+      "2026-10-20",
+      2.79
+     ],
+     [
+      "2026-10-21",
+      2.796
+     ],
+     [
+      "2026-10-22",
+      2.64
+     ],
+     [
+      "2026-10-25",
+      2.602
+     ],
+     [
+      "2026-10-26",
+      2.697
+     ],
+     [
+      "2026-10-27",
+      2.817
+     ],
+     [
+      "2026-10-28",
+      2.952
+     ],
+     [
+      "2026-10-29",
+      2.898
+     ],
+     [
+      "2026-11-02",
+      2.856
+     ],
+     [
+      "2026-11-03",
+      2.895
+     ],
+     [
+      "2026-11-04",
+      2.959
+     ],
+     [
+      "2026-11-05",
+      2.947
+     ],
+     [
+      "2026-11-06",
+      2.998
+     ],
+     [
+      "2026-11-09",
+      3.218
+     ],
+     [
+      "2026-11-10",
+      3.296
+     ],
+     [
+      "2026-11-11",
+      3.215
+     ],
+     [
+      "2026-11-12",
+      3.34
+     ],
+     [
+      "2026-11-13",
+      3.23
+     ],
+     [
+      "2026-11-16",
+      3.122
+     ],
+     [
+      "2026-11-17",
+      3.208
+     ],
+     [
+      "2026-11-18",
+      3.372
+     ],
+     [
+      "2026-11-19",
+      3.268
+     ],
+     [
+      "2026-11-20",
+      3.411
+     ],
+     [
+      "2026-11-23",
+      3.184
+     ],
+     [
+      "2026-11-24",
+      3.323
+     ],
+     [
+      "2026-11-25",
+      3.269
+     ],
+     [
+      "2026-11-27",
+      3.491
+     ],
+     [
+      "2026-11-30",
+      3.383
+     ],
+     [
+      "2026-12-01",
+      3.485
+     ],
+     [
+      "2026-12-02",
+      3.552
+     ],
+     [
+      "2026-12-03",
+      3.659
+     ],
+     [
+      "2026-12-04",
+      3.584
+     ],
+     [
+      "2026-12-07",
+      3.477
+     ],
+     [
+      "2026-12-08",
+      3.607
+     ],
+     [
+      "2026-12-09",
+      3.648
+     ],
+     [
+      "2026-12-10",
+      3.974
+     ],
+     [
+      "2026-12-11",
+      3.971
+     ],
+     [
+      "2026-12-14",
+      3.939
+     ],
+     [
+      "2026-12-15",
+      3.852
+     ],
+     [
+      "2026-12-16",
+      3.897
+     ],
+     [
+      "2026-12-17",
+      3.607
+     ],
+     [
+      "2026-12-18",
+      3.571
+     ],
+     [
+      "2026-12-21",
+      3.499
+     ],
+     [
+      "2026-12-22",
+      3.579
+     ]
+    ]
+   },
+   {
+    "id": "OIL",
+    "name": "WTI oil",
+    "unit": "USD/bbl",
+    "source": "FRED DCOILWTICO",
+    "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+    "pts": [
+     [
+      "2026-06-24",
+      71.92
+     ],
+     [
+      "2026-06-25",
+      69.23
+     ],
+     [
+      "2026-06-28",
+      70.75
+     ],
+     [
+      "2026-06-29",
+      69.5
+     ],
+     [
+      "2026-06-30",
+      68.58
+     ],
+     [
+      "2026-07-01",
+      68.69
+     ],
+     [
+      "2026-07-05",
+      68.55
+     ],
+     [
+      "2026-07-06",
+      70.44
+     ],
+     [
+      "2026-07-07",
+      73.52
+     ],
+     [
+      "2026-07-08",
+      72.08
+     ],
+     [
+      "2026-07-09",
+      71.41
+     ],
+     [
+      "2026-07-12",
+      78.14
+     ],
+     [
+      "2026-07-13",
+      79.34
+     ],
+     [
+      "2026-07-14",
+      79.6
+     ],
+     [
+      "2026-07-15",
+      78.95
+     ],
+     [
+      "2026-07-16",
+      82.49
+     ],
+     [
+      "2026-07-19",
+      83.23
+     ],
+     [
+      "2026-07-20",
+      84.91
+     ],
+     [
+      "2026-07-21",
+      86.83
+     ],
+     [
+      "2026-07-22",
+      92.19
+     ],
+     [
+      "2026-07-23",
+      89.31
+     ],
+     [
+      "2026-07-26",
+      82.61
+     ],
+     [
+      "2026-07-27",
+      79.26
+     ],
+     [
+      "2026-07-28",
+      84.46
+     ],
+     [
+      "2026-07-29",
+      83.59
+     ],
+     [
+      "2026-07-30",
+      84.67
+     ],
+     [
+      "2026-08-02",
+      80.34
+     ],
+     [
+      "2026-08-03",
+      75.77
+     ],
+     [
+      "2026-08-04",
+      75.22
+     ],
+     [
+      "2026-08-05",
+      77.29
+     ],
+     [
+      "2026-08-06",
+      78.18
+     ],
+     [
+      "2026-08-09",
+      82.13
+     ],
+     [
+      "2026-08-10",
+      83.2
+     ],
+     [
+      "2026-08-11",
+      83.27
+     ],
+     [
+      "2026-08-12",
+      81.25
+     ],
+     [
+      "2026-08-13",
+      82.4
+     ],
+     [
+      "2026-08-16",
+      84.5
+     ],
+     [
+      "2026-08-17",
+      84.94
+     ],
+     [
+      "2026-08-18",
+      85.83
+     ],
+     [
+      "2026-08-19",
+      87.83
+     ],
+     [
+      "2026-08-20",
+      87.06
+     ],
+     [
+      "2026-08-23",
+      85.01
+     ],
+     [
+      "2026-08-24",
+      82.36
+     ],
+     [
+      "2026-08-25",
+      82.23
+     ],
+     [
+      "2026-08-26",
+      83.53
+     ],
+     [
+      "2026-08-27",
+      83.4
+     ],
+     [
+      "2026-08-30",
+      85.76
+     ],
+     [
+      "2026-08-31",
+      90.22
+     ],
+     [
+      "2026-09-01",
+      91.01
+     ],
+     [
+      "2026-09-02",
+      91.3
+     ],
+     [
+      "2026-09-03",
+      91.48
+     ],
+     [
+      "2026-09-07",
+      93.03
+     ],
+     [
+      "2026-09-08",
+      96.05
+     ],
+     [
+      "2026-09-09",
+      102.48
+     ],
+     [
+      "2026-09-10",
+      100.05
+     ],
+     [
+      "2026-09-13",
+      101.39
+     ],
+     [
+      "2026-09-14",
+      105.83
+     ],
+     [
+      "2026-09-15",
+      102.43
+     ],
+     [
+      "2026-09-16",
+      101.91
+     ],
+     [
+      "2026-09-17",
+      100.3
+     ],
+     [
+      "2026-09-20",
+      95.78
+     ],
+     [
+      "2026-09-21",
+      94.59
+     ],
+     [
+      "2026-09-22",
+      92.16
+     ],
+     [
+      "2026-09-23",
+      94.61
+     ],
+     [
+      "2026-09-24",
+      92.41
+     ],
+     [
+      "2026-09-27",
+      92.6
+     ],
+     [
+      "2026-09-28",
+      89.38
+     ],
+     [
+      "2026-09-29",
+      90.42
+     ],
+     [
+      "2026-09-30",
+      92.87
+     ],
+     [
+      "2026-10-01",
+      91.11
+     ],
+     [
+      "2026-10-04",
+      89.43
+     ],
+     [
+      "2026-10-05",
+      89.44
+     ],
+     [
+      "2026-10-06",
+      88.28
+     ],
+     [
+      "2026-10-07",
+      91.49
+     ],
+     [
+      "2026-10-08",
+      91.85
+     ],
+     [
+      "2026-10-11",
+      93.74
+     ],
+     [
+      "2026-10-12",
+      94.14
+     ],
+     [
+      "2026-10-13",
+      95.09
+     ],
+     [
+      "2026-10-14",
+      97.97
+     ],
+     [
+      "2026-10-15",
+      101.41
+     ],
+     [
+      "2026-10-18",
+      103.66
+     ],
+     [
+      "2026-10-19",
+      101.79
+     ],
+     [
+      "2026-10-20",
+      97.15
+     ],
+     [
+      "2026-10-21",
+      99.47
+     ],
+     [
+      "2026-10-22",
+      103.27
+     ],
+     [
+      "2026-10-25",
+      101.76
+     ],
+     [
+      "2026-10-26",
+      99.9
+     ],
+     [
+      "2026-10-27",
+      102.78
+     ],
+     [
+      "2026-10-28",
+      102.0
+     ],
+     [
+      "2026-10-29",
+      104.12
+     ],
+     [
+      "2026-11-02",
+      96.46
+     ],
+     [
+      "2026-11-03",
+      96.09
+     ],
+     [
+      "2026-11-04",
+      88.12
+     ],
+     [
+      "2026-11-05",
+      90.52
+     ],
+     [
+      "2026-11-06",
+      90.83
+     ],
+     [
+      "2026-11-09",
+      86.85
+     ],
+     [
+      "2026-11-10",
+      86.04
+     ],
+     [
+      "2026-11-11",
+      86.53
+     ],
+     [
+      "2026-11-12",
+      88.74
+     ],
+     [
+      "2026-11-13",
+      88.56
+     ],
+     [
+      "2026-11-16",
+      85.72
+     ],
+     [
+      "2026-11-17",
+      86.01
+     ],
+     [
+      "2026-11-18",
+      83.26
+     ],
+     [
+      "2026-11-19",
+      83.21
+     ],
+     [
+      "2026-11-20",
+      83.98
+     ],
+     [
+      "2026-11-23",
+      80.17
+     ],
+     [
+      "2026-11-24",
+      82.05
+     ],
+     [
+      "2026-11-25",
+      83.68
+     ],
+     [
+      "2026-11-27",
+      83.08
+     ],
+     [
+      "2026-11-30",
+      82.4
+     ],
+     [
+      "2026-12-01",
+      86.41
+     ],
+     [
+      "2026-12-02",
+      86.99
+     ],
+     [
+      "2026-12-03",
+      84.36
+     ],
+     [
+      "2026-12-04",
+      83.15
+     ],
+     [
+      "2026-12-07",
+      81.59
+     ],
+     [
+      "2026-12-08",
+      82.29
+     ],
+     [
+      "2026-12-09",
+      82.01
+     ],
+     [
+      "2026-12-10",
+      81.91
+     ],
+     [
+      "2026-12-11",
+      77.2
+     ],
+     [
+      "2026-12-14",
+      77.52
+     ],
+     [
+      "2026-12-15",
+      76.08
+     ],
+     [
+      "2026-12-16",
+      78.34
+     ],
+     [
+      "2026-12-17",
+      81.51
+     ],
+     [
+      "2026-12-18",
+      81.25
+     ],
+     [
+      "2026-12-21",
+      81.94
+     ],
+     [
+      "2026-12-22",
+      84.34
+     ]
+    ]
+   }
+  ]
+ }
+}

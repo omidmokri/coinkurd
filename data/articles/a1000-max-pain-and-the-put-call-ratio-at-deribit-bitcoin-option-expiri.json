@@ -1,0 +1,1584 @@
+{
+ "slug": "a1000-max-pain-and-the-put-call-ratio-at-deribit-bitcoin-option-expiri",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T13:00:16+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     2
+    ],
+    [
+     3,
+     1,
+     2
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [],
+    [
+     6
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     9
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     2
+    ],
+    [
+     5,
+     9,
+     1,
+     10
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   [
+    [
+     2,
+     3
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    2
+   ],
+   [
+    7
+   ],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [
+     {
+      "expr": "(64000 - 48033.77) ÷ 48033.77 × 100",
+      "result": "33.24",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "83796 ÷ 113342",
+      "result": "0.74",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "80 × (60000 - 45000) + 10 × (80000 - 45000)",
+      "result": "1550000",
+      "given": {
+       "hypothetical call OI at 45000 (BTC)": 20,
+       "hypothetical call OI at 60000 (BTC)": 60,
+       "hypothetical call OI at 80000 (BTC)": 120,
+       "hypothetical put OI at 45000 (BTC)": 150,
+       "hypothetical put OI at 60000 (BTC)": 80,
+       "hypothetical put OI at 80000 (BTC)": 10
+      }
+     },
+     {
+      "expr": "20 × (60000 - 45000) + 10 × (80000 - 60000)",
+      "result": "500000",
+      "given": {}
+     },
+     {
+      "expr": "20 × (80000 - 45000) + 60 × (80000 - 60000)",
+      "result": "1900000",
+      "given": {}
+     },
+     {
+      "expr": "(150 + 80 + 10) ÷ (20 + 60 + 120)",
+      "result": "1.2",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "52557.7 ÷ 54360.6 × 100",
+      "result": "96.68",
+      "given": {}
+     },
+     {
+      "expr": "70115.4 ÷ 34.1 × 100",
+      "result": "205617",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "55.45 ÷ 20",
+      "result": "2.77",
+      "given": {}
+     },
+     {
+      "expr": "48033.77 × 2.77 ÷ 100",
+      "result": "1330.54",
+      "given": {}
+     },
+     {
+      "expr": "55.45 ÷ 17.0",
+      "result": "3.26",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "64000 - 48033.77",
+      "result": "15966.23",
+      "given": {}
+     },
+     {
+      "expr": "15966.23 ÷ 1330.54",
+      "result": "12.00",
+      "given": {}
+     },
+     {
+      "expr": "64000 - 47816",
+      "result": "16184",
+      "given": {}
+     },
+     {
+      "expr": "16184 - 15966.23",
+      "result": "217.77",
+      "given": {}
+     },
+     {
+      "expr": "217.77 ÷ 16184 × 100",
+      "result": "1.35",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "Max Pain و نسبت Put به Call در سررسید اختیارهای بیت‌کوین دریبیت: آزمون تجربی اثر سررسید",
+   "dek": "آموزش کمی‌سازی دو شاخص پرطرفدار سررسید اختیارها، Max Pain و نسبت Put به Call، روی سررسید 25 دسامبر 2026 دریبیت؛ و طراحی یک آزمون تجربی برای اینکه بدانیم «کشش قیمت به سمت Max Pain» واقعاً در داده دیده می‌شود یا فقط یک روایت است.",
+   "sections": [
+    {
+     "h": "بستر موضوع: سررسید 9.84 میلیارد دلاری و Max Pain در 64000 دلار",
+     "t": [
+      "اختیارهای بیت‌کوین دریبیت با 9.84 میلیارد دلار موقعیت باز در 25 دسامبر 2026، ساعت 08:00 به وقت UTC تسویه می‌شوند؛ اگر هر قرارداد را در قیمت اعمالش ضرب کنیم، رقم به 15.54 میلیارد دلار می‌رسد. در لحظهٔ استخراج داده در 13 دسامبر، شاخص بیت‌کوین دریبیت 47816 دلار بود و Max Pain این سررسید در 64000 دلار، یعنی 33.8 درصد بالاتر، قرار داشت.",
+      "کوین‌بیس مارکتس هم گزارش داد 41 درصد موقعیت باز اختیارهای بیت‌کوین آن صرافی در همین سررسید منقضی می‌شود، با تمرکز موقعیت‌ها در قیمت‌های اعمال 45000، 60000 و 80000 دلار و سطح Max Pain مرجع 66000 دلار. بیت‌کوین در 22 دسامبر روی 48033.77 دلار بسته شد و فاصلهٔ آن تا 64000 دلار هنوز 33.24 درصد است.",
+      "در سطح کل سررسیدها، داده‌های 6 دسامبر 113342 بیت‌کوین موقعیت باز Call و 83796 بیت‌کوین موقعیت باز Put نشان می‌داد؛ نسبت Put به Call بر پایهٔ موقعیت باز حدود 0.74 است. همزمان Putها در فاصلهٔ برابر از قیمت، 32 واحد درصد نوسان ضمنی بیشتری از Callها داشتند؛ یعنی بازار برای بیمهٔ نزولی صرف بیشتری می‌پرداخت."
+     ]
+    },
+    {
+     "h": "مفهوم: Max Pain، نسبت Put به Call و سازوکار پوشش ریسک",
+     "t": [
+      "Max Pain قیمتی است که اگر دارایی پایه در لحظهٔ تسویه دقیقاً در آن باشد، مجموع ارزش ذاتی همهٔ اختیارهای خریدار و فروش باز کمترین مقدار را دارد؛ یعنی کمترین پرداخت به دارندگان اختیار. روایت بازار این است که فروشندگان اختیار، قیمت را به سمت این سطح «می‌کشند». این روایت فرضیه است، نه قانون.",
+      "سازوکار علمی‌تری که می‌تواند چنین اثری بسازد، پوشش دلتا است: پژوهش‌ها نشان می‌دهند بازتنظیم پوشش معامله‌گرانی که موقعیت اختیار خود را هج می‌کنند، بسته به علامت موقعیتشان نوسان سهم پایه را افزایش یا کاهش می‌دهد. وقتی بازارسازان در مجموع اختیار خریده‌اند، خرید در افت و فروش در رشد، قیمت را به قیمت‌های اعمال پرحجم نزدیک نگه می‌دارد.",
+      "نسبت Put به Call (PCR) را می‌توان بر پایهٔ حجم معاملات یا موقعیت باز ساخت. پژوهش معتبر در این حوزه PCR را از حجم معاملاتی ساخته که خریداران برای باز کردن موقعیت جدید آغاز کرده‌اند؛ دادهٔ عمومی موقعیت باز این تفکیک را ندارد و نباید محتوای اطلاعاتی یکسانی از آن انتظار داشت."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: خوشه‌بندی قیمت در سررسید و محتوای اطلاعاتی حجم اختیار",
+     "t": [
+      "نی، پیرسون و پوتشمن (2005) در Journal of Financial Economics نشان دادند قیمت سهام دارای اختیار در روزهای سررسید حول قیمت‌های اعمال خوشه می‌شود و بنابراین واقعاً تغییر می‌کند. کار بعدی پیرسون، پوتشمن و وایت رابطهٔ منفی و معنادار آماری و اقتصادی میان موقعیت خالص هج‌کنندگان و نوسان بازده سهم را گزارش کرد.",
+      "پن و پوتشمن (2006) در Review of Financial Studies یافتند سهام با PCR پایین در روز بعد بیش از 40 واحد پایه و در هفتهٔ بعد بیش از 1 درصد از سهام با PCR بالا بهتر عمل می‌کنند، و منشأ آن را اطلاعات غیرعمومی معامله‌گران اختیار دانستند، نه ناکارایی بازار.",
+      "برای بیت‌کوین، پژوهش «The Bitcoin VIX» با بیش از 7 میلیون قیمت اختیار دریبیت شاخص‌های نوسان ضمنی با سررسید یک هفته تا سه ماه ساخت و آن را با سهام آمریکا، نفت و طلا مقایسه کرد. این شواهد نشان می‌دهند سطح نوسان بیت‌کوین بسیار بالاتر است؛ پس هر اثر چسبندگی سررسید باید در برابر حرکت تصادفی بسیار بزرگ‌تری سنجیده شود."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: طراحی آزمون تجربی اثر سررسید",
+     "t": [
+      "متغیر وابسته: فاصلهٔ نسبی قیمت تسویه از Max Pain، یعنی قدرمطلق تفاضل تقسیم بر قیمت، که در 7 روز پیش از سررسید و در لحظهٔ تسویه اندازه گرفته می‌شود.",
+      "گروه کنترل: همان فاصله در هفته‌های بدون سررسید بزرگ با تاریخ‌های ساختگی، تا مشخص شود همگرایی مشاهده‌شده بیشتر از همگرایی تصادفی است یا نه.",
+      "نرمال‌سازی با نوسان: فاصله را بر حرکت روزانهٔ مورد انتظار تقسیم کنید. طبق راهنمای دریبیت، DVOL تقسیم بر 20 تخمین تقریبی حرکت روزانه است؛ دقیق‌تر آن تقسیم بر ریشهٔ 365 است.",
+      "متغیر کنترلی PCR: هم PCR موقعیت باز و هم چولگی نوسان ضمنی Putها را ثبت کنید و اثر Max Pain را مشروط به آن‌ها بسنجید؛ ادبیات اطلاعات را در حجم آغازشده توسط خریدار یافته است، نه در موقعیت باز کل."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: محاسبهٔ Max Pain و سنجش فاصله با نوسان",
+     "t": [
+      "گام 1، Max Pain در یک دفتر فرضی: با سه قیمت اعمال پرتمرکز 45000، 60000 و 80000 دلار، و موقعیت باز فرضی Call به ترتیب 20، 60 و 120 بیت‌کوین و Put به ترتیب 150، 80 و 10 بیت‌کوین، پرداخت به دارندگان در تسویه 45000 دلار برابر 1550000 دلار، در 60000 دلار برابر 500000 دلار و در 80000 دلار برابر 1900000 دلار است؛ پس Max Pain این دفتر 60000 دلار است و PCR آن 1.2.",
+      "گام 2، ترکیب واقعی سررسید: از 54360.6 بیت‌کوینی که در قیمت 47916 دلار در سود تمام می‌شود، 52557.7 بیت‌کوین Put است؛ یعنی 96.68 درصد. Callهای 80000 دلار و بالاتر هم 70115.4 بیت‌کوین یا 34.1 درصد کل موقعیت باز را تشکیل می‌دهند؛ پس کل موقعیت باز حدود 205617 بیت‌کوین است.",
+      "گام 3، حرکت روزانهٔ مورد انتظار: آخرین DVOL گزارش‌شده 55.45 بود؛ با قاعدهٔ تقسیم بر 20، حرکت روزانهٔ مورد انتظار حدود 2.77 درصد و روی قیمت 48033.77 دلار حدود 1330.54 دلار است. برای مقایسه، VIX سهام آمریکا روی 17.0 واحد است و DVOL حدود 3.26 برابر آن است.",
+      "گام 4، فاصله بر حسب نوسان: تفاضل 64000 و 48033.77 برابر 15966.23 دلار و معادل حدود 12.00 برابر حرکت روزانهٔ مورد انتظار است. از 13 تا 22 دسامبر، فاصله از 16184 دلار فقط 217.77 دلار کم شده، یعنی 1.35 درصد از شکاف؛ دادهٔ این سررسید تا امروز شاهدی بر کشش قوی به سمت Max Pain نیست."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "Max Pain یک لحظه‌نگار است و با هر تغییر موقعیت باز جابه‌جا می‌شود؛ دو منبع در فاصلهٔ دو روز 64000 و 66000 دلار گزارش کرده‌اند. آن را هدف قیمتی تلقی نکنید.",
+      "شواهد خوشه‌بندی در سهام آمریکا با نوسان بسیار کمتر به دست آمده؛ در بازاری که نوسان ضمنی‌اش چند برابر VIX است، اثر هج ممکن است در برابر جریان‌های بزرگ‌تر محو شود.",
+      "PCR موقعیت باز را با PCR حجم آغازشده توسط خریدار یکی ندانید و از یک سررسید منفرد نتیجهٔ آماری نگیرید. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "Max Pain را از دادهٔ موقعیت باز همان روز و همان صرافی محاسبه کرده‌ام.",
+    "فاصلهٔ قیمت تا Max Pain را بر حسب حرکت روزانهٔ مورد انتظار بیان کرده‌ام.",
+    "PCR موقعیت باز و چولگی نوسان ضمنی را جداگانه ثبت کرده‌ام.",
+    "برای آزمون، گروه کنترل از هفته‌های بدون سررسید ساخته‌ام.",
+    "ساعت دقیق تسویهٔ دریبیت را در محاسبه لحاظ کرده‌ام."
+   ],
+   "mistakes": [
+    "تلقی Max Pain به‌عنوان هدف قیمتی قطعی.",
+    "یکی‌دانستن PCR موقعیت باز با PCR حجم آغازشده توسط خریدار.",
+    "تعمیم شواهد سهام کم‌نوسان به بیت‌کوین بدون نرمال‌سازی با نوسان.",
+    "نتیجه‌گیری از یک سررسید منفرد به‌جای نمونهٔ آماری."
+   ],
+   "terms": [
+    [
+     "Max Pain",
+     "قیمتی که در آن مجموع ارزش ذاتی اختیارهای باز در سررسید کمینه می‌شود."
+    ],
+    [
+     "Put-Call Ratio",
+     "نسبت حجم یا موقعیت باز اختیارهای فروش به اختیارهای خرید."
+    ],
+    [
+     "DVOL",
+     "شاخص نوسان ضمنی 30 روزهٔ بیت‌کوین دریبیت، به صورت سالانه."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin's Christmas Options Expiry Holds $9.84 Billion and a $64,000 Max Pain",
+   "url": "https://coinstats.app/news/5bb30f7b5ebf91f4d1c1bbc21cead1e1ded51e5e6bfd6bdf57c28a6c4f42ba64_Bitcoins-Christmas-Options-Expiry-Holds-984-Billion-and-a-64000-Max-Pain/",
+   "publisher": "CoinStats News",
+   "date": "2026-12-13",
+   "excerpt": "Bitcoin options with $9.84 billion of open interest settle on 25 December. ... Multiplying each contract by its strike gives $15.54 billion. ... Max pain for the expiry sits at $64,000, or 33.8% above the index. ... Calls at or above $80,000 total 70,115.4 BTC, or 34.1% of all open interest. ... Of the 54,360.6 BTC that finishes in the money at $47,916, puts account for 52,557.7 BTC. ... The exchange's bitcoin index was $47,816 when the data was pulled at 23:10 UTC on 13 December. ... Deribit settles its 25 December 2026 bitcoin options at 08:00 UTC on that date.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Coinbase Markets says 41% of Bitcoin options open interest expires December 25",
+   "url": "https://cryptobriefing.com/coinbase-bitcoin-options-december-25-expiry/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-11",
+   "excerpt": "41% of open interest on the exchange’s Bitcoin options sits in contracts that expire on December 25. ... Coinbase Markets also flagged three strikes where positioning clusters: $45,000, $60,000 and $80,000. ... Bitcoin was trading at approximately $46,716 when the December 11 update was posted. ... The max-pain reference level was cited at $66,000. ... At roughly $46,716, Bitcoin is about $19,000 below the $66,000 reference level.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin's $8.6 billion Christmas options expiry carries a downside premium",
+   "url": "https://cryptoslate.com/bitcoins-8-6-billion-christmas-options-expiry-carries-a-downside-premium/",
+   "publisher": "CryptoSlate",
+   "date": "2026-12-06",
+   "excerpt": "The 02:31 UTC Andra Markets' options snapshot showed 113,342 BTC of open calls and 83,796 BTC of open puts. The dashboard put the total across expiries at $19.7 billion. For the Christmas expiry, the dashboard showed implied volatility of 118% about 20% below the prevailing Bitcoin price ... Implied volatility near the prevailing price was 97%. Puts carried 32 percentage points more implied volatility at comparable distances from Bitcoin's price. Deribit's Bitcoin index stood at $43,671 in the same update.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "$7 billion Bitcoin options expiry shows bearish shift ahead of Fed decision",
+   "url": "https://coincentral.com/7-billion-bitcoin-options-expiry-shows-bearish-shift-ahead-of-fed-decision/",
+   "publisher": "CoinCentral",
+   "date": "2026-11-27",
+   "excerpt": "Deribit's volatility curve has inverted, so short-dated options now cost more than options running into 2027. ... That was true in October, when Deribit data showed front-month implied volatility near 36% against about 39% ... Implied volatility sits near 68% for the nearest expiry, about 53% for early December, and 47% to 48% for mid-2027. ... Deribit's DVOL index, which tracks expected 30-day swings, rose to 55.45, up from 38 in October ... above its multi-month range of 34 to 43. ... Bitcoin was trading near $62,000.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Does Option Trading Have a Pervasive Impact on Underlying Stock Prices?",
+   "url": "https://ou.edu/dam/price/Finance/CFS/paper/pdf/pearsonPoteshmanWhite.pdf",
+   "publisher": "University of Illinois at Urbana-Champaign (working paper, hosted by University of Oklahoma)",
+   "date": "2006-07-31",
+   "excerpt": "rebalancing by traders who hedge their option positions increases (decreases) underlying stock return volatility ... finds a statistically and economically significant negative relationship between stock return volatility ... the prices of optioned stocks cluster at strike prices—and therefore are altered—on option expiration dates",
+   "authors": "Neil D. Pearson, Allen M. Poteshman, Joshua White",
+   "venue": "Working paper (preliminary); builds on Ni, Pearson and Poteshman (2005), Journal of Financial Economics 78(1): 49-87",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "The Information in Option Volume for Future Stock Prices",
+   "url": "https://www.nber.org/papers/w10925",
+   "publisher": "NBER; Review of Financial Studies",
+   "date": "2006-09-01",
+   "excerpt": "We present strong evidence that option trading volume contains information about future stock price movements. ... we construct put-call ratios from option volume initiated by buyers to open new positions. ... stocks with low put-call ratios outperform stocks with high put-call ratios by more than 40 basis points on the next day ... more than 1% over the next week ... non-public information possessed by option traders rather than market inefficiency",
+   "authors": "Jun Pan, Allen M. Poteshman",
+   "venue": "Review of Financial Studies 19(3): 871-908",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "The Bitcoin VIX and its Variance Risk Premium",
+   "url": "https://sro.sussex.ac.uk/id/eprint/91094/",
+   "publisher": "University of Sussex Research Online",
+   "date": "2020",
+   "excerpt": "We acquire a unique dataset of high-frequency traded prices for bitcoin call and put options from the Deribit cryptocurrency derivatives exchange, by 15-minute sampling via the application programming interface. We use these prices to construct a term structure of bitcoin implied volatility indices using a variance swap fair-value formula that is employed by the CBOE for the VIX, an index commonly referred to as the 'investor fear gauge' for the US stock market. Employing over 7 million option prices, we construct the bitcoin implied volatility indices with maturities from one week to three months, sampled every 15 minutes from March 2019 to March 2020. ... We also examine the relationship between bitcoin's 30-day realised variance, volatility index and variance risk premium with their equivalent for US equities, oil, gold, the USD/EUR exchange rate and the 10-year US treasury note.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "DVOL — Deribit Implied Volatility Index",
+   "url": "https://medium.com/deribitofficial/dvol-deribit-implied-volatility-index-72bda8b22ce6",
+   "publisher": "Deribit (official blog)",
+   "date": "2021-03-31",
+   "excerpt": "It gives the 30 day (forward-looking) annualised expectation of volatility. ... uses the implied volatility smile of the relevant expiries to output one number ... To get a rough idea of the expected daily move in Bitcoin, just divide this value by 20. ... More precisely, you should divide DVOL by the square root of 365 to get an estimate of the expected daily move.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  }
+ ],
+ "words": 1127,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 1000,
+ "queue_by": "editor",
+ "publish_at": "2027-03-22T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1617 @@
+{
+ "slug": "a0370-modelling-liquidity-risk-and-its-effect-on-money-management",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T12:58:03+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     5
+    ],
+    [
+     1,
+     2,
+     4
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     10
+    ],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     7,
+     10
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     6
+    ],
+    []
+   ],
+   [
+    [
+     5,
+     7
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    7
+   ],
+   [
+    7
+   ],
+   [
+    8
+   ],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "1.5 ÷ 13 × 100",
+      "result": "11.5",
+      "given": {}
+     },
+     {
+      "expr": "13 ÷ 1.5",
+      "result": "8.67",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "17.0 ÷ 15.87",
+      "result": "1.07",
+      "given": {
+       "sqrt of 252 trading days": 15.87,
+       "trading days": 252
+      }
+     },
+     {
+      "expr": "1.07 × 1.65",
+      "result": "1.77",
+      "given": {
+       "one-sided z for 95% (assumption)": 1.65,
+       "confidence %": 95
+      }
+     },
+     {
+      "expr": "100000 × 1.77 ÷ 100",
+      "result": "1770",
+      "given": {
+       "hypothetical portfolio (USD)": 100000
+      }
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 0.6 ÷ 100",
+      "result": "600",
+      "given": {
+       "hypothetical portfolio (USD)": 100000
+      }
+     },
+     {
+      "expr": "1770 + 600",
+      "result": "2370",
+      "given": {}
+     },
+     {
+      "expr": "600 ÷ 2370 × 100",
+      "result": "25.3",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "36 ÷ 15.87",
+      "result": "2.27",
+      "given": {
+       "sqrt of 252 trading days": 15.87
+      }
+     },
+     {
+      "expr": "2.27 × 1.65",
+      "result": "3.75",
+      "given": {
+       "one-sided z for 95% (assumption)": 1.65
+      }
+     },
+     {
+      "expr": "100000 × 3.75 ÷ 100",
+      "result": "3750",
+      "given": {
+       "hypothetical portfolio (USD)": 100000
+      }
+     },
+     {
+      "expr": "3750 + 600",
+      "result": "4350",
+      "given": {}
+     },
+     {
+      "expr": "4350 ÷ 2370",
+      "result": "1.84",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2000 ÷ 2370 × 100000",
+      "result": "84388",
+      "given": {
+       "hypothetical daily risk budget (USD)": 2000,
+       "hypothetical portfolio (USD)": 100000
+      }
+     },
+     {
+      "expr": "2000 ÷ 4350 × 100000",
+      "result": "45977",
+      "given": {
+       "hypothetical daily risk budget (USD)": 2000
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "مدل‌سازی ریسک نقدینگی و تأثیر آن بر مدیریت سرمایه",
+   "dek": "آموزش کمی‌سازی ریسک نقدینگی: بیاموزید که چگونه هزینهٔ خروج و هم‌حرکتی نقدینگی با بحران را به ارزش در معرض ریسک بیفزایید و اندازهٔ موقعیت را با دادهٔ امروز بازار تعدیل کنید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: دفتر سفارش نازک در آستانهٔ تعطیلات",
+     "t": [
+      "ریسک نقدینگی معمولاً زمانی دیده می‌شود که دیگر برای مدیریت آن دیر است. یادداشت Goldman Sachs در 20 نوامبر 2026 عمق بهترین سطح دفتر سفارش (Top-of-Book) در قراردادهای آتی E-mini شاخص S&P 500 را تنها 1.5 میلیون دلار برآورد کرد، در حالی که میانگین بلندمدت این سنجه بین 13 تا 18 میلیون دلار است و مرز تنش را 7 میلیون دلار می‌داند. در همان دوره، سفارش‌های نه‌چندان بزرگ قیمت قرارداد را 0.4 تا 0.6 درصد جابه‌جا می‌کردند.",
+      "هم‌زمان، بدهی حساب‌های مارجین در نوامبر 88 میلیارد دلار (6.1 درصد) کاهش یافت و به 1.36 تریلیون دلار رسید؛ سقف آن در ژوئن 1.50 تریلیون دلار بود. فروش اجباری ناشی از اهرم، همان سازوکاری است که نقدینگی بازار را در کوتاه‌مدت می‌بلعد.",
+      "اکنون فضای بازار آرام‌تر است: S&P 500 در 21 دسامبر روی 7349.16 بسته شد و VIX با تغییر یک‌ماههٔ -52.63 درصدی به 17.0 رسید. اما فصل تعطیلات، به تعبیر گزارش Trade Ideas، با حجم کمتر، اسپرد پهن‌تر و لغزش قیمت (Slippage) بیشتر همراه است؛ یعنی آرامش قیمت با عمق کافی بازار یکی نیست."
+     ]
+    },
+    {
+     "h": "مفهوم: دو چهرهٔ ریسک نقدینگی و پیوند آن‌ها",
+     "t": [
+      "ریسک نقدینگی دو جزء دارد. نقدینگی بازار (Market Liquidity) یعنی سهولت معامله‌کردن یک دارایی بدون جابه‌جاکردن قیمت؛ نقدینگی تأمین مالی (Funding Liquidity) یعنی توان معامله‌گر برای تأمین وجه و وثیقه. Brunnermeier و Pedersen نشان دادند این دو یکدیگر را تقویت می‌کنند: افزایش مارجین فروش اجباری می‌آورد، فروش عمق بازار را کم می‌کند و نقدینگی می‌تواند ناگهان خشک شود؛ پدیده‌ای که مارپیچ نقدینگی (Liquidity Spiral) نام دارد.",
+      "در مدل قیمت‌گذاری دارایی با ریسک نقدینگی (LCAPM) که Acharya و Pedersen ارائه کردند، بازده موردانتظار یک دارایی هم به نقدشوندگی موردانتظار آن بستگی دارد و هم به کوواریانس بازده و نقدشوندگی آن با بازده و نقدشوندگی کل بازار. بنابراین مدل‌سازی درست، علاوه بر سطح هزینهٔ معامله، باید هم‌حرکتی آن با بحران را هم در نظر بگیرد.",
+      "«پول نقد در بازار پرشتاب کسل‌کننده به نظر می‌رسد، اما تنها دارایی‌ای است که در روز وحشت، حق انتخاب می‌خرد.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: صرف عدم نقدشوندگی و تبخیر نقدینگی",
+     "t": [
+      "Amihud در Journal of Financial Markets (2002) سنجه‌ای ساده ارائه کرد: میانگین نسبت روزانهٔ قدرمطلق بازده به حجم دلاری معاملات. یافتهٔ او این بود که عدم نقدشوندگی موردانتظار، بازده مازاد آتی را افزایش می‌دهد؛ یعنی بخشی از بازده سهام، صرف عدم نقدشوندگی است. هم‌زمان، شوک غیرمنتظرهٔ عدم نقدشوندگی با بازده هم‌زمان منفی همراه است و اثر آن روی سهام کوچک قوی‌تر است.",
+      "Nagel در Review of Financial Studies (2012) بازده راهبردهای بازگشت کوتاه‌مدت را نمایندهٔ پاداش تأمین نقدینگی گرفت و نشان داد این پاداش با VIX به‌خوبی پیش‌بینی‌پذیر است و در دوره‌های آشفتگی جهش می‌کند. نتیجه: در بحران، تأمین‌کنندگان نقدینگی که خود با محدودیت مالی روبه‌رو هستند عقب می‌کشند و نقدینگی تبخیر می‌شود.",
+      "Adrian و Shin نیز نشان دادند اهرم ارزش‌گذاری‌شده به قیمت بازار در نهادهای واسط به‌شدت هم‌جهت با چرخه (Procyclical) است و نقدینگی کل را می‌توان نرخ تغییر ترازنامهٔ این نهادها دانست. پیام مشترک این سه پژوهش برای مدیریت سرمایه روشن است: نقدینگی دقیقاً وقتی کمیاب می‌شود که بیشتر از همه به آن نیاز دارید."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: ارزش در معرض ریسک تعدیل‌شده با نقدینگی",
+     "t": [
+      "یک چارچوب عملی، افزودن هزینهٔ خروج به ارزش در معرض ریسک (VaR) است. ریسک بازار از نوسان ضمنی یا تاریخی برآورد می‌شود و هزینهٔ نقدینگی از اثر قیمتی سفارش یا نصف اسپرد. حاصل جمع، زیانی است که در خروج واقعی، نه در قیمت روی نمودار، تجربه می‌شود.",
+      "سنجهٔ Amihud را برای دارایی‌های سبد به‌صورت دوره‌ای محاسبه کنید و اندازهٔ موقعیت را با افزایش آن کوچک کنید؛ دارایی‌های کوچک‌تر حساسیت بیشتری دارند.",
+      "VIX را به‌عنوان متغیر حالت (State Variable) نقدینگی بخوانید: با بالا رفتن آن، هم ریسک بازار و هم هزینهٔ تأمین نقدینگی افزایش می‌یابد، پس بودجهٔ ریسک باید هم‌زمان از دو طرف تنگ شود.",
+      "در ساعت‌های خارج از جلسهٔ رسمی و روزهای تعطیلات، اسپرد پهن‌تر و لغزش بیشتر را در برآورد هزینه لحاظ کنید و اندازهٔ سفارش را کوچک‌تر بگیرید."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: اندازهٔ موقعیت با و بدون نقدینگی",
+     "t": [
+      "گام 1، عمق بازار: عمق 1.5 میلیون دلاری بهترین سطح دفتر سفارش E-mini تنها حدود 11.5 درصد کف میانگین بلندمدت 13 میلیون دلاری بود؛ یعنی دفتر سفارش حدود 8.67 برابر نازک‌تر از حالت عادی شده بود.",
+      "گام 2، ریسک بازار: VIX برابر 17.0 را بر ریشهٔ دوم 252 روز معاملاتی (حدود 15.87) تقسیم می‌کنیم تا نوسان روزانهٔ ضمنی حدود 1.07 درصد به دست آید. با ضریب فرضی 1.65 برای اطمینان یک‌طرفهٔ 95 درصد، VaR روزانه حدود 1.77 درصد است و روی سبد فرضی 100000 دلاری حدود 1770 دلار می‌شود.",
+      "گام 3، هزینهٔ نقدینگی: اگر اثر قیمتی خروج را برابر سقف 0.6 درصدی گزارش‌شده برای سفارش‌های متوسط بگیریم، هزینهٔ خروج 600 دلار است. VaR تعدیل‌شده با نقدینگی 2370 دلار می‌شود و سهم نقدینگی از کل ریسک حدود 25.3 درصد است.",
+      "گام 4، سناریوی تنش: با سطح نزدیک به 36 که VIX در 20 نوامبر ثبت کرد، نوسان روزانه حدود 2.27 درصد و VaR حدود 3.75 درصد (3750 دلار) می‌شود؛ با همان هزینهٔ خروج، VaR تعدیل‌شده 4350 دلار است، یعنی حدود 1.84 برابر حالت امروز.",
+      "گام 5، اندازهٔ موقعیت: با بودجهٔ ریسک روزانهٔ فرضی 2000 دلار، سقف اندازهٔ موقعیت امروز حدود 84388 دلار و در سناریوی تنش حدود 45977 دلار است. این تفاوت، اثر مستقیم مدل‌سازی نقدینگی بر مدیریت سرمایه را نشان می‌دهد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "فرض ثابت‌بودن هزینهٔ خروج خطرناک‌ترین ساده‌سازی است. طبق مدل Brunnermeier و Pedersen، در تنش هم مارجین بالا می‌رود و هم عمق بازار کم می‌شود؛ پس هزینهٔ واقعی در سناریوی تنش احتمالاً بیش از عدد مثال است. کاهش 6.1 درصدی بدهی مارجین در یک ماه نشان می‌دهد این زنجیره چقدر سریع فعال می‌شود.",
+      "ضریب اطمینان مثال بر فرض توزیع نرمال استوار است و دم‌های پهن را دست‌کم می‌گیرد؛ VaR حد بالای زیان نیست. اعداد مثال فرضی و آموزشی‌اند و برای هر دارایی باید با دادهٔ عمق و اسپرد خود آن دوباره سنجیده شوند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "عمق دفتر سفارش و اسپرد دارایی را پیش از تعیین اندازهٔ موقعیت بسنجید.",
+    "هزینهٔ خروج را جداگانه برآورد و به VaR اضافه کنید.",
+    "سنجهٔ Amihud را دوره‌ای به‌روز کنید و روند آن را دنبال کنید.",
+    "با بالا رفتن VIX، بودجهٔ ریسک را هم از سمت نوسان و هم از سمت نقدینگی تنگ کنید.",
+    "سناریوی تنش را با سطح‌های تاریخی واقعی VIX، نه سطح امروز، اجرا کنید.",
+    "در روزهای تعطیلات و خارج از جلسهٔ رسمی، اندازهٔ سفارش را کوچک‌تر بگیرید."
+   ],
+   "mistakes": [
+    "یکی‌گرفتن قیمت آرام با بازار عمیق؛ آرامش قیمت ممکن است با دفتر سفارش بسیار نازک همراه باشد.",
+    "ثابت فرض‌کردن هزینهٔ خروج در همهٔ شرایط بازار.",
+    "نادیده‌گرفتن اثر مارجین و اهرم دیگران بر نقدینگی بازاری که در آن معامله می‌کنید.",
+    "اتکا به VaR نرمال بدون آزمون سناریوی دم پهن."
+   ],
+   "terms": [
+    [
+     "Funding Liquidity",
+     "توان معامله‌گر یا نهاد مالی برای تأمین وجه و وثیقهٔ لازم برای نگه‌داشتن موقعیت."
+    ],
+    [
+     "Liquidity Spiral",
+     "چرخه‌ای که در آن افزایش مارجین و فروش اجباری عمق بازار را کم می‌کند و کاهش عمق دوباره فروش اجباری می‌آورد."
+    ],
+    [
+     "Amihud Illiquidity",
+     "میانگین نسبت روزانهٔ قدرمطلق بازده به حجم دلاری معاملات؛ سنجهٔ ساده‌ای از اثر قیمتی معامله."
+    ],
+    [
+     "LCAPM",
+     "مدل قیمت‌گذاری دارایی سرمایه‌ای تعدیل‌شده با نقدینگی که بازده موردانتظار را به سطح و ریسک نقدینگی پیوند می‌دهد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "ZeroHedge flags E-mini order book wipeout as liquidity hits record low",
+   "url": "https://cryptobriefing.com/e-mini-futures-liquidity-record-low/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-11-27",
+   "excerpt": "A Goldman Sachs note dated November 20, 2026, put top-of-book liquidity in S&P 500 E-mini futures at $1.5 million ... Long-term averages for this measure typically sit between $13 million and $18 million. Goldman marks $7 million as the line where liquidity counts as stressed. ... modestly sized orders have been pushing the futures contracts by 0.4% to 0.6%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "How to Trade Thin Holiday Markets: Low Volume, Wide Spreads, and Fake Breakouts",
+   "url": "https://www.trade-ideas.com/2026/12/18/holiday-trading-low-volume-markets/",
+   "publisher": "Trade Ideas",
+   "date": "2026-12-18",
+   "excerpt": "\"Pre-market and after-hours trading is even thinner, with volume and liquidity dipping lower outside regular hours.\" \"Wider spreads: With fewer buyers and sellers, the gap between the bid and the ask can widen.\" \"More slippage: Market orders tend to fill farther from the price you saw, especially in smaller stocks.\" \"Size smaller: Wider spreads and bigger swings mean the same share count carries more risk.\"",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Margin Debt Plunged as Semiconductor Stocks Crashed amid Forced Selling due to Sky-High Leverage",
+   "url": "https://wolfstreet.com/2026/12/14/margin-debt-plunged-as-semiconductor-stocks-crashed-amid-forced-selling-due-to-sky-high-leverage/",
+   "publisher": "Wolf Street",
+   "date": "2026-12-14",
+   "excerpt": "Margin debt plunged by $88 billion, or by 6.1%, in November, to a still astronomical $1.36 trillion, according to FINRA. ... Margin debt had exploded through June 2026, hitting a peak of $1.50 trillion, up by 50% from a year earlier",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "VIX Today: What Wall Street's Fear Gauge Is Telling Investors This Morning",
+   "url": "https://247wallst.com/investing/2026/12/11/vix-today-what-wall-streets-fear-gauge-is-telling-investors-this-morning/",
+   "publisher": "24/7 Wall St.",
+   "date": "2026-12-11",
+   "excerpt": "closed at about 26 on December 10, up 26.5% from the prior session, as fears about AI funding hit tech stocks. ... The recent peak was almost 36 on November 20. ... The 5.5-point jump pushed the VIX into the 25 to 30 zone, which historically signals high fear. ... Thursday's close ranks in the 93.8 percentile of the past year, well above the 12-month average of about 18.5.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Market Liquidity and Funding Liquidity",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v22y2009i6p2201-2238.html",
+   "publisher": "Oxford University Press",
+   "date": "2009-06-01",
+   "excerpt": "the ease with which it is traded … margins are destabilizing … liquidity spirals … suddenly dry up … flight to quality",
+   "authors": "Markus K. Brunnermeier, Lasse Heje Pedersen",
+   "venue": "Review of Financial Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Illiquidity and stock returns: cross-section and time-series effects",
+   "url": "https://www.cis.upenn.edu/~mkearns/finread/amihud.pdf",
+   "publisher": "Journal of Financial Markets (Elsevier)",
+   "date": "2002",
+   "excerpt": "\"This paper shows that over time, expected market illiquidity positively affects ex ante stock excess return,\" \"suggesting that expected stock excess return partly represents an illiquidity premium.\" \"Also, stock returns are negatively related over time to contemporaneous unexpected illiquidity.\" \"The illiquidity measure here is the average across stocks of the daily ratio of absolute stock return to dollar volume,\" \"Illiquidity affects more strongly small firm stocks\"",
+   "authors": "Yakov Amihud",
+   "venue": "Journal of Financial Markets",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Evaporating Liquidity",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:25:y:2012:i:7:p:2005-2039",
+   "publisher": "Oxford University Press / Society for Financial Studies",
+   "date": "2012-07-01",
+   "excerpt": "The returns of short-term reversal strategies in equity markets can be interpreted as a proxy for the returns from liquidity provision. Using this approach, this article shows that the return from liquidity provision is highly predictable with the VIX index. Expected returns and conditional Sharpe ratios from liquidity provision spike during periods of financial market turmoil. The results point to withdrawal of liquidity supply and an associated increase in the expected returns from liquidity provision, as a main driver behind the evaporation of liquidity during times of financial market turmoil, consistent with theories of liquidity provision by financially constrained intermediaries.",
+   "authors": "Stefan Nagel",
+   "venue": "Review of Financial Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Asset Pricing with Liquidity Risk",
+   "url": "https://www.nber.org/papers/w10814",
+   "publisher": "NBER (published in Journal of Financial Economics, 2005)",
+   "date": "2005",
+   "excerpt": "In our liquidity-adjusted capital asset pricing model, a security's required return depends on its expected liquidity ... the covariances of its own return and liquidity with market return and market liquidity",
+   "authors": "Viral V. Acharya, Lasse Heje Pedersen",
+   "venue": "Journal of Financial Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Liquidity and leverage",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinin:v:19:y:2010:i:3:p:418-437",
+   "publisher": "Elsevier (EconPapers record)",
+   "date": "2010",
+   "excerpt": "We document evidence that marked-to-market leverage is strongly procyclical. ... [repos are] the primary margin of adjustment for the aggregate balance sheets of intermediaries. ... Aggregate liquidity can be seen as the rate of change of the aggregate balance sheet of the financial intermediaries.",
+   "authors": "Tobias Adrian, Hyun Song Shin",
+   "venue": "Journal of Financial Intermediation",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1174,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 370,
+ "queue_by": "omid",
+ "publish_at": "2027-03-29T20:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

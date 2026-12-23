@@ -1,0 +1,1590 @@
+{
+ "slug": "a0743-keynes-s-theory-of-normal-backwardation-and-producers-hedging-pr",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T12:59:18+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "OIL",
+  "NATGAS"
+ ],
+ "snapshot": [
+  {
+   "id": "OIL",
+   "name": "WTI oil",
+   "group": "energy",
+   "unit": "USD/bbl",
+   "date": "2026-12-15",
+   "close": 77.73,
+   "chg_1m": -15.47,
+   "source": "FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  },
+  {
+   "id": "NATGAS",
+   "name": "Natural gas",
+   "group": "commodity",
+   "unit": "USD/MMBtu",
+   "date": "2026-12-22",
+   "close": 3.579,
+   "chg_1d": 2.29,
+   "chg_1w": -7.09,
+   "chg_1m": 4.93,
+   "chg_1y": -10.17,
+   "source": "Natural gas · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NG%3DF/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     6,
+     11
+    ],
+    [
+     6,
+     10
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     3
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     1
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     8,
+     9
+    ],
+    [
+     3
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    6
+   ],
+   [
+    8
+   ],
+   [
+    10
+   ],
+   [
+    3
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "273517 + 660817",
+      "result": "934334",
+      "given": {}
+     },
+     {
+      "expr": "(273517 - 660817) ÷ 934334",
+      "result": "-0.4145",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(573516 - 146508) ÷ (573516 + 146508)",
+      "result": "0.5930",
+      "given": {}
+     },
+     {
+      "expr": "573516 - 146508",
+      "result": "427008",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "660817 + 146508",
+      "result": "807325",
+      "given": {}
+     },
+     {
+      "expr": "273517 + 573516",
+      "result": "847033",
+      "given": {}
+     },
+     {
+      "expr": "847033 - 807325",
+      "result": "39708",
+      "given": {}
+     },
+     {
+      "expr": "39708 ÷ (807325 + 847033)",
+      "result": "0.0240",
+      "given": {}
+     },
+     {
+      "expr": "147987 - 140312",
+      "result": "7675",
+      "given": {}
+     },
+     {
+      "expr": "7675 ÷ 1846367 × 100",
+      "result": "0.42",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "77.73 × (1 - 0.02)",
+      "result": "76.18",
+      "given": {
+       "hypothetical premium as a fraction": 0.02
+      }
+     },
+     {
+      "expr": "(77.73 - 76.18) ÷ 76.18 × 100",
+      "result": "2.03",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "3.97 - 0.90",
+      "result": "3.07",
+      "given": {}
+     },
+     {
+      "expr": "0.90 ÷ 3.97 × 100",
+      "result": "22.7",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "نظریه بکواردیژن عادی کینز و فشار هجینگ تولیدکنندگان",
+   "dek": "راهنمای نظری و عملی برای فهم اینکه چرا قیمت آتی می‌تواند زیر قیمت نقدی موردانتظار بماند؛ بیاموزید که فشار هجینگ را با گزارش COT بسنجید و آن را در برابر نظریهٔ انبارداری روی دادهٔ امروز نفت و گاز بیازمایید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: کاهش ذخایر نفت و منحنی معکوس گاز",
+     "t": [
+      "آژانس بین‌المللی انرژی در گزارش دسامبر اعلام کرد ذخایر مشاهده‌شدهٔ جهانی نفت در نوامبر 38 میلیون بشکه کاهش یافت و ظرفیت مازاد مؤثر اوپک‌پلاس تنها 0.55 میلیون بشکه در روز است. نفت WTI در 15 دسامبر روی 77.73 دلار بسته شد، با تغییر یک‌ماهه -15.47 درصد.",
+      "در بازار گاز آمریکا، طبق گزارش انجمن گاز آمریکا، در 10 دسامبر میانگین قراردادهای دوازده‌ماهه (Strip) 0.90 دلار زیر قرارداد ماه نزدیک بسته شد؛ بزرگ‌ترین تخفیف از 28 ژانویهٔ 2026. یعنی منحنی در وضعیت بکواردیشن بود، هرچند ذخایر 6.2 درصد بالاتر از میانگین بود. گاز طبیعی در 22 دسامبر روی 3.579 دلار بسته شد. این تصویر پرسشی قدیمی را زنده می‌کند: چه کسی برای انتقال ریسک قیمت پول می‌پردازد؟"
+     ]
+    },
+    {
+     "h": "مفهوم: بکواردیشن عادی و بیمهٔ قیمتی تولیدکننده",
+     "t": [
+      "Keynes در «رساله‌ای دربارهٔ پول» (1930) استدلال کرد بکواردیشن وضعیتی غیرعادی نیست، زیرا تولیدکنندگان کالا بیش از مصرف‌کنندگان تمایل به پوشش ریسک قیمت دارند. نتیجه، بکواردیشن عادی (Normal Backwardation) است: قیمت قرارداد آتی پایین‌تر از قیمت نقدی موردانتظار در سررسید قرار می‌گیرد.",
+      "منطق آن بیمه است: پوشش‌دهندگان فروشنده (Short Hedgers) به‌طور میانگین به سفته‌بازان خریدار پاداش می‌دهند تا ریسک را بپذیرند. Gorton و Rouwenhorst تأکید کردند بازده قراردادهای آتی پاداش تأمین محافظت قیمتی است، نه حاصل روندهای قابل پیش‌بینی قیمت کالا.",
+      "باید دو مفهوم را تفکیک کرد: بکواردیشن مشاهده‌شده (قیمت آتی کمتر از قیمت نقدی امروز) با بکواردیشن عادی (قیمت آتی کمتر از قیمت نقدی موردانتظار) یکی نیست. اولی را روی منحنی می‌بینیم؛ دومی را فقط با بازده تحقق‌یافتهٔ بلندمدت می‌توان آزمود."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: فشار هجینگ، ذخایر و جدال دو نظریه",
+     "t": [
+      "Bessembinder در Review of Financial Studies (1992) نشان داد بازده قراردادهای آتی ارز و محصولات کشاورزی با موقعیت خالص پوشش‌دهندگان تغییر می‌کند و نتایج از فشار هجینگ به‌عنوان یکی از تعیین‌کننده‌های صرف آتی پشتیبانی می‌کند.",
+      "De Roon، Nijman و Veld در Journal of Finance (2000) با دادهٔ 20 بازار آتی در چهار گروه مالی، کشاورزی، معدنی و ارزی نشان دادند هم فشار هجینگ بازار خود و هم فشار هجینگ بازارهای هم‌گروه، بازده قراردادهای آتی را به‌طور معنادار تحت تأثیر قرار می‌دهد و این اثر پس از کنترل فشار قیمتی نیز باقی است.",
+      "در مقابل، Gorton، Hayashi و Rouwenhorst با دادهٔ 31 کالا از 1969 تا 2006 دریافتند صرف ریسک با سطح ذخایر فیزیکی تغییر می‌کند و فرضیهٔ فشار هجینگ کینزی را به‌عنوان تعیین‌کنندهٔ مهم صرف رد کردند. Fama و French (1987) نیز نظریهٔ انبارداری را برای توضیح پایهٔ قیمت (Basis) به کار بردند و شواهد صرف متغیر در زمان را تنها برای 5 کالا از 21 کالا یافتند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سنجش فشار هجینگ با گزارش COT",
+     "t": [
+      "شاخص فشار هجینگ را به سبک de Roon و همکاران بسازید: موقعیت فروش پوشش‌دهندگان منهای موقعیت خرید آن‌ها، تقسیم بر مجموع موقعیت‌هایشان. مقدار مثبت یعنی پوشش‌دهندگان خالص فروشنده‌اند و طبق نظریهٔ کینز باید صرف بپردازند.",
+      "در گزارش تفکیکی COT، گروه تولیدکننده/بازرگان/فرآورنده/مصرف‌کننده و گروه دلالان سوآپ را جدا ببینید؛ بخشی از ریسک پوشش در گروه دوم ظاهر می‌شود و قضاوت فقط بر اساس گروه اول ناقص است.",
+      "فشار هجینگ را همراه با ذخایر بخوانید: طبق Gorton و همکاران، ذخایر پایین با بازده بالاتر راهبرد بکواردیشن همراه بوده است؛ اگر هر دو هم‌جهت باشند، تفکیک اثرشان دشوار است.",
+      "شیب منحنی را با فصلی‌بودن تفسیر کنید؛ Fama و French نشان دادند پایهٔ قیمت به نرخ بهره و الگوی فصلی بازده رفاهی (Convenience Yield) واکنش نشان می‌دهد."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: فشار هجینگ نفت WTI در 14 دسامبر",
+     "t": [
+      "گام 1، گروه تولیدکننده/بازرگان: موقعیت خرید 660817 و فروش 273517 قرارداد است. شاخص فشار هجینگ برابر (273517 − 660817) تقسیم بر 934334 یعنی حدود -0.4145 است؛ این گروه در مجموع خالص خریدار است، نه فروشنده.",
+      "گام 2، دلالان سوآپ: فروش 573516 در برابر خرید 146508؛ شاخص حدود 0.5930 و خالص فروش 427008 قرارداد است.",
+      "گام 3، مجموع دو گروه تجاری: خرید 807325 و فروش 847033، یعنی خالص فروش 39708 قرارداد و شاخص فشار هجینگ حدود 0.0240؛ فشاری مثبت اما کوچک. مدیران پول در همین تاریخ 140312 خرید و 147987 فروش داشتند، یعنی خالص فروش 7675 قرارداد یا حدود 0.42 درصد موقعیت باز 1846367.",
+      "گام 4، صرف کینزی فرضی: اگر قیمت نقدی موردانتظار برابر 77.73 دلار باشد و پوشش‌دهندگان صرف فرضی 2 درصد بپردازند، قیمت آتی حدود 76.18 دلار و بازده موردانتظار خریدار حدود 2.03 درصد می‌شود. این عدد فرضی است؛ داده‌های بالا فشار خالص بسیار کوچکی را نشان می‌دهند.",
+      "گام 5، شیب منحنی گاز: با قیمت ماه نزدیک 3.97 دلار در 10 دسامبر و تخفیف 0.90 دلاری، Strip حدود 3.07 دلار بود؛ بکواردیشنی حدود 22.7 درصد. این شیب عمدتاً فصلی است و به‌تنهایی صرف کینزی را اثبات نمی‌کند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "مهم‌ترین خطا، یکی‌گرفتن شیب منحنی با صرف ریسک است. بکواردیشن مشاهده‌شده ممکن است فقط بازتاب ذخایر پایین یا الگوی فصلی باشد؛ شواهد Gorton و همکاران فرضیهٔ فشار هجینگ را به‌عنوان تعیین‌کنندهٔ مهم صرف رد می‌کند، در حالی که de Roon و همکاران اثر معنادار آن را یافته‌اند. هیچ‌کدام از دو نظریه را مطلق فرض نکنید.",
+      "طبقه‌بندی COT بر پایهٔ فعالیت غالب معامله‌گر است و هر موقعیت گروه تجاری لزوماً پوشش خالص نیست؛ اعداد مثال فرضی و آموزشی‌اند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "بکواردیشن مشاهده‌شده را از بکواردیشن عادی (نسبت به قیمت موردانتظار) جدا کنید.",
+    "شاخص فشار هجینگ را برای هر گروه COT جداگانه محاسبه کنید.",
+    "گروه دلالان سوآپ را در کنار تولیدکنندگان بررسی کنید.",
+    "سطح ذخایر را هم‌زمان با فشار هجینگ بسنجید.",
+    "اثر فصلی را پیش از تفسیر شیب منحنی کنار بگذارید."
+   ],
+   "mistakes": [
+    "تفسیر هر بکواردیشن به‌عنوان صرف ریسک قابل برداشت.",
+    "فرض اینکه گروه تولیدکننده در COT همیشه خالص فروشنده است.",
+    "نادیده‌گرفتن نظریهٔ انبارداری و نقش ذخایر.",
+    "تعمیم نتایج یک کالا یا یک دوره به همهٔ بازارهای آتی."
+   ],
+   "terms": [
+    [
+     "Normal Backwardation",
+     "وضعیتی که قیمت قرارداد آتی پایین‌تر از قیمت نقدی موردانتظار در سررسید است و تفاوت، پاداش پذیرش ریسک است."
+    ],
+    [
+     "Hedging Pressure",
+     "عدم توازن موقعیت‌های خرید و فروش پوشش‌دهندگان در یک بازار آتی."
+    ],
+    [
+     "Theory of Storage",
+     "نظریه‌ای که پایهٔ قیمت را با نرخ بهره، هزینهٔ انبارداری و بازده رفاهی ذخایر توضیح می‌دهد."
+    ],
+    [
+     "Commitments of Traders (COT)",
+     "گزارش هفتگی CFTC از موقعیت‌های باز گروه‌های مختلف معامله‌گران در بازارهای آتی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "WTI oil — FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-15",
+   "excerpt": "WTI oil (USD/bbl), source FRED DCOILWTICO: daily close 77.73 on 2026-12-15; change over 1 month: -15.47%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Natural gas — Natural gas · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NG%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Natural gas (USD/MMBtu), source Natural gas · Yahoo Finance: daily close 3.579 on 2026-12-22; change over 1 day: 2.29%; change over 1 week: -7.09%; change over 1 month: 4.93%; change over 1 year: -10.17%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "web",
+   "title": "Disaggregated Commitments of Traders — All Futures Combined Positions as of December 14, 2026 (petroleum)",
+   "url": "https://www.cftc.gov/files/dea/cotarchives/2026/futures/petroleum_sf121426.htm",
+   "publisher": "U.S. Commodity Futures Trading Commission",
+   "date": "2026-12-14",
+   "excerpt": "WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE (CONTRACTS OF 1,000 BARRELS) ... CFTC Code #067651 Open Interest is 1,846,367 ... : 660,817 273,517 146,508 573,516 137,594 140,312 147,987 275,065 146,803 107,120 274,225 :",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Natural Gas Market Indicators – December 17, 2026",
+   "url": "https://aga.org/research-policy/resource-library/natural-gas-market-indicators-december-17-2026/",
+   "publisher": "American Gas Association",
+   "date": "2026-12-17",
+   "excerpt": "reaching an 11-month high of $3.97/MMBtu on December 10 before easing to $3.90/MMBtu on December 16. On December 10, the strip settled $0.90/MMBtu below the prompt month, its largest discount since January 28, 2026. ... Henry Hub spot prices will average $3.03/MMBtu for the 2026-2027 winter ... Net withdrawals from lower 48 underground storage totaled 55 Bcf for the week ending December 11 ... leaving inventories 6.2% above average and 4.2% above year-ago levels.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Oil Market Report - December 2026",
+   "url": "https://iea.org/reports/oil-market-report-december-2026",
+   "publisher": "International Energy Agency (IEA)",
+   "date": "2026-12-11",
+   "excerpt": "Global oil demand is set to contract by 2.7 mb/d both in 4Q26 and for 2026 as a whole. ... World oil supply fell by 2.3 mb/d m-o-m in November to 103.1 mb/d ... Gulf oil exports to world markets decreased by nearly 1 mb/d to 17.8 mb/d ... Flows through the Strait of Hormuz were broadly steady at 11.8 mb/d ... Global observed stocks fell by 38 mb, or -1.3 mb/d, in November ... [OPEC+ table, November 2026] Total OPEC+ crude supply 36.27 mb/d; sustainable capacity 43.95 mb/d; effective spare capacity 0.55 mb/d.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "ref",
+   "title": "Normal backwardation",
+   "url": "https://en.wikipedia.org/wiki/Normal_backwardation",
+   "publisher": "Wikipedia",
+   "date": "2026-10-26",
+   "excerpt": "the price of a commodity's forward or futures contract is trading below the expected spot price ... backwardation is not an abnormal market situation ... producers of commodities are more prone to hedge their price risk than consumers ... futures contract prices include compensation for the risk transferred from the underlying asset holder to the purchaser of the futures contract ... the expected spot price on expiry is higher than the price of the futures contract",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Systematic Risk, Hedging Pressure, and Risk Premiums in Futures Markets",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:5:y:1992:i:4:p:637-67",
+   "publisher": "The Review of Financial Studies",
+   "date": "1992-10-01",
+   "excerpt": "Returns in foreign currency and agricultural futures vary with the net holdings of hedgers. ... support hedging pressure as a determinant of futures premiums.",
+   "authors": "Hendrik Bessembinder",
+   "venue": "Review of Financial Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Hedging Pressure Effects in Futures Markets",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v55y2000i3p1437-1456.html",
+   "publisher": "American Finance Association / Wiley",
+   "date": "2000-06-01",
+   "excerpt": "We present a simple model implying that futures risk premia depend on both own‐market and cross‐market hedging pressures. ... Empirical evidence from 20 futures markets, divided into four groups ... (financial, agricultural, mineral, and currency) ... both the futures own hedging pressure and cross‐hedging pressures ... significantly affect futures returns ... These effects remain significant after controlling for a measure of price pressure. ... hedging pressure also contains explanatory power for returns on the underlying asset",
+   "authors": "Frans A. De Roon, Theo E. Nijman, Chris Veld",
+   "venue": "Journal of Finance 55(3), 1437-1456",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Fundamentals of Commodity Futures Returns",
+   "url": "https://nber.org/papers/w13249",
+   "publisher": "Review of Finance",
+   "date": "2013-01-01",
+   "excerpt": "Commodity futures risk premiums vary across commodities and over time depending on the level of physical inventories ... data on 31 commodity futures and physical inventories from 1969 to 2006 ... convenience yield falls non-linearly as inventories rise ... Momentum and backwardation strategy returns partly come from selecting commodities with low inventories ... we reject the Keynesian hedging pressure hypothesis that these positions are an important determinant of risk premiums.",
+   "authors": "Gary B. Gorton, Fumio Hayashi, K. Geert Rouwenhorst",
+   "venue": "Review of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Commodity Futures Prices: Some Evidence on Forecast Power, Premiums, and the Theory of Storage",
+   "url": "https://ideas.repec.org/a/ucp/jnlbus/v60y1987i1p55-73.html",
+   "publisher": "Journal of Business",
+   "date": "1987-01-01",
+   "excerpt": "We examine two models of commodity futures prices. The theory of storage explains the difference between contemporaneous futures and spot prices (the basis) ... We find evidence of variation in the basis in response to both interest rates and seasonals in convenience yields. ... We find evidence of forecast power for 10 of 21 commodities and time-varying expected premiums for five commodities.",
+   "authors": "Eugene F. Fama, Kenneth R. French",
+   "venue": "Journal of Business",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Facts and Fantasies about Commodity Futures",
+   "url": "https://econpapers.repec.org/RePEc:taf:ufajxx:v:62:y:2006:i:2:p:47-68",
+   "publisher": "Taylor & Francis (CFA Institute)",
+   "date": "2006",
+   "excerpt": "sellers of futures (hedgers) would, on average, compensate the buyers of futures (speculators) ... The reward for providing price protection (rather than foreseeable trends in commodity prices) ... Although the risk premium on commodity futures is essentially the same as that on equities for the study period",
+   "authors": "Gary Gorton, K. Geert Rouwenhorst",
+   "venue": "Financial Analysts Journal",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 987,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 743,
+ "queue_by": "editor",
+ "publish_at": "2027-03-30T12:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "OIL",
+    "name": "WTI oil",
+    "unit": "USD/bbl",
+    "source": "FRED DCOILWTICO",
+    "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+    "pts": [
+     [
+      "2026-06-24",
+      71.92
+     ],
+     [
+      "2026-06-25",
+      69.23
+     ],
+     [
+      "2026-06-28",
+      70.75
+     ],
+     [
+      "2026-06-29",
+      69.5
+     ],
+     [
+      "2026-06-30",
+      68.58
+     ],
+     [
+      "2026-07-01",
+      68.69
+     ],
+     [
+      "2026-07-05",
+      68.55
+     ],
+     [
+      "2026-07-06",
+      70.44
+     ],
+     [
+      "2026-07-07",
+      73.52
+     ],
+     [
+      "2026-07-08",
+      72.08
+     ],
+     [
+      "2026-07-09",
+      71.41
+     ],
+     [
+      "2026-07-12",
+      78.14
+     ],
+     [
+      "2026-07-13",
+      79.34
+     ],
+     [
+      "2026-07-14",
+      79.6
+     ],
+     [
+      "2026-07-15",
+      78.95
+     ],
+     [
+      "2026-07-16",
+      82.49
+     ],
+     [
+      "2026-07-19",
+      83.23
+     ],
+     [
+      "2026-07-20",
+      84.91
+     ],
+     [
+      "2026-07-21",
+      86.83
+     ],
+     [
+      "2026-07-22",
+      92.19
+     ],
+     [
+      "2026-07-23",
+      89.31
+     ],
+     [
+      "2026-07-26",
+      82.61
+     ],
+     [
+      "2026-07-27",
+      79.26
+     ],
+     [
+      "2026-07-28",
+      84.46
+     ],
+     [
+      "2026-07-29",
+      83.59
+     ],
+     [
+      "2026-07-30",
+      84.67
+     ],
+     [
+      "2026-08-02",
+      80.34
+     ],
+     [
+      "2026-08-03",
+      75.77
+     ],
+     [
+      "2026-08-04",
+      75.22
+     ],
+     [
+      "2026-08-05",
+      77.29
+     ],
+     [
+      "2026-08-06",
+      78.18
+     ],
+     [
+      "2026-08-09",
+      82.13
+     ],
+     [
+      "2026-08-10",
+      83.2
+     ],
+     [
+      "2026-08-11",
+      83.27
+     ],
+     [
+      "2026-08-12",
+      81.25
+     ],
+     [
+      "2026-08-13",
+      82.4
+     ],
+     [
+      "2026-08-16",
+      84.5
+     ],
+     [
+      "2026-08-17",
+      84.94
+     ],
+     [
+      "2026-08-18",
+      85.83
+     ],
+     [
+      "2026-08-19",
+      87.83
+     ],
+     [
+      "2026-08-20",
+      87.06
+     ],
+     [
+      "2026-08-23",
+      85.01
+     ],
+     [
+      "2026-08-24",
+      82.36
+     ],
+     [
+      "2026-08-25",
+      82.23
+     ],
+     [
+      "2026-08-26",
+      83.53
+     ],
+     [
+      "2026-08-27",
+      83.4
+     ],
+     [
+      "2026-08-30",
+      85.76
+     ],
+     [
+      "2026-08-31",
+      90.22
+     ],
+     [
+      "2026-09-01",
+      91.01
+     ],
+     [
+      "2026-09-02",
+      91.3
+     ],
+     [
+      "2026-09-03",
+      91.48
+     ],
+     [
+      "2026-09-07",
+      93.03
+     ],
+     [
+      "2026-09-08",
+      96.05
+     ],
+     [
+      "2026-09-09",
+      102.48
+     ],
+     [
+      "2026-09-10",
+      100.05
+     ],
+     [
+      "2026-09-13",
+      101.39
+     ],
+     [
+      "2026-09-14",
+      105.83
+     ],
+     [
+      "2026-09-15",
+      102.43
+     ],
+     [
+      "2026-09-16",
+      101.91
+     ],
+     [
+      "2026-09-17",
+      100.3
+     ],
+     [
+      "2026-09-20",
+      95.78
+     ],
+     [
+      "2026-09-21",
+      94.59
+     ],
+     [
+      "2026-09-22",
+      92.16
+     ],
+     [
+      "2026-09-23",
+      94.61
+     ],
+     [
+      "2026-09-24",
+      92.41
+     ],
+     [
+      "2026-09-27",
+      92.6
+     ],
+     [
+      "2026-09-28",
+      89.38
+     ],
+     [
+      "2026-09-29",
+      90.42
+     ],
+     [
+      "2026-09-30",
+      92.87
+     ],
+     [
+      "2026-10-01",
+      91.11
+     ],
+     [
+      "2026-10-04",
+      89.43
+     ],
+     [
+      "2026-10-05",
+      89.44
+     ],
+     [
+      "2026-10-06",
+      88.28
+     ],
+     [
+      "2026-10-07",
+      91.49
+     ],
+     [
+      "2026-10-08",
+      91.85
+     ],
+     [
+      "2026-10-11",
+      93.74
+     ],
+     [
+      "2026-10-12",
+      94.14
+     ],
+     [
+      "2026-10-13",
+      95.09
+     ],
+     [
+      "2026-10-14",
+      97.97
+     ],
+     [
+      "2026-10-15",
+      101.41
+     ],
+     [
+      "2026-10-18",
+      103.66
+     ],
+     [
+      "2026-10-19",
+      101.79
+     ],
+     [
+      "2026-10-20",
+      97.15
+     ],
+     [
+      "2026-10-21",
+      99.47
+     ],
+     [
+      "2026-10-22",
+      103.27
+     ],
+     [
+      "2026-10-25",
+      101.76
+     ],
+     [
+      "2026-10-26",
+      99.9
+     ],
+     [
+      "2026-10-27",
+      102.78
+     ],
+     [
+      "2026-10-28",
+      102.0
+     ],
+     [
+      "2026-10-29",
+      104.12
+     ],
+     [
+      "2026-11-02",
+      96.46
+     ],
+     [
+      "2026-11-03",
+      96.09
+     ],
+     [
+      "2026-11-04",
+      88.12
+     ],
+     [
+      "2026-11-05",
+      90.52
+     ],
+     [
+      "2026-11-06",
+      90.83
+     ],
+     [
+      "2026-11-09",
+      86.85
+     ],
+     [
+      "2026-11-10",
+      86.04
+     ],
+     [
+      "2026-11-11",
+      86.53
+     ],
+     [
+      "2026-11-12",
+      88.74
+     ],
+     [
+      "2026-11-13",
+      88.56
+     ],
+     [
+      "2026-11-16",
+      85.72
+     ],
+     [
+      "2026-11-17",
+      86.01
+     ],
+     [
+      "2026-11-18",
+      83.26
+     ],
+     [
+      "2026-11-19",
+      83.21
+     ],
+     [
+      "2026-11-20",
+      83.98
+     ],
+     [
+      "2026-11-23",
+      80.17
+     ],
+     [
+      "2026-11-24",
+      82.05
+     ],
+     [
+      "2026-11-25",
+      83.68
+     ],
+     [
+      "2026-11-27",
+      83.08
+     ],
+     [
+      "2026-11-30",
+      82.4
+     ],
+     [
+      "2026-12-01",
+      86.41
+     ],
+     [
+      "2026-12-02",
+      86.99
+     ],
+     [
+      "2026-12-03",
+      84.36
+     ],
+     [
+      "2026-12-04",
+      83.15
+     ],
+     [
+      "2026-12-07",
+      81.59
+     ],
+     [
+      "2026-12-08",
+      82.29
+     ],
+     [
+      "2026-12-09",
+      82.01
+     ],
+     [
+      "2026-12-10",
+      81.91
+     ],
+     [
+      "2026-12-11",
+      77.2
+     ],
+     [
+      "2026-12-14",
+      77.52
+     ],
+     [
+      "2026-12-15",
+      76.08
+     ],
+     [
+      "2026-12-16",
+      78.34
+     ],
+     [
+      "2026-12-17",
+      81.51
+     ],
+     [
+      "2026-12-18",
+      81.25
+     ],
+     [
+      "2026-12-21",
+      81.94
+     ],
+     [
+      "2026-12-22",
+      84.34
+     ]
+    ]
+   },
+   {
+    "id": "NATGAS",
+    "name": "Natural gas",
+    "unit": "USD/MMBtu",
+    "source": "Natural gas · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/NG%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      3.343
+     ],
+     [
+      "2026-06-25",
+      3.231
+     ],
+     [
+      "2026-06-28",
+      3.181
+     ],
+     [
+      "2026-06-29",
+      3.275
+     ],
+     [
+      "2026-06-30",
+      3.22
+     ],
+     [
+      "2026-07-01",
+      3.196
+     ],
+     [
+      "2026-07-05",
+      3.245
+     ],
+     [
+      "2026-07-06",
+      3.265
+     ],
+     [
+      "2026-07-07",
+      3.212
+     ],
+     [
+      "2026-07-08",
+      3.012
+     ],
+     [
+      "2026-07-09",
+      2.94
+     ],
+     [
+      "2026-07-12",
+      2.897
+     ],
+     [
+      "2026-07-13",
+      2.904
+     ],
+     [
+      "2026-07-14",
+      2.924
+     ],
+     [
+      "2026-07-15",
+      2.858
+     ],
+     [
+      "2026-07-16",
+      2.911
+     ],
+     [
+      "2026-07-19",
+      2.86
+     ],
+     [
+      "2026-07-20",
+      2.865
+     ],
+     [
+      "2026-07-21",
+      2.925
+     ],
+     [
+      "2026-07-22",
+      2.916
+     ],
+     [
+      "2026-07-23",
+      2.871
+     ],
+     [
+      "2026-07-26",
+      2.767
+     ],
+     [
+      "2026-07-27",
+      2.662
+     ],
+     [
+      "2026-07-28",
+      2.725
+     ],
+     [
+      "2026-07-29",
+      2.758
+     ],
+     [
+      "2026-07-30",
+      2.747
+     ],
+     [
+      "2026-08-02",
+      2.781
+     ],
+     [
+      "2026-08-03",
+      2.682
+     ],
+     [
+      "2026-08-04",
+      2.688
+     ],
+     [
+      "2026-08-05",
+      2.64
+     ],
+     [
+      "2026-08-06",
+      2.662
+     ],
+     [
+      "2026-08-09",
+      2.794
+     ],
+     [
+      "2026-08-10",
+      2.767
+     ],
+     [
+      "2026-08-11",
+      2.804
+     ],
+     [
+      "2026-08-12",
+      2.727
+     ],
+     [
+      "2026-08-13",
+      2.733
+     ],
+     [
+      "2026-08-16",
+      2.69
+     ],
+     [
+      "2026-08-17",
+      2.776
+     ],
+     [
+      "2026-08-18",
+      2.814
+     ],
+     [
+      "2026-08-19",
+      2.733
+     ],
+     [
+      "2026-08-20",
+      2.773
+     ],
+     [
+      "2026-08-23",
+      2.782
+     ],
+     [
+      "2026-08-24",
+      2.77
+     ],
+     [
+      "2026-08-25",
+      2.842
+     ],
+     [
+      "2026-08-26",
+      2.907
+     ],
+     [
+      "2026-08-27",
+      2.888
+     ],
+     [
+      "2026-08-30",
+      2.935
+     ],
+     [
+      "2026-08-31",
+      2.904
+     ],
+     [
+      "2026-09-01",
+      2.956
+     ],
+     [
+      "2026-09-02",
+      2.913
+     ],
+     [
+      "2026-09-03",
+      2.975
+     ],
+     [
+      "2026-09-07",
+      2.916
+     ],
+     [
+      "2026-09-08",
+      2.822
+     ],
+     [
+      "2026-09-09",
+      2.834
+     ],
+     [
+      "2026-09-10",
+      2.831
+     ],
+     [
+      "2026-09-13",
+      2.896
+     ],
+     [
+      "2026-09-14",
+      2.919
+     ],
+     [
+      "2026-09-15",
+      2.891
+     ],
+     [
+      "2026-09-16",
+      2.901
+     ],
+     [
+      "2026-09-17",
+      2.912
+     ],
+     [
+      "2026-09-20",
+      2.836
+     ],
+     [
+      "2026-09-21",
+      2.965
+     ],
+     [
+      "2026-09-22",
+      3.023
+     ],
+     [
+      "2026-09-23",
+      3.297
+     ],
+     [
+      "2026-09-24",
+      3.196
+     ],
+     [
+      "2026-09-27",
+      3.0
+     ],
+     [
+      "2026-09-28",
+      3.011
+     ],
+     [
+      "2026-09-29",
+      3.026
+     ],
+     [
+      "2026-09-30",
+      2.967
+     ],
+     [
+      "2026-10-01",
+      3.035
+     ],
+     [
+      "2026-10-04",
+      3.066
+     ],
+     [
+      "2026-10-05",
+      3.114
+     ],
+     [
+      "2026-10-06",
+      3.203
+     ],
+     [
+      "2026-10-07",
+      3.168
+     ],
+     [
+      "2026-10-08",
+      3.22
+     ],
+     [
+      "2026-10-11",
+      3.167
+     ],
+     [
+      "2026-10-12",
+      3.283
+     ],
+     [
+      "2026-10-13",
+      3.198
+     ],
+     [
+      "2026-10-14",
+      3.236
+     ],
+     [
+      "2026-10-15",
+      3.116
+     ],
+     [
+      "2026-10-18",
+      3.058
+     ],
+     [
+      "2026-10-19",
+      2.963
+     ],
+     [
+      "2026-10-20",
+      2.79
+     ],
+     [
+      "2026-10-21",
+      2.796
+     ],
+     [
+      "2026-10-22",
+      2.64
+     ],
+     [
+      "2026-10-25",
+      2.602
+     ],
+     [
+      "2026-10-26",
+      2.697
+     ],
+     [
+      "2026-10-27",
+      2.817
+     ],
+     [
+      "2026-10-28",
+      2.952
+     ],
+     [
+      "2026-10-29",
+      2.898
+     ],
+     [
+      "2026-11-02",
+      2.856
+     ],
+     [
+      "2026-11-03",
+      2.895
+     ],
+     [
+      "2026-11-04",
+      2.959
+     ],
+     [
+      "2026-11-05",
+      2.947
+     ],
+     [
+      "2026-11-06",
+      2.998
+     ],
+     [
+      "2026-11-09",
+      3.218
+     ],
+     [
+      "2026-11-10",
+      3.296
+     ],
+     [
+      "2026-11-11",
+      3.215
+     ],
+     [
+      "2026-11-12",
+      3.34
+     ],
+     [
+      "2026-11-13",
+      3.23
+     ],
+     [
+      "2026-11-16",
+      3.122
+     ],
+     [
+      "2026-11-17",
+      3.208
+     ],
+     [
+      "2026-11-18",
+      3.372
+     ],
+     [
+      "2026-11-19",
+      3.268
+     ],
+     [
+      "2026-11-20",
+      3.411
+     ],
+     [
+      "2026-11-23",
+      3.184
+     ],
+     [
+      "2026-11-24",
+      3.323
+     ],
+     [
+      "2026-11-25",
+      3.269
+     ],
+     [
+      "2026-11-27",
+      3.491
+     ],
+     [
+      "2026-11-30",
+      3.383
+     ],
+     [
+      "2026-12-01",
+      3.485
+     ],
+     [
+      "2026-12-02",
+      3.552
+     ],
+     [
+      "2026-12-03",
+      3.659
+     ],
+     [
+      "2026-12-04",
+      3.584
+     ],
+     [
+      "2026-12-07",
+      3.477
+     ],
+     [
+      "2026-12-08",
+      3.607
+     ],
+     [
+      "2026-12-09",
+      3.648
+     ],
+     [
+      "2026-12-10",
+      3.974
+     ],
+     [
+      "2026-12-11",
+      3.971
+     ],
+     [
+      "2026-12-14",
+      3.939
+     ],
+     [
+      "2026-12-15",
+      3.852
+     ],
+     [
+      "2026-12-16",
+      3.897
+     ],
+     [
+      "2026-12-17",
+      3.607
+     ],
+     [
+      "2026-12-18",
+      3.571
+     ],
+     [
+      "2026-12-21",
+      3.499
+     ],
+     [
+      "2026-12-22",
+      3.579
+     ]
+    ]
+   }
+  ]
+ }
+}

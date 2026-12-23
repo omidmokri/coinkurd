@@ -1,0 +1,1586 @@
+{
+ "slug": "a0448-behavior-after-large-shocks-and-its-effect-on-trust-in-a-trading",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T12:58:17+00:00",
+ "cat": "psychology",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     5,
+     6
+    ],
+    []
+   ],
+   [
+    [],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     11,
+     10,
+     12
+    ]
+   ],
+   [
+    [],
+    [
+     11
+    ],
+    [
+     8
+    ],
+    [
+     10
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [
+     1,
+     3
+    ],
+    [
+     5
+    ],
+    [],
+    [
+     11
+    ],
+    []
+   ],
+   [
+    [],
+    [
+     2
+    ],
+    [
+     9
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [
+    8
+   ],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    7
+   ],
+   [
+    8
+   ],
+   [
+    11
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "(48033.77 - 126200) ÷ 126200 × 100",
+      "result": "-61.94",
+      "given": {}
+     },
+     {
+      "expr": "(126200 ÷ 48033.77 - 1) × 100",
+      "result": "162.73",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "339.1 - 259.5",
+      "result": "79.6",
+      "given": {}
+     },
+     {
+      "expr": "79.6 ÷ 339.1 × 100",
+      "result": "23.47",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "18 ÷ 25",
+      "result": "0.72",
+      "given": {
+       "بیشینهٔ افت فرضی آزمون گذشته (٪)": 25,
+       "افت زندهٔ فرضی (٪)": 18,
+       "ضریب فرضی قاعدهٔ توقف": 1.5
+      }
+     },
+     {
+      "expr": "1.5 × 25",
+      "result": "37.5",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "6 - 2 × 4",
+      "result": "-2",
+      "given": {
+       "ضریب فرضی زیان‌گریزی": 2,
+       "سود فرضی ماه اول": 6,
+       "زیان فرضی ماه دوم": 4
+      }
+     },
+     {
+      "expr": "6 - 4",
+      "result": "2",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "10000 × (1 - 0.20)",
+      "result": "8000",
+      "given": {
+       "حساب فرضی (دلار)": 10000,
+       "افت فرضی": 0.2,
+       "افت فرضی (٪)": 20
+      }
+     },
+     {
+      "expr": "(10000 ÷ 8000 - 1) × 100",
+      "result": "25",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "تحلیل رفتار پس از شوک‌های بزرگ و تأثیر آن بر اعتماد به سیستم",
+   "dek": "درک کنید که چرا معامله‌گر پس از یک شوک بزرگ قیمتی، به سیستم معاملاتی آزموده‌شدهٔ خود سریع‌تر از قضاوت شخصی‌اش بی‌اعتماد می‌شود و چگونه می‌توان با قواعد از پیش تعیین‌شده، افت سرمایه را از خطای واقعی سیستم تفکیک کرد.",
+   "sections": [
+    {
+     "h": "بستر موضوع: طولانی‌ترین بازار نزولی بیت‌کوین و ترس تک‌رقمی",
+     "t": [
+      "بیت‌کوین پس از سقف تاریخی حدود 126,200 دلار در 6 اکتبر 2025، حدود 425 روز در مسیر نزولی بوده و افتی بین 62 تا 68 درصد را تجربه کرده است؛ 9 هفتهٔ پیاپی زیان، طولانی‌ترین رشتهٔ ثبت‌شده، و افت 22.8 درصدی در دو روز 3 و 4 دسامبر از نشانه‌های این شوک‌اند. داده‌های سایت بستهٔ 22 دسامبر را 48033.77 دلار با تغییر یک‌ماههٔ -21.6 درصد نشان می‌دهد.",
+      "شاخص ترس و طمع از 4 تا 17 دسامبر هر روز زیر 10 بود، در حالی که طولانی‌ترین رشتهٔ تک‌رقمی پیشین 8 روز در ژوئن 2022 بود. دارندگان کوتاه‌مدت در سه روز 5، 11 و 17 دسامبر مجموعاً 14.48 میلیارد دلار زیان تحقق‌یافته ثبت کردند و فروش با زیان 45 روز پیاپی ادامه یافت؛ سومین رشتهٔ طولانی تاریخ شبکه پس از رکورد 58 روزه.",
+      "«سقوط، امتحان باور نیست؛ امتحان ساختار است. کسی که بی‌برنامه ایمان دارد، در کف بازار ایمانش را می‌فروشد.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "مفهوم: شوک بزرگ چگونه اعتماد به قاعده را می‌شکند",
+     "t": [
+      "«اعتماد به سیستم» یعنی پایبندی به قواعد ورود، خروج و اندازهٔ موقعیت که پیش از معامله آزموده شده‌اند. شوک بزرگ این پایبندی را از سه مسیر تضعیف می‌کند: نخست، خطای دیده‌شدهٔ قاعده، بیش از خطای مشابه قضاوت انسانی، اعتماد را از بین می‌برد؛ دوم، زیان گذشته چارچوب ذهنی تصمیم بعدی را تغییر می‌دهد؛ سوم، تجربهٔ تازه وزن بیشتری از کل تاریخ آماری می‌گیرد.",
+      "پدیدهٔ اول «گریز از الگوریتم» (algorithm aversion) نام دارد: مردم پس از دیدن یک اشتباه یکسان، اعتمادشان را به پیش‌بینی‌کنندهٔ الگوریتمی سریع‌تر از پیش‌بینی‌کنندهٔ انسانی از دست می‌دهند. برای معامله‌گر یعنی پس از یک افت سنگین، وسوسهٔ کنارگذاشتن سیستم و جایگزینی آن با «حس بازار» به‌طور نظام‌مند قوی‌تر از آن است که شواهد آماری توجیه کند."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: سربه‌سر، تجربه و ارزیابی کوتاه‌بینانه",
+     "t": [
+      "تیلر و جانسون (1990) نشان دادند تصمیم‌گیرندگان واقعی، برخلاف نظریهٔ هنجاری، تحت تأثیر نتایج قبلی‌اند: پس از سود، «اثر پول خانه» ریسک‌پذیری را بالا می‌برد و پس از زیان، گزینه‌هایی که شانس سربه‌سرشدن می‌دهند به‌طور ویژه جذاب می‌شوند. معامله‌گر زیان‌دیده ممکن است سیستم را رها کند تا با معاملهٔ خارج از قاعده زیان را جبران کند.",
+      "مالمندیر و ناگل با داده‌های پیمایش مالی مصرف‌کنندگان از 1960 تا 2007 نشان دادند تجربهٔ بازدهی تأثیر ماندگاری بر ریسک‌پذیری دارد و تجربه‌های جدیدتر اثر قوی‌تری دارند، به‌ویژه بر افراد جوان‌تر. بنابراین شوک دسامبر می‌تواند برداشت معامله‌گران تازه‌کار از سیستم را بیش از داده‌های بلندمدت شکل دهد.",
+      "بنارتزی و تیلر نشان دادند ترکیب زیان‌گریزی و ارزیابی مکرر سبد، یعنی «زیان‌گریزی کوته‌بینانه»، با برآورد افق ارزیابی حدود یک سال سازگار است. لو، رپین و استینبارگر در نمونهٔ 80 معامله‌گر روزانه دریافتند کسانی که واکنش احساسی شدیدتری به سود و زیان داشتند عملکرد معاملاتی به‌طور معناداری ضعیف‌تری داشتند. و سرمایه‌گذارانی که سهمی را با زیان فروخته‌اند، به‌دلیل حسرت، تمایلی به خرید دوبارهٔ آن ندارند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: ممیزی اعتماد پس از شوک",
+     "t": [
+      "پوشش افت از پیش تعریف‌شده: بیشینهٔ افت سرمایهٔ آزمون گذشته و توزیع شبیه‌سازی‌شدهٔ آن را پیش از اجرا بنویسید؛ افت فعلی فقط وقتی «خطای سیستم» است که از این پوشش بیرون بزند.",
+      "افق ارزیابی ثابت: عملکرد را در افق متناسب با فراوانی معاملات سیستم بسنجید، نه هر روز؛ ارزیابی مکرر، زیان‌گریزی را تشدید می‌کند.",
+      "کاهش اندازه به‌جای کنارگذاشتن: اگر اعتماد آسیب دیده، ریسک هر معامله را طبق قاعدهٔ مکتوب کم کنید و قاعده را دور نزنید؛ تصمیم دوگانهٔ «همه یا هیچ» محصول اثر سربه‌سر است.",
+      "دفتر ثبت احساس و انحراف: هر بار که قاعده را نقض کردید، دلیل و حالت احساسی را ثبت کنید تا شدت واکنش احساسی قابل‌اندازه‌گیری شود.",
+      "قاعدهٔ ورود مجدد: شرط بازگشت به دارایی‌ای که با زیان فروخته‌اید را پیش‌تر بنویسید تا حسرت جای سیگنال را نگیرد."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: اندازهٔ شوک و آزمون پوشش افت",
+     "t": [
+      "گام 1، اندازهٔ شوک بازار: فاصلهٔ بستهٔ 48033.77 دلاری از سقف 126,200 دلار برابر -61.94 درصد است و برای بازگشت به سقف، 162.73 درصد رشد لازم است. عدم تقارن ریاضی افت و جبران، خودش منبع فشار روانی است.",
+      "گام 2، زیان شناور جمعی: ارزش تحقق‌یافتهٔ دارندگان کوتاه‌مدت 339.1 میلیارد دلار و ارزش بازارشان 259.5 میلیارد دلار است؛ یعنی 79.6 میلیارد دلار یا 23.47 درصد بهای تمام‌شده زیر آب است. این همان جمعیتی است که بیشترین فشار سربه‌سرشدن را حس می‌کند.",
+      "گام 3، آزمون پوشش افت برای سیستم فرضی: بیشینهٔ افت آزمون گذشته 25 درصد و افت زندهٔ کنونی 18 درصد است؛ نسبت 0.72 یعنی سیستم هنوز درون پوشش تاریخی است. اگر قاعدهٔ توقف را 1.5 برابر بیشینهٔ تاریخی تعریف کنیم، آستانهٔ بازبینی 37.5 درصد است، نه هر عددی که ترس تعیین کند.",
+      "گام 4، اثر افق ارزیابی: با ضریب زیان‌گریزی فرضی 2، دو ماه فرضی با سود 6 و زیان 4 واحد، اگر ماهانه ارزیابی شوند، احساسی برابر -2 می‌سازند؛ اما ارزیابی دوماهه همان دوره را 2 واحد مثبت نشان می‌دهد. سیستم سودده، با نگاه کوتاه‌مدت «زیان‌ده» احساس می‌شود.",
+      "گام 5، ریاضی جبران حساب: حساب فرضی 10000 دلاری پس از 20 درصد افت به 8000 دلار می‌رسد و برای بازگشت، 25 درصد بازده لازم دارد؛ دانستن این عدد پیش از شوک، از تصمیم‌های سربه‌سرمحور جلوگیری می‌کند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "پایبندی به سیستم به معنای نادیده‌گرفتن تغییر واقعی بازار نیست؛ اگر افت از پوشش از پیش تعریف‌شده بیرون زد، بازبینی ساختاری لازم است، اما با همان قاعدهٔ مکتوب، نه در اوج هیجان.",
+      "شاخص‌های احساسات مانند ترس و طمع یا VIX ابزار فهم وضعیت جمعی‌اند، نه دستور ورود یا خروج؛ بستهٔ 21 دسامبر VIX روی 17.0 نشان می‌دهد آرامش یک بازار لزوماً به بازار دیگر سرایت نمی‌کند.",
+      "بهینه‌سازی دوبارهٔ سیستم بلافاصله پس از شوک، خطر برازش بیش از حد بر آخرین رویداد را دارد؛ تجربهٔ تازه وزن نامتناسبی می‌گیرد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "بیشینهٔ افت تاریخی و آستانهٔ بازبینی سیستم را مکتوب کرده‌ام.",
+    "افق ارزیابی عملکرد را ثابت و متناسب با سیستم تعیین کرده‌ام.",
+    "قاعدهٔ کاهش اندازهٔ موقعیت پس از افت را از پیش نوشته‌ام.",
+    "نقض‌های قاعده و حالت احساسی هنگام آن‌ها را ثبت می‌کنم.",
+    "شرط ورود مجدد به دارایی‌های فروخته‌شده با زیان را تعریف کرده‌ام."
+   ],
+   "mistakes": [
+    "کنارگذاشتن سیستم پس از نخستین افت بزرگ، در حالی که افت درون پوشش تاریخی است.",
+    "معاملهٔ خارج از قاعده برای سربه‌سرشدن سریع.",
+    "ارزیابی روزانهٔ سیستمی که برای افق ماهانه طراحی شده است.",
+    "بهینه‌سازی مجدد پارامترها فقط بر اساس آخرین شوک."
+   ],
+   "terms": [
+    [
+     "Algorithm Aversion",
+     "از دست‌دادن سریع‌تر اعتماد به الگوریتم نسبت به انسان پس از دیدن خطای یکسان."
+    ],
+    [
+     "Break-even Effect",
+     "جذابیت ویژهٔ گزینه‌هایی که پس از زیان، شانس سربه‌سرشدن می‌دهند."
+    ],
+    [
+     "Myopic Loss Aversion",
+     "ترکیب حساسیت بیشتر به زیان با ارزیابی مکرر سبد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin's bear market becomes the longest in its history",
+   "url": "https://cryptobriefing.com/bitcoin-longest-bear-market-history/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-08",
+   "excerpt": "hit an all-time high of approximately $126,200 on October 6, 2025 ... The slide from the October 2025 peak has run about 425 days ... That is a drawdown of roughly 62% to 68%. ... it traded down to intraday lows between $40,800 and $41,310 ... nine consecutive weekly losses, the longest such streak on record ... Bitcoin fell 22.8% over two days on December 3-4 ... Previous Bitcoin bear markets wiped out 77% to 85% or more of the asset's value.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Fear and Greed Index Stays Below 10 for 14 Days as Bitcoin Rebounds 4%",
+   "url": "https://financefeeds.com/fear-and-greed-index-stays-below-10-for-14-days-as-bitcoin-rebounds-4/",
+   "publisher": "FinanceFeeds",
+   "date": "2026-12-17",
+   "excerpt": "The index has recorded a reading below 10 every day from December 4 through December 17 ... identifies the previous longest single-digit streak as eight days, from June 14 through June 21, 2022. ... At approximately 12:20 UTC, Bitcoin traded at $45,702, up 4.0% over the preceding 24 hours. ... The funds recorded approximately $281.6 million in net outflows on Wednesday, December 16 ... Bitcoin ETF withdrawals have exceeded $1 billion over the latest five trading sessions ... Bitcoin closed June 21 near $20,723. ... By July 21, however, Bitcoin had recovered to approximately $23,165. ... On September 21, 2022, Bitcoin closed near $18,547",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin Short-Term Holders Realize $14.48B in Net Losses Across Three Days",
+   "url": "https://cryptoquant.com/insights/quicktake/6b253e5ad432cc468b961905-Bitcoin-Short-Term-Holders-Realize-1448B-in-Net-Losses-Across-Three-Days-Surpass",
+   "publisher": "CryptoQuant",
+   "date": "2026-12-18",
+   "excerpt": "Bitcoin's short-term holders experienced three major waves of realized losses between December 5 and December 17, 2026 ... December 5: $5.21 billion — 42.5% higher. December 11: $4.76 billion — 30.2% higher. December 17: $4.50 billion — 23.0% higher. Combined net realized losses across these three days reached $14.48 billion. Meanwhile, the Short-Term Holder Realized Cap stands at $339.1 billion, compared with a Market Cap of $259.5 billion, indicating an aggregate unrealized loss of approximately $79.6 billion, or 23.5% of the cohort's cost basis.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin sold at a loss for 45 straight days, third-longest streak on record",
+   "url": "https://cryptobriefing.com/bitcoin-sold-at-loss-45-consecutive-days/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-21",
+   "excerpt": "Bitcoin holders have now sold coins at a loss for 45 consecutive days, according to on-chain analyst Maartunn. That makes it the third-longest such streak in the network's history. The record is 58 days, set around the 2015 cycle low. Second place goes to a 49-day run that followed the 2022 bottom.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Algorithm Aversion: People Erroneously Avoid Algorithms after Seeing Them Err",
+   "url": "https://repository.upenn.edu/fnce_papers/58",
+   "publisher": "Journal of Experimental Psychology: General (Penn repository record)",
+   "date": "2015-02-01",
+   "excerpt": "people more quickly lose confidence in algorithmic than human forecasters after seeing them make the same mistake",
+   "authors": "Berkeley J. Dietvorst, Joseph P. Simmons, Cade Massey",
+   "venue": "Journal of Experimental Psychology: General",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Gambling with the House Money and Trying to Break Even: The Effects of Prior Outcomes on Risky Choice",
+   "url": "https://ideas.repec.org/a/inm/ormnsc/v36y1990i6p643-660.html",
+   "publisher": "INFORMS (RePEc listing)",
+   "date": "1990-06-01",
+   "excerpt": "How is risk-taking affected by prior gains and losses? While normative theory implores decision makers to only consider incremental outcomes, real decision makers are influenced by prior outcomes. We propose an editing rule to describe how decision makers frame such problems. ... house money effect ... break-even effects ... outcomes which offer a chance to break even are especially attractive.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Depression Babies: Do Macroeconomic Experiences Affect Risk Taking?",
+   "url": "https://econpapers.repec.org/RePEc:oup:qjecon:v:126:y:2011:i:1:p:373-416",
+   "publisher": "The Quarterly Journal of Economics (EconPapers record)",
+   "date": "2011",
+   "excerpt": "Using data from the Survey of Consumer Finances from 1960 to 2007 ... More recent return experiences have stronger effects, particularly on younger people.",
+   "authors": "Ulrike Malmendier, Stefan Nagel",
+   "venue": "Quarterly Journal of Economics 126(1)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Fear and Greed in Financial Markets: A Clinical Study of Day-Traders",
+   "url": "https://www.nber.org/papers/w11243",
+   "publisher": "American Economic Association / NBER",
+   "date": "2005-05-01",
+   "excerpt": "We investigate several possible links between psychological factors and trading performance in a sample of 80 anonymous day-traders. Using daily emotional-state surveys over a five-week period as well as personality inventory surveys, we construct measures of personality traits and emotional states for each subject and correlate these measures with daily normalized profits-and-losses records. We find that subjects whose emotional reaction to monetary gains and losses was more intense on both the positive and negative side exhibited significantly worse trading performance.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Myopic Loss Aversion and the Equity Premium Puzzle",
+   "url": "https://www.nber.org/papers/w4369",
+   "publisher": "NBER / Oxford University Press",
+   "date": "1995-02-01",
+   "excerpt": "First, investors are assumed to be 'loss averse' meaning they are distinctly more sensitive to losses than to gains. Second, investors are assumed to evaluate their portfolios frequently, even if they have long-term investment goals such as saving for retirement or managing a pension plan. We dub this combination 'myopic loss aversion'. Using simulations we find that the size of the equity premium is consistent with the previously estimated parameters of prospect theory if investors evaluate their portfolios annually. That is, investors appear to choose portfolios as if they were operating with a time horizon of about one year.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Once burned, twice shy: how naive learning, counterfactuals, and regret affect the repurchase of stocks previously sold",
+   "url": "https://ro.uow.edu.au/buspapers/1215",
+   "publisher": "University of Wollongong Research Online",
+   "date": "2011",
+   "excerpt": "Investors are reluctant to repurchase stocks previously sold for a loss ... Investors are disappointed when they sell a stock for a loss and regret having ever purchased the stock; these negative emotions deter investors from later repurchasing stocks they sold for a loss.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 1059,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 448,
+ "queue_by": "omid",
+ "publish_at": "2027-03-23T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

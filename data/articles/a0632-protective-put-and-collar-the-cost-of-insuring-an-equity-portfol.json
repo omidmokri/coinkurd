@@ -1,0 +1,2145 @@
+{
+ "slug": "a0632-protective-put-and-collar-the-cost-of-insuring-an-equity-portfol",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T12:59:02+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "VIX",
+  "NDX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 27897.92,
+   "chg_1d": 0.26,
+   "chg_1w": 7.5,
+   "chg_1m": 5.21,
+   "chg_1y": 11.51,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     4,
+     5
+    ],
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     6
+    ],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [
+     7
+    ],
+    [
+     9,
+     10,
+     11
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     8,
+     12
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     6
+    ],
+    [
+     1,
+     5,
+     6
+    ],
+    [
+     2,
+     6,
+     12
+    ],
+    [
+     6,
+     7,
+     12
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     8
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    6
+   ],
+   [
+    12
+   ],
+   [
+    7
+   ],
+   [
+    8
+   ],
+   [
+    10
+   ]
+  ],
+  "mistakes": [
+   [
+    7
+   ],
+   [
+    5
+   ],
+   [
+    6
+   ],
+   [
+    8
+   ]
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    7
+   ],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "0.4 × 17 ÷ 2",
+      "result": "3.4",
+      "given": {}
+     },
+     {
+      "expr": "7349.16 × 3.4 ÷ 100",
+      "result": "249.87",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.4 × 18.5 ÷ 2",
+      "result": "3.7",
+      "given": {}
+     },
+     {
+      "expr": "0.4 × 26 ÷ 2",
+      "result": "5.2",
+      "given": {}
+     },
+     {
+      "expr": "0.4 × 36 ÷ 2",
+      "result": "7.2",
+      "given": {}
+     },
+     {
+      "expr": "7349.16 × 7.2 ÷ 100",
+      "result": "529.14",
+      "given": {}
+     },
+     {
+      "expr": "7.2 ÷ 3.4",
+      "result": "2.12",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "3.4 × 4",
+      "result": "13.6",
+      "given": {}
+     },
+     {
+      "expr": "13.6 ÷ 4.62",
+      "result": "2.94",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.62 ÷ 4",
+      "result": "1.155",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "Protective Put و Collar: هزینه بیمه پرتفوی سهام در سطوح مختلف نوسان ضمنی",
+   "dek": "آموزش کمی‌سازی هزینهٔ پوت محافظ و کالر سه‌ماهه روی S&P 500 با تقریب Brenner و Subrahmanyam در سطوح VIX از 17 تا 36، و مقایسهٔ این هزینه با صرف ریسک سهام بر پایهٔ شواهد پژوهشی.",
+   "sections": [
+    {
+     "h": "بستر موضوع: VIX از 36 تا 17 در یک ماه",
+     "t": [
+      "شاخص VIX در 20 نوامبر به نزدیک 36 رسید و در 10 دسامبر، در پی نگرانی از تأمین مالی هوش مصنوعی، حدود 26 بسته شد؛ سطحی که در صدک 93.8 یک سال گذشته و بالاتر از میانگین 12 ماههٔ حدود 18.5 بود. طبق FRED، VIX در 15 دسامبر 25.40 و در 21 دسامبر 17.00 بود.",
+      "طبق دادهٔ سایت، S&P 500 در 21 دسامبر روی 7349.16 با رشد هفتگی 5.22 درصد و Nasdaq 100 روی 27897.92 بسته شد و VIX یک ماهه -52.63 درصد تغییر کرده است. یعنی قیمت بیمهٔ پرتفوی ظرف یک ماه به کمتر از نصف رسید.",
+      "هم‌زمان استفاده از اختیار معامله در حال گسترش است: به گزارش Traders Magazine، حجم مشتقات بورسی در 10 ماه نخست 2026 به 126.21 میلیارد قرارداد، 30.1 درصد بیشتر از سال قبل، رسید و قراردادهای صفرروزه حدود 64 درصد معاملات اختیار SPX را تشکیل داده‌اند."
+     ]
+    },
+    {
+     "h": "مفهوم: پوت محافظ و کالر، دو شکل بیمه",
+     "t": [
+      "پوت محافظ (Protective Put) یعنی نگهداری پرتفوی سهام همراه با خرید اختیار فروش؛ زیان زیر قیمت اعمال محدود می‌شود و هزینهٔ آن پرمیوم پرداختی است. کالر (Collar) خرید پوت و هم‌زمان فروش اختیار خرید است؛ پرمیوم کال بخشی یا تمام هزینهٔ پوت را می‌پوشاند، اما سود بالای قیمت اعمال کال واگذار می‌شود.",
+      "برای سنجش هزینه در سطوح مختلف نوسان ضمنی، تقریب Brenner و Subrahmanyam مفید است: قیمت اختیار معاملهٔ در پول (ATM) تقریباً برابر 0.4 ضرب در قیمت دارایی پایه، ضرب در نوسان ضمنی، ضرب در جذر زمان است. این تقریب فقط برای قیمت اعمال برابر با قیمت فعلی معتبر است. برای سه ماه، زمان یک‌چهارم سال و جذر آن نیم است؛ پس هزینه با نوسان ضمنی رابطهٔ تقریباً خطی دارد.",
+      "«زیان را نمی‌شود حذف کرد؛ فقط می‌شود از پیش اندازه‌اش را انتخاب کرد. هنر معامله همین انتخاب است.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: بیمهٔ گران و کالرِ به‌ظاهر رایگان",
+     "t": [
+      "Israelov در The Journal of Alternative Investments نشان داد پوت‌ها در کاهش افت سرمایه (Drawdown) کاملاً ناکارآمدند، در مقایسه با جایگزین ساده‌ی کاهش ایستای وزن سهام؛ حفاظت آن‌ها در سقوط با وابستگی به مسیر و صرف ریسک نوسان تضعیف می‌شود و ممکن است افت را حتی بیشتر کند.",
+      "Israelov و Klein (2016) دربارهٔ کالر شاخص سهام استدلال کردند که نگاه رایج «تقریباً بدون هزینه» فقط هزینهٔ نقدی اولیه را می‌بیند و کشش منفی بر بازده را نادیده می‌گیرد: کالر انتظار می‌رود بازده کمتری از شاخص پایه داشته باشد، عمدتاً چون صرف ریسک سهام کمتری کسب می‌کند، و کالرهای با موقعیت خالص خرید نوسان بازده را بیشتر کاهش می‌دهند.",
+      "Bollerslev، Tauchen و Zhou (2009) نشان دادند صرف ریسک واریانس، یعنی تفاوت واریانس ضمنی و تحقق‌یافته، بخش قابل توجهی از تغییرات بازده بازار را در افق فصلی توضیح می‌دهد. Johnson (2017) نیز دریافت شکل ساختار زمانی VIX بیش از تغییرات آتی VIX، قیمت ریسک واریانس را منعکس می‌کند. بررسی Callan برای Cboe نشان داد شاخص BXM با فروش کال پوشش‌دار بازده مرکب سالانهٔ 11.77 درصد در برابر 11.67 درصد S&P 500 و انحراف معیار 9.29 در برابر 13.89 درصد داشت."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سنجش هزینهٔ بیمه در چهار گام",
+     "t": [
+      "هزینهٔ پوت ATM را با تقریب 0.4 در سطح فعلی نوسان ضمنی محاسبه کنید و به درصد و واحد شاخص بیان کنید.",
+      "همین محاسبه را در سطوح نوسانی تاریخی اخیر (میانگین سالانه، اوج‌ها) تکرار کنید تا بازهٔ هزینه روشن شود.",
+      "هزینهٔ تمدید سالانه را با صرف ریسک سهام مقایسه کنید؛ اگر پرمیوم سالانه چند برابر صرف ریسک باشد، بیمهٔ دائم از نظر انتظاری پرهزینه است.",
+      "برای کالر، به‌جای هزینهٔ نقدی صفر، بازده ازدست‌رفتهٔ صرف ریسک سهام را به‌عنوان هزینهٔ واقعی محاسبه کنید و کالر را با کاهش ساده‌ی وزن سهام مقایسه کنید."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: پوت و کالر سه‌ماهه روی S&P 500",
+     "t": [
+      "گام 1، پوت ATM با VIX برابر 17.0: هزینهٔ تقریبی 0.4 ضرب در 17 تقسیم بر 2، یعنی 3.4 درصد ارزش شاخص است. روی سطح 7349.16، این پرمیوم حدود 249.87 واحد شاخص می‌شود.",
+      "گام 2، سطوح دیگر نوسان: با میانگین سالانهٔ 18.5 هزینه 3.7 درصد، با سطح 26 در 10 دسامبر 5.2 درصد و با اوج 36 در 20 نوامبر 7.2 درصد، یعنی 529.14 واحد شاخص، است. بیمهٔ خریداری‌شده در اوج ترس 2.12 برابر بیمهٔ امروز هزینه داشت.",
+      "گام 3، تمدید سالانه: تمدید فصلی پوت ATM با VIX ثابت 17 پرمیوم ناخالص سالانه‌ای برابر 13.6 درصد دارد. صرف ریسک ضمنی سهام آمریکا در 1 دسامبر 4.62 درصد برآورد شده است؛ پرمیوم ناخالص 2.94 برابر آن است. البته بخشی از پرمیوم در افت‌ها بازپرداخت می‌شود، اما شکاف نشان می‌دهد چرا بیمهٔ دائم ATM معمولاً پرهزینه است.",
+      "گام 4، کالر ATM: در تقریب 0.4، کال و پوت ATM با یک نوسان ضمنی قیمت برابر دارند، پس خرید پوت و فروش کال ATM هزینهٔ نقدی تقریباً صفر دارد. اما این کالر کل مواجهه با شاخص را برای سه ماه حذف می‌کند و صرف ریسک ازدست‌رفته حدود 4.62 تقسیم بر 4، یعنی 1.155 درصد در فصل است؛ همان کشش بازدهی که Israelov و Klein توصیف کرده‌اند. کالرهای خارج از پول این هزینه را کمتر و حفاظت را هم کمتر می‌کنند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "تقریب 0.4 فقط برای اختیار ATM معتبر است؛ برای پوت‌های خارج از پول و کالرهای نامتقارن باید قیمت واقعی بازار یا مدل کامل را به کار برد.",
+      "VIX انتظار بازار از نوسان کوتاه‌مدت شاخص است، نه نوسان دقیق اختیار سه‌ماهه؛ شکل ساختار زمانی می‌تواند هزینهٔ سررسیدهای بلندتر را متفاوت کند.",
+      "حفاظت پوت به زمان‌بندی خرید و سررسید وابسته است و در مقایسه با کاهش ساده‌ی وزن سهام ممکن است نتیجهٔ بدتری بدهد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "هزینهٔ پوت ATM را در سطح فعلی و سطوح تاریخی نوسان ضمنی محاسبه کنید.",
+    "پرمیوم سالانهٔ تمدید را با صرف ریسک سهام مقایسه کنید.",
+    "برای کالر، صرف ریسک ازدست‌رفته را هزینهٔ اصلی بدانید.",
+    "بیمه را با جایگزین کاهش وزن سهام مقایسه کنید.",
+    "ساختار زمانی نوسان را پیش از انتخاب سررسید بررسی کنید."
+   ],
+   "mistakes": [
+    "صفر دانستن هزینهٔ کالر به‌دلیل پرمیوم خالص صفر.",
+    "خرید بیمه فقط پس از جهش نوسان ضمنی و در گران‌ترین زمان.",
+    "استفاده از تقریب ATM برای پوت‌های خارج از پول.",
+    "فرض اینکه پوت همیشه افت سرمایه را کاهش می‌دهد."
+   ],
+   "terms": [
+    [
+     "Protective Put",
+     "نگهداری دارایی همراه با خرید اختیار فروش برای محدود کردن زیان زیر قیمت اعمال."
+    ],
+    [
+     "Collar",
+     "خرید پوت و فروش کال روی یک دارایی؛ کاهش هزینهٔ نقدی بیمه در ازای واگذاری سود بالای قیمت اعمال کال."
+    ],
+    [
+     "Variance Risk Premium",
+     "تفاوت واریانس ضمنی و تحقق‌یافته؛ صرفی که خریدار بیمه به فروشنده می‌پردازد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 27897.92 on 2026-12-21; change over 1 day: 0.26%; change over 1 week: 7.5%; change over 1 month: 5.21%; change over 1 year: 11.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "web",
+   "title": "CBOE Volatility Index: VIX (VIXCLS)",
+   "url": "https://fred.stlouisfed.org/series/vixcls",
+   "publisher": "Federal Reserve Bank of St. Louis (FRED)",
+   "date": "2026-12-21",
+   "excerpt": "CBOE Volatility Index: VIX (VIXCLS). Index, Not Seasonally Adjusted. Daily, Close. 2026-12-21: 17.00; 2026-12-18: 17.39; 2026-12-17: 20.38; 2026-12-16: 23.77; 2026-12-15: 25.40. VIX measures market expectation of near term volatility conveyed by stock index option prices.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "VIX Today: What Wall Street's Fear Gauge Is Telling Investors This Morning",
+   "url": "https://247wallst.com/investing/2026/12/11/vix-today-what-wall-streets-fear-gauge-is-telling-investors-this-morning/",
+   "publisher": "24/7 Wall St.",
+   "date": "2026-12-11",
+   "excerpt": "closed at about 26 on December 10, up 26.5% from the prior session, as fears about AI funding hit tech stocks. ... The recent peak was almost 36 on November 20. ... The 5.5-point jump pushed the VIX into the 25 to 30 zone, which historically signals high fear. ... Thursday's close ranks in the 93.8 percentile of the past year, well above the 12-month average of about 18.5.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "web",
+   "title": "Brenner and Subrahmanyam Approximation",
+   "url": "https://support.spotgamma.com/hc/en-us/articles/15246449280787-Brenner-and-Subrahmanyam-Approximation",
+   "publisher": "SpotGamma",
+   "excerpt": "we can approximate the price of an option with 0.4 * underlying * volatility * “the square root of time\" ... 0.4 constant as a coefficient for what is otherwise a very dynamic and complex equation. ... However, it only works when it is at-the-money (the strike price is the same as the underlying security’s price).",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Risk and Return of Equity Index Collar Strategies",
+   "url": "https://www.aqr.com/insights/research/journal-article/risk-and-return-of-equity-index-collar-strategies",
+   "publisher": "The Journal of Alternative Investments (AQR)",
+   "date": "2016-06-30",
+   "excerpt": "...at little to no cost, to exchange some upside exposure for reduced losses on the downside. ... the authors of this paper contend that it fails to account for the significant drag the collar may impose on returns. ... it is expected to have lower returns than its underlying index, primarily because it earns less equity-risk premium. ... collars that are net long volatility exposure may further reduce expected returns ... The authors then compare the collar to other ways of obtaining equity exposure with reduced downside risk.",
+   "authors": "Roni Israelov, Matthew Klein",
+   "venue": "The Journal of Alternative Investments",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Pathetic Protection: The Elusive Benefits of Protective Puts",
+   "url": "https://www.aqr.com/insights/research/white-papers/pathetic-protection-the-elusive-benefits-of-protective-puts",
+   "publisher": "The Journal of Alternative Investments (AQR)",
+   "date": "2018-12-31",
+   "excerpt": "Conventional wisdom is that put options are effective drawdown protection tools. ... put options are quite ineffective at reducing drawdowns. ... the simple alternative of statically reducing exposure to the underlying asset. ... protective puts could make things worse by increasing rather than decreasing drawdowns. ... their crash protection is also weakened by path dependence and the volatility risk premium. ... Because of path dependent outcomes and option expensiveness, put options may do more harm than good.",
+   "authors": "Roni Israelov",
+   "venue": "The Journal of Alternative Investments",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Expected Stock Returns and Variance Risk Premia",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:22:y:2009:i:11:p:4463-4492",
+   "publisher": "Oxford University Press",
+   "date": "2009-11-01",
+   "excerpt": "we show that the difference between implied and realized variation, or the variance risk premium, is able to explain a nontrivial fraction of the time-series variation in post-1990 aggregate stock market returns, with high (low) premia predicting high (low) future returns. ... The magnitude of the predictability is particularly strong at the intermediate quarterly return horizon, where it dominates that afforded by other popular predictor variables, such as the P/E ratio, the default spread, and the consumption--wealth ratio.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Risk Premia and the VIX Term Structure",
+   "url": "https://econpapers.repec.org/RePEc:cup:jfinqa:v:52:y:2017:i:06:p:2461-2490_00",
+   "publisher": "Cambridge University Press",
+   "date": "2017-12-01",
+   "excerpt": "The shape of the Chicago Board Options Exchange Volatility Index (VIX) term structure conveys information about the price of variance risk rather than expected changes in the VIX, a rejection of the expectations hypothesis. The second principal component, SLOPE, summarizes nearly all this information, predicting the excess returns of synthetic Standard & Poor's (S&P) 500 variance swaps, VIX futures, and S&P 500 straddles for all maturities and to the exclusion of the rest of the term structure. SLOPE's predictability is incremental to other proxies for the conditional variance risk premia, economically significant, and inconsistent with standard asset pricing models.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "web",
+   "title": "An Historical Evaluation of the CBOE S&P 500 BuyWrite Index Strategy",
+   "url": "https://cdn.cboe.com/resources/education/research_publications/Callan_CBOE.pdf",
+   "publisher": "Callan Associates (for CBOE)",
+   "date": "2006-10",
+   "excerpt": "compound annual return of the BXM Index since June 1, 1988 is 11.77 percent ... 11.67 percent for the S&P 500 ... standard deviation of 9.29%, two-thirds of the 13.89% volatility of the S&P 500",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "web",
+   "title": "Damodaran Online — implied equity risk premium update",
+   "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+   "publisher": "NYU Stern (Aswath Damodaran)",
+   "date": "2026-12-01",
+   "excerpt": "Implied ERP on December 1, 2026 = 4.62% (Trailing 12 month, with adjusted payout) ... with the US treasury rate of 4.96% used as the riskfree rate in US dollars",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "news",
+   "title": "Vol Report: Cboe Sees 2027 Runway for Exchange-Traded Derivatives",
+   "url": "https://www.tradersmagazine.com/am/vol-report-cboe-sees-2027-runway-for-exchange-traded-derivatives/",
+   "publisher": "Traders Magazine",
+   "date": "2026-12-16",
+   "excerpt": "ETD volume through the first ten months of 2026 was 126.21 billion contracts, up 30.1% from the year-earlier period. ... maybe four to eight percent of retail accounts at online brokers were enabled to trade options; today we’re around 15 to 17 percent. ... 0DTE trading has averaged roughly 64 percent of SPX options trading this year ... The mix in 0DTE trading has been healthy, with 55 to 60 percent retail and the rest institutional.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  }
+ ],
+ "words": 1051,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 632,
+ "queue_by": "editor",
+ "publish_at": "2027-03-26T08:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   },
+   {
+    "id": "NDX",
+    "name": "Nasdaq 100",
+    "unit": "pts",
+    "source": "Nasdaq 100 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5ENDX/",
+    "pts": [
+     [
+      "2026-06-24",
+      29220.06
+     ],
+     [
+      "2026-06-25",
+      29440.32
+     ],
+     [
+      "2026-06-26",
+      29118.24
+     ],
+     [
+      "2026-06-29",
+      29774.75
+     ],
+     [
+      "2026-06-30",
+      30276.35
+     ],
+     [
+      "2026-07-01",
+      29809.13
+     ],
+     [
+      "2026-07-02",
+      29329.21
+     ],
+     [
+      "2026-07-06",
+      29697.87
+     ],
+     [
+      "2026-07-07",
+      29173.02
+     ],
+     [
+      "2026-07-08",
+      29252.56
+     ],
+     [
+      "2026-07-09",
+      29727.1
+     ],
+     [
+      "2026-07-10",
+      29825.11
+     ],
+     [
+      "2026-07-13",
+      29264.1
+     ],
+     [
+      "2026-07-14",
+      29586.29
+     ],
+     [
+      "2026-07-15",
+      29502.6
+     ],
+     [
+      "2026-07-16",
+      29025.77
+     ],
+     [
+      "2026-07-17",
+      28592.66
+     ],
+     [
+      "2026-07-20",
+      28604.23
+     ],
+     [
+      "2026-07-21",
+      29155.18
+     ],
+     [
+      "2026-07-22",
+      28998.1
+     ],
+     [
+      "2026-07-23",
+      28454.81
+     ],
+     [
+      "2026-07-24",
+      28128.34
+     ],
+     [
+      "2026-07-27",
+      28039.21
+     ],
+     [
+      "2026-07-28",
+      27763.13
+     ],
+     [
+      "2026-07-29",
+      27192.31
+     ],
+     [
+      "2026-07-30",
+      28106.35
+     ],
+     [
+      "2026-07-31",
+      28274.2
+     ],
+     [
+      "2026-08-03",
+      28776.8
+     ],
+     [
+      "2026-08-04",
+      29733.16
+     ],
+     [
+      "2026-08-05",
+      29487.79
+     ],
+     [
+      "2026-08-06",
+      29373.33
+     ],
+     [
+      "2026-08-07",
+      29722.3
+     ],
+     [
+      "2026-08-10",
+      29621.8
+     ],
+     [
+      "2026-08-11",
+      29525.48
+     ],
+     [
+      "2026-08-12",
+      29742.6
+     ],
+     [
+      "2026-08-13",
+      30084.5
+     ],
+     [
+      "2026-08-14",
+      30046.14
+     ],
+     [
+      "2026-08-17",
+      29995.38
+     ],
+     [
+      "2026-08-18",
+      29490.96
+     ],
+     [
+      "2026-08-19",
+      29426.02
+     ],
+     [
+      "2026-08-20",
+      29213.16
+     ],
+     [
+      "2026-08-21",
+      29308.86
+     ],
+     [
+      "2026-08-24",
+      29023.18
+     ],
+     [
+      "2026-08-25",
+      29209.23
+     ],
+     [
+      "2026-08-26",
+      29224.52
+     ],
+     [
+      "2026-08-27",
+      29641.56
+     ],
+     [
+      "2026-08-28",
+      29433.43
+     ],
+     [
+      "2026-08-31",
+      29456.97
+     ],
+     [
+      "2026-09-01",
+      29077.22
+     ],
+     [
+      "2026-09-02",
+      29143.33
+     ],
+     [
+      "2026-09-03",
+      29482.32
+     ],
+     [
+      "2026-09-04",
+      29544.15
+     ],
+     [
+      "2026-09-08",
+      29507.7
+     ],
+     [
+      "2026-09-09",
+      29421.55
+     ],
+     [
+      "2026-09-10",
+      29103.51
+     ],
+     [
+      "2026-09-11",
+      29368.44
+     ],
+     [
+      "2026-09-14",
+      29127.16
+     ],
+     [
+      "2026-09-15",
+      28937.84
+     ],
+     [
+      "2026-09-16",
+      28945.06
+     ],
+     [
+      "2026-09-17",
+      29446.98
+     ],
+     [
+      "2026-09-18",
+      29644.17
+     ],
+     [
+      "2026-09-21",
+      30482.35
+     ],
+     [
+      "2026-09-22",
+      30732.4
+     ],
+     [
+      "2026-09-23",
+      30470.29
+     ],
+     [
+      "2026-09-24",
+      30478.86
+     ],
+     [
+      "2026-09-25",
+      30608.13
+     ],
+     [
+      "2026-09-28",
+      30276.81
+     ],
+     [
+      "2026-09-29",
+      30339.33
+     ],
+     [
+      "2026-09-30",
+      30408.5
+     ],
+     [
+      "2026-10-01",
+      30501.56
+     ],
+     [
+      "2026-10-02",
+      30807.93
+     ],
+     [
+      "2026-10-05",
+      31076.44
+     ],
+     [
+      "2026-10-06",
+      31224.47
+     ],
+     [
+      "2026-10-07",
+      31160.08
+     ],
+     [
+      "2026-10-08",
+      30725.81
+     ],
+     [
+      "2026-10-09",
+      30883.15
+     ],
+     [
+      "2026-10-12",
+      30664.7
+     ],
+     [
+      "2026-10-13",
+      30569.48
+     ],
+     [
+      "2026-10-14",
+      29950.82
+     ],
+     [
+      "2026-10-15",
+      29935.6
+     ],
+     [
+      "2026-10-16",
+      29187.55
+     ],
+     [
+      "2026-10-19",
+      29529.35
+     ],
+     [
+      "2026-10-20",
+      29490.28
+     ],
+     [
+      "2026-10-21",
+      29822.52
+     ],
+     [
+      "2026-10-22",
+      28958.69
+     ],
+     [
+      "2026-10-23",
+      28957.53
+     ],
+     [
+      "2026-10-26",
+      29273.4
+     ],
+     [
+      "2026-10-27",
+      29651.44
+     ],
+     [
+      "2026-10-28",
+      29813.16
+     ],
+     [
+      "2026-10-29",
+      29402.51
+     ],
+     [
+      "2026-10-30",
+      28384.85
+     ],
+     [
+      "2026-11-02",
+      27989.82
+     ],
+     [
+      "2026-11-03",
+      28180.26
+     ],
+     [
+      "2026-11-04",
+      28437.17
+     ],
+     [
+      "2026-11-05",
+      26629.81
+     ],
+     [
+      "2026-11-06",
+      26989.99
+     ],
+     [
+      "2026-11-09",
+      27907.63
+     ],
+     [
+      "2026-11-10",
+      27740.79
+     ],
+     [
+      "2026-11-11",
+      28374.25
+     ],
+     [
+      "2026-11-12",
+      28289.19
+     ],
+     [
+      "2026-11-13",
+      27943.74
+     ],
+     [
+      "2026-11-16",
+      27197.15
+     ],
+     [
+      "2026-11-17",
+      27001.78
+     ],
+     [
+      "2026-11-18",
+      27116.26
+     ],
+     [
+      "2026-11-19",
+      26517.05
+     ],
+     [
+      "2026-11-20",
+      25028.98
+     ],
+     [
+      "2026-11-23",
+      26746.1
+     ],
+     [
+      "2026-11-24",
+      26214.17
+     ],
+     [
+      "2026-11-25",
+      26046.9
+     ],
+     [
+      "2026-11-27",
+      26726.39
+     ],
+     [
+      "2026-11-30",
+      27065.43
+     ],
+     [
+      "2026-12-01",
+      27523.77
+     ],
+     [
+      "2026-12-02",
+      27367.56
+     ],
+     [
+      "2026-12-03",
+      27610.99
+     ],
+     [
+      "2026-12-04",
+      26895.39
+     ],
+     [
+      "2026-12-07",
+      26454.18
+     ],
+     [
+      "2026-12-08",
+      26691.38
+     ],
+     [
+      "2026-12-09",
+      26852.44
+     ],
+     [
+      "2026-12-10",
+      25980.12
+     ],
+     [
+      "2026-12-11",
+      26312.85
+     ],
+     [
+      "2026-12-14",
+      25951.63
+     ],
+     [
+      "2026-12-15",
+      25728.48
+     ],
+     [
+      "2026-12-16",
+      26252.68
+     ],
+     [
+      "2026-12-17",
+      27406.29
+     ],
+     [
+      "2026-12-18",
+      27826.76
+     ],
+     [
+      "2026-12-21",
+      27897.92
+     ]
+    ]
+   }
+  ]
+ }
+}

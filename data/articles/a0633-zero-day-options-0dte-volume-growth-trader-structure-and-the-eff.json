@@ -1,0 +1,1577 @@
+{
+ "slug": "a0633-zero-day-options-0dte-volume-growth-trader-structure-and-the-eff",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T12:59:02+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     1,
+     2,
+     5
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     9
+    ],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     4
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     5
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     6,
+     7
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    3
+   ],
+   [
+    9
+   ],
+   [
+    8
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "3.2 ÷ 4.9 × 100",
+      "result": "65.31",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "24.2 ÷ 70.6 × 100",
+      "result": "34.28",
+      "given": {}
+     },
+     {
+      "expr": "24.2 ÷ 14",
+      "result": "1.73",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100 × 7349.16",
+      "result": "734916",
+      "given": {}
+     },
+     {
+      "expr": "3.2 × 734916 ÷ 1000000",
+      "result": "2.35",
+      "given": {
+       "million contracts × USD → trillion USD": 1000000
+      }
+     }
+    ],
+    [
+     {
+      "expr": "17.0 ÷ 16",
+      "result": "1.0625",
+      "given": {
+       "rule-of-thumb divisor (≈√252)": 16
+      }
+     },
+     {
+      "expr": "7349.16 × 1.0625 ÷ 100",
+      "result": "78.08",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "26 ÷ 16",
+      "result": "1.625",
+      "given": {
+       "rule-of-thumb divisor (≈√252)": 16
+      }
+     },
+     {
+      "expr": "7349.16 × 1.625 ÷ 100",
+      "result": "119.42",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "اختیارهای صفرروزه (0DTE): رشد حجم، ساختار معامله‌گران و اثر بر نوسان درون‌روزی",
+   "dek": "درک کنید که اختیارهای صفرروزه چگونه به بیش از یک‌سوم حجم اختیار معامله در آمریکا رسیده‌اند، چه کسانی آن‌ها را معامله می‌کنند و پوشش ریسک گامای بازارساز در چه شرایطی می‌تواند نوسان درون‌روزی شاخص را تقویت یا مهار کند.",
+   "sections": [
+    {
+     "h": "بستر موضوع: رکورد حجم صفرروزه و نوسان پرتلاطم دسامبر",
+     "t": [
+      "به گزارش Cboe، در فصل سوم 2026 میانگین حجم روزانهٔ اختیار معامله در کل بازار آمریکا 70.6 میلیون قرارداد بود و حجم اختیارهای صفرروزه (Zero Days to Expiry یا 0DTE) با میانگین روزانهٔ 24.2 میلیون قرارداد رکورد زد؛ سهمی در حدود 36 درصد از کل حجم.",
+      "دسامبر هم آزمون مهمی برای این بازار بود: شاخص VIX در 10 دسامبر با جهش 26.5 درصدی حدود 26 بسته شد، اما تا 21 دسامبر به 17.0 برگشت و تغییر یک‌هفته‌ای آن -30.92 درصد ثبت شد. شاخص S&P 500 در همان روز روی 7349.16 بسته شد.",
+      "تقویم تعطیلات هم بر این ابزار اثر دارد: بورس‌های آمریکا در شب کریسمس ساعت 1 بعدازظهر، سه ساعت زودتر از معمول، بسته می‌شوند؛ یعنی قراردادهای صفرروزهٔ آن روز در جلسه‌ای کوتاه‌تر و معمولاً کم‌عمق‌تر سررسید می‌شوند."
+     ]
+    },
+    {
+     "h": "مفهوم: گاما، زمان صفر و پوشش ریسک بازارساز",
+     "t": [
+      "اختیار صفرروزه قراردادی است که در همان روز معامله سررسید می‌شود. در این افق، ارزش زمانی تقریباً صفر است و حساسیت دلتا به تغییر قیمت پایه، یعنی گاما (Gamma)، برای قراردادهای نزدیک قیمت اعمال بسیار بزرگ می‌شود؛ هر حرکت کوچک شاخص، دلتای موقعیت را به‌سرعت جابه‌جا می‌کند.",
+      "بازارساز که طرف مقابل مشتری است، دلتای خود را با معامله در آتی یا سبد پایه خنثی می‌کند. اگر بازارساز گامای منفی داشته باشد، برای پوشش باید هم‌جهت با بازار معامله کند و حرکت را تشدید کند؛ با گامای مثبت، خلاف جهت معامله می‌کند و نوسان را فرو می‌نشاند. پرسش کلیدی بنابراین این است که خالص موقعیت مشتریان چه علامتی دارد.",
+      "امید دباغچی مکری این تفاوت افق را چنین بیان کرده است: «سرمایه‌گذار با زمان شریک می‌شود و سفته‌باز با لحظه. خطر از جایی شروع می‌شود که کسی با ابزار لحظه، خیال شراکت با زمان داشته باشد.»"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: از خوشه‌شدن قیمت تا قیمت‌گذاری صفرروزه",
+     "t": [
+      "نی، پیرسون و پوتشمن (Journal of Financial Economics، 2005) نشان دادند در روزهای سررسید، قیمت بستهٔ سهام دارای اختیار حول قیمت‌های اعمال خوشه می‌شود و بازده این سهام به‌طور میانگین دست‌کم 16.5 واحد پایه تغییر می‌کند؛ معادل جابه‌جایی حدود 9 میلیارد دلاری ارزش بازار. سهمی از این اثر به پوشش ریسک بازارسازها نسبت داده شده است.",
+      "همین گروه به‌همراه وایت (Review of Financial Studies، 2021) کانالی غیراطلاعاتی را مستند کردند: بازتنظیم پوشش ریسک بازارسازهای اختیار، نوسان بازده سهام و احتمال حرکت‌های بزرگ قیمت را تغییر می‌دهد.",
+      "باندی، فوساری و رنو (پذیرفته‌شده در Journal of Finance) با بسط‌های شبه‌اجورث مدلی برای اختیارهای فوق‌کوتاه‌مدت ارائه کردند که قیمت‌گذاری و پوشش ریسک 0DTE را نسبت به مدل‌های پیشرفتهٔ موجود به‌طور معناداری بهبود می‌دهد و صرف ریسک بازده و واریانس را از آن‌ها برآورد می‌کند.",
+      "پژوهشی در HKUST با دادهٔ 2020 تا 2024 صرف ریسک بزرگی در قیمت این قراردادها یافت، اما پس از هزینهٔ معامله نتیجه گرفت که «0DTE‌ها گران‌اند ولی ظاهراً بد قیمت‌گذاری نشده‌اند»."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سه سنجه برای ردیابی اثر 0DTE",
+     "t": [
+      "تعادل خرید و فروش مشتریان: تحلیل Cboe از دادهٔ 2023 نشان داد بازارسازها در یک نمونه فقط حدود 3 هزار قرارداد خالص فروش داشتند (52 هزار خرید در برابر 55 هزار فروش)؛ یعنی جریان دوطرفه بخش بزرگی از گاما را خنثی می‌کند.",
+      "اندازهٔ پوشش در برابر عمق بازار: همان تحلیل، جریان پوشش بالقوه را بین 0.04 تا 0.17 درصد نقدشوندگی روزانهٔ آتی S&P برآورد کرد؛ کوچک در روز عادی، اما در جلسات کم‌عمق مثل روزهای تعطیلات این نسبت بزرگ‌تر می‌شود.",
+      "ترکیب معامله‌گران: طبق داده‌های نقل‌شده از Cboe، خرده‌فروشان حدود 53 درصد حجم 0DTE شاخص SPX را در اوت 2025 داشتند و بیش از 95 درصد معاملات، موقعیت خرید یا اسپرد با زیان حداکثر معلوم بود و فقط 4 درصد فروش اختیار بدون پوشش.",
+      "این سنجه‌ها را با سطح VIX کنار هم بخوانید: VIX بالاتر یعنی دامنهٔ مورد انتظار روزانه بزرگ‌تر و گامای قراردادهای نزدیک قیمت اعمال در بازهٔ وسیع‌تری فعال می‌شود."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: سهم صفرروزه، ارزش اسمی و دامنهٔ روزانهٔ مورد انتظار",
+     "t": [
+      "گام 1: سهم 0DTE در SPX: در فصل سوم 2026، 3.2 میلیون قرارداد از 4.9 میلیون قرارداد روزانهٔ SPX صفرروزه بود، یعنی حدود 65.31 درصد.",
+      "گام 2: سهم در کل بازار: 24.2 تقسیم بر 70.6 میلیون قرارداد حدود 34.28 درصد می‌شود؛ Cboe سهم را حدود 36 درصد گزارش کرده و تفاوت به مبنای شمارش برمی‌گردد. رشد نسبت به میانگین حدود 14 میلیون قرارداد روزانهٔ 2025 نیز حدود 1.73 برابر است.",
+      "گام 3: ارزش اسمی ناخالص: با ضریب 100 و شاخص 7349.16، هر قرارداد SPX حدود 734916 دلار ارزش اسمی دارد و 3.2 میلیون قرارداد روزانه حدود 2.35 تریلیون دلار ارزش اسمی ناخالص است؛ عددی که ریسک واقعی نیست، چون بیشتر موقعیت‌ها اسپرد یا خنثی‌شده‌اند.",
+      "گام 4: دامنهٔ مورد انتظار روزانه با تقریب رایج تقسیم VIX بر 16 (تقریب فرضی ریشهٔ دوم تعداد روزهای معاملاتی): با VIX برابر 17.0، حرکت یک‌انحراف‌معیاری روزانه حدود 1.06 درصد یا 78.08 واحد شاخص است.",
+      "گام 5: همین محاسبه با VIX حدود 26 در 10 دسامبر، دامنهٔ روزانه را به حدود 1.625 درصد یا 119.42 واحد می‌رساند؛ یعنی در روزهای پرتنش، قیمت‌های اعمال بیشتری در محدودهٔ گامای بالا قرار می‌گیرند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "زیان حداکثر معلوم به معنای ریسک کم نیست: در اختیار صفرروزه کل حق‌شرکت ممکن است در چند ساعت از بین برود و فروش بدون پوشش در روز پرنوسان زیانی نامحدود دارد.",
+      "روایت «0DTE بازار را می‌ترکاند» را بدون دادهٔ خالص گاما نپذیرید؛ شواهد Cboe جریان دوطرفه و پوشش کوچک نسبت به عمق را نشان می‌دهد، اما در جلسات کوتاه تعطیلات و روزهای خبری این تعادل می‌تواند به هم بخورد.",
+      "این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "سهم 0DTE را هم در کل بازار و هم در SPX جداگانه بسنجید.",
+    "علامت خالص گامای بازارساز را پیش از تفسیر نوسان درون‌روزی بررسی کنید.",
+    "دامنهٔ روزانهٔ مورد انتظار را از VIX محاسبه و با فاصلهٔ قیمت‌های اعمال پرحجم مقایسه کنید.",
+    "تقویم جلسات کوتاه و تعطیلات را برای کاهش عمق بازار در نظر بگیرید.",
+    "ارزش اسمی ناخالص را با ریسک واقعی موقعیت‌ها یکی ندانید."
+   ],
+   "mistakes": [
+    "یکی‌گرفتن حجم بالا با فشار یک‌طرفه؛ بخش بزرگی از جریان، دوطرفه و اسپرد است.",
+    "برداشت قیمت ارزان قرارداد به‌عنوان فرصت؛ پژوهش‌ها صرف ریسک بزرگی در قیمت 0DTE یافته‌اند.",
+    "استفاده از مدل‌های قیمت‌گذاری بلندمدت برای افق چندساعته بدون تعدیل چولگی و کشیدگی.",
+    "نادیده‌گرفتن اثر سررسید بر قیمت بسته و خوشه‌شدن حول قیمت‌های اعمال."
+   ],
+   "terms": [
+    [
+     "0DTE (Zero Days to Expiry)",
+     "اختیار معامله‌ای که در همان روز معامله سررسید می‌شود."
+    ],
+    [
+     "Gamma",
+     "نرخ تغییر دلتای اختیار نسبت به قیمت دارایی پایه؛ در نزدیکی سررسید برای قراردادهای نزدیک قیمت اعمال بیشینه است."
+    ],
+    [
+     "Hedge Rebalancing",
+     "خرید و فروش مداوم دارایی پایه توسط بازارساز برای خنثی نگه‌داشتن دلتای موقعیت اختیار."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "web",
+   "title": "State of the Options Industry Q3 2026: Volume Growth Concentrated in Index and ETF Options",
+   "url": "https://www.cboe.com/insights/posts/state-of-the-options-industry-q-3-2026-volume-growth-concentrated-in-index-and-etf-options",
+   "publisher": "Cboe",
+   "date": "2026-10-19",
+   "excerpt": "Market-wide average daily option volume (ADV) was 70.6 million contracts daily ... Market-wide zero days to expiry (0DTE) options volume hit a record ADV of 24.2 million contracts in Q3 ... making up approximately 36% of overall options volume",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "US Options Volume Hits Sixth Straight Record as 0DTE and Retail Trading Power the 2026 Pace",
+   "url": "https://pro.edgex.exchange/en-US/news/article/us-options-trading-statistics-2026",
+   "publisher": "edgeX",
+   "date": "2026-10-25",
+   "excerpt": "They made up 24.1% of all US listed options volume in 2025, about 14 million contracts per day ... Zero-days-to-expiration options set a third-quarter 2026 record of 24.2 million contracts per day ... Walnut, citing Cboe, reports that SPX 0DTE volume reached a record 3.2 million contracts per day in Q3 2026, out of 4.9 million total SPX contracts ... Retail traders made up an estimated 53% of SPX 0DTE volume in August 2025, according to Cboe. ... over 95% were long options or spreads with a known maximum loss, and only 4% were naked short options",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "VIX Today: What Wall Street's Fear Gauge Is Telling Investors This Morning",
+   "url": "https://247wallst.com/investing/2026/12/11/vix-today-what-wall-streets-fear-gauge-is-telling-investors-this-morning/",
+   "publisher": "24/7 Wall St.",
+   "date": "2026-12-11",
+   "excerpt": "closed at about 26 on December 10, up 26.5% from the prior session, as fears about AI funding hit tech stocks. ... The recent peak was almost 36 on November 20. ... The 5.5-point jump pushed the VIX into the 25 to 30 zone, which historically signals high fear. ... Thursday's close ranks in the 93.8 percentile of the past year, well above the 12-month average of about 18.5.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Is the Stock Market Open on Christmas Eve 2026? NYSE and Nasdaq Holiday Hours",
+   "url": "https://coinpaper.com/40841/is-the-stock-market-open-on-christmas-eve-2026-nyse-and-nasdaq-holiday-hours",
+   "publisher": "Coinpaper",
+   "date": "2026-12-20",
+   "excerpt": "US stock markets close at 1 p.m. on Christmas Eve … Both the New York Stock Exchange (NYSE) and Nasdaq will close at 1 p.m. Eastern Time, three hours earlier than usual. … US equity markets will remain closed on Christmas Day, Friday, December 25. … Regular daytime trading will resume on Monday, December 28, following the three-day holiday weekend.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "web",
+   "title": "Volatility Insights: Much Ado About 0DTEs - Evaluating the Market Impact of SPX 0DTE Options",
+   "url": "https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options",
+   "publisher": "Cboe (Mandy Xu)",
+   "date": "2023-09-08",
+   "excerpt": "In recent weeks, that share has grown even more, averaging 50% in August ... market makers were left short only about 3k contracts (52k buy vs. 55k sell) ... net gamma exposure ranging from $170mm to $670mm throughout the day ... potential hedging flows that make up between 0.04% to 0.17% of the daily S&P futures liquidity",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Stock price clustering on option expiration dates",
+   "url": "https://scholars.hkbu.edu.hk/en/publications/stock-price-clustering-on-option-expiration-dates-3/",
+   "publisher": "Elsevier",
+   "date": "2005-10-01",
+   "excerpt": "This paper presents striking evidence that option trading changes the prices of underlying stocks. In particular, we show that on expiration dates the closing prices of stocks with listed options cluster at option strike prices. On each expiration date, the returns of optionable stocks are altered by an average of at least 16.5 basis points, which translates into aggregate market capitalization shifts on the order of $9 billion. We provide evidence that hedge rebalancing by option market makers and stock price manipulation by firm proprietary traders contribute to the clustering.",
+   "authors": "Sophie Xiaoyan Ni, Neil D. Pearson, Allen M. Poteshman",
+   "venue": "Journal of Financial Economics, vol. 78, issue 1, pp. 49-87",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Does Option Trading Have a Pervasive Impact on Underlying Stock Prices?",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:34:y:2021:i:4:p:1952-1986.",
+   "publisher": "Oxford University Press",
+   "date": "2021-04-01",
+   "excerpt": "The question of whether and to what extent option trading affects underlying stock prices has been of interest to researchers since exchange-based options trading began in 1973. Recent research presents evidence of an informational channel through which option trading affects stock prices by showing that option market makers' stock trades to hedge new options positions cause the information reflected in option trading to be impounded into underlying equity prices. This paper provides evidence of a noninformational channel through which option market maker hedge rebalancing affects stock return volatility and the probability of large stock price moves.",
+   "authors": "Sophie X. Ni, Neil D. Pearson, Allen M. Poteshman, Joshua White",
+   "venue": "Review of Financial Studies, vol. 34, issue 4, pp. 1952-1986",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "0DTE Option Pricing",
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4503344",
+   "publisher": "SSRN",
+   "date": "2026-09-22",
+   "excerpt": "We provide a local-in-time approach, relying on Edgeworth-like expansions of the log-return characteristic function, which is explicitly suited to price ultra-short-tenor options. The expansions yield skewness and kurtosis adjustments which depend on the underlying non-affine return characteristics in closed form. We document significant improvements in the pricing and hedging of zero days-to-expiry (0DTE) options as compared to state-of-the-art models. By estimating structurally 0DTE-based return and variance risk premia, we also offer suggestive evidence of nearly instantaneous predictability.",
+   "authors": "Federico M. Bandi, Nicola Fusari, Roberto Renò",
+   "venue": "Journal of Finance (forthcoming)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "web",
+   "title": "Are 0DTE Options Mispriced? (BizTalks)",
+   "url": "https://bm.hkust.edu.hk/bizinsight/2026/04/are-0dte-options-mispriced",
+   "publisher": "HKUST Business School",
+   "date": "2026-04-18",
+   "excerpt": "accounting for nearly 60% of the volume of S&P 500 index options in 2025 ... between 2020 and 2024 ... confirm large risk premia embedded in option prices ... 0DTEs are expensive but do not appear to be mispriced.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1059,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 633,
+ "queue_by": "editor",
+ "publish_at": "2027-03-28T08:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

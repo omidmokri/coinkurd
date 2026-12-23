@@ -1,0 +1,1624 @@
+{
+ "slug": "a0815-decomposing-wage-growth-the-atlanta-fed-wage-growth-tracker-and",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T12:59:33+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     7,
+     9
+    ],
+    [
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     6,
+     7,
+     8
+    ],
+    [
+     5,
+     4
+    ],
+    []
+   ],
+   [
+    [
+     13
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     13,
+     5,
+     4
+    ],
+    [
+     11
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   [
+    [
+     5,
+     4
+    ],
+    [
+     3,
+     9,
+     7
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     3,
+     6
+    ],
+    [
+     6,
+     7,
+     8
+    ],
+    [
+     12
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    9
+   ],
+   [
+    10
+   ],
+   [
+    7,
+    8
+   ]
+  ],
+  "mistakes": [
+   [
+    6
+   ],
+   [
+    3
+   ],
+   [
+    11,
+    13
+   ],
+   [
+    10
+   ]
+  ],
+  "terms": [
+   [
+    6
+   ],
+   [
+    13
+   ],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "4.6 - 3.4",
+      "result": "1.2",
+      "given": {}
+     },
+     {
+      "expr": "5.0 - 3.6",
+      "result": "1.4",
+      "given": {}
+     },
+     {
+      "expr": "1.4 - 1.2",
+      "result": "0.2",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "3.9 - 3.7",
+      "result": "0.2",
+      "given": {}
+     },
+     {
+      "expr": "3.9 - 2.9",
+      "result": "1.0",
+      "given": {}
+     },
+     {
+      "expr": "3.0 - 3.7",
+      "result": "-0.7",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2 + 2.4",
+      "result": "4.4",
+      "given": {}
+     },
+     {
+      "expr": "3.9 - 4.4",
+      "result": "-0.5",
+      "given": {}
+     },
+     {
+      "expr": "2 + 1.5",
+      "result": "3.5",
+      "given": {
+       "hypothetical trend productivity growth (%)": 1.5
+      }
+     },
+     {
+      "expr": "3.9 - 3.5",
+      "result": "0.4",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.1 - 3.9",
+      "result": "0.2",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "تجزیه رشد دستمزد: Atlanta Fed Wage Tracker و پایداری تورم",
+   "dek": "بیاموزید که ردیاب رشد دستمزد فدرال رزرو آتلانتا چگونه از دادهٔ همان افراد در فاصلهٔ 12 ماه ساخته می‌شود، چرا شکاف تغییردهندگان شغل و ماندگاران نشانهٔ فشار تورمی است و چگونه با بهره‌وری و تورم امروز به آزمون پایداری تورم تبدیل می‌شود.",
+   "sections": [
+    {
+     "h": "بستر موضوع: دستمزد 3.9 درصدی در اقتصادی با اشتغال ساکن",
+     "t": [
+      "گزارش اشتغال نوامبر 2026 تقریباً بدون تغییر در اشتغال غیرکشاورزی (-6,000) و نرخ بیکاری 4.0 درصد منتشر شد و میانگین دستمزد ساعتی در 12 ماه 3.0 درصد رشد کرد. هم‌زمان تورم کل قیمت مصرف‌کننده در 12 ماه 3.7 درصد و تورم هسته 2.9 درصد بود.",
+      "ردیاب رشد دستمزد آتلانتا (میانگین متحرک سه‌ماههٔ میانهٔ رشد دستمزد ساعتی) برای نوامبر 2026 روی 3.9 درصد ایستاد؛ این عدد در اوت 4.1 و در نوامبر 2025 برابر 4.0 بود. در جدول منتشرشده، رقم اکتبر 2026 خالی است.",
+      "در بازار، بازده اوراق 10 ساله روی 5.02 درصد و شاخص دلار روی 106.16 ثبت شده است؛ هر دو به این پرسش حساس‌اند که آیا رشد دستمزد هنوز با تورم بالاتر از هدف سازگار است یا نه."
+     ]
+    },
+    {
+     "h": "مفهوم: ردیاب از افراد ثابت می‌پرسد، نه از میانگین مشاغل",
+     "t": [
+      "ردیاب آتلانتا از دادهٔ ماهانهٔ پیمایش جمعیت جاری (CPS) ساخته می‌شود: دو مصاحبه با یک فرد به فاصلهٔ 12 ماه با هم جفت می‌شوند، تغییر دستمزد ساعتی هر فرد محاسبه می‌شود، میانهٔ توزیع این تغییرها برای هر ماه به دست می‌آید و در پایان با میانگین متحرک سه‌ماهه هموار می‌شود.",
+      "این ساختار دو مزیت دارد. اول، اثر ترکیب (Composition Effect) را کم می‌کند: اگر کارگران کم‌دستمزد از بازار خارج شوند، میانگین دستمزد ساعتی ظاهراً بالا می‌رود، اما ردیاب که تغییر دستمزد همان افراد را می‌سنجد کمتر فریب می‌خورد. دوم، میانه به دستمزدهای حدی کمتر حساس است. در عوض، ردیاب پیشرفت شغلی و تجربهٔ خود افراد را هم در بر دارد و به همین علت سطح آن با میانگین دستمزد ساعتی یا شاخص هزینهٔ اشتغال (ECI) برابر نیست.",
+      "تجزیهٔ کلیدی، جداکردن تغییردهندگان شغل (Job Switchers) از ماندگاران (Job Stayers) است. در نوامبر 2026 رشد میانهٔ دستمزد تغییردهندگان 4.6 درصد و ماندگاران 3.4 درصد بود؛ در اوت، رقم تغییردهندگان 5.0 درصد بود.",
+      "«تورم هر روز کمی از معنای پول را می‌خورد؛ کسی که این را نمی‌بیند گمان می‌کند پس‌انداز کرده، در حالی که فقط صبر کرده است.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: نردبان شغلی، شوک قیمت و انتقال هزینه",
+     "t": [
+      "موسکارینی و پستل-وینی (2023، NBER) نشان می‌دهند تفاوت بهره‌وری میان مشاغل یک «نردبان شغلی» می‌سازد؛ پیشنهادهای بیرونی که کارکنان شاغل می‌پذیرند هزینهٔ تولید را بالا می‌برند و به‌دلیل چسبندگی قیمت، حاشیهٔ سود را فشرده می‌کنند و فشار تورمی می‌سازند. هرچه کارگران از نردبان بالاتر روند، اثر تورمی غالب می‌شود. به همین دلیل شکاف دستمزد تغییردهندگان و ماندگاران متغیر مهمی است.",
+      "برنانکی و بلانچارد (2025، American Economic Journal: Macroeconomics) دریافتند بیشتر جهش تورم دوران همه‌گیری از شوک‌های قیمت با فرض دستمزد ثابت آمد، نه از بازار کار داغ؛ اما بازار کار تنگ اثر ماندگارتری بر رشد دستمزد و تورم دارد و مهار تورم در نهایت به توازن عرضه و تقاضای نیروی کار نیاز دارد.",
+      "پنوا و راد (2017، Journal of Money, Credit and Banking) با الگوی VAR با پارامترهای متغیر در زمان، شواهد اندکی یافتند که حرکت‌های مستقل هزینهٔ نیروی کار در سال‌های اخیر اثر مادی بر تورم قیمت داشته باشد. پس رابطهٔ دستمزد و تورم دوطرفه و ناپایدار است و نباید مکانیکی خوانده شود."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سه آزمون پایداری تورم با دادهٔ دستمزد",
+     "t": [
+      "آزمون سازگاری با هدف: رشد دستمزد سازگار با تورم 2 درصد تقریباً برابر 2 به‌علاوهٔ روند رشد بهره‌وری است. اگر رشد دستمزد از این آستانه بالاتر باشد، فشار هزینه بر قیمت‌ها باقی است.",
+      "آزمون نردبان: شکاف تغییردهندگان و ماندگاران را دنبال کنید؛ کوچک‌شدن شکاف یعنی کاهش رقابت کارفرمایان برای نیروی کار شاغل و کاهش یکی از منابع فشار تورمی.",
+      "آزمون دستمزد حقیقی: رشد دستمزد منهای تورم کل نشان می‌دهد قدرت خرید خانوار بهبود یافته یا نه؛ دستمزد حقیقی مثبت در کنار تورم هستهٔ پایین‌تر از کل، نشانهٔ آن است که شوک قیمتی در حال جذب‌شدن است، نه مارپیچ دستمزد-قیمت.",
+      "هر سه آزمون را با چند سنجه (ردیاب، میانگین دستمزد ساعتی، ECI) بسنجید؛ هیچ سنجه‌ای به‌تنهایی کامل نیست."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: نوامبر 2026 در سه آزمون",
+     "t": [
+      "گام 1، شکاف نردبان: 4.6 منهای 3.4 برابر 1.2 واحد درصد است. این شکاف در اوت 5.0 منهای 3.6 یعنی 1.4 بود؛ پس شکاف 0.2 واحد کوچک‌تر شده است.",
+      "گام 2، دستمزد حقیقی: رشد 3.9 درصدی ردیاب منهای تورم کل 3.7 درصد برابر 0.2 واحد و منهای تورم هسته 2.9 درصد برابر 1.0 واحد است. با سنجهٔ میانگین دستمزد ساعتی (3.0 درصد) دستمزد حقیقی منفی و برابر -0.7 واحد است؛ اختلاف سنجه‌ها خودش پیام است.",
+      "گام 3، آستانهٔ سازگاری: گزارش بهره‌وری فصل سوم در کنار رشد فصلی 4.9 درصد، رقم 2.4 درصد را هم آورده است. اگر 2.4 را روند فرض کنیم، آستانه 2 به‌علاوهٔ 2.4 یعنی 4.4 درصد است و رشد ردیاب 0.5 واحد زیر آن قرار دارد. با فرض محافظه‌کارانهٔ فرضی بهره‌وری روند 1.5 درصد، آستانه 3.5 می‌شود و ردیاب 0.4 واحد بالاتر است.",
+      "جمع‌بندی عددی: شکاف نردبان در حال باریک‌شدن است، ردیاب از 4.1 در اوت به 3.9 رسیده و نتیجهٔ آزمون آستانه به فرض بهره‌وری وابسته است. یعنی داده‌های دستمزد فعلاً نشانهٔ تشدید نیستند، اما فرض بهره‌وری تعیین می‌کند آیا تورم هسته به‌طور پایدار به هدف بازمی‌گردد یا نه."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "ماه‌های خالی (مثل اکتبر 2026) و میانگین متحرک سه‌ماهه یعنی ردیاب با تأخیر به تغییر جهت واکنش نشان می‌دهد؛ یک عدد را نقطهٔ عطف ندانید.",
+      "سطح ردیاب را مستقیماً با میانگین دستمزد ساعتی یا ECI مقایسه نکنید؛ تعریف‌ها متفاوت‌اند و تغییر هر سنجه نسبت به گذشتهٔ خودش معنادارتر است.",
+      "پیوند دستمزد و تورم در شواهد تجربی ضعیف و متغیر است؛ واکنش بازار اوراق و دلار به یک دادهٔ دستمزد ممکن است با پیام بلندمدت آن هم‌جهت نباشد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "عدد کل ردیاب را با روند سه تا شش ماه گذشته مقایسه کنید.",
+    "شکاف تغییردهندگان و ماندگاران را جداگانه دنبال کنید.",
+    "دستمزد حقیقی را هم با تورم کل و هم با تورم هسته بسنجید.",
+    "فرض بهره‌وری روند را صریح بنویسید و حساسیت نتیجه را به آن بسنجید.",
+    "دست‌کم دو سنجهٔ دیگر دستمزد را کنار ردیاب بگذارید."
+   ],
+   "mistakes": [
+    "برابر دانستن سطح ردیاب با میانگین دستمزد ساعتی.",
+    "نتیجه‌گیری از یک ماه با وجود میانگین متحرک و ماه‌های خالی.",
+    "فرض مارپیچ دستمزد-قیمت بدون بررسی دستمزد حقیقی و شکاف نردبان.",
+    "نادیده‌گرفتن فرض بهره‌وری در آستانهٔ سازگاری با هدف تورم."
+   ],
+   "terms": [
+    [
+     "Wage Growth Tracker",
+     "میانهٔ تغییر 12 ماههٔ دستمزد ساعتی افراد جفت‌شده در پیمایش CPS، هموارشده با میانگین متحرک سه‌ماهه."
+    ],
+    [
+     "Job Ladder",
+     "جابه‌جایی کارکنان از مشاغل کم‌بهره‌ور به پربهره‌ور از راه پیشنهادهای بیرونی که هزینه و فشار تورمی می‌سازد."
+    ],
+    [
+     "Composition Effect",
+     "تغییر ظاهری میانگین دستمزد به‌دلیل تغییر ترکیب شاغلان، نه تغییر دستمزد افراد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "web",
+   "title": "3-Month Moving Average of Unweighted Median Hourly Wage Growth: Overall (FRBATLWGT3MMAUMHWGO)",
+   "url": "https://fred.stlouisfed.org/data/FRBATLWGT3MMAUMHWGO",
+   "publisher": "Federal Reserve Bank of St. Louis (FRED), data from the Federal Reserve Bank of Atlanta",
+   "date": "2026-12-14",
+   "excerpt": "3-Month Moving Average of Unweighted Median Hourly Wage Growth: Overall. Table rows as shown (DATE | VALUE): 2025-11-01 | 4.0; 2025-12-01 | 3.7; 2026-06-01 | 3.6; 2026-07-01 | 3.8; 2026-08-01 | 4.1; 2026-09-01 | 3.9; 2026-10-01 | . ; 2026-11-01 | 3.9",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "web",
+   "title": "3-Month Moving Average of Unweighted Median Hourly Wage Growth: Job Movement: Job Stayer",
+   "url": "https://fred.stlouisfed.org/data/FRBATLWGT3MMAUMHWGJMJST",
+   "publisher": "Federal Reserve Bank of St. Louis (FRED), data from the Federal Reserve Bank of Atlanta",
+   "date": "2026-12-17",
+   "excerpt": "3-Month Moving Average of Unweighted Median Hourly Wage Growth: Job Movement: Job Stayer. Table rows as shown (DATE | VALUE): 2025-11-01 | 3.7; 2026-08-01 | 3.6; 2026-09-01 | 3.4; 2026-10-01 | . ; 2026-11-01 | 3.4",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "web",
+   "title": "3-Month Moving Average of Unweighted Median Hourly Wage Growth: Job Movement: Job Switcher (FRBATLWGT3MMAUMHWGJMJSW)",
+   "url": "https://fred.stlouisfed.org/series/FRBATLWGT3MMAUMHWGJMJSW",
+   "publisher": "Federal Reserve Bank of St. Louis (FRED), data from the Federal Reserve Bank of Atlanta",
+   "date": "2026-12-18",
+   "excerpt": "3-Month Moving Average of Unweighted Median Hourly Wage Growth: Job Movement: Job Switcher. Nov 2026: 4.6 ... Sep 2026: 4.7 ... Aug 2026: 5.0 ... Jul 2026: 4.4",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "ref",
+   "title": "Wage Growth Tracker — methodology",
+   "url": "https://www.atlantafed.org/chcs/wage-growth-tracker.aspx",
+   "publisher": "Federal Reserve Bank of Atlanta",
+   "excerpt": "The data we use to compute the Atlanta Fed's Wage Growth Tracker are from the monthly Current Population Survey (CPS) ... We use the information in these two interviews, spaced 12 months apart, to compute our wage growth statistic. ... We then compute the median of the distribution of individual 12-month wage changes for each month. ... The final step is to smooth the data using a three-month moving average.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "The Employment Situation — November 2026",
+   "url": "https://www.bls.gov/news.Release/empsit.htm",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "date": "2026-12-04",
+   "excerpt": "Total nonfarm payroll employment was essentially unchanged in November (-6,000), … the unemployment rate changed little at 4.0 percent … In November, the labor force participation rate changed little at 61.8 percent … the employment-population ratio was unchanged at 59.3 percent … Over the past 12 months, average hourly earnings have increased by 3.0 percent. … Summary table A: Civilian labor force | 171,541 | 170,262 | 170,683 | 170,505 | -178 (Nov. 2025, Sept. 2026, Oct. 2026, Nov. 2026, change)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Employment Cost Index — September 2026",
+   "url": "https://www.bls.gov/news.release/archives/eci_10302026.htm",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "date": "2026-10-30",
+   "excerpt": "Compensation costs for civilian workers increased 0.8 percent, seasonally adjusted, for the 3-month period ... Wages and salaries increased 0.7 percent, and benefit costs increased 0.9 percent from June 2026. ... Compensation costs for civilian workers increased 3.4 percent, not seasonally adjusted, ... Wages and salaries increased 3.1 percent, and benefit costs increased 3.9 percent over the year.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "Consumer Price Index — November 2026",
+   "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "date": "2026-12-10",
+   "excerpt": "Thursday, December 10, 2026 … The Consumer Price Index for All Urban Consumers (CPI-U) decreased 0.1 percent on a seasonally adjusted basis in November … Over the last 12 months, the all items index increased 3.7 percent before seasonal adjustment. … The index for all items less food and energy rose 0.2 percent in November … The all items less food and energy index rose 2.9 percent over the year.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "news",
+   "title": "Productivity and Costs, Third Quarter 2026, Revised",
+   "url": "https://www.bls.gov/news.release/archives/prod2_12082026.htm",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "date": "2026-12-08",
+   "excerpt": "Tuesday, December 8, 2026 ... Nonfarm business sector labor productivity increased 4.9 percent in the third quarter of 2026 ... as output increased 4.9 percent and hours worked were unchanged. ... Unit labor costs in the nonfarm business sector decreased 2.0 percent in the third quarter of 2026 ... nonfarm business sector labor productivity increased 2.4 percent in the third quarter of 2026",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "What Caused the US Pandemic-Era Inflation?",
+   "url": "https://ideas.repec.org/a/aea/aejmac/v17y2025i3p1-35.html",
+   "publisher": "American Economic Journal: Macroeconomics",
+   "date": "2025",
+   "excerpt": "We estimate a simple dynamic model of prices, wages, and short-run and long-run inflation expectations that allows us to analyze and quantify the sources of recent US inflation. We find that, contrary to early concerns that inflation would be spurred by overheated labor markets, most of the inflation surge resulted from shocks to prices given wages. Although tight labor markets have, thus far, not been the primary driver of inflation, we find that they have a relatively more persistent effect on wage growth and inflation. Controlling inflation will, thus, ultimately require achieving a better balance of labor demand and supply.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "The Passthrough of Labor Costs to Price Inflation",
+   "url": "https://ideas.repec.org/a/wly/jmoncb/v49y2017i8p1777-1802.html",
+   "publisher": "Wiley (IDEAS/RePEc record)",
+   "date": "2017",
+   "excerpt": "We use a time‐varying parameter/stochastic volatility VAR framework to assess how the passthrough of labor costs to price inflation has evolved over time in U.S. data. We find little evidence that independent movements in labor costs have had a material effect on price inflation in recent years, even for compensation measures where some degree of passthrough to prices still appears to be present. Our results cast doubt on explanations of recent inflation behavior that appeal to such mechanisms as downward nominal wage rigidity or a differential contribution of long‐term and short‐term unemployed workers to wage and price pressures.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "The Job Ladder: Inflation vs. Reallocation",
+   "url": "https://www.nber.org/papers/w31466",
+   "publisher": "National Bureau of Economic Research",
+   "date": "2023-07",
+   "excerpt": "Heterogeneity in productivity across jobs gives rise to a job ladder. ... Outside job offers to employed workers, when accepted, reallocate employment up the productivity ladder. ... they raise production costs and, due to nominal price rigidities, compress mark-ups, building inflationary pressure. ... As workers climb the job ladder, reducing slack in the employment pool, the inflation effect takes over.",
+   "authors": "Giuseppe Moscarini; Fabien Postel-Vinay",
+   "venue": "NBER Working Paper 31466",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  }
+ ],
+ "words": 1053,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 815,
+ "queue_by": "editor",
+ "publish_at": "2027-04-01T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}

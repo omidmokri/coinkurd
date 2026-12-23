@@ -1,0 +1,1632 @@
+{
+ "slug": "a0545-scandinavian-currencies-thin-nok-and-sek-liquidity-and-the-effec",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T12:58:47+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "EURUSD",
+  "OIL"
+ ],
+ "snapshot": [
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.069,
+   "chg_1d": -0.16,
+   "chg_1w": -0.4,
+   "chg_1m": -2.28,
+   "chg_1y": -9.14,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI oil",
+   "group": "energy",
+   "unit": "USD/bbl",
+   "date": "2026-12-15",
+   "close": 77.73,
+   "chg_1m": -15.47,
+   "source": "FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     5,
+     6
+    ],
+    [
+     1,
+     2,
+     7,
+     8
+    ]
+   ],
+   [
+    [
+     9,
+     10,
+     11
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     14
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     14
+    ],
+    [
+     5,
+     7,
+     8
+    ],
+    []
+   ],
+   [
+    [
+     3
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     12
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     12,
+     14
+    ],
+    [
+     2,
+     10,
+     14
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    12
+   ],
+   [
+    14
+   ],
+   [
+    3
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "300 - 124",
+      "result": "176",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "10.875 ÷ 1.069",
+      "result": "10.173",
+      "given": {}
+     },
+     {
+      "expr": "176 ÷ 10.173",
+      "result": "17.30",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "17.30 ÷ (127 × 1000) × 100",
+      "result": "0.0136",
+      "given": {
+       "millions in one billion": 1000
+      }
+     },
+     {
+      "expr": "127 ÷ (9.6 × 1000) × 100",
+      "result": "1.32",
+      "given": {
+       "billions in one trillion": 1000
+      }
+     }
+    ],
+    [
+     {
+      "expr": "17.30 ÷ 1000",
+      "result": "0.0173",
+      "given": {
+       "millions in one billion": 1000
+      }
+     },
+     {
+      "expr": "0.5 × 0.0173",
+      "result": "0.0087",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "294 ÷ 10",
+      "result": "29.4",
+      "given": {}
+     },
+     {
+      "expr": "29.4 × 1000 ÷ 124",
+      "result": "237.10",
+      "given": {
+       "millions in one billion": 1000
+      }
+     },
+     {
+      "expr": "28 × 1000 ÷ 237.10",
+      "result": "118.09",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.0136 ÷ 40 × 100",
+      "result": "0.034",
+      "given": {
+       "hypothetical holiday turnover (% of normal)": 40
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "ارزهای اسکاندیناوی: نقدینگی کم NOK و SEK و اثر خریدهای ارزی Norges Bank",
+   "dek": "درک کنید که چرا کرون نروژ و سوئد بازارهای کم‌عمقی دارند و معاملات ارزی اعلام‌شدهٔ Norges Bank از طرف دولت چه وزنی در این بازار دارد؛ با شواهد جریان سفارش و نقدینگی و محاسبهٔ گام‌به‌گام روی ارقام دسامبر.",
+   "sections": [
+    {
+     "h": "بستر موضوع: کرونِ ضعیف‌تر از انتظار و نرخ‌های بهرهٔ واگرا",
+     "t": [
+      "Norges Bank در جلسهٔ 16 دسامبر نرخ سیاستی را در 4.5 درصد ثابت نگه داشت و اعلام کرد کرون نروژ پس از تقویت محسوس در اکتبر دوباره تضعیف شده و اکنون «تا حدی ضعیف‌تر از فرض» است؛ تورم هم همچنان به‌طور محسوس بالای هدف است و سنجهٔ تورم پایه از 2.7 به 3.0 درصد رسید. EUR/NOK در همین هفته در میانگین متحرک 200 روزه، یعنی 10.875، با مقاومت روبه‌رو شد.",
+      "در سوئد، Riksbank نرخ را در 2 درصد نگه داشت و تضعیف کرون سوئد در امسال را عامل افزایش فشار تورمی در ادامه دانست. بانک مرکزی اروپا نیز نرخ سپرده را از 2.50 به 2.75 درصد رساند. طبق دادهٔ سایت، EUR/USD در 22 دسامبر 1.069 و نفت WTI در 15 دسامبر 77.73 دلار بود، با تغییر یک‌ماههٔ -15.47 درصد؛ متغیری که برای ارز کشوری صادرکنندهٔ نفت مانند نروژ اهمیت دارد."
+     ]
+    },
+    {
+     "h": "مفهوم: بازار کوچک، جریان سفارش قابل‌پیش‌بینی",
+     "t": [
+      "کرون نروژ (NOK) و کرون سوئد (SEK) ارزهای کم‌عمق‌اند: گردش روزانهٔ جهانی کرون نروژ در نظرسنجی BIS آوریل 2025 حدود 127 میلیارد دلار بود، در حالی که کل گردش بازار ارز به 9.6 تریلیون دلار در روز رسید. گردش بازار ارز سوئد نیز نسبت به 2022 تقریباً تغییری نکرده است.",
+      "ویژگی خاص نروژ، معاملات ارزی Norges Bank از طرف دولت است: درآمدهای نفتی که به کرون وصول می‌شود، بخشی از کسری بودجهٔ غیرنفتی را تأمین می‌کند و مازاد به صندوق بازنشستگی دولت منتقل می‌شود. این خرید و فروش‌ها ماهانه از پیش اعلام و به‌طور یکنواخت در روزهای معاملاتی پخش می‌شوند؛ پس جریانی شناخته‌شده است، نه مداخله‌ای غافلگیرکننده."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: جریان سفارش، نقدینگی و مداخلهٔ اعلام‌شده",
+     "t": [
+      "Evans و Lyons در Journal of Political Economy (2002) نشان دادند جریان سفارش (Order Flow) چون اطلاعات حمل می‌کند تعیین‌کنندهٔ نرخ ارز است: مدل روزانهٔ آن‌ها برای مارک/دلار ضریب تعیین بالای 60 درصد داشت و هر 1 میلیارد دلار خرید خالص دلار، قیمت دلار را 0.5 درصد بالا برد.",
+      "Mancini، Ranaldo و Wrampelmeyer در Journal of Finance (2013) تفاوت معنادار نقدینگی میان جفت‌ارزها، هزینه‌های قابل‌توجه کم‌نقدشوندگی و هم‌حرکتی قوی نقدینگی ارزها با بازار سهام و اوراق را نشان دادند؛ عامل ریسک نقدینگی بر بازده معاملات حامل در 2007 تا 2009 اثر قوی داشت و مارپیچ‌های نقدینگی را محرک احتمالی دانستند.",
+      "Sarno و Taylor در Journal of Economic Literature (2001) نتیجه گرفتند مداخلهٔ رسمی می‌تواند مؤثر باشد، به‌ویژه به‌عنوان نشانهٔ نیت سیاستی و هنگامی که علنی و هماهنگ اعلام شود. معاملات دولتی Norges Bank مداخله برای هدف‌گذاری نرخ نیست، اما همین ویژگی علنی‌بودن آن را برای بازار قابل‌محاسبه می‌کند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سنجیدن وزن جریان رسمی در بازار کم‌عمق",
+     "t": [
+      "خالص جریان روزانه را از اطلاعیهٔ ماهانهٔ Norges Bank استخراج کنید: خرید ارز از طرف دولت منهای فروش ارز برای تأمین سود سهام و بهره.",
+      "آن را به دلار تبدیل کنید و با گردش روزانهٔ کرون مقایسه کنید؛ نسبت به‌دست‌آمده وزن جریان رسمی در بازار عادی است.",
+      "اثر نقدینگی فصلی را جدا کنید: در روزهای کم‌گردش مانند تعطیلات پایان سال، همان جریان ثابت وزن بیشتری پیدا می‌کند؛ هم‌حرکتی نقدینگی ارزها با سهام و اوراق یعنی این کم‌عمقی در تنش‌ها تشدید می‌شود.",
+      "تفاوت نرخ بهره را کنار جریان بخوانید: نرخ 4.5 درصدی نروژ، 2 درصدی سوئد و 2.75 درصدی سپردهٔ اروپا، کرون‌ها را در معاملات حامل در دو سوی متفاوت قرار می‌دهد.",
+      "«اسلیپیج مالیات بی‌صبری است؛ هر چه نقدینگی کمتر و عجله بیشتر، این مالیات سنگین‌تر.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: 176 میلیون کرون در روز در برابر گردش 127 میلیارد دلاری",
+     "t": [
+      "گام 1، جریان خالص: خرید 300 میلیون کرون معادل ارز منهای فروش 124 میلیون کرون، خالص 176 میلیون کرون خرید ارز (فروش کرون) در هر روز معاملاتی تا 11 دسامبر است.",
+      "گام 2، تبدیل به دلار: با EUR/NOK در حدود 10.875 و EUR/USD برابر 1.069، USD/NOK تقریبی 10.173 است؛ پس جریان خالص حدود 17.30 میلیون دلار در روز می‌شود. این تبدیل تقریبی است، چون 10.875 سطح میانگین متحرک است نه نرخ بسته‌شدن.",
+      "گام 3، وزن در بازار: 17.30 میلیون دلار تقسیم بر گردش روزانهٔ 127 میلیارد دلاری، تنها 0.0136 درصد است؛ و سهم کرون از کل گردش جهانی 1.32 درصد است.",
+      "گام 4، اثر قیمتی با ضریب Evans و Lyons: 0.5 درصد به ازای هر 1 میلیارد دلار، برای 0.0173 میلیارد دلار حدود 0.0087 درصد در روز است. این ضریب برای مارک/دلار برآورد شده و در بازار کم‌عمق کرون احتمالاً بزرگ‌تر است؛ عدد تنها مرتبهٔ بزرگی را نشان می‌دهد.",
+      "گام 5، جریان سال آینده: مبلغ اعلام‌شدهٔ 29.4 میلیارد کرون سود سهام و بهره با 124 میلیون کرون در روز یعنی حدود 237.10 روز معاملاتی. اگر 28 میلیارد کرونِ دورهٔ مارس 2027 تا فوریهٔ 2028 در همین تعداد روز پخش شود، خرید روزانهٔ کرون حدود 118.09 میلیون خواهد بود.",
+      "گام 6، سناریوی فرضی تعطیلات: اگر گردش روزانه در هفتهٔ تعطیلات به‌صورت فرضی به 40 درصد حالت عادی برسد، وزن همان جریان به 0.034 درصد بالا می‌رود."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "کوچکی جریان رسمی در برابر گردش کل به معنای بی‌اثری کامل نیست؛ اثر در شکاف قیمت پیشنهادی، عمق دفتر سفارش و ساعات کم‌نقدینگی بیشتر دیده می‌شود. ضریب‌های تجربی از جفت‌ارزهای بزرگ به دست آمده و برای کرون‌ها فقط تقریب‌اند.",
+      "کرون نروژ به قیمت نفت، تفاوت نرخ بهره و ریسک‌پذیری جهانی هم حساس است؛ نسبت‌دادن هر حرکت به معاملات Norges Bank خطای تحلیلی است. همچنین ارقام گردش مربوط به آوریل 2025 است و ممکن است امروز متفاوت باشد.",
+      "این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "اطلاعیهٔ ماهانهٔ معاملات ارزی Norges Bank را در آخرین روز کاری هر ماه بخوانید.",
+    "جریان خالص روزانه را به دلار تبدیل و با گردش روزانهٔ کرون مقایسه کنید.",
+    "روزهای کم‌گردش را جدا علامت بزنید و وزن جریان را برای آن‌ها دوباره محاسبه کنید.",
+    "تفاوت نرخ بهرهٔ نروژ، سوئد و منطقهٔ یورو را هم‌زمان پایش کنید.",
+    "قیمت نفت را به‌عنوان متغیر کنترل در تحلیل کرون نروژ نگه دارید."
+   ],
+   "mistakes": [
+    "یکی‌دانستن معاملات ارزی دولتی Norges Bank با مداخله برای هدف‌گذاری نرخ ارز.",
+    "استفادهٔ مستقیم از ضریب اثر قیمتی جفت‌ارزهای بزرگ برای کرون‌ها.",
+    "نادیده‌گرفتن هزینهٔ اسلیپیج و شکاف قیمت در ساعات کم‌نقدینگی.",
+    "نسبت‌دادن هر حرکت کرون به یک عامل، بدون کنترل نفت و تفاوت نرخ بهره."
+   ],
+   "terms": [
+    [
+     "Order Flow",
+     "جریان سفارش؛ خالص خریدهای آغازشده از سوی خریدار منهای فروش‌های آغازشده از سوی فروشنده که اطلاعات را به قیمت منتقل می‌کند."
+    ],
+    [
+     "Liquidity Commonality",
+     "هم‌حرکتی نقدینگی میان ارزها و با بازارهای سهام و اوراق."
+    ],
+    [
+     "Government FX Transactions",
+     "معاملات ارزی Norges Bank از طرف دولت برای انتقال درآمد نفتی و تأمین کسری بودجهٔ غیرنفتی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.069 on 2026-12-22; change over 1 day: -0.16%; change over 1 week: -0.4%; change over 1 month: -2.28%; change over 1 year: -9.14%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "WTI oil — FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-15",
+   "excerpt": "WTI oil (USD/bbl), source FRED DCOILWTICO: daily close 77.73 on 2026-12-15; change over 1 month: -15.47%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Norges Bank: foreign exchange transactions on behalf of the government (30 November 2026)",
+   "url": "https://www.norges-bank.no/en/news-events/news/Press-releases/2026/2026-11-30-fx/",
+   "publisher": "Norges Bank",
+   "date": "2026-11-30",
+   "excerpt": "Norges Bank carries out foreign exchange transactions on behalf of the government ... Up to and including 11 December 2026, the daily net purchases of foreign exchange ... Norges Bank will purchase foreign exchange on behalf of the government equivalent to NOK 300 million per day ... Norges Bank will sell foreign exchange equivalent to NOK 124 million per day ... The total amount for dividends and interest payments is set at NOK 29,4 billion. ... The NOK purchases will be evenly distributed over the trading days",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Norges Bank: transfers to the government and NOK purchases (11 December 2026)",
+   "url": "https://www.norges-bank.no/en/news-events/news/Press-releases/2026/2026-12-11-transfers-to-government/",
+   "publisher": "Norges Bank",
+   "date": "2026-12-11",
+   "excerpt": "around NOK 28 billion must be purchased to neutralise the liquidity effect ... distributed evenly over the period between March 2027 and February 2028 ... prevents interest and dividend payments from influencing the long-term level of banks' deposits",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Norges Bank: policy rate decision (17 December 2026)",
+   "url": "https://www.norges-bank.no/en/news-events/news/Press-releases/2026/2026-12-17-rate/",
+   "publisher": "Norges Bank",
+   "date": "2026-12-17",
+   "excerpt": "Norges Bank's Monetary Policy and Financial Stability Committee decided to keep the policy rate unchanged at 4.5% at its meeting on 16 December. ... The krone appreciated markedly in October but has since depreciated again and is now somewhat weaker than assumed. ... Inflation remains markedly above target.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Norwegian Krone: Rate differentials favor gains against Euro – Rabobank",
+   "url": "https://www.fxstreet.com/news/norwegian-krone-rate-differentials-favor-gains-against-euro-rabobank-202612171238",
+   "publisher": "FXStreet",
+   "date": "2026-12-17",
+   "excerpt": "EUR/NOK has been met with good resistance at the 200-day sma at 10.875 this week. ... the policy rate is already relatively high at 4.5% ... the underlying measure ticked up to 3.0% y/y, from 2.7% y/y the previous month.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Riksbank: Policy rate unchanged at 2 per cent",
+   "url": "https://www.riksbank.se/en-gb/press-and-published/notices-and-press-releases/press-releases/2026/policy-rate-unchanged-at-2-per-cent/",
+   "publisher": "Sveriges Riksbank",
+   "date": "2026-12-16",
+   "excerpt": "Policy rate unchanged at 2 per cent ... the weakening of krona this year will lead to inflationary pressures increasing going forward",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "ECB rate decision December 2026: rate hike, Lagarde",
+   "url": "https://www.babypips.com/news/headline-ecb-rate-decision-december-2026-rate-hike-lagarde",
+   "publisher": "BabyPips",
+   "date": "2026-12-17",
+   "excerpt": "raised its three key interest rates by 25 basis points on Thursday, Dec. 17 ... [the deposit facility rate rose] to 2.75% from 2.50% ... EUR/USD: about 1.0706 at 11:00 a.m. ET, little changed from about 1.0709 just before the decision",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "OTC foreign exchange turnover in April 2025 (BIS Triennial Survey)",
+   "url": "https://www.bis.org/statistics/rpfx25_fx.htm",
+   "publisher": "Bank for International Settlements",
+   "date": "2025-09-30",
+   "excerpt": "Turnover in OTC FX markets averaged $9.6 trillion per day in April 2025 ... The US dollar remained the dominant currency: it was on one side of 89.2% of all trades in April 2025",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "BIS survey: turnover in Norwegian kroner",
+   "url": "https://www.norges-bank.no/en/news-events/news/News-items/2025/2025-12-08-bis-survey/",
+   "publisher": "Norges Bank",
+   "date": "2025-12-08",
+   "excerpt": "the daily global turnover in Norwegian kroner was around 127 billion US dollars ... This is roughly the same as in 2022.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "The Riksbank's survey of turnover in the Swedish foreign exchange and derivatives market",
+   "url": "https://www.riksbank.se/en-gb/press-and-published/notices-and-press-releases/notices/2025/the-riksbanks-survey-of-turnover-in-the-swedish-foreign-exchange-and-derivatives-market/",
+   "publisher": "Sveriges Riksbank",
+   "date": "2025-09-30",
+   "excerpt": "Turnover in the Swedish foreign exchange market in 2025 remains largely unchanged relative to 2022.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Order Flow and Exchange Rate Dynamics",
+   "url": "https://econpapers.repec.org/RePEc:ucp:jpolec:v:110:y:2002:i:1:p:170-180",
+   "publisher": "University of Chicago Press",
+   "date": "2002-02-01",
+   "excerpt": "Order flow is a determinant because it conveys information. Our model of daily deutsche mark/dollar log changes produces an R2 statistic above 60 percent. $1 billion of net dollar purchases increases the deutsche mark price of a dollar by 0.5 percent.",
+   "authors": "Martin D. D. Evans, Richard K. Lyons",
+   "venue": "Journal of Political Economy",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Official Intervention in the Foreign Exchange Market: Is It Effective and, If So, How Does It Work?",
+   "url": "https://econpapers.repec.org/RePEc:aea:jeclit:v:39:y:2001:i:3:p:839-868",
+   "publisher": "American Economic Association",
+   "date": "2001-09-01",
+   "excerpt": "We conclude that, unlike the profession's consensus of the 1980s, official intervention can be effective, especially as a signal of policy intentions and when publicly announced and concerted. We note an apparent empirical puzzle concerning the secrecy of much intervention and suggest another way for intervention to be effective which has received little attention in the literature, namely by remedying a coordination failure in the foreign exchange market.",
+   "authors": "Lucio Sarno, Mark P. Taylor",
+   "venue": "Journal of Economic Literature",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Liquidity in the Foreign Exchange Market: Measurement, Commonality, and Risk Premiums",
+   "url": "https://www.alexandria.unisg.ch/id/eprint/214648",
+   "publisher": "University of St. Gallen (Alexandria); published in Journal of Finance 68(5), 1805-1841",
+   "date": "2013",
+   "excerpt": "We provide the first systematic study of liquidity in the foreign exchange market. We find significant variation in liquidity across exchange rates, substantial illiquidity costs, and strong commonality in liquidity across currencies and with equity and bond markets. ... A liquidity risk factor has a strong impact on carry trade returns from 2007 to 2009, suggesting that liquidity risk is priced. We present evidence that liquidity spirals may trigger these findings.",
+   "authors": "Loriano Mancini, Angelo Ranaldo, Jan Wrampelmeyer",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  }
+ ],
+ "words": 1050,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 545,
+ "queue_by": "editor",
+ "publish_at": "2027-04-01T04:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "EURUSD",
+    "name": "EUR/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      1.1394
+     ],
+     [
+      "2026-07-01",
+      1.1383
+     ],
+     [
+      "2026-07-02",
+      1.1399
+     ],
+     [
+      "2026-07-03",
+      1.1448
+     ],
+     [
+      "2026-07-06",
+      1.1415
+     ],
+     [
+      "2026-07-07",
+      1.1433
+     ],
+     [
+      "2026-07-08",
+      1.1404
+     ],
+     [
+      "2026-07-09",
+      1.1435
+     ],
+     [
+      "2026-07-10",
+      1.143
+     ],
+     [
+      "2026-07-13",
+      1.1424
+     ],
+     [
+      "2026-07-14",
+      1.1405
+     ],
+     [
+      "2026-07-15",
+      1.1406
+     ],
+     [
+      "2026-07-16",
+      1.1467
+     ],
+     [
+      "2026-07-17",
+      1.1435
+     ],
+     [
+      "2026-07-20",
+      1.1426
+     ],
+     [
+      "2026-07-21",
+      1.1418
+     ],
+     [
+      "2026-07-22",
+      1.1408
+     ],
+     [
+      "2026-07-23",
+      1.1392
+     ],
+     [
+      "2026-07-24",
+      1.1377
+     ],
+     [
+      "2026-07-27",
+      1.1389
+     ],
+     [
+      "2026-07-28",
+      1.1367
+     ],
+     [
+      "2026-07-29",
+      1.138
+     ],
+     [
+      "2026-07-30",
+      1.1476
+     ],
+     [
+      "2026-07-31",
+      1.1485
+     ],
+     [
+      "2026-08-03",
+      1.1535
+     ],
+     [
+      "2026-08-04",
+      1.1515
+     ],
+     [
+      "2026-08-05",
+      1.1554
+     ],
+     [
+      "2026-08-06",
+      1.1542
+     ],
+     [
+      "2026-08-07",
+      1.1535
+     ],
+     [
+      "2026-08-10",
+      1.1555
+     ],
+     [
+      "2026-08-11",
+      1.154
+     ],
+     [
+      "2026-08-12",
+      1.1545
+     ],
+     [
+      "2026-08-13",
+      1.1534
+     ],
+     [
+      "2026-08-14",
+      1.1567
+     ],
+     [
+      "2026-08-17",
+      1.1593
+     ],
+     [
+      "2026-08-18",
+      1.1576
+     ],
+     [
+      "2026-08-19",
+      1.1605
+     ],
+     [
+      "2026-08-20",
+      1.1681
+     ],
+     [
+      "2026-08-21",
+      1.1699
+     ],
+     [
+      "2026-08-24",
+      1.1664
+     ],
+     [
+      "2026-08-25",
+      1.1662
+     ],
+     [
+      "2026-08-26",
+      1.1669
+     ],
+     [
+      "2026-08-27",
+      1.1645
+     ],
+     [
+      "2026-08-28",
+      1.1643
+     ],
+     [
+      "2026-08-31",
+      1.1596
+     ],
+     [
+      "2026-09-01",
+      1.159
+     ],
+     [
+      "2026-09-02",
+      1.1578
+     ],
+     [
+      "2026-09-03",
+      1.1615
+     ],
+     [
+      "2026-09-04",
+      1.1622
+     ],
+     [
+      "2026-09-07",
+      1.1622
+     ],
+     [
+      "2026-09-08",
+      1.1614
+     ],
+     [
+      "2026-09-09",
+      1.1652
+     ],
+     [
+      "2026-09-10",
+      1.1616
+     ],
+     [
+      "2026-09-11",
+      1.1592
+     ],
+     [
+      "2026-09-14",
+      1.1551
+     ],
+     [
+      "2026-09-15",
+      1.1539
+     ],
+     [
+      "2026-09-16",
+      1.1537
+     ],
+     [
+      "2026-09-17",
+      1.1481
+     ],
+     [
+      "2026-09-18",
+      1.146
+     ],
+     [
+      "2026-09-21",
+      1.149
+     ],
+     [
+      "2026-09-22",
+      1.1463
+     ],
+     [
+      "2026-09-23",
+      1.1411
+     ],
+     [
+      "2026-09-24",
+      1.1367
+     ],
+     [
+      "2026-09-25",
+      1.1403
+     ],
+     [
+      "2026-09-28",
+      1.1378
+     ],
+     [
+      "2026-09-29",
+      1.1355
+     ],
+     [
+      "2026-09-30",
+      1.1355
+     ],
+     [
+      "2026-10-01",
+      1.1298
+     ],
+     [
+      "2026-10-02",
+      1.1225
+     ],
+     [
+      "2026-10-05",
+      1.1204
+     ],
+     [
+      "2026-10-06",
+      1.1269
+     ],
+     [
+      "2026-10-07",
+      1.1177
+     ],
+     [
+      "2026-10-08",
+      1.1186
+     ],
+     [
+      "2026-10-09",
+      1.1206
+     ],
+     [
+      "2026-10-12",
+      1.1181
+     ],
+     [
+      "2026-10-13",
+      1.1188
+     ],
+     [
+      "2026-10-14",
+      1.1195
+     ],
+     [
+      "2026-10-15",
+      1.1208
+     ],
+     [
+      "2026-10-16",
+      1.1253
+     ],
+     [
+      "2026-10-19",
+      1.1225
+     ],
+     [
+      "2026-10-20",
+      1.1215
+     ],
+     [
+      "2026-10-21",
+      1.1234
+     ],
+     [
+      "2026-10-22",
+      1.1205
+     ],
+     [
+      "2026-10-23",
+      1.1193
+     ],
+     [
+      "2026-10-26",
+      1.1188
+     ],
+     [
+      "2026-10-27",
+      1.115
+     ],
+     [
+      "2026-10-28",
+      1.1133
+     ],
+     [
+      "2026-10-29",
+      1.113
+     ],
+     [
+      "2026-10-30",
+      1.1172
+     ],
+     [
+      "2026-11-02",
+      1.1216
+     ],
+     [
+      "2026-11-03",
+      1.1179
+     ],
+     [
+      "2026-11-04",
+      1.1267
+     ],
+     [
+      "2026-11-05",
+      1.1224
+     ],
+     [
+      "2026-11-06",
+      1.1165
+     ],
+     [
+      "2026-11-09",
+      1.1193
+     ],
+     [
+      "2026-11-10",
+      1.1214
+     ],
+     [
+      "2026-11-11",
+      1.1127
+     ],
+     [
+      "2026-11-12",
+      1.1081
+     ],
+     [
+      "2026-11-13",
+      1.1052
+     ],
+     [
+      "2026-11-16",
+      1.1014
+     ],
+     [
+      "2026-11-17",
+      1.0989
+     ],
+     [
+      "2026-11-18",
+      1.0968
+     ],
+     [
+      "2026-11-19",
+      1.0992
+     ],
+     [
+      "2026-11-20",
+      1.099
+     ],
+     [
+      "2026-11-23",
+      1.0939
+     ],
+     [
+      "2026-11-24",
+      1.0963
+     ],
+     [
+      "2026-11-25",
+      1.0935
+     ],
+     [
+      "2026-11-26",
+      1.0975
+     ],
+     [
+      "2026-11-27",
+      1.0957
+     ],
+     [
+      "2026-11-30",
+      1.0894
+     ],
+     [
+      "2026-12-01",
+      1.0907
+     ],
+     [
+      "2026-12-02",
+      1.0856
+     ],
+     [
+      "2026-12-03",
+      1.0827
+     ],
+     [
+      "2026-12-04",
+      1.0801
+     ],
+     [
+      "2026-12-07",
+      1.0865
+     ],
+     [
+      "2026-12-08",
+      1.0846
+     ],
+     [
+      "2026-12-09",
+      1.088
+     ],
+     [
+      "2026-12-10",
+      1.0855
+     ],
+     [
+      "2026-12-11",
+      1.082
+     ],
+     [
+      "2026-12-14",
+      1.0754
+     ],
+     [
+      "2026-12-15",
+      1.0733
+     ],
+     [
+      "2026-12-16",
+      1.0704
+     ],
+     [
+      "2026-12-17",
+      1.0711
+     ],
+     [
+      "2026-12-18",
+      1.0704
+     ],
+     [
+      "2026-12-21",
+      1.0707
+     ],
+     [
+      "2026-12-22",
+      1.069
+     ]
+    ]
+   },
+   {
+    "id": "OIL",
+    "name": "WTI oil",
+    "unit": "USD/bbl",
+    "source": "FRED DCOILWTICO",
+    "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+    "pts": [
+     [
+      "2026-06-24",
+      71.92
+     ],
+     [
+      "2026-06-25",
+      69.23
+     ],
+     [
+      "2026-06-28",
+      70.75
+     ],
+     [
+      "2026-06-29",
+      69.5
+     ],
+     [
+      "2026-06-30",
+      68.58
+     ],
+     [
+      "2026-07-01",
+      68.69
+     ],
+     [
+      "2026-07-05",
+      68.55
+     ],
+     [
+      "2026-07-06",
+      70.44
+     ],
+     [
+      "2026-07-07",
+      73.52
+     ],
+     [
+      "2026-07-08",
+      72.08
+     ],
+     [
+      "2026-07-09",
+      71.41
+     ],
+     [
+      "2026-07-12",
+      78.14
+     ],
+     [
+      "2026-07-13",
+      79.34
+     ],
+     [
+      "2026-07-14",
+      79.6
+     ],
+     [
+      "2026-07-15",
+      78.95
+     ],
+     [
+      "2026-07-16",
+      82.49
+     ],
+     [
+      "2026-07-19",
+      83.23
+     ],
+     [
+      "2026-07-20",
+      84.91
+     ],
+     [
+      "2026-07-21",
+      86.83
+     ],
+     [
+      "2026-07-22",
+      92.19
+     ],
+     [
+      "2026-07-23",
+      89.31
+     ],
+     [
+      "2026-07-26",
+      82.61
+     ],
+     [
+      "2026-07-27",
+      79.26
+     ],
+     [
+      "2026-07-28",
+      84.46
+     ],
+     [
+      "2026-07-29",
+      83.59
+     ],
+     [
+      "2026-07-30",
+      84.67
+     ],
+     [
+      "2026-08-02",
+      80.34
+     ],
+     [
+      "2026-08-03",
+      75.77
+     ],
+     [
+      "2026-08-04",
+      75.22
+     ],
+     [
+      "2026-08-05",
+      77.29
+     ],
+     [
+      "2026-08-06",
+      78.18
+     ],
+     [
+      "2026-08-09",
+      82.13
+     ],
+     [
+      "2026-08-10",
+      83.2
+     ],
+     [
+      "2026-08-11",
+      83.27
+     ],
+     [
+      "2026-08-12",
+      81.25
+     ],
+     [
+      "2026-08-13",
+      82.4
+     ],
+     [
+      "2026-08-16",
+      84.5
+     ],
+     [
+      "2026-08-17",
+      84.94
+     ],
+     [
+      "2026-08-18",
+      85.83
+     ],
+     [
+      "2026-08-19",
+      87.83
+     ],
+     [
+      "2026-08-20",
+      87.06
+     ],
+     [
+      "2026-08-23",
+      85.01
+     ],
+     [
+      "2026-08-24",
+      82.36
+     ],
+     [
+      "2026-08-25",
+      82.23
+     ],
+     [
+      "2026-08-26",
+      83.53
+     ],
+     [
+      "2026-08-27",
+      83.4
+     ],
+     [
+      "2026-08-30",
+      85.76
+     ],
+     [
+      "2026-08-31",
+      90.22
+     ],
+     [
+      "2026-09-01",
+      91.01
+     ],
+     [
+      "2026-09-02",
+      91.3
+     ],
+     [
+      "2026-09-03",
+      91.48
+     ],
+     [
+      "2026-09-07",
+      93.03
+     ],
+     [
+      "2026-09-08",
+      96.05
+     ],
+     [
+      "2026-09-09",
+      102.48
+     ],
+     [
+      "2026-09-10",
+      100.05
+     ],
+     [
+      "2026-09-13",
+      101.39
+     ],
+     [
+      "2026-09-14",
+      105.83
+     ],
+     [
+      "2026-09-15",
+      102.43
+     ],
+     [
+      "2026-09-16",
+      101.91
+     ],
+     [
+      "2026-09-17",
+      100.3
+     ],
+     [
+      "2026-09-20",
+      95.78
+     ],
+     [
+      "2026-09-21",
+      94.59
+     ],
+     [
+      "2026-09-22",
+      92.16
+     ],
+     [
+      "2026-09-23",
+      94.61
+     ],
+     [
+      "2026-09-24",
+      92.41
+     ],
+     [
+      "2026-09-27",
+      92.6
+     ],
+     [
+      "2026-09-28",
+      89.38
+     ],
+     [
+      "2026-09-29",
+      90.42
+     ],
+     [
+      "2026-09-30",
+      92.87
+     ],
+     [
+      "2026-10-01",
+      91.11
+     ],
+     [
+      "2026-10-04",
+      89.43
+     ],
+     [
+      "2026-10-05",
+      89.44
+     ],
+     [
+      "2026-10-06",
+      88.28
+     ],
+     [
+      "2026-10-07",
+      91.49
+     ],
+     [
+      "2026-10-08",
+      91.85
+     ],
+     [
+      "2026-10-11",
+      93.74
+     ],
+     [
+      "2026-10-12",
+      94.14
+     ],
+     [
+      "2026-10-13",
+      95.09
+     ],
+     [
+      "2026-10-14",
+      97.97
+     ],
+     [
+      "2026-10-15",
+      101.41
+     ],
+     [
+      "2026-10-18",
+      103.66
+     ],
+     [
+      "2026-10-19",
+      101.79
+     ],
+     [
+      "2026-10-20",
+      97.15
+     ],
+     [
+      "2026-10-21",
+      99.47
+     ],
+     [
+      "2026-10-22",
+      103.27
+     ],
+     [
+      "2026-10-25",
+      101.76
+     ],
+     [
+      "2026-10-26",
+      99.9
+     ],
+     [
+      "2026-10-27",
+      102.78
+     ],
+     [
+      "2026-10-28",
+      102.0
+     ],
+     [
+      "2026-10-29",
+      104.12
+     ],
+     [
+      "2026-11-02",
+      96.46
+     ],
+     [
+      "2026-11-03",
+      96.09
+     ],
+     [
+      "2026-11-04",
+      88.12
+     ],
+     [
+      "2026-11-05",
+      90.52
+     ],
+     [
+      "2026-11-06",
+      90.83
+     ],
+     [
+      "2026-11-09",
+      86.85
+     ],
+     [
+      "2026-11-10",
+      86.04
+     ],
+     [
+      "2026-11-11",
+      86.53
+     ],
+     [
+      "2026-11-12",
+      88.74
+     ],
+     [
+      "2026-11-13",
+      88.56
+     ],
+     [
+      "2026-11-16",
+      85.72
+     ],
+     [
+      "2026-11-17",
+      86.01
+     ],
+     [
+      "2026-11-18",
+      83.26
+     ],
+     [
+      "2026-11-19",
+      83.21
+     ],
+     [
+      "2026-11-20",
+      83.98
+     ],
+     [
+      "2026-11-23",
+      80.17
+     ],
+     [
+      "2026-11-24",
+      82.05
+     ],
+     [
+      "2026-11-25",
+      83.68
+     ],
+     [
+      "2026-11-27",
+      83.08
+     ],
+     [
+      "2026-11-30",
+      82.4
+     ],
+     [
+      "2026-12-01",
+      86.41
+     ],
+     [
+      "2026-12-02",
+      86.99
+     ],
+     [
+      "2026-12-03",
+      84.36
+     ],
+     [
+      "2026-12-04",
+      83.15
+     ],
+     [
+      "2026-12-07",
+      81.59
+     ],
+     [
+      "2026-12-08",
+      82.29
+     ],
+     [
+      "2026-12-09",
+      82.01
+     ],
+     [
+      "2026-12-10",
+      81.91
+     ],
+     [
+      "2026-12-11",
+      77.2
+     ],
+     [
+      "2026-12-14",
+      77.52
+     ],
+     [
+      "2026-12-15",
+      76.08
+     ],
+     [
+      "2026-12-16",
+      78.34
+     ],
+     [
+      "2026-12-17",
+      81.51
+     ],
+     [
+      "2026-12-18",
+      81.25
+     ],
+     [
+      "2026-12-21",
+      81.94
+     ],
+     [
+      "2026-12-22",
+      84.34
+     ]
+    ]
+   }
+  ]
+ }
+}

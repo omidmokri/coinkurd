@@ -1,0 +1,2280 @@
+{
+ "slug": "a0741-carry-and-momentum-factors-in-commodity-futures-building-a-long",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T12:59:17+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "OIL",
+  "NATGAS",
+  "COPPER"
+ ],
+ "snapshot": [
+  {
+   "id": "OIL",
+   "name": "WTI oil",
+   "group": "energy",
+   "unit": "USD/bbl",
+   "date": "2026-12-15",
+   "close": 77.73,
+   "chg_1m": -15.47,
+   "source": "FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  },
+  {
+   "id": "NATGAS",
+   "name": "Natural gas",
+   "group": "commodity",
+   "unit": "USD/MMBtu",
+   "date": "2026-12-22",
+   "close": 3.579,
+   "chg_1d": 2.29,
+   "chg_1w": -7.09,
+   "chg_1m": 4.93,
+   "chg_1y": -10.17,
+   "source": "Natural gas · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NG%3DF/"
+  },
+  {
+   "id": "COPPER",
+   "name": "Copper",
+   "group": "commodity",
+   "unit": "USD/lb",
+   "date": "2026-12-22",
+   "close": 5.3885,
+   "chg_1d": -0.51,
+   "chg_1w": 2.77,
+   "chg_1m": -1.62,
+   "chg_1y": -0.94,
+   "source": "Copper · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/HG%3DF/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     6,
+     7
+    ],
+    [
+     11,
+     10
+    ],
+    [
+     4,
+     1,
+     5,
+     2,
+     3
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     12,
+     13
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     15
+    ],
+    [
+     16
+    ],
+    [
+     14,
+     17,
+     18
+    ]
+   ],
+   [
+    [
+     6,
+     7
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ],
+    [
+     12,
+     17
+    ],
+    [
+     15,
+     18
+    ]
+   ],
+   [
+    [
+     6,
+     7,
+     8,
+     9
+    ],
+    [
+     4,
+     2,
+     3,
+     5
+    ],
+    [],
+    [
+     6,
+     7
+    ],
+    [
+     10,
+     15
+    ]
+   ],
+   [
+    [
+     7,
+     8
+    ],
+    [
+     17,
+     12
+    ],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    7
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    13
+   ],
+   [
+    10,
+    11,
+    15
+   ],
+   [
+    17
+   ]
+  ],
+  "mistakes": [
+   [
+    7
+   ],
+   [
+    14
+   ],
+   [
+    12
+   ],
+   [
+    17
+   ]
+  ],
+  "terms": [
+   [
+    12
+   ],
+   [
+    13
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    15
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "(81.25 - 69.74) ÷ 69.74 × 100",
+      "result": "16.50",
+      "given": {}
+     },
+     {
+      "expr": "(3.571 - 4.504) ÷ 4.504 × 100",
+      "result": "-20.71",
+      "given": {}
+     },
+     {
+      "expr": "(5.5415 - 5.8625) ÷ 5.8625 × 100",
+      "result": "-5.48",
+      "given": {}
+     },
+     {
+      "expr": "(42.635 - 44.630) ÷ 44.630 × 100",
+      "result": "-4.47",
+      "given": {}
+     }
+    ],
+    [],
+    [
+     {
+      "expr": "(3 + 2) ÷ 2",
+      "result": "2.5",
+      "given": {}
+     },
+     {
+      "expr": "(2 + 4) ÷ 2",
+      "result": "3",
+      "given": {}
+     },
+     {
+      "expr": "(4 + 3) ÷ 2",
+      "result": "3.5",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "50000 × 16.50 ÷ 100",
+      "result": "8250",
+      "given": {
+       "سرمایهٔ فرضی هر طرف (دلار)": 50000
+      }
+     },
+     {
+      "expr": "50000 × 20.71 ÷ 100",
+      "result": "10355",
+      "given": {
+       "سرمایهٔ فرضی هر طرف (دلار)": 50000
+      }
+     },
+     {
+      "expr": "8250 + 10355",
+      "result": "18605",
+      "given": {}
+     },
+     {
+      "expr": "18605 ÷ 100000 × 100",
+      "result": "18.6",
+      "given": {
+       "سرمایهٔ فرضی کل (دلار)": 100000
+      }
+     },
+     {
+      "expr": "16.50 + 20.71",
+      "result": "37.21",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "219 ÷ 3537 × 100",
+      "result": "6.19",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "فاکتورهای Carry و مومنتوم در آتی‌های کالا: ساخت پرتفوی بلند-کوتاه",
+   "dek": "آموزش کمی‌سازی دو عامل Carry و مومنتوم در آتی‌های کالا، با محاسبهٔ گام‌به‌گام Carry سالانه از منحنی این هفتهٔ نفت، گاز، مس و نقره و ساخت یک پرتفوی بلند-کوتاه آموزشی.",
+   "sections": [
+    {
+     "h": "بستر موضوع: نفت در بکواردیشن، گاز در کانتانگو",
+     "t": [
+      "منحنی آتی‌های کالا این هفته دو تصویر متضاد نشان می‌دهد. قرارداد نزدیک نفت WTI (ژانویه 2027) روی 81.25 دلار و قرارداد یک سال بعد (ژانویه 2028) روی 69.74 دلار است؛ یعنی بکواردیشن. در مقابل، گاز طبیعی ژانویه 2027 روی 3.571 دلار و ژانویه 2028 روی 4.504 دلار است؛ یعنی کانتانگو.",
+      "این دو شکل با موجودی‌ها هم‌خوان است. آژانس بین‌المللی انرژی گزارش داد موجودی‌های مشاهده‌شدهٔ نفت در نوامبر 38 میلیون بشکه کاهش یافت، در حالی که ذخیرهٔ گاز آمریکا با 3756 میلیارد فوت مکعب، 219 میلیارد فوت مکعب بالاتر از میانگین پنج‌ساله و بالای دامنهٔ تاریخی پنج‌ساله است.",
+      "مومنتوم هم یکدست نیست: بازده یک‌سالهٔ برنت 55.28+ درصد است، اما بازده یک‌ماههٔ WTI ‎-15.47 درصد بوده؛ بازده یک‌سالهٔ نقره ‎-38.7، گاز ‎-10.17 و مس ‎-0.94 درصد است. همین ناهمگونی، زمینهٔ ساخت پرتفوی بلند-کوتاه بر پایهٔ دو عامل Carry و مومنتوم است."
+     ]
+    },
+    {
+     "h": "مفهوم: Carry یعنی بازده در صورت ثابت ماندن قیمت، مومنتوم یعنی تداوم روند",
+     "t": [
+      "کوئیجن و همکاران بازده مورد انتظار هر دارایی را به دو جزء تجزیه می‌کنند: Carry، که ویژگی پیشینی و مستقل از مدل است، و افزایش قیمت مورد انتظار. در آتی کالا، Carry همان بازدهی است که اگر قیمت نقدی ثابت بماند از «غلتیدن» قرارداد دور به سمت قرارداد نزدیک به دست می‌آید؛ در بکواردیشن مثبت و در کانتانگو منفی است.",
+      "مومنتوم سری زمانی (Time Series Momentum) به بازده گذشتهٔ خود دارایی نگاه می‌کند: موسکوویتز، اوی و پدرسن در 58 قرارداد آتی نقدشونده تداوم بازده را برای افق یک تا 12 ماه یافتند که در افق‌های بلندتر تا حدی برمی‌گردد. در نسخهٔ مقطعی، دارایی‌ها بر اساس بازده گذشته رتبه‌بندی می‌شوند و برترها خرید و ضعیف‌ها فروش استقراضی می‌شوند.",
+      "پرتفوی بلند-کوتاه کالا معمولاً قراردادهای با بالاترین امتیاز را خرید و کمترین امتیاز را فروش می‌کند تا جهت کلی بازار کالا تا حد زیادی خنثی شود و بازده از تفاوت نسبی بیاید."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: موجودی، فشار پوشش ریسک و سقوط مومنتوم",
+     "t": [
+      "کوئیجن و همکاران (JFE، 2018) نشان دادند Carry بازده را هم به‌صورت مقطعی و هم سری زمانی در دارایی‌های گوناگون، از جمله کالاها، پیش‌بینی می‌کند، اما راهبردهای Carry معمولاً در معرض ریسک رکود جهانی، نقدشوندگی و نوسان‌اند.",
+      "گورتون، هایاشی و رووِنهورست (Review of Finance، 2013) با داده‌های 31 کالا از 1971 تا 2010 نشان دادند صرف ریسک آتی‌ها به سطح موجودی فیزیکی بستگی دارد و بازده نهفتهٔ راحتی (Convenience Yield) تابعی نزولی و غیرخطی از موجودی است؛ بیس آتی و بازده‌های گذشته وضعیت موجودی را بازتاب می‌دهند. به بیان دیگر Carry و مومنتوم تا حدی دو چهرهٔ یک متغیر بنیادی‌اند.",
+      "کانگ، رووِنهورست و تانگ (JF، 2020) نشان دادند تغییرات کوتاه‌مدت موقعیت‌ها عمدتاً از تقاضای نقدشوندگی معامله‌گران غیرتجاری و تغییرات بلندمدت از تقاضای پوشش ریسک تجاری‌ها می‌آید و این دو جزء با علامت‌های مخالف بر بازده مورد انتظار اثر می‌گذارند.",
+      "آسنس، موسکوویتز و پدرسن (JF، 2013) دریافتند ارزش و مومنتوم در هشت بازار گوناگون صرف بازده دارند و با هم همبستگی منفی دارند. دنیل و موسکوویتز (JFE، 2016) هشدار می‌دهند مومنتوم در حالت‌های وحشت و هم‌زمان با بازگشت بازار دچار سقوط‌های گاه‌به‌گاه و پیاپی می‌شود. ارب و هاروی (FAJ، 2006) نیز یادآوری می‌کنند بازده مازاد تک‌تک آتی‌ها به‌طور تاریخی نزدیک صفر بوده است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: ساخت پرتفوی ترکیبی در پنج گام",
+     "t": [
+      "Carry سالانه را از اختلاف قرارداد نزدیک و قرارداد هم‌ماه سال بعد بسازید: (نزدیک منهای دور) تقسیم بر دور. مقایسهٔ هم‌ماه اثر فصلی، به‌ویژه در گاز طبیعی، را حذف می‌کند.",
+      "مومنتوم را با بازده 12 ماههٔ گذشته بسنجید و حساسیت نتیجه به افق را با بازده یک‌ماهه کنترل کنید.",
+      "هر کالا را در هر عامل رتبه‌بندی کنید و میانگین رتبه‌ها را امتیاز ترکیبی بگیرید؛ ترکیب، وابستگی به یک عامل را کم می‌کند.",
+      "بالاترین امتیاز را بلند و پایین‌ترین را کوتاه کنید و وزن‌ها را بر اساس نوسان هر قرارداد تعدیل کنید تا یک کالای پرنوسان ریسک پرتفوی را قبضه نکند.",
+      "ماهانه بازتنظیم کنید و وضعیت موجودی‌ها را برای فهم علت Carry کنار رتبه‌ها نگه دارید."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: رتبه‌بندی چهار کالا و Carry پرتفوی",
+     "t": [
+      "گام 1، Carry سالانه: نفت (81.25 منهای 69.74) تقسیم بر 69.74 برابر 16.50 درصد؛ گاز (3.571 منهای 4.504) تقسیم بر 4.504 برابر منفی 20.71 درصد؛ مس (5.5415 منهای 5.8625) تقسیم بر 5.8625 برابر منفی 5.48 درصد؛ نقره (42.635 منهای 44.630) تقسیم بر 44.630 برابر منفی 4.47 درصد.",
+      "گام 2، رتبه‌ها: در Carry ترتیب از بالا نفت، نقره، مس و گاز است. در مومنتوم 12 ماهه (برای نفت از برنت به‌عنوان جانشین استفاده شده) ترتیب نفت با 55.28+ درصد، مس با ‎-0.94 درصد، گاز با ‎-10.17 درصد و نقره با ‎-38.7 درصد است.",
+      "گام 3، امتیاز ترکیبی (میانگین رتبه): نفت 1، مس 2.5، نقره 3 و گاز 3.5. پس در این نمونهٔ آموزشی، نفت در سمت بلند و گاز در سمت کوتاه قرار می‌گیرد؛ نقره در Carry دوم اما در مومنتوم آخر است و همین تعارض نشان می‌دهد چرا ترکیب دو عامل مفید است.",
+      "گام 4، Carry پرتفوی: با سرمایهٔ فرضی 100000 دلار و 50000 دلار در هر طرف، سمت بلند نفت در صورت ثابت ماندن منحنی 8250 دلار و سمت کوتاه گاز 10355 دلار Carry می‌سازد؛ جمعاً 18605 دلار یا 18.6 درصد سرمایه. فاصلهٔ Carry دو سر برابر 37.21 واحد درصد است.",
+      "گام 5، ریشهٔ بنیادی: ذخیرهٔ گاز 219 میلیارد فوت مکعب، یعنی 6.19 درصد، بالاتر از میانگین پنج‌سالهٔ 3537 است؛ موجودی بالا با کانتانگو و Carry منفی گاز سازگار است، همان رابطه‌ای که گورتون و همکاران توصیف کرده‌اند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "Carry محاسبه‌شده فقط در صورت ثابت ماندن قیمت‌ها و شکل منحنی محقق می‌شود؛ یک موج سرما می‌تواند گاز را تند بالا ببرد و سمت کوتاه را با زیانی بسیار بزرگ‌تر از Carry سالانه روبه‌رو کند. قیمت‌های منحنی نیز از فهرست قراردادها در تاریخ‌های 9 و 20 دسامبر گرفته شده و هم‌زمان نیستند.",
+      "سقوط مومنتوم در حالت‌های وحشت و بازگشت بازار رخ می‌دهد و Carry نیز در رکود جهانی و کمبود نقدشوندگی آسیب‌پذیر است؛ نمونهٔ چهار کالایی این مقاله برای تنوع واقعی بسیار کوچک است.",
+      "امید دباغچی مکری می‌گوید: «بازگشت به میانگین قانون صبور بازار است و مومنتوم قانون بی‌قرارش؛ معامله‌گر باید بداند امروز کدام قانون حاکم است.»",
+      "هیچ‌یک از رتبه‌ها و اعداد بالا پیشنهاد موقعیت نیست و فقط روش محاسبه را نشان می‌دهد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "Carry را با قراردادهای هم‌ماه دو سال متوالی بسنجید تا اثر فصلی حذف شود.",
+    "تاریخ قیمت هر قرارداد را ثبت کنید و فقط داده‌های هم‌زمان را مقایسه کنید.",
+    "افق مومنتوم را از پیش تعیین کنید و حساسیت به افق کوتاه‌تر را جداگانه گزارش کنید.",
+    "گزارش موجودی‌ها (EIA، IEA) را برای توضیح علامت Carry کنار رتبه‌ها بخوانید.",
+    "وزن هر طرف را با نوسان تعدیل و سقف زیان هر طرف را از پیش تعیین کنید."
+   ],
+   "mistakes": [
+    "مقایسهٔ قرارداد زمستانی با تابستانی گاز و تفسیر اختلاف فصلی به‌عنوان Carry.",
+    "تکیه بر یک عامل؛ Carry و مومنتوم گاهی تعارض دارند و ترکیب آن‌ها ریسک تمرکز را کم می‌کند.",
+    "فرض اینکه Carry سود تضمین‌شده است؛ حرکت قیمت نقدی می‌تواند آن را چند برابر خنثی کند.",
+    "نادیده گرفتن ریسک سقوط مومنتوم در دوره‌های پرنوسان و بازگشت تند بازار."
+   ],
+   "terms": [
+    [
+     "Carry",
+     "بازده مورد انتظار یک قرارداد در صورت ثابت ماندن قیمت؛ در آتی کالا از شیب منحنی قیمت‌ها به دست می‌آید."
+    ],
+    [
+     "Time Series Momentum",
+     "تداوم بازده گذشتهٔ خود دارایی در افق‌های یک تا 12 ماه."
+    ],
+    [
+     "Backwardation / Contango",
+     "بکواردیشن یعنی قرارداد نزدیک گران‌تر از دور و کانتانگو برعکس آن."
+    ],
+    [
+     "Convenience Yield",
+     "منفعت نگه‌داشتن کالای فیزیکی که با کاهش موجودی به‌صورت غیرخطی افزایش می‌یابد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "WTI oil — FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-15",
+   "excerpt": "WTI oil (USD/bbl), source FRED DCOILWTICO: daily close 77.73 on 2026-12-15; change over 1 month: -15.47%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Natural gas — Natural gas · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NG%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Natural gas (USD/MMBtu), source Natural gas · Yahoo Finance: daily close 3.579 on 2026-12-22; change over 1 day: 2.29%; change over 1 week: -7.09%; change over 1 month: 4.93%; change over 1 year: -10.17%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Copper — Copper · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/HG%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Copper (USD/lb), source Copper · Yahoo Finance: daily close 5.3885 on 2026-12-22; change over 1 day: -0.51%; change over 1 week: 2.77%; change over 1 month: -1.62%; change over 1 year: -0.94%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Brent crude oil — Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Brent crude oil (USD/bbl), source Brent crude oil · Yahoo Finance: daily close 93.9 on 2026-12-22; change over 1 day: 3.63%; change over 1 week: 12.9%; change over 1 month: 1.44%; change over 1 year: 55.28%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Silver (ounce) — COMEX silver futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/SI%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Silver (ounce) (USD/oz), source COMEX silver futures · Yahoo Finance: daily close 40.977 on 2026-12-22; change over 1 day: -2.26%; change over 1 week: -4.57%; change over 1 month: -0.14%; change over 1 year: -38.7%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "web",
+   "title": "Light Crude Oil Futures (NYMEX:CL1!) — contracts list",
+   "url": "https://in.tradingview.com/symbols/NYMEX-CL1!/contracts",
+   "publisher": "TradingView",
+   "date": "2026-12-20",
+   "excerpt": "CLF2027 2026-12-21 81.25 | CLG2027 2027-01-20 80.69 | CLH2027 2027-02-22 79.91 | CLJ2027 2027-03-22 78.94 ... CLZ2027 2027-11-19 70.46 | CLF2028 2027-12-20 69.74",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "web",
+   "title": "Natural Gas Futures (NYMEX:NG1!) — contracts list",
+   "url": "https://in.tradingview.com/symbols/NYMEX-NG1!/contracts",
+   "publisher": "TradingView",
+   "date": "2026-12-20",
+   "excerpt": "NGF2027 2026-12-29 3.571 | NGG2027 2027-01-27 3.114 | NGH2027 2027-02-24 2.319 | NGJ2027 2027-03-29 2.296 ... NGZ2027 2027-11-26 3.936 | NGF2028 2027-12-29 4.504",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "web",
+   "title": "Copper Futures (COMEX:HG1!) — contracts list",
+   "url": "https://in.tradingview.com/symbols/COMEX-HG1!/contracts",
+   "publisher": "TradingView",
+   "date": "2026-12-09",
+   "excerpt": "HGZ2026 2026-12-29 5.5415 | HGF2027 2027-01-27 5.5810 | HGG2027 2027-02-24 5.5985 | HGH2027 2027-03-29 5.6350 ... HGX2027 2027-11-26 5.8020 | HGZ2027 2027-12-29 5.8625",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "web",
+   "title": "Silver Futures (COMEX:SI1!) — contracts list",
+   "url": "https://in.tradingview.com/symbols/COMEX-SI1!/contracts",
+   "publisher": "TradingView",
+   "date": "2026-12-21",
+   "excerpt": "SIZ2026 2026-12-29 42.635 | SIF2027 2027-01-27 42.540 | SIG2027 2027-02-24 42.700 | SIH2027 2027-03-29 42.795 | SIJ2027 2027-04-28 43.395 | SIK2027 2027-05-26 43.155 | SIM2027 2027-06-28 43.690 ... SIZ2027 2027-12-29 44.630 ... SIZ2029 2029-12-27 53.570",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "news",
+   "title": "Natural Gas Storage Hits a 10-Year Mid-December High as January Futures Drop 7.44%",
+   "url": "https://energynewsbeat.co/enb-publisher-picks/natural-gas-storage-hits-a-10-year-mid-december-high-as-january-futures-drop-7-44/",
+   "publisher": "Energy News Beat",
+   "date": "2026-12-18",
+   "excerpt": "Stocks fell by 55 Bcf during the week ... 153 Bcf higher than last year at this time and 219 Bcf above the five-year average of 3,537 Bcf. At 3,756 Bcf, total working gas is above the five-year historical range. ... January 2027 futures settled Thursday, December 17, at $3.607/MMBtu ... lost 29.00 cents per million British thermal units, or 7.44% ... from the $3.897 settle on December 16 ... the lowest settlement since December 8, 2026",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "news",
+   "title": "Oil Market Report - December 2026",
+   "url": "https://iea.org/reports/oil-market-report-december-2026",
+   "publisher": "International Energy Agency (IEA)",
+   "date": "2026-12-11",
+   "excerpt": "Global oil demand is set to contract by 2.7 mb/d both in 4Q26 and for 2026 as a whole. ... World oil supply fell by 2.3 mb/d m-o-m in November to 103.1 mb/d ... Gulf oil exports to world markets decreased by nearly 1 mb/d to 17.8 mb/d ... Flows through the Strait of Hormuz were broadly steady at 11.8 mb/d ... Global observed stocks fell by 38 mb, or -1.3 mb/d, in November ... [OPEC+ table, November 2026] Total OPEC+ crude supply 36.27 mb/d; sustainable capacity 43.95 mb/d; effective spare capacity 0.55 mb/d.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Carry",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:127:y:2018:i:2:p:197-225",
+   "publisher": "Elsevier",
+   "date": "2018-02-01",
+   "excerpt": "A security's expected return is decomposed into its \"carry,\" an ex-ante and model-free characteristic, and its expected price appreciation. Carry predicts returns cross-sectionally and in time series for a host of different asset classes, including global equities, global bonds, commodities, US Treasuries, credit, and options. ... carry strategies are commonly exposed to global recession, liquidity, and volatility risks, though none fully explains carry's premium.",
+   "authors": "Ralph S.J. Koijen, Tobias J. Moskowitz, Lasse Heje Pedersen, Evert B. Vrugt",
+   "venue": "Journal of Financial Economics 127(2), 2018, 197-225",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Time series momentum",
+   "url": "https://doi.org/10.1016/j.jfineco.2011.11.003",
+   "publisher": "Elsevier (EconPapers record)",
+   "date": "2012-05-01",
+   "excerpt": "\"We document significant 'time series momentum' in equity index, currency, commodity, and bond futures for each of the 58 liquid instruments we consider.\" ... \"We find persistence in returns for one to 12 months that partially reverses over longer horizons\" ... \"A diversified portfolio of time series momentum strategies across all asset classes delivers substantial abnormal returns\" ... \"performs best during extreme markets.\" ... \"we find that speculators profit from time series momentum at the expense of hedgers.\"",
+   "authors": "Tobias J. Moskowitz, Yao Hua Ooi, Lasse Heje Pedersen",
+   "venue": "Journal of Financial Economics 104(2), 2012, 228-250",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Value and Momentum Everywhere",
+   "url": "https://www.aqr.com/Insights/Research/Journal-Article/Value-and-Momentum-Everywhere",
+   "publisher": "AQR (journal article page)",
+   "date": "2013-06-01",
+   "excerpt": "We find consistent value and momentum return premia across eight diverse markets and asset classes ... value and momentum are negatively correlated with each other, both within and across asset classes. ... Global funding liquidity risk is a partial source of these patterns",
+   "authors": "Clifford S. Asness, Tobias J. Moskowitz, Lasse Heje Pedersen",
+   "venue": "The Journal of Finance 68(3), 2013",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "The Fundamentals of Commodity Futures Returns",
+   "url": "https://econpapers.repec.org/RePEc:oup:revfin:v:17:y:2013:i:1:p:35-105",
+   "publisher": "Oxford University Press",
+   "date": "2013-01-01",
+   "excerpt": "Commodity futures risk premiums vary across commodities and over time depending on the level of physical inventories. The convenience yield is a decreasing, nonlinear function of inventories. Price measures, such as the futures basis, prior futures returns, prior spot returns, and spot price volatilities reflect the state of inventories and are informative about commodity futures risk premiums. We verify these theoretical predictions using a comprehensive data set on 31 commodity futures and physical inventories between 1971 and 2010. We find no evidence that the positions of participants in futures markets predict risk premiums on commodity futures.",
+   "authors": "Gary B. Gorton, Fumio Hayashi, K. Geert Rouwenhorst",
+   "venue": "Review of Finance 17(1), 2013, 35-105",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "A Tale of Two Premiums: The Role of Hedgers and Speculators in Commodity Futures Markets",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:75:y:2020:i:1:p:377-417",
+   "publisher": "Journal of Finance",
+   "date": "2020-02-01",
+   "excerpt": "Short-term position changes are driven mainly by the liquidity demands of noncommercial traders, while long-term variation is driven primarily by the hedging demands of commercial traders. These two components influence expected futures returns with opposite signs.",
+   "authors": "Wenjin Kang, K. Geert Rouwenhorst, Ke Tang",
+   "venue": "The Journal of Finance 75(1), 2020, 377-417",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 16
+  },
+  {
+   "kind": "paper",
+   "title": "Momentum crashes",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:122:y:2016:i:2:p:221-247",
+   "publisher": "Elsevier",
+   "date": "2016-11-01",
+   "excerpt": "Despite their strong positive average returns across numerous asset classes, momentum strategies can experience infrequent and persistent strings of negative returns. These momentum crashes are partly forecastable. They occur in panic states, following market declines and when market volatility is high, and are contemporaneous with market rebounds. ... An implementable dynamic momentum strategy based on forecasts of momentum's mean and variance approximately doubles the alpha and Sharpe ratio of a static momentum strategy",
+   "authors": "Kent Daniel, Tobias J. Moskowitz",
+   "venue": "Journal of Financial Economics 122(2), 2016, 221-247",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 17
+  },
+  {
+   "kind": "paper",
+   "title": "The Strategic and Tactical Value of Commodity Futures",
+   "url": "https://doi.org/10.2469/faj.v62.n2.4084",
+   "publisher": "Financial Analysts Journal",
+   "date": "2006-03-01",
+   "excerpt": "First, portfolios of commodity futures that periodically rebalance may have equity-like excess returns. The rebalancing return is attributable to portfolio diversification, not to seemingly fundamental influences. ... individual commodity futures have historically averaged close to zero excess return ... term structure and momentum strategies as sources of above-average returns, while cautioning against extrapolating past performance.",
+   "authors": "Claude B. Erb, Campbell R. Harvey",
+   "venue": "Financial Analysts Journal 62(2), 2006",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 18
+  }
+ ],
+ "words": 1207,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 741,
+ "queue_by": "editor",
+ "publish_at": "2027-03-26T12:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "OIL",
+    "name": "WTI oil",
+    "unit": "USD/bbl",
+    "source": "FRED DCOILWTICO",
+    "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+    "pts": [
+     [
+      "2026-06-24",
+      71.92
+     ],
+     [
+      "2026-06-25",
+      69.23
+     ],
+     [
+      "2026-06-28",
+      70.75
+     ],
+     [
+      "2026-06-29",
+      69.5
+     ],
+     [
+      "2026-06-30",
+      68.58
+     ],
+     [
+      "2026-07-01",
+      68.69
+     ],
+     [
+      "2026-07-05",
+      68.55
+     ],
+     [
+      "2026-07-06",
+      70.44
+     ],
+     [
+      "2026-07-07",
+      73.52
+     ],
+     [
+      "2026-07-08",
+      72.08
+     ],
+     [
+      "2026-07-09",
+      71.41
+     ],
+     [
+      "2026-07-12",
+      78.14
+     ],
+     [
+      "2026-07-13",
+      79.34
+     ],
+     [
+      "2026-07-14",
+      79.6
+     ],
+     [
+      "2026-07-15",
+      78.95
+     ],
+     [
+      "2026-07-16",
+      82.49
+     ],
+     [
+      "2026-07-19",
+      83.23
+     ],
+     [
+      "2026-07-20",
+      84.91
+     ],
+     [
+      "2026-07-21",
+      86.83
+     ],
+     [
+      "2026-07-22",
+      92.19
+     ],
+     [
+      "2026-07-23",
+      89.31
+     ],
+     [
+      "2026-07-26",
+      82.61
+     ],
+     [
+      "2026-07-27",
+      79.26
+     ],
+     [
+      "2026-07-28",
+      84.46
+     ],
+     [
+      "2026-07-29",
+      83.59
+     ],
+     [
+      "2026-07-30",
+      84.67
+     ],
+     [
+      "2026-08-02",
+      80.34
+     ],
+     [
+      "2026-08-03",
+      75.77
+     ],
+     [
+      "2026-08-04",
+      75.22
+     ],
+     [
+      "2026-08-05",
+      77.29
+     ],
+     [
+      "2026-08-06",
+      78.18
+     ],
+     [
+      "2026-08-09",
+      82.13
+     ],
+     [
+      "2026-08-10",
+      83.2
+     ],
+     [
+      "2026-08-11",
+      83.27
+     ],
+     [
+      "2026-08-12",
+      81.25
+     ],
+     [
+      "2026-08-13",
+      82.4
+     ],
+     [
+      "2026-08-16",
+      84.5
+     ],
+     [
+      "2026-08-17",
+      84.94
+     ],
+     [
+      "2026-08-18",
+      85.83
+     ],
+     [
+      "2026-08-19",
+      87.83
+     ],
+     [
+      "2026-08-20",
+      87.06
+     ],
+     [
+      "2026-08-23",
+      85.01
+     ],
+     [
+      "2026-08-24",
+      82.36
+     ],
+     [
+      "2026-08-25",
+      82.23
+     ],
+     [
+      "2026-08-26",
+      83.53
+     ],
+     [
+      "2026-08-27",
+      83.4
+     ],
+     [
+      "2026-08-30",
+      85.76
+     ],
+     [
+      "2026-08-31",
+      90.22
+     ],
+     [
+      "2026-09-01",
+      91.01
+     ],
+     [
+      "2026-09-02",
+      91.3
+     ],
+     [
+      "2026-09-03",
+      91.48
+     ],
+     [
+      "2026-09-07",
+      93.03
+     ],
+     [
+      "2026-09-08",
+      96.05
+     ],
+     [
+      "2026-09-09",
+      102.48
+     ],
+     [
+      "2026-09-10",
+      100.05
+     ],
+     [
+      "2026-09-13",
+      101.39
+     ],
+     [
+      "2026-09-14",
+      105.83
+     ],
+     [
+      "2026-09-15",
+      102.43
+     ],
+     [
+      "2026-09-16",
+      101.91
+     ],
+     [
+      "2026-09-17",
+      100.3
+     ],
+     [
+      "2026-09-20",
+      95.78
+     ],
+     [
+      "2026-09-21",
+      94.59
+     ],
+     [
+      "2026-09-22",
+      92.16
+     ],
+     [
+      "2026-09-23",
+      94.61
+     ],
+     [
+      "2026-09-24",
+      92.41
+     ],
+     [
+      "2026-09-27",
+      92.6
+     ],
+     [
+      "2026-09-28",
+      89.38
+     ],
+     [
+      "2026-09-29",
+      90.42
+     ],
+     [
+      "2026-09-30",
+      92.87
+     ],
+     [
+      "2026-10-01",
+      91.11
+     ],
+     [
+      "2026-10-04",
+      89.43
+     ],
+     [
+      "2026-10-05",
+      89.44
+     ],
+     [
+      "2026-10-06",
+      88.28
+     ],
+     [
+      "2026-10-07",
+      91.49
+     ],
+     [
+      "2026-10-08",
+      91.85
+     ],
+     [
+      "2026-10-11",
+      93.74
+     ],
+     [
+      "2026-10-12",
+      94.14
+     ],
+     [
+      "2026-10-13",
+      95.09
+     ],
+     [
+      "2026-10-14",
+      97.97
+     ],
+     [
+      "2026-10-15",
+      101.41
+     ],
+     [
+      "2026-10-18",
+      103.66
+     ],
+     [
+      "2026-10-19",
+      101.79
+     ],
+     [
+      "2026-10-20",
+      97.15
+     ],
+     [
+      "2026-10-21",
+      99.47
+     ],
+     [
+      "2026-10-22",
+      103.27
+     ],
+     [
+      "2026-10-25",
+      101.76
+     ],
+     [
+      "2026-10-26",
+      99.9
+     ],
+     [
+      "2026-10-27",
+      102.78
+     ],
+     [
+      "2026-10-28",
+      102.0
+     ],
+     [
+      "2026-10-29",
+      104.12
+     ],
+     [
+      "2026-11-02",
+      96.46
+     ],
+     [
+      "2026-11-03",
+      96.09
+     ],
+     [
+      "2026-11-04",
+      88.12
+     ],
+     [
+      "2026-11-05",
+      90.52
+     ],
+     [
+      "2026-11-06",
+      90.83
+     ],
+     [
+      "2026-11-09",
+      86.85
+     ],
+     [
+      "2026-11-10",
+      86.04
+     ],
+     [
+      "2026-11-11",
+      86.53
+     ],
+     [
+      "2026-11-12",
+      88.74
+     ],
+     [
+      "2026-11-13",
+      88.56
+     ],
+     [
+      "2026-11-16",
+      85.72
+     ],
+     [
+      "2026-11-17",
+      86.01
+     ],
+     [
+      "2026-11-18",
+      83.26
+     ],
+     [
+      "2026-11-19",
+      83.21
+     ],
+     [
+      "2026-11-20",
+      83.98
+     ],
+     [
+      "2026-11-23",
+      80.17
+     ],
+     [
+      "2026-11-24",
+      82.05
+     ],
+     [
+      "2026-11-25",
+      83.68
+     ],
+     [
+      "2026-11-27",
+      83.08
+     ],
+     [
+      "2026-11-30",
+      82.4
+     ],
+     [
+      "2026-12-01",
+      86.41
+     ],
+     [
+      "2026-12-02",
+      86.99
+     ],
+     [
+      "2026-12-03",
+      84.36
+     ],
+     [
+      "2026-12-04",
+      83.15
+     ],
+     [
+      "2026-12-07",
+      81.59
+     ],
+     [
+      "2026-12-08",
+      82.29
+     ],
+     [
+      "2026-12-09",
+      82.01
+     ],
+     [
+      "2026-12-10",
+      81.91
+     ],
+     [
+      "2026-12-11",
+      77.2
+     ],
+     [
+      "2026-12-14",
+      77.52
+     ],
+     [
+      "2026-12-15",
+      76.08
+     ],
+     [
+      "2026-12-16",
+      78.34
+     ],
+     [
+      "2026-12-17",
+      81.51
+     ],
+     [
+      "2026-12-18",
+      81.25
+     ],
+     [
+      "2026-12-21",
+      81.94
+     ],
+     [
+      "2026-12-22",
+      84.34
+     ]
+    ]
+   },
+   {
+    "id": "NATGAS",
+    "name": "Natural gas",
+    "unit": "USD/MMBtu",
+    "source": "Natural gas · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/NG%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      3.343
+     ],
+     [
+      "2026-06-25",
+      3.231
+     ],
+     [
+      "2026-06-28",
+      3.181
+     ],
+     [
+      "2026-06-29",
+      3.275
+     ],
+     [
+      "2026-06-30",
+      3.22
+     ],
+     [
+      "2026-07-01",
+      3.196
+     ],
+     [
+      "2026-07-05",
+      3.245
+     ],
+     [
+      "2026-07-06",
+      3.265
+     ],
+     [
+      "2026-07-07",
+      3.212
+     ],
+     [
+      "2026-07-08",
+      3.012
+     ],
+     [
+      "2026-07-09",
+      2.94
+     ],
+     [
+      "2026-07-12",
+      2.897
+     ],
+     [
+      "2026-07-13",
+      2.904
+     ],
+     [
+      "2026-07-14",
+      2.924
+     ],
+     [
+      "2026-07-15",
+      2.858
+     ],
+     [
+      "2026-07-16",
+      2.911
+     ],
+     [
+      "2026-07-19",
+      2.86
+     ],
+     [
+      "2026-07-20",
+      2.865
+     ],
+     [
+      "2026-07-21",
+      2.925
+     ],
+     [
+      "2026-07-22",
+      2.916
+     ],
+     [
+      "2026-07-23",
+      2.871
+     ],
+     [
+      "2026-07-26",
+      2.767
+     ],
+     [
+      "2026-07-27",
+      2.662
+     ],
+     [
+      "2026-07-28",
+      2.725
+     ],
+     [
+      "2026-07-29",
+      2.758
+     ],
+     [
+      "2026-07-30",
+      2.747
+     ],
+     [
+      "2026-08-02",
+      2.781
+     ],
+     [
+      "2026-08-03",
+      2.682
+     ],
+     [
+      "2026-08-04",
+      2.688
+     ],
+     [
+      "2026-08-05",
+      2.64
+     ],
+     [
+      "2026-08-06",
+      2.662
+     ],
+     [
+      "2026-08-09",
+      2.794
+     ],
+     [
+      "2026-08-10",
+      2.767
+     ],
+     [
+      "2026-08-11",
+      2.804
+     ],
+     [
+      "2026-08-12",
+      2.727
+     ],
+     [
+      "2026-08-13",
+      2.733
+     ],
+     [
+      "2026-08-16",
+      2.69
+     ],
+     [
+      "2026-08-17",
+      2.776
+     ],
+     [
+      "2026-08-18",
+      2.814
+     ],
+     [
+      "2026-08-19",
+      2.733
+     ],
+     [
+      "2026-08-20",
+      2.773
+     ],
+     [
+      "2026-08-23",
+      2.782
+     ],
+     [
+      "2026-08-24",
+      2.77
+     ],
+     [
+      "2026-08-25",
+      2.842
+     ],
+     [
+      "2026-08-26",
+      2.907
+     ],
+     [
+      "2026-08-27",
+      2.888
+     ],
+     [
+      "2026-08-30",
+      2.935
+     ],
+     [
+      "2026-08-31",
+      2.904
+     ],
+     [
+      "2026-09-01",
+      2.956
+     ],
+     [
+      "2026-09-02",
+      2.913
+     ],
+     [
+      "2026-09-03",
+      2.975
+     ],
+     [
+      "2026-09-07",
+      2.916
+     ],
+     [
+      "2026-09-08",
+      2.822
+     ],
+     [
+      "2026-09-09",
+      2.834
+     ],
+     [
+      "2026-09-10",
+      2.831
+     ],
+     [
+      "2026-09-13",
+      2.896
+     ],
+     [
+      "2026-09-14",
+      2.919
+     ],
+     [
+      "2026-09-15",
+      2.891
+     ],
+     [
+      "2026-09-16",
+      2.901
+     ],
+     [
+      "2026-09-17",
+      2.912
+     ],
+     [
+      "2026-09-20",
+      2.836
+     ],
+     [
+      "2026-09-21",
+      2.965
+     ],
+     [
+      "2026-09-22",
+      3.023
+     ],
+     [
+      "2026-09-23",
+      3.297
+     ],
+     [
+      "2026-09-24",
+      3.196
+     ],
+     [
+      "2026-09-27",
+      3.0
+     ],
+     [
+      "2026-09-28",
+      3.011
+     ],
+     [
+      "2026-09-29",
+      3.026
+     ],
+     [
+      "2026-09-30",
+      2.967
+     ],
+     [
+      "2026-10-01",
+      3.035
+     ],
+     [
+      "2026-10-04",
+      3.066
+     ],
+     [
+      "2026-10-05",
+      3.114
+     ],
+     [
+      "2026-10-06",
+      3.203
+     ],
+     [
+      "2026-10-07",
+      3.168
+     ],
+     [
+      "2026-10-08",
+      3.22
+     ],
+     [
+      "2026-10-11",
+      3.167
+     ],
+     [
+      "2026-10-12",
+      3.283
+     ],
+     [
+      "2026-10-13",
+      3.198
+     ],
+     [
+      "2026-10-14",
+      3.236
+     ],
+     [
+      "2026-10-15",
+      3.116
+     ],
+     [
+      "2026-10-18",
+      3.058
+     ],
+     [
+      "2026-10-19",
+      2.963
+     ],
+     [
+      "2026-10-20",
+      2.79
+     ],
+     [
+      "2026-10-21",
+      2.796
+     ],
+     [
+      "2026-10-22",
+      2.64
+     ],
+     [
+      "2026-10-25",
+      2.602
+     ],
+     [
+      "2026-10-26",
+      2.697
+     ],
+     [
+      "2026-10-27",
+      2.817
+     ],
+     [
+      "2026-10-28",
+      2.952
+     ],
+     [
+      "2026-10-29",
+      2.898
+     ],
+     [
+      "2026-11-02",
+      2.856
+     ],
+     [
+      "2026-11-03",
+      2.895
+     ],
+     [
+      "2026-11-04",
+      2.959
+     ],
+     [
+      "2026-11-05",
+      2.947
+     ],
+     [
+      "2026-11-06",
+      2.998
+     ],
+     [
+      "2026-11-09",
+      3.218
+     ],
+     [
+      "2026-11-10",
+      3.296
+     ],
+     [
+      "2026-11-11",
+      3.215
+     ],
+     [
+      "2026-11-12",
+      3.34
+     ],
+     [
+      "2026-11-13",
+      3.23
+     ],
+     [
+      "2026-11-16",
+      3.122
+     ],
+     [
+      "2026-11-17",
+      3.208
+     ],
+     [
+      "2026-11-18",
+      3.372
+     ],
+     [
+      "2026-11-19",
+      3.268
+     ],
+     [
+      "2026-11-20",
+      3.411
+     ],
+     [
+      "2026-11-23",
+      3.184
+     ],
+     [
+      "2026-11-24",
+      3.323
+     ],
+     [
+      "2026-11-25",
+      3.269
+     ],
+     [
+      "2026-11-27",
+      3.491
+     ],
+     [
+      "2026-11-30",
+      3.383
+     ],
+     [
+      "2026-12-01",
+      3.485
+     ],
+     [
+      "2026-12-02",
+      3.552
+     ],
+     [
+      "2026-12-03",
+      3.659
+     ],
+     [
+      "2026-12-04",
+      3.584
+     ],
+     [
+      "2026-12-07",
+      3.477
+     ],
+     [
+      "2026-12-08",
+      3.607
+     ],
+     [
+      "2026-12-09",
+      3.648
+     ],
+     [
+      "2026-12-10",
+      3.974
+     ],
+     [
+      "2026-12-11",
+      3.971
+     ],
+     [
+      "2026-12-14",
+      3.939
+     ],
+     [
+      "2026-12-15",
+      3.852
+     ],
+     [
+      "2026-12-16",
+      3.897
+     ],
+     [
+      "2026-12-17",
+      3.607
+     ],
+     [
+      "2026-12-18",
+      3.571
+     ],
+     [
+      "2026-12-21",
+      3.499
+     ],
+     [
+      "2026-12-22",
+      3.579
+     ]
+    ]
+   },
+   {
+    "id": "COPPER",
+    "name": "Copper",
+    "unit": "USD/lb",
+    "source": "Copper · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/HG%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      6.0705
+     ],
+     [
+      "2026-06-25",
+      6.1415
+     ],
+     [
+      "2026-06-28",
+      6.0975
+     ],
+     [
+      "2026-06-29",
+      6.1925
+     ],
+     [
+      "2026-06-30",
+      6.1235
+     ],
+     [
+      "2026-07-01",
+      6.1145
+     ],
+     [
+      "2026-07-05",
+      6.178
+     ],
+     [
+      "2026-07-06",
+      6.1715
+     ],
+     [
+      "2026-07-07",
+      6.0545
+     ],
+     [
+      "2026-07-08",
+      6.215
+     ],
+     [
+      "2026-07-09",
+      6.2335
+     ],
+     [
+      "2026-07-12",
+      6.233
+     ],
+     [
+      "2026-07-13",
+      6.33
+     ],
+     [
+      "2026-07-14",
+      6.2935
+     ],
+     [
+      "2026-07-15",
+      6.296
+     ],
+     [
+      "2026-07-16",
+      6.22
+     ],
+     [
+      "2026-07-19",
+      6.299
+     ],
+     [
+      "2026-07-20",
+      6.511
+     ],
+     [
+      "2026-07-21",
+      6.451
+     ],
+     [
+      "2026-07-22",
+      6.305
+     ],
+     [
+      "2026-07-23",
+      6.32
+     ],
+     [
+      "2026-07-26",
+      6.339
+     ],
+     [
+      "2026-07-27",
+      6.322
+     ],
+     [
+      "2026-07-28",
+      6.2735
+     ],
+     [
+      "2026-07-29",
+      6.4445
+     ],
+     [
+      "2026-07-30",
+      6.436
+     ],
+     [
+      "2026-08-02",
+      6.514
+     ],
+     [
+      "2026-08-03",
+      6.6185
+     ],
+     [
+      "2026-08-04",
+      6.703
+     ],
+     [
+      "2026-08-05",
+      6.687
+     ],
+     [
+      "2026-08-06",
+      6.5705
+     ],
+     [
+      "2026-08-09",
+      6.5945
+     ],
+     [
+      "2026-08-10",
+      6.612
+     ],
+     [
+      "2026-08-11",
+      6.597
+     ],
+     [
+      "2026-08-12",
+      6.5925
+     ],
+     [
+      "2026-08-13",
+      6.5995
+     ],
+     [
+      "2026-08-16",
+      6.604
+     ],
+     [
+      "2026-08-17",
+      6.4825
+     ],
+     [
+      "2026-08-18",
+      6.4875
+     ],
+     [
+      "2026-08-19",
+      6.46
+     ],
+     [
+      "2026-08-20",
+      6.5795
+     ],
+     [
+      "2026-08-23",
+      6.599
+     ],
+     [
+      "2026-08-24",
+      6.7095
+     ],
+     [
+      "2026-08-25",
+      6.5945
+     ],
+     [
+      "2026-08-26",
+      6.587
+     ],
+     [
+      "2026-08-27",
+      6.562
+     ],
+     [
+      "2026-08-30",
+      6.5935
+     ],
+     [
+      "2026-08-31",
+      6.5065
+     ],
+     [
+      "2026-09-01",
+      6.501
+     ],
+     [
+      "2026-09-02",
+      6.577
+     ],
+     [
+      "2026-09-03",
+      6.597
+     ],
+     [
+      "2026-09-07",
+      6.739
+     ],
+     [
+      "2026-09-08",
+      6.8035
+     ],
+     [
+      "2026-09-09",
+      6.467
+     ],
+     [
+      "2026-09-10",
+      6.4695
+     ],
+     [
+      "2026-09-13",
+      6.33
+     ],
+     [
+      "2026-09-14",
+      6.3685
+     ],
+     [
+      "2026-09-15",
+      6.4315
+     ],
+     [
+      "2026-09-16",
+      6.5865
+     ],
+     [
+      "2026-09-17",
+      6.615
+     ],
+     [
+      "2026-09-20",
+      6.6865
+     ],
+     [
+      "2026-09-21",
+      6.7595
+     ],
+     [
+      "2026-09-22",
+      6.678
+     ],
+     [
+      "2026-09-23",
+      6.7185
+     ],
+     [
+      "2026-09-24",
+      6.6955
+     ],
+     [
+      "2026-09-27",
+      6.566
+     ],
+     [
+      "2026-09-28",
+      6.5435
+     ],
+     [
+      "2026-09-29",
+      6.559
+     ],
+     [
+      "2026-09-30",
+      6.482
+     ],
+     [
+      "2026-10-01",
+      6.492
+     ],
+     [
+      "2026-10-04",
+      6.5855
+     ],
+     [
+      "2026-10-05",
+      6.5945
+     ],
+     [
+      "2026-10-06",
+      6.5965
+     ],
+     [
+      "2026-10-07",
+      6.519
+     ],
+     [
+      "2026-10-08",
+      6.6425
+     ],
+     [
+      "2026-10-11",
+      6.6985
+     ],
+     [
+      "2026-10-12",
+      6.678
+     ],
+     [
+      "2026-10-13",
+      6.6115
+     ],
+     [
+      "2026-10-14",
+      6.5115
+     ],
+     [
+      "2026-10-15",
+      6.531
+     ],
+     [
+      "2026-10-18",
+      6.538
+     ],
+     [
+      "2026-10-19",
+      6.5665
+     ],
+     [
+      "2026-10-20",
+      6.543
+     ],
+     [
+      "2026-10-21",
+      6.3625
+     ],
+     [
+      "2026-10-22",
+      6.476
+     ],
+     [
+      "2026-10-25",
+      6.508
+     ],
+     [
+      "2026-10-26",
+      6.622
+     ],
+     [
+      "2026-10-27",
+      6.6415
+     ],
+     [
+      "2026-10-28",
+      6.581
+     ],
+     [
+      "2026-10-29",
+      6.4585
+     ],
+     [
+      "2026-11-02",
+      6.5435
+     ],
+     [
+      "2026-11-03",
+      6.3785
+     ],
+     [
+      "2026-11-04",
+      6.403
+     ],
+     [
+      "2026-11-05",
+      6.249
+     ],
+     [
+      "2026-11-06",
+      6.218
+     ],
+     [
+      "2026-11-09",
+      6.3285
+     ],
+     [
+      "2026-11-10",
+      6.2195
+     ],
+     [
+      "2026-11-11",
+      6.2745
+     ],
+     [
+      "2026-11-12",
+      6.1825
+     ],
+     [
+      "2026-11-13",
+      6.0795
+     ],
+     [
+      "2026-11-16",
+      5.9975
+     ],
+     [
+      "2026-11-17",
+      5.976
+     ],
+     [
+      "2026-11-18",
+      5.6595
+     ],
+     [
+      "2026-11-19",
+      5.625
+     ],
+     [
+      "2026-11-20",
+      5.477
+     ],
+     [
+      "2026-11-23",
+      5.627
+     ],
+     [
+      "2026-11-24",
+      5.3625
+     ],
+     [
+      "2026-11-25",
+      5.3325
+     ],
+     [
+      "2026-11-27",
+      5.517
+     ],
+     [
+      "2026-11-30",
+      5.462
+     ],
+     [
+      "2026-12-01",
+      5.504
+     ],
+     [
+      "2026-12-02",
+      5.589
+     ],
+     [
+      "2026-12-03",
+      5.618
+     ],
+     [
+      "2026-12-04",
+      5.578
+     ],
+     [
+      "2026-12-07",
+      5.469
+     ],
+     [
+      "2026-12-08",
+      5.5025
+     ],
+     [
+      "2026-12-09",
+      5.5785
+     ],
+     [
+      "2026-12-10",
+      5.475
+     ],
+     [
+      "2026-12-11",
+      5.389
+     ],
+     [
+      "2026-12-14",
+      5.235
+     ],
+     [
+      "2026-12-15",
+      5.2435
+     ],
+     [
+      "2026-12-16",
+      5.2225
+     ],
+     [
+      "2026-12-17",
+      5.4115
+     ],
+     [
+      "2026-12-18",
+      5.383
+     ],
+     [
+      "2026-12-21",
+      5.416
+     ],
+     [
+      "2026-12-22",
+      5.3885
+     ]
+    ]
+   }
+  ]
+ }
+}
