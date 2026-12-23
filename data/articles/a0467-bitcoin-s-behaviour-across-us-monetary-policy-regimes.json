@@ -413,6 +413,87 @@
      "مدل خودرگرسیون برداری با فرض‌های شناسایی برای تفکیک اثر شوک‌های سیاستی."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing Bitcoin's Behavior Across Different US Monetary Policy Regimes",
+   "dek": "Understand that Bitcoin's reaction to U.S. monetary policy is not static: from indifference prior to 2020 to risk-asset behavior in recent tightenings, and how to interpret today's Federal Reserve and market data using the regime matrix.",
+   "sections": [
+    {
+     "h": "Context: The Fed's Return to Rate Hikes and Bitcoin's Nine-Week Decline",
+     "t": [
+      "On December 9, 2026, citing persistently high inflation, the Federal Reserve raised the target range for the federal funds rate by a quarter of a percentage point to 4% - 4.25%. According to Cointelegraph, the CME Group's FedWatch tool indicated about an 85% probability for another 25 basis point hike in January.",
+      "Bitcoin moved from $50,949 on Monday to a weekly close of approximately $47,500 that same week, ending a nine-week consecutive decline. Data shows the December 22 close at $48,033.77 with a one-year return of -45.8%, while the US Dollar Index (DXY) strengthened by 7.85% over the year at 106.16 units, and the 10-year Treasury yield stood at 5.02%."
+     ]
+    },
+    {
+     "h": "Concept: Monetary Policy Regime Rather Than a Single Rate Decision",
+     "t": [
+      "A monetary policy regime combines the level of interest rates, their direction of movement, and the central bank's balance sheet status. Three clear examples from Federal Reserve documents: the aggressive easing regime on March 15, 2020, when the rate reached 0% - 0.25% and the purchase of at least $500 billion in Treasuries and $200 billion in mortgage-backed securities was announced; the tightening regime on July 26, 2023, when the range reached 5.25% - 5.5%; and the current regime, where rate hikes have resumed after a period of cuts.",
+      "The analytical idea is that Bitcoin's reaction to monetary policy is not fixed and depends on its demand structure in each period: is the marginal buyer a liquidity-sensitive speculator, or someone using the asset for cross-border value transfer?"
+     ]
+    },
+    {
+     "h": "Research Evidence: The Sign Reversal of Bitcoin's Reaction Post-2020",
+     "t": [
+      "Karau (Journal of International Money and Finance, 2023), using high-frequency data, shows that Bitcoin prices did not instantly react to U.S. monetary policy announcements in the past, and this reaction began in late 2020, similarly to other risk assets. His structural VAR analysis confirms the contractionary effect of U.S. monetary tightening for the post-2020 period, but shows that in the past, U.S. tightening sustainably drove Bitcoin prices higher—a phenomenon he attributes to demand from East Asian economies with capital controls, particularly China. His conclusion: Bitcoin is now predominantly a speculative asset.",
+      "An International Monetary Fund (IMF) report (2022) illustrates this same shift from a correlation perspective: the correlation coefficient between Bitcoin and S&P 500 returns jumped from 0.01 in 2017–2019 to 0.36 in 2020–2021.",
+      "Conversely, Liu and Tsyvinski (Review of Financial Studies, 2021) demonstrated that cryptocurrency returns are exposed to network factors (user adoption) and that investor attention indices strongly predict future returns. Therefore, monetary policy is only one of the drivers, and internal cryptocurrency market factors have an independent share."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Regime Matrix for Interpreting Bitcoin's Behavior",
+     "t": [
+      "First axis, rate direction: hike, pause, or cut; along with futures market probabilities (FedWatch) for the upcoming meeting.",
+      "Second axis, balance sheet: asset purchases (like 2020) or maintaining ample reserves without expansion; the December 2026 statement speaks of continuing the policy of maintaining ample reserves.",
+      "Third axis, financial conditions: the level of the 10-year yield and the trend of the dollar; a strong dollar and high yields increase the opportunity cost of holding a non-cash-flowing asset.",
+      "Fourth axis, demand structure: monitor correlation with equities and attention indices; if correlation is high, Bitcoin reacts to tightening like a risk asset."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Measuring Regime Distance and Market Sensitivity",
+     "t": [
+      "Step 1, regime distance: the midpoint of the range in March 2020 was 0.125% and in July 2023 was 5.375%; meaning 5.25 percentage points of tightening. The midpoint of the current range is 4.125%.",
+      "Step 2, market expectation: with an 85% probability for a 25 basis point hike, the expected change for the January meeting is 21.25 basis points and the expected midpoint is around 4.34%. The distance from the 10-year yield to the current midpoint is 0.895 percentage points.",
+      "Step 3, price behavior: from $50,949 to $47,500 during the decision week, the drop was 6.77%. Based on the -45.8% return, the price one year ago was approximately $88,623; over the same period, the DXY strengthened by 7.85%, which is consistent with the \"risk asset in a tightening regime\" pattern, rather than the pre-2020 pattern.",
+      "Step 4, shared variance share: the square of the IMF correlation shows that the shared variance share between Bitcoin and the S&P 500 went from 0.0001 to 0.1296, i.e., about 12.96%; significant yet still less than half of the volatility."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "Karau's findings show that the sign of Bitcoin's reaction to tightening has changed over time; hence, no historical relationship should be assumed static and extrapolatable.",
+      "FedWatch probabilities are instantaneous market pricing, not definitive forecasts; the roughly 85% figure can shift with a single inflation data release.",
+      "A correlation of 0.36 in a given period does not imply a stable correlation, and internal crypto factors, such as network adoption and investor attention, can overshadow the impact of monetary policy. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have recorded the rate direction and upcoming meeting probabilities from an up-to-date source.",
+    "I have reviewed the Fed's balance sheet status from the text of the statement.",
+    "I have mapped the DXY trend and 10-year yield alongside the Bitcoin price.",
+    "I have recalculated Bitcoin's recent correlation with equities.",
+    "I have assessed internal crypto market factors independently of monetary policy."
+   ],
+   "mistakes": [
+    "Generalizing the pre-2020 relationship to today's market.",
+    "Treating futures market probabilities as certainty.",
+    "Ignoring the role of the dollar and bond yields in opportunity cost.",
+    "Analyzing a rate decision without considering the overarching regime."
+   ],
+   "terms": [
+    [
+     "Monetary Policy Regime",
+     "Combining the level and direction of interest rates with the central bank's balance sheet policy over a specific period."
+    ],
+    [
+     "FedWatch",
+     "The CME tool that extracts probabilities of Federal Reserve rate decisions from futures contract prices."
+    ],
+    [
+     "Structural VAR",
+     "A vector autoregressive model with identifying assumptions to isolate the impact of policy shocks."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2115,5 +2196,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:07:58+00:00"
+  }
  }
 }

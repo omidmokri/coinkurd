@@ -360,6 +360,176 @@
      "مدل همبستگی شرطی پویا که همبستگی دو دارایی را متغیر با زمان برآورد می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Dynamic Gold Correlation with 10-Year Real Yield and Monetary Policy Regimes",
+   "dek": "Understand why gold's negative correlation with the 10-year real yield is not constant across all monetary policy regimes, and how to measure this relationship using December 2026 data via rolling correlation, regime separation, and sensitivity calculation.",
+   "sections": [
+    {
+     "h": "Context: Gold under pressure from real yields near 3%",
+     "t": [
+      "COMEX gold settled at $3607.3 on December 22, down 3.5% in a week and 17.78% over a year. Concurrently, the 10-year nominal Treasury yield stands at 5.02% and the dollar index at 106.16.",
+      "The 10-year real yield rebounded to 2.95% on December 3, the highest level of 2026, which is 1.01 percentage points higher than the 1.94% level on January 2. In the same period, gold retreated from its closing peak of $5318.40 on January 29, settling at $3793.30 by December 6, 28.7% lower than that peak.",
+      "The monetary policy regime has also become more restrictive: the Federal Reserve brought the target range to 4.00% to 4.25% in December and signaled further hikes in 2027. The question of this article is whether the relationship between gold and real yields in this regime matches the familiar pattern of past years."
+     ]
+    },
+    {
+     "h": "Concept: Opportunity Cost, Real Yield, and Time-Varying Correlation",
+     "t": [
+      "Gold yields no cash flow; therefore, the real yield on Treasury Inflation-Protected Securities (TIPS) measures the opportunity cost of holding it. Nominal yield can be decomposed into two components: real yield and breakeven inflation. If an increase in nominal yield stems from the real component, the pressure on gold is typically greater than when it stems from inflation expectations.",
+      "Correlation in this relationship is not constant. Dynamic Conditional Correlation (DCC) models are designed precisely for this purpose: they combine the flexibility of univariate GARCH models with a parsimonious parametric model for correlations, and can be estimated using simple two-step methods.",
+      "Define the monetary policy regime using two variables: the direction of the policy rate (hiking, pausing, cutting) and the origin of the nominal yield change (real component or breakeven inflation). Each combination can generate a different correlation."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Long-Term Stability to Short-Term Breaks",
+     "t": [
+      "Erb and Harvey (2013), examining gold prices over a very long span, showed that while gold may be a good inflation hedge over a multi-century horizon, it is a poor hedge over horizons up to 20 years, and its currency hedging property is unreliable. They also found that a high real price in the past was associated with subsequent low returns.",
+      "Baur and Lucey (2010), examining the constant and time-varying relationship between gold, stocks, and bonds, concluded that gold is on average an equity hedge and a safe haven under extreme conditions, but its safe-haven property is short-term. This means any average relationship can shift during periods of stress.",
+      "Market evidence also points to this break: according to a Saxo Bank analyst, gold decoupled from real yields from 2022 to 2023, and by 2026 even gold ETF holdings diverged from it—a factor they attribute primarily to fiscal concerns. The 10-year real yield had reached 2.63% at that time."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring Correlation in Each Regime",
+     "t": [
+      "Synchronize the daily log changes in gold prices with the daily changes in the 10-year real yield (in basis points).",
+      "Calculate the rolling correlation using short and long windows, and alongside it estimate a DCC model for conditional correlation.",
+      "Label periods based on Federal Reserve decisions and report the average correlation for each regime separately.",
+      "Decompose the nominal yield change into the real component and breakeven inflation to determine which component drives the pressure.",
+      "Control for non-rate factors such as central bank purchases and the dollar; central banks bought 321 tons of gold in the third quarter, 42% higher than the previous year."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Approximate Sensitivity of Gold to Real Yield",
+     "t": [
+      "1) The change in gold price from December 6 to December 22 is -4.90%. 2) The distance of the current price from the January 29 peak is -32.17%.",
+      "3) Nominal yield decomposition: In a contemporaneous report, the 10-year nominal yield was 5.01% and the real yield was close to 2.87%; thus, implied breakeven inflation is about 2.14 percentage points, with the real component forming the larger share of the nominal yield.",
+      "4) Crude annualized sensitivity: A 17.78% drop in gold over a year against a 1.01 percentage point increase in the real yield yields a ratio of roughly -17.60% per percentage point. This figure is not a regression coefficient and the time spans of the two data points are not exact; it merely shows the order of magnitude of the relationship.",
+      "5) Threshold scenario: If the real yield rises from 2.95% to the 3.00% threshold, the change is 0.05 percentage points, and with the high crude sensitivity, the approximate impact will be -0.88% or about $31.74 per ounce.",
+      "6) Regime comparison: In the three months leading up to December 8, gold dropped 15.5% while the dollar index rose 5.5%; meaning in the current tightening regime, real yield pressure and the dollar have acted in the same direction rather than as substitutes."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The sensitivity calculated from two endpoints is highly sensitive to the choice of dates; for decision-making, one must use regression on daily data and multiple windows.",
+      "The breaks of 2022-2023 and 2026 show that fiscal factors and central bank purchases can weaken the inverse relationship for months; a model that relies solely on real yields will incur a large error during these periods.",
+      "The real yield reported in various sources may come from different series or days; prior to comparison, standardize the source and date of every figure. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Obtain the 10-year real yield series and gold price from a fixed source with aligned dates.",
+    "Measure correlation across at least two short and long windows.",
+    "Label each period with the direction of Fed policy.",
+    "Isolate the share of the real component and breakeven inflation in nominal yield changes.",
+    "Include the impact of the dollar and central bank purchases as control variables."
+   ],
+   "mistakes": [
+    "Assuming a constant correlation coefficient across all monetary policy regimes.",
+    "Using nominal yield instead of real yield to measure the opportunity cost of gold.",
+    "Extrapolating a short-term break into a permanent end of the inverse relationship.",
+    "Ignoring the co-movement of dollar pressure and real yields during tightening periods."
+   ],
+   "terms": [
+    [
+     "Real Yield",
+     "The yield on Treasury Inflation-Protected Securities representing the real opportunity cost of holding a non-yielding asset like gold."
+    ],
+    [
+     "Breakeven Inflation",
+     "The difference between nominal and real yields of the same maturity; a market-based gauge of inflation expectations."
+    ],
+    [
+     "DCC",
+     "A Dynamic Conditional Correlation model that estimates the time-varying correlation between two assets."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پەیوەندیی دینامیکی زێڕ لەگەڵ سوودی ڕاستەقینەی بۆندەکانی ١٠ ساڵە و ڕژێمەکانی سیاسەتی نەختینەیی",
+   "dek": "تێبگە لەوەی بۆچی پەیوەندیی نەرێنیی زێڕ لەگەڵ سوودی ڕاستەقینەی بۆندەکانی ١٠ ساڵە لە هەموو ڕژێمەکانی سیاسەتی نەختینەییدا جێگیر نییە و چۆن بە بەکارهێنانی پەیوەندیی خولاو (rolling correlation)، جیاکردنەوەی ڕژێم و پێوانی هەستیاری، ئەم پەیوەندییە لەسەر داتاکانی کانوونی یەکەمی ٢٠٢٦ هەڵدەسەنگێنیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: زێڕ لەژێر فشاری سوودی ڕاستەقینەی نزیک لە ٣٪",
+     "t": [
+      "زێڕی COMEX لە ٢٢ی کانوونی یەکەمدا بە ٣٦٠٧.٣ دۆلار داخرا؛ ٣.٥٪ دابەزین لە یەک هەفتەدا و ١٧.٧٨٪ دابەزین لە یەک ساڵدا. لە هەمان کاتدا سوودی ئەسمیی بۆندەکانی ١٠ ساڵەی خەزێنە لە ٥.٠٢٪ و پێوەرەی دۆلار لە ١٠٦.١٦دایە.",
+      "سوودی ڕاستەقینەی ١٠ ساڵە لە ٣ی کانوونی یەکەمدا گەڕایەوە بۆ ٢.٩٥٪، کە بەرزترین ئاستی ساڵی ٢٠٢٦ بوو؛ واتە ١.٠١ یەکەی سەدی بەرزتر لە ئاستی ١.٩٤٪ لە ٢ی کانوونی دووەم. زێڕ لەو ماوەیەدا لە لوتکەی کۆتایی ٥٣١٨.٤٠ دۆلار لە ٢٩ی کانوونی دووەم دوورکەوتەوە و تا ٦ی کانوونی یەکەم لە ٣٧٩٣.٣٠ دۆلاردا، ٢٨.٧٪ نزمتر لەو لوتکەیە داخرا.",
+      "ڕژێمی سیاسەتی نەختینەییش توندتر بووەتەوە: فیدراڵ ڕیزێڤ لە کانوونی یەکەمدا مەودای ئامانجی گەیاندە ٤.٠٠٪ بۆ ٤.٢٥٪ و هەواڵی بەرزکردنەوەی زیاتری لە ٢٠٢٧ ڕاگەیاند. پرسیاری ئەم وتارە ئەوەیە کە ئایا پەیوەندیی نێوان زێڕ و سوودی ڕاستەقینە لەم ڕژێمەدا هەمان پەیوەندیی ناسراوی ساڵانی پێشووە یان نا."
+     ]
+    },
+    {
+     "h": "چەمک: تێچووی هەلی بەدیل، سوودی ڕاستەقینە و پەیوەندیی گۆڕاو بەپێی کات",
+     "t": [
+      "زێڕ هیچ تەوژمێکی نەختینەیی نییە؛ بۆیە سوودی ڕاستەقینەی بۆندە بەستراوەکان بە هەڵاوسان (TIPS) تێچووی هەلی بەدیلی هەڵگرتنی دەپێوێت. سوودی ئەسمی دەکرێت دابەش بکرێت بۆ دوو بەش: سوودی ڕاستەقینە و هەڵاوسانی یەکسانبوونی تێچوو (Breakeven Inflation). ئەگەر بەرزبوونەوەی سوودی ئەسمی لە بەشی ڕاستەقینەوە بێت، فشار لەسەر زێڕ بەزۆری زیاترە لەو حاڵەتەی کە لە چاوەڕوانییەکانی هەڵاوسانەوە بێت.",
+      "پەیوەندی لەم هاوکێشەیەدا جێگیر نییە. مۆدێلەکانی پەیوەندیی مەرجدار و دینامیکی (DCC) بۆ ئەم مەبەستە دیزاین کراون: نەرمی و لێکزانی مۆدێلەکانی GARCHـی تاک-گۆڕاو لەگەڵ مۆدێلی پارامتریی ئابووریدا بۆ پەیوەندییەکان تێکەڵ دەکەن و دەکرێت بە ڕێگەی دوو قۆناغی سادە مەزەندە بکرێن.",
+      "ڕژێمی سیاسەتی نەختینەیی بە دوو گۆڕاو پێناسە بکە: ئاراستەی ڕێژەی سیاسەتی نەختینەیی (بەرزکردنەوە، وەستان، کەمکردنەوە) و سەرچاوەی گۆڕانی سوودی ئەسمی (بەشی ڕاستەقینە یان هەڵاوسانی یەکسانبوونی تێچوو). هەر تێکەڵەیەک دەکرێت پەیوەندییەکی جیاواز دروست بکات."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لە جێگیریی درێژخایەنەوە تا پچڕانی کورتخایەن",
+     "t": [
+      "ئێرب و هارڤی (Erb & Harvey, 2013) بە لێکۆڵینەوە لە نرخی زێڕ لە ماوەیەکی زۆر درێژدا نیشانیاندا کە زێڕ ڕەنگە لە ئاسۆی چەند سەدەییدا پارێزەرێکی باشی هەڵاوسان بێت، بەڵام لە ئاسۆی تا ٢٠ ساڵدا پارێزەرێکی لاوازە و پارێزەری دراویشی جێگەی متمانە نییە. ئەوان هەروەها بۆیان دەرکەوت کە نرخی ڕاستەقینەی بەرز لە ڕابردوودا لەگەڵ سوودی نزم لە داهاتوودا هاوڕێ بووە.",
+      "باوەر و لوسی (Baur & Lucey, 2010) بە لێکۆڵینەوە لە پەیوەندیی جێگیر و گۆڕاو بەپێی کات لە نێوان زێڕ و پشک و بۆندەکاندا، گەیشتنە ئەو ئەنجامەی کە زێڕ بە تێکڕا پارێزەری مەترسیی پشکەکانە و لە بارودۆخی تونددا پەناگەیەکی ئارامە، بەڵام تایبەتمەندیی پەناگەی ئارامی کورتخایەنە. ئەمە واتە هەر پەیوەندییەکی تێکڕا، لە سەردەمانی قەیراندا دەکرێت بگۆڕێت.",
+      "بەڵگەی بازاڕیش هەمان پچڕان نیشان دەدات: بە وتەی شیکارێکی ساکسۆ بانک، لە ٢٠٢٢ تا ٢٠٢٣ نرخی زێڕ لە سوودی ڕاستەقینە جیا بووەوە و لە ٢٠٢٦ تەنانەت پاشەکەوتی سندوقەکانی زێڕیش لێی دوورکەوتەوە؛ هۆکارێک کە ئەو زیاتر بۆ نیگەرانییە داراییەکان دەیگەڕێنێتەوە. سوودی ڕاستەقینەی ١٠ ساڵە لەو کاتەدا گەیشتبووە ٢.٦٣٪."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانی پەیوەندی لە هەر ڕژێمێکدا",
+     "t": [
+      "گۆڕانکارییە ڕۆژانەکانی لۆگاریتمی نرخی زێڕ و گۆڕانکارییە ڕۆژانەکانی سوودی ڕاستەقینەی ١٠ ساڵە (بەپێی خاڵی بنەڕەتی) هاوکات بکە.",
+      "پەیوەندیی خولاو بە پەنجەرەی کورت و درێژ هەڵبژێرە و لە تەنیشتیدا مۆدێلێکی DCC بۆ پەیوەندیی مەرجدار مەزەندە بکە.",
+      "ماوەکان بەپێی بڕیارەکانی فیدراڵ ڕیزێڤ ناونیشان بکە و تێکڕای پەیوەندیی هەر ڕژێمێک بە جیا ڕاپۆرت بکە.",
+      "گۆڕانی سوودی ئەسمی دابەش بکە بۆ بەشی ڕاستەقینە و هەڵاوسانی یەکسانبوونی تێچوو تا دەربکەوێت فشار لە کام بەشەوە هاتووە.",
+      "هۆکارە نادراوییەکان وەک کڕینی بانکی ناوەندی و دۆلار کۆنتڕۆڵ بکە؛ بانکی ناوەندییەکان لە وەرزی سێیەمدا ٣٢١ تۆن زێڕیان کڕی کە ٤٢٪ زیاتر بوو لە ساڵی پێشوو."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەستیاریی نزیکەیی زێڕ بەرامبەر سوودی ڕاستەقینە",
+     "t": [
+      "١) گۆڕانی نرخی زێڕ لە ٦ی کانوونی یەکەم تا ٢٢ی کانوونی یەکەم یەکسانە بە ٤.٩٠-٪. ٢) دووریی نرخی ئێستا لە لوتکەی ٢٩ی کانوونی دووەم ٣٢.١٧-٪ە.",
+      "٣) دابەشکردنی سوودی ئەسمی: لە ڕاپۆرتێکی هاوکاتدا، سوودی ئەسمیی ١٠ ساڵە ٥.٠١٪ و سوودی ڕاستەقینە نزیکەی ٢.٨٧٪ بووە؛ بۆیە هەڵاوسانی یەکسانبوونی تێچووی ناڕاستەوخۆ نزیکەی ٢.١٤ یەکەی سەدییە و بەشە گەورەکەی سوودی ئەسمی بەشی ڕاستەقینە پێکدەهێنێت.",
+      "٤) هەستیاریی خاوی ساڵانە: دابەزینی ١٧.٧٨٪ی زێڕ لە یەک ساڵدا بەرامبەر بەرزبوونەوەی ١.٠١ یەکەی سەدیی سوودی ڕاستەقینە، ڕێژەیەکی نزیکەی ١٧.٦٠-٪ بۆ هەر یەکەی سەدی دەدات. ئەم ژمارەیە کۆئێفیسیێنتی ڕێگرێسیۆن نییە و ماوەی کاتیی دوو داتاکە بە تەواوی یەک نییە؛ تەنها پلەی گەورەیی پەیوەندییەکە نیشان دەدات.",
+      "٥) سیناریۆی ئاستەنگ: ئەگەر سوودی ڕاستەقینە لە ٢.٩٥٪ بگاتە ئاستەنگی ٣.٠٠٪، گۆڕانکارییەکە ٠.٠٥ یەکەی سەدییە و بە هەستیاریی خاوی بەرز، کاریگەریی نزیکەی ٠.٨٨-٪ یان نزیکەی ٣١.٧٤ دۆلار بۆ هەر ئۆنسەیەک دەبێت.",
+      "٦) بەراوردکردنی ڕژێم: لە سێ مانگی کۆتاییهاتوو بە ٨ی کانوونی یەکەم، زێڕ ١٥.٥٪ دابەزی لە کاتێکدا پێوەرەی دۆلار ٥.٥٪ بەرز بووەوە؛ واتە لە ڕژێمی توندکەرەوەی ئێستادا، فشاری سوودی ڕاستەقینە و دۆلار بە یەک ئاراستە کاریان کردووە، نەک جێگرەوەی یەکتر."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هەستیاریی پێوانەکراو لە دوو خاڵی سەرەتا و کۆتایی بە توندی بەستراوەتەوە بە هەڵبژاردنی بەروار؛ بۆ بڕیاردان دەبێت لە ڕێگرێسیۆن لەسەر داتاکانی ڕۆژانە و پەنجەرەی فرەجۆر بەکارهێنرێت.",
+      "پچڕانەکانی ٢٠٢٢ تا ٢٠٢٣ و ٢٠٢٦ نیشان دەدات کە هۆکارە داراییەکان و کڕینی بانکی ناوەندییەکان دەتوانن پەیوەندیی پێچەوانە بۆ چەندین مانگ لاواز بکەن؛ مۆدێلێک کە تەنها پشت بە سوودی ڕاستەقینە ببەستێت، لەم ماوانەدا هەڵەیەکی گەورەی دەبێت.",
+      "سوودی ڕاستەقینەی ڕاپۆرتکراو لە سەرچاوە جیاوازەکاندا ڕەنگە لە زنجیرە یان ڕۆژی جیاوازەوە هاتبێت؛ پێش بەراوردکردن، سەرچاوە و بەرواری هەر ژمارەیەک یەک بخە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "زنجیرەی سوودی ڕاستەقینەی ١٠ ساڵە و نرخی زێڕ لە سەرچاوەیەکی جێگیر و بە بەرواری هاوتەریب ئامادە بکە.",
+    "پەیوەندی لە لانیکەم دوو پەنجەرەی کورت و درێژدا هەڵبسەنگێنە.",
+    "هەر ماوەیەک بە ئاراستەی سیاسەتی فیدراڵ ڕیزێڤ ناونیشان بکە.",
+    "پشکی بەشی ڕاستەقینە و هەڵاوسانی یەکسانبوونی تێچوو لە گۆڕانی سوودی ئەسمیدا جیا بکەرەوە.",
+    "کاریگەریی دۆلار و کڕینی بانکی ناوەندییەکان وەک گۆڕاوی کۆنتڕۆڵ داخڵ بکە."
+   ],
+   "mistakes": [
+    "دانانی گریمانەی کۆئێفیسیێنتێکی پەیوەندیی جێگیر بۆ هەموو ڕژێمەکانی سیاسەتی نەختینەیی.",
+    "بەکارهێنانی سوودی ئەسمی لە جیاتی سوودی ڕاستەقینە بۆ پێوانی تێچووی هەلی بەدیلی زێڕ.",
+    "گشتاندنی پچڕانێکی کورتخایەن بۆ کۆتاییهاتنی هەمیشەیی پەیوەندیی پێچەوانە.",
+    "پشتگوێخستنی هاوئاراستەیی فشاری دۆلار و سوودی ڕاستەقینە لە ماوەکانی توندکردنەوەدا."
+   ],
+   "terms": [
+    [
+     "Real Yield",
+     "سوودی بۆندە بەستراوەکان بە هەڵاوسانی خەزێنە کە تێچووی هەلی بەدیلی ڕاستەقینەی هەڵگرتنی سەرمایەی بێ-سوود وەک زێڕ نیشان دەدات."
+    ],
+    [
+     "Breakeven Inflation",
+     "جیاوازیی سوودی ئەسمی و سوودی ڕاستەقینەی هاوکات-ماوە؛ پێوەری بازاڕی بۆ چاوەڕوانییەکانی هەڵاوسان."
+    ],
+    [
+     "DCC",
+     "مۆدێلی پەیوەندیی مەرجدار و دینامیکی کە پەیوەندیی دوو سەرمایە بە گۆڕاو بەپێی کات مەزەندە دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2062,5 +2232,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:08:02+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:08:08+00:00"
+  }
  }
 }

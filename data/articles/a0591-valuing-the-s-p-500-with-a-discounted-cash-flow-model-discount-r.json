@@ -414,6 +414,176 @@
      "حساسیت تقریبی درصدی ارزش سهام به یک واحد درصد تغییر نرخ تنزیل."
     ]
    ]
+  },
+  "en": {
+   "title": "S&P 500 Valuation via Discounted Cash Flow Model: Value Sensitivity to Discount Rate at 5% Bond Yield",
+   "dek": "Theoretical and practical guide to valuing the S&P 500 index using the discounted cash flow model: Learn how to derive the implied equity risk premium from forward P/E and a 5% bond yield, and assess value sensitivity to the discount rate step by step.",
+   "sections": [
+    {
+     "h": "Context: 5% Bond Yield and Sub-Average P/E Ratio",
+     "t": [
+      "The 10-year US Treasury yield closed at 5.02% on December 21, 2026, and the Federal Reserve raised the target range for the federal funds rate to 4% to 4.25% on December 9, citing high inflation. On the same day, the S&P 500 closed at 7,349.16, reflecting a 1-week return of 5.22% and a 1-year return of 8.48%.",
+      "According to FactSet on December 18, the 12-month forward P/E ratio of the S&P 500 is 16.9, which is below its 5-year (19.7) and 10-year (19.1) averages. Analysts forecast earnings growth of 34.3% for 2026 and 16.4% for 2027. The question addressed in this article is to what extent the estimated index value is sensitive to the discount rate under such a combination."
+     ]
+    },
+    {
+     "h": "Concept: Present Value of Cash Flows and the Gordon Growth Model",
+     "t": [
+      "In the discounted cash flow (DCF) model, equity value equals the present value of future cash flows distributable to shareholders. Its simplest form is the dividend discount model or Gordon Growth Model, named after Myron Gordon: P = CF₁ ÷ (r − g), where r is the discount rate or cost of equity capital and g is the long-term constant growth rate, with g required to be less than r. Wikipedia states that the price derived from this model is sensitive to the chosen growth rate.",
+      "The index discount rate is typically constructed as r = risk-free rate + Equity Risk Premium. Therefore, an increase in bond yields, assuming a constant risk premium, directly enlarges the denominator of the model. The result of dividing 1 by (r − g) can be considered the \"duration\" of equity: approximately the percentage change in value for a one percentage point change in the discount rate."
+     ]
+    },
+    {
+     "h": "Research Evidence: Price Volatility Stems Primarily from the Discount Rate",
+     "t": [
+      "Campbell and Shiller (Review of Financial Studies, 1988), by log-linearizing the present value model, derived a simple relationship between the log dividend-price ratio and future dividend growth expectations and future discount rates, testing it on US data from 1871 to 1986. This framework allows the shares of \"cash flow growth\" and \"discount rate\" in price to be disentangled.",
+      "Cochrane, in his American Finance Association Presidential Address (Journal of Finance, 2011), concludes that discount rate variations are the central question of asset pricing and seemingly all variations in the dividend-price ratio correspond to discount rate changes. According to him, a one percentage point increase in dividend yield forecasts nearly four percentage points higher returns, although the 1-year R² is only 9%.",
+      "Practical Takeaway: In the DCF model, the discount rate is not a fixed input; the risk premium changes over time, and this variation explains the primary share of index value volatility."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From Forward P/E to Implied Equity Risk Premium",
+     "t": [
+      "Extract forward earnings from price and forward P/E, and compare the earnings yield with bond yields.",
+      "Assume distributable cash flow (dividends plus buybacks) as a percentage of earnings, and take long-term g conservatively below the economy's nominal growth rate.",
+      "Execute two paths: one for the implied risk premium at the current price (inverting the model) and another for value at a benchmark risk premium, such as Damodaran's monthly estimate, which was reported as 4.62% with a 4.96% risk-free rate for December 1, 2026.",
+      "Finally, construct the value sensitivity table with respect to r to clarify how heavily the result depends on a single assumption."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Implied Risk Premium and Value Sensitivity to the Discount Rate",
+     "t": [
+      "Step 1: With a price of 7,196.60 and a forward P/E of 16.9 in the FactSet report, the index forward earnings are approximately 425.83 units and the earnings yield is 5.92%, which is only 0.90 percentage points higher than the 10-year bond yield of 5.02%. With the close of 7,349.16, the forward P/E reaches 17.26.",
+      "Step 2: Assume 0.8 of earnings is distributed as dividends and buybacks (assumption) and long-term g is 4% (assumption). First-year cash flow is 340.66 units. Inverting the model at a price of 7,349.16 yields a cash flow yield of 4.64%, an implied r of 8.64%, and an implied risk premium of 3.62%; about 1 percentage point lower than Damodaran's 4.62%.",
+      "Step 3: With a risk premium of 4.62%, r becomes 9.64% and the model value becomes 6,040 units, which is 17.81% below the market price. The model duration is 17.73 years. With r at 9.14%, the value reaches 6,628 (9.74% higher), and with r at 10.14%, it reaches 5,548 (8.15% lower); the asymmetry stems from the convexity of the relationship.",
+      "Step 4: An increase in the bond yield from Damodaran's benchmark 4.96% to 5.02%, keeping the risk premium constant, adds 0.06 percentage points to r and, with a duration of 17.73, reduces the model value by approximately 1.06%."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The 17.81% discrepancy between the model value and the price is a product of payout ratio and long-term growth assumptions, not the discovery of \"true value\". Changing any assumption shifts the result substantially, much as Wikipedia warns regarding the Gordon model's sensitivity to g.",
+      "The risk premium is not constant: Cochrane's evidence shows that discount rate changes explain the primary share of price volatility, making the sensitivity table more important than a point estimate.",
+      "The 16.4% projected earnings growth for 2027 differs substantially from the long-term g of 4%; combining them requires a two-stage model, and using short-term growth directly in a single-stage model severely overestimates value. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have extracted forward earnings and earnings yield from an up-to-date source.",
+    "I have updated the risk-free rate with the current 10-year bond yield.",
+    "I have calculated the implied risk premium at the current price.",
+    "I have constructed the value sensitivity table with respect to r and g.",
+    "I have ensured that long-term g is lower than r and lower than the economy's nominal growth rate."
+   ],
+   "mistakes": [
+    "Applying short-term earnings growth as long-term g.",
+    "Assuming the risk premium is constant across all interest rate regimes.",
+    "Using earnings instead of truly distributable cash flow.",
+    "Interpreting model value as a target price or forecast."
+   ],
+   "terms": [
+    [
+     "Equity Risk Premium",
+     "The excess return that an equity investor demands over the risk-free rate."
+    ],
+    [
+     "Gordon Growth Model",
+     "Value equals next year's cash flow divided by the difference between the discount rate and the constant growth rate."
+    ],
+    [
+     "Forward P/E",
+     "Price divided by estimated earnings for the next twelve months."
+    ],
+    [
+     "Equity Duration",
+     "Approximate percentage sensitivity of equity value to a one percentage point change in the discount rate."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "نرخ‌سەنگاندنی S&P 500 بە مۆدێلی دابەزاندنی پارەی نەقدی: هەستیاریی نرخ بە ڕێژەی دابەزاندن لە بەرهەمی ٥ درەدی قەواڵەکاندا",
+   "dek": "ڕێنمایی تیۆری و کردارەکیی نرخ‌سەنگاندنی پشکەکانی S&P 500 بە مۆدێلی دابەزاندنی پارەی نەقدی: فێر ببە کە چۆن لە P/Eی پێشوەختە و بەرهەمی ٥ درەدی قەواڵەکان، قەرەبووی مەترسیی ناتەواو دەربهێنیت و هەستیاریی نرخ بۆ ڕێژەی دابەزاندن هەنگاو بە هەنگاو بپێویت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: بەرهەمی قەواڵەی خەزێنەیی ٥ درەدی و ڕێژەی P/E لە خوار تێکڕا",
+     "t": [
+      "بەرهەمی قەواڵەی خەزێنەی ١٠ ساڵەی ئەمەریکا لە ٢١ی کانوونی یەکەمی ٢٠٢٦ لەسەر ٥.٠٢ درەد داخرا و فیدڕال ڕەزەو لە ٩ی کانوونی یەکەمدا بە پشتبەستن بە هەڵاوسانی بەرز، مەودای ئامانجی ڕێژەی پارەی فیدڕاڵی بۆ ٤ تا ٤.٢٥ درەد بەرز کردەوە. لە هەمان ڕۆژدا S&P 500 لە ٧٣٤٩.١٦ یەکە داخرا کە بەرهەمی هەفتەیەک بە ڕێژەی ٥.٢٢ درەد و ساڵێک بە ٨.٤٨ درەد نیشان دەدات.",
+      "بەپێی ڕاپۆرتی فەکست لە ١٨ی کانوونی یەکەم، ڕێژەی نرخ بە قازانجی پێشوەختەی (Forward P/E) دوانزەمانگەیی S&P 500 یەکسانە بە ١٦.٩؛ کە لە تێکڕای ٥ ساڵە (١٩.٧) و ١٠ ساڵە (١٩.١) نزمترە. شیکاروانان گەشەی قازانجی ٣٤.٣ درەد بۆ ساڵی ٢٠٢٦ و ١٦.٤ درەد بۆ ٢٠٢٧ پێشبینی دەکەن. پرسیاری ئەم وتارە ئەوەیە کە لەم تێکەڵەیەدا، نرخی مەزەندەکراوی پشکەکان تا چەند هەستیارە بەرانبەر بە ڕێژەی دابەزاندن."
+     ]
+    },
+    {
+     "h": "چەمک: بەهای ئێستای پارەی نەقدیی داهاتوو و مۆدێلی گەشەی گۆردۆن",
+     "t": [
+      "لە مۆدێلی دابەزاندنی پارەی نەقدیدا (DCF)، بەهای پشک یەکسانە بە بەهای ئێستای پارەی نەقدیی داهاتووی شیاوی دابەشکردن بەسەر پشکداراندا. سادەترین شێوەی بریتییە لە مۆدێلی دابەزاندنی دابەشکردنی قازانج یان مۆدێلی گەشەی گۆردۆن (Gordon Growth Model) کە بە ناوی مایڕۆن گۆردۆنەوە ناسراوە: P = CF₁ ÷ (r − g)، کە تێیدا r ڕێژەی دابەزاندن یان تێچووی سەرمایەی پشکە و g ڕێژەی گەشەی جێگیری درێژخایەنە و دەبێت g بچووکتر لە r بێت. ویکیپیدیا جەخت لەوە دەکاتەوە کە نرخی بەرهەمهاتوو لەم مۆدێلەدا هەستیارە بە ڕێژەی گەشەی هەڵبژاردراو.",
+      "ڕێژەی دابەزاندنی پشکەکان بە شێوەیەکی گشتی بەم شێوەیە دروست دەکرێت r = بەرهەمی بێ مەترسی + قەرەبووی مەترسیی پشک (Equity Risk Premium). کەواتە بەرزبوونەوەی بەرهەمی قەواڵەکان، ئەگەر قەرەبووی مەترسی نەگۆڕ بمێنێت، ڕاستەوخۆ ژێرخانی مۆدێلە گەورە دەکاتەوە. ئەنجامی دابەشکردنی ١ بەسەر (r − g) دەکرێت بە «ماوەی مانەوە» یان (Duration)ی پشکەکان دابنرێت: بە نزیکەیی درەدی گۆڕانی نرخ لە بەرانبەر یەک یەکەی درەدی گۆڕانی ڕێژەی دابەزاندندا."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: نوسانی نرخ بە پلەی یەکەم لە ڕێژەی دابەزاندنەوە سەرچاوە دەگرێت",
+     "t": [
+      "کەمبڵ و شیلەر (Review of Financial Studies، 1988) بە هێڵکاریکردنی مۆدێلی بەهای ئێستا، پەیوەندییەکی سادەیان لە نێوان لۆگاریتمی ڕێژەی قازانجی دابەشراو بەسەر نرخدا لەلایەک و چاوەڕوانییەکانی گەشەی داهاتووی قازانجی دابەشراو و ڕێژەکانی دابەزاندنی داهاتوودا لەلایەکی ترەوە دۆزییەوە و تاقییان کردەوە لەسەر داتاکانی ئەمەریکا لە ١٨٧١ تا ١٩٨٦. ئەم چوارچێوەیە ڕێگە دەدات پشکی «گەشەی پارەی نەقدی» و «ڕێژەی دابەزاندن» لە نرخدا لێک جیا بکرێنەوە.",
+      "کۆکرین لە وتاری سەرۆکایەتیی کۆمەڵەی دارایی ئەمەریکادا (Journal of Finance، 2011) پوختەی دەکاتەوە کە گۆڕانکارییەکانی ڕێژەی دابەزاندن پرسی سەرەکیی نرخ‌دانانی دارایییەکانە و دیارە تەواوی گۆڕانکارییەکانی ڕێژەی نرخ بە قازانجی دابەشراو هاوتەریبە لەگەڵ گۆڕانی ڕێژەی دابەزاندندا. بە وتەی ئەو، زیادبوونی یەک یەکەی درەدی لە بەرهەمی قازانجی دابەشراودا، بەرهەمێکی نزیکەی چوار یەکەی درەد بەرزتر پێشبینی دەکات، هەرچەندە R²ی ساڵانە تەنها ٩ درەدە.",
+      "پەیامی کردارەکی: لە مۆدێلی DCF دا، ڕێژەی دابەزاندن هێمایەکی جێگیر نییە؛ قەرەبووی مەترسی لە درێژایی کاتدا دەگۆڕێت و هەمیشە ئەم گۆڕانکارییە، بەشی سەرەکیی نوسانی بەهای پشکەکان ڕوون دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە P/Eی پێشوەختەوە بۆ قەرەبووی مەترسیی ناتەواو",
+     "t": [
+      "قازانجی پێشوەختە لە نرخ و P/Eی پێشوەختە دەربهێنە و بەرهەمی قازانج (Earnings Yield) لەگەڵ بەرهەمی قەواڵەکان بەراورد بکە.",
+      "پارەی نەقدیی شیاوی دابەشکردن (قازانجی دابەشراو لەگەڵ کڕینەوە) بە شێوەی درەدی قازانج دانێ و gی درێژخایەن بە پارێزگارانە و کەمتر لە گەشەی ئەسپیی ئابووری وەربگرە.",
+      "دوو ڕێڕەو جێبەجێ بکە: یەکێکیان قەرەبووی مەترسیی ناتەواو لە نرخی ئێستادا (پێچەوانەکردنەوەی مۆدێلەکە) و ئەوی تریان بەهای مۆدێل لە قەرەبووی مەترسیی بنەماییدا، بۆ نموونە مەزەندەی مانگانەی دامۆدران کە بۆ ١ی کانوونی یەکەمی ٢٠٢٦ بەرانبەرە بە ٤.٦٢ درەد لەگەڵ ڕێژەی بێ مەترسیی ٤.٩٦ درەد.",
+      "لە کۆتاییدا، خشتەی هەستیاریی نرخ بەرانبەر r دروست بکە بۆ ئەوەی ڕوون بێت کە ئەنجامەکە تا چەند پشت بە مەرجێکی تەنیا دەبەستێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەرەبووی مەترسیی ناتەواو و هەستیاریی نرخ بەرانبەر ڕێژەی دابەزاندن",
+     "t": [
+      "هەنگاوی 1: بە نرخی ٧,١٩٦.٦٠ و P/Eی پێشوەختەی ١٦.٩ لە ڕاپۆرتی فەکستدا، قازانجی پێشوەختەی پشکەکان نزیکەی ٤٢٥.٨٣ یەکە و بەرهەمی قازانج ٥.٩٢ درەدە کە تەنها ٠.٩٠ یەکەی درەد لە سەرووی بەرهەمی ٥.٠٢ درەدی قەواڵەی ١٠ ساڵەیەوەیە. بە پشکەکانی ٧٣٤٩.١٦، P/Eی پێشوەختە دەگاتە ١٧.٢٦.",
+      "هەنگاوی 2: خەیاڵ بکە ٠.٨ی قازانج بە شێوەی قازانجی دابەشراو و کڕینەوە دابەش بکرێت (مەرج) و gی درێژخایەن ٤ درەد بێت (مەرج). پارەی نەقدیی ساڵی یەکەم ٣٤٠.٦٦ یەکەیە. پێچەوانەکردنەوەی مۆدێلەکە لە نرخی ٧٣٤٩.١٦ دا بەرهەمی پارەی نەقدیی ٤.٦٤ درەد، rی ناتەواوی ٨.٦٤ درەد و قەرەبووی مەترسیی ناتەواوی ٣.٦٢ درەد بەدەست دەدات؛ نزیکەی ١ یەکەی درەد کەمتر لە ٤.٦٢ درەدی دامۆدران.",
+      "هەنگاوی 3: بە قەرەبووی مەترسیی ٤.٦٢ درەد، r دەبێتە ٩.٦٤ درەد و بەهای مۆدێلەکە دەبێتە ٦٠٤٠ یەکە، واتە ١٧.٨١ درەد نزمتر لە نرخی بازاڕ. ماوەی مانەوەی مۆدێلەکە ١٧.٧٣ ساڵە. بە r ی یەکسان بە ٩.١٤ درەد، بەهاکە دەگاتە ٦٦٢٨ (٩.٧٤ درەد زیاتر) و بە r ی یەکسان بە ١٠.١٤ درەد دەگاتە ٥٥٤٨ (٨.١٥ درەد کەمتر)؛ ناهاوسەنگییەکە دەگەڕێتەوە بۆ شێوەی پەیوەندییەکە.",
+      "هەنگاوی 4: بەرزبوونەوەی بەرهەمی قەواڵەکان لە ٤.٩٦ درەدی بنەمایی دامۆدرانەوە بۆ ٥.٠٢ درەد، لەگەڵ قەرەبووی مەترسیی نەگۆڕدا، ٠.٠٦ یەکەی درەد بۆ r زیاد دەکات و لەگەڵ ماوەی مانەوەی ١٧.٧٣ دا نزیکەی ١.٠٦ درەد لە بەهای مۆدێلەکە کەم دەکاتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بەدور بگریت",
+     "t": [
+      "جیاوازیی ١٧.٨١ درەدیی بەهای مۆدێل لەگەڵ نرخدا، ئەنجامی مەرجەکانی ڕێژەی دابەشکردن و گەشەی درێژخایەنە، نەک دۆزینەوەی «بهای ڕاستەقینە». بە گۆڕانی هەر مەرجێک، ئەنجامەکە بە توندی دەگۆڕێت؛ هەروەک چۆن ویکیپیدیا سەبارەت بە هەستیاریی مۆدێلی گۆردۆن بۆ g هۆشداری دەدات.",
+      "قەرەبووی مەترسی جێگیر نییە: بەڵگەکانی کۆکرین دەردەخەن کە گۆڕانی ڕێژەی دابەزاندن بەشی سەرەکیی نوسانی نرخ ڕوون دەکاتەوە، کەواتە خشتەی هەستیاری گرنگترە لە مەزەندەیەکی خاڵی.",
+      "گەشەی قازانجی ١٦.٤ درەدی پێشبینیکراو بۆ ساڵی ٢٠٢٧ جیاوازیی بنەڕەتیی هەیە لەگەڵ gی درێژخایەنی ٤ درەدی؛ تێکەڵکردنیان پێویستی بە مۆدێلی دوو قۆناغی هەیە و بەکارهێنانی ڕاستەوخۆی گەشەی کورتخایەن لە مۆدێلی یەک قۆناغیدا، بەهای مۆدێلەکە بە توندی بەرزتر لە واقیع مەزەندە دەکات. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "قازانجی پێشوەختە و بەرهەمی قازانجم لە سەرچاوەی نوێوە دەرهێناوە.",
+    "ڕێژەی بێ مەترسییم لەگەڵ بەرهەمی ڕۆژانەی قەواڵەی ١٠ ساڵەدا نوێ کردووەتەوە.",
+    "قەرەبووی مەترسیی ناتەواوم لە نرخی ئێستادا هەژمار کردووە.",
+    "خشتەی هەستیاریی بەها بۆ r و g دروست کردووە.",
+    "دڵنیا بوومەتەوە کە gی درێژخایەن کەمترە لە r و لە گەشەی ئەسپیی ئابووری."
+   ],
+   "mistakes": [
+    "بەکارهێنانی گەشەی کورتخایەنی قازانج وەکو gی درێژخایەن.",
+    "بە جێگیردانانی قەرەبووی مەترسی لە هەموو دۆخەکانی ڕێژەی سووددا.",
+    "بەکارهێنانی قازانج لە جیاتی پارەی نەقدیی شیاوی دابەشکردن بە ڕاستی.",
+    "لێکدانەوەی بەهای مۆدێل وەکو نرخی ئامانج یان پێشبینی."
+   ],
+   "terms": [
+    [
+     "Equity Risk Premium",
+     "ئەو بەرهەمە زیادەیەی کە وەبەرهێنەری پشکەکان داوای دەکات لە بەرانبەر ڕێژەی بێ مەترسیدا."
+    ],
+    [
+     "Gordon Growth Model",
+     "بەها یەکسانە بە پارەی نەقدیی ساڵی داهاتوو دابەشکراو بەسەر جیاوازیی ڕێژەی دابەزاندن و ڕێژەی گەشەی جێگیردا."
+    ],
+    [
+     "Forward P/E",
+     "نرخ دابەشکراو بەسەر مەزەندەی قازانجی دوانزە مانگی داهاتوودا."
+    ],
+    [
+     "Equity Duration",
+     "هەستیاریی نزیکەیی درەدی بەهای پشکەکان بۆ یەک یەکەی درەدی گۆڕانی ڕێژەی دابەزاندن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1573,5 +1743,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:08:06+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:08:26+00:00"
+  }
  }
 }
