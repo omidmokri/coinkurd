@@ -644,6 +644,11 @@
         return P.getJSON('/data/fxo/' + pair + '/' + base + '/' + k + '.json' + (k === newest ? '?v=' + encodeURIComponent(ix.t || e[1]) : ''), 15000).then(function (a) {
           var r = (Array.isArray(a) ? a : []).filter(function (x) { return x && x[0] <= hi && x[4] > 0; }).map(function (x) { return { t: x[0], o: x[1], h: x[2], l: x[3], c: x[4], v: +x[5] || 0 }; });
           got = r.concat(got); return next();
+        }, function () {
+          /* a week the store has not read in yet (spot silver's quarters fill in over a few runs): older history stops
+             there once newer candles came, rather than the whole chart failing (Omid Dabbaghchi Mokri, 2026-12-23) */
+          if (got.length) { i = 0; return { rows: got, done: true }; }
+          return next();
         });
       }
       return next();
