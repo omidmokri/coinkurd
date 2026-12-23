@@ -424,6 +424,176 @@
      "بخشی از نرخ ضمنی آتی‌ها که جبران ریسک است و آن را از پیش‌بینی خالص سیاست پولی جدا می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Probability of Federal Reserve Rate Hike from SOFR Futures: Extracting Market Pricing with a Numerical Example",
+   "dek": "Tutorial on Quantifying Federal Reserve Rate Hike Probability from SOFR Futures Pricing: From Price-to-Rate Conversion and Month-Day Weighting to Risk-Premium Adjustment, with a Step-by-Step Example on January 2027 Meeting Pricing.",
+   "sections": [
+    {
+     "h": "Context: Federal Reserve Post-December Hike and Market Focus on January",
+     "t": [
+      "The Federal Reserve raised interest rates at the December meeting, bringing the federal funds rate target range from 3.75% to 4.00% up to 4.00% to 4.25%; prior to this decision, the market had priced in a 96.3% probability of a 25 bp hike. In other words, the December decision was almost fully anticipated.",
+      "The main question now is the January 27 meeting. On the prediction market Kalshi, the '25 bp hike' option was trading at 78%, 'rate unchanged' at 21%, and 'hike greater than 25 bp' at 1%, while another report based on Polymarket stated the probability of a 25 bp hike in January at 68%. This divergence between the two markets itself shows that 'market probability' is not a single figure and depends on the instrument and extraction method.",
+      "Meanwhile, the 10-year Treasury yield closed at 5.02% on December 21 and the Dollar Index (DXY) stood at 106.16; levels reflecting expectations of sustained tightening policy."
+     ]
+    },
+    {
+     "h": "Concept: How SOFR Futures Prices Convert to Rates and Probabilities",
+     "t": [
+      "SOFR futures prices on the CME are quoted as an IMM index: the price equals 100 minus the rate. The three-month SOFR contract (SR3) settles to the compounded daily SOFR rate over the reference period, and each basis point in it is worth $25; the one-month contract (SR1) settles to the arithmetic average of the daily SOFR rates of the delivery month, and each basis point in it is worth $41.67.",
+      "The logic for extracting the probability is the same as the FedWatch tool method: first, the implied rate (100 minus the price) is calculated, then the post-meeting rate is separated from the monthly average, and the expected change is divided by 0.25. The integer part of the result is the number of full hikes and the decimal part is the probability of the next step. If the meeting falls in the middle of the month, the monthly average rate is combined using the weights of the days before the meeting (N) and after it (M).",
+      "The contract for a month in which no meeting takes place is the 'cleanest' instrument for reading the rate after the previous meeting, because all days of that month are calculated at the new rate."
+     ]
+    },
+    {
+     "h": "Research Evidence: Futures Forecasting Accuracy and Risk-Premia Bias",
+     "t": [
+      "Kuttner (Kuttner, 2001), by decomposing target rate changes into anticipated and unanticipated components, showed that the response of bond yields to anticipated changes is practically zero, but the response to the unanticipated component is large and statistically highly significant. This finding explains why the December hike, which was almost fully priced in, did not cause a major shock.",
+      "Gürkaynak, Sack, and Swanson (2007), in comparing market instruments, found that federal funds futures outperform all other instruments in forecasting monetary policy up to a six-month horizon, and at longer horizons the predictive power of the instruments converges.",
+      "Piazzesi and Swanson (Piazzesi & Swanson, 2008) showed that excess returns on federal funds futures are on average positive and strongly countercyclical, and ignoring this risk premium biases the forecast of the policy path. Practical implication: the implied rate of futures is a 'risk-adjusted forecast', not pure mathematical expectation."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five Steps to Extract Probability from the SOFR Curve",
+     "t": [
+      "Step One: Identify the starting point; the midpoint of the current target range and the typical spread of SOFR from it.",
+      "Step Two: Select the contract for the month following the meeting and read the implied rate using the relation 100 minus price.",
+      "Step Three: Divide the expected change by 0.25 to obtain the number of full hikes and the probability of the next step.",
+      "Step Four: For the month in which the meeting is held, account for the weights of the days before and after the implementation of the decision.",
+      "Step Five: Compare the result with other markets (such as prediction markets) and adjust for the risk premium."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: From 78% Probability to Equivalent SOFR Price and Vice Versa",
+     "t": [
+      "1) The midpoint of the current target range is 4.125%. 2) Using Kalshi probabilities, the expected change in January is 20 bp (the option of more than 25 bp is considered at least two steps). 3) The expected post-meeting rate becomes 4.325%. 4) Under the simplifying assumption that SOFR equals the midpoint of the range, the fair price of the February one-month contract will be 95.675.",
+      "Now, trace the reverse path with a hypothetical price of 95.7 for the February contract: the implied rate is 4.3%, the change relative to the current midpoint is 0.175 percentage points, and dividing it by 0.25 indicates a probability of 0.7, i.e., 70%, for a 25 bp hike.",
+      "Why is the January contract not suitable for this task? If the decision is implemented the day after the meeting, 27 days are calculated at the old rate and 4 days at the new rate (31 days in total). The January average with the same 70% probability is only 4.1476% and its price is 95.8524; meaning only about 0.129 of the change is reflected in the January price.",
+      "Risk-Premium Adjustment: If a hypothetical risk premium of 0.03 percentage points is embedded in the implied rate, the net change becomes 0.145 and the adjusted probability becomes 0.58, i.e., 58%. Price Risk: If a full hike occurs, the rate reaches 4.375% and the price reaches 95.625; a 7.5 bp movement for each one-month contract equals $312.525.",
+      "For a longer horizon, prior to the employment report, futures had priced in 84 bp of tightening over the coming year, equivalent to 3.36 steps of 25 bp."
+     ]
+    },
+    {
+     "h": "Executing Risk and Pitfalls to Avoid",
+     "t": [
+      "The spread of SOFR from the range midpoint is not constant; month-end pressure, year-end pressure, and Treasury issuance can shift SOFR by a few basis points, and if this spread is not accounted for, the extracted probability will be artificially biased upward or downward.",
+      "Due to the countercyclical risk premium, the implied probability of futures may overestimate the probability of a hike during tightening cycles; comparison with prediction markets, such as the 78% and 68% discrepancy in January, is a simple tool to gauge this uncertainty.",
+      "The division by 0.25 method allows only two adjacent outcomes and approximates the true probability distribution; use SOFR options for the distribution tails. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Check the current target range and the exact implementation date of the decision from the Federal Reserve statement.",
+    "Select the contract for a month that does not contain another meeting after the meeting.",
+    "Add or subtract the recent SOFR spread from the range midpoint to or from the base rate.",
+    "Compare the obtained probability with prediction markets and the FedWatch tool.",
+    "Consider a risk-premium scenario to gauge the sensitivity of the probability."
+   ],
+   "mistakes": [
+    "Reading the price of the meeting-month contract without weighting the days before and after the implementation of the decision.",
+    "Equating the implied rate of futures with the mathematical expectation of the market while ignoring the risk premium.",
+    "Comparing the probabilities of two instruments with different recording times without synchronizing the data.",
+    "Confusing the value of each basis point in the one-month and three-month contracts when calculating profit and loss."
+   ],
+   "terms": [
+    [
+     "SOFR",
+     "Secured Overnight Financing Rate; the reference rate for short-term dollar futures on the CME."
+    ],
+    [
+     "IMM Index",
+     "The method of quoting interest rate futures prices as 100 minus the rate, such that a rate increase is accompanied by a price decrease."
+    ],
+    [
+     "Risk Premium",
+     "The portion of the implied rate of futures that compensates for risk and separates it from the pure expectation of monetary policy."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئه‌گه‌ری به‌رزبوونه‌وه‌ی ڕێژه‌ی فیدراڵی ڕێزێرڤ له‌ داهاتووی [SOFR]: ده‌رهێنانی نرخدانانی بازار به‌ نموونه‌ی ژماره‌یی",
+   "dek": "په‌روه‌رده‌کردنی پێوانه‌ییكردنی ئه‌گه‌ری به‌رزبوونه‌وه‌ی ڕێژه‌ی فیدراڵی ڕێزێرڤ له‌ نرخی داهاتووی [SOFR]: له‌ گۆڕینی نرخ بۆ ڕێژه و کێشکردنی ڕۆژانی مانگه‌که‌ تا ڕێکخستنی پریمەمی مەترسی [risk premium]، له‌گه‌ڵ نموونه‌یه‌کی هه‌نگاو به‌ هه‌نگاو له‌سەر نرخدانانی دانیشتنی کانوونی دووەمی 2027.",
+   "sections": [
+    {
+     "h": "بنه‌مای بابه‌ته‌که‌: فیدراڵی ڕێزێرڤ دوا له‌ پاش به‌رزبوونه‌وه‌ی کانوونی یه‌که‌م و تێڕوانینی بازار بۆ کانوونی دووەم",
+     "t": [
+      "فیدراڵی ڕێزێرڤ له‌ دانیشتنی کانوونی یه‌که‌مدا ڕێژه‌ی سوودی به‌رزکردۆته‌وه‌ و مه‌ودای ئامانجی ڕێژه‌ی سوودی فیدراڵی ڕێزێرڤی له‌ 3.75% بۆ 4.00% گه‌یاندۆته‌ 4.00% بۆ 4.25%؛ پێش ئه‌م بڕیاره‌، بازار ئه‌گه‌ری 96.3%ی بۆ به‌رزبوونه‌وه‌ی 25 خاڵی بنه‌ڕه‌تی [bp] نرخدانان کردبوو. به‌ واتایه‌کی تر، بڕیاری کانوونی یه‌که‌م به‌ شێوه‌یه‌کی نزیکه‌یی به‌ ته‌واوی پێشبینی کرابوو.",
+      "ئێستا پرسیاری سه‌ره‌کی دانیشتنی 27ی کانوونی دووەمە. له‌ بازاری پێشبینیکردنی [Kalshi] بژارده‌ی «به‌رزبوونه‌وه‌ی 25 خاڵی بنه‌ڕه‌تی [bp]» به‌ 78%، «نه‌گۆڕانی ڕێژه‌» به‌ 21% و «به‌رزبوونه‌وه‌ به‌ زیاتر له‌ 25 خاڵ» به‌ 1% مامه‌ڵه‌ی پێوه‌ ده‌کرا، له‌ کاتێکدا ڕاپۆرتێکی تر له‌سه‌ر بنه‌مای [Polymarket] ئه‌گه‌ری به‌رزبوونه‌وه‌ی 25 خاڵی بنه‌ڕه‌تی [bp] له‌ کانوونی دووەمدا 68% ڕاگه‌یاندووه‌. ئه‌م جیاوازییه‌ی نێوان دوو بازار خۆی نیشان ده‌دات که‌ «ئه‌گه‌ری بازار» ژماره‌یه‌کی تاقانه‌ نییە و پشت به‌ ئامراز و ڕێگه‌ی ده‌رهێنان ده‌به‌ستێت.",
+      "له‌و کاته‌دا قازانجی کاغه‌زه‌ داراییه‌کانی 10 ساڵه‌ی خه‌زێنه‌ له‌ 21ی کانوونی یه‌که‌م له‌ 5.02% داخرا و پێوه‌ری دۆلار [DXY] له‌ 106.16دا بوو؛ ئه‌و ئاستانه‌ی که‌ ڕه‌نگدانه‌وه‌ی چاوه‌ڕوانی به‌رده‌وامی سیاسه‌تی ته‌سککردنه‌وه‌ن."
+     ]
+    },
+    {
+     "h": "چه‌مک: نرخی داهاتووی [SOFR] چۆن ده‌گۆڕێت بۆ ڕێژە و ئه‌گه‌ر",
+     "t": [
+      "نرخه‌ داهاتوویه‌کانی [SOFR] له‌ بۆرسه‌ی [CME] به‌ شێوه‌ی پێوه‌ری [IMM] ڕاده‌گه‌یه‌نرێت: نرخه‌که‌ یه‌کسانه‌ له‌گه‌ڵ 100 کەمکردنەوەی نرخ. گرێبه‌ستی سێ مانگه‌ی [SOFR] ([SR3]) له‌گه‌ڵ ڕێژه‌ی [SOFR]ی ڕۆژانه‌ی تێکه‌ڵاوکراو له‌ ماوه‌ی مه‌رجه‌عیی یه‌کلایی ده‌بێته‌وه‌ و هه‌ر خاڵێکی بنه‌ڕه‌تی [bp] تێیدا 25 دۆلار به‌های هه‌یه؛ گرێبه‌ستی یه‌ک مانگه‌ ([SR1]) له‌گه‌ڵ تێکڕای ژمێراری [SOFR]ی ڕۆژانه‌ی مانگی راده‌ستکردن یه‌کلایی ده‌بێته‌وه‌ و هه‌ر خاڵێکی بنه‌ڕه‌تی [bp] تێیدا 41.67 دۆلار به‌های هه‌یه‌.",
+      "لۆژیکی ده‌رهێنانی ئه‌گه‌ر هه‌مان ڕێگه‌ی ئامرازی [FedWatch]ه‌: سه‌ره‌تا ڕێژه‌ی شاراوە (100 کەمکردنەوەی نرخ) ده‌ژمێردرێت، پاشان ڕێژه‌ی دوا له‌ پاش دانیشتن له‌ تێکڕای مانگه‌که‌ جیا ده‌بێته‌وه‌ و گۆڕانکاریی چاوه‌ڕوانکراو دابه‌شی 0.25 ده‌کرێت. به‌شی ڕه‌ستی ئه‌نجامه‌که‌ ژماره‌ی به‌رزبوونه‌وه‌ ته‌واوه‌کانه‌ و به‌شی پاشکۆ، ئه‌گه‌ری هه‌نگاوی داهاتووە. ئه‌گه‌ر دانیشتنه‌که‌ له‌ ناوه‌ڕاستی مانگه‌که‌دا بێت، ڕێژه‌ی تێکڕای مانگه‌که‌ له‌گه‌ڵ کێشی ڕۆژانی پێش دانیشتن ([N]) و پاش ئه‌وه‌ ([M]) تێکه‌ڵ ده‌کرێت.",
+      "گرێبه‌ستی ئه‌و مانگه‌ی که‌ هیچ دانیشتنێک تێیدا به‌ڕێوه‌ ناچێت «پاکترین» ئامرازه‌ بۆ خوێندنه‌وه‌ی ڕێژه‌ی دوا له‌ پاش دانیشتنی پێشوو، چونكه‌ هه‌موو ڕۆژانی ئه‌و مانگه‌ به‌ ڕێژه‌ی نوێوه‌ ده‌ژمێردرێن."
+     ]
+    },
+    {
+     "h": "به‌ڵگه‌نامه‌ تویژینه‌وه‌ییه‌کان: وردی پێشبینیکردنی داهاتووەکان و لایه‌نگریی پریمەمی مەترسی [risk premium]",
+     "t": [
+      "کاتنه‌ر ([Kuttner, 2001]) به‌ جیاکردنه‌وه‌ی گۆڕانکارییه‌کانی ڕێژه‌ی ئامانج بۆ به‌شی پێشبینیکراو و چاوه‌ڕواننه‌کراو نیشانی دا که‌ کاردانه‌وه‌ی قازانجی کاغه‌زه‌ داراییه‌کان بۆ گۆڕانکارییه‌ پێشبینیکراوه‌کان له‌ راستییدا سفرە، به‌ڵام کاردانه‌وه‌ بۆ به‌شی چاوه‌ڕواننه‌کراو گه‌وره‌یه‌ و له‌ ڕوانگه‌ی ئامارییه‌وه‌ زۆر ماناداره‌. ئه‌م دۆزینه‌وه‌یه‌ ڕوون ده‌کاته‌وه‌ بۆچی به‌رزبوونه‌وه‌ی کانوونی یه‌که‌م که‌ به‌ شێوه‌یه‌کی نزیکه‌یی به‌ ته‌واوی نرخدانان کرابوو، شۆکێکی گه‌وره‌ی دروست نه‌کرد.",
+      "گورکایناک، ساک و سوانسۆن ([2007]) له‌ به‌راوردکردنی ئامرازه‌کانی بازاردا بۆیان ده‌رکه‌وت که‌ نرخه‌ داهاتوویه‌کانی ووجووهاتی فیدراڵی له‌ پێشبینیکردنی سیاسه‌تی په‌روه‌رده‌یی [پوولی] تا ماوه‌ی شه‌ش مانگ به‌سه‌ر هه‌موو کاغه‌زه‌ داراییه‌کانی تردا سه‌رکه‌وتوون و له‌ ماوه‌ درێژخایه‌نه‌کاندا هێزی پێشبینیکردنی ئامرازه‌کان لێک نزیک ده‌بنه‌وه‌.",
+      "پیازه‌تسی و سوانسۆن ([Piazzesi & Swanson, 2008]) نیشانیان دا که‌ قازانجی زیادەی نرخه‌ داهاتوویه‌کانی ووجووهاتی فیدراڵی به‌ شێوه‌یه‌کی تێکڕا ئه‌رێنی و به‌ توندی دژه‌سوڕیه‌ [countercyclical] و فه‌رامۆشکردنی ئه‌م پریمەمی مەترسییه‌ [risk premium]، پێشبینیکردنی ڕێڕه‌وی سیاسه‌ت به‌ لایه‌نگری ده‌کات. په‌یامی کرده‌یی: ڕێژه‌ی شاراوه‌ی داهاتووەکان «پێشبینیی ڕێکخراو به‌ مه‌ترسی»یه‌، نه‌ک هیوای بیرکاریی ڕووت."
+     ]
+    },
+    {
+     "h": "چوارچێوه‌ی شیکاری: پێنج هه‌نگی ده‌رهێنانی ئه‌گه‌ر له‌ چه‌ماوه‌ی [SOFR]",
+     "t": [
+      "هه‌نگی یه‌که‌م: خاڵی ده‌ستپێک دیاری بکه‌ن؛ ناوه‌ڕاستی مه‌ودای ئامانجی ئێستا و دووریی باوی [SOFR] له‌وه‌وه‌.",
+      "هه‌نگی دووه‌م: گرێبه‌ستی مانگی دوا له‌ پاش دانیشتن هه‌ڵبژێرن و ڕێژه‌ی شاراوە به‌ په‌یوه‌ندی 100 کەمکردنەوەی نرخ بخوێننه‌وه‌.",
+      "هه‌نگی سێیه‌م: گۆڕانکاریی چاوه‌ڕوانکراو دابه‌شی 0.25 بکه‌ن تا ژماره‌ی به‌رزبوونه‌وه‌ ته‌واوه‌کان و ئه‌گه‌ری هه‌نگی داهاتوو به‌ده‌ست بێت.",
+      "هه‌نگی چواره‌م: بۆ ئه‌و مانگه‌ی که‌ دانیشتن تێیدا به‌ڕێوه‌ ده‌چێت، کێشی ڕۆژانی پێش و پاش جێبه‌جێکردنی بڕیاره‌که‌ له‌ به‌چاو بگرن.",
+      "هه‌نگی پێنجه‌م: ئه‌نجامه‌که‌ له‌گه‌ڵ بازارەکانی تر (وه‌ک بازارەکانی پێشبینیکردن) به‌راورد بکه‌ن و بۆ پریمەمی مەترسی [risk premium] ڕێکی بخه‌ن."
+     ]
+    },
+    {
+     "h": "نموونه‌ له‌سه‌ر داتای ئه‌مڕۆ: له‌ ئه‌گه‌ری 78% بۆ نرخی به‌رامبه‌ری [SOFR] و پێچه‌وانه‌که‌ی",
+     "t": [
+      "1) ناوه‌ڕاستی مه‌ودای ئامانجی ئێستا یه‌کسانه‌ به‌ 4.125%. 2) به‌ ئه‌گه‌ره‌کانی [Kalshi]، گۆڕانکاریی چاوه‌ڕوانکراو له‌ کانوونی دووەمدا 20 خاڵی بنه‌ڕه‌تی [bp]ه‌ (بژارده‌ی زیاتر له‌ 25 خاڵ، که‌متر دوو هه‌نگ له‌ به‌چاو گێردراوه‌). 3) ڕێژه‌ی چاوه‌ڕوانکراوی دوا له‌ پاش دانیشتن ده‌بێته‌ 4.325%. 4) به‌ گریمانه‌ی ئاسانکارانه‌ی یه‌کسانی [SOFR] له‌گه‌ڵ ناوه‌ڕاستی مه‌ودا، نرخی دادپه‌روه‌رانه‌ی گرێبه‌ستی یه‌ک مانگه‌ی شوبات ده‌بێته‌ 95.675.",
+      "ئێستا ڕێڕه‌وی پێچه‌وانه‌ به‌ نرخێکی گریمانه‌یی 95.7 بۆ گرێبه‌ستی شوبات تێپه‌ڕێنن: ڕێژه‌ی شاراوە 4.3%ه‌، گۆڕانکاری به‌راورد به‌ ناوه‌ڕاستی ئێستا ده‌بێته‌ 0.175 یه‌که‌ی ڕێژه و دابه‌شکردنی به‌سه‌ر 0.25دا، ئه‌گه‌ری 0.7 واته‌ 70% بۆ به‌رزبوونه‌وه‌ی 25 خاڵی بنه‌ڕه‌تی [bp] نیشان ده‌دات.",
+      "بۆچی گرێبه‌ستی کانوونی دووەم بۆ ئه‌م کاره‌ گونجاو نییە؟ ئه‌گه‌ر بڕیاره‌که‌ له‌ ڕۆژی پاش دانیشتنه‌وه‌ جێبه‌جێ بکرێت، 27 ڕۆژ به‌ ڕێژه‌ی کۆن و 4 ڕۆژ به‌ ڕێژه‌ی نوێ ده‌ژمێردرێت (به‌ کۆی گشتی 31 ڕۆژ). تێکڕای کانوونی دووەم به‌ هه‌مان ئه‌گه‌ری 70% ته‌نیا 4.1476% و نرخه‌که‌ی ده‌بێته‌ 95.8524؛ واته‌ ته‌نیا نزیکه‌ی 0.129 له‌ گۆڕانکاریی نرخی کانوونی دووەم ده‌بینرێت.",
+      "ڕێکخستنی پریمەمی مەترسی [risk premium]: ئه‌گه‌ر پریمەمی مەترسی [risk premium]ی گریمانه‌یی 0.03 یه‌که‌ی ڕێژه له‌ ڕێژه‌ی شاراوه‌دا شاراوه‌ بێت، گۆڕانکاریی خاوێن ده‌بێته‌ 0.145 و ئه‌گه‌ری ڕێکخراو ده‌بێته‌ 0.58 واته‌ 58%. مه‌ترسی نرخداری: ئه‌گه‌ر به‌رزبوونه‌وه‌ی ته‌واو ڕوو بده‌ات، ڕێژه‌که‌ ده‌گاته‌ 4.375% و نرخه‌که‌ ده‌گاته‌ 95.625؛ جووڵه‌ی 7.5 خاڵی بنه‌ڕه‌تی [bp] بۆ هه‌ر گرێبه‌ستێکی یه‌ک مانگه‌ یه‌کسانه‌ به‌ 312.525 دۆلار.",
+      "بۆ ماوه‌ی درێژخایه‌نتر، پێش ڕاپۆرتی باری کارکردن، داهاتووەکان 84 خاڵی بنه‌ڕه‌تی [bp] ته‌سککردنه‌وه‌یان له‌ ماوه‌ی ساڵێکی داهاتوودا نرخدانان کردبوو که‌ یه‌کسانه‌ به‌ 3.36 هه‌نگاوی 25 خاڵی بنه‌ڕه‌تی [bp]."
+     ]
+    },
+    {
+     "h": "جێبه‌جێکردنی مه‌ترسی و هه‌ڵه‌کان كه‌ ده‌بێت خۆی لێ بپارێزرێت",
+     "t": [
+      "دووریی [SOFR] له‌ ناوه‌ڕاستی مه‌ودا نه‌گۆڕ نییە؛ فشاری کۆتایی مانگ، کۆتایی ساڵ و خستنه‌ڕووی کاغه‌زه‌ داراییه‌کانی خه‌زێنه‌ ده‌توانێت [SOFR] چه‌ند خاڵێکی بنه‌ڕه‌تی [bp] بجوڵێنێت و ئه‌گه‌ر ئه‌م دوورییه‌ له‌ به‌چاو نه‌گیرێت، ئه‌گه‌ری ده‌رهێنراو به‌ شێوه‌یه‌کی ده‌ستکرد به‌رز ده‌بێته‌وه‌ یان نزم ده‌بێته‌وه‌.",
+      "ئه‌گه‌ری شاراوه‌ی داهاتووەکان له‌به‌ر پریمەمی مەترسیی [risk premium] دژه‌سوڕی، له‌ ماوه‌کانی ته‌سککردنه‌وه‌دا ڕه‌نگه‌ ئه‌گه‌ری به‌رزبوونه‌وه‌ له‌ ڕاستی زیاتر نیشان بدات؛ به‌راوردکردن له‌گه‌ڵ بازاره‌کانی پێشبینیکردن، وه‌ک جیاوازی 78% و 68% له‌ کانوونی دووەمدا، ئامرازێکی ئاسانه‌ بۆ پێوانه‌کردنی ئه‌م ناته‌واوییه‌.",
+      "ڕێگه‌ی دابه‌شکردن به‌سه‌ر 0.25دا ته‌نیا دوو پاشکۆی دراوسێ ڕێگه پێداوه‌ و دابه‌شبوونی ڕاسته‌قینه‌ی ئه‌گه‌ر نزیک ده‌کاته‌وه‌؛ بۆ پاشکۆی دابه‌شبوون له‌ بژارده‌کانی مامه‌ڵه‌ [options]ی [SOFR] کەڵک وه‌ربگرن. ئه‌م بابه‌ته‌ په‌روه‌رده‌یییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مه‌ودای ئامانجی ئێستا و مێژووی وردی جێبه‌جێکردنی بڕیاره‌که‌ له‌ ڕاگه‌یه‌نراوی فیدراڵی ڕێزێرڤ پشکنین بکه‌ن.",
+    "گرێبه‌ستی ئه‌و مانگه‌ هه‌ڵبژێرن که‌ دوا له‌ پاش دانیشتن، دانیشتنێکی تری تێدا نییە.",
+    "دووریی دواییی [SOFR] له‌ ناوه‌ڕاستی مه‌ودا بۆ ڕێژه‌ی بنه‌ڕه‌تی زیاد بکه‌ن یان له‌وه‌ کەم بکه‌نه‌وه‌.",
+    "ئه‌گه‌ری به‌ده‌ستهاتوو له‌گه‌ڵ بازارەکانی پێشبینیکردن و ئامرازی [FedWatch] به‌راورد بکه‌ن.",
+    "سیناریۆیەکی پریمەمی مەترسیی [risk premium] بۆ پێوانه‌کردنیستی هه‌ستیاریی ئه‌گه‌ر له‌ به‌چاو بگرن."
+   ],
+   "mistakes": [
+    "خوێندنه‌وه‌ی نرخی گرێبه‌ستی مانگی دانیشتن بێ کێشکردنی ڕۆژانی پێش و پاش جێبه‌جێکردنی بڕیاره‌که‌.",
+    "یه‌کزانینی ڕێژه‌ی شاراوه‌ی داهاتووەکان له‌گه‌ڵ هیوای بیرکاریی بازار و فه‌رامۆشکردنی پریمەمی مەترسیی [risk premium].",
+    "به‌راوردکردنی ئه‌گه‌ره‌کانی دوو ئامراز به‌ کاتی تۆمارکردنی جیاواز، بێ هاوکاتکردنی داتاكان.",
+    "هه‌ڵه‌ تێگه‌یشتنی به‌های هه‌ر خاڵێکی بنه‌ڕه‌تی [bp] له‌ گرێبه‌ستی یه‌ک مانگه‌ و سێ مانگه‌ کاتی ژماردنی قازانج و زیان."
+   ],
+   "terms": [
+    [
+     "SOFR",
+     "ڕێژه‌ی دابینکردنی دارایی یه‌ک شه‌وه‌ به‌ بارمته‌ی کاغه‌زه‌ داراییه‌کانی خه‌زێنه‌؛ ڕێژه‌ی مه‌رجه‌عی داهاتووە کورتماوه‌کانی دۆلار له‌ [CME]."
+    ],
+    [
+     "IMM Index",
+     "شێوازی ڕاگه‌یاندنی نرخی داهاتووی ڕێژەی سوود به‌ شێوه‌ی 100 کەمکردنەوەی نرخ، به‌ جۆرێک که‌ به‌رزبوونه‌وه‌ی ڕێژه له‌گه‌ڵ دابه‌زینی نرخدا هاوڕێیە."
+    ],
+    [
+     "Risk Premium",
+     "به‌شێک له‌ ڕێژه‌ی شاراوه‌ی داهاتووەکان که‌ قه‌ره‌بووی مه‌ترسییه‌ و ئه‌و له‌ پێشبینی ڕووتی سیاسه‌تی په‌روه‌رده‌یی [پوولی] جیا ده‌کاته‌وە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1627,5 +1797,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:03:21+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:03:32+00:00"
+  }
  }
 }

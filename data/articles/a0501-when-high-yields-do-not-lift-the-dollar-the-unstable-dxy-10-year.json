@@ -354,6 +354,87 @@
      "بخشی از بازده که به‌دلیل نگرانی از کسری و پایداری بدهی دولت مطالبه می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "When Higher Yields Do Not Strengthen the Dollar: The Unstable Relationship Between the DXY and the 10-Year U.S. Treasury Yield and Signs of Fiscal Risk",
+   "dek": "Understand why a rising 10-year U.S. Treasury yield does not always translate into a stronger dollar, how the source of the yield increase (growth, monetary policy, or fiscal risk) determines the direction of the relationship, and how to measure this decoupling using December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: The Dollar and Yields Moving in Divergent Directions",
+     "t": [
+      "The U.S. Dollar Index (DXY) closed at 106.16 on December 21, which is 7.85% higher than a year ago. The EUR/USD was at 1.069 on December 22, down 9.14% year-over-year. Meanwhile, the 10-year Treasury yield stood at 5.02%.",
+      "However, the short-term trajectory of these two variables was not aligned. A report on December 17 noted that the 10-year yield fell from 5.01% on December 4 to about 4.84% on Tuesday of that week, while the dollar index rose from the previous week's close of 105.51 to above 106.6, putting it on track for its eighth consecutive weekly gain.",
+      "On December 8, the 10-year yield was reported at 5.01% and the 2-year yield at 4.79%, a spread of only 22 bps, while the broad trade-weighted dollar index reached a five-year high at 124.6."
+     ]
+    },
+    {
+     "h": "Concept: The Source of the Yield Increase Determines the Effect on the Dollar",
+     "t": [
+      "Within the framework of interest rate parity, higher U.S. yields increase the attractiveness of dollar-denominated assets. However, this relationship depends on the source of the yield increase: if yields rise due to strong growth and attractive real returns, it supports the currency; if they rise due to higher risk premiums, the effect is likely negative for the dollar.",
+      "Separate three sources: monetary policy expectations (visible at the short end of the curve), growth and real returns, and the term premium accumulated at the long end of the curve. Large budget and current account deficits can compel investors to demand higher yields to absorb the increasing supply of securities; in this scenario, high yields are a sign of risk, not attractiveness.",
+      "When long-term yields rise while the dollar fails to follow and the yield differential with other bond markets shifts, it is more likely that the market is pricing in fiscal risk."
+     ]
+    },
+    {
+     "h": "Research Evidence: Foreign Exchange Risk Premia and the Convenience Yield of Treasuries",
+     "t": [
+      "Engel (2016) documented two seemingly contradictory puzzles: countries with high interest rates usually have higher expected returns on short-term deposits, but their currencies are stronger than expected future paths of real rate differentials can explain. This finding indicates that the foreign exchange risk premium is variable and makes the rate-currency relationship unstable.",
+      "Jiang, Krishnamurthy, and Lustig (2021) showed that the convenience yield derived by foreign investors from holding safe U.S. securities can be inferred from the Treasury basis, and the widening of this basis is associated with the immediate strengthening and subsequent weakening of the dollar. If fiscal concerns reduce this convenience yield, the dollar may weaken even as yields rise.",
+      "Market documentation shows this same mechanism: Rabobank analysts have warned that budget deficit concerns could pressure the dollar in the medium term, citing signs of stress in the Treasury market; a Saxo analyst has also characterized higher long-term yields as a sign of fiscal risk rather than simply attractive substitution."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Identifying the \"High Yield, Weak Dollar\" Regime",
+     "t": [
+      "Regress daily changes in the DXY against changes in the 10-year yield over a rolling window and monitor the sign and persistence of the coefficient.",
+      "Compare the change in the 10-year yield with the change in the 2-year yield; movement at the long end unaccompanied by movement at the short end points to a term premium.",
+      "Record the model residual (the difference between actual dollar movement and the movement predicted by yields) as an index of fiscal risk.",
+      "Synthesize supplementary indicators: yield differentials with other bond markets, auction demand, and gold behavior."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Two Divergent Episodes in December",
+     "t": [
+      "First episode (December 4 to the Tuesday of the week ending December 17): The change in the 10-year yield was -17 bps and the change in the dollar index was +1.03%; yields fell yet the dollar strengthened.",
+      "Second episode (from that Tuesday to December 21): The yield rose by +18 bps, but the dollar index retreated by -0.41%; this is precisely the \"high yield, weaker dollar\" pattern.",
+      "Measuring the Residual: If in a \"normal\" regime we expect a hypothetical 0.05% strengthening of the dollar for every basis point increase in yields, an 18 bps increase should have produced a 0.9% gain and a level of 107.56. The gap between the actual level of 106.16 and this value is 1.4 index points; this residual is the approximate magnitude of the risk premium demanded by the market from the dollar.",
+      "Curve Slope: The spread between the 10-year and 2-year yields on December 8 was 0.22 percentage points. If the 18 bp increase in the second episode occurred primarily at the long end, the curve slope reflects the term premium rather than rate hike expectations; to confirm this, the 2-year yield data for those same days is necessary."
+     ]
+    },
+    {
+     "h": "Execution and Pitfalls to Avoid",
+     "t": [
+      "Two short episodes are not sufficient to prove a regime change; the sensitivity coefficient used in the hypothetical example is arbitrary and must be estimated via regression on daily data.",
+      "Other factors, such as expectations of a rate hike in 2027 following November's 3.7% inflation or risk-off flows, can strengthen the dollar independently of yields and distort the model residual.",
+      "Signs of fiscal risk emerge gradually and may coincide with dollar strength months before taking full effect. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Compare the sign of the dollar coefficient relative to yields across short and long rolling windows.",
+    "Deconstruct yield changes between the short and long ends of the curve.",
+    "Record and track the model residual as a time series.",
+    "Monitor budget deficit news and bond auctions concurrently with the data."
+   ],
+   "mistakes": [
+    "Assuming that every increase in U.S. yields necessarily strengthens the dollar.",
+    "Ignoring the difference between the DXY index and the broad trade-weighted dollar index.",
+    "Drawing conclusions about fiscal risk based on only one or two days of data."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "The extra yield demanded by an investor to hold long-term bonds instead of rolling over short-term bills."
+    ],
+    [
+     "Convenience Yield",
+     "The non-monetary benefit of holding safe U.S. securities, inferred from the Treasury basis and linked to the value of the dollar."
+    ],
+    [
+     "Fiscal Risk Premium",
+     "The portion of yield demanded due to concerns over deficits and government debt sustainability."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2054,5 +2135,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:03:40+00:00"
+  }
  }
 }
