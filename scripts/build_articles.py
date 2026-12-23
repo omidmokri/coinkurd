@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Author: Omid Dabbaghchi Mokri
 """/learn/articles/ — the site's articles (written by scripts/articles.py), in Persian, Sorani and English.
 
 Each article page: the subject, the figures it stands on, the sections, a practical box (checklist and common mistakes),
@@ -7,14 +8,24 @@ key terms, and the numbered list of every source. Each paragraph names its sourc
 number opens the source cards under it (title, publisher, kind, date, and the link to the page itself).
 
 Reads data/articles/index.json and data/articles/<slug>.json; writes learn/articles/ and learn/articles/<slug>/.
+An article whose "publish_at" (UTC) is still ahead is left out everywhere and any old folder of it is removed
+(scripts/article_sched.py). An article with "series" gets an inline chart of its markets after the data box.
+
+Run: python scripts/build_articles.py [--data DIR] [--out DIR] [--now ISO]   (defaults: data/articles, the repo, now)
 """
+import argparse
+import glob
 import json
+import math
 import os
+import shutil
 import sys
+from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_pages as BP  # noqa: E402
 import build_reality as BR  # noqa: E402
+import article_sched as AS  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ADIR = os.path.join(ROOT, "data", "articles")
@@ -38,9 +49,15 @@ S = {
     "nref": L("{n} منبع", "{n} سەرچاوە", "{n} sources"),
     "toc": L("در این مقاله", "لەم وتارەدا", "In this article"),
     "data": L("داده‌هایی که مقاله بر آن‌ها استوار است", "ئەو داتایانەی وتارەکە لەسەریان وەستاوە", "The figures this article stands on"),
-    "data_l": L("آخرین قیمت روزانه و تغییر یک‌ماهه، همان‌طور که سایت در روز نوشتن مقاله از منبع ثبت کرد.",
-                "دوایین نرخی ڕۆژانە و گۆڕانی مانگێک، وەک ماڵپەڕەکە لە ڕۆژی نووسینی وتارەکەدا لە سەرچاوەکە تۆماری کرد.",
-                "Last daily close and one-month change, as the site recorded them from the source on the day the article was written."),
+    "data_l": L("آخرین قیمت روزانه و تغییر یک‌ماهه، همان‌طور که سایت در روز نوشتن مقاله ({d}) از منبع ثبت کرد.",
+                "دوایین نرخی ڕۆژانە و گۆڕانی مانگێک، وەک ماڵپەڕەکە لە ڕۆژی نووسینی وتارەکەدا ({d}) لە سەرچاوەکە تۆماری کرد.",
+                "Last daily close and one-month change, as the site recorded them from the source on the day the article was written ({d})."),
+    "ch_h": L("نمودار: تغییر قیمت در {n} ماه گذشته", "هێڵکاری: گۆڕانی نرخ لە {n} مانگی ڕابردوودا", "Chart: price change over the past {n} months"),
+    "ch_l": L("هر خط درصد تغییر قیمت پایانی روزانه از {a} تا {b} است؛ خط ۰٪ یعنی قیمت روز اول.",
+              "هەر هێڵێک ڕێژەی گۆڕانی نرخی کۆتایی ڕۆژانەیە لە {a} تا {b}؛ هێڵی ٠٪ واتە نرخی ڕۆژی یەکەم.",
+              "Each line is the percent change of the daily close from {a} to {b}; the 0% line is the first day's price."),
+    "ch_src": L("منبع داده‌ها:", "سەرچاوەی داتاکان:", "Data sources:"),
+    "pub": L("منتشرشده", "بڵاوکراوە", "Published"),
     "m1": L("۱ ماه", "١ مانگ", "1 month"),
     "practice": L("جعبهٔ کاربردی", "سندوقی کرداری", "Practical box"),
     "check": L("چک‌لیست", "لیستی پشکنین", "Checklist"),
@@ -83,9 +100,13 @@ CAT = {
 }
 LEVEL = {"intermediate": L("سطح متوسط", "ئاستی ناوەند", "Intermediate"), "advanced": L("سطح پیشرفته", "ئاستی پێشکەوتوو", "Advanced")}
 KIND = {
-    "context": L("بستر امروز", "باری ئەمڕۆ", "Context now"), "concept": L("مفهوم", "چەمک", "Concept"),
-    "evidence": L("شواهد پژوهشی", "بەڵگەی توێژینەوە", "Research evidence"), "practice": L("کاربرد", "بەکارهێنان", "In practice"),
-    "example": L("مثال روی دادهٔ امروز", "نموونە لەسەر داتای ئەمڕۆ", "Worked example"), "risks": L("ریسک‌ها", "مەترسییەکان", "Risks"),
+    "context": L("بستر موضوع", "پاشخانی بابەتەکە", "Background"),
+    "concept": L("مفهوم", "چەمک", "Concept"),
+    "evidence": L("تحقیقات تجربی / شواهد پژوهشی", "توێژینەوەی ئەزموونی / بەڵگەی توێژینەوە", "Empirical research / evidence"),
+    "practice": L("چارچوب تحلیلی / کاربرد", "چوارچێوەی شیکاری / بەکارهێنان", "Analytical framework / application"),
+    "example": L("مثال روی دادهٔ امروز", "نموونە لەسەر داتای ئەمڕۆ", "Worked example on today's data"),
+    "risks": L("اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد", "بەڕێوەبردنی مەترسی و ئەو هەڵانەی دەبێت خۆتیان لێ بپارێزیت",
+               "Managing risk and the mistakes to avoid"),
 }
 RTYPE = {
     "paper": L("مقالهٔ علمی داوری‌شده", "توێژینەوەی زانستیی هەڵسەنگێنراو", "Peer-reviewed paper"),
@@ -134,17 +155,30 @@ def mkt_names():
     return out
 
 
+EN_M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+JMON = {"fa": ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"],
+        "ckb": ["خاکەلێوە", "گوڵان", "جۆزەردان", "پووشپەڕ", "گەلاوێژ", "خەرمانان", "ڕەزبەر", "گەڵاڕێزان", "سەرماوەز", "بەفرانبار", "ڕێبەندان", "ڕەشەمە"]}
+TEHRAN = timedelta(hours=3, minutes=30)
+
+
 def fdate(d, lg):
+    """a calendar day: Jalali for fa (Persian month names) and ckb (Kurdish solar month names), Gregorian for en"""
     try:
         y, m, dd = (int(x) for x in str(d)[:10].split("-"))
-    except ValueError:
-        return dg(d, lg)
+        date(y, m, dd)
+    except (ValueError, TypeError):
+        return dg(e(str(d or "")), lg)
     if lg == "en":
-        return f"{['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1]} {dd}, {y}"
-    try:
-        return dg(BP.fa_date(f"{y:04d}-{m:02d}-{dd:02d}T12:00:00+00:00"), lg)
-    except Exception:  # noqa: BLE001
-        return dg(f"{y}-{m:02d}-{dd:02d}", lg)
+        return f"{EN_M[m - 1]} {dd}, {y}"
+    jy, jm, jd = BR.g2j(y, m, dd)
+    return dg(f"{jd} {JMON.get(lg, JMON['fa'])[jm - 1]} {jy}", lg)
+
+
+def pdate(dt, lg):
+    """the day of a moment (aware UTC datetime) where the reader is: Tehran time for fa/ckb, UTC for en"""
+    if dt is None:
+        return ""
+    return fdate((dt if lg == "en" else dt + TEHRAN).date().isoformat(), lg)
 
 
 def chips(a, lg, names):
@@ -196,13 +230,167 @@ def BP_dom(u):
     return h[4:] if h.startswith("www.") else h
 
 
+# ------------------------------------------------------------------ the chart of an article's markets ("series")
+CH_W, CH_H, CH_MAXPTS = 1000, 400, 130
+CH_COL = ("var(--acc,#f7931a)", "#38bdf8", "#c084fc")
+
+
+def _day(x):
+    try:
+        y, m, d = (int(v) for v in str(x)[:10].split("-"))
+        return date(y, m, d)
+    except (ValueError, TypeError):
+        return None
+
+
+def _num(v):
+    s_ = f"{v:.1f}"
+    return s_[:-2] if s_.endswith(".0") else s_
+
+
+def _nice(span):
+    raw = span / 4 if span > 0 else 1
+    p = 10 ** math.floor(math.log10(raw))
+    for m in (1, 2, 2.5, 5, 10):
+        if m * p >= raw - 1e-12:
+            return m * p
+    return 10 * p
+
+
+def pct(v, lg, dec=1):
+    """a percent in the reader's digits: +12.3% · −4٫5٪"""
+    t = f"{abs(v):.{dec}f}"
+    if lg != "en":
+        t = t.replace(".", "٫")
+    sign = "+" if v > 0 and abs(v) >= 0.5 * 10 ** -dec else "−" if v < 0 and abs(v) >= 0.5 * 10 ** -dec else ""
+    return sign + dg(t, lg) + ("%" if lg == "en" else "٪")
+
+
+def _series_lines(a):
+    """the article's chart lines, cleaned: [(line, [(date, value), ...])], at most 3, each with 2+ points"""
+    out = []
+    for ln in ((a.get("series") or {}).get("lines") or [])[:3]:
+        if not isinstance(ln, dict):
+            continue
+        pts = []
+        for p in ln.get("pts") or []:
+            try:
+                d, v = _day(p[0]), float(p[1])
+            except (TypeError, ValueError, IndexError):
+                continue
+            if d and math.isfinite(v):
+                pts.append((d, v))
+        pts.sort(key=lambda q: q[0])
+        if len(pts) >= 2 and pts[0][1] != 0:
+            out.append((ln, pts))
+    return out
+
+
+def _thin(pts, n=CH_MAXPTS):
+    if len(pts) <= n:
+        return pts
+    keep = sorted({round(i * (len(pts) - 1) / (n - 1)) for i in range(n)})
+    return [pts[i] for i in keep]
+
+
+def _month_ticks(d0, d1, lg):
+    """month starts between d0 and d1 (Jalali for fa/ckb, Gregorian for en), about five of them"""
+    t, d = [], d0
+    while d <= d1:
+        if lg == "en":
+            if d.day == 1:
+                t.append((d, EN_M[d.month - 1] + (f" {d.year}" if d.month == 1 else "")))
+        else:
+            jy, jm, jd = BR.g2j(d.year, d.month, d.day)
+            if jd == 1:
+                t.append((d, JMON.get(lg, JMON["fa"])[jm - 1] + (f" {dg(jy, lg)}" if jm == 1 else "")))
+        d += timedelta(days=1)
+    if len(t) > 6:
+        k = math.ceil(len(t) / 5)
+        t = t[::k]
+    if len(t) < 2:                      # a short span: its first, middle and last day
+        mid = d0 + (d1 - d0) / 2
+        t = [(x, fdate(x.isoformat(), lg)) for x in (d0, mid, d1)]
+    return t
+
+
+def chart_html(a, lg, names):
+    lines = _series_lines(a)
+    if not lines:
+        return ""
+    d0 = min(p[0][0] for _l, p in lines)
+    d1 = max(p[-1][0] for _l, p in lines)
+    span = max((d1 - d0).days, 1)
+    months = max(1, round(span / 30.44))
+    pcts = [[(d, (v / pts[0][1] - 1) * 100) for d, v in pts] for _l, pts in lines]
+    vals = [v for ps in pcts for _d, v in ps] + [0.0]
+    lo, hi = min(vals), max(vals)
+    if hi - lo < 1e-9:
+        lo, hi = lo - 1, hi + 1
+    step = _nice(hi - lo)
+    lo, hi = math.floor(lo / step - 1e-9) * step, math.ceil(hi / step + 1e-9) * step
+    dec = 0 if float(step).is_integer() else 1
+
+    def X(d):
+        return (d - d0).days / span * CH_W
+
+    def Y(v):
+        return (hi - v) / (hi - lo) * CH_H
+
+    yt = []
+    v = lo
+    while v <= hi + step / 2:
+        yt.append(round(v, 6))
+        v += step
+    xt = _month_ticks(d0, d1, lg)
+    grid = "".join(f"<line x1='0' x2='{CH_W}' y1='{_num(Y(t))}' y2='{_num(Y(t))}'/>" for t in yt if abs(t) > 1e-9)
+    grid += "".join(f"<line y1='0' y2='{CH_H}' x1='{_num(X(d))}' x2='{_num(X(d))}'/>" for d, _t in xt)
+    zero = f"<line class='ar-c0' x1='0' x2='{CH_W}' y1='{_num(Y(0))}' y2='{_num(Y(0))}'/>"
+    polys, legend, summary, srcs = [], [], [], []
+    for i, ((ln, _pts), ps) in enumerate(zip(lines, pcts)):
+        col = CH_COL[i]
+        nm = (names.get(ln.get("id")) or {}).get(lg) or ln.get("name") or ln.get("id") or ""
+        pts = " ".join(f"{_num(X(d))},{_num(Y(v))}" for d, v in _thin(ps))
+        polys.append(f"<polyline class='ar-ln{i + 1}' points='{pts}' style='stroke:{col}'/>")
+        last = pct(ps[-1][1], lg)
+        legend.append(f"<li><i style='background:{col}'></i><span>{e(nm)}</span> <b dir='ltr'>{last}</b></li>")
+        summary.append(f"{nm} {last}")
+        src = str(ln.get("source") or "")
+        pub = src.rsplit(" · ", 1)[-1].strip() if src else ""
+        if pub and ln.get("url"):
+            srcs.append(f"<span>{e(nm)}: <a href='{e(ln['url'])}' target='_blank' rel='noopener nofollow' dir='auto'>{e(pub)}</a></span>")
+        elif pub:
+            srcs.append(f"<span>{e(nm)}: {e(pub)}</span>")
+    head = s("ch_h", lg, n=dg(months, lg))
+    aria = head + " — " + CSEP[lg].join(summary)
+    ylab = "".join(f"<span style='top:{_num(Y(t) / CH_H * 100)}%'>{pct(t, lg, dec) if abs(t) > 1e-9 else dg(0, lg) + ('%' if lg == 'en' else '٪')}</span>"
+                   for t in yt)
+    xlab = ""
+    for d, t in xt:
+        x = X(d) / CH_W * 100
+        cls = " class='s'" if x < 7 else " class='e'" if x > 93 else ""
+        xlab += f"<span{cls} style='left:{_num(x)}%'>{e(t)}</span>"
+    note = s("ch_l", lg, a=fdate(d0.isoformat(), lg), b=fdate(d1.isoformat(), lg))
+    return (f"<figure class='ar-chart' aria-labelledby='ch-{lg}'><h2 id='ch-{lg}'>{e(head)}</h2><p class='ar-l'>{e(note)}</p>"
+            f"<ul class='ar-lg'>{''.join(legend)}</ul>"
+            f"<div class='ar-cv' dir='ltr'><div class='ar-cy' aria-hidden='true'>{ylab}</div><div class='ar-cp'>"
+            f"<svg viewBox='0 0 {CH_W} {CH_H}' preserveAspectRatio='none' role='img' aria-label='{e(aria)}'><title>{e(aria)}</title>"
+            f"<g class='ar-cg'>{grid}</g>{zero}{''.join(polys)}</svg>"
+            f"<div class='ar-cxt' aria-hidden='true'>{xlab}</div></div></div>"
+            + (f"<figcaption>{e(s('ch_src', lg))} {CSEP[lg].join(srcs)}</figcaption>" if srcs else "") + "</figure>")
+
+
 def article_body(a, lg, names):
     t = a["text"].get(lg) or a["text"]["en"]
     ci = a["cites"]
+    pub = a.get("_pub") or AS.publish_time(a)
+    when = f"<span>{e(s('pub', lg))} <time datetime='{e(AS.publish_iso(a))}'>{pdate(pub, lg)}</time></span>" if pub else ""
+    if not pub or pdate(pub, lg) != fdate(a["date"], lg):      # written earlier: the day its figures were recorded stays in view
+        when += f"<span>{e(s('written', lg))} {fdate(a['date'], lg)}</span>"
     h = [f"<div class='meta'><a href='/'>{e(s('home', lg))}</a> / <a href='/learn/'>{e(s('learn', lg))}</a> / "
          f"<a href='/learn/articles/'>{e(s('hub', lg))}</a></div>"]
     h.append("<div class='ar-hd'>" + chips(a, lg, names) + f"<h1>{te(t['title'], lg)}</h1><p class='ar-dek'>{te(t['dek'], lg)}</p>"
-             f"<p class='ar-meta'><span class='ar-by'>{e(s('by', lg))} <a href='/about/' rel='author' class='notranslate' translate='no'>{e(s('author', lg))}</a></span><span>{e(s('written', lg))} {fdate(a['date'], lg)}</span><span>{e(s('min', lg, n=dg(a['read_min'], lg)))}</span>"
+             f"<p class='ar-meta'><span class='ar-by'>{e(s('by', lg))} <a href='/about/' rel='author' class='notranslate' translate='no'>{e(s('author', lg))}</a></span>{when}<span>{e(s('min', lg, n=dg(a['read_min'], lg)))}</span>"
              f"<span>{e(s('nref', lg, n=dg(len(a['refs']), lg)))}</span></p></div>")
     # figures
     snap = a.get("snapshot") or []
@@ -217,8 +405,9 @@ def article_body(a, lg, names):
                      f"<b dir='ltr'>{dg(f'{m['close']:,}', lg)}</b>"
                      f"<span class='ar-ch {cls}' dir='ltr'>{dg(chs, lg)} <i>{e(s('m1', lg))}</i></span>"
                      f"<em>{e(m.get('source', ''))} · {fdate(m.get('date'), lg)}</em></a>")
-        h.append(f"<section class='ar-data'><h2>{e(s('data', lg))}</h2><p class='ar-l'>{e(s('data_l', lg))}</p>"
+        h.append(f"<section class='ar-data'><h2>{e(s('data', lg))}</h2><p class='ar-l'>{e(s('data_l', lg, d=fdate(a['date'], lg)))}</p>"
                  f"<div class='ar-ks'>{''.join(k)}</div></section>")
+    h.append(chart_html(a, lg, names))
     # contents
     toc = "".join(f"<li><a href='#s-{lg}-{i}'>{te(sec['h'], lg)}</a></li>" for i, sec in enumerate(t["sections"]))
     toc += f"<li><a href='#p-{lg}'>{e(s('practice', lg))}</a></li><li><a href='#r-{lg}'>{e(s('refs', lg))}</a></li>"
@@ -270,7 +459,7 @@ def card(x, lg, names):
     d = (x.get("dek") or {}).get(lg) or (x.get("dek") or {}).get("en", "")
     return (f"<a class='ar-card' href='/learn/articles/{e(x['slug'])}/' data-cat='{e(x.get('cat', ''))}'>"
             + chips(x, lg, names) + f"<h2>{te(t, lg)}</h2><p>{te(d, lg)}</p>"
-            f"<span class='ar-cm'><span class='ar-by notranslate' translate='no'>{e(s('author', lg))}</span><span>{fdate(x.get('date'), lg)}</span><span>{e(s('min', lg, n=dg(x.get('read_min', 5), lg)))}</span>"
+            f"<span class='ar-cm'><span class='ar-by notranslate' translate='no'>{e(s('author', lg))}</span><span>{pdate(x['_pub'], lg) if x.get('_pub') else fdate(x.get('date'), lg)}</span><span>{e(s('min', lg, n=dg(x.get('read_min', 5), lg)))}</span>"
             f"<span>{e(s('nref', lg, n=dg(x.get('n_refs', 0), lg)))}</span></span></a>")
 
 
@@ -361,7 +550,26 @@ animation:arIn .18s ease-out}
 .ar-dl{margin:0;display:grid;gap:10px}.ar-term{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0}
 .ar-term dt{font-weight:700;color:var(--acc)}.ar-term dd{margin:0;line-height:2}
 .ar-about p{color:var(--mute);line-height:2;margin:0;font-size:.9rem}
-@media (max-width:600px){.ar-b{font-size:1rem}.ar-toc ol{columns:1}.ar-data,.ar-toc,.ar-box,.ar-about{padding:14px}.ar-hd h1{font-size:1.55rem}}
+.ar-chart{max-width:780px;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px 18px;margin:18px 0}
+.ar-chart h2{font-size:1.02rem;margin:0 0 6px}
+.ar-lg{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;padding:0;margin:0 0 6px;font-size:.86rem}
+.ar-lg li{display:flex;align-items:center;gap:7px}.ar-lg i{flex:none;width:16px;height:4px;border-radius:2px}
+.ar-lg b{font-weight:700;unicode-bidi:isolate}
+.ar-cv{display:flex;align-items:stretch;direction:ltr}
+.ar-cy,.ar-cp{margin:10px 0 28px}
+.ar-cy{position:relative;flex:0 0 3.6em}
+.ar-cy span{position:absolute;right:7px;transform:translateY(-50%);font-size:.72rem;line-height:1;color:var(--mute);white-space:nowrap;unicode-bidi:isolate}
+.ar-cp{position:relative;flex:1;min-width:0;height:clamp(170px,44vw,250px)}
+.ar-cp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ar-cp polyline{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ar-cg line{stroke:rgba(255,255,255,.08);stroke-width:1;vector-effect:non-scaling-stroke}
+.ar-c0{stroke:rgba(255,255,255,.38);stroke-width:1;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+.ar-cxt span{position:absolute;top:calc(100% + 7px);transform:translateX(-50%);font-size:.72rem;line-height:1.3;color:var(--mute);white-space:nowrap}
+.ar-cxt span.s{transform:none}.ar-cxt span.e{transform:translateX(-100%)}
+.ar-chart figcaption{color:var(--mute);font-size:.78rem;line-height:1.9}
+.ar-chart figcaption a{color:var(--acc)}
+@media (max-width:600px){.ar-b{font-size:1rem}.ar-toc ol{columns:1}.ar-data,.ar-toc,.ar-box,.ar-about,.ar-chart{padding:14px}.ar-hd h1{font-size:1.55rem}
+.ar-cy{flex-basis:3.2em}.ar-cy span,.ar-cxt span{font-size:.68rem}}
 """
 
 JS = r"""(function(){
@@ -388,33 +596,80 @@ document.addEventListener('click',function(ev){var f=ev.target.closest('.ar-flt 
 })();"""
 
 
-def build():
-    idx = load(os.path.join(ADIR, "index.json"), {}) or {}
-    items = [x for x in idx.get("items") or [] if os.path.exists(os.path.join(ADIR, f"{x.get('slug')}.json"))]
+def _write(out, path, *args):
+    """BP.page into another output folder when one is given (tests); the repo itself by default"""
+    if os.path.abspath(out) == os.path.abspath(ROOT):
+        return BP.page(path, *args)
+    keep = BP.ROOT
+    BP.ROOT = out
+    try:
+        return BP.page(path, *args)
+    finally:
+        BP.ROOT = keep
+
+
+def build(adir=ADIR, out=ROOT, now=None):
+    now = now or AS.now_utc()
+    idx = load(os.path.join(adir, "index.json"), {}) or {}
+    items, hidden = [], set()
+    for x in idx.get("items") or []:
+        slug = str(x.get("slug") or "")
+        if not slug or not os.path.exists(os.path.join(adir, f"{slug}.json")):
+            continue
+        a = load(os.path.join(adir, f"{slug}.json"))
+        if not a:
+            continue
+        if not AS.visible(x, now, a):              # scheduled for later: nowhere on the site yet
+            hidden.add(slug)
+            continue
+        x = dict(x)
+        x["_pub"] = AS.publish_time(x, a)
+        items.append((x, a))
+    seen = {str(x.get("slug") or "") for x in idx.get("items") or []}
+    for fn in glob.glob(os.path.join(adir, "*.json")):     # written ahead but not in the index yet
+        if os.path.basename(fn) != "index.json" and os.path.basename(fn)[:-5] not in seen:
+            a = load(fn) or {}
+            if isinstance(a, dict) and not AS.visible(a, now):
+                hidden.add(str(a.get("slug") or os.path.basename(fn)[:-5]))
+    shown = {x["slug"] for x, _a in items}
+    for slug in hidden - shown:                    # an old build of it must not stay readable
+        if "/" in slug or "\\" in slug or slug in ("", ".", ".."):
+            continue
+        d = os.path.join(out, "learn", "articles", slug)
+        if os.path.isdir(d):
+            shutil.rmtree(d)
+    items.sort(key=lambda p: AS.sort_key(p[0], p[1]), reverse=True)   # newest first by publish time
     names = mkt_names()
     urls = []
     extra = f"<style>{BR.RCSS}{CSS}</style>"
-    for x in items:
-        a = load(os.path.join(ADIR, f"{x['slug']}.json"))
-        if not a:
-            continue
+    for x, a in items:
+        a = dict(a, _pub=x["_pub"])
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["text"]["fa"]["title"],
-              "description": a["text"]["fa"]["dek"], "datePublished": a.get("created_at") or a["date"], "inLanguage": ["fa", "ckb", "en"],
+              "description": a["text"]["fa"]["dek"], "datePublished": AS.publish_iso(x, a),
+              "dateCreated": a.get("created_at") or a["date"], "inLanguage": ["fa", "ckb", "en"],
               "author": BP.FOUNDER,
               "publisher": {"@type": "Organization", "name": "entekhab.net"},
               "citation": [r["url"] for r in a["refs"]]}
         body = BR.finish("", BR.tri(lambda lg, a=a: article_body(a, lg, names))) + f"<script>{JS}</script>"
-        urls.append(BP.page(f"learn/articles/{a['slug']}/", a["text"]["fa"]["title"], a["text"]["fa"]["dek"], body,
-                            extra + f"<script type='application/ld+json'>{BP.sj(ld)}</script>"))
-    body = BR.finish("", BR.tri(lambda lg: hub_body(items, lg, names))) + f"<script>{JS}</script>"
-    urls.insert(0, BP.page("learn/articles/", s("hub", "fa"), s("lead", "fa"), body, extra))
-    return urls
+        urls.append(_write(out, f"learn/articles/{a['slug']}/", a["text"]["fa"]["title"], a["text"]["fa"]["dek"], body,
+                           extra + f"<script type='application/ld+json'>{BP.sj(ld)}</script>"))
+    hub = [x for x, _a in items]
+    body = BR.finish("", BR.tri(lambda lg: hub_body(hub, lg, names))) + f"<script>{JS}</script>"
+    urls.insert(0, _write(out, "learn/articles/", s("hub", "fa"), s("lead", "fa"), body, extra))
+    return urls, len(hidden - shown)
 
 
 def main():
-    urls = build()
-    BR.add_to_sitemap(urls)
-    print("article pages:", len(urls))
+    ap = argparse.ArgumentParser(description="build /learn/articles/")
+    ap.add_argument("--data", default=os.environ.get("ARTICLES_DATA_DIR") or ADIR, help="articles folder (default data/articles)")
+    ap.add_argument("--out", default=os.environ.get("ARTICLES_OUT_DIR") or ROOT, help="site root to write into (default the repo)")
+    ap.add_argument("--now", default="", help="build as if it were this UTC time (tests)")
+    args = ap.parse_args()
+    now = AS.parse(args.now) if args.now else None
+    urls, waiting = build(args.data, args.out, now)
+    if os.path.abspath(args.out) == os.path.abspath(ROOT):
+        BR.add_to_sitemap(urls)
+    print("article pages:", len(urls), "· scheduled for later:", waiting)
 
 
 if __name__ == "__main__":
