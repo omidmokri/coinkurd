@@ -102,6 +102,11 @@ The site's strategy (agreed with the owner, 2026-11-07):
 - Reality-style pages (trilingual, server-side): helpers in `scripts/build_reality.py` — `BR.tri`, `BR.finish`, `BR.sec`,
   `BR.table`, `BR.nf`, `BR.fdate`, `BR.crumbs`, `BR.updated`, `BR.RCSS`, `BR.add_to_sitemap`. Examples:
   `scripts/build_trackrecord.py`, `scripts/build_opportunity.py`.
+- Bitcoin Arcade (`/games/` + seven 3D games): `scripts/build_games.py` (hub, built, git-ignored), `scripts/build_arcade.py`
+  (names, texts, `games/<id>/index.html`), `assets/arcade/` (engine `core.js`, `kit.js`, shared words `strings.js`),
+  `games/<id>/game.js` (each game and its five languages), `scripts/arcade/` (Blender models, physics; `node
+  scripts/arcade/tower_check.mjs` proves the demolition jobs). A game's own text key must not reuse a shared key of
+  `strings.js` unless it means to replace it. Posters are cached by name: a changed poster needs a new file name.
 - Menu (header + footer of every page): `scripts/chrome.py`, groups of `(path, icon, title L(), description L())`.
   **The top menu is a recessed track with a glass lens (owner's reference clip, 2026-11-14):** `.ek-ink` in
   `assets/ui2.js` (motion, drag, ← →) and the `.ek-lens` block in `assets/nx.css`. The words keep their old spacing —
@@ -326,6 +331,13 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-23 · Bitcoin Arcade: seven 3D games on /games/ (owner's request in chat)
+- Halving Pass, Rolling Coin, The Chain, Newroz Torch, Sea of Liquidity, Node Guardian, Controlled Collapse. Three goals
+  each, 21 bitcoins in one vault; they are game points kept in `localStorage.ek_arcade`, never money, and the pages say so.
+  No camera, no account, no outside request; a strict CSP on every game page. Own code, models and sound; three.js (MIT)
+  and Rapier (Apache-2.0) with their licences in `assets/arcade/`. The Trading Game stays at the bottom of the hub.
+- Menu (Learn), the bot's games button and the assistant's answers mention them.
+- Tested with scripted players and in headless Chrome in five languages; not yet on a real graphics card or phone.
 ### 2026-11-28 · /dex/ trading on Hyperliquid and CoW Swap (owner's request in chat)
 - **Trade from your own wallet:** `/dex/` now trades perpetuals on Hyperliquid and swaps tokens on CoW Protocol. The
   site holds no funds and no key: CoW orders and approvals are signed in the visitor's wallet (exact-amount approve);
