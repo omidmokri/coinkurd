@@ -1,0 +1,2198 @@
+{
+ "slug": "a0334-multi-asset-volatility-targeting-and-dynamic-position-sizing-mod",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T06:29:35+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "VIX",
+  "OIL"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-22",
+   "close": 17.35,
+   "chg_1d": 2.06,
+   "chg_1w": -31.69,
+   "chg_1m": -34.82,
+   "chg_1y": 28.8,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-22",
+   "close": 84.34,
+   "chg_1d": 2.93,
+   "chg_1w": 10.86,
+   "chg_1m": 0.43,
+   "chg_1y": 48.85,
+   "source": "WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI oil",
+   "group": "energy",
+   "unit": "USD/bbl",
+   "date": "2026-12-15",
+   "close": 77.73,
+   "chg_1m": -15.47,
+   "source": "FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    []
+   ],
+   [
+    [],
+    [
+     6,
+     7
+    ],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    []
+   ],
+   [
+    [
+     10
+    ],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    6
+   ],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [
+    8
+   ]
+  ],
+  "terms": [
+   [],
+   [
+    6
+   ],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "15 ÷ 17.35",
+      "result": "0.8646",
+      "given": {
+       "target equity volatility (%)": 15.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "100000 × (50 ÷ 100) × (15 ÷ 17.35)",
+      "result": "43227.67",
+      "given": {
+       "baseline equity weight (%)": 50.0,
+       "portfolio capital (USD)": 100000.0,
+       "target equity volatility (%)": 15.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "84.34 × (10.86 ÷ 100)",
+      "result": "9.16",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Multi-Asset Volatility Targeting and Dynamic Position Sizing Models",
+   "dek": "Learn how to construct dynamic volatility-targeted position sizing frameworks to balance portfolio risk across equity, commodity, and fixed income markets during market regime shifts.",
+   "sections": [
+    {
+     "h": "Macro Background: Cross-Asset Volatility Divergence at Year-End 2026",
+     "t": [
+      "The current macro trading environment is defined by severe cross-asset volatility divergence. Equity market volatility experienced a steep compression as the Volatility Index (VIX) fell 31.69% over one week to reach 17.35 on December 22, 2026, while the S&P 500 index stood at a daily close of 7349.16 on December 21, 2026.",
+      "Conversely, energy markets experienced rapid volatility expansion, with WTI crude oil rising 10.86% over one week to close at $84.34 per barrel on December 22, 2026. Simultaneously, fixed income yields remained elevated as the 10-year U.S. Treasury note yield reached 5.011%, while U.S. consumer confidence dropped to 92.2 in December from 102.4 in November, and chip stocks fell 4.6% after export legislation passed.",
+      "Under these conditions of market decoupling, static asset allocations create severe structural risk imbalances. Fixed capital weighting inadvertently concentrates risk exposure in volatile commodities while under-allocating capital to stabilizing equity assets."
+     ]
+    },
+    {
+     "h": "Theoretical Foundations: Volatility Targeting vs. Fixed Capital Allocation",
+     "t": [
+      "Fixed capital allocation assigns static percentage weights to portfolio assets regardless of changing market volatility. In contrast, volatility targeting continuously rescales position sizes inversely to asset volatility to maintain a predefined target level of annualized risk.",
+      "To measure asset volatility, technical analysis frequently uses the Average True Range (ATR) created by J. Welles Wilder, Jr., which applies a 14-period smoothed moving average to true range values. Moving averages process data series by calculating rolling averages across designated observation windows.",
+      "In a volatility-targeted strategy, an asset's nominal exposure is scaled up when realized market volatility declines and scaled down when realized volatility increases. This systematic scaling stabilizes the total variance contribution of each asset class within a multi-asset portfolio."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Risk-Scaled Portfolio Performance Across Market Regimes",
+     "t": [
+      "Empirical literature documents structural benefits from volatility-targeted portfolio management. Studies show that volatility-managed equity and credit strategies deliver higher Sharpe ratios due to the leverage effect, whereas across bonds, currencies, and commodities, volatility targeting reduces extreme left-tail risks by lowering capital exposure during volatile regimes.",
+      "Research evaluated dynamic volatility targeting across 17 equity index, government bond, and commodity futures markets over a 20-year period. Using machine learning techniques and Shapley values, the authors showed that hierarchical risk parity matched volatility targets effectively and achieved higher Calmar ratios compared to equal risk contribution."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Formulating Covariance-Adjusted Volatility Scalers",
+     "t": [
+      "The baseline formula for single-asset volatility scaling calculates an exposure multiplier by dividing the target annualized volatility by the asset's estimated annualized volatility.",
+      "For multi-asset portfolios, single-asset volatility scalers must be adjusted using the covariance matrix. When asset correlations increase, total portfolio variance expands even if individual asset volatilities remain constant, requiring further reductions in nominal position weights.",
+      "Traders must continuously evaluate rolling correlation matrices alongside individual volatility scalers to ensure aggregate portfolio variance does not breach total risk caps during market stress."
+     ]
+    },
+    {
+     "h": "Worked Example: Multi-Asset Position Sizing Using Today's Market Data",
+     "t": [
+      "To scale an equity position relative to market risk, a trader compares a hypothetical target equity volatility of 15% against the implied market volatility measured by the VIX at 17.35%. Dividing the target risk level by the current index volatility yields a scaling factor of 0.8646.",
+      "Applying this volatility scaling factor to a hypothetical portfolio capital of $100,000 with a baseline equity allocation weight of 50% determines the adjusted dollar exposure.",
+      "In the commodity segment, WTI crude oil closed at $84.34 per barrel after a 1-week price gain of 10.86%. Multiplying the current price of $84.34 by the 1-week percentage change of 10.86% reflects a weekly absolute magnitude shift of $9.16 per barrel.",
+      "When commodity volatility expands while equity volatility compresses, the risk-sizing algorithm automatically rebalances capital away from high-volatility energy contracts and toward low-volatility equity positions to maintain target portfolio variance."
+     ]
+    },
+    {
+     "h": "Risk Execution, Microstructure Frictions, and Calibration Mistakes to Avoid",
+     "t": [
+      "Implementing dynamic volatility targeting requires careful management of market microstructure frictions. Research analyzed the February 5, 2018 Volmageddon event, illustrating the risks associated with hedge and leverage rebalancing when markets are highly concentrated and volatile.",
+      "Frequent position resizing to maintain precise volatility targets generates execution drag from bid-ask spreads, slippage, and transaction fees. Professional trading desks use rebalancing bands rather than executing orders on minor daily volatility fluctuations.",
+      "Automated volatility targeting without trade execution thresholds can cause excessive over-trading and account drawdown during choppy, range-bound market environments."
+     ]
+    }
+   ],
+   "checklist": [
+    "Measure asset volatility using rolling 14-period Average True Range metrics.",
+    "Establish explicit target volatility levels for each asset class and for aggregate portfolio risk.",
+    "Calculate daily position scaling factors by dividing target volatility by estimated asset volatility.",
+    "Apply cross-asset correlation matrix adjustments to prevent aggregate portfolio risk overshooting.",
+    "Implement minimum rebalancing thresholds to control transaction costs and execution friction."
+   ],
+   "mistakes": [
+    "Ignoring cross-asset correlation spikes during stress periods, which causes unexpected portfolio risk concentration.",
+    "Rebalancing position sizes continuously without minimum trade thresholds, leading to heavy performance drag from transaction fees.",
+    "Empirical evidence shows volatility targeting reduces the likelihood of extreme returns, making left-tail events less severe."
+   ],
+   "terms": [
+    [
+     "Volatility Targeting",
+     "A position sizing methodology that dynamically adjusts nominal asset exposures inversely to market volatility to maintain a constant target risk level."
+    ],
+    [
+     "Average True Range",
+     "A technical indicator developed by J. Welles Wilder, Jr. that measures price volatility using an N-period smoothed moving average of true ranges."
+    ],
+    [
+     "Volmageddon",
+     "The financial market event on February 5, 2018, where rapid short volatility rebalancing caused severe market instability."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "مدل‌های Position Sizing مبتنی بر Volatility Targeting در پرتفوی چنددارایی",
+   "dek": "بیاموزید که چگونه چارچوب‌های پویای سایزبندی موقعیت بر اساس هدف‌گذاری نوسان‌پذیری را برای ایجاد تعادل در ریسک سبد سرمایه‌گذاری میان بازارهای سهام، کالا و اوراق با درآمد ثابت در طول تغییرات رژیم بازار طراحی کنید.",
+   "sections": [
+    {
+     "h": "پیش‌زمینه کلان: واگرایی نوسان‌پذیری بین‌دارایی در پایان سال 2026",
+     "t": [
+      "محیط معاملاتی کلان کنونی با واگرایی شدید نوسان‌پذیری بین‌دارایی تعریف می‌شود. نوسان‌پذیری بازار سهام افت شدیدی را تجربه کرد به‌طوری که شاخص نوسان‌پذیری (VIX) طی یک هفته 31.69% کاهش یافت و در 22 دسامبر 2026 به 17.35 رسید، در حالی که شاخص S&P 500 در بسته شدن روزانه 21 دسامبر 2026 در سطح 7349.16 قرار داشت.",
+      "در مقابل، بازارهای انرژی گسترش سریع نوسان‌پذیری را تجربه کردند، به‌طوری که نفت خام WTI طی یک هفته 10.86% افزایش یافت و در 22 دسامبر 2026 در قیمت $84.34 به ازای هر بشکه بسته شد. هم‌زمان، بازدهی اوراق با درآمد ثابت بالا باقی ماند و بازدهی اوراق 10 ساله خزانه داری آمریکا به 5.011% رسید، در حالی که اعتماد مصرف‌کننده در آمریکا از 102.4 در ماه نوامبر به 92.2 در دسامبر کاهش یافت و سهام شرکت‌های تراشه‌سازی پس از تصویب قوانین صادراتی 4.6% افت کرد.",
+      "تحت این شرایط عدم همبستگی بازار، وزن‌دهی‌های ایستا به دارایی‌ها نابرابری‌های ساختاری شدیدی در ریسک ایجاد می‌کنند. وزن‌دهی سرمایه به صورت ثابت به‌طور ناخواسته مواجهه با ریسک را در کالاهای پرنوسان متمرکز می‌کند و سرمایه کمتری را به دارایی‌های باثبات‌تر سهام اختصاص می‌دهد."
+     ]
+    },
+    {
+     "h": "مبانی نظری: هدف‌گذاری نوسان‌پذیری در برابر تخصیص سرمایه ثابت",
+     "t": [
+      "تخصیص سرمایه ثابت بدون توجه به تغییرات نوسان‌پذیری بازار، وزن‌های درصدی ایستایی را به دارایی‌های سبد سرمایه‌گذاری اختصاص می‌دهد. در مقابل، هدف‌گذاری نوسان‌پذیری به‌طور پیوسته حجم موقعیت‌ها را معکوس با نوسان‌پذیری دارایی تغییر می‌دهد تا سطح هدف مشخصی از ریسک سالانه حفظ شود.",
+      "برای سنجش نوسان‌پذیری دارایی، تحلیل تکنیکال اغلب از میانگین واقعی دامنه (ATR) ابداعی J. Welles Wilder, Jr. استفاده می‌کند که یک میانگین متحرک هموارشده 14 دوره‌ای را روی مقادیر دامنه واقعی اعمال می‌کند. میانگین‌های متحرک، داده‌های سری زمانی را با محاسبه میانگین‌های غلتان در پنجره‌های زمانی مشخص پردازش می‌کنند.",
+      "در استراتژی هدف‌گذاری نوسان‌پذیری، مواجهه اسمی یک دارایی هنگام کاهش نوسان‌پذیری محقق‌شده بازار افزایش می‌یابد و با افزایش نوسان‌پذیری محقق‌شده کاهش می‌یابد. این مقیاس‌پذیری سیستماتیک، سهم واریانس کل هر طبقه دارایی را در یک سبد چنددارایی تثبیت می‌کند."
+     ]
+    },
+    {
+     "h": "شواهد تجربی: عملکرد سبد سرمایه‌گذاری بر اساس مقیاس‌بندی ریسک در رژیم‌های مختلف بازار",
+     "t": [
+      "ادبیات تجربی مزایای ساختاری مدیریت سبد سرمایه‌گذاری با هدف‌گذاری نوسان‌پذیری را مستند می‌کند. مطالعات نشان می‌دهند که استراتژی‌های سهام و اعتباری مدیریت‌شده با نوسان‌پذیری، به دلیل اثر اهرمی، نسبت‌های شارپ بالاتری ارائه می‌دهند؛ در حالی که در اوراق قرضه، ارزها و کالاها، هدف‌گذاری نوسان‌پذیری با کاهش مواجهه سرمایه‌ای در رژیم‌های پرنوسان، ریسک‌های دم‌چپ شدید را کاهش می‌دهد.",
+      "پژوهش‌ها، هدف‌گذاری پویای نوسان‌پذیری را در 17 بازار شاخص سهام، اوراق قرضه دولتی و آتی کالا در یک دوره 20 ساله ارزیابی کردند. با استفاده از تکنیک‌های یادگیری ماشین و مقادیر Shapley، نویسندگان نشان دادند که برابری ریسک سلسله‌مراتبی به‌طور مؤثری با اهداف نوسان‌پذیری تطبیق یافته و در مقایسه با سهم ریسک برابر، به نسبت‌های کالمار بالاتری دست یافته است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: فرمول‌بندی ضریب‌های نوسان‌پذیری تعدیل‌شده با کوواریانس",
+     "t": [
+      "فرمول پایه برای مقیاس‌بندی نوسان‌پذیری تک‌دارایی، ضریب مواجهه را از تقسیم نوسان‌پذیری سالانه هدف بر نوسان‌پذیری سالانه برآوردشده دارایی محاسبه می‌کند.",
+      "برای سبدهای چنددارایی، ضریب‌های نوسان‌پذیری تک‌دارایی باید با استفاده از ماتریس کوواریانس تعدیل شوند. وقتی همبستگی دارایی‌ها افزایش می‌یابد، واریانس کل سبد حتی اگر نوسان‌پذیری دارایی‌های فردی ثابت بماند گسترش می‌یابد، که این امر نیازمند کاهش بیشتر وزن‌های اسمی موقعیت است.",
+      "معامله‌گران باید به‌طور مداوم ماتریس‌های همبستگی غلتان را در کنار ضریب‌های نوسان‌پذیری فردی ارزیابی کنند تا اطمینان حاصل کنند که واریانس کل سبد در شرایط فشار بازار از سقف ریسک کل فراتر نمی‌رود."
+     ]
+    },
+    {
+     "h": "نمونه کاربردی: سایزبندی موقعیت چنددارایی با استفاده از داده‌های امروز بازار",
+     "t": [
+      "برای مقیاس‌بندی یک موقعیت سهام نسبت به ریسک بازار، معامله‌گر نوسان‌پذیری سهام هدف فرضی 15% را با نوسان‌پذیری ضمنی بازار که توسط VIX در سطح 17.35% اندازه‌گیری شده مقایسه می‌کند. تقسیم سطح ریسک هدف بر نوسان‌پذیری فعلی شاخص، ضریب مقیاس 0.8646 را به دست می‌دهد.",
+      "اعمال این ضریب مقیاس نوسان‌پذیری روی سرمایه سبد فرضی $100,000 با وزن اولیه تخصیص سهام 50%، میزان مواجهه دلاری تعدیل‌شده را تعیین می‌کند.",
+      "در بخش کالا، نفت خام WTI پس از افزایش قیمت 10.86% در 1 هفته، در قیمت $84.34 به ازای هر بشکه بسته شد. ضرب قیمت فعلی $84.34 در تغییر درصدی 1 هفته‌ای 10.86%، نشان‌دهنده جابه‌جایی قدر مطلق هفتگی به میزان $9.16 به ازای هر بشکه است.",
+      "هنگامی که نوسان‌پذیری کالا گسترش می‌یابد در حالی که نوسان‌پذیری سهام کاهش می‌یابد، الگوریتم سایزبندی ریسک به‌طور خودکار سرمایه را از قراردادهای انرژی با نوسان‌پذیری بالا بازتوزیع کرده و به سمت موقعیت‌های سهام با نوسان‌پذیری پایین هدایت می‌کند تا واریانس هدف سبد حفظ شود."
+     ]
+    },
+    {
+     "h": "اجرای ریسک، اصطکاک‌های ریزساختار، و اشتباهات کالیبراسیون که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "پیاده‌سازی هدف‌گذاری پویای نوسان‌پذیری نیازمند مدیریت دقیق اصطکاک‌های ریزساختار بازار است. تحقیقات انجام‌شده روی رویداد Volmageddon در 5 فوریه 2018، ریسک‌های مربوط به تجدید ارزیابی پوشش ریسک (Hedge) و اهرم را در زمانی که بازارها بسیار متمرکز و پرنوسان هستند، نشان می‌دهد.",
+      "تغییر حجم مکرر موقعیت‌ها برای حفظ اهداف دقیق نوسان‌پذیری، باعث ایجاد افت عملکرد ناشی از فاصله قیمت پیشنهادی خرید و فروش (Bid-Ask Spreads)، لغزش قیمت (Slippage) و کارمزدهای معاملاتی می‌شود. میزهای معاملاتی حرفه‌ای به جای اجرای سفارش‌ها روی نوسانات جزئی روزانه، از باندهای بازتوازن (Rebalancing Bands) استفاده می‌کنند.",
+      "هدف‌گذاری خودکار نوسان‌پذیری بدون حد آستانه برای اجرای معاملات می‌تواند باعث معامله‌گری بیش از حد (Over-trading) و افت شدید حساب (Drawdown) در محیط‌های نوسانی و رنج بازار شود."
+     ]
+    }
+   ],
+   "checklist": [
+    "اندازه‌گیری نوسان‌پذیری دارایی با استفاده از معیارهای میانگین واقعی دامنه 14 دوره‌ای غلتان.",
+    "تعیین سطوح مشخص نوسان‌پذیری هدف برای هر طبقه دارایی و برای ریسک کل سبد سرمایه‌گذاری.",
+    "محاسبه روزانه ضریب‌های مقیاس‌بندی موقعیت با تقسیم نوسان‌پذیری هدف بر نوسان‌پذیری برآوردشده دارایی.",
+    "اعمال تعدیلات ماتریس همبستگی بین‌دارایی برای جلوگیری از فراتر رفتن ریسک کل سبد سرمایه‌گذاری.",
+    "پیاده‌سازی حداقل آستانه‌های بازتوازن برای کنترل هزینه‌های معاملاتی و اصطکاک‌های اجرا."
+   ],
+   "mistakes": [
+    "نادیده گرفتن جهش‌های همبستگی بین‌دارایی در دوره‌های بحران، که باعث تمرکز غیرمنتظره ریسک در سبد سرمایه‌گذاری می‌شود.",
+    "بازتوازن مداوم حجم موقعیت‌ها بدون حداقل آستانه معاملاتی، که منجر به کاهش شدید عملکرد ناشی از کارمزدهای معاملاتی می‌شود.",
+    "شواهد تجربی نشان می‌دهد که هدف‌گذاری نوسان‌پذیری احتمال بازده‌های شدید را کاهش می‌دهد و رویدادهای دم‌چپ را خفیف‌تر می‌کند."
+   ],
+   "terms": [
+    [
+     "Volatility Targeting",
+     "یک متدولوژی سایزبندی موقعیت معاملاتی که مواجهه‌های اسمی دارایی را به‌طور پویا و معکوس با نوسان‌پذیری بازار تعدیل می‌کند تا سطح ریسک هدف ثابتی حفظ شود."
+    ],
+    [
+     "Average True Range",
+     "یک اندیکاتور تکنیکال توسعه‌یافته توسط J. Welles Wilder, Jr. که نوسان‌پذیری قیمت را با استفاده از میانگین متحرک هموارشده N-دوره‌ای از دامنه‌های واقعی اندازه‌گیری می‌کند."
+    ],
+    [
+     "Volmageddon",
+     "رویداد بازار مالی در 5 فوریه 2018 که در آن تجدید ارزیابی سریع نوسان‌پذیری شورت (Short Volatility) باعث بی‌ثباتی شدید بازار شد."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئامانجگرتنی گۆڕانکاریی چەندین سەرمایە و مۆدێلەکانی قەبارەبەندیکردنی پۆزیشن بە شێوەیەکی داینامیکی",
+   "dek": "فێربە چۆن چوارچێوەی قەبارەبەندیکردنی پۆزیشن بە ئامانجگرتنی گۆڕانکاریی داینامیکی دروست دەکەیت بۆ دروستکردنی هاوسەنگی لە ڕیسکی پۆرتفۆلیۆ لەنێوان بازاڕەکانی پشک، کاڵا، و دااهاتی جێگیردا لەکاتی گۆڕانی ڕژێمی بازاڕدا.",
+   "sections": [
+    {
+     "h": "پاشخانی ماکرۆ: لێکدوورکەوتنەوەی گۆڕانکاریی نێوان سەرمایەکان لە کۆتایی ساڵی 2026",
+     "t": [
+      "ژینگەی بازرگانیی ماکرۆی ئێستا بە لێکدوورکەوتنەوەیەکی توندی گۆڕانکاریی نێوان سەرمایەکان پێناسە دەکرێت. گۆڕانکاریی بازاڕی پشک تووشی پەستانێکی توند بووەوە لەکاتێکدا پێنوێنی گۆڕانکاری (VIX) بە ڕێژەی 31.69% لە ماوەی هەفتەیەکدا دابەزی و لە 22ی کانونی یەکەمی 2026 گەیشتە 17.35، لەکاتێکدا پێنوێنی S&P 500 لە داخرانی ڕۆژانەی 21ی کانونی یەکەمی 2026 لەسەر 7349.16 وەستابوو.",
+      "بە پێچەوانەوە، بازاڕەکانی ووزە تووشی فراوانبوونی خێرای گۆڕانکاری بوونەوە، بەجۆرێک نەوتی خاوی WTI بە ڕێژەی 10.86% لە ماوەی هەفتەیەکدا بەرزبووەوە و لە 22ی کانونی یەکەمی 2026 لەسەر $84.34 بۆ هەر بەرمیلێک داخرایەوە. لە هەمان کاتدا، دااهاتی دااهاتی جێگیر بە بەرزی ماندەوە بەجۆرێک دااهاتی سنەدی 10 ساڵەی گەنجینەی ئەمریکا گەیشتە 5.011%، لەکاتێکدا متمانەی بەکاربەری ئەمریکا لە مانگی کانونی یەکەمدا بۆ 92.2 دابەزی لە بەراورد بە 102.4 لە مانگی تشرینی دووەمدا، و پشکەکانی چیپ 4.6% دابەزین دوای تێپەڕاندنی یاسای هەناردەکردن.",
+      "لەژێر ئەم مەرجانەی لێکجودابوونەوەی بازاڕدا، دابەشکردنی جێگیری سەرمایە هاوسەنگییەکی پێکهاتەیی توند لە ڕیسکدا دروست دەکات. کێشکردنی سەرمایەی جێگیر بەبێ مەبەست تەرکیزی ڕیسک لە کاڵا گۆڕاوەکاندا زیاد دەکات لەکاتێکدا سەرمایەیەکی کەمتر بۆ سەرمایە سەقامگیرەکانی پشک تەرخان دەکات."
+     ]
+    },
+    {
+     "h": "بنەما تیۆرییەکان: ئامانجگرتنی گۆڕانکاری بەرامبەر دابەشکردنی سەرمایەی جێگیر",
+     "t": [
+      "دابەشکردنی سەرمایەی جێگیر ڕێژەی سەدیی جێگیر بۆ سەرمایەکانی پۆرتفۆلیۆ دیاری دەکات بەبێ گوێدانە گۆڕانی گۆڕانکاریی بازاڕ. بە پێچەوانەوە، ئامانجگرتنی گۆڕانکاری بەردەوام قەبارەی پۆزیشنەکان بە شێوەیەکی پێچەوانە لەگەڵ گۆڕانکاریی سەرمایەکەدا دەگۆڕێتەوە بۆ پاراستنی ئاستێکی پێشوەختە دیاریکراوی ڕیسکی ساڵانە.",
+      "بۆ پێوانی گۆڕانکاریی سەرمایە، شیکاریی تەکنیکی زۆرجار ڕێژەی مەودای ڕاستەقینەی ناوەند (ATR) بەکارهێنراو لەلایەن J. Welles Wilder, Jr. بەکاردێنێت، کە ناوەندی جووڵاوی لووسکراوی 14-خولی بۆ بەvaluesی مەودای ڕاستەقینە جێبەجێ دەکات. ناوەندە جووڵاوەکان بەراوردکاریی زنجیرەی داتا دەکەن بە هەژمارکردنی ناوەندە جووڵاوەکان لەسەر پەنجەرەی چاودێری دیاریکراو.",
+      "لە ستراتیژیی ئامانجگرتنی گۆڕانکاریدا، بەریەکەوتنی نۆمیناڵی سەرمایەیەک زیاتر دەکرێت کاتێک گۆڕانکاریی بەدیهاتووی بازاڕ کەم دەکاتەوە و کەم دەکرێتەوە کاتێک گۆڕانکاریی بەدیهاتوو زیاد دەکات. ئەم پێوەر بەستنە سیستماتیکە بەشداریی گۆڕانی گشتیی هەر پۆلێکی سەرمایە لەناو پۆرتفۆلیۆیەکی چەندین سەرمایەییدا سەقامگیر دەکات."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئیمپیریکی: ئەنجامدانی پۆرتفۆلیۆ لەسەر بنەمای ڕیسک لە ڕژێمە جیاوازەکانی بازاڕدا",
+     "t": [
+      "ئەدەبیاتی ئیمپیریکی دەستکەوتی پێکهاتەیی لە بەڕێوەبردنی پۆرتفۆلیۆی ئامانجگرتووی گۆڕانکاری تۆمار دەکات. لێکۆڵینەوەکان نیشان دەدەن کە ستراتیژییەکانی پشک و کرێدیت کە بە گۆڕانکاری بەڕێوە دەبرێن رێژەی Sharpeی بەرزتر پێشکەش دەکەن بەهۆی کاریگەریی لیڤریجەوە، لەکاتێکدا لەنێوان سندات، دراوەکان، و کاڵاکاندا، ئامانجگرتنی گۆڕانکاری ڕیسکی کواڵەتی چەپی توند کەم دەکاتەوە بە دابەزاندنی بەریەکەوتنی سەرمایە لە ڕژێمە گۆڕاوەکاندا.",
+      "توێژینەوەکان هەڵسەنگاندنیان بۆ ئامانجگرتنی داینامیکی گۆڕانکاری لە 17 بازاڕی پێنوێنی پشک، سنداتی حکومی، و گرێبەستەکانی داهاتووی کاڵادا لە ماوەی 20 ساڵدا کردووە. بە بەکارهێنانی تەکنیکەکانی فێربوونی ماشێن و بەهاکانی Shapley، توێژەران نیشانیاندا کە یەکسانیی ڕیسکی زنجیرەیی بە شێوەیەکی کاریگەر لەگەڵ ئامانجەکانی گۆڕانکارییدا گونجا و ڕێژەی Calmarی بەرزتری بەدەستهێنا بە بەراورد لەگەڵ بەشداریی ڕیسکی یەکسان."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: داڕشتنی پێوەرەکانی گۆڕانکاریی ڕاستکراوە لەگەڵ کۆڤاریانس",
+     "t": [
+      "هاوکێشەی بنەڕەتی بۆ پێوەری گۆڕانکاریی یەک سەرمایە لەڕێگەی دابەشکردنی گۆڕانکاریی ساڵانەی ئامانج بەسەر گۆڕانکاریی ساڵانەی خەمڵێنراوی سەرمایەکەدا زۆرکەرێکی بەریەکەوتن دەدۆزێتەوە.",
+      "بۆ پۆرتفۆلیۆکانی چەندین سەرمایەیی، پێوەرەکانی گۆڕانکاریی یەک سەرمایە دەبێت بە بەکارهێنانی ماتریسی کۆڤاریانس ڕاست بکرێنەوە. کاتێک هاوپەیوەندیی سەرمایەکان زیاد دەکات، گۆڕانی گشتیی پۆرتفۆلیۆ فراوان دەبێت تەنانەت ئەگەر گۆڕانکاریی سەرمایە تاکەکەسییەکان جێگیریش بمێننەوە، کە پێویستی بە کەمکردنەوەی زیاتری کێشەکانی پۆزیشنی نۆمیناڵ هەیە.",
+      "بازرگانان دەبێت بەردەوام ماتریسەکانی هاوپەیوەندیی جووڵاو لەگەڵ پێوەرەکانی گۆڕانکاریی تاکەکەسی هەڵسەنگێنن بۆ دڵنیابوونەوە لەوەی گۆڕانی تێکڕای پۆرتفۆلیۆ لەکاتی فشاری بازاڕدا لە سنووری گشتیی ڕیسک دەرنەچێت."
+     ]
+    },
+    {
+     "h": "نموونەی کرداری: قەبارەبەندیکردنی پۆزیشنی چەندین سەرمایە بە بەکارهێنانی داتای بازاڕی ئەمڕۆ",
+     "t": [
+      "بۆ دیاریکردنی قەبارەی پۆزیشنی پشک بەپێی ڕیسکی بازاڕ، بازرگانێک گۆڕانکاریی گریمانەیی ئامانجی پشک کە 15%یە بەراورد دەکات لەگەڵ گۆڕانکاریی شاراوەی بازاڕ کە بە VIX بە 17.35% پێوراوە. دابەشکردنی ئاستی ڕیسکی ئامانج بەسەر گۆڕانکاریی پێنوێنی ئێستادا فاکتەری پێوەری 0.8646 بەدەستەوە دەدات.",
+      "جێبەجێکردنی ئەم فاکتەرەی پێوەری گۆڕانکاری لەسەر سەرمایەیەکی گریمانەیی پۆرتفۆلیۆ کە $100,000یە لەگەڵ کێشی دابەشکردنی بنەڕەتی پشک کە 50%یە، بەریەکەوتنی دۆلاری ڕاستکراوە دیاری دەکات.",
+      "لە بەشی کاڵادا، نەوتی خاوی WTI لەسەر $84.34 بۆ هەر بەرمیلێک داخرایەوە دوای قازانجی بەهای 10.86% لە 1 هەفتەدا. لێقدانی نرخی ئێستای $84.34 بە ڕێژەی سەدیی گۆڕانی 1 هەفتەیی کە 10.86%یە، گۆڕانکاریی بڕی ته‌واوی هەفتانەی $9.16 بۆ هەر بەرمیلێک نیشان دەدات.",
+      "کاتێک گۆڕانکاریی کاڵا فراوان دەبێت لەکاتێکدا گۆڕانکاریی پشک پەستێوراو دەبێت، ئەلگۆریتمی قەبارەبەندیکردنی ڕیسک بە شێوەیەکی ئۆتۆماتیکی سەرمایە لە گرێبەستەکانی ووزەی گۆڕانی بەرزەوە دەگوێزێتەوە بۆ پۆزیشنەکانی پشکی گۆڕانی نزم بۆ پاراستنی گۆڕانی ئامانجی پۆرتفۆلیۆ."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی ڕیسک، کێشەکانی میکڕۆستراکچەر، و هەڵەکانی کالیبرەیشن کە دەبێت لێیان بەدوور بایت",
+     "t": [
+      "جێبەجێکردنی ئامانجگرتنی داینامیکی گۆڕانکاری پێویستی بە بەڕێوەبردنی وردی کێشەکانی میکڕۆستراکچەری بازاڕ هەیە. توێژینەوەکان شیکاریی ڕووداوی Volmageddonی 5ی شوباتی 2018یان کردووە، کە مەترسییەکانی پەیوەست بە ڕێکخستنەوەی هێج و لیڤریج نیشان دەدات کاتێک بازاڕەکان زۆر تەرکیزکراو و گۆڕاون.",
+      "گۆڕینی بەردەوامی قەبارەی پۆزیشن بۆ پاراستنی ئامانجە دقیقەکانی گۆڕانکاری داخورانی جێبەجێکردن لە مەودای bid-ask، خلیسکانی نرخ (slippage)، و تێچووی مامەڵەکان دروست دەکات. مێزەکانی بازرگانی پیشەیی ناوچەی ڕێکخستنەوە (rebalancing bands) بەکاردێنن لەباتی جێبەجێکردنی فەرمانەکان لەسەر گۆڕانکارییە بچووکەکانی ڕۆژانە.",
+      "ئامانجگرتنی ئۆتۆماتیکی گۆڕانکاری بەبێ بوونی ئاستی دیاریکراوی جێبەجێکردنی مامەڵە دەکرێت ببێتە هۆی بازرگانیکردنی زۆر و دابەزینی بەهای هەژمار لە ژینگەی بازاڕی شلەژاو و سنوورداردا."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانکاریی سەرمایە بپێوە بە بەکارهێنانی پێوەرەکانی مەودای ڕاستەقینەی ناوەندی (ATR) 14-خولی جووڵاو.",
+    "ئاستی گۆڕانکاریی ئامانجی ئاشکرا بۆ هەر پۆلێکی سەرمایە و بۆ ڕیسکی گشتیی پۆرتفۆلیۆ دیاری بکە.",
+    "فاکتەرەکانی پێوەری پۆزیشنی ڕۆژانە هەژمار بکە بە دابەشکردنی گۆڕانکاریی ئامانج بەسەر گۆڕانکاریی خەمڵێنراوی سەرمایەدا.",
+    "ڕاستکردنەوەکانی ماتریسی هاوپەیوەندیی نێوان سەرمایەکان جێبەجێ بکە بۆ ڕێگریکردن لە تێپەڕاندنی ڕیسکی گشتیی پۆرتفۆلیۆ.",
+    "کەمترین ئاستی ڕێکخستنەوە بەکاربهێنە بۆ کۆنتڕۆڵکردنی تێچووی مامەڵەکان و ڕێکخستنی جێبەجێکردن."
+   ],
+   "mistakes": [
+    "پشتگوێخستنی بەرزبوونەوەی ناگهانی هاوپەیوەندیی نێوان سەرمایەکان لە ماوەی فشاردا، کە دەبێتە هۆی تەرکیزبوونی چاوەڕواننەکراوی ڕیسکی پۆرتفۆلیۆ.",
+    "ڕێکخستنەوەی بەردەوامی قەبارەی پۆزیشنەکان بەبێ هەبوونی کەمترین ئاستی مامەڵە، کە دەبێتە هۆی داخورانی بەرچاوی ئەنجامەکان بەهۆی تێچووی مامەڵەکانەوە.",
+    "بەڵگە ئیمپیریکییەکان نیشان دەدەن کە ئامانجگرتنی گۆڕانکاری ئەگەری دااهاتی زۆر کەم دەکاتەوە، کە ڕووداوەکانی کواڵەتی چەپ کەمتر توند دەکات."
+   ],
+   "terms": [
+    [
+     "Volatility Targeting",
+     "میثۆدۆلۆژیایەکی قەبارەبەندیکردنی پۆزیشنە کە بە شێوەیەکی داینامیکی بەریەکەوتنی نۆمیناڵی سەرمایەکان بە پێچەوانەی گۆڕانکاریی بازاڕ ڕێکدەخات بۆ پاراستنی ئاستێکی جێگیری ڕیسکی ئامانج."
+    ],
+    [
+     "Average True Range",
+     "پێوەرێکی تەکنیکییە کە لەلایەن J. Welles Wilder, Jr. گەشەی پێدراوە کە گۆڕانکاریی نرخ دەپێوێت بە بەکارهێنانی ناوەندی جووڵاوی لووسکراوی N-خولی بۆ مەودا ڕاستەقینەکان."
+    ],
+    [
+     "Volmageddon",
+     "ڕووداوێکی بازاڕی دارایی لە 5ی شوباتی 2018، کە تێیدا ڕێکخستنەوەی خێرای short volatility بووە هۆی ناپێگیری توندی بازاڕ."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T06:23:33+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.35 on 2026-12-22; change over 1 day: 2.06%; change over 1 week: -31.69%; change over 1 month: -34.82%; change over 1 year: 28.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T06:23:33+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "WTI crude oil — WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "WTI crude oil (USD/bbl), source WTI crude oil · Yahoo Finance: daily close 84.34 on 2026-12-22; change over 1 day: 2.93%; change over 1 week: 10.86%; change over 1 month: 0.43%; change over 1 year: 48.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T06:23:33+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+   "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-22T08:42: 10-year yield remains above 5% as investors look ahead to a key inflation gauge. The article's own text: U.S. Treasury yields were little changed on Tuesday as investors looked ahead to a key inflation gauge amid a holiday-shortened trading week. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu The 10-year Treasury note yield rose less than 1 basis point to 5.011%. The 30-year Treasury bond yield was up less than 1 basis point at 5.409%. The 2-year Treasury note yield was down less than 1 basis point to 4.848%. One basis point is equal to 0.01%, and yields and prices move in opposite directions. Wednesday will bring November's personal consumption expenditures index, the Federal Reserve's preferred inflation gauge, which investors will watch closely for clues on the central bank's future monetary policy. Economists polled by Dow Jones are expecting headline PCE to show a flat month-over-month reading but a year-over-year gain of 3.7%. The Fed is widely expected to hike rates with traders pricing in an 85% chance of a quarter-percentage-point hike in January, bringing the Fed funds target range to 4.25% to 4.5%, according to the CME FedWatch Tool . Investors assessed the latest consumer confidence reading on Tuesday, which showed a weakening to 92.2 in December from 102.4 in November, according to The…",
+   "checked": {
+    "at": "2026-12-23T06:23:53+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Chip Stocks Slide 4.6% the Day After House Passes Export Bill",
+   "url": "https://thedefiant.io/frontier/markets/chip-stocks-slide-4-6-the-day-after-house-passes-export-bill",
+   "publisher": "The Defiant",
+   "date": "2026-12-23",
+   "excerpt": "Headline published by The Defiant on 2026-12-23T01:37: Chip Stocks Slide 4.6% the Day After House Passes Export Bill",
+   "checked": {
+    "at": "2026-12-23T06:23:53+00:00",
+    "status": 403
+   },
+   "n": 5
+  },
+  {
+   "kind": "ref",
+   "title": "Average true range",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Average_true_range",
+   "date": "2026-06-15",
+   "excerpt": "Average true range (ATR) is a technical analysis volatility indicator originally developed by J. Welles Wilder, Jr. for commodities. The indicator does not provide an indication of price trend, simply the degree of price volatility. The average true range is an N-period smoothed moving average (SMMA) of the true range values. Wilder recommended a 14-period smoothing.",
+   "checked": {
+    "at": "2026-12-23T06:23:54+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Moving average",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Moving_average",
+   "date": "2026-11-25",
+   "excerpt": "In statistics, a moving average is a calculation to analyze data points by creating a series of averages of different selections of the full data set. Variations include: simple, cumulative, or weighted forms.",
+   "checked": {
+    "at": "2026-12-23T06:23:54+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "The Impact of Volatility Targeting",
+   "url": "https://doi.org/10.3905/jpm.2018.45.1.014",
+   "publisher": "The Journal of Portfolio Management",
+   "authors": [
+    "Campbell R. Harvey",
+    "Edward Hoyle",
+    "Russell Korgaonkar"
+   ],
+   "date": "2018",
+   "cited_by": 145,
+   "excerpt": "Recent studies show that volatility-managed equity portfolios realize higher Sharpe ratios than portfolios with a constant notional exposure. The authors show that this result only holds for risk assets, such as equity and credit, and they link this finding to the so-called leverage effect for those assets. In contrast, for bonds, currencies, and commodities, the impact of volatility targeting on the Sharpe ratio is negligible. However, the impact of volatility targeting goes beyond the Sharpe ratio: It reduces the likelihood of extreme returns across all asset classes. Particularly relevant for investors, left-tail events tend to be less severe because they typically occur at times of elevated volatility, when a target-volatility portfolio has a relatively small notional exposure. We also consider the popular 60–40 equity–bond balanced portfolio and an equity–bond–credit–commodity risk parity portfolio. Volatility scaling at both the asset and portfolio level improves Sharpe ratios and reduces the likelihood of tail events. TOPICS:Portfolio construction, tail risks, volatility measures",
+   "checked": {
+    "at": "2026-12-23T06:23:54+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Interpretable Machine Learning for Diversified Portfolio Construction",
+   "url": "https://doi.org/10.3905/jfds.2021.1.066",
+   "publisher": "The Journal of Financial Data Science",
+   "authors": [
+    "Markus Jaeger",
+    "Stephan Krügel",
+    "Dimitri Marinelli"
+   ],
+   "date": "2021",
+   "cited_by": 49,
+   "excerpt": "In this article, the authors construct a pipeline to benchmark hierarchical risk parity (HRP) relative to equal risk contribution (ERC) as examples of diversification strategies allocating to liquid multi-asset futures markets with dynamic leverage (volatility target). The authors use interpretable machine learning concepts (explainable AI) to compare the robustness of the strategies and to back out implicit rules for decision-making. The empirical dataset consists of 17 equity index, government bond, and commodity futures markets across 20 years. The two strategies are back tested for the empirical dataset and for about 100,000 bootstrapped datasets. XGBoost is used to regress the Calmar ratio spread between the two strategies against features of the bootstrapped datasets. Compared to ERC, HRP shows higher Calmar ratios and better matches the volatility target. Using Shapley values, the Calmar ratio spread can be attributed especially to univariate drawdown measures of the asset classes. TOPICS:Quantitative methods, statistical methods, big data/machine learning, portfolio construction, performance measurement Key Findings ▪ The authors introduce a procedure to benchmark rule-based investment strategies and to explain the differences in path-dependent risk-adjusted performance measures using interpretable machine learning. ▪ They apply the procedure to the Calmar ratio…",
+   "checked": {
+    "at": "2026-12-23T06:23:54+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Volmageddon and the Failure of Short Volatility Products",
+   "url": "https://doi.org/10.1080/0015198x.2021.1913040",
+   "publisher": "Financial Analysts Journal",
+   "authors": [
+    "Patrick Augustin",
+    "Ing-Haw Cheng",
+    "Ludovic Van den Bergen"
+   ],
+   "date": "2021",
+   "cited_by": 28,
+   "excerpt": "The rapid growth of exchange-traded products (ETPs) has raised concerns about their implications for financial stability. A case in point is the abrupt market crash of short volatility strategies on 5 February 2018. In this article, we describe this “Volmageddon” event and illustrate the risks associated with hedge and leverage rebalancing when markets are highly concentrated and volatile. The Volmageddon episode provides valuable risk management lessons because it illustrates the pitfalls of hedge and leverage rebalancing and is reminiscent of the losses incurred through portfolio insurance schemes.",
+   "checked": {
+    "at": "2026-12-23T06:23:54+00:00",
+    "status": 302
+   },
+   "n": 10
+  }
+ ],
+ "words": 838,
+ "read_min": 4,
+ "check": {
+  "supported": 23,
+  "partial": 7,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 3
+ },
+ "models": {
+  "gemini-3.6-flash": 19,
+  "gemini-3.5-flash": 2
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ],
+     [
+      "2026-12-22",
+      17.35
+     ]
+    ]
+   },
+   {
+    "id": "OIL",
+    "name": "WTI oil",
+    "unit": "USD/bbl",
+    "source": "FRED DCOILWTICO",
+    "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+    "pts": [
+     [
+      "2026-06-24",
+      71.92
+     ],
+     [
+      "2026-06-25",
+      69.23
+     ],
+     [
+      "2026-06-28",
+      70.75
+     ],
+     [
+      "2026-06-29",
+      69.5
+     ],
+     [
+      "2026-06-30",
+      68.58
+     ],
+     [
+      "2026-07-01",
+      68.69
+     ],
+     [
+      "2026-07-05",
+      68.55
+     ],
+     [
+      "2026-07-06",
+      70.44
+     ],
+     [
+      "2026-07-07",
+      73.52
+     ],
+     [
+      "2026-07-08",
+      72.08
+     ],
+     [
+      "2026-07-09",
+      71.41
+     ],
+     [
+      "2026-07-12",
+      78.14
+     ],
+     [
+      "2026-07-13",
+      79.34
+     ],
+     [
+      "2026-07-14",
+      79.6
+     ],
+     [
+      "2026-07-15",
+      78.95
+     ],
+     [
+      "2026-07-16",
+      82.49
+     ],
+     [
+      "2026-07-19",
+      83.23
+     ],
+     [
+      "2026-07-20",
+      84.91
+     ],
+     [
+      "2026-07-21",
+      86.83
+     ],
+     [
+      "2026-07-22",
+      92.19
+     ],
+     [
+      "2026-07-23",
+      89.31
+     ],
+     [
+      "2026-07-26",
+      82.61
+     ],
+     [
+      "2026-07-27",
+      79.26
+     ],
+     [
+      "2026-07-28",
+      84.46
+     ],
+     [
+      "2026-07-29",
+      83.59
+     ],
+     [
+      "2026-07-30",
+      84.67
+     ],
+     [
+      "2026-08-02",
+      80.34
+     ],
+     [
+      "2026-08-03",
+      75.77
+     ],
+     [
+      "2026-08-04",
+      75.22
+     ],
+     [
+      "2026-08-05",
+      77.29
+     ],
+     [
+      "2026-08-06",
+      78.18
+     ],
+     [
+      "2026-08-09",
+      82.13
+     ],
+     [
+      "2026-08-10",
+      83.2
+     ],
+     [
+      "2026-08-11",
+      83.27
+     ],
+     [
+      "2026-08-12",
+      81.25
+     ],
+     [
+      "2026-08-13",
+      82.4
+     ],
+     [
+      "2026-08-16",
+      84.5
+     ],
+     [
+      "2026-08-17",
+      84.94
+     ],
+     [
+      "2026-08-18",
+      85.83
+     ],
+     [
+      "2026-08-19",
+      87.83
+     ],
+     [
+      "2026-08-20",
+      87.06
+     ],
+     [
+      "2026-08-23",
+      85.01
+     ],
+     [
+      "2026-08-24",
+      82.36
+     ],
+     [
+      "2026-08-25",
+      82.23
+     ],
+     [
+      "2026-08-26",
+      83.53
+     ],
+     [
+      "2026-08-27",
+      83.4
+     ],
+     [
+      "2026-08-30",
+      85.76
+     ],
+     [
+      "2026-08-31",
+      90.22
+     ],
+     [
+      "2026-09-01",
+      91.01
+     ],
+     [
+      "2026-09-02",
+      91.3
+     ],
+     [
+      "2026-09-03",
+      91.48
+     ],
+     [
+      "2026-09-07",
+      93.03
+     ],
+     [
+      "2026-09-08",
+      96.05
+     ],
+     [
+      "2026-09-09",
+      102.48
+     ],
+     [
+      "2026-09-10",
+      100.05
+     ],
+     [
+      "2026-09-13",
+      101.39
+     ],
+     [
+      "2026-09-14",
+      105.83
+     ],
+     [
+      "2026-09-15",
+      102.43
+     ],
+     [
+      "2026-09-16",
+      101.91
+     ],
+     [
+      "2026-09-17",
+      100.3
+     ],
+     [
+      "2026-09-20",
+      95.78
+     ],
+     [
+      "2026-09-21",
+      94.59
+     ],
+     [
+      "2026-09-22",
+      92.16
+     ],
+     [
+      "2026-09-23",
+      94.61
+     ],
+     [
+      "2026-09-24",
+      92.41
+     ],
+     [
+      "2026-09-27",
+      92.6
+     ],
+     [
+      "2026-09-28",
+      89.38
+     ],
+     [
+      "2026-09-29",
+      90.42
+     ],
+     [
+      "2026-09-30",
+      92.87
+     ],
+     [
+      "2026-10-01",
+      91.11
+     ],
+     [
+      "2026-10-04",
+      89.43
+     ],
+     [
+      "2026-10-05",
+      89.44
+     ],
+     [
+      "2026-10-06",
+      88.28
+     ],
+     [
+      "2026-10-07",
+      91.49
+     ],
+     [
+      "2026-10-08",
+      91.85
+     ],
+     [
+      "2026-10-11",
+      93.74
+     ],
+     [
+      "2026-10-12",
+      94.14
+     ],
+     [
+      "2026-10-13",
+      95.09
+     ],
+     [
+      "2026-10-14",
+      97.97
+     ],
+     [
+      "2026-10-15",
+      101.41
+     ],
+     [
+      "2026-10-18",
+      103.66
+     ],
+     [
+      "2026-10-19",
+      101.79
+     ],
+     [
+      "2026-10-20",
+      97.15
+     ],
+     [
+      "2026-10-21",
+      99.47
+     ],
+     [
+      "2026-10-22",
+      103.27
+     ],
+     [
+      "2026-10-25",
+      101.76
+     ],
+     [
+      "2026-10-26",
+      99.9
+     ],
+     [
+      "2026-10-27",
+      102.78
+     ],
+     [
+      "2026-10-28",
+      102.0
+     ],
+     [
+      "2026-10-29",
+      104.12
+     ],
+     [
+      "2026-11-02",
+      96.46
+     ],
+     [
+      "2026-11-03",
+      96.09
+     ],
+     [
+      "2026-11-04",
+      88.12
+     ],
+     [
+      "2026-11-05",
+      90.52
+     ],
+     [
+      "2026-11-06",
+      90.83
+     ],
+     [
+      "2026-11-09",
+      86.85
+     ],
+     [
+      "2026-11-10",
+      86.04
+     ],
+     [
+      "2026-11-11",
+      86.53
+     ],
+     [
+      "2026-11-12",
+      88.74
+     ],
+     [
+      "2026-11-13",
+      88.56
+     ],
+     [
+      "2026-11-16",
+      85.72
+     ],
+     [
+      "2026-11-17",
+      86.01
+     ],
+     [
+      "2026-11-18",
+      83.26
+     ],
+     [
+      "2026-11-19",
+      83.21
+     ],
+     [
+      "2026-11-20",
+      83.98
+     ],
+     [
+      "2026-11-23",
+      80.17
+     ],
+     [
+      "2026-11-24",
+      82.05
+     ],
+     [
+      "2026-11-25",
+      83.68
+     ],
+     [
+      "2026-11-27",
+      83.08
+     ],
+     [
+      "2026-11-30",
+      82.4
+     ],
+     [
+      "2026-12-01",
+      86.41
+     ],
+     [
+      "2026-12-02",
+      86.99
+     ],
+     [
+      "2026-12-03",
+      84.36
+     ],
+     [
+      "2026-12-04",
+      83.15
+     ],
+     [
+      "2026-12-07",
+      81.59
+     ],
+     [
+      "2026-12-08",
+      82.29
+     ],
+     [
+      "2026-12-09",
+      82.01
+     ],
+     [
+      "2026-12-10",
+      81.91
+     ],
+     [
+      "2026-12-11",
+      77.2
+     ],
+     [
+      "2026-12-14",
+      77.52
+     ],
+     [
+      "2026-12-15",
+      76.08
+     ],
+     [
+      "2026-12-16",
+      78.34
+     ],
+     [
+      "2026-12-17",
+      81.51
+     ],
+     [
+      "2026-12-18",
+      81.25
+     ],
+     [
+      "2026-12-21",
+      81.94
+     ],
+     [
+      "2026-12-22",
+      84.34
+     ]
+    ]
+   }
+  ]
+ },
+ "queue_n": 334,
+ "queue_by": "omid",
+ "publish_at": "2026-12-24T16:30:00Z"
+}

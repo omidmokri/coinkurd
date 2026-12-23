@@ -1,0 +1,2255 @@
+{
+ "slug": "a0461-volatility-transmission-frameworks-between-tech-equities-and-bit",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T06:34:17+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "NDX",
+  "NVDA"
+ ],
+ "snapshot": [
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 27897.92,
+   "chg_1d": 0.26,
+   "chg_1w": 7.5,
+   "chg_1m": 5.21,
+   "chg_1y": 11.51,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-21",
+   "close": 141.44,
+   "chg_1d": 0.16,
+   "chg_1w": 14.42,
+   "chg_1m": -3.11,
+   "chg_1y": -18.78,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1
+    ],
+    [
+     2,
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   [
+    [],
+    [
+     7
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     13,
+     14,
+     15
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     3,
+     5
+    ],
+    [
+     3
+    ],
+    [
+     5
+    ],
+    [],
+    [
+     5
+    ],
+    []
+   ],
+   [
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "tip",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    7
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "141.44 × 14.42 ÷ 100",
+      "result": "20.395648",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "48033.77 × 6.63 ÷ 100",
+      "result": "3184.638951",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical account size (USD)": 100000.0,
+       "maximum trade risk (%)": 1.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1000 ÷ (48033.77 × 6.63 ÷ 100)",
+      "result": "0.3140",
+      "given": {
+       "risk limit (USD)": 1000.0
+      }
+     }
+    ],
+    []
+   ],
+   [
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Volatility Transmission Frameworks Between Tech Equities and Bitcoin",
+   "dek": "Learn how to measure cross-asset volatility spillover between technology stocks and digital assets using econometric GARCH models and directional connectedness metrics.",
+   "sections": [
+    {
+     "h": "Context Now: Tech Equity Shocks and Crypto Volatility Rebound",
+     "t": [
+      "The United States Congress passed AI chip export restrictions following a scandal involving Nvidia leadership, prompting warnings of countermeasures from the Commerce Ministry of Beijing.",
+      "Following the passage of the export control bill, chip stocks registered a slide of 4.6%, even as Nvidia posted a 1-week change of 14.42% to close at 141.44. Meanwhile, the Nasdaq 100 reached a daily close of 27897.92 with a 1-week gain of 7.5%.",
+      "Bitcoin registered a daily close of 48033.77 after a 1-day change of 6.63%, following a $600 million crypto liquidation wave."
+     ]
+    },
+    {
+     "h": "The Concept: Volatility Transmission and High-Correlation Regimes",
+     "t": [
+      "Volatility spillover refers to the process where return variance and risk uncertainty in one financial market spread to another. In high-correlation regimes, assets that appear fundamentally distinct display synchronized variance expansion because shared liquidity flows bind their short-term price movements.",
+      "Econometric modeling of time series variance relies on conditional heteroskedasticity frameworks. The autoregressive conditional heteroskedasticity framework describes current error variance as a function of past squared innovations, while generalized autoregressive conditional heteroskedasticity extends this structure by incorporating past conditional variances.",
+      "Cross-correlation measures the similarity of two series as a function of the displacement of one relative to the other as a sliding inner product."
+     ]
+    },
+    {
+     "h": "Empirical Research: Diebold-Yilmaz Spillover and Asymmetric GARCH Evidence",
+     "t": [
+      "In a study on spillovers between Bitcoin and conventional asset classes using a smooth transition VAR GARCH-in-mean model, researchers established that the Bitcoin market is not isolated completely and receives more volatility than it transmits.",
+      "Research using the Diebold and Yilmaz framework illustrates how structural market shocks spread through equity networks. A study of APEC equity markets using the Diebold and Yilmaz index model demonstrated that spillovers account for 32.86% of error variance across markets, with the United States acting as the primary contributor at 69.54%, followed by Canada at 52.92% and Mexico at 37.09%. Additionally, a study applying the Diebold and Yilmaz approach measured a net spillover of 4.1% in tourism receipt uncertainty.",
+      "Financial markets also exhibit complex asymmetric volatility spillover mechanisms. A study using EGARCH, DCC-GARCH, and wavelet methods showed that Bitcoin, Ethereum, and Litecoin are highly volatile and mutually dependent. However, a study on asymmetric volatility dynamics in cryptocurrencies revealed that minor currencies can display an inverse asymmetric volatility effect at relatively large scales, where positive shocks have a greater impact on volatility than negative shocks. Furthermore, a study highlighted that unregulated crypto integration creates reciprocal financial stability risks, while a survey emphasized how non-parametric GARCH models avoid imposing arbitrary parametric distributional assumptions."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring Directional Volatility Connectedness",
+     "t": [
+      "To measure directional volatility transmission in daily trading operations, analysts construct variance series using daily log returns or GARCH conditional variance series. By computing variance decompositions from a vector autoregression model, traders derive directional spillover metrics to determine net risk transmitters.",
+      "When cross-asset correlation rises above historical baselines, risk managers evaluate levered exposure across correlated tech equities and crypto assets to avoid double exposure to shared market shocks.",
+      "Monitoring directional volatility connectedness allows risk managers to distinguish systemic market shocks from asset-specific news. When tech equity volatility consistently leads crypto variance, sharp downward shocks in semiconductor equities function as a leading signal to trim risk in high-beta crypto positions."
+     ]
+    },
+    {
+     "h": "Worked Example: Calculating Volatility Transmission Using Today's BTC and NDX Data",
+     "t": [
+      "We demonstrate how to compute daily volatility magnitudes and risk-adjusted position sizes using market data recorded today. Nvidia logged a 1-week gain of 14.42% with a close at 141.44, while Bitcoin recorded a 1-day increase of 6.63% to close at 48033.77.",
+      "First, we calculate Nvidia's 1-week dollar magnitude change. Multiplying the daily close of 141.44 by the 14.42% weekly shift yields a magnitude of 20.395648 USD.",
+      "Next, we compute Bitcoin's 1-day absolute dollar variance from its 48033.77 close and 6.63% daily shift. The single-day move equals 3184.638951 USDT.",
+      "Now consider a trader managing a hypothetical account size of 100000 USD who limits trade risk to 1% of total portfolio capital. The resulting maximum dollar risk allocation is 1000 USD.",
+      "Setting a volatility-scaled stop-loss distance equal to Bitcoin's single-day magnitude of 3184.638951 USDT, the trader computes allowable position size by dividing the 1000 USD risk limit by the daily volatility buffer. This yields a maximum position size of 0.3140 BTC.",
+      "Executing cross-asset strategies during volatility spillovers requires dynamic risk controls. Assuming fixed hedging ratios during market regime shifts can leave portfolios under-hedged when cross-asset correlations surge during systemic liquidations."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid: Cross-Asset Hedging and Regime-Switching Pitfalls",
+     "t": [
+      "Do not rely on static correlation estimates during high-volatility regimes, as directional spillover pathways between technology stocks and crypto assets can shift rapidly during regulatory or liquidity events."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate directional spillover indices to identify whether equity shocks or crypto liquidations lead market variance.",
+    "Scale position sizes inversely to daily conditional variance buffers to maintain fixed portfolio dollar risk.",
+    "Implement regime-switching risk rules to reduce overall leverage when cross-asset spillover measures spike."
+   ],
+   "mistakes": [
+    "Assuming Bitcoin acts as an independent hedge during high-correlation technology equity market drawdowns.",
+    "Failing to adjust position sizing when conditional variance expands rapidly during volatility spillover regimes.",
+    "Ignoring directional spillover asymmetries."
+   ],
+   "terms": [
+    [
+     "GARCH Model",
+     "An econometric time series model that estimates time-varying conditional variance using historical innovations and past conditional variances."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "سرایت نوسان‌پذیری بین سهام فناوری و بیت‌کوین در رژیم‌های همبستگی بالا",
+   "dek": "بیاموزید چگونه سرایت نوسان‌پذیری میان‌دارایی بین سهام فناوری و دارایی‌های دیجیتال را با استفاده از مدل‌های سنجش‌افزارانه (اقتصادسنجی) GARCH و معیارهای پیوستگی جهت‌دار اندازه‌گیری کنید.",
+   "sections": [
+    {
+     "h": "بافتار کنونی: شوک‌های سهام فناوری و بازیابی نوسان‌پذیری کریپتو",
+     "t": [
+      "کنگره ایالات متحده در پی جنجالی مربوط به مدیریت Nvidia، محدودیت‌های صادرات تراشه‌های هوش مصنوعی را تصویب کرد، امر منجر به هشدارهایی درباره اقدامات متقابل از سوی وزارت بازرگانی پکن شد.",
+      "پس از تصویب لایحه کنترل صادرات، سهام تراشه‌سازان افت 4.6% را ثبت کردند، حتی با وجود اینکه Nvidia تغییر 1-هفته‌ای 14.42% را به ثبت رساند تا در 141.44 بسته شود. در همین حال، Nasdaq 100 به قیمت پایانی روزانه 27897.92 با رشد 1-هفته‌ای 7.5% رسید.",
+      "رمزدارایی Bitcoin پس از موج نقدسازی ۶۰۰ میلیون دلاری کریپتو، قیمت پایانی روزانه 48033.77 را پس از تغییر 1-روزه 6.63% ثبت کرد."
+     ]
+    },
+    {
+     "h": "مفهوم: انتقال نوسان‌پذیری و رژیم‌های همبستگی بالا",
+     "t": [
+      "سرایت نوسان‌پذیری (Volatility spillover) به فرآیندی اشاره دارد که در آن واریانس بازدهی و عدم قطعیت ریسک در یک بازار مالی به بازار دیگری گسترش می‌یابد. در رژیم‌های همبستگی بالا، دارایی‌هایی که بنیاداً متفاوت به نظر می‌رسند، انبساط واریانس همزمان نشان می‌دهند زیرا جریان‌های نقدینگی مشترک، حرکات قیمتی کوتاه‌مدت آن‌ها را به هم پیوند می‌دهد.",
+      "مدل‌سازی سنجش‌افزارانه واریانس سری‌های زمانی بر چارچوب‌های ناهمسانی واریانس شرطی استوار است. چارچوب ناهمسانی واریانس شرطی خودهمبسته (ARCH) واریانس خطای فعلی را به عنوان تابعی از نوآوری‌های مجذور گذشته توصیف می‌کند، در حالی که ناهمسانی واریانس شرطی خودهمبسته تعمیم‌یافته (GARCH) این ساختار را با گنجاندن واریانس‌های شرطی گذشته گسترش می‌دهد.",
+      "همبستگی متقابل (Cross-correlation) میزان شباهت دو سری را به عنوان تابعی از جابه‌جایی یکی نسبت به دیگری به صورت یک ضرب داخلی لغزان اندازه‌گیری می‌کند."
+     ]
+    },
+    {
+     "h": "پژوهش تجربی: سرایت Diebold-Yilmaz و شواهد GARCH ناهمقرینه",
+     "t": [
+      "در مطالعه‌ای بر روی سرایت‌ها بین Bitcoin و طبقات دارایی سنتی با استفاده از مدل VAR GARCH-in-mean با انتقال هموار، پژوهشگران دریافتند که بازار Bitcoin کاملاً ایزوله نیست و نوسان‌پذیری بیشتری را نسبت به آنچه انتقال می‌دهد، دریافت می‌کند.",
+      "پژوهش با استفاده از چارچوب Diebold و Yilmaz نشان می‌دهد که چگونه شوک‌های ساختاری بازار در شبکه‌های سهام منتشر می‌شوند. مطالعه‌ای بر روی بازارهای سهام APEC با استفاده از مدل شاخص Diebold و Yilmaz نشان داد که سرایت‌ها 32.86% از واریانس خطا را در سراسر بازارها تشکیل می‌دهند، که ایالات متحده با 69.54% به عنوان مشارکت‌کننده اصلی عمل می‌کند و پس از آن کانادا با 52.92% و مکزیک با 37.09% قرار دارند. علاوه بر این، مطالعه‌ای با به کارگیری رویکرد Diebold و Yilmaz، سرایت خالص 4.1% را در عدم قطعیت درآمدهای گردشگری اندازه‌گیری کرد.",
+      "بازارهای مالی همچنین مکانیسم‌های پیچیده سرایت نوسان‌پذیری ناهمقرینه را نشان می‌دهند. مطالعه‌ای با استفاده از روش‌های EGARCH، DCC-GARCH و موجک نشان داد که Bitcoin، Ethereum و Litecoin بسیار نوسانی و به یکدیگر وابسته هستند. با این حال، مطالعه‌ای در مورد دینامیک نوسان‌پذیری ناهمقرینه در رمزدارایی‌ها نشان داد که ارزهای کوچک‌تر می‌توانند اثر نوسان‌پذیری ناهمقرینه معکوس را در مقیاس‌های نسبتاً بزرگ نشان دهند، جایی که شوک‌های مثبت تأثیر بیشتری بر نوسان‌پذیری نسبت به شوک‌های منفی دارند. علاوه بر این، مطالعه‌ای برجسته کرد که یکپارچگی تنظیم‌نشده کریپتو، ریسک‌های ثبات مالی متقابلی ایجاد می‌کند، در حالی که یک پیمایش بر نحوه اجتناب مدل‌های غیرپارامتری GARCH از اعمال فرضیات توزیع پارامتری دلخواه تأکید کرد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: اندازه‌گیری پیوستگی نوسان‌پذیری جهت‌دار",
+     "t": [
+      "برای اندازه‌گیری انتقال نوسان‌پذیری جهت‌دار در عملیات معاملاتی روزانه، تحلیلگران سری‌های واریانس را با استفاده از بازده‌های لوگاریتمی روزانه یا سری‌های واریانس شرطی GARCH بازسازی می‌کنند. با محاسبه تجزیه واریانس از یک مدل خودرگرسیون برداری (VAR)، معامله‌گران معیارهای سرایت جهت‌دار را برای تعیین منتقل‌کنندگان خالص ریسک به دست می‌آورند.",
+      "هنگامی که همبستگی میان‌دارایی بالاتر از خطوط پایه تاریخی رشد می‌کند، مدیران ریسک مواجهه اهرمی را در سراسر سهام فناوری همبسته و دارایی‌های کریپتو ارزیابی می‌کنند تا از مواجهه دوچندان در برابر شوک‌های مشترک بازار اجتناب کنند.",
+      "پایش پیوستگی نوسان‌پذیری جهت‌دار به مدیران ریسک اجازه می‌دهد تا شوک‌های سیستمی بازار را از اخبار خاصِ دارایی تشخیص دهند. هنگامی که نوسان‌پذیری سهام فناوری به طور مداوم واریانس کریپتو را هدایت می‌کند، شوک‌های نزولی شدید در سهام نیمه‌هادی به عنوان یک سیگنال پیشرو برای کاهش ریسک در موقعیت‌های کریپتویی با بتای بالا عمل می‌کنند."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: محاسبه انتقال نوسان‌پذیری با استفاده از داده‌های امروز BTC و NDX",
+     "t": [
+      "ما نحوه محاسبه قدر نوسان‌پذیری روزانه و حجم موقعیت تعدیل‌شده با ریسک را با استفاده از داده‌های بازار ثبت‌شده امروز نشان می‌دهیم. Nvidia رشد 1-هفته‌ای 14.42% را با قیمت پایانی 141.44 ثبت کرد، در حالی که Bitcoin افزایش 1-روزه 6.63% را برای بسته شدن در 48033.77 ثبت نمود.",
+      "ابتدا، ما تغییر قدر دلاری 1-هفته‌ای Nvidia را محاسبه می‌کنیم. ضرب قیمت پایانی روزانه 141.44 در تغییر هفتگی 14.42%، قدر 20.395648 USD را به دست می‌دهد.",
+      "سپس، واریانس دلاری مطلق 1-روزه Bitcoin را از قیمت پایانی 48033.77 و تغییر روزانه 6.63% آن محاسبه می‌کنیم. حرکت تک‌روزه برابر با 3184.638951 USDT است.",
+      "حالا معامله‌گری را در نظر بگیرید که اندازه حساب فرضی 100000 USD را مدیریت می‌کند و ریسک معامله را به 1% از کل سرمایه سبد محدود می‌سازد. تخصیص ریسک دلاری حداکثری حاصل برابر با 1000 USD است.",
+      "با تنظیم حد ضرر (stop-loss) مقیاس‌شده با نوسان‌پذیری برابر با قدر تک‌روزه Bitcoin یعنی 3184.638951 USDT، معامله‌گر حجم موقعیت مجاز را با تقسیم حد ریسک 1000 USD بر بافر نوسان‌پذیری روزانه محاسبه می‌کند. این امر حداکثر حجم موقعیت 0.3140 BTC را به دست می‌دهد.",
+      "اجرای استراتژی‌های میان‌دارایی در طول سرایت‌های نوسان‌پذیری نیازمند کنترل‌های ریسک پویا است. فرض نسبت‌های پوشش ریسک (hedging) ثابت در طول تغییر رژیم‌های بازار می‌تواند سبدها را در زمان جهش همبستگی‌های میان‌دارایی طی نقدسازی‌های سیستمی، دچار نقص پوشش ریسک کند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها پرهیز کرد: پوشش ریسک میان‌دارایی و دام‌های تغییر رژیم",
+     "t": [
+      "در رژیم‌های نوسان‌پذیری بالا به برآوردهای همبستگی ایستا تکیه نکنید، زیرا مسیرهای سرایت جهت‌دار بین سهام فناوری و دارایی‌های کریپتو می‌توانند در طول رویدادهای تنظیمی یا نقدینگی به سرعت تغییر کنند."
+     ]
+    }
+   ],
+   "checklist": [
+    "شاخص‌های سرایت جهت‌دار را محاسبه کنید تا مشخص شود آیا شوک‌های سهام یا نقدسازی‌های کریپتو واریانس بازار را هدایت می‌کنند.",
+    "اندازه موقعیت‌ها را به صورت معکوس با بافرهای واریانس شرطی روزانه مقیاس‌بندی کنید تا ریسک دلاری ثابت سبد حفظ شود.",
+    "قواعد ریسک تغییر رژیم را پیاده‌سازی کنید تا در زمان جهش معیارهای سرایت میان‌دارایی، اهرم کلی کاهش یابد."
+   ],
+   "mistakes": [
+    "فرض بر اینکه Bitcoin به عنوان یک پوشش ریسک مستقل در طول افت‌های بازار سهام فناوری دارای همبستگی بالا عمل می‌کند.",
+    "عدم تعدیل اندازه موقعیت زمانی که واریانس شرطی در طول رژیم‌های سرایت نوسان‌پذیری به سرعت گسترش می‌یابد.",
+    "نادیده گرفتن ناهمقرینگی‌های سرایت جهت‌دار."
+   ],
+   "terms": [
+    [
+     "GARCH Model",
+     "یک مدل سنجش‌افزارانه سری زمانی که واریانس شرطی متغیر با زمان را با استفاده از نوآوری‌های تاریخی و واریانس‌های شرطی گذشته برآورد می‌کند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "چوارچێوەکانی گواستنەوەی نەسەقامگیری لە نێوان پشکەکانی تەک و بیتکۆین",
+   "dek": "فێر بە چۆن ڕژانی نەسەقامگیریی نێوان سەرمایەکان لە نێوان پشکەکانی تەکنەلۆژیا و سەرمایە دیجیتاڵییەکاندا بپێویت بە بەکارهێنانی مۆدێلە ئابووریناسییە پێوانەیییەکانی GARCH و پێوەرەکانی پەیوەندیی ئاڕاستەیی.",
+   "sections": [
+    {
+     "h": "سیاقی ئێستا: شۆکەکانی پشکی تەک و دووبارە بەرزبوونەوەی نەسەقامگیریی کرپتۆ",
+     "t": [
+      "کۆنگرێسی ایالات متحده یاسای سنووردارکردنی هەناردەکردنی چیپی AIی پەسەند کرد لە دوای ڕووداوێکی ئابڕووچوون کە پەیوەندی بە سەرکردایەتی Nvidiaوە هەبوو، ئەمەش هۆشیاریی بەرپەرچدانەوەی لەلایەن وەزارەتی بازرگانی Beijing لێکەوتەوە.",
+      "لە دوای پەسەندکردنی پڕۆژەیاسای کۆنترۆڵکردنی هەناردەکردن، پشکەکانی چیپ دابەزینی 4.6%یان تۆمار کرد، وەکو ئەوەی Nvidia گۆڕانکاری 1-هەفتەی 14.42%ی تۆمار کرد بۆ داخران لە 141.44. لە هەمان کاتدا، Nasdaq 100 گەیشتە داخرانی ڕۆژانەی 27897.92 بە دەستکەوتی 1-هەفتەی 7.5%.",
+      "بیتکۆین داخرانی ڕۆژانەی 48033.77ی تۆمار کرد لە دوای گۆڕانکاری 1-ڕۆژی 6.63%، لە دوای شەپۆلێکی نەهێشتنی زۆرەملیی (liquidation) 600 ملیۆن دۆلاری لە کرپتۆدا."
+     ]
+    },
+    {
+     "h": "چەمکەکە: گواستنەوەی نەسەقامگیری و ڕژێمەکانی هاوپەیوەندیی بەرز",
+     "t": [
+      "ڕژانی نەسەقامگیری (volatility spillover) ئاماژەیە بۆ ئەو پڕۆسەیەی کە تێیدا ڤاریانسی گەڕانەوە و ناڕوونیی مەترسی لە بازارێکی داراییەوە دەپەڕێتەوە بۆ بازارێکی تر. لە ڕژێمەکانی هاوپەیوەندیی بەرزدا، ئەو سەرمایانەی کە لە بنەڕەتدا جیاواز دیارن، فراوانبوونی هاوکاتی ڤاریانس نیشان دەدەن چونکە ڕەوتی نەقدیی هاوبەش جووڵەی نرخی کورتخایەنیان دەبەستێتەوە.",
+      "مۆدێلسازیی ئابووریناسی پێوانەیی بۆ ڤاریانسی زنجیرەی کاتی پشت بە چوارچێوەکانی ناوهەقانییەتی ناوبەستراو بە مەرج (conditional heteroskedasticity) دەبەستێت. چوارچێوەی Autoregressive Conditional Heteroskedasticity ڤاریانسی هەڵەی ئێستا وەک نەخشەیەک لە دااهێنانە دووجاکراوەکانی ڕابردوو وەسف دەکات، لەکاتێکدا Generalized Autoregressive Conditional Heteroskedasticity ئەم پێکهاتەیە فراوانتر دەکات بە لەخۆگرتنی ڤاریانسە مەرجییەکانی ڕابردوو.",
+      "هاوپەیوەندیی بەراوردکار (cross-correlation) پێوەری لێکچوونی دوو زنجیرەیە وەک نەخشەیەک لە لادانی یەکێکیان بەرامبەر ئەوی تر وەک لێکدانی ناوەکیی خلیسکێنەر."
+     ]
+    },
+    {
+     "h": "تۆژینەوەی ئەزموونی: ڕژانی Diebold-Yilmaz و بەڵگەی EGARCHی نادیمەتری",
+     "t": [
+      "لە توێژینەوەیەکدا لەسەر ڕژانەکانی نێوان بیتکۆین و پۆلە سەرمایە نەریتییەکان بە بەکارهێنانی مۆدێلی smooth transition VAR GARCH-in-mean، توێژەران سەلماندیان کە بازاڕی بیتکۆین بە تەواوی دابڕاو نییە و نەسەقامگیریی زیاتر وەردەگرێت لەوەی کە دەیگوازێتەوە.",
+      "توێژینەوە بە بەکارهێنانی چوارچێوەی Diebold and Yilmaz ڕوونی دەکاتەوە چۆن شۆکە پێکهاتەیییەکانی بازاڕ لە ڕێگەی تۆڕەکانی پشکەوە بڵاو دەبنەوە. توێژینەوەیەک لەسەر بازاڕەکانی پشکی APEC بە بەکارهێنانی مۆدێلی پێوەری Diebold and Yilmaz نیشانی دا کە ڕژانەکان بەرپرسن لە 32.86%ی ڤاریانسی هەڵە لە نێوان بازاڕەکاندا، کە United States وەک بەشداربووی سەرەکی کار دەکات بە 69.54%، لە دوای ئەو Canada بە 52.92% و Mexico بە 37.09%. بەپاڵ ئەوەشدا، توێژینەوەیەک کە مۆدێلی Diebold and Yilmazی بەکارهێناوە، ڕژانی پاکی 4.1%ی پێواوە لە ناڕوونیی داهاتی گەشتوگوزاردا.",
+      "بازاڕە داراییەکان هەروەها میوانداریی میتۆدی ئاڵۆزی ڕژانی نەسەقامگیریی نادیمەتری دەکەن. توێژینەوەیەک بە بەکارهێنانی ڕێگاکانی EGARCH و DCC-GARCH و وەیڤلێت نیشانی دا کە Bitcoin و Ethereum و Litecoin بەرزە-نەسەقامگیرن و پشتیان بە یەکتر بەستووە. بەڵام، توێژینەوەیەک لەسەر دینامیکی نەسەقامگیریی نادیمەتری لە دراوە دیجیتاڵییەکاندا دەریخست کە دراوە بچووکەکان دەتوانن کاریگەریی نەسەقامگیریی نادیمەتریی پێچەوانە لە پێوەرە تا ڕادەیەک گەورەکاندا نیشان بدەن، کە تێیدا شۆکە ئەرێنییەکان کاریگەریی گەورەتریان هەیە لەسەر نەسەقامگیری لە بەراورد بە شۆکە نەرێنییەکان. جگە لەوەش، توێژینەوەیەک تیشکی خستە سەر ئەوەی کە تێکەڵبوونی کرپتۆی ڕێکنەخراو مەترسیی متقابلی سەقامگیریی دارایی دروست دەکات، لەکاتێکدا ڕاپرسییەک ئاماژەی بەوە دا چۆن مۆدێلە نا-پارامەترییەکانی GARCH خۆیان بەدوور دەگرن لە سەپاندنی گریمانە دابەشکارییە پارامەترییە ئارەزوومەندانەکان."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانی پەیوەندیی نەسەقامگیریی ئاڕاستەیی",
+     "t": [
+      "بۆ پێوانی گواستنەوەی نەسەقامگیریی ئاڕاستەیی لە پرۆسەی مامەڵەی ڕۆژانەدا، شیکارکاران زنجیرەی ڤاریانس دروست دەکەن بە بەکارهێنانی گەڕانەوەی لۆگاریتمیی ڕۆژانە یان زنجیرەی ڤاریانسی مەرجیی GARCH. بە هەژمارکردنی شیکردنەوەکانی ڤاریانس لە مۆدێلی vector autoregression، مامەڵەکاران پێوەرەکانی ڕژانی ئاڕاستەیی بەدەست دەهێنن بۆ دیاریکردنی گوازەرەوە پاکەکانی مەترسی.",
+      "کاتێک هاوپەیوەندیی نێوان سەرمایەکان بەرز دەبێتەوە سەرووی هێڵە بنەڕەتییە مێژوویییەکان، بەڕێوەبەرانی مەترسی پۆزشنی بەکارهێنراو (leveraged exposure) هەڵدەسەنگێنن لە نێوان پشکەکانی تەک و سەرمایەکانی کرپتۆی هاوپەیوەندیدا بۆ خۆبدوورگرتن لە بەرکەوتنی دوو بەرامبەر بۆ شۆکە هاوبەشەکانی بازاڕ.",
+      "چاودێریکردنی پەیوەندیی نەسەقامگیریی ئاڕاستەیی ڕێگە بە بەڕێوەبەرانی مەترسی دەدات کە شۆکە سیستەمییەکانی بازاڕ جیا بکەنەوە لە هەواڵە تایبەتەکانی سەرمایەکە. کاتێک نەسەقامگیریی پشکی تەک بەبەردەوامی پێش ڤاریانسی کرپتۆ دەکەوێت، شۆکە بەهێزە بەرەو خوارەوەکان لە پشکەکانی نیوەگەیەنەردا وەک ئاماژەیەکی پێشڕەو کار دەکەن بۆ کەمکردنەوەی مەترسی لە پۆزشنەکانی کرپتۆی beta-بەرزدا."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەکراو: هەژمارکردنی گواستنەوەی نەسەقامگیری بە بەکارهێنانی داتای ئەمڕۆی BTC و NDX",
+     "t": [
+      "ئێمە نیشانی دەدەین چۆن مەزنەی نەسەقامگیریی ڕۆژانە و قەبارەی پۆزشی گوونجێندراو لەگەڵ مەترسیدا هەژمار دەکرێت بە بەکارهێنانی داتای بازاڕی تۆمارکراوی ئەمڕۆ. Nvidia دەستکەوتی 1-هەفتەی 14.42%ی تۆمار کرد بە داخران لە 141.44، لەکاتێکدا Bitcoin زیادبوونی 1-ڕۆژی 6.63%ی تۆمار کرد بۆ داخران لە 48033.77.",
+      "سەرەتا، گۆڕانکاریی مەزنەی دۆلاری 1-هەفتەی Nvidia هەژمار دەکەین. لێکدانی داخرانی ڕۆژانەی 141.44 بە گۆڕانی هەفتانەی 14.42% مەزنەی 20.395648 USD دەدات بە دەستەوە.",
+      "دوپات، ڤاریانسی دۆلاری ڕەهای 1-ڕۆژی Bitcoin هەژمار دەکەین لە داخرانی 48033.77 و گۆڕانی ڕۆژانەی 6.63%. جووڵەی یەک ڕۆژ یەکسانە بە 3184.638951 USDT.",
+      "ئێستا چاودێری مامەڵەکارێک بکە کە بەڕێوەبەرایەتی هەژمارێکی گریمانەیی دەکات بە قەبارەی 100000 USD کە مەترسیی مامەڵە دەبەستێتەوە بە 1%ی کۆی سەرمایەی پۆرتفۆلیۆکە. تەرخانکردنی مەترسیی بەرزترینی دۆلار لە ئەنجامدا 1000 USDـە.",
+      "بە دیاریکردنی دووریی stop-lossی پێوەکراو بە نەسەقامگیری یەکسان بە مەزنەی یەک ڕۆژی Bitcoin کە 3184.638951 USDTـە، مامەڵەکار قەبارەی پۆزشی ڕێگەپێدراو هەژمار دەکات بە دابەشکردنی سنووری مەترسیی 1000 USD بەسەر بافەری نەسەقامگیری ڕۆژانەدا. ئەمەش قەبارەی پۆزشی بەرزترینی 0.3140 BTC دەدات بە دەستەوە.",
+      "جێبەجێکردنی ستراتیژییەکانی نێوان سەرمایەکان لە کاتی ڕژانی نەسەقامگیریدا پێویستی بە کۆنترۆڵی مەترسیی دیانمیکی هەیە. داڕشتنی ڕێژەی پەرژینکردنی (hedging) نەگۆڕ لە کاتی گۆڕانی ڕژێمی بازاڕدا دەکرێت پۆرتفۆلیۆکان بێ پەرژین بهێڵێتەوە کاتێک هاوپەیوەندییەکانی نێوان سەرمایەکان لە کاتی نەهێشتنی زۆرەملێی سیستەمیدا بەرز دەبنەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان بۆ خۆبدوورگرتن: پەرژینکردنی نێوان سەرمایەکان و کەموکوڕییەکانی گۆڕینی ڕژێم",
+     "t": [
+      "پشت مەبە بە خەمڵاندنی هاوپەیوەندیی جێگیر لە کاتی ڕژێمەکانی نەسەقامگیریی بەرزدا، چونکە ڕێڕەوەکانی ڕژانی ئاڕاستەیی لە نێوان پشکەکانی تەکنەلۆژیا و سەرمایەکانی کرپتودا دەکرێت بە خێرایی بگوڕێن لە کاتی ڕووداوە ڕێسایی یان نەقدییەکاندا."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێوەرەکانی ڕژانی ئاڕاستەیی هەژمار بکە بۆ دیاریکردنی ئەوەی ئایا شۆکی پشکەکان یان نەهێشتنی زۆرەملێی کرپتۆ ڕێبەری ڤاریانسی بازاڕ دەکەن.",
+    "قەبارەی پۆزشنەکان بەشێوەی پێچەوانە پێوانە بکە بۆ بافەرەکانی ڤاریانسی مەرجیی ڕۆژانە بۆ پاراستنی مەترسیی دۆلاری جێگیری پۆرتفۆلیۆ.",
+    "یاساکانی مەترسیی گۆڕینی ڕژێم جێبەجێ بکە بۆ کەمکردنەوەی کۆی لیڤریج کاتێک پێوەرەکانی ڕژانی نەسەقامگیریی نێوان سەرمایەکان بەرز دەبنەوە."
+   ],
+   "mistakes": [
+    "گریمانەکردنی ئەوەی بیتکۆین وەک پەرژینێکی سەربەخۆ کار دەکات لە کاتی دابەزینی بازاڕی پشکەکانی تەکنەلۆژیای هاوپەیوەندی بەرزدا.",
+    "شکستخواردن لە گونجاندنی قەبارەی پۆزشن کاتێک ڤاریانسی مەرجی بە خێرایی فراوان دەبێت لە کاتی ڕژێمەکانی ڕژانی نەسەقامگیریدا.",
+    "پشتگوێخستنی نادیمەترییەکانی ڕژانی ئاڕاستەیی."
+   ],
+   "terms": [
+    [
+     "GARCH Model",
+     "مۆدێلێکی زنجیرەی کاتی ئابووریناسی پێوانەییە کە ڤاریانسی مەرجیی گۆڕاو لەگەڵ کاتدا دەخەمڵێنێت بە بەکارهێنانی داهێنانە مێژوویییەکان و ڤاریانسە مەرجییەکانی ڕابردوو."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "US Congress passes AI chip export restrictions in wake of Nvidia scandal",
+   "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
+   "publisher": "BBC Business",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by BBC Business on 2026-12-22T01:35: US Congress passes AI chip export restrictions in wake of Nvidia scandal. The article's own text: Beijing's Commerce Ministry has warned it will take countermeasures if the US presses ahead after passing new laws. BBC Homepage Skip to content Accessibility Help Your account Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds More menu More menu Search BBC Home News Sport Earth Reel Worklife Travel Culture Future Music TV Weather Sounds Close menu BBC News Menu Home Climate World US & Canada UK Business Tech Science Entertainment & Arts Health More In Pictures BBC Verify Newsbeat US & Canada China and EU criticise US move to restrict AI chip exports Image source, Getty Images Image caption, The legislation comes after Nvidia's Jensen Huang admitted having an affair with a suspected Chinese spy. China and the European Union have criticised new US laws that will restrict overseas sales of America's most advanced AI chips following the Nvidia scandal. The legislation, which also requires firms to track products to stop chips being smuggled to restricted countries, was passed after Republicans and Democrats both voted overwhelmingly in favour of more export controls. But it risks inflaming trade tensions with allies who could face problems importing US chips if they fail to comply with the new rules. US lawmakers are concerned chips are being illegally diverted to China after Nvidia boss, Jensen Huang, said revealed he had an affair with a…",
+   "checked": {
+    "at": "2026-12-23T06:24:28+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 27897.92 on 2026-12-21; change over 1 day: 0.26%; change over 1 week: 7.5%; change over 1 month: 5.21%; change over 1 year: 11.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T06:24:27+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 141.44 on 2026-12-21; change over 1 day: 0.16%; change over 1 week: 14.42%; change over 1 month: -3.11%; change over 1 year: -18.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T06:24:28+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Chip Stocks Slide 4.6% the Day After House Passes Export Bill",
+   "url": "https://thedefiant.io/frontier/markets/chip-stocks-slide-4-6-the-day-after-house-passes-export-bill",
+   "publisher": "The Defiant",
+   "date": "2026-12-23",
+   "excerpt": "Headline published by The Defiant on 2026-12-23T01:37: Chip Stocks Slide 4.6% the Day After House Passes Export Bill",
+   "checked": {
+    "at": "2026-12-23T06:24:28+00:00",
+    "status": 403
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T06:24:28+00:00",
+    "status": 202
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin Price Jumps 10% After $600 Million Crypto Liquidation Wave",
+   "url": "https://beincrypto.com/bitcoin-price-short-squeeze-50000-rally/",
+   "publisher": "BeInCrypto",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by BeInCrypto on 2026-12-22T23:55: Bitcoin Price Jumps 10% After $600 Million Crypto Liquidation Wave",
+   "checked": {
+    "at": "2026-12-23T06:24:29+00:00",
+    "status": 403
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Autoregressive conditional heteroskedasticity",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Autoregressive_conditional_heteroskedasticity",
+   "date": "2026-11-09",
+   "excerpt": "In econometrics, the autoregressive conditional heteroskedasticity (ARCH) model is a statistical model for time series data that describes the variance of the current error term or innovation as a function of the actual sizes of the previous time periods' error terms; often the variance is related to the squares of the previous innovations. The ARCH model is appropriate when the error variance in a time series follows an autoregressive (AR) model; if an autoregressive moving average (ARMA) model is assumed for the error variance, the model is a generalized autoregressive conditional heteroskedasticity (GARCH) model.",
+   "checked": {
+    "at": "2026-12-23T06:24:29+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Cross-correlation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cross-correlation",
+   "date": "2026-12-16",
+   "excerpt": "In signal processing, cross-correlation is a measure of similarity of two series as a function of the displacement of one relative to the other. This is also known as a sliding dot product or sliding inner-product. It is commonly used for searching a long signal for a shorter, known feature. It has applications in pattern recognition, single particle analysis, electron tomography, averaging, cryptanalysis, and neurophysiology. The cross-correlation is similar in nature to the convolution of two functions. In an autocorrelation, which is the cross-correlation of a signal with itself, there will always be a peak at a lag of zero, and its size will be the signal energy.",
+   "checked": {
+    "at": "2026-12-23T06:24:29+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Spillovers between Bitcoin and other assets during bear and bull markets",
+   "url": "https://doi.org/10.1080/00036846.2018.1488075",
+   "publisher": "Applied Economics",
+   "authors": [
+    "Elie I. Bouri",
+    "Mahamitra Das",
+    "Rangan Gupta"
+   ],
+   "date": "2018",
+   "cited_by": 372,
+   "excerpt": "This article contributes to the embryonic literature on the relations between Bitcoin and conventional investments by studying return and volatility spillovers between this largest cryptocurrency and four asset classes (equities, stocks, commodities, currencies and bonds) in bear and bull market conditions. We conducted empirical analyses based on a smooth transition VAR GARCH-in-mean model covering daily data from 19 July 2010 to 31 October 2017. We found significant evidence that Bitcoin returns are related quite closely to those of most of the other assets studies, particularly commodities, and therefore, the Bitcoin market is not isolated completely. The significance and sign of the spillovers exhibited some differences in the two market conditions and in the direction of the spillovers, with greater evidence that Bitcoin receives more volatility than it transmits. Our findings have implications for investors and fund managers who are considering Bitcoin as part of their investment strategies and for policymakers concerned about the vulnerability that Bitcoin represents to the stability of the global financial system.",
+   "checked": {
+    "at": "2026-12-23T06:24:29+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The spillover effects of tourism receipts, political risk, real exchange rate, and trade indicators in Turkey",
+   "url": "https://doi.org/10.1002/jtr.2307",
+   "publisher": "International Journal of Tourism Research",
+   "authors": [
+    "Uju Violet Alola",
+    "Serdar Çöp",
+    "Andrew Adewale Alola"
+   ],
+   "date": "2019",
+   "cited_by": 74,
+   "excerpt": "In examining the spillover effects of tourism receipts and the uncertainty‐induced factors in Turkey, this study examines the spillover effects of tourism receipts and related sources of uncertainties from trade‐ and political‐related factors. Using the novelty of Diebold and Yilmaz “Better to give than to receive: Predictive directional measurement of volatility spillovers” approach, the study reveals that tourism receipts have a net spillover of 4.1%, thus indicating that the country's tourism industry received a significant shock. Spillover effects from other variables are observed, thus suggesting a hedging policy mechanism for the country's tourism sector.",
+   "checked": {
+    "at": "2026-12-23T06:24:29+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Novel evidence from APEC countries on stock market integration and volatility spillover: A Diebold and Yilmaz approach",
+   "url": "https://doi.org/10.1080/23322039.2023.2254560",
+   "publisher": "Cogent Economics & Finance",
+   "authors": [
+    "Shubham Kakran",
+    "Arpit Sidhu",
+    "Parminder Kaur"
+   ],
+   "date": "2023",
+   "cited_by": 78,
+   "excerpt": "The interconnection of stock markets offers valuable insights into the broader dynamics of global financial markets. This study uses the Diebold and Yilmaz index model to analyze and measure volatility spillovers and interconnectedness among APEC stock markets. The objective is to identify major transmitters of volatility spillovers and assess the magnitude of different crisis cycles. The results show that the US is the major contributor (69.54%) to volatility spillovers in APEC stock markets, followed by Canada (52.92%) and Mexico (37.09%). These three economies are part of the highly integrated regional bloc, say, North American Free Trade Agreement (NAFTA). New Zealand has the highest net inflow of spillovers, while spillovers account for 32.86% of the error variance across APEC equity markets. Moreover, notable spikes in volatility spillovers have been observed as a result of various events, including the Chinese stock bubble, the Global Financial Crisis (2007–2008), European debt crises, the Chinese stock market crash, the cryptocurrency crash, the COVID-19 pandemic, and the Russia-Ukraine conflict. The study’s findings imply that policymakers should enhance economic integration and cooperation within APEC countries to manage volatility spillovers effectively. The research highlights market interactions for a large sample, aiding in identifying investment opportunities…",
+   "checked": {
+    "at": "2026-12-23T06:24:29+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "BAYESIAN INFERENCE METHODS FOR UNIVARIATE AND MULTIVARIATE GARCH MODELS: A SURVEY",
+   "url": "https://doi.org/10.1111/joes.12046",
+   "publisher": "Journal of Economic Surveys",
+   "authors": [
+    "Audronė Virbickaitė",
+    "M. Concepción Ausín",
+    "Pedro Galeano"
+   ],
+   "date": "2013",
+   "cited_by": 60,
+   "excerpt": "This survey reviews the existing literature on the most relevant Bayesian inference methods for univariate and multivariate GARCH models. The advantages and drawbacks of each procedure are outlined as well as the advantages of the Bayesian approach versus classical procedures. The paper makes emphasis on recent Bayesian non‐parametric approaches for GARCH models that avoid imposing arbitrary parametric distributional assumptions. These novel approaches implicitly assume infinite mixture of Gaussian distributions on the standardized returns which have been shown to be more flexible and describe better the uncertainty about future volatilities. Finally, the survey presents an illustration using real data to show the flexibility and usefulness of the non‐parametric approach.",
+   "checked": {
+    "at": "2026-12-23T06:24:29+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Cue the volatility spillover in the cryptocurrency markets during the COVID-19 pandemic: evidence from DCC-GARCH and wavelet analysis",
+   "url": "https://doi.org/10.1186/s40854-021-00319-0",
+   "publisher": "Financial Innovation",
+   "authors": [
+    "Onur Özdemir"
+   ],
+   "date": "2022",
+   "cited_by": 139,
+   "excerpt": "This study investigates the dynamic mechanism of financial markets on volatility spillovers across eight major cryptocurrency returns, namely Bitcoin, Ethereum, Stellar, Ripple, Tether, Cardano, Litecoin, and Eos from November 17, 2019, to January 25, 2021. The study captures the financial behavior of investors during the COVID-19 pandemic as a result of national lockdowns and slowdown of production. Three different methods, namely, EGARCH, DCC-GARCH, and wavelet, are used to understand whether cryptocurrency markets have been exposed to extreme volatility. While GARCH family models provide information about asset returns at given time scales, wavelets capture that information across different frequencies without losing inputs from the time horizon. The overall results show that three cryptocurrency markets (i.e., Bitcoin, Ethereum, and Litecoin) are highly volatile and mutually dependent over the sample period. This result means that any kind of shock in one market leads investors to act in the same direction in the other market and thus indirectly causes volatility spillovers in those markets. The results also imply that the volatility spillover across cryptocurrency markets was more influential in the second lockdown that started at the beginning of November 2020. Finally, to calculate the financial risk, two methods-namely, value-at-risk (VaR) and conditional…",
+   "checked": {
+    "at": "2026-12-23T06:24:29+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Asymmetric volatility dynamics in cryptocurrency markets on multi-time scales",
+   "url": "https://doi.org/10.1016/j.ribaf.2022.101754",
+   "publisher": "Research in International Business and Finance",
+   "authors": [
+    "Shinji Kakinaka",
+    "Ken Umeno"
+   ],
+   "date": "2022",
+   "cited_by": 48,
+   "excerpt": "This study investigates the scale-dependent structure of asymmetric volatility effect in six representative cryptocurrencies: Bitcoin, Ethereum, Ripple, Litecoin, Monero, and Dash. By developing the dynamical approach of DFA-based fractal regression analysis, we detect whether the volatility of price changes is positively or negatively related to return shocks at different time scales. We find that the asymmetric volatility phenomenon varies by scale and cryptocurrency, and the structure is time-varying. Contrary to what is typically observed in equity markets, minor currencies show an “inverse” asymmetric volatility effect at relatively large scales, where positive shocks (good news) have a greater impact on volatility than negative shocks (bad news). The consequences are discussed in the context of who is trading in the market and heterogeneity of the investors.",
+   "checked": {
+    "at": "2026-12-23T06:24:29+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Crypto assets as a threat to financial market stability",
+   "url": "https://doi.org/10.1007/s40822-025-00311-4",
+   "publisher": "Eurasian economic review :",
+   "authors": [
+    "Heike Joebges",
+    "Hansjörg Herr",
+    "Christian Kellermann"
+   ],
+   "date": "2025",
+   "cited_by": 44,
+   "excerpt": "Crypto assets’ partial money-like use promotes toxic developments in the financial system. Even though crypto assets might be regarded as close substitutes to traditional money, we show that they lack important functions of money. Traditional fiat money requires several interacting institutions to stabilize its value and regulate its use. In our analysis, we elaborate on the risks associated with the difficulty of setting up regulatory institutions in the crypto sphere and the likelihood of periods of high volatility as well as their repercussions on the traditional financial system due to reciprocal integration. The shift of banking functions into the unregulated area of decentralized finance triggers a new quality of instability in the global financial system with an increasing probability of effects on the real economy. Regulation of crypto assets remains an urgent issue.",
+   "checked": {
+    "at": "2026-12-23T06:24:29+00:00",
+    "status": 302
+   },
+   "n": 15
+  }
+ ],
+ "words": 817,
+ "read_min": 4,
+ "check": {
+  "supported": 19,
+  "partial": 8,
+  "unsupported": 2,
+  "unchecked": 0,
+  "numbers": 2
+ },
+ "models": {
+  "gemini-3.6-flash": 9,
+  "gemini-3.5-flash": 1,
+  "gemini-3.8-flash": 2
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "NDX",
+    "name": "Nasdaq 100",
+    "unit": "pts",
+    "source": "Nasdaq 100 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5ENDX/",
+    "pts": [
+     [
+      "2026-06-24",
+      29220.06
+     ],
+     [
+      "2026-06-25",
+      29440.32
+     ],
+     [
+      "2026-06-26",
+      29118.24
+     ],
+     [
+      "2026-06-29",
+      29774.75
+     ],
+     [
+      "2026-06-30",
+      30276.35
+     ],
+     [
+      "2026-07-01",
+      29809.13
+     ],
+     [
+      "2026-07-02",
+      29329.21
+     ],
+     [
+      "2026-07-06",
+      29697.87
+     ],
+     [
+      "2026-07-07",
+      29173.02
+     ],
+     [
+      "2026-07-08",
+      29252.56
+     ],
+     [
+      "2026-07-09",
+      29727.1
+     ],
+     [
+      "2026-07-10",
+      29825.11
+     ],
+     [
+      "2026-07-13",
+      29264.1
+     ],
+     [
+      "2026-07-14",
+      29586.29
+     ],
+     [
+      "2026-07-15",
+      29502.6
+     ],
+     [
+      "2026-07-16",
+      29025.77
+     ],
+     [
+      "2026-07-17",
+      28592.66
+     ],
+     [
+      "2026-07-20",
+      28604.23
+     ],
+     [
+      "2026-07-21",
+      29155.18
+     ],
+     [
+      "2026-07-22",
+      28998.1
+     ],
+     [
+      "2026-07-23",
+      28454.81
+     ],
+     [
+      "2026-07-24",
+      28128.34
+     ],
+     [
+      "2026-07-27",
+      28039.21
+     ],
+     [
+      "2026-07-28",
+      27763.13
+     ],
+     [
+      "2026-07-29",
+      27192.31
+     ],
+     [
+      "2026-07-30",
+      28106.35
+     ],
+     [
+      "2026-07-31",
+      28274.2
+     ],
+     [
+      "2026-08-03",
+      28776.8
+     ],
+     [
+      "2026-08-04",
+      29733.16
+     ],
+     [
+      "2026-08-05",
+      29487.79
+     ],
+     [
+      "2026-08-06",
+      29373.33
+     ],
+     [
+      "2026-08-07",
+      29722.3
+     ],
+     [
+      "2026-08-10",
+      29621.8
+     ],
+     [
+      "2026-08-11",
+      29525.48
+     ],
+     [
+      "2026-08-12",
+      29742.6
+     ],
+     [
+      "2026-08-13",
+      30084.5
+     ],
+     [
+      "2026-08-14",
+      30046.14
+     ],
+     [
+      "2026-08-17",
+      29995.38
+     ],
+     [
+      "2026-08-18",
+      29490.96
+     ],
+     [
+      "2026-08-19",
+      29426.02
+     ],
+     [
+      "2026-08-20",
+      29213.16
+     ],
+     [
+      "2026-08-21",
+      29308.86
+     ],
+     [
+      "2026-08-24",
+      29023.18
+     ],
+     [
+      "2026-08-25",
+      29209.23
+     ],
+     [
+      "2026-08-26",
+      29224.52
+     ],
+     [
+      "2026-08-27",
+      29641.56
+     ],
+     [
+      "2026-08-28",
+      29433.43
+     ],
+     [
+      "2026-08-31",
+      29456.97
+     ],
+     [
+      "2026-09-01",
+      29077.22
+     ],
+     [
+      "2026-09-02",
+      29143.33
+     ],
+     [
+      "2026-09-03",
+      29482.32
+     ],
+     [
+      "2026-09-04",
+      29544.15
+     ],
+     [
+      "2026-09-08",
+      29507.7
+     ],
+     [
+      "2026-09-09",
+      29421.55
+     ],
+     [
+      "2026-09-10",
+      29103.51
+     ],
+     [
+      "2026-09-11",
+      29368.44
+     ],
+     [
+      "2026-09-14",
+      29127.16
+     ],
+     [
+      "2026-09-15",
+      28937.84
+     ],
+     [
+      "2026-09-16",
+      28945.06
+     ],
+     [
+      "2026-09-17",
+      29446.98
+     ],
+     [
+      "2026-09-18",
+      29644.17
+     ],
+     [
+      "2026-09-21",
+      30482.35
+     ],
+     [
+      "2026-09-22",
+      30732.4
+     ],
+     [
+      "2026-09-23",
+      30470.29
+     ],
+     [
+      "2026-09-24",
+      30478.86
+     ],
+     [
+      "2026-09-25",
+      30608.13
+     ],
+     [
+      "2026-09-28",
+      30276.81
+     ],
+     [
+      "2026-09-29",
+      30339.33
+     ],
+     [
+      "2026-09-30",
+      30408.5
+     ],
+     [
+      "2026-10-01",
+      30501.56
+     ],
+     [
+      "2026-10-02",
+      30807.93
+     ],
+     [
+      "2026-10-05",
+      31076.44
+     ],
+     [
+      "2026-10-06",
+      31224.47
+     ],
+     [
+      "2026-10-07",
+      31160.08
+     ],
+     [
+      "2026-10-08",
+      30725.81
+     ],
+     [
+      "2026-10-09",
+      30883.15
+     ],
+     [
+      "2026-10-12",
+      30664.7
+     ],
+     [
+      "2026-10-13",
+      30569.48
+     ],
+     [
+      "2026-10-14",
+      29950.82
+     ],
+     [
+      "2026-10-15",
+      29935.6
+     ],
+     [
+      "2026-10-16",
+      29187.55
+     ],
+     [
+      "2026-10-19",
+      29529.35
+     ],
+     [
+      "2026-10-20",
+      29490.28
+     ],
+     [
+      "2026-10-21",
+      29822.52
+     ],
+     [
+      "2026-10-22",
+      28958.69
+     ],
+     [
+      "2026-10-23",
+      28957.53
+     ],
+     [
+      "2026-10-26",
+      29273.4
+     ],
+     [
+      "2026-10-27",
+      29651.44
+     ],
+     [
+      "2026-10-28",
+      29813.16
+     ],
+     [
+      "2026-10-29",
+      29402.51
+     ],
+     [
+      "2026-10-30",
+      28384.85
+     ],
+     [
+      "2026-11-02",
+      27989.82
+     ],
+     [
+      "2026-11-03",
+      28180.26
+     ],
+     [
+      "2026-11-04",
+      28437.17
+     ],
+     [
+      "2026-11-05",
+      26629.81
+     ],
+     [
+      "2026-11-06",
+      26989.99
+     ],
+     [
+      "2026-11-09",
+      27907.63
+     ],
+     [
+      "2026-11-10",
+      27740.79
+     ],
+     [
+      "2026-11-11",
+      28374.25
+     ],
+     [
+      "2026-11-12",
+      28289.19
+     ],
+     [
+      "2026-11-13",
+      27943.74
+     ],
+     [
+      "2026-11-16",
+      27197.15
+     ],
+     [
+      "2026-11-17",
+      27001.78
+     ],
+     [
+      "2026-11-18",
+      27116.26
+     ],
+     [
+      "2026-11-19",
+      26517.05
+     ],
+     [
+      "2026-11-20",
+      25028.98
+     ],
+     [
+      "2026-11-23",
+      26746.1
+     ],
+     [
+      "2026-11-24",
+      26214.17
+     ],
+     [
+      "2026-11-25",
+      26046.9
+     ],
+     [
+      "2026-11-27",
+      26726.39
+     ],
+     [
+      "2026-11-30",
+      27065.43
+     ],
+     [
+      "2026-12-01",
+      27523.77
+     ],
+     [
+      "2026-12-02",
+      27367.56
+     ],
+     [
+      "2026-12-03",
+      27610.99
+     ],
+     [
+      "2026-12-04",
+      26895.39
+     ],
+     [
+      "2026-12-07",
+      26454.18
+     ],
+     [
+      "2026-12-08",
+      26691.38
+     ],
+     [
+      "2026-12-09",
+      26852.44
+     ],
+     [
+      "2026-12-10",
+      25980.12
+     ],
+     [
+      "2026-12-11",
+      26312.85
+     ],
+     [
+      "2026-12-14",
+      25951.63
+     ],
+     [
+      "2026-12-15",
+      25728.48
+     ],
+     [
+      "2026-12-16",
+      26252.68
+     ],
+     [
+      "2026-12-17",
+      27406.29
+     ],
+     [
+      "2026-12-18",
+      27826.76
+     ],
+     [
+      "2026-12-21",
+      27897.92
+     ]
+    ]
+   },
+   {
+    "id": "NVDA",
+    "name": "Nvidia",
+    "unit": "USD",
+    "source": "Nvidia · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/NVDA/",
+    "pts": [
+     [
+      "2026-06-24",
+      199.0
+     ],
+     [
+      "2026-06-25",
+      195.74
+     ],
+     [
+      "2026-06-26",
+      192.53
+     ],
+     [
+      "2026-06-29",
+      194.97
+     ],
+     [
+      "2026-06-30",
+      200.09
+     ],
+     [
+      "2026-07-01",
+      197.58
+     ],
+     [
+      "2026-07-02",
+      194.83
+     ],
+     [
+      "2026-07-06",
+      195.55
+     ],
+     [
+      "2026-07-07",
+      196.93
+     ],
+     [
+      "2026-07-08",
+      204.12
+     ],
+     [
+      "2026-07-09",
+      202.78
+     ],
+     [
+      "2026-07-10",
+      210.96
+     ],
+     [
+      "2026-07-13",
+      203.53
+     ],
+     [
+      "2026-07-14",
+      211.8
+     ],
+     [
+      "2026-07-15",
+      212.5
+     ],
+     [
+      "2026-07-16",
+      207.4
+     ],
+     [
+      "2026-07-17",
+      202.81
+     ],
+     [
+      "2026-07-20",
+      203.28
+     ],
+     [
+      "2026-07-21",
+      207.29
+     ],
+     [
+      "2026-07-22",
+      212.06
+     ],
+     [
+      "2026-07-23",
+      208.76
+     ],
+     [
+      "2026-07-24",
+      206.84
+     ],
+     [
+      "2026-07-27",
+      196.51
+     ],
+     [
+      "2026-07-28",
+      197.01
+     ],
+     [
+      "2026-07-29",
+      190.01
+     ],
+     [
+      "2026-07-30",
+      195.04
+     ],
+     [
+      "2026-07-31",
+      200.75
+     ],
+     [
+      "2026-08-03",
+      206.64
+     ],
+     [
+      "2026-08-04",
+      211.94
+     ],
+     [
+      "2026-08-05",
+      219.22
+     ],
+     [
+      "2026-08-06",
+      218.99
+     ],
+     [
+      "2026-08-07",
+      223.96
+     ],
+     [
+      "2026-08-10",
+      217.55
+     ],
+     [
+      "2026-08-11",
+      217.5
+     ],
+     [
+      "2026-08-12",
+      224.09
+     ],
+     [
+      "2026-08-13",
+      225.3
+     ],
+     [
+      "2026-08-14",
+      225.16
+     ],
+     [
+      "2026-08-17",
+      225.01
+     ],
+     [
+      "2026-08-18",
+      219.74
+     ],
+     [
+      "2026-08-19",
+      217.56
+     ],
+     [
+      "2026-08-20",
+      216.85
+     ],
+     [
+      "2026-08-21",
+      214.72
+     ],
+     [
+      "2026-08-24",
+      208.48
+     ],
+     [
+      "2026-08-25",
+      213.05
+     ],
+     [
+      "2026-08-26",
+      209.66
+     ],
+     [
+      "2026-08-27",
+      227.98
+     ],
+     [
+      "2026-08-28",
+      217.55
+     ],
+     [
+      "2026-08-31",
+      220.78
+     ],
+     [
+      "2026-09-01",
+      217.44
+     ],
+     [
+      "2026-09-02",
+      224.41
+     ],
+     [
+      "2026-09-03",
+      228.45
+     ],
+     [
+      "2026-09-04",
+      230.36
+     ],
+     [
+      "2026-09-08",
+      225.73
+     ],
+     [
+      "2026-09-09",
+      223.67
+     ],
+     [
+      "2026-09-10",
+      218.36
+     ],
+     [
+      "2026-09-11",
+      218.29
+     ],
+     [
+      "2026-09-14",
+      210.96
+     ],
+     [
+      "2026-09-15",
+      212.17
+     ],
+     [
+      "2026-09-16",
+      213.9
+     ],
+     [
+      "2026-09-17",
+      219.34
+     ],
+     [
+      "2026-09-18",
+      222.27
+     ],
+     [
+      "2026-09-21",
+      227.38
+     ],
+     [
+      "2026-09-22",
+      228.87
+     ],
+     [
+      "2026-09-23",
+      225.51
+     ],
+     [
+      "2026-09-24",
+      224.58
+     ],
+     [
+      "2026-09-25",
+      225.07
+     ],
+     [
+      "2026-09-28",
+      228.86
+     ],
+     [
+      "2026-09-29",
+      227.21
+     ],
+     [
+      "2026-09-30",
+      228.38
+     ],
+     [
+      "2026-10-01",
+      230.86
+     ],
+     [
+      "2026-10-02",
+      233.95
+     ],
+     [
+      "2026-10-05",
+      238.9
+     ],
+     [
+      "2026-10-06",
+      239.24
+     ],
+     [
+      "2026-10-07",
+      237.47
+     ],
+     [
+      "2026-10-08",
+      230.48
+     ],
+     [
+      "2026-10-09",
+      229.28
+     ],
+     [
+      "2026-10-12",
+      226.32
+     ],
+     [
+      "2026-10-13",
+      228.52
+     ],
+     [
+      "2026-10-14",
+      221.3
+     ],
+     [
+      "2026-10-15",
+      217.23
+     ],
+     [
+      "2026-10-16",
+      214.13
+     ],
+     [
+      "2026-10-19",
+      217.09
+     ],
+     [
+      "2026-10-20",
+      216.47
+     ],
+     [
+      "2026-10-21",
+      221.97
+     ],
+     [
+      "2026-10-22",
+      212.21
+     ],
+     [
+      "2026-10-23",
+      210.96
+     ],
+     [
+      "2026-10-26",
+      216.0
+     ],
+     [
+      "2026-10-27",
+      217.94
+     ],
+     [
+      "2026-10-28",
+      215.38
+     ],
+     [
+      "2026-10-29",
+      213.66
+     ],
+     [
+      "2026-10-30",
+      204.64
+     ],
+     [
+      "2026-11-02",
+      202.06
+     ],
+     [
+      "2026-11-03",
+      206.69
+     ],
+     [
+      "2026-11-04",
+      200.13
+     ],
+     [
+      "2026-11-05",
+      181.6
+     ],
+     [
+      "2026-11-06",
+      186.64
+     ],
+     [
+      "2026-11-09",
+      178.67
+     ],
+     [
+      "2026-11-10",
+      168.89
+     ],
+     [
+      "2026-11-11",
+      173.73
+     ],
+     [
+      "2026-11-12",
+      166.19
+     ],
+     [
+      "2026-11-13",
+      162.85
+     ],
+     [
+      "2026-11-16",
+      156.14
+     ],
+     [
+      "2026-11-17",
+      155.46
+     ],
+     [
+      "2026-11-18",
+      150.96
+     ],
+     [
+      "2026-11-19",
+      145.98
+     ],
+     [
+      "2026-11-20",
+      125.53
+     ],
+     [
+      "2026-11-23",
+      165.05
+     ],
+     [
+      "2026-11-24",
+      155.38
+     ],
+     [
+      "2026-11-25",
+      149.3
+     ],
+     [
+      "2026-11-27",
+      150.49
+     ],
+     [
+      "2026-11-30",
+      152.55
+     ],
+     [
+      "2026-12-01",
+      156.67
+     ],
+     [
+      "2026-12-02",
+      151.72
+     ],
+     [
+      "2026-12-03",
+      150.57
+     ],
+     [
+      "2026-12-04",
+      138.81
+     ],
+     [
+      "2026-12-07",
+      130.87
+     ],
+     [
+      "2026-12-08",
+      129.86
+     ],
+     [
+      "2026-12-09",
+      132.82
+     ],
+     [
+      "2026-12-10",
+      125.57
+     ],
+     [
+      "2026-12-11",
+      127.53
+     ],
+     [
+      "2026-12-14",
+      123.62
+     ],
+     [
+      "2026-12-15",
+      119.22
+     ],
+     [
+      "2026-12-16",
+      123.28
+     ],
+     [
+      "2026-12-17",
+      137.77
+     ],
+     [
+      "2026-12-18",
+      141.22
+     ],
+     [
+      "2026-12-21",
+      141.44
+     ]
+    ]
+   }
+  ]
+ },
+ "queue_n": 461,
+ "queue_by": "omid",
+ "publish_at": "2026-12-24T04:30:00Z"
+}

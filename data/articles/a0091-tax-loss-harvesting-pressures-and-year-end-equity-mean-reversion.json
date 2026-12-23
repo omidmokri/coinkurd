@@ -1,0 +1,2245 @@
+{
+ "slug": "a0091-tax-loss-harvesting-pressures-and-year-end-equity-mean-reversion",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T06:10:33+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "NVDA",
+  "TSLA"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-21",
+   "close": 141.44,
+   "chg_1d": 0.16,
+   "chg_1w": 14.42,
+   "chg_1m": -3.11,
+   "chg_1y": -18.78,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "TSLA",
+   "name": "Tesla",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-21",
+   "close": 391.54,
+   "chg_1d": -0.46,
+   "chg_1w": 7.99,
+   "chg_1m": 4.58,
+   "chg_1y": -19.0,
+   "source": "Tesla · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/TSLA/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1
+    ],
+    [
+     2,
+     3,
+     4,
+     5
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [],
+    [
+     7
+    ],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [],
+    [
+     3
+    ],
+    [],
+    [
+     3
+    ]
+   ],
+   [
+    [],
+    [
+     11
+    ],
+    [
+     4,
+     5
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    11
+   ],
+   [],
+   [
+    7
+   ]
+  ],
+  "mistakes": [
+   [
+    11
+   ],
+   [
+    10
+   ]
+  ],
+  "terms": [
+   [],
+   [
+    7
+   ],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "8.48 - (-19.0)",
+      "result": "27.48",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "8.48 - (-18.78)",
+      "result": "27.26",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1.0 ÷ 100",
+      "result": "1000.00",
+      "given": {
+       "hypothetical account (USD)": 100000.0,
+       "risk per trade (%)": 1.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "391.54 × 5.0 ÷ 100",
+      "result": "19.58",
+      "given": {
+       "hypothetical stop loss (%)": 5.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1000.00 ÷ 19.58",
+      "result": "51.07",
+      "given": {
+       "risk capital (USD)": 1000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "51.07 × 391.54",
+      "result": "19995.95",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Tax-Loss Harvesting Pressures and Year-End Equity Mean Reversion",
+   "dek": "A quantitative guide to understanding year-end selling anomalies and measuring mean reversion setups for underperforming equities in global markets.",
+   "sections": [
+    {
+     "h": "Context Now: Late December Tax-Loss Selling Dynamics in 2026",
+     "t": [
+      "The S&P 500 closed at 7349.16, holding a 1-year gain of 8.48% and a 1-week rise of 5.22%.",
+      "Tesla closed at 391.54, reflecting a 1-year return of -19.0%. Meanwhile, Nvidia closed at 141.44, down -18.78% over the past year. Nvidia faced additional selling pressure following a credit rating downgrade by S&P Global to AA- from AA, citing potential export-control violations and deficiencies in executive oversight. This downward trend rewarded inverse strategies, with the GraniteShares 2x Short NVDA Daily ETF surging more than 40% during the fourth quarter.",
+      "Macroeconomic expectations present a defined interest rate environment alongside this year-end equity repositioning. Kalshi market-implied probabilities show the Fed funds target range at 4.0–4.25%, with an 83.1% probability of a 25bp rate hike at the 2027-01-27 meeting."
+     ]
+    },
+    {
+     "h": "The Concept: Tax-Loss Harvesting Microstructure and Turn-of-the-Year Anomaly",
+     "t": [
+      "Tax-loss harvesting occurs when market participants sell underperforming assets before year-end to realize capital losses, which are then used to offset taxable capital gains. This seasonal order flow creates temporary imbalances in equity supply, forcing asset prices below their short-term equilibrium levels regardless of baseline business metrics.",
+      "The bid-ask spread represents the difference between the quoted ask price for an immediate sale and the bid price for an immediate purchase, serving as a direct measure of market liquidity and transaction friction.",
+      "Once the regulatory calendar turns to January, tax-motivated supply abruptly subsides. This cessation of forced liquidations often induces a turn-of-the-year anomaly, wherein heavily sold equities experience rapid mean reversion as buying interest resumes."
+     ]
+    },
+    {
+     "h": "Empirical Research: Evidence on Year-End Selling Pressure and January Reversals",
+     "t": [
+      "Returns on small-firm stocks and low-grade bonds are more highly correlated in January than during the rest of the year with previous levels of asset prices.",
+      "To test whether tax incentives fully account for this behavior, Canadian equity returns were evaluated over the period 1951 to 1980. January returns in Canada exceed returns for other months of the year before and after Canada introduced a capital gains tax in 1973, showing that tax-loss selling is not the entire explanation for turn-of-the-year seasonality.",
+      "Industry momentum accounts for much of the individual stock return persistence."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Identifying Tax-Depressed Equities and Timing Entry",
+     "t": [
+      "To build a disciplined process for capturing year-end mean reversion, traders must execute a systematic screening process across candidate equities.",
+      "First, measure the relative performance gap between candidate equities and benchmark indices. Isolate assets exhibiting negative 1-year returns during an overall positive index year to confirm substantial tax-loss selling motivation.",
+      "Second, analyze volume contraction during late December sessions. A decrease in selling volume near key technical support levels signals that tax-harvesting liquidations are exhausting.",
+      "Third, establish precise risk parameters based on account equity capital before placing mean-reversion entries ahead of the January turn."
+     ]
+    },
+    {
+     "h": "Worked Example on Today's Figures: NVDA and TSLA Reversion Setups",
+     "t": [
+      "Tesla exhibits a 1-year return of -19.0%, while the S&P 500 holds a 1-year return of 8.48%. The resulting relative underperformance spread stands at 27.48 percentage points.",
+      "Nvidia shows a 1-year return of -18.78%. Compared to the S&P 500 annual return of 8.48%, Nvidia reflects a relative underperformance spread of 27.26 percentage points.",
+      "Consider a hypothetical account capital of 100000 USD with a maximum risk allowance per trade of 1.0%, allocating 1000.00 USD total risk.",
+      "Using Tesla's closing price of 391.54 USD, setting a hypothetical stop-loss 5.0% below the entry price establishes a per-share risk distance of 19.58 USD.",
+      "Dividing the 1000.00 USD total risk allowance by the 19.58 USD per-share risk distance yields a calculated position size of 51.07 shares.",
+      "Multiplying 51.07 shares by the 391.54 USD purchase price results in a total capital commitment of 19995.95 USD."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid: Wash-Sale Rules, Volume Traps, and Liquidity Risk",
+     "t": [
+      "Trading tax-loss mean reversion carries key market structural risks that demand careful risk management.",
+      "Equities subject to short-sale constraints and low lending supply display lower price efficiency. Relaxing short-sale constraints is not associated with an increase in price instability.",
+      "Traders must distinguish between tax-driven order flow and worsening business fundamentals. For example, Nvidia's credit rating reduction to AA- from AA by S&P Global reflects ongoing downside credit risks stemming from potential export-control violations and oversight issues, which represents structural fundamental risk rather than temporary tax selling."
+     ]
+    }
+   ],
+   "checklist": [
+    "Studies show that stock price efficiency and lending supply are impacted by short-sale constraints.",
+    "Calculate exact position sizing using fixed account risk percentages and volatility-based stop-loss distances.",
+    "Confirm bid-ask spreads remain tight to ensure low transaction costs."
+   ],
+   "mistakes": [
+    "Checking short-selling constraints and lending supply dynamics.",
+    "Failing to account for industry momentum forces that account for much of the individual stock momentum anomaly."
+   ],
+   "terms": [
+    [
+     "Tax-Loss Harvesting",
+     "The practice of selling underperforming assets at a loss near year-end to offset realized capital gains for tax purposes."
+    ],
+    [
+     "Bid-Ask Spread",
+     "The difference between the ask price quoted for an immediate sale and the bid price for an immediate purchase in a security."
+    ],
+    [
+     "Mean Reversion",
+     "A financial theory suggesting that asset prices and return metrics eventually return back toward their long-term average level."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "فشارهای ناشی از برداشت زیان مالیاتی و بازگشت به میانگین سهام در پایان سال",
+   "dek": "یک راهنمای کمی برای درک ناهنجاری‌های فروش پایان سال و سنجش موقعیت‌های بازگشت به میانگین برای سهام با عملکرد ضعیف‌تر در بازارهای جهانی.",
+   "sections": [
+    {
+     "h": "چشم‌انداز کنونی: دینامیک‌های فروش با هدف برداشت زیان مالیاتی در اواخر دسامبر 2026",
+     "t": [
+      "شاخص S&P 500 در سطح 7349.16 بسته شد و رشد 1 ساله 8.48% و افزایش 1 هفته‌ای 5.22% را ثبت کرد.",
+      "سهام Tesla در قیمت 391.54 بسته شد که بازدهی 1 ساله -19.0% را نشان می‌دهد. در همین حال، Nvidia در 141.44 بسته شد که طی سال گذشته -18.78% کاهش داشته است. Nvidia پس از تنزل رتبه اعتباری توسط S&P Global از AA به AA- به دلیل تخلفات احتمالی از مقررات کنترل صادرات و ضعف در نظارت مدیریتی، با فشار فروش اضافی مواجه شد. این روند نزولی به نفع استراتژی‌های معکوس تمام شد؛ به طوری که ETF معکوس GraniteShares 2x Short NVDA Daily در طول سه ماهه چهارم بیش از 40% جهش کرد.",
+      "انتظارات کلان اقتصادی هم‌زمان با این تغییر موقعیت سهام در پایان سال، محیط نرخ بهره مشخصی را ارائه می‌دهد. احتمالات ضمنی بازار Kalshi نشان می‌دهد که محدوده هدف نرخ بهره فدرال رزرو 4.0–4.25% است و احتمال 83.1% برای افزایش 25 پایه‌ای نرخ بهره در جلسه 2027-01-27 وجود دارد."
+     ]
+    },
+    {
+     "h": "مفهوم: ریزساختار برداشت زیان مالیاتی و ناهنجاری چرخش سال",
+     "t": [
+      "برداشت زیان مالیاتی زمانی رخ می‌دهد که فعالان بازار دارایی‌های با عملکرد ضعیف را قبل از پایان سال می‌فروشند تا زیان‌های سرمایه‌ای را محقق کنند؛ زیان‌هایی که سپس برای جبران سودهای سرمایه‌ای مشمول مالیات استفاده می‌شوند. این جریان سفارشات فصلی، عدم تعادل موقتی در عرضه سهام ایجاد می‌کند و قیمت دارایی‌ها را بدون توجه به معیارهای بنیادی کسب‌وکار، به زیر سطح تعادل کوتاه‌مدت آن‌ها می‌راند.",
+      "اسپرد قیمت پیشنهادی خرید و فروش (Bid-Ask Spread) نشان‌دهنده تفاوت بین قیمت پیشنهادی فروش (Ask) برای فروش فوری و قیمت پیشنهادی خرید (Bid) برای خرید فوری است و به عنوان معیار مستقیمی برای نقدشوندگی بازار و اصطکاک معاملاتی عمل می‌کند.",
+      "به محض اینکه تقویم مقرراتی وارد ژانویه می‌شود، عرضه ناشی از انگیزه مالیاتی به یکباره فروکش می‌کند. این توقف نقدکردن‌های اجباری اغلب منجر به ناهنجاری چرخش سال می‌شود که در آن، سهامی که به شدت فروخته شده‌اند با بازگشت تقاضای خرید، بازگشت به میانگین سریعی را تجربه می‌کنند."
+     ]
+    },
+    {
+     "h": "تحقیقات تجربی: شواهدی بر فشار فروش پایان سال و معکوس شدن روندها در ژانویه",
+     "t": [
+      "بازده سهام شرکت‌های کوچک و اوراق قرضه با رتبه پایین در ماه ژانویه همبستگی بیشتری با سطوح قبلی قیمت دارایی‌ها نسبت به سایر ایام سال دارند.",
+      "برای ارزیابی اینکه آیا مشوق‌های مالیاتی به طور کامل این رفتار را توضیح می‌دهند یا خیر، بازده سهام کانادا در دوره 1951 تا 1980 مورد بررسی قرار گرفت. بازده ماه ژانویه در کانادا، قبل و بعد از معرفی مالیات بر عایدی سرمایه توسط کانادا در سال 1973، از بازده سایر ماه‌های سال فراتر رفت که نشان می‌دهد فروش با هدف برداشت زیان مالیاتی، تنها دلیل فصلی بودن چرخش سال نیست.",
+      "مومنتوم صنعت بخش عمده‌ای از تداوم بازدهی سهام فردی را توضیح می‌دهد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: شناسایی سهام افت‌کرده از محل مالیات و زمان‌بندی ورود",
+     "t": [
+      "برای ایجاد یک فرآیند منضبط جهت شکار بازگشت به میانگین در پایان سال، معامله‌گران باید یک فرآیند غربالگری سیستماتیک را روی سهام کاندید اجرا کنند.",
+      "نخست، شکاف عملکرد نسبی بین سهام کاندید و شاخص‌های مرجع را اندازه‌گیری کنید. دارایی‌هایی را که بازدهی 1 ساله منفی در یک سال کاملاً مثبت شاخص نشان می‌دهند جدا کنید تا انگیزه بالای فروش با هدف برداشت زیان مالیاتی تایید شود.",
+      "دوم، کاهش حجم معاملات را در جلسات اواخر دسامبر تحلیل کنید. کاهش حجم فروش در نزدیکی سطوح حمایت فنی کلیدی نشان می‌دهد که نقد کردن‌های ناشی از برداشت مالیاتی در حال اتمام است.",
+      "سوم، پارامترهای دقیق ریسک را بر اساس سرمایه حساب قبل از ورود به معاملاتی که هدفشان بازگشت به میانگین پیش از چرخش ژانویه است، تعیین کنید."
+     ]
+    },
+    {
+     "h": "نمونه عملی روی آمار امروز: موقعیت‌های بازگشت به میانگین در NVDA و TSLA",
+     "t": [
+      "سهام Tesla بازده 1 ساله -19.0% را نشان می‌دهد، در حالی که S&P 500 بازده 1 ساله 8.48% دارد. اسپرد ضعیف‌تر بودن عملکرد نسبی حاصل برابر با 27.48 واحد درصد است.",
+      "سهام Nvidia بازده 1 ساله -18.78% را نشان می‌دهد. در مقایسه با بازده سالانه 8.48% شاخص S&P 500، سهام Nvidia اسپرد ضعیف‌تر بودن عملکرد نسبی 27.26 واحد درصد را منعکس می‌کند.",
+      "یک سرمایه فرض شده در حساب به میزان 100000 USD با حداکثر ریسک مجاز 1.0% در هر معامله را در نظر بگیرید که مجموعاً 1000.00 USD ریسک تخصیص می‌دهد.",
+      "با استفاده از قیمت پایانی 391.54 USD برای Tesla، تعیین یک حد زیان فرضی (Stop-Loss) در 5.0% زیر قیمت ورود، فاصله ریسک هر سهم را 19.58 USD تعیین می‌کند.",
+      "تقسیم 1000.00 USD کل ریسک مجاز بر 19.58 USD فاصله ریسک هر سهم، حجم پوزیشن محاسبه‌شده 51.07 سهم را به دست می‌دهد.",
+      "ضرب 51.07 سهم در قیمت خرید 391.54 USD منجر به تخصیص کل سرمایه به میزان 19995.95 USD می‌شود."
+     ]
+    },
+    {
+     "h": "مدیریت ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد: قوانین Wash-Sale، تله‌های حجم و ریسک نقدشوندگی",
+     "t": [
+      "معامله بر اساس بازگشت به میانگین زیان مالیاتی، ریسک‌های ساختاری کلیدی بازار را به همراه دارد که نیازمند مدیریت ریسک دقیق است.",
+      "سهامی که با محدودیت‌های فروش استقراضی (Short-Sale) و عرضه کم وام‌دهی مواجه هستند، کارایی قیمتی پایین‌تری نشان می‌دهند. کاهش محدودیت‌های فروش استقراضی با افزایش بی‌ثباتی قیمت همراه نیست.",
+      "معامله‌گران باید بین جریان سفارشات مالیاتی و تضعیف مولفه‌های بنیادی کسب‌وکار تمایز قائل شوند. به عنوان مثال، کاهش رتبه اعتباری Nvidia به AA- از AA توسط S&P Global نشان‌دهنده ریسک‌های اعتباری نزولی مداوم ناشی از تخلفات احتمالی کنترل صادرات و مسائل نظارتی است که نشان‌دهنده ریسک بنیادی ساختاری است نه فروش موقت مالیاتی."
+     ]
+    }
+   ],
+   "checklist": [
+    "مطالعات نشان می‌دهد که کارایی قیمت سهام و عرضه وام‌دهی تحت تاثیر محدودیت‌های فروش استقراضی قرار دارند.",
+    "حجم دقیق پوزیشن را با استفاده از درصدهای ثابت ریسک حساب و فواصل حد زیان بر اساس نوسانات محاسبه کنید.",
+    "تایید کنید که اسپرد قیمت پیشنهادی خرید و فروش فشرده باقی می‌ماند تا از پایین بودن هزینه‌های معاملاتی اطمینان حاصل شود."
+   ],
+   "mistakes": [
+    "بررسی محدودیت‌های فروش استقراضی و دینامیک‌های عرضه وام‌دهی.",
+    "عدم در نظر گرفتن نیروهای مومنتوم صنعت که بخش عمده‌ای از ناهنجاری مومنتوم سهام فردی را تشکیل می‌دهند."
+   ],
+   "terms": [
+    [
+     "Tax-Loss Harvesting",
+     "روش فروش دارایی‌های کم‌بازده با زیان در نزدیکی پایان سال برای جبران سودهای سرمایه‌ای محقق‌شده به منظور مقاصد مالیاتی."
+    ],
+    [
+     "Bid-Ask Spread",
+     "تفاوت بین قیمت پیشنهادی فروش برای معامله فوری و قیمت پیشنهادی خرید برای خرید فوری در یک اوراق بهادار."
+    ],
+    [
+     "Mean Reversion",
+     "یک تئوری مالی که پیشنهاد می‌کند قیمت دارایی‌ها و معیارهای بازدهی در نهایت به سطح میانگین بلندمدت خود بازمی‌گردند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پەستانەکانی دروێنەی زەرەری باج و گەڕانەوە بۆ ناوەند لە پشکەکانی کۆتایی ساڵدا",
+   "dek": "ڕێنماییەکی چەندایەتی بۆ تێگەیشتن لە ناڕێکییەکانی فڕۆشتنی کۆتایی ساڵ و پێوانی ڕێکخستنەکانی گەڕانەوە بۆ ناوەند بۆ ئەو پشکانەی لە بازاڕە جیهانییەکاندا ئاستیان نزمە.",
+   "sections": [
+    {
+     "h": "کۆنتێکستی ئێستا: دینامیکی فڕۆشتنی زەرەری باج لە کۆتایی دیسەمبەری 2026",
+     "t": [
+      "پێوەری S&P 500 لەسەر 7349.16 داخرایەوە، بە قازانجی 1 ساڵەی 8.48% و بەرزبوونەوەی 1 هەفتەیی 5.22%.",
+      "پشکی Tesla لەسەر 391.54 داخرایەوە، کە ڕەنگدانەوەی گەڕانەوەی 1 ساڵەی -19.0%یە. لە هەمان کاتدا، Nvidia لەسەر 141.44 داخرایەوە، کە لە ساڵی ڕابردوودا -18.78% دابەزیوە. Nvidia ڕووبەڕووی پەستانی زیاتری فڕۆشتن بووەوە دوای دابەزاندنی پلەی پڵەپێدانی قەرزەکەی لەلایەن S&P Global بۆ AA- لە AA، بەهۆی ئەگەری سەرپێچیکردنی کۆنتڕۆڵەکانی هەناردەکردن و کەموکۆڕی لە چاودێری جێبەجێکاراندا. ئەم ئاڕاستەی بەرەو خوارەوە پاداشتی ستراتیجییە پێچەوانەکانی دایەوە، بەجۆرێک GraniteShares 2x Short NVDA Daily ETF زیاتر لە 40% لە چارەکی چوارەمدا زیادی کرد.",
+      "چاوەڕوانییە ئابوورییە گەورەکان ژینگەیەکی دیاریکراوی ڕێژەی سوود هاوشانی ئەم دووبارە شوێن گرتنەوەی پشکانی کۆتایی ساڵدا دەخەنە ڕوو. ئەگەری ئاماژەپێدراوی بازاڕ لە Kalshi ڕێژەی ئامانجی سندوقەکانی Fed لە 4.0–4.25% نیشان دەدات، بە ئەگەری 83.1% بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25bp لە کۆبوونەوەی 2027-01-27."
+     ]
+    },
+    {
+     "h": "چەمکەکە: میکانزمی دروێنەی زەرەری باج و ناڕێکی وەرچەرخانی ساڵ",
+     "t": [
+      "دروێنەی زەرەری باج کاتێک ڕوودەدات کە بەشداربووانی بازاڕ ئەو سەرمایانەی ئاستیان نزمە بەربلە کۆتایی ساڵ دەفڕۆشن بۆ بەدیهێنانی زەرەرەکانی سەرمایە، کە پاشان بەکاردێن بۆ قەرەبووکردنەوەی قازانجەکانی سەرمایەی باجدراو. ئەم جووڵەی داواکارییە وەرزییە دەبێتە هۆی ناهاوسەنگی کاتی لە خستنەڕووی پشکەکاندا، و نرخی سەرمایەکان ناچار دەکات بکەونە خوار ئاستی هاوسەنگی کورتخایەنی خۆیانەوە بێ گوێدانە پێوەرە بنەڕەتییەکانی بازرگانی.",
+      "جیاوازی نێوان نرخی کڕین و فڕۆشتن (Bid-Ask Spread) بریتییە لە جیاوازی نێوان نرخی دیاریکراوی فڕۆشتن بۆ فڕۆشتنی دەستبەجێ و نرخی کڕین بۆ کڕینی دەستبەجێ، کە وەک پێوەرێکی ڕاستەوخۆ بۆ نەقدینەی بازاڕ و ڕکێشی مامەڵەکان خزمەت دەکات.",
+      "کە ڕۆژژمێری ڕێکخستن دەگۆڕێت بۆ کانوونی دووەم، خستنەڕووی هاندراو بە باج بە شێوەیەکی لەناوچوو کەمدەبێتەوە. ئەم وەستانەی سەرمایە دەرکردنی ناچاری زۆرجار دەبێتە هۆی ناڕێکی لە وەرچەرخانی ساڵدا، کە تێیدا ئەو پشکانەی بە سەختی فڕۆشراون تووشی گەڕانەوەیەکی خێرا بۆ ناوەند دەبنەوە کاتێک ئارەزووی کڕین دەستپێدەکاتەوە."
+     ]
+    },
+    {
+     "h": "توێژینەوەی ئەزموونی: بەڵگەکان لەسەر پەستانی فڕۆشتنی کۆتایی ساڵ و پێچەوانەبوونەوەکانی کانوونی دووەم",
+     "t": [
+      "گەڕانەوەی پشکی کۆمپانیا بچووکەکان و سەنەدەکانی پلە نزم لە کانوونی دووەمدا پەیوەندییەکی بەرزتریان هەیە لەگەڵ ئاستەکانی پێشووی نرخی سەرمایەکان بە بەراورد بە باقی ساڵ.",
+      "بۆ تاقیکردنەوەی ئەوەی ئایا هاندەرە باجییەکان بە تەواوی بەرپرسن لەم ڕەفتارە، گەڕانەوەی پشکەکانی کانادا بۆ سەردەمی 1951 تا 1980 هەڵسەنگێندران. گەڕانەوەکانی کانوونی دووەم لە کانادا زیاترن لە گەڕانەوەی مانگەکانی تری ساڵ پێش و دوای ئەوەی کانادا باجی قازانجی سەرمایەی لە ساڵی 1973دا ناساند، کە نیشانی دەدات فڕۆشتنی زەرەری باج تەواوی ڕوونکردنەوەکە نییە بۆ وەرزێتی وەرچەرخانی ساڵ.",
+      "مۆمێنتۆمی تەکەنەلۆجیا و پیشەسازی بەرپرسە لە بەشێکی زۆری بەردەوامیی گەڕانەوەی پشکی تاکەکان."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دەستنیشانکردنی پشکە دابەزیوەکانی باج و کاتکردنی چوونەژوورەوە",
+     "t": [
+      "بۆ دروستکردنی پرۆسەیەکی ڕێکخراو بۆ گرتنی گەڕانەوە بۆ ناوەند لە کۆتایی ساڵدا، دەبێت بازرگانان پرۆسەیەکی فلتەرکردنی سیستماتیک لە سەرانسەری پشکە بەربژێرەکاندا جێبەجێ بکەن.",
+      "یەکەم، پێوانی کەلێنی ئاستی ڕێژەیی لە نێوان پشکە بەربژێرەکان و پێوەرە سەرەکییەکان بکە. ئەو سەرمایانەی گەڕانەوەی 1 ساڵەی نەرێنی لە ساڵێکی پێوەری ئەرێنیدا نیشان دەدەن جیا بکەرەوە بۆ پشتڕاستکردنەوەی هاندەری بەهێزی فڕۆشتنی زەرەری باج.",
+      "دووەم، شیکاری کەمبوونەوەی قەبارەی مامەڵەکان بکە لە دانیشتنەکانی کۆتایی دیسەمبەردا. کەمبوونەوەی قەبارەی فڕۆشتن لە نزیک ئاستە سەرەکییەکانی پشتیوانی تەکنیکی ئاماژەیە بۆ ئەوەی پاکتاوکردنی دروێنەی باج ڕوو لە نەمانە.",
+      "سێیەم، پارامەتری وردی مەترسی لەسەر بنەمای سەرمایەی هەژمارەکە دابنێ پێش تۆمارکردنی چوونەژوورەوەکانی گەڕانەوە بۆ ناوەند پێش وەرچەرخانی کانوونی دووەم."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسەکراو لەسەر ژمارەکانی ئەمرۆ: ڕێکخستنەکانی گەڕانەوەی NVDA و TSLA",
+     "t": [
+      "پشکی Tesla گەڕانەوەی 1 ساڵەی -19.0% نیشان دەدات، لە کاتێکدا S&P 500 گەڕانەوەی 1 ساڵەی 8.48%ی هەیە. ئەنجامی جیاوازی لاوازی ئاستی ڕێژەیی بریتییە لە 27.48 خاڵی سەدی.",
+      "پشکی Nvidia گەڕانەوەی 1 ساڵەی -18.78% نیشان دەدات. بە بەراورد بە گەڕانەوەی ساڵانەی S&P 500 کە 8.48%ە، Nvidia جیاوازی لاوازی ئاستی ڕێژەیی 27.26 خاڵی سەدی ڕەنگ دەداتەوە.",
+      "هەژمارکردنی سەرمایەیەکی گریمانەیی 100000 USD بە ڕێژەی ڕێگەپێدراوی مەترسیی زۆرترینی 1.0% بۆ هر مامەڵەیەک لە بەرچاو بگرە، کە تەرخانکردنی 1000.00 USD مەترسی گشتییە.",
+      "بە بەکارهێنانی نرخی داخرانی Tesla کە 391.54 USDە، داهێنانی Stop-Lossی گریمانەیی 5.0% لە خوار نرخی چوونەژوورەوە دابڕانی مەترسی سەر هەر پشکێک بە 19.58 USD دیاری دەکات.",
+      "دابەشکردنی 1000.00 USD مەترسی گشتی بەسەر 19.58 USD دابڕانی مەترسی سەر هەر پشکێک قەبارەی پۆزیشنەک بە 51.07 پشک دەستنیشان دەکات.",
+      "کەڕەتکردنی 51.07 پشک بەسەر نرخی کڕینی 391.54 USD ئەنجامی پابەندبوونی سەرمایەی گشتی 19995.95 USDی لێ دەکەوێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان بۆ دوورکەوتنەوە: یاساکانی Wash-Sale، تەڵەکانی قەبارە، و مەترسی نەقدینەیی",
+     "t": [
+      "بازرگانیکردن لەسەر گەڕانەوە بۆ ناوەندی زەرەری باج مەترسییە پێکهاتەیییە سەرەکییەکانی بازاڕی لەگەڵدایە کە پێویستیان بە بەڕێوەبردنی وردی مەترسی هەیە.",
+      "ئەو پشکانەی کەوتوونەتە ژێر بەربەستەکانی فڕۆشتنی کورتخایەن (Short-Sale) و خستنەڕووی کەمی قەرزدان کارایی نرخی نزمتریان هەیە. ئاسانکاری بەربەستەکانی فڕۆشتنی کورت پەیوەندیدار نیست بە زیاتربوونی نەبوونی سەقامگیری نرخ.",
+      "دەبێت بازرگانان جیاوازی بکەن لە نێوان ڕێڕەوی داواکاری ئاڕاستەکراو بە باج و خراپبوونی بنەماکانی بازرگانی. بۆ نموونە، دابەزاندنی پلەی قەرزی Nvidia بۆ AA- لە AA لەلایەن S&P Global ڕەنگدانەوەی مەترسییە بەردەوامەکانی قەرزە بەهۆی ئەگەری سەرپێچیکردنی کۆنتڕۆڵەکانی هەناردەکردن و کێشەکانی چاودێری، کە ئەمەش نوێنەرایەتی مەترسی پێکهاتەیی بنەڕەتی دەکات نەەک فڕۆشتنی کاتی باج."
+     ]
+    }
+   ],
+   "checklist": [
+    "توێژینەوەکان نیشان دەدەن کە کارایی نرخی پشک و خستنەڕووی قەرزدان لەژێر کاریگەری بەربەستەکانی فڕۆشتنی کورتخایەندان.",
+    "قەبارەی وردی پۆزیشنەکە بە هەژمارکردنی ڕێژەی سەدی جێگیری مەترسی هەژمارەکە و فاصلەی Stop-Loss لەسەر بنەمای گۆڕانکاری (Volatility) دیاری بکە.",
+    "پشتڕاست بکەرەوە کە Bid-Ask Spread بە تەنگی دەمێنێتەوە بۆ دڵنیابوون لە کەمی تێچووی مامەڵەکان."
+   ],
+   "mistakes": [
+    "پشکنینی بەربەستەکانی فڕۆشتنی کورتخایەن و دینامیکی خستنەڕووی قەرزدان.",
+    "فەرامۆشکردنی هێزەکانی مۆمێنتۆمی پیشەسازی کە بەرپرسن لە بەشێکی زۆری ناڕێکی مۆمێنتۆمی تاکە پشکەکان."
+   ],
+   "terms": [
+    [
+     "Tax-Loss Harvesting",
+     "کریاری فڕۆشتنی سەرمایەکانی ئاست نزم بە زەرەر لە نزیک کۆتایی ساڵدا بۆ قەرەبووکردنەوەی قازانجە بەدیهاتووەکانی سەرمایە بۆ مەبەستی باج."
+    ],
+    [
+     "Bid-Ask Spread",
+     "جیاوازی نێوان نرخی دیاریکراوی فڕۆشتن (Ask) بۆ فڕۆشتنی دەستبەجێ و نرخی کڕین (Bid) بۆ کڕینی دەستبەجێ لە سەرمایەیەکدا."
+    ],
+    [
+     "Mean Reversion",
+     "تیۆرییەکی داراییە کە پێشنیار دەکات نرخی سەرمایەکان و پێوەرەکانی گەڕانەوە لە کۆتاییدا دەگەڕێنەوە بەرەو ئاستی ناوەندی درێژخایەنی خۆیان."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T06:06:30+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 141.44 on 2026-12-21; change over 1 day: 0.16%; change over 1 week: 14.42%; change over 1 month: -3.11%; change over 1 year: -18.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T06:06:31+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Tesla — Tesla · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/TSLA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Tesla (USD), source Tesla · Yahoo Finance: daily close 391.54 on 2026-12-21; change over 1 day: -0.46%; change over 1 week: 7.99%; change over 1 month: 4.58%; change over 1 year: -19.0%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T06:06:31+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "This Nvidia ETF is up about 40% in the quarter. Think twice before you hop in",
+   "url": "https://www.cnbc.com/2026/12/22/nvidia-inverse-etf-performance-and-risks.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-22T20:56: This Nvidia ETF is up about 40% in the quarter. Think twice before you hop in. The article's own text: Inverse ETFs that bet against the chip giant are surging in the fourth quarter, but they aren't the best funds for long-term investors. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Traders who've been betting against beleaguered chip giant Nvidia have been having a merry fourth quarter, but those who want to get in on the trade should proceed with caution. Shares of Nvidia have cratered 40% in the fourth quarter as the company contends with scandals swirling around CEO Jensen Huang , ranging from an extramarital affair with an alleged Chinese spy to scrutiny over export controls. The stock was dealt another blow on Tuesday after S&P Global Ratings cut Nvidia's long-term credit rating to AA- from AA, pointing to \"potential export-control violations\" and \"deficiencies in executive oversight.\" Nvidia shareholders' pain has resulted in significant gain for traders in inverse ETFs that short the stock, however. The GraniteShares 2x Short NVDA Daily ETF (NVD) , which aims for two times the underlying stock's inverse performance and resets daily, is up more than 40% in the fourth quarter. The T-Rex 2X Inverse Nvidia Daily Target ETF (NVDQ) is up about as much in the period. Nvidia vs GraniteShares 2x…",
+   "checked": {
+    "at": "2026-12-23T06:06:31+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Nvidia credit rating cut by S&P Global due to ‘potential export-control violations’ and ‘executive oversight’",
+   "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-22T17:40: Nvidia credit rating cut by S&P Global due to ‘potential export-control violations’ and ‘executive oversight’. The article's own text: Nvidia's financial fundamentals remain strong but \"potential export-control violations and ongoing investigations pose downside credit risks,\" S&P said. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Nvidia's long-term credit rating was lowered by one notch to AA- from AA by S&P Global Ratings Tuesday, in a move that could have broad implications for the larger artificial intelligence credit market. \"NVIDIA's business and financial fundamentals remain strong but potential export-control violations and ongoing investigations pose downside credit risks,\" S&P said in the report. \"The negative outlook reflects the evolving nature of recent developments and the potential for a downgrade if further assessment, or findings from ongoing investigations and related disclosures, indicates that NVIDIA's reputation or business prospects have been materially impaired,\" the ratings agency added. The report also cited \"deficiencies in executive oversight\" for the chipmaker which recently reinstated scandal-plagued Jensen Huang to the CEO post. Nvidia shares, which were already lower before the credit change, closed down 4.6% on Tuesday. The new rating still keeps the company in the high-end tier of…",
+   "checked": {
+    "at": "2026-12-23T06:06:31+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-23",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 83.1, \"hold\": 14.4, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 60.4, \"hold\": 34.3, \"cut 25bp\": 3.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-23T06:06:31+00:00",
+    "status": 429
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Bid–ask spread",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bid%E2%80%93ask_spread",
+   "date": "2026-02-21",
+   "excerpt": "The bid–ask spread is the difference between the prices quoted for an immediate sale (ask) and an immediate purchase (bid) for stocks, futures contracts, options, or currency pairs in some auction scenario. The size of the bid–ask spread in a security is one measure of the liquidity of the market and of the size of the transaction cost. If the spread is 0 then it is a frictionless asset.",
+   "checked": {
+    "at": "2026-12-23T06:06:33+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Predicting returns in the stock and bond markets",
+   "url": "https://doi.org/10.1016/0304-405x(86)90070-x",
+   "publisher": "Journal of Financial Economics",
+   "authors": [
+    "Donald B. Keim",
+    "Robert F. Stambaugh"
+   ],
+   "date": "1986",
+   "cited_by": 1935,
+   "excerpt": "Several predetermined variables that reflect levels of bond and stock prices appear to predict returns on common stocks of firms of various sizes, long-term bonds of various default risks, and default-free bonds of various maturities. The returns on small-firm stocks and low-grade bonds are more highly correlated in January than in the rest of the year with previous levels of asset prices, especially prices of small-firm stocks. Seasonality is found in several conditional risk measures, but such seasonality is unlikely to explain, and in some cases is opposite to, the seasonal found in mean returns.",
+   "checked": {
+    "at": "2026-12-23T06:06:33+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Turn-of-the-Year in Canada",
+   "url": "https://doi.org/10.1111/j.1540-6261.1984.tb03867.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Ángel Berges",
+    "John J. McConnell",
+    "Gary G. Schlarbaum"
+   ],
+   "date": "1984",
+   "cited_by": 245,
+   "excerpt": "A number of investigators have reported that January stock returns in the U.S. exceed returns for other months of the year. This paper documents a similar finding for Canadian stocks over the period 1951–1980. However, Canada did not introduce a capital gains tax until 1973 and the paper reports that January returns in Canada exceed returns for other months of the year before and after this date. Thus, these data do not support the tax‐loss‐selling‐pressure hypothesis as the entire explanation for the turn‐of‐the‐year effect in stock returns, nor, by implication, do they support the tax‐loss‐selling‐pressure hypothesis as the complete explanation for the “small firm” effect in U.S. stocks returns.",
+   "checked": {
+    "at": "2026-12-23T06:06:33+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Do Industries Explain Momentum?",
+   "url": "https://doi.org/10.1111/0022-1082.00146",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Tobias J. Moskowitz",
+    "Mark S. Grinblatt"
+   ],
+   "date": "1999",
+   "cited_by": 2092,
+   "excerpt": "This paper documents a strong and prevalent momentum effect in industry components of stock returns which accounts for much of the individual stock momentum anomaly. Specifically, momentum investment strategies, which buy past winning stocks and sell past losing stocks, are significantly less profitable once we control for industry momentum. By contrast, industry momentum investment strategies, which buy stocks from past winning industries and sell stocks from past losing industries, appear highly profitable, even after controlling for size, book‐to‐market equity, individual stock momentum, the cross‐sectional dispersion in mean returns, and potential microstructure influences.",
+   "checked": {
+    "at": "2026-12-23T06:06:33+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Price Efficiency and Short Selling",
+   "url": "https://doi.org/10.1093/rfs/hhq124",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Pedro A. C. Saffi",
+    "Kári Sigurðsson"
+   ],
+   "date": "2010",
+   "cited_by": 704,
+   "excerpt": "This article presents a study of how stock price efficiency and return distributions are affected by short-sale constraints. The study is based on a global dataset, from 2005 to 2008, that includes more than 12,600 stocks from 26 countries. We present two main findings. First, lending supply has a significant impact on efficiency. Stocks with higher short-sale constraints, measured as low lending supply, have lower price efficiency. Second, relaxing short-sales constraints is not associated with an increase in either price instability or the occurrence of extreme negative returns.",
+   "checked": {
+    "at": "2026-12-23T06:06:33+00:00",
+    "status": 302
+   },
+   "n": 11
+  }
+ ],
+ "words": 775,
+ "read_min": 4,
+ "check": {
+  "supported": 21,
+  "partial": 10,
+  "unsupported": 2,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "NVDA",
+    "name": "Nvidia",
+    "unit": "USD",
+    "source": "Nvidia · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/NVDA/",
+    "pts": [
+     [
+      "2026-06-24",
+      199.0
+     ],
+     [
+      "2026-06-25",
+      195.74
+     ],
+     [
+      "2026-06-26",
+      192.53
+     ],
+     [
+      "2026-06-29",
+      194.97
+     ],
+     [
+      "2026-06-30",
+      200.09
+     ],
+     [
+      "2026-07-01",
+      197.58
+     ],
+     [
+      "2026-07-02",
+      194.83
+     ],
+     [
+      "2026-07-06",
+      195.55
+     ],
+     [
+      "2026-07-07",
+      196.93
+     ],
+     [
+      "2026-07-08",
+      204.12
+     ],
+     [
+      "2026-07-09",
+      202.78
+     ],
+     [
+      "2026-07-10",
+      210.96
+     ],
+     [
+      "2026-07-13",
+      203.53
+     ],
+     [
+      "2026-07-14",
+      211.8
+     ],
+     [
+      "2026-07-15",
+      212.5
+     ],
+     [
+      "2026-07-16",
+      207.4
+     ],
+     [
+      "2026-07-17",
+      202.81
+     ],
+     [
+      "2026-07-20",
+      203.28
+     ],
+     [
+      "2026-07-21",
+      207.29
+     ],
+     [
+      "2026-07-22",
+      212.06
+     ],
+     [
+      "2026-07-23",
+      208.76
+     ],
+     [
+      "2026-07-24",
+      206.84
+     ],
+     [
+      "2026-07-27",
+      196.51
+     ],
+     [
+      "2026-07-28",
+      197.01
+     ],
+     [
+      "2026-07-29",
+      190.01
+     ],
+     [
+      "2026-07-30",
+      195.04
+     ],
+     [
+      "2026-07-31",
+      200.75
+     ],
+     [
+      "2026-08-03",
+      206.64
+     ],
+     [
+      "2026-08-04",
+      211.94
+     ],
+     [
+      "2026-08-05",
+      219.22
+     ],
+     [
+      "2026-08-06",
+      218.99
+     ],
+     [
+      "2026-08-07",
+      223.96
+     ],
+     [
+      "2026-08-10",
+      217.55
+     ],
+     [
+      "2026-08-11",
+      217.5
+     ],
+     [
+      "2026-08-12",
+      224.09
+     ],
+     [
+      "2026-08-13",
+      225.3
+     ],
+     [
+      "2026-08-14",
+      225.16
+     ],
+     [
+      "2026-08-17",
+      225.01
+     ],
+     [
+      "2026-08-18",
+      219.74
+     ],
+     [
+      "2026-08-19",
+      217.56
+     ],
+     [
+      "2026-08-20",
+      216.85
+     ],
+     [
+      "2026-08-21",
+      214.72
+     ],
+     [
+      "2026-08-24",
+      208.48
+     ],
+     [
+      "2026-08-25",
+      213.05
+     ],
+     [
+      "2026-08-26",
+      209.66
+     ],
+     [
+      "2026-08-27",
+      227.98
+     ],
+     [
+      "2026-08-28",
+      217.55
+     ],
+     [
+      "2026-08-31",
+      220.78
+     ],
+     [
+      "2026-09-01",
+      217.44
+     ],
+     [
+      "2026-09-02",
+      224.41
+     ],
+     [
+      "2026-09-03",
+      228.45
+     ],
+     [
+      "2026-09-04",
+      230.36
+     ],
+     [
+      "2026-09-08",
+      225.73
+     ],
+     [
+      "2026-09-09",
+      223.67
+     ],
+     [
+      "2026-09-10",
+      218.36
+     ],
+     [
+      "2026-09-11",
+      218.29
+     ],
+     [
+      "2026-09-14",
+      210.96
+     ],
+     [
+      "2026-09-15",
+      212.17
+     ],
+     [
+      "2026-09-16",
+      213.9
+     ],
+     [
+      "2026-09-17",
+      219.34
+     ],
+     [
+      "2026-09-18",
+      222.27
+     ],
+     [
+      "2026-09-21",
+      227.38
+     ],
+     [
+      "2026-09-22",
+      228.87
+     ],
+     [
+      "2026-09-23",
+      225.51
+     ],
+     [
+      "2026-09-24",
+      224.58
+     ],
+     [
+      "2026-09-25",
+      225.07
+     ],
+     [
+      "2026-09-28",
+      228.86
+     ],
+     [
+      "2026-09-29",
+      227.21
+     ],
+     [
+      "2026-09-30",
+      228.38
+     ],
+     [
+      "2026-10-01",
+      230.86
+     ],
+     [
+      "2026-10-02",
+      233.95
+     ],
+     [
+      "2026-10-05",
+      238.9
+     ],
+     [
+      "2026-10-06",
+      239.24
+     ],
+     [
+      "2026-10-07",
+      237.47
+     ],
+     [
+      "2026-10-08",
+      230.48
+     ],
+     [
+      "2026-10-09",
+      229.28
+     ],
+     [
+      "2026-10-12",
+      226.32
+     ],
+     [
+      "2026-10-13",
+      228.52
+     ],
+     [
+      "2026-10-14",
+      221.3
+     ],
+     [
+      "2026-10-15",
+      217.23
+     ],
+     [
+      "2026-10-16",
+      214.13
+     ],
+     [
+      "2026-10-19",
+      217.09
+     ],
+     [
+      "2026-10-20",
+      216.47
+     ],
+     [
+      "2026-10-21",
+      221.97
+     ],
+     [
+      "2026-10-22",
+      212.21
+     ],
+     [
+      "2026-10-23",
+      210.96
+     ],
+     [
+      "2026-10-26",
+      216.0
+     ],
+     [
+      "2026-10-27",
+      217.94
+     ],
+     [
+      "2026-10-28",
+      215.38
+     ],
+     [
+      "2026-10-29",
+      213.66
+     ],
+     [
+      "2026-10-30",
+      204.64
+     ],
+     [
+      "2026-11-02",
+      202.06
+     ],
+     [
+      "2026-11-03",
+      206.69
+     ],
+     [
+      "2026-11-04",
+      200.13
+     ],
+     [
+      "2026-11-05",
+      181.6
+     ],
+     [
+      "2026-11-06",
+      186.64
+     ],
+     [
+      "2026-11-09",
+      178.67
+     ],
+     [
+      "2026-11-10",
+      168.89
+     ],
+     [
+      "2026-11-11",
+      173.73
+     ],
+     [
+      "2026-11-12",
+      166.19
+     ],
+     [
+      "2026-11-13",
+      162.85
+     ],
+     [
+      "2026-11-16",
+      156.14
+     ],
+     [
+      "2026-11-17",
+      155.46
+     ],
+     [
+      "2026-11-18",
+      150.96
+     ],
+     [
+      "2026-11-19",
+      145.98
+     ],
+     [
+      "2026-11-20",
+      125.53
+     ],
+     [
+      "2026-11-23",
+      165.05
+     ],
+     [
+      "2026-11-24",
+      155.38
+     ],
+     [
+      "2026-11-25",
+      149.3
+     ],
+     [
+      "2026-11-27",
+      150.49
+     ],
+     [
+      "2026-11-30",
+      152.55
+     ],
+     [
+      "2026-12-01",
+      156.67
+     ],
+     [
+      "2026-12-02",
+      151.72
+     ],
+     [
+      "2026-12-03",
+      150.57
+     ],
+     [
+      "2026-12-04",
+      138.81
+     ],
+     [
+      "2026-12-07",
+      130.87
+     ],
+     [
+      "2026-12-08",
+      129.86
+     ],
+     [
+      "2026-12-09",
+      132.82
+     ],
+     [
+      "2026-12-10",
+      125.57
+     ],
+     [
+      "2026-12-11",
+      127.53
+     ],
+     [
+      "2026-12-14",
+      123.62
+     ],
+     [
+      "2026-12-15",
+      119.22
+     ],
+     [
+      "2026-12-16",
+      123.28
+     ],
+     [
+      "2026-12-17",
+      137.77
+     ],
+     [
+      "2026-12-18",
+      141.22
+     ],
+     [
+      "2026-12-21",
+      141.44
+     ]
+    ]
+   },
+   {
+    "id": "TSLA",
+    "name": "Tesla",
+    "unit": "USD",
+    "source": "Tesla · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/TSLA/",
+    "pts": [
+     [
+      "2026-06-24",
+      375.53
+     ],
+     [
+      "2026-06-25",
+      375.12
+     ],
+     [
+      "2026-06-26",
+      379.71
+     ],
+     [
+      "2026-06-29",
+      411.84
+     ],
+     [
+      "2026-06-30",
+      420.6
+     ],
+     [
+      "2026-07-01",
+      425.3
+     ],
+     [
+      "2026-07-02",
+      393.45
+     ],
+     [
+      "2026-07-06",
+      419.77
+     ],
+     [
+      "2026-07-07",
+      402.9
+     ],
+     [
+      "2026-07-08",
+      394.06
+     ],
+     [
+      "2026-07-09",
+      406.55
+     ],
+     [
+      "2026-07-10",
+      407.76
+     ],
+     [
+      "2026-07-13",
+      394.76
+     ],
+     [
+      "2026-07-14",
+      396.18
+     ],
+     [
+      "2026-07-15",
+      394.46
+     ],
+     [
+      "2026-07-16",
+      391.06
+     ],
+     [
+      "2026-07-17",
+      380.84
+     ],
+     [
+      "2026-07-20",
+      369.57
+     ],
+     [
+      "2026-07-21",
+      378.93
+     ],
+     [
+      "2026-07-22",
+      374.01
+     ],
+     [
+      "2026-07-23",
+      319.69
+     ],
+     [
+      "2026-07-24",
+      313.03
+     ],
+     [
+      "2026-07-27",
+      309.22
+     ],
+     [
+      "2026-07-28",
+      307.44
+     ],
+     [
+      "2026-07-29",
+      298.32
+     ],
+     [
+      "2026-07-30",
+      308.85
+     ],
+     [
+      "2026-07-31",
+      311.21
+     ],
+     [
+      "2026-08-03",
+      322.08
+     ],
+     [
+      "2026-08-04",
+      327.35
+     ],
+     [
+      "2026-08-05",
+      321.55
+     ],
+     [
+      "2026-08-06",
+      319.53
+     ],
+     [
+      "2026-08-07",
+      328.58
+     ],
+     [
+      "2026-08-10",
+      330.88
+     ],
+     [
+      "2026-08-11",
+      332.81
+     ],
+     [
+      "2026-08-12",
+      327.51
+     ],
+     [
+      "2026-08-13",
+      339.96
+     ],
+     [
+      "2026-08-14",
+      342.27
+     ],
+     [
+      "2026-08-17",
+      339.3
+     ],
+     [
+      "2026-08-18",
+      336.87
+     ],
+     [
+      "2026-08-19",
+      351.12
+     ],
+     [
+      "2026-08-20",
+      345.13
+     ],
+     [
+      "2026-08-21",
+      362.86
+     ],
+     [
+      "2026-08-24",
+      348.95
+     ],
+     [
+      "2026-08-25",
+      350.25
+     ],
+     [
+      "2026-08-26",
+      345.82
+     ],
+     [
+      "2026-08-27",
+      354.81
+     ],
+     [
+      "2026-08-28",
+      348.75
+     ],
+     [
+      "2026-08-31",
+      367.95
+     ],
+     [
+      "2026-09-01",
+      356.09
+     ],
+     [
+      "2026-09-02",
+      357.01
+     ],
+     [
+      "2026-09-03",
+      376.37
+     ],
+     [
+      "2026-09-04",
+      354.08
+     ],
+     [
+      "2026-09-08",
+      368.16
+     ],
+     [
+      "2026-09-09",
+      367.81
+     ],
+     [
+      "2026-09-10",
+      363.56
+     ],
+     [
+      "2026-09-11",
+      365.44
+     ],
+     [
+      "2026-09-14",
+      358.97
+     ],
+     [
+      "2026-09-15",
+      356.58
+     ],
+     [
+      "2026-09-16",
+      358.08
+     ],
+     [
+      "2026-09-17",
+      366.2
+     ],
+     [
+      "2026-09-18",
+      364.27
+     ],
+     [
+      "2026-09-21",
+      375.3
+     ],
+     [
+      "2026-09-22",
+      378.9
+     ],
+     [
+      "2026-09-23",
+      380.12
+     ],
+     [
+      "2026-09-24",
+      377.94
+     ],
+     [
+      "2026-09-25",
+      372.11
+     ],
+     [
+      "2026-09-28",
+      357.45
+     ],
+     [
+      "2026-09-29",
+      352.84
+     ],
+     [
+      "2026-09-30",
+      354.81
+     ],
+     [
+      "2026-10-01",
+      354.11
+     ],
+     [
+      "2026-10-02",
+      370.59
+     ],
+     [
+      "2026-10-05",
+      378.73
+     ],
+     [
+      "2026-10-06",
+      380.68
+     ],
+     [
+      "2026-10-07",
+      377.81
+     ],
+     [
+      "2026-10-08",
+      375.0
+     ],
+     [
+      "2026-10-09",
+      382.7
+     ],
+     [
+      "2026-10-12",
+      378.03
+     ],
+     [
+      "2026-10-13",
+      375.23
+     ],
+     [
+      "2026-10-14",
+      367.16
+     ],
+     [
+      "2026-10-15",
+      362.44
+     ],
+     [
+      "2026-10-16",
+      354.72
+     ],
+     [
+      "2026-10-19",
+      368.06
+     ],
+     [
+      "2026-10-20",
+      373.71
+     ],
+     [
+      "2026-10-21",
+      386.47
+     ],
+     [
+      "2026-10-22",
+      374.58
+     ],
+     [
+      "2026-10-23",
+      372.22
+     ],
+     [
+      "2026-10-26",
+      391.62
+     ],
+     [
+      "2026-10-27",
+      407.46
+     ],
+     [
+      "2026-10-28",
+      404.22
+     ],
+     [
+      "2026-10-29",
+      403.3
+     ],
+     [
+      "2026-10-30",
+      399.81
+     ],
+     [
+      "2026-11-02",
+      403.82
+     ],
+     [
+      "2026-11-03",
+      398.5
+     ],
+     [
+      "2026-11-04",
+      385.19
+     ],
+     [
+      "2026-11-05",
+      343.69
+     ],
+     [
+      "2026-11-06",
+      358.22
+     ],
+     [
+      "2026-11-09",
+      378.05
+     ],
+     [
+      "2026-11-10",
+      379.78
+     ],
+     [
+      "2026-11-11",
+      390.84
+     ],
+     [
+      "2026-11-12",
+      397.45
+     ],
+     [
+      "2026-11-13",
+      390.22
+     ],
+     [
+      "2026-11-16",
+      379.74
+     ],
+     [
+      "2026-11-17",
+      380.11
+     ],
+     [
+      "2026-11-18",
+      383.72
+     ],
+     [
+      "2026-11-19",
+      374.41
+     ],
+     [
+      "2026-11-20",
+      345.82
+     ],
+     [
+      "2026-11-23",
+      385.46
+     ],
+     [
+      "2026-11-24",
+      384.68
+     ],
+     [
+      "2026-11-25",
+      380.14
+     ],
+     [
+      "2026-11-27",
+      400.0
+     ],
+     [
+      "2026-11-30",
+      413.73
+     ],
+     [
+      "2026-12-01",
+      424.46
+     ],
+     [
+      "2026-12-02",
+      424.59
+     ],
+     [
+      "2026-12-03",
+      424.76
+     ],
+     [
+      "2026-12-04",
+      410.65
+     ],
+     [
+      "2026-12-07",
+      368.12
+     ],
+     [
+      "2026-12-08",
+      364.7
+     ],
+     [
+      "2026-12-09",
+      349.02
+     ],
+     [
+      "2026-12-10",
+      347.87
+     ],
+     [
+      "2026-12-11",
+      349.17
+     ],
+     [
+      "2026-12-14",
+      362.57
+     ],
+     [
+      "2026-12-15",
+      366.18
+     ],
+     [
+      "2026-12-16",
+      363.56
+     ],
+     [
+      "2026-12-17",
+      376.03
+     ],
+     [
+      "2026-12-18",
+      393.33
+     ],
+     [
+      "2026-12-21",
+      391.54
+     ]
+    ]
+   }
+  ]
+ },
+ "queue_n": 91,
+ "queue_by": "omid",
+ "publish_at": "2026-12-23T12:30:00Z"
+}

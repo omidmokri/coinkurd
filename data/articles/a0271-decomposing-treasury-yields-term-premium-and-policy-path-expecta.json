@@ -1,0 +1,2244 @@
+{
+ "slug": "a0271-decomposing-treasury-yields-term-premium-and-policy-path-expecta",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T06:15:55+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "DXY",
+  "SPX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-22",
+   "close": 5.011,
+   "chg_1d": 0.02,
+   "chg_1w": 3.55,
+   "chg_1m": 2.02,
+   "chg_1y": 20.72,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     1
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     10
+    ],
+    [
+     1,
+     2,
+     4
+    ],
+    [
+     9
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3
+   ],
+   [
+    2
+   ],
+   [],
+   [
+    9
+   ]
+  ],
+  "mistakes": [
+   [
+    10,
+    9
+   ],
+   [],
+   [
+    2,
+    4
+   ]
+  ],
+  "terms": [
+   [],
+   [],
+   [
+    5
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "5.011 - 4.848",
+      "result": "0.163",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(4.0 + 4.25) ÷ 2",
+      "result": "4.125",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.125 + (0.25 × 83.1 ÷ 100)",
+      "result": "4.33275",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "5.011 - 4.20",
+      "result": "0.811",
+      "given": {
+       "hypothetical 10-year expected policy rate (%)": 4.2
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1000000 × 1.0 ÷ 100",
+      "result": "10000",
+      "given": {
+       "hypothetical portfolio size (USD)": 1000000.0,
+       "risk allocation limit (%)": 1.0
+      }
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Decomposing Treasury Yields: Term Premium and Policy Path Expectations",
+   "dek": "Learn how to isolate short-rate policy expectations from term premium compensation to evaluate bond yield dynamics and manage portfolio duration effectively.",
+   "sections": [
+    {
+     "h": "Market Context: 5% Treasury Yields and Shifting January 2027 Fed Odds",
+     "t": [
+      "The United States bond market yields include the benchmark 10-year Treasury note closing at 5.011% on December 22, 2026. Along the yield curve, the 2-year Treasury note stands at 4.848%, while the long-dated 30-year Treasury bond reaches 5.409%. Investors are looking ahead to a key inflation gauge.",
+      "Monetary policy expectations have shifted higher within the current Federal funds target range of 4.0% to 4.25%. Market pricing on Kalshi indicates an 83.1% probability of a 25 basis point rate hike at the January 27, 2027 Federal Open Market Committee meeting, alongside a 14.4% probability of a hold and a 1.5% probability of a larger hike. Looking further to the March 17, 2027 meeting, odds indicate a 60.4% chance of a 25 basis point hike, a 34.3% chance of no change, and a 3.4% probability of a 25 basis point rate cut.",
+      "Traders are evaluating these policy path shifts alongside incoming economic data, including November headline personal consumption expenditures expected at a 3.7% year-over-year rate and December consumer confidence falling to 92.2 from 102.4. Meanwhile, global yield divergence is evident as China's 10-year government bond yield has dropped to a record low near 1.5%, where portfolio managers such as Rushabh Amin note that investors are pricing extended subdued nominal growth and accommodative conditions."
+     ]
+    },
+    {
+     "h": "The Theoretical Concept: Expectation Hypothesis vs Term Premium Compensation",
+     "t": [
+      "A yield curve displays the relationship between interest rates and time to maturity for comparable debt securities.",
+      "The Pure Expectation Hypothesis assumes that long-term yields equal the average of expected future short-term rates over the life of the bond. Under this theoretical assumption, investors would receive identical returns whether buying a 10-year bond or rolling over consecutive short-term Treasury bills over ten years. However, empirical market behavior regularly violates this pure hypothesis due to duration risk, supply shifts, and inflation uncertainty.",
+      "To explain structural deviations from pure rate expectations, a preferred-habitat model of the term structure demonstrates that maturity-specific demand shocks from specialized investor clienteles interact with risk-averse arbitrageurs, generating a dynamic term premium while preserving no-arbitrage conditions across the curve."
+     ]
+    },
+    {
+     "h": "Empirical Research: Lessons from ACM and Kim-Wright Term Structure Models",
+     "t": [
+      "Empirical macro-finance modeling integrates term structure dynamics with fundamental macroeconomic variables. Latent yield curve factors derived from no-arbitrage affine models contain strong macroeconomic and monetary policy foundations, with no evidence of slow partial policy rate adjustment by central banks.",
+      "Analyzing conditional yield volatility, research demonstrates that short-rate expectations become more volatile than term premia prior to economic recessions and periods of asset market distress. Their empirical findings show that the correlation between shocks to term premia and shocks to short-rate expectations averages near zero, though it fluctuates depending on the monetary policy stance.",
+      "Cross-asset volatility shocks exert distinct structural impacts on term premia. A positive shock to equity volatility (VIX) reduces the government bond term premium as investors shift portfolios away from riskier assets. In contrast, a positive shock to interest rate volatility (MOVE) raises the term premium, acting as a negative demand shock that alters yield curve slope depending on central bank policy reactions."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Decomposing Yield Curves Using Affine Vector Autoregressions",
+     "t": [
+      "To decompose a benchmark yield into policy expectations and term premium, traders decompose the zero-coupon yield into an expected rate sequence and a residual risk compensation term. The mathematical identity expresses the n-period yield as the average expected short rate over n periods plus the n-period term premium.",
+      "In practical portfolio management, affine vector autoregressions use state variables—including short-term policy rate expectations, inflation forecasts, and yield curve slope factors—to forecast the path of future short rates. By subtracting the model-implied average short rate from the nominal benchmark yield, traders isolate the term premium component.",
+      "When evaluating yield curve steepening, check whether the move is driven by an expanding term premium or higher short-rate expectations. An expanding term premium reflects fiscal supply pressure or heightened rate uncertainty, whereas rising short-rate expectations indicate strong fundamental growth."
+     ]
+    },
+    {
+     "h": "Worked Example: Step-by-Step Yield Decomposition on Today's 5.01% Benchmark",
+     "t": [
+      "To apply yield decomposition to current market data, we begin with the 10-year Treasury yield at 5.011% and the 2-year Treasury yield at 4.848%. Calculating the 10-year to 2-year yield spread provides an initial measure of overall curve steepness.",
+      "Next, we estimate the baseline short-term policy target midpoint from the current Federal funds target range of 4.0% to 4.25%.",
+      "Incorporating the 83.1% probability of a 25 basis point hike for January 2027 from Kalshi pricing, we calculate the probability-weighted expected target rate midpoint for January 2027.",
+      "Assuming an econometric model estimates the average expected short rate over a 10-year horizon at a hypothetical 4.20%, we subtract this policy path expectation from today's 5.011% benchmark yield to isolate the 10-year term premium.",
+      "Now consider a hypothetical macro portfolio of 1,000,000 USD with a maximum risk tolerance of 1.0% per trade. We calculate the maximum allowable dollar loss for a duration trade.",
+      "By matching trade position sizes strictly to term premium shifts and modified duration limits, traders can systematically protect macro portfolios from unexpected yield spikes."
+     ]
+    },
+    {
+     "h": "Risk Execution and Common Pitfalls in Duration and Curve-Steepening Trades",
+     "t": [
+      "A common analytical error in macro trading is assuming that yield curve steepening always signals central bank easing or growth acceleration. An AI borrowing spree may leave home buyers stuck with 7% mortgage rates next year.",
+      "Ignoring global macro divergence creates severe positioning errors. While US yields remain high with 10-year benchmark rates above 5.011%, China's 10-year yield sits at record lows of around 1.5%, reflecting structural domestic demand weakness and heavy bond buying by cautious households.",
+      "Yield curve movements can be analyzed by separating MOVE interest rate volatility from VIX equity volatility. A positive shock to MOVE raises the term premium, whereas a positive shock to VIX reduces the term premium as investors shift portfolios away from riskier assets."
+     ]
+    }
+   ],
+   "checklist": [
+    "Extract market-implied short rate probabilities from prediction markets or futures prior to calculating long-term policy expectations.",
+    "Compute nominal yield spreads across 2-year, 10-year, and 30-year maturities to establish baseline curve steepness.",
+    "Subtract the expected short-rate path from the benchmark nominal yield to isolate the expanded term premium.",
+    "Cross-reference MOVE interest rate volatility against VIX equity volatility to verify whether term premium shifts are driven by interest rate uncertainty or flight to quality."
+   ],
+   "mistakes": [
+    "Treating all yield increases as signs of central bank rate hikes while ignoring term premium expansion driven by volatility shocks.",
+    "Over-leveraging fixed income duration without scaling position sizes to modified duration and potential basis-point yield shocks.",
+    "Assuming global bond yield movements are uniform, ignoring sharp regional divergences like China's record-low yields versus high US Treasury yields."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "The extra yield investors demand for holding a long-term bond rather than repeatedly rolling over short-term debt over the same period."
+    ],
+    [
+     "Pure Expectation Hypothesis",
+     "An economic theory postulating that long-term interest rates equal the mathematical average of expected future short-term rates."
+    ],
+    [
+     "Yield Curve",
+     "A chart showing the relationship between interest rate yields and time to maturity for debt securities of equivalent credit quality."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "تجزیه بازده اوراق قرضه خزانه: صرف ریسک سررسید و انتظارات سیاستی",
+   "dek": "بیاموزید چگونه انتظارات سیاست پولی نرخ کوتاه‌مدت را از جبران صرف ریسک مدت جدا کنید تا دینامیک بازده اوراق قرضه را ارزیابی کرده و دوریشن سبد سرمایه‌گذاری را به‌طور مؤثر مدیریت نمایید.",
+   "sections": [
+    {
+     "h": "بستر بازار: بازده 5% اوراق خزانه و تغییر شانس‌های فد برای ژانویه 2027",
+     "t": [
+      "بازده بازار اوراق قرضه ایالات متحده شامل اوراق شاخص 10-ساله خزانه است که در 22 دسامبر 2026 در نرخ 5.011% بسته شد. در طول منحنی بازده، اوراق 2-ساله خزانه در سطح 4.848% قرار دارد، در حالی که اوراق بلندمدت 30-ساله خزانه به 5.409% می‌رسد. سرمایه‌گذاران چشم‌انتظار یک شاخص کلیدی تورم هستند.",
+      "انتظارات سیاست پولی در محدوده هدف فعلی نرخ بهره فدرال یعنی 4.0% تا 4.25% به سمت سطوح بالاتر تغییر یافته است. قیمت‌گذاری بازار در Kalshi نشان‌دهنده احتمال 83.1% برای افزایش 25 نقطه پایه‌ای نرخ بهره در نشست 27 ژانویه 2027 کمیته بازار باز فدرال (FOMC)، همراه با احتمال 14.4% برای عدم تغییر و احتمال 1.5% برای افزایش بزرگ‌تر است. نگاهی به نشست 17 مارس 2027 نشان می‌دهد شانس‌ها حاکی از احتمال 60.4% برای افزایش 25 نقطه پایه‌ای نرخ، احتمال 34.3% برای عدم تغییر و احتمال 3.4% برای کاهش 25 نقطه پایه‌ای نرخ بهره است.",
+      "معامله‌گران در حال ارزیابی این تغییرات مسیر سیاست پولی در کنار داده‌های اقتصادی تازه منتشرشده هستند، از جمله شاخص کلیدی مخارج مصرف شخصی ماه نوامبر که انتظار می‌رود در نرخ سالانه 3.7% باشد و اعتماد مصرف‌کننده ماه دسامبر که از 102.4 به 92.2 کاهش یافته است. در همین حال، واگرایی بازده جهانی مشهود است زیرا بازده اوراق قرضه دولتی 10-ساله چین به پایین‌ترین حد تاریخی خود در نزدیک 1.5% سقوط کرده است، جایی که مدیران سبد مانند Rushabh Amin اشاره می‌کنند که سرمایه‌گذاران در حال قیمت‌گذاری رشد اسمی ضعیف مداوم و شرایط تسهیلی هستند."
+     ]
+    },
+    {
+     "h": "مفهوم نظری: فرضیه انتظارات محض در برابر جبران صرف ریسک مدت",
+     "t": [
+      "منحنی بازده رابطه بین نرخ‌های بهره و زمان تا سررسید را برای اوراق بهادار بدهی مشابه نشان می‌دهد.",
+      "فرضیه انتظارات محض (Pure Expectation Hypothesis) فرض می‌کند که بازده‌های بلندمدت برابر با میانگین نرخ‌های کوتاه‌مدت آتی مورد انتظار در طول عمر اوراق قرضه است. تحت این فرض نظری، سرمایه‌گذاران چه یک اوراق 10-ساله بخرند و چه اسناد کوتاه‌مدت خزانه را به‌طور متوالی طی ده سال تمدید کنند، بازده یکسانی دریافت خواهند کرد. با این حال، رفتار تجربی بازار به‌دلیل ریسک دوریشن، تغییرات عرضه و عدم قطعیت تورم، به‌طور منظم این فرضیه محض را نقض می‌کند.",
+      "برای توضیح انحرافات ساختاری از انتظارات محض نرخ، مدل مسکن ترجیحی (Preferred-Habitat Model) از ساختار زمانی نشان می‌دهد که شوک‌های تقاضای ویژه سررسید از سوی مشتریان متخصص سرمایه‌گذار با معامله‌گران آربیتراژ ریسک‌گریز تعامل داشته و یک صرف ریسک مدت پویا ایجاد می‌کند، در حالی که شرایط عدم آربیتراژ را در سراسر منحنی حفظ می‌نماید."
+     ]
+    },
+    {
+     "h": "تحقیقات تجربی: درس‌هایی از مدل‌های ساختار زمانی ACM و Kim-Wright",
+     "t": [
+      "مدل‌سازی تجربی اقتصاد کلان-مالی، دینامیک ساختار زمانی را با متغیرهای بنیادی اقتصاد کلان تلفیق می‌کند. فاکتورهای پنهان منحنی بازده حاصل از مدل‌های افین عدم آربیتراژ دارای مبانی قوی اقتصاد کلان و سیاست پولی هستند، بدون اینکه هیچ مدرکی مبنی بر تعدیل تدریجی و کند نرخ سیاست گذاری توسط بانک‌های مرکزی وجود داشته باشد.",
+      "تحلیل نوسانات شرطی بازده و تحقیقات نشان می‌دهد که انتظارات نرخ کوتاه‌مدت پیش از رکودهای اقتصادی و دوره‌های بحران بازار دارایی، نوسان‌پذیرتر از صرف ریسک مدت می‌شوند. یافته‌های تجربی آن‌ها نشان می‌دهد که همبستگی بین شوک‌های وارد بر صرف ریسک مدت و شوک‌های وارد بر انتظارات نرخ کوتاه‌مدت به‌طور میانگین نزدیک به صفر است، اگرچه بستگی به رویکرد سیاست پولی تغییر می‌کند.",
+      "شوک‌های نوسان میان‌دارایی، تأثیرات ساختاری متمایزی بر صرف ریسک مدت وارد می‌کنند. یک شوک مثبت به نوسانات سهام (VIX) صرف ریسک مدت اوراق قرضه دولتی را کاهش می‌دهد زیرا سرمایه‌گذاران سبدهای خود را از دارایی‌های پرریسک‌تر دور می‌کنند. در مقابل، یک شوک مثبت به نوسانات نرخ بهره (MOVE) صرف ریسک مدت را افزایش داده و به‌عنوان یک شوک منفی تقاضا عمل می‌کند که بسته به واکنش‌های سیاست پولی بانک مرکزی، شیب منحنی بازده را تغییر می‌دهد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: تجزیه منحنی‌های بازده با استفاده از خودرگرسیون‌های برداری افین",
+     "t": [
+      "برای تجزیه بازده شاخص به انتظارات سیاست پولی و صرف ریسک مدت، معامله‌گران بازده کوپن صفر را به یک دنباله نرخ مورد انتظار و یک عبارت جبران ریسک باقیمانده تجزیه می‌کنند. این اتاد ریاضی، بازده دوره n را به‌صورت میانگین نرخ کوتاه‌مدت مورد انتظار طی n دوره به علاوه صرف ریسک مدت دوره n بیان می‌کند.",
+      "در مدیریت کاربردی سبد سرمایه‌گذاری، خودرگرسیون‌های برداری افین از متغیرهای حالت — از جمله انتظارات نرخ سیاست‌گذاری کوتاه‌مدت، پیش‌بینی‌های تورم و فاکتورهای شیب منحنی بازده — برای پیش‌بینی مسیر نرخ‌های کوتاه‌مدت آتی استفاده می‌کنند. معامله‌گران با کسر میانگین نرخ کوتاه‌مدت استخراج‌شده از مدل از بازده اسمی شاخص، مؤلفه صرف ریسک مدت را ایزوله می‌کنند.",
+      "هنگام ارزیابی استیپ نینگ (Steepening) یا شیب‌دار شدن منحنی بازده، بررسی کنید که آیا این حرکت ناشی از گسترش صرف ریسک مدت است یا انتظارات بالاتر نرخ کوتاه‌مدت. گسترش صرف ریسک مدت منعکس‌کننده فشار عرضه مالی یا افزایش عدم قطعیت نرخ است، در حالی که رشد انتظارات نرخ کوتاه‌مدت نشان‌دهنده رشد بنیادی قوی است."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: تجزیه گام‌به‌گام بازده بر روی شاخص 5.01% امروز",
+     "t": [
+      "برای اعمال تجزیه بازده بر داده‌های فعلی بازار، با بازده 10-ساله خزانه در 5.011% و بازده 2-ساله خزانه در 4.848% شروع می‌کنیم. محاسبه اسپرد بازده 10-ساله به 2-ساله، معیار اولیه‌ای از شیب کلی منحنی ارائه می‌دهد.",
+      "سپس، نقطه میانی هدف پایه سیاست‌گذاری کوتاه‌مدت را از محدوده هدف فعلی نرخ بهره فدرال یعنی 4.0% تا 4.25% برآورد می‌کنیم.",
+      "با لحاظ کردن احتمال 83.1% برای افزایش 25 نقطه پایه‌ای نرخ در ژانویه 2027 بر اساس قیمت‌گذاری Kalshi، نقطه میانی نرخ هدف مورد انتظار وزنی-احتمالی را برای ژانویه 2027 محاسبه می‌کنیم.",
+      "با فرض اینکه یک مدل اقتصادسنجی، میانگین نرخ کوتاه‌مدت مورد انتظار را در افق 10-ساله در حد فرضی 4.20% برآورد کند، این انتظار مسیر سیاست پولی را از بازده شاخص 5.011% امروز کسر می‌کنیم تا صرف ریسک مدت 10-ساله ایزوله شود.",
+      "اکنون یک سبد سرمایه‌گذاری کلان فرضی به ارزش 1,000,000 USD با حداکثر حد ریسک 1.0% در هر معامله را در نظر بگیرید. حداکثر زیان دلاری مجاز را برای معامله دوریشن محاسبه می‌کنیم.",
+      "با تطبیق دقیق حجم پوزیشن‌های معاملاتی با تغییرات صرف ریسک مدت و محدودیت‌های دوریشن تعدیل‌شده، معامله‌گران می‌توانند به‌طور سیستماتیک سبدهای سرمایه‌گذاری کلان را در برابر جهش‌های غیرمنتظره بازده محافظت کنند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهات رایج در معاملات دوریشن و استیپ نینگ منحنی",
+     "t": [
+      "یک خطای تحلیلی رایج در معاملات کلان این است که فرض شود استیپ نینگ منحنی بازده همواره سیگنال تسهیل سیاست پولی بانک مرکزی یا شتاب رشد اقتصادی است. موج وام‌گیری برای هوش مصنوعی ممکن است خریداران مسکن را سال آینده با نرخ‌های رهن 7% مواجه کند.",
+      "نادیده گرفتن واگرایی در اقتصاد کلان جهانی باعث ایجاد خطاهای شدید در پوزیشن‌گیری می‌شود. در حالی که بازده اوراق قرضه آمریکا با نرخ‌های شاخص 10-ساله بالای 5.011% بالا باقی می‌ماند، بازده 10-ساله چین در پایین‌ترین حد تاریخی خود حدود 1.5% قرار دارد که منعکس‌کننده ضعف ساختاری تقاضای داخلی و خرید سنگین اوراق قرضه توسط خانوارهای محتاط است.",
+      "حرکات منحنی بازده را می‌توان با تفکیک نوسانات نرخ بهره MOVE از نوسانات سهام VIX تحلیل کرد. شوک مثبت به MOVE صرف ریسک مدت را افزایش می‌دهد، در حالی که شوک مثبت به VIX صرف ریسک مدت را کاهش می‌دهد زیرا سرمایه‌گذاران سبدهای خود را از دارایی‌های پرریسک‌تر دور می‌کنند."
+     ]
+    }
+   ],
+   "checklist": [
+    "پیش از محاسبه انتظارات سیاست پولی بلندمدت، احتمالات نرخ کوتاه‌مدت استخراج‌شده از بازار را از بازارهای پیش‌بینی یا آتی دریافت کنید.",
+    "اسپردهای بازده اسمی را در سررسیدهای 2-ساله، 10-ساله و 30-ساله محاسبه کنید تا شیب منحنی پایه مشخص شود.",
+    "مسیر مورد انتظار نرخ کوتاه‌مدت را از بازده اسمی شاخص کسر کنید تا صرف ریسک مدت ایزوله شود.",
+    "نوسانات نرخ بهره MOVE را با نوسانات سهام VIX مقایسه کنید تا تایید شود آیا تغییرات صرف ریسک مدت ناشی از عدم قطعیت نرخ بهره است یا فرار به سمت دارایی‌های امن (Flight to Quality)."
+   ],
+   "mistakes": [
+    "تلقی کردن تمامی افزایش‌های بازده به‌عنوان نشانه‌هایی از افزایش نرخ بهره توسط بانک مرکزی، همراه با نادیده گرفتن گسترش صرف ریسک مدت ناشی از شوک‌های نوسان.",
+    "اهرم‌گیری بیش از حد بر روی دوریشن درآمد ثابت بدون شبیه‌سازی حجم پوزیشن‌ها با دوریشن تعدیل‌شده و شوک‌های احتمالی بازده بر حسب نقطه پایه.",
+    "فرض یکنواخت بودن حرکات بازده اوراق قرضه جهانی و نادیده گرفتن واگرایی‌های شدید منطقه‌ای مانند پایین‌ترین نرخ‌های تاریخی چین در برابر بازده بالای اوراق خزانه آمریکا."
+   ],
+   "terms": [
+    [
+     "صرف ریسک مدت (Term Premium)",
+     "بازده اضافی که سرمایه‌گذاران برای نگهداری اوراق قرضه بلندمدت به جای تمدید متوالی بدهی‌های کوتاه‌مدت در همان دوره مطالبه می‌کنند."
+    ],
+    [
+     "فرضیه انتظارات محض (Pure Expectation Hypothesis)",
+     "یک نظریه اقتصادی که فرض می‌کند نرخ‌های بهره بلندمدت برابر با میانگین ریاضی نرخ‌های کوتاه‌مدت آتی مورد انتظار است."
+    ],
+    [
+     "منحنی بازده (Yield Curve)",
+     "نموداری که رابطه بین بازده نرخ بهره و زمان تا سررسید را برای اوراق بهادار بدهی با کیفیت اعتباری یکسان نشان می‌دهد."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی داڕشتنی گەشەی پەیدابوونی داھاتی ڕاپەڕاندنی خەزێنە: پڕیمیۆمی ماوە و چاوەڕوانییەکانی ڕێڕەوی سیاسەت",
+   "dek": "فێربە چۆن چاوەڕوانییەکانی سیاسەتی ڕێژەی کورتماوە لە قەرەبووی پڕیمیۆمی ماوە جیا دەکەیتەوە بۆ ھەڵسەنگاندنی دینامیکی داھاتی سەنەد و بەڕێوەبردنی خایەندراوی پۆرتفۆلیۆ بە شێوەیەکی کاریگەر.",
+   "sections": [
+    {
+     "h": "کۆنتێکستی بازاڕ: داھاتی 5%ی خەزێنە و گۆڕانی ئەگەری بڕیارەکانی Fed لە کانوونی دووەمی 2027",
+     "t": [
+      "داھاتەکانی بازاڕی سەنەدی ویلایەتە یەکگرتووەکان، پێوەرەکانی سەنەدی 10-ساڵەی خەزێنە دەگرێتەوە کە لە 22ی کانونی یەکەمی 2026 لەسەر 5.011% داخران. لە درێژایی کەڤری داھاتدا، سەنەدی 2-ساڵەی خەزێنە لەسەر 4.848% ڕاوەستاوە، لە کاتێکدا سەنەدی درێژخایەنی 30-ساڵەی خەزێنە گەیشتووەتە 5.409%. وەبەرھێنەران چاوەڕوانی ئامارێکی سەرەکی هەڵاوسان دەکەن.",
+      "چاوەڕوانییەکانی سیاسەتی دراوی بەرەو سەرەوە گۆڕاون لەناو مەودای ئامانجی ئێستای ڕێژەی Federal funds کە 4.0% بۆ 4.25%ـە. نرخەکانی بازاڕ لەسەر Kalshi ئەگەری 83.1% نیشان دەدەن بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27ی کانوونی دووەمی 2027ی Federal Open Market Committee، لەگەڵ ئەگەری 14.4% بۆ نەگۆڕین و 1.5% بۆ بەرزکردنەوەیەکی گەورەتر. ئەگەر زیاتر سەیری کۆبوونەوەی 17ی ئازاری 2027 بکەین، ئامارەکان 60.4% ئەگەری بەرزکردنەوەی 25 خاڵی بنەڕەتی، 34.3% ئەگەری نەگۆڕین، و 3.4% ئەگەری کەمکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی نیشان دەدەن.",
+      "بازرگانان ئەم گۆڕانکارییانەی ڕێڕەوی سیاسەت لەگەڵ ئامارە ئابوورییە ھاتووەکاندا ھەڵدەسەنگێنن، لەوانە خەرجییەکانی بەکاربردنی کەسیی سەرەکی (headline personal consumption expenditures) بۆ مانگی تشرینی دووەم کە چاوەڕێ دەکرێت لە ڕێژەی ساڵانەی 3.7% بێت و متمانەی بەکاربەر لە مانگی کانونی یەکەمدا کە دابەزیوە بۆ 92.2 لە 102.4ـەوە. لە هەمان کاتدا، جیاوازی داھاتی جیهانی دیارە چونکە داھاتی سەنەدی حکومەتی 10-ساڵەی چین دابەزیوە بۆ نزمترین ئاستی مێژوویی لە نزیک 1.5%، کە تێیدا بەڕێوەبەرانی پۆرتفۆلیۆ وەک Rushabh Amin ئاماژە بەوە دەکەن وەبەرھێنەران پێشبینی گەشەی ئاسایی کەمبووەوەی درێژخایەن و مەرجەکانی ئاسانکاری دەکەن."
+     ]
+    },
+    {
+     "h": "چەمکی تیۆری: گریمانەی چاوەڕوانی بەرامبەر قەرەبووی پڕیمیۆمی ماوە",
+     "t": [
+      "کەڤری داھات پەیوەندی نێوان ڕێژەی سوود و کاتی گەیشتن بە وادەی بەسەرچوون (time to maturity) بۆ سەنەدەکانی قەرز کە شایەنی بەراوردکردنن نیشان دەدات.",
+      "گریمانەی چاوەڕوانی پاک (Pure Expectation Hypothesis) وای دابەش دەکات کە داھاتە درێژخایەنەکان یەکسانن بە تێکڕای ڕێژە کورتخایەنەکانی ئایندەی چاوەڕوانکراو لە ماوەی تەمەنی سەنەدەکەدا. لەژێر ئەم گریمانە تیۆرییەدا، وەبەرهێنەران ھەمان داھات وەردەگرن چ سەنەدێکی 10-ساڵە بکڕن یان بەردەوام سەنەدەکانی کورتخایەنی خەزێنە (Treasury bills) تازە بکەنەوە لە ماوەی دە ساڵدا. بەڵام، ڕەفتاری کرداریی بازاڕ بەردەوام ئەم گریمانە پاکە دەشکێنێت بەهۆی مەترسی خایەندراو (duration risk)، گۆڕانکارییەکانی خستنەڕوو، و نادیاری هەڵاوسان.",
+      "بۆ ڕوونکردنەوەی لادانی پێکهاتەیی لە چاوەڕوانییە پاکەکانی ڕێژەی سوود، مۆدێلی ژینگەی پەسەندکراو (preferred-habitat model)ی پێکهاتەی ماوە نیشانی دەدات کە شۆکەکانی داواکاری تایبەت بە کاتی بەسەرچوون لەلایەن کڕیارە وەبەرهێنەرە پسپۆڕەکانەوە کاتێک کارلێک دەکەن لەگەڵ زیانپێگەیشتووانی دژە مەترسی (risk-averse arbitrageurs)، پڕیمیۆمێکی ماوەی دینامیکی دروست دەکەن لە کاتێکدا مەرجەکانی نەبوونی ئاربیترژ لە سەرانسەری کەڤرەکەدا دەپارێزن."
+     ]
+    },
+    {
+     "h": "تۆژینەوەی کرداری: وانەکان لە مۆدێلەکانی پێکهاتەی ماوەی ACM و Kim-Wright",
+     "t": [
+      "مۆدێلسازی کرداریی ئابووری کلینیکی-دارایی، دینامیکی پێکهاتەی ماوە لەگەڵ گۆڕاوە سەرەکییە ئابوورییە گەورەکاندا تێکەڵ دەکات. فاکتەرە نهێنییەکانی کەڤری داھات کە لە مۆدێلە ئەفینەکانی نەبوونی ئاربیترژەوە وەرگیراون، بنەمایەکی ئابووری گەورە و سیاسەتی دراوی بەهێزیان تێدایە، بێ ئەوەی هیچ بەڵگەیەک هەبێت بۆ دەستکاریی هێواش و بەشەکی ڕێژەی سیاسەت لەلایەن بانکە ناوەندییەکانەوە.",
+      "لەکاتی شیکردنەوەی لادانی مەرجدار لە داھات، توێژینەوەکان نیشانی دەدەن کە چاوەڕوانییەکانی ڕێژەی کورتخایەن نائارامتر (volatile) دەبن لە پڕیمیۆمی ماوە بەرلە پاشەکشەی ئابووری و سەردەمەکانی تەنگژەی بازاڕی سەرمایە. دۆزینەوە کردارییەکانیان نیشانی دەدەن کە پەیوەندی نێوان شۆکەکانی سەر پڕیمیۆمی ماوە و شۆکەکانی سەر چاوەڕوانی ڕێژەی کورتخایەن بە تێکڕا لە نزیک سفرە، هەرچەندە بەپێی هەڵوێستی سیاسەتی دراو دەگۆڕێت.",
+      "شۆکەکانی نائارامی (volatility) لە نێوان سەرمایە جیاوازەکاندا کاریگەری پێکهاتەیی جیاواز دەکەنە سەر پڕیمیۆمی ماوە. شۆکێکی ئەرێنی بۆ نائارامی پشکەکان (VIX) پڕیمیۆمی ماوەی سەنەدی حکومی کەم دەکاتەوە چونکە وەبەرهێنەران پۆرتفۆلیۆکانیان لە سەرمایە مەترسیدارەکان دوور دەخەنەوە. لە بەرامبەردا، شۆکێکی ئەرێنی بۆ نائارامی ڕێژەی سوود (MOVE) پڕیمیۆمی ماوە بەرز دەکاتەوە، و وەک شۆکێکی نەرێنی داواکاری کاردەکات کە لاربوونی کەڤری داھات دەگۆڕێت بەپێی پەرچەکرداری سیاسەتی بانکی ناوەندی."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پارچەکردنی کەڤری داھات بە بەکارھێنانی خۆگەڕانەوەی ڤێکتەری ئەفین",
+     "t": [
+      "بۆ شیکردنەوەی داھاتێکی پێوەر بۆ چاوەڕوانییەکانی سیاسەت و پڕیمیۆمی ماوە، بازرگانان داھاتی zero-coupon شی دەکەنەوە بۆ زنجیرەیەکی ڕێژەی چاوەڕوانکراو و مەرجێکی قەرەبووی مەترسی پاشماوە. ناسنامە بیرکارییەکە داھاتی ماوەی n دەردەبڕێت وەک تێکڕای ڕێژەی کورتخایەنی چاوەڕوانکراو لە ماوەی n بڕگەدا لەگەڵ پڕیمیۆمی ماوەی n بڕگە.",
+      "لە بەڕێوەبردنی کرداریی پۆرتفۆلیۆدا، خۆگەڕانەوەی ڤێکتەری ئەفین (affine vector autoregressions) گۆڕاوەکانی دۆخ بەکاردێنێت—لەوانە چاوەڕوانییەکانی ڕێژەی سیاسەتی کورتخایەن، پێشبینییەکانی هەڵاوسان، و فاکتەرەکانی لاربوونی کەڤری داھات—بۆ پێشبینیکردنی ڕێڕەوی ڕێژە کورتخایەنەکانی ئایندە. بە لێدەرکردنی تێکڕای ڕێژەی کورتخایەنی ناو مۆدێلەکە لە داھاتی پێوەری ئاسایی (nominal benchmark yield)، بازرگانان بەشی پڕیمیۆمی ماوە جیا دەکەنەوە.",
+      "کاتێک ھەڵسەنگاندن بۆ قووڵبوونەوە یان تیژبوونی کەڤری داھات دەکەیت، پشکنین بکە ئایا جووڵەکە بەهۆی زیادبوونی پڕیمیۆمی ماوەیە یان چاوەڕوانی بەرزتری ڕێژەی کورتخایەن. زیادبوونی پڕیمیۆمی ماوە ڕەنگدانەوەی پەستانی خستنەڕووی دارایی یان نادیاری بەرزی ڕێژەی سوودە، لە کاتێکدا بەرزبوونەوەی چاوەڕوانییەکانی ڕێژەی کورتخایەن نیشاندەری گەشەی بنەڕەتی بەهێزە."
+     ]
+    },
+    {
+     "h": "نموونەی ئەنجامدراو: شیکردنەوەی ھەنگاو بە ھەنگاوی داھات لەسەر پێوەری 5.01%ی ئەمڕۆ",
+     "t": [
+      "بۆ جێبەجێکردنی شیکردنەوەی داھات لەسەر ئامارەکانی ئێستای بازاڕ، دەست پێدەکەین بە داھاتی سەنەدی 10-ساڵەی خەزێنە لەسەر 5.011% و داھاتی سەنەدی 2-ساڵەی خەزێنە لەسەر 4.848%. هەژمارکردنی جیاوازی (spread) داھاتی 10-ساڵە بۆ 2-ساڵە پێوەرێکی سەرەتایی بۆ تیژیی گشتی کەڤرەکە دەستەبەر دەکات.",
+      "دواتر، خەمڵاندن بۆ خاڵی ناوەڕاستی ئامانجی سیاسەتی کورتخایەنی بنەڕەتی دەکەین لە مەودای ئامانجی ئێستای Federal funds کە 4.0% بۆ 4.25%ـە.",
+      "بە تێکەڵکردنی ئەگەری 83.1% بۆ بەرزکردنەوەی 25 خاڵی بنەڕەتی بۆ کانوونی دووەمی 2027 لە نرخەکانی Kalshi، خاڵی ناوەڕاستی ڕێژەی ئامانجی چاوەڕوانکراوی سەنگکراو بە ئەگەر هەژمار دەکەین بۆ کانوونی دووەمی 2027.",
+      "بە گریمانەکردنی ئەوەی مۆدێلێکی ئابووری پێوەری (econometric model) تێکڕای ڕێژەی کورتخایەنی چاوەڕوانکراو هەڵدەسەنگێنێت لە ماوەی ئاسۆی 10-ساڵیدا لەسەر 4.20%ی گریمانەیی، ئەم چاوەڕوانییەی ڕێڕەوی سیاسەت لە داھاتی پێوەری 5.011%ی ئەمڕۆ لێدەردەکەین بۆ جیاکردنەوەی پڕیمیۆمی ماوەی 10-ساڵە.",
+      "ئێستا پۆرتفۆلیۆیەکی گەورەی ئابووری (macro portfolio)ی گریمانەیی لەبەرچاو بگرە بە بڕی 1,000,000 USD لەگەڵ زیاترین بەرگەگرتنی مەترسی کە 1.0%ـە بۆ هر مامەڵەیەک. زیاترین زیانی دۆلاری ڕێگەپێدراو هەژمار دەکەین بۆ مامەڵەیەکی خایەندراو (duration trade).",
+      "بە گونجاندنی وردی قەبارەی پۆستەکانی مامەڵەکردن تەنها لەگەڵ گۆڕانکارییەکانی پڕیمیۆمی ماوە و سنوورەکانی خایەندراوی دەستکاری کراو (modified duration limits)، بازرگانان دەتوانن بە شێوەیەکی سیستماتیک پۆرتفۆلیۆ گەورەکان بپارێزن لە بەرزبوونەوەی چاوەڕواننەکراوی داھات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵە باوەکان لە مامەڵەکانی خایەندراو و تیژبوونی کەڤر",
+     "t": [
+      "هەڵەیەکی شیکاری باو لە مامەڵەی ئابووری گەورەدا ئەوەیە وا دابنرێت کە تیژبوونی کەڤری داھات هەمیشە ئاماژەیە بۆ ئاسانکاری بانکی ناوەندی یان خێراوبوونی گەشە. ڕەنگە شەپۆلێکی قەرزکردن بۆ ژیریی دەستکرد (AI) کڕیارانی خانوو بهێڵێتەوە بە ڕێژەی ڕەهنکردنی 7% لە ساڵی داهاتوودا.",
+      "پشتگوێخستنی جیاوازی ئابووری گەورەی جیهانی هەڵەی توندی پۆزێشن دروست دەکات. لە کاتێکدا داھاتەکانی ئه‌مریكا بە بەرزی دەمێننەوە بە ڕێژەی پێوەری 10-ساڵە کە لە سەرووی 5.011%ـەیە، داھاتی 10-ساڵەی چین لە نزمترین ئاستی مێژووییدایە لە نزیک 1.5%، کە ڕەنگدانەوەی لاوازی پێکهاتەیی داواکاری ناوخۆیی و کڕینی زۆری سەنەدەکەیە لەلایەن خێزانە وشیارەکانەوە.",
+      "جووڵەکانی کەڤری داھات دەکرێت شیکردنەوەیان بۆ بکرێت بە جیاکردنەوەی نائارامی ڕێژەی سوودی MOVE لە نائارامی پشکەکانی VIX. شۆکێکی ئەرێنی بۆ MOVE پڕیمیۆمی ماوە بەرز دەکاتەوە، لە کاتێکدا شۆکێکی ئەرێنی بۆ VIX پڕیمیۆمی ماوە کەم دەکاتەوە چونکە وەبەرهێنەران پۆرتفۆلیۆکانیان لە سەرمایە مەترسیدارەکان دوور دەخەنەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئەگەری ڕێژەی کورتخایەنی سەر بە بازاڕ وەربگرە لە بازاڕەکانی پێشبینیکردن یان فیوچەرز بەرلە هەژمارکردنی چاوەڕوانییەکانی سیاسەتی درێژخایەن.",
+    "جیاوازییەکانی داھاتی ئاسایی (nominal yield spreads) لە سەرانسەری وادەکانی 2-ساڵە، 10-ساڵە، و 30-ساڵە بژمێرە بۆ دیاریکردنی تیژیی بنەڕەتی کەڤرەکە.",
+    "ڕێڕەوی ڕێژەی کورتخایەنی چاوەڕوانکراو لە داھاتی پێوەری ئاسایی لێدەربکە بۆ جیاکردنەوەی پڕیمیۆمی ماوەی فراوانبوو.",
+    "بەراوردی نائارامی ڕێژەی سوودی MOVE بکە لەگەڵ نائارامی پشکەکانی VIX بۆ پشتڕاستکردنەوەی ئەوەی ئایا گۆڕانکارییەکانی پڕیمیۆمی ماوە بەهۆی نادیاری ڕێژەی سوودەوەیە یان پەنابردنە بۆ سەرمایەی پارێزراو (flight to quality)."
+   ],
+   "mistakes": [
+    "مامەڵەکردن لەگەڵ هەموو بەرزبوونەوەیەکی داھات وەک ئاماژەیەک بۆ بەرزکردنەوەی ڕێژەی سوودی بانکی ناوەندی لە کاتێکدا پشتگوێخستنی فراوانبوونی پڕیمیۆمی ماوە کە بەهۆی شۆکی نائارامییەوە دروست بووە.",
+    "بەکارھێنانی ڕافعەی دارایی زیاد لە پێویست (Over-leveraging) لەسەر داھاتی جێگیر بێ ڕێکخستنی قەبارەی پۆزێشنەکان لەگەڵ خایەندراوی دەستکاریکراو و شۆکەکانی ئەگەریی داھاتی خاڵی بنەڕەتی.",
+    "داڕشتنی ئەو گریمانەیەی کە جووڵەی داھاتی سەنەدە جیهانییەکان وەک یەکن، بە پشتگوێخستنی جیاوازییە توندەکانی ناوچەیی وەک نزمترین ئاستی مێژوویی داھاتی چین بەرامبەر بە داھاتە بەرزەکانی خەزێنەی ئه‌مریكا."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "داھاتی زیادە کە وەبەرهێنەران داوای دەکەن بۆ ڕاگرتنی سەنەدێکی درێژخایەن لەبری تازەکردنەوەی بەردەوامی قەرزی کورتخایەن لە هەمان ماوەدا."
+    ],
+    [
+     "Pure Expectation Hypothesis",
+     "تیۆرییەکی ئابوورییە کە گریمانەی ئەوە دەکات ڕێژەکانی سوودی درێژخایەن یەکسانن بە تێکڕای بیرکاریی ڕێژە کورتخایەنەکانی ئایندەی چاوەڕوانکراو."
+    ],
+    [
+     "Yield Curve",
+     "چارتێکە کە پەیوەندی نێوان داھاتی ڕێژەی سوود و کاتی گەیشتن بە وادەی بەسەرچوون بۆ سەنەدەکانی قەرز کە خاوەنی هەمان کوالیتی ئاڵوگۆڕی قەرزن نیشان دەدات."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 5.011 on 2026-12-22; change over 1 day: 0.02%; change over 1 week: 3.55%; change over 1 month: 2.02%; change over 1 year: 20.72%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T06:08:10+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+   "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-22T08:42: 10-year yield remains above 5% as investors look ahead to a key inflation gauge. The article's own text: U.S. Treasury yields were little changed on Tuesday as investors looked ahead to a key inflation gauge amid a holiday-shortened trading week. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu The 10-year Treasury note yield rose less than 1 basis point to 5.011%. The 30-year Treasury bond yield was up less than 1 basis point at 5.409%. The 2-year Treasury note yield was down less than 1 basis point to 4.848%. One basis point is equal to 0.01%, and yields and prices move in opposite directions. Wednesday will bring November's personal consumption expenditures index, the Federal Reserve's preferred inflation gauge, which investors will watch closely for clues on the central bank's future monetary policy. Economists polled by Dow Jones are expecting headline PCE to show a flat month-over-month reading but a year-over-year gain of 3.7%. The Fed is widely expected to hike rates with traders pricing in an 85% chance of a quarter-percentage-point hike in January, bringing the Fed funds target range to 4.25% to 4.5%, according to the CME FedWatch Tool . Investors assessed the latest consumer confidence reading on Tuesday, which showed a weakening to 92.2 in December from 102.4 in November, according to The…",
+   "checked": {
+    "at": "2026-12-23T06:08:30+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-23",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 83.1, \"hold\": 14.4, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 60.4, \"hold\": 34.3, \"cut 25bp\": 3.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-23T06:08:30+00:00",
+    "status": 429
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
+   "url": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-22T02:48: China's record-low bond yields are stoking worries of a Japan-style stagnation. The article's own text: With households saving rather than spending and businesses reluctant to borrow, investors are increasingly channeling excess liquidity into government bonds. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu China's relentless bond rally is flashing an ominous signal for the world's second-largest economy: the risk of a prolonged stagnation similar to the one that haunted Japan for decades. The yield on China's benchmark 10-year government bond has fallen to record lows of around 1.5%, with some market forecasts pointing to a further decline to 1.2% in 2027. Bond yields move inversely to prices. While policymakers elsewhere are grappling with stubborn inflation and economies staring at higher-for-longer interest rates, Beijing faces an almost opposite situation: households unwilling to spend, businesses reluctant to borrow and a protracted property slump that has eroded consumer confidence. \"Investors are increasingly pricing an extended period of subdued nominal growth, low inflation and accommodative monetary conditions,\" said Rushabh Amin, senior portfolio manager at Allspring Global Investments. China's bond market underscores a growing imbalance in its economy: while its export machine and…",
+   "checked": {
+    "at": "2026-12-23T06:08:30+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "ref",
+   "title": "Yield curve",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yield_curve",
+   "date": "2026-12-02",
+   "excerpt": "A yield curve shows the relationship between yields and time to maturity for a set of comparable debt securities. In practice the term usually refers to curves built from a single issuer or market segment so that credit quality and other features are as similar as possible, for example the U.S. Treasury curve for government bonds.",
+   "checked": {
+    "at": "2026-12-23T06:08:30+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "A Preferred-Habitat Model of the Term Structure of Interest Rates",
+   "url": "https://doi.org/10.3982/ecta17440",
+   "publisher": "Econometrica",
+   "authors": [
+    "Dimitri Vayanos",
+    "Jean-Luc Vila"
+   ],
+   "date": "2021",
+   "cited_by": 988,
+   "excerpt": "We model the term structure of interest rates as resulting from the interaction between investor clienteles with preferences for specific maturities and risk-averse arbitrageurs. Because arbitrageurs are risk averse, shocks to clienteles' demand for bonds affect the term structure---and constitute an additional determinant of bond prices to current and expected future short rates. At the same time, because arbitrageurs render the term structure arbitrage-free, demand effects satisfy no-arbitrage restrictions and can be quite different from the underlying shocks. We show that the preferred-habitat view of the term structure generates a rich set of implications for bond risk premia, the effects of demand shocks and of shocks to short-rate expectations, the economic role of carry trades, and the transmission of monetary policy.",
+   "checked": {
+    "at": "2026-12-23T06:08:31+00:00",
+    "status": 302
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "A Macro‐Finance Model of the Term Structure, Monetary Policy and the Economy",
+   "url": "https://doi.org/10.1111/j.1468-0297.2008.02155.x",
+   "publisher": "The Economic Journal",
+   "authors": [
+    "Glenn D. Rudebusch",
+    "Tao L. Wu"
+   ],
+   "date": "2008",
+   "cited_by": 605,
+   "excerpt": "This article develops and estimates a macro‐finance model that combines a canonical affine no‐arbitrage finance specification of the term structure of interest rates with standard macroeconomic aggregate relationships for output and inflation. Based on this combination of yield curve and macroeconomic structure and data, we obtain several interesting results: (1) the latent term structure factors from no‐arbitrage finance models appear to have important macroeconomic and monetary policy underpinnings, (2) there is no evidence of a slow partial adjustment of the policy interest rate by the central bank, and (3) both forward‐looking and backward‐looking elements play roles in macroeconomic dynamics.",
+   "checked": {
+    "at": "2026-12-23T06:08:31+00:00",
+    "status": 302
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Information in the Term Structure of Yield Curve Volatility",
+   "url": "https://doi.org/10.1111/jofi.12388",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Anna Cieślak",
+    "Pavol Povala"
+   ],
+   "date": "2016",
+   "cited_by": 132,
+   "excerpt": "Using a novel no‐arbitrage model and extensive second‐moment data, we decompose conditional volatility of U.S. Treasury yields into volatilities of short‐rate expectations and term premia. Short‐rate expectations become more volatile than premia before recessions and during asset market distress. Correlation between shocks to premia and shocks to short‐rate expectations is close to zero on average and varies with the monetary policy stance. While Treasuries are nearly unexposed to variance shocks, investors pay a premium for hedging variance risk with derivatives. We illustrate the dynamics of the yield volatility components during and after the financial crisis.",
+   "checked": {
+    "at": "2026-12-23T06:08:31+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Market Volatility, Monetary Policy and the Term Premium",
+   "url": "https://doi.org/10.1111/obes.12518",
+   "publisher": "Oxford Bulletin of Economics and Statistics",
+   "authors": [
+    "Abhishek Kumar",
+    "Sushanta Mallick",
+    "Madhusudan Mohanty"
+   ],
+   "date": "2022",
+   "cited_by": 88,
+   "excerpt": "In this article, we use time‐varying VAR models to study the effects of option‐implied measures of equity and bond market volatilities on the government bond term premium and key macroeconomic variables. We show that the high correlation between the two volatilities requires the shocks to these variables to be jointly identified. We find that a positive shock to the VIX reduces the term premium. We interpret this effect as the result of investors shifting their portfolios away from riskier assets. Also, a positive shock to the VIX has contractionary and disinflationary effects. By contrast, a positive shock to the Merrill Lynch Option Volatility Expectations (MOVE), which reflects heightened uncertainty about future changes in interest rates, raises the term premium. Similar to a VIX shock, an increase in bond market volatility also has a contractionary effect, although the negative effects on output and inflation are smaller. Both VIX and MOVE shocks resemble negative demand shocks, albeit of different intensity, to which the central bank responds by easing monetary policy. Depending on the type of volatility impacting the economy, a contraction in output can be associated either with a flattening or steepening of the yield curve.",
+   "checked": {
+    "at": "2026-12-23T06:08:30+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "news",
+   "title": "Home buyers may be stuck with 7% mortgage rates next year. Blame the AI borrowing spree.",
+   "url": "https://www.marketwatch.com/story/home-buyers-may-be-stuck-with-7-mortgage-rates-next-year-blame-the-ai-borrowing-spree-affb14c2?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by MarketWatch on 2026-12-22T16:10: Home buyers may be stuck with 7% mortgage rates next year. Blame the AI borrowing spree.",
+   "checked": {
+    "at": "2026-12-23T06:08:30+00:00",
+    "status": 401
+   },
+   "n": 10
+  }
+ ],
+ "words": 1108,
+ "read_min": 5,
+ "check": {
+  "supported": 23,
+  "partial": 10,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 2
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ],
+     [
+      "2026-12-22",
+      5.011
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   },
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   }
+  ]
+ },
+ "queue_n": 271,
+ "queue_by": "omid",
+ "publish_at": "2026-12-23T20:30:00Z"
+}

@@ -1,0 +1,2292 @@
+{
+ "slug": "a0462-modeling-bitcoin-etf-flows-and-spot-market-premium-dynamics",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T06:18:43+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "ETH",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-22",
+   "close": 5.011,
+   "chg_1d": 0.02,
+   "chg_1w": 3.55,
+   "chg_1m": 2.02,
+   "chg_1y": 20.72,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 1546.79,
+   "chg_1d": 3.99,
+   "chg_1w": 11.99,
+   "chg_1m": -10.3,
+   "chg_1y": -48.6,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   [
+    [
+     5,
+     6,
+     7
+    ],
+    [
+     6,
+     7,
+     8
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10,
+     11,
+     12
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [],
+    [
+     9
+    ],
+    []
+   ],
+   [
+    [
+     4,
+     3
+    ],
+    [
+     3
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    [],
+    [
+     4,
+     3
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    9
+   ],
+   [
+    4
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    3
+   ],
+   []
+  ],
+  "mistakes": [
+   [
+    4,
+    9
+   ],
+   [
+    13
+   ],
+   [
+    3
+   ],
+   [
+    1
+   ]
+  ],
+  "terms": [
+   [
+    5
+   ],
+   [
+    9
+   ],
+   [
+    6
+   ],
+   [
+    13
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "216.6 ÷ 612 × 100",
+      "result": "35.39",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "304 × 83.5 ÷ 100",
+      "result": "253.84",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1.5 ÷ 100",
+      "result": "1500",
+      "given": {
+       "hypothetical account balance (USD)": 100000.0,
+       "risk tolerance percentage (%)": 1.5
+      }
+     },
+     {
+      "expr": "1500 ÷ (6.63 ÷ 100)",
+      "result": "22624.43",
+      "given": {
+       "calculated dollar risk (USD)": 1500.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Modeling Bitcoin ETF Flows and Spot Market Premium Dynamics",
+   "dek": "An analytical guide explaining exchange-traded fund creation mechanisms, order flow imbalances, and vector autoregressive modeling to evaluate price discovery and spot market premia.",
+   "sections": [
+    {
+     "h": "Context Now: Recent ETF Flow Decoupling and Spot Price Rebound",
+     "t": [
+      "Bitcoin experienced a 6.63% daily rally to reach a close of 48033.77 USD, even as macro conditions remained restrictive with the US 10-year yield closing at 5.011%. This upward move occurred alongside significant short-side leverage liquidations across digital asset exchanges.",
+      "A deeper breakdown of venue dynamics reveals a pronounced decoupling between exchange spot order books and fund flows. Crypto market liquidations exceeded 612 million USD over 24 hours, with short positions comprising roughly 69% of the total forced closures and Bitcoin representing approximately 304 million USD. In contrast to this spot leverage unwind, US spot Bitcoin ETFs recorded 216.6 million USD in net withdrawals on December 21, while BlackRock investors added 101 million USD into Ethereum funds as its Bitcoin ETF recorded 119 million USD in losses."
+     ]
+    },
+    {
+     "h": "The Concept: Creation-Redemption Mechanics and Spot Premium Spreads",
+     "t": [
+      "An exchange-traded fund is an investment product traded on stock exchanges that holds underlying financial assets such as equities, commodities, or cryptocurrencies to provide market liquidity and portfolio diversification.",
+      "Intermediaries manage inventory risk and quote two-sided prices to coordinate exchange and help markets attain equilibrium prices. Research on market design demonstrates that improved arbitrage design significantly reduces price deviations."
+     ]
+    },
+    {
+     "h": "Empirical Research: Order Flow Imbalance and ETF Liquidity Transmission",
+     "t": [
+      "A study demonstrates that short-term price changes are primarily driven by order flow imbalance, defined as the imbalance between supply and demand at the best bid and ask prices. The authors established a linear relation between order flow imbalance and price changes, with a slope inversely proportional to market depth.",
+      "Research on market microstructure shows that introducing derivative and exchange-traded products alters price discovery dynamics across spot venues. Augustin et al. established that introducing Bitcoin derivative contracts improved price synchronicity across spot exchanges by reducing arbitrage frictions related to block confirmation times and market segmentation. In the ETF market, a study showed that while early futures-based funds led price discovery, the introduction of spot Bitcoin ETFs established the spot market as the primary venue for price discovery, while another study confirmed that spot Bitcoin ETFs reduced overall market volatility.",
+      "However, execution frictions can generate toxic arbitrage conditions. A 2016 study showed that short-lived arbitrage opportunities emerging from stale quotes create adverse selection risk for market makers, impairing venue liquidity."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Multi-Venue Vector Autoregressive (VAR) Flow Model",
+     "t": [
+      "To quantify how ETF net inflows and outflows propagate into exchange spot premia, quantitative traders construct a multi-venue Vector Autoregressive framework. The system incorporates three primary endogenous variables: daily net ETF basket creation volume, exchange order flow imbalance, and the spot-to-ETF price spread.",
+      "Traders scale order book depth parameters using the linear framework established in order flow imbalance research, where price impact is inversely proportional to market depth.",
+      "Compute the spot premium spread by subtracting the intraday NAV equivalent price of the ETF from the top-of-book spot bid on primary exchanges, normalizing the spread by the spot mid-price to monitor real-time arbitrage bounds."
+     ]
+    },
+    {
+     "h": "Worked Example: Quantifying ETF Net Flow Impact on Today's BTC Spot Premium",
+     "t": [
+      "To evaluate institutional flow absorption against leverage dynamics, calculate the ratio of daily spot Bitcoin ETF net withdrawals to total crypto market liquidations. Dividing the daily ETF net withdrawal of 216.6 million USD by the 24-hour total liquidation volume of 612 million USD yields a flow absorption metric of 35.39%.",
+      "Next, quantify the net dollar value of forced short liquidations within the Bitcoin market to isolate non-discretionary buying pressure. Multiplying the 304 million USD total Bitcoin liquidations by the 83.5% short position share reveals that forced short buying accounted for 253.84 million USD of spot volume during the session.",
+      "Finally, determine a volatility-adjusted position size for trading spot premium mean-reversion using a hypothetical account balance of 100000 USD and a 1.5% maximum trade risk. Multiplying the account balance by 1.5% gives an allowable risk capital of 1500 USD. Dividing this dollar risk by the recent daily percentage price move of 6.63% results in a calibrated maximum position value of 22624.43 USD."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid: Misinterpreting Cash-in-Kind Latency and Premium Traps",
+     "t": [
+      "Market participants often misinterpret latency in creation and redemption processing as structural spot supply or demand. Because ETF share creation and redemption settlement cycles involve timing lags between authorized participants and primary custodians, spot premia can temporarily widen without reflecting permanent institutional directional bias.",
+      "Beware of mistaking short squeezes for sustainable institutional spot accumulation. When liquidations drive market surges—such as the 304 million USD in Bitcoin liquidations dominated by 83.5% short positions—spot premia can spike while net ETF flows remain negative, creating severe inventory risk for unwary arbitrageurs."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate daily order flow imbalance across major spot order books using best bid and ask volume changes.",
+    "Monitor net daily creation and redemption figures from major spot ETF issuers to identify institutional flow direction.",
+    "Measure spot-to-NAV spread relative to top-of-book depth before deploying arbitrage capital.",
+    "Verify whether spot price expansions are driven by forced short liquidations or organic accumulation.",
+    "Adjust position sizing based on daily asset volatility to control maximum account drawdown."
+   ],
+   "mistakes": [
+    "Treating negative ETF daily net flows as an immediate signal to short spot markets without evaluating order book depth.",
+    "Overlooking settlement latency in creation-redemption arbitrage that exposes trades to toxic arbitrage risk.",
+    "Confusing short liquidation waves with institutional spot buying, leading to poor entry timing during squeezes.",
+    "Ignoring macro yield baselines, such as benchmark yields remaining above 5%, which influence institutional capital allocation."
+   ],
+   "terms": [
+    [
+     "Exchange-Traded Fund (ETF)",
+     "A type of investment fund traded on public stock exchanges that holds underlying financial assets such as equities, commodities, or cryptocurrencies."
+    ],
+    [
+     "Order Flow Imbalance (OFI)",
+     "The imbalance between supply and demand at the best bid and ask prices in an order book."
+    ],
+    [
+     "Market Maker",
+     "A firm or individual that regularly quotes two-sided buy and sell prices for an asset to provide liquidity and manage inventory risk."
+    ],
+    [
+     "Toxic Arbitrage",
+     "Short-lived arbitrage opportunities arising when prices adjust with a lag to new information that subject dealers to adverse selection risk."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "مدل‌سازی جریان‌های ETF بیت‌کوین و تأثیر آن بر پریمیوم بازار اسپات",
+   "dek": "یک راهنمای تحلیلی برای توضیح مکانیسم‌های ایجاد صندوق‌های قابل معامله در بورس (ETF)، عدم توازن جریان سفارشات و مدل‌سازی خودرگرسیون برداری برای ارزیابی کشف قیمت و پرمیوم بازار اسپات.",
+   "sections": [
+    {
+     "h": "بستر کنونی: واگرایی اخیر جریان ETF و بازگشت قیمت اسپات",
+     "t": [
+      "بیت‌کوین رالی روزانه 6.63% را تجربه کرد تا به قیمت پایانی 48033.77 USD برسد، حتی در حالی که شرایط کلان با بسته شدن بازدهی 10 ساله اوراق قرضه آمریکا در 5.011% همچنان انقباضی باقی ماند. این حرکت صعودی هم‌زمان با لیکوئید شدن سنگین اهرم‌های سمت پوزیشن‌های short در صرافی‌های دارایی دیجیتال رخ داد.",
+      "تفکیک عمیق‌تر دینامیک صرافی‌ها نشان‌دهنده واگرایی شدید بین دفتر سفارشات (order book) اسپات صرافی‌ها و جریان‌های صندوق است. میزان لیکوئیدی‌های بازار کریپتو طی 24 ساعت از 612 میلیون USD فراتر رفت که پوزیشن‌های short حدود 69% از کل بسته شدن‌های اجباری را تشکیل دادند و سهم بیت‌کوین تقریباً 304 میلیون USD بود. در تضاد با این تسویه اهرم اسپات، ETFهای اسپات بیت‌کوین در آمریکا خروج خالص 216.6 میلیون USD را در 21 دسامبر ثبت کردند، در حالی که سرمایه‌گذاران BlackRock مبلغ 101 میلیون USD به صندوق‌های اتریوم وارد کردند زیرا ETF بیت‌کوین آن زیان 119 میلیون USD را به ثبت رساند."
+     ]
+    },
+    {
+     "h": "مفهوم: مکانیسم‌های ایجاد-ابطال و اسپرد پرمیوم اسپات",
+     "t": [
+      "صندوق قابل معامله در بورس (ETF) یک محصول سرمایه‌گذاری معامله‌شده در بورس سهام است که دارایی‌های مالی پایه‌ای مانند سهام، کالاها یا رمزارزها را نگهداری می‌کند تا نقدشوندگی بازار و تنوع‌بخشی به سبد دارایی را فراهم سازد.",
+      "واسطه‌ها ریسک موجودی (inventory risk) را مدیریت می‌کنند و قیمت‌های دوطرفه مظنه می‌دهند تا معامله را هماهنگ کرده و به بازارها برای دستیابی به قیمت‌های تعادلی کمک کنند. تحقیقات روی ساختار بازار نشان می‌دهد که بهبود طراحی آربیتراژ به‌طور قابل‌توجهی انحرافات قیمت را کاهش می‌دهد."
+     ]
+    },
+    {
+     "h": "تحقیقات تجربی: عدم توازن جریان سفارشات و انتقال نقدشوندگی ETF",
+     "t": [
+      "یک مطالعه نشان می‌دهد که تغییرات کوتاه‌مدت قیمت عمدتاً ناشی از عدم توازن جریان سفارشات (order flow imbalance) است که به عنوان عدم توازن بین عرضه و تقاضا در بهترین قیمت‌های bid و ask تعریف می‌شود. نویسندگان یک رابطه خطی بین عدم توازن جریان سفارشات و تغییرات قیمت برقرار کردند که شیب آن نسبت عکس با عمق بازار دارد.",
+      "تحقیقات در مورد ریزساختار بازار نشان می‌دهد که معرفی محصولات مشتقات و قابل معامله در بورس، دینامیک کشف قیمت را در بسترهای اسپات تغییر می‌دهد. Augustin و همکاران نشان دادند که معرفی قراردادهای مشتقات بیت‌کوین با کاهش اصطکاک‌های آربیتراژ مربوط به زمان تایید بلاک و بخش‌بندی بازار، همزمانی قیمت را در صرافی‌های اسپات بهبود بخشید. در بازار ETF، یک مطالعه نشان داد که اگرچه صندوق‌های اولیه مبتنی بر آتی، کشف قیمت را هدایت می‌کردند، معرفی ETFهای اسپات بیت‌کوین، بازار اسپات را به عنوان بستر اصلی کشف قیمت تثبیت کرد، در حالی که مطالعه دیگری تایید کرد که ETFهای اسپات بیت‌کوین نوسانات کلی بازار را کاهش داده‌اند.",
+      "با این حال، اصطکاک‌های اجرا می‌توانند شرایط آربیتراژ سمی (toxic arbitrage) ایجاد کنند. یک مطالعه در سال 2016 نشان داد که فرصت‌های آربیتراژ کوتاه‌مدت ناشی از مظنه‌های قدیمی، ریسک انتخاب نادرست (adverse selection) را برای بازارگردانان ایجاد می‌کند و نقدشوندگی بستر معامله را تضعیف می‌نماید."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: مدل جریان خودرگرسیون برداری (VAR) چندبستری",
+     "t": [
+      "برای کمی‌سازی نحوه انتشار جریان‌های ورود و خروج خالص ETF به پرمیوم اسپات صرافی‌ها، معامله‌گران کمی (Quants) یک چارچوب خودرگرسیون برداری چندبستری می‌سازند. این سیستم سه متغیر درون‌زای اصلی را شامل می‌شود: حجم روزانه ایجاد سبد خالص ETF، عدم توازن جریان سفارشات صرافی، و اسپرد قیمتی اسپات به ETF.",
+      "معامله‌گران پارامترهای عمق دفتر سفارشات را با استفاده از چارچوب خطی تثبیت‌شده در تحقیقات عدم توازن جریان سفارشات مقیاس‌بندی می‌کنند، جایی که تاثیر قیمت نسبت عکس با عمق بازار دارد.",
+      "اسپرد پرمیوم اسپات را با کسر قیمت معادل NAV میان‌روزی ETF از بهترین قیمت bid اسپات در صرافی‌های اصلی محاسبه کنید و اسپرد را با قیمت میانی (mid-price) اسپات نرمال‌سازی کنید تا کران‌های آربیتراژ لحظه‌ای را پایش نمایید."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: کمی‌سازی تاثیر جریان خالص ETF بر پرمیوم اسپات BTC امروز",
+     "t": [
+      "برای ارزیابی جذب جریان‌های نهادی در برابر دینامیک اهرم، نسبت خروج خالص روزانه ETF اسپات بیت‌کوین به کل لیکوئیدی‌های بازار کریپتو را محاسبه کنید. تقسیم خروج خالص روزانه ETF به میزان 216.6 میلیون USD بر حجم کل لیکوئیدی 24 ساعته 612 میلیون USD، معیار جذب جریان 35.39% را به دست می‌دهد.",
+      "سپس، ارزش دلاری خالص لیکوئیدی‌های اجباری short در بازار بیت‌کوین را کمی‌سازی کنید تا فشار خرید غیراختیاری ایزوله شود. ضرب 304 میلیون USD کل لیکوئیدی‌های بیت‌کوین در سهم 83.5% پوزیشن‌های short نشان می‌دهد که خرید اجباری shortها شامل 253.84 میلیون USD از حجم اسپات طی این جلسه معاملاتی بوده است.",
+      "در نهایت، اندازه پوزیشن تعدیل‌شده با نوسانات را برای معامله بازگشت به میانگین پرمیوم اسپات با استفاده از موجودی حساب فرض 100000 USD و حداکثر ریسک معامله 1.5% تعیین کنید. ضرب موجودی حساب در 1.5%، سرمایه در معرض ریسک مجاز 1500 USD را به دست می‌دهد. تقسیم این ریسک دلاری بر درصد تغییر قیمت روزانه اخیر 6.63%، منجر به حداکثر ارزش پوزیشن تنظیم‌شده 22624.43 USD می‌شود."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد: تفسیر نادرست تاخیر نقدی-کالایی و تله‌های پرمیوم",
+     "t": [
+      "فعالان بازار اغلب تاخیر در پردازش ایجاد و ابطال را به عنوان عرضه یا تقاضای ساختاری اسپات تفسیر اشتباه می‌کنند. از آنجا که چرخه تسویه ایجاد و ابطال واحدهای ETF شامل تاخیرهای زمانی بین کارگزاران مجاز (authorized participants) و متولیان اصلی (custodians) است، پرمیوم‌های اسپات می‌توانند موقتاً بدون منعکس کردن جهت‌گیری دائمی نهادها، عریض‌تر شوند.",
+      "از اشتباه گرفتن شورت اسکوییز (short squeeze) با انباشت پایدار اسپات توسط نهادها بپرهیزید. هنگامی که لیکوئیدی‌ها باعث جهش بازار می‌شوند—مانند لیکوئیدی 304 میلیون USD در بیت‌کوین که 83.5% آن در اختیار پوزیشن‌های short بود—پرمیوم اسپات می‌تواند جهش کند در حالی که جریان‌های خالص ETF منفی باقی می‌مانند، که این امر ریسک موجودی شدیدی برای آربیتراژژورهای ناآگاه ایجاد می‌کند."
+     ]
+    }
+   ],
+   "checklist": [
+    "محاسبه عدم توازن روزانه جریان سفارشات در دفاتر سفارشات اصلی اسپات با استفاده از تغییرات حجم بهترین bid و ask.",
+    "پایش آمار روزانه خالص ایجاد و ابطال از سوی صادرکنندگان عمده ETF اسپات برای شناسایی جهت جریان نهادی.",
+    "سنجش اسپرد اسپات به NAV نسبت به عمق بالای دفتر سفارشات پیش از به‌کارگیری سرمایه آربیتراژ.",
+    "تایید اینکه آیا رشد قیمت اسپات ناشی از لیکوئید شدن اجباری shortهاست یا انباشت ارگانیک.",
+    "تعدیل حجم پوزیشن بر اساس نوسانات روزانه دارایی برای کنترل حداکثر افت حساب (drawdown)."
+   ],
+   "mistakes": [
+    "در نظر گرفتن جریان‌های خالص روزانه منفی ETF به عنوان سیگنال فوری برای فروش استقراضی (short) در بازارهای اسپات بدون ارزیابی عمق دفتر سفارشات.",
+    "نادیده گرفتن تاخیر تسویه در آربیتراژ ایجاد-ابطال که معامله را در معرض ریسک آربیتراژ سمی قرار می‌دهد.",
+    "اشتباه گرفتن موج‌های لیکوئیدی short با خرید اسپات نهادی، که منجر به زمان‌بندی ورود ضعیف در طول اسکوییزها می‌شود.",
+    "بی‌توجهی به خطوط پایه بازدهی کلان، مانند باقی ماندن بازده اوراق شاخص بالای 5%، که بر تخصیص سرمایه نهادی تاثیر می‌گذارد."
+   ],
+   "terms": [
+    [
+     "Exchange-Traded Fund (ETF)",
+     "نوعی صندوق سرمایه‌گذاری معامله‌شده در بورس سهام عمومی که دارایی‌های مالی پایه‌ای مانند سهام، کالاها یا رمزارزها را نگهداری می‌کند."
+    ],
+    [
+     "Order Flow Imbalance (OFI)",
+     "عدم توازن بین عرضه و تقاضا در بهترین قیمت‌های bid و ask در یک دفتر سفارشات."
+    ],
+    [
+     "Market Maker",
+     "شرکت یا فردی که به طور منظم قیمت‌های خرید و فروش دوطرفه را برای یک دارایی مظنه می‌دهد تا نقدشوندگی ایجاد کند و ریسک موجودی را مدیریت نماید."
+    ],
+    [
+     "Toxic Arbitrage",
+     "فرصت‌های آربیتراژ کوتاه‌مدتی که وقتی قیمت‌ها با تاخیر نسبت به اطلاعات جدید تعدیل می‌شوند به وجود می‌آیند و معامله‌گران را در معرض ریسک انتخاب نادرست قرار می‌دهند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی ڕۆشتنی سەرمایەی ETFی بیتکۆین و دینامیکی پڕیمیۆمی بازاڕی سپۆت",
+   "dek": "ڕێنماییەکی شیکاری کە میکانیزمەکانی دروستکردنی سندوقی مامەڵەپێکراو لە بورسەدا (ETF)، ناهاوسەنگیی ڕۆشتنی فەرمانەکان، و مۆدێلکردنی خودپاشەکشێی ئاڕاستەبڕ (VAR) ڕووندەکاتەوە بۆ هەڵسەنگاندنی دۆزینەوەی نرخ و پڕیمیۆمی بازاڕی سپۆت.",
+   "sections": [
+    {
+     "h": "کۆنتێکستی ئێستا: لێکجیابوونەوەی ئەمدوایەی ڕۆشتنی سەرمایەی ETF و گەڕانەوەی نرخی سپۆت",
+     "t": [
+      "بیتکۆین بەرزبوونەوەیەکی ڕۆژانەی بە ڕێژەی 6.63% بەخۆیەوە بینی و گەیشتە نرخی داخرانی 48033.77 USD، تانانەت لە کاتێکدا کە مەرجەکانی ئابووریی کللی (ماکرۆ) بە سنووردارکراوی مانەوە و ڕێژەی قازانجی 10 ساڵەی ئەمریکا لە 5.011% داخرابوو. ئەم جووڵەیە بۆ سەرەوە هاوكات بوو لەگەڵ داخرانی بەزۆری (لیکویدەیشن) داراییە بەکارگەڕێنراوەکان (leverage) لە لایەنی پۆزیشنی شۆرت (short) لە سەرانسەری بورسەکانی دارایی دیجیتاڵیدا.",
+      "پشکنینێکی قووڵتری دینامیکی بورسەکان لێکجیابوونەوەیەکی بەرچاو لە نێوان پەڕەی فەرمانەکانی (order books) سپۆتی بورسەکان و ڕۆشتنی سەرمایەی سندوقەکان دەردەخات. داخرانی بەزۆری لە بازاڕی کریپتۆدا 612 ملیۆن USDی تێپەڕاند لە ماوەی 24 کاتژمێردا، کە پۆزیشنەکانی شۆرت نزیکەی 69%ی کۆی داخرانە بەزۆرییەکانیان پێکدەهێنا و بیتکۆین نزیکەی 304 ملیۆن USDی بەرکەوتبوو. لە بەرامبەر ئەم داخرانە بەزۆرییەی لیڤریجی سپۆت، ETFەکانی سپۆتی بیتکۆین لە ئەمریکا 216.6 ملیۆن USD ڕاکێشانی پاکی سەرمایەیان لە 21ی کانوونی دووەم تۆمارکرد، لە کاتێکدا وەبەرهێنەرانی BlackRock بڕی 101 ملیۆن USDیان بۆ سندوقەکانی ئیتریۆم زیادکرد بەهۆی ئەوەی ETFی بیتکۆینەکەی 119 ملیۆن USD زیانی تۆمارکرد."
+     ]
+    },
+    {
+     "h": "چەمکەکە: میکانیزمی دروستکردن-فدیەکردن و جیاوازییەکانی پڕیمیۆمی سپۆت",
+     "t": [
+      "سندوقی مامەڵەپێکراو لە بورسەدا (ETF) بەرهەمێکی وەبەرهێنانە کە لە بورسەکانی ئەسهەمدا مامەڵەی پێوەدەکرێت و خاوەنی داراییە داراییە بنەڕەتییەکانە وەک ئەسهەم، کەلوپەل، یاخود دراوە دیجیتاڵییەکان بۆ دابینکردنی نەقدییەی بازاڕ و هەمەجۆرکردنی پۆرتفۆلیۆ.",
+      "ناوەندگیرەکان (Intermediaries) مەترسیی کۆگا بەڕێوەدەبەن و نرخی کڕین و فروش (دوولایەنە) پێشکەش دەکەن بۆ ڕێکخستنی ئاڵوگۆڕ و یارمەتیدانی بازاڕەکان بۆ گەیشتن بە نرخەکانی هاوسەنگی. توێژینەوەکان لەسەر دیزاینی بازاڕ دەریدەخەن کە باشترکردنی دیزاینی ئاربیتراژ (arbitrage) بەشێوەیەکی بەرچاو لادانی نرخەکان کەمدەکاتەوە."
+     ]
+    },
+    {
+     "h": "توێژینەوەی ئەزموونی: ناهاوسەنگیی ڕۆشتنی فەرمانەکان و گواستنەوەی نەقدییەی ETF",
+     "t": [
+      "توێژینەوەیەک دەریدەخات کە گۆڕانکارییە کورتخایەنەکانی نرخ لەپلەی یەکەمدا لەلایەن ناهاوسەنگیی ڕۆشتنی فەرمانەکانەوە ئاڕاستە دەکرێن، کە پێناسە دەکرێت بە ناهاوسەنگیی نێوان خستنەڕوو و داواکاری لە باشترین نرخەکانی کڕین (bid) و فروش (ask). توێژەران پەیوەندییەکی هێڵییان لە نێوان ناهاوسەنگیی ڕۆشتنی فەرمانەکان و گۆڕانکارییەکانی نرخدا دامەزراند، کە لێژییەکەی بەپێچەوانەوە متناسبە لەگەڵ قووڵیی بازاڕدا.",
+      "توێژینەوەکان لەسەر مایکرۆستراکچەری بازاڕ دەریدەخەن کە ناساندنی بەرهەمەکانی داڕێژراو (derivatives) و سندوقە مامەڵەپێکراوەکان دینامیکی دۆزینەوەی نرخ لە سەرانسەری بازاڕەکانی سپۆتدا دەگۆڕێت. Augustin و هاوکارانی جێگیریان کرد کە ناساندنی گریبەستەکانی داڕێژراوی بیتکۆین هاوکاتیی نرخەکانی لە نێوان بورسەکانی سپۆتدا باشتر کرد дамەزراند بە کەمکردنەوەی ئاستەنگەکانی ئاربیتراژ کە پەیوەندیدارن بە کاتی پشتڕاستکردنەوەی بلۆکەکان و پارچەبوونی بازاڕ. لە بازاڕی ETFدا، توێژینەوەیەک نیشانیدا کە ئەگەرچی سندوقە سەرەتاییەکانی پشت بەستوو بە فیوچەرز ئاڕاستەی دۆزینەوەی نرخیان دەکرد، بەڵام ناساندنی ETFەکانی سپۆتی بیتکۆین بازاڕی سپۆتی وەک شوێنی سەرەکی بۆ دۆزینەوەی نرخ جێگیر کرد، لە کاتێکدا توێژینەوەیەکی تر پشتڕاستی کردەوە کە ETFەکانی سپۆتی بیتکۆین جێگیریی گشتیی بازاڕیان کەمکردۆتەوە.",
+      "بەڵام، ئاستەنگەکانی جێبەجێکردن دەکرێت مەرجەکانی ئاربیتراژی ژەهراوی (toxic arbitrage) دروست بکەن. توێژینەوەیەکی ساڵی 2016 نیشانیدا کە دەرفەتەکانی ئاربیتراژی تەمەنکورت کە لە نرخە بەسەرچووەکانەوە دەردەکەون، مەترسیی هەڵبژاردنی پێچەوانە (adverse selection risk) بۆ دروستکەرانی بازاڕ دروست دەکەن، کە نەقدییەی شوێنەکە تێکدەدات."
+     ]
+    },
+    {
+     "h": "چارچێوەی شیکاری: مۆدێلی ڕۆشتنی خودپاشەکشێی ئاڕاستەبڕی (VAR) بۆ چەند شوێنێک",
+     "t": [
+      "بۆ دیاریکردنی بڕی چۆنیەتی بڵاوبوونەوەی ڕۆشتنی پاکی ناوەوە و دەرەوەی ETF بۆ ناو پڕیمیۆمی سپۆتی بورسەکان، تریدەرە چەندایەتییەکان (quantitative traders) چوارچێوەیەکی خودپاشەکشێی ئاڕاستەبڕ (VAR) بۆ چەند شوێنێک دروست دەکەن. سیستمەکە سێ گۆڕاوی سەرەکیی ناوەکی لەخۆدەگرێت: قەبارەی دروستکردنی سەبەتەی پاکی ڕۆژانەی ETF، ناهاوسەنگیی ڕۆشتنی فەرمانەکانی بورسە، و جیاوازیی نرخی سپۆت بۆ ETF.",
+      "تریدەرەکان پارامەترەکانی قووڵیی پەڕەی فەرمانەکان دەپێون بە بەکارهێنانی چوارچێوە هێڵییەکەی کە لە توێژینەوەکانی ناهاوسەنگیی ڕۆشتنی فەرمانەکاندا جێگیرکراوە، کە تێیدا کاریگەریی نرخ بەپێچەوانەوە متناسبە لەگەڵ قووڵیی بازاڕدا.",
+      "دەرهێنانی جیاوازیی پڕیمیۆمی سپۆت بە لێدەرکردنی نرخی هاوتای NAVی ناوخۆیی کاتژمێرەکانی ڕۆژ لە باشترین نرخی کڕینی (bid) سپۆت لە بورسە سەرەکییەکان، و ئاساییکردنەوەی (normalizing) جیاوازییەکە بەپێی ناوەندە-نرخی سپۆت بۆ چاودێریکردنی سنوورەکانی ئاربیتراژ لە کاتی ڕاستەقینەدا."
+     ]
+    },
+    {
+     "h": "نموونەی جێبەجێکراو: دیاریکردنی بڕی کاریگەریی ڕۆشتنی پاکی ETF لەسەر پڕیمیۆمی سپۆتی بیتکۆینی ئۆمڕۆ",
+     "t": [
+      "بۆ هەڵسەنگاندنی هەڵمژینی ڕۆشتنی دامەزراوەیی لە بەرامبەر دینامیکی لیڤریج، ڕێژەی ڕاکێشانی پاکی ڕۆژانەی ETFی سپۆتی بیتکۆین بۆ کۆی داخرانی بەزۆریی بازاڕی کریپتۆ ئەنجام بدە. دابەشکردنی ڕاکێشانی پاکی ڕۆژانەی ETF کە 216.6 ملیۆن USDە بەسەر کۆی قەبارەی داخرانی بەزۆریی 24 کاتژمێردا کە 612 ملیۆن USDە، پێوەرێکی هەڵمژینی ڕۆشتن بە ڕێژەی 35.39% بەدەستەوە دەدات.",
+      "سەرەتا، بڕی بەهای دۆلاری پاکی داخرانە بەزۆرییەکانی پۆزیشنی شۆرت لەناو بازاڕی بیتکۆیندا دەستنیشان بکە بۆ جیاکردنەوەی ئارەزووی کڕینی نەپێویست بە بڕیار. لێکدانی کۆی داخرانی بەزۆریی بيتکۆین کە 304 ملیۆن USDە لەگەڵ ڕێژەی 83.5%ی پۆزیشنی شۆرت نیشانیدەدات کە کڕینی بەزۆریی شۆرت بڕی 253.84 ملیۆن USDی لە قەبارەی سپۆت لەماوەی ئەم دانیشتنەدا پێکهێناوە.",
+      "لە کۆتاییدا، قەبارەی پۆزیشنی ڕێکخراو بەپێی جێگیری (volatility) دیاری بکە بۆ تریدکردنی گەڕانەوە بۆ ناوەندی (mean-reversion) پڕیمیۆمی سپۆت بە بەکارهێنانی سەرمایەیەکی گریمانەیی بە بڕی 100000 USD و مەترسیی ئەوپەڕی 1.5% بۆ هەر تریدێک. لێکدانی سەرمایەی ئەژمارەکە لە 1.5% سەرمایەی مەترسیداری ڕێگەپێدراو بە بڕی 1500 USD دەدات. دابەشکردنی ئەم مەترسییە دۆلارییە بەسەر ڕێژەی سەدیی گۆڕانکاریی ئەمدوایەی نرخی ڕۆژانە کە 6.63%ە، ئەنجامەکەی ئەوپەڕی بەهای پۆزیشنی کالبرەکراو بە بڕی 22624.43 USD دەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لێیان بەدوور بایت: بە هەڵە تێگەیشتن لە دواکەوتنی نەقدی/کالا و تەڵەکانی پڕیمیۆم",
+     "t": [
+      "بەشداربووانی بازاڕ زۆرجار بەهەڵە لە دواکەوتنی کاتی (latency) پڕۆسەی دروستکردن و فدیەکردندا تێدەگەن وەک خستنەڕوو یان داواکاریی پێکهاتەییی سپۆت. لەبەر ئەوەی سووڕی یەکلاکردنەوەی دروستکردن و فدیەکردنی پشکەکانی ETF دواکەوتنی کاتی لە نێوان بەشداربووە ڕێگەپێدراوەکان و پارێزەرە سەرەکییەکاندا تێدایە، پڕیمیۆمی سپۆت دەکرێت بەشێوەیەکی کاتی فراوان ببێت بەبێ ئەوەی ئاڕاستەی داواکاریی هەمیشەیی دامەزراوەیی نیشان بدات.",
+      "ئاگاداری بە لە تێکەڵکردنی شۆرت سکویز (short squeeze) لەگەڵ کەڵەکەبوونی ئۆرگانیی سپۆتی دامەزراوەیی. کاتێک داخرانە بەزۆرییەکان دەبنە هۆی بەرزبوونەوەی بازاڕ—وەک داخرانی بەزۆریی 304 ملیۆن USD لە بیتکۆیندا کە 83.5%ی پۆزیشنی شۆرت زاڵ بوو بەسەریدا—پڕیمیۆمی سپۆت دەکرێت بەشێوەیەکی توند بەرزببێتەوە لە کاتێکدا ڕۆشتنی پاکی سەرمایەی ETF بە نەرێنی دەمێنێتەوە، کە مەترسییەکی قورسی کۆگا (inventory risk) بۆ ئاربیتراژکارە بێئاگاکان دروست دەکات."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئەنجامدانی هەژماری ناهاوسەنگیی ڕۆشتنی فەرمانی ڕۆژانە لە سەرانسەری پەڕەی فەرمانە سەرەکییەکانی سپۆتدا بە بەکارهێنانی گۆڕانکارییەکانی قەبارەی باشترین نرخەکانی کڕین و فروش.",
+    "چاودێریکردنی ئامارەکانی دروستکردن و فدیەکردنی پاکی ڕۆژانە لە دەردەرە سەرەکییەکانی ETFی سپۆت بۆ دەستنیشانکردنی ئاڕاستەی ڕۆشتنی سەرمایەی دامەزراوەیی.",
+    "پێوانی جیاوازیی سپۆت بۆ NAV بەپێی قووڵیی باشترین نرخی سەرەوەی پەڕەی فەرمانەکان پێش بەگەڕخستنی سەرمایەی ئاربیتراژ.",
+    "پشتڕاستکردنەوەی ئەوەی ئایا فراوانبوونی نرخی سپۆت بەهۆی داخرانی بەزۆریی پۆزیشنی شۆرتەوەیە یان کەڵەکەبوونی ئۆرگانی.",
+    "ڕێکخستنی قەبارەی پۆزیشن لەسەر بنەمای جێگیریی ڕۆژانەی داراییەکە بۆ کۆنتڕۆڵکردنی ئەوپەڕی داخرانی زیانی ئەژمارەکە (drawdown)."
+   ],
+   "mistakes": [
+    "مامەڵەکردن لەگەڵ ڕۆشتنی پاکی نەرێنیی ڕۆژانەی ETF وەک ئاماژەیەکی دەستبەجێ بۆ شۆرتکردنی بازاڕەکانی سپۆت بەبێ هەڵسەنگاندنی قووڵیی پەڕەی فەرمانەکان.",
+    "فەرامۆشکردنی دواکەوتنی کاتی لە یەکلاکردنەوەی ئاربیتراژی دروستکردن-فدیەکردن کە تریدەکان ڕووبەڕووی مەترسیی ئاربیتراژی ژەهراوی دەکاتەوە.",
+    "تێکەڵکردنی شۆپۆلەکانى داخرانی بەزۆریی شۆرت لەگەڵ کڕینی سپۆتی دامەزراوەیی، کە دەبێتە هۆی کاتدیاریbottomی خراپ لە کاتی سکویزەکاندا.",
+    "پشتگوێخستنی هێڵەکانی بنەڕەتیی ڕێژەی قازانجی ماکرۆ، وەک مانەوەی ڕێژەی قازانجی پێوەر لە سەرووی 5%، کە کاریگەرییان لەسەر تەرخانکردنی سەرمایەی دامەزراوەیی هەیە."
+   ],
+   "terms": [
+    [
+     "Exchange-Traded Fund (ETF)",
+     "جۆرێک لە سندوقی وەبەرهێنان کە لە بورسە گشتییەکانی ئەسهەمدا مامەڵەی پێوەدەکرێت و خاوەنی داراییە داراییە بنەڕەتییەکانە وەک ئەسهەم، کەلوپەل، یاخود دراوە دیجیتاڵییەکان."
+    ],
+    [
+     "Order Flow Imbalance (OFI)",
+     "ناهاوسەنگیی نێوان خستنەڕوو و داواکاری لە باشترین نرخەکانی کڕین (bid) و فروش (ask) لە پەڕەی فەرمانەکاندا."
+    ],
+    [
+     "Market Maker",
+     "کۆمپانیا یان کەسێک کە بەردەوام دوو نرخی کڕین و فروش بۆ داراییەک پێشکەش دەکات بۆ دابینکردنی نەقدییە و بەڕێوەبردنی مەترسیی کۆگا."
+    ],
+    [
+     "Toxic Arbitrage",
+     "دەرفەتەکانی ئاربیتراژی تەمەنکورت کە کاتێک دروست دەبن نرخەکان بە دواکەوتنێکەوە لەگەڵ زانیارییە نوێیەکاندا گونجاودەکرێن، کە بازرگانەکان ڕووبەڕووی مەترسیی هەڵبژاردنی پێچەوانە دەکەنەوە."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 5.011 on 2026-12-22; change over 1 day: 0.02%; change over 1 week: 3.55%; change over 1 month: 2.02%; change over 1 year: 20.72%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T06:12:37+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T06:12:37+00:00",
+    "status": 202
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin Price Jumps 10% After $600 Million Crypto Liquidation Wave",
+   "url": "https://beincrypto.com/bitcoin-price-short-squeeze-50000-rally/",
+   "publisher": "BeInCrypto",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by BeInCrypto on 2026-12-22T23:55: Bitcoin Price Jumps 10% After $600 Million Crypto Liquidation Wave. The article's own text: Bitcoin surged nearly 10% toward $50,000 after a major short squeeze, but traders question whether the rally can last. The advance followed a wave of short liquidations and renewed attention to cryptocurrency security research published by Anthropic. The rally offered relief after a prolonged market correction, but traders are watching whether buyers can defend the recovery. CoinGlass data showed more than $612 million in crypto liquidations over 24 hours. Short positions accounted for approximately 69% of the total. Bitcoin represented about $304 million, with roughly 83.5% coming from bearish bets. Ethereum added another $125 million, also mostly from short liquidations. The largest individual liquidation was a $4.7 million position in Binance’s BTCUSDT market. Forced closures can accelerate price moves as traders buy back assets to cover losing short positions. Anthropic’s release of technical notes attributed to its Claude AI model provided another catalyst. The documents examined proposed quantum-resistant upgrades for Bitcoin and praised Zcash’s cryptographic design. Zcash also rallied more than 20% , according to market data. Trader Michaël van de Poppe said the research showed that “solutions will be provided.” He described current prices as “incredibly undervalued” and called the pullback an opportunity to buy Bitcoin and altcoins. That’s why it’s a great time to buy…",
+   "checked": {
+    "at": "2026-12-23T06:12:57+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "BlackRock investors pour $101 million into Ethereum as its Bitcoin ETF loses $119 million",
+   "url": "https://cryptoslate.com/blackrock-investors-pour-101-million-into-ethereum-as-its-bitcoin-etf-loses-119-million/",
+   "publisher": "CryptoSlate",
+   "date": "2026-12-23",
+   "excerpt": "Headline published by CryptoSlate on 2026-12-23T01:10: BlackRock investors pour $101 million into Ethereum as its Bitcoin ETF loses $119 million. The article's own text: Ethereum ETFs are attracting renewed demand as Bitcoin funds approach $7.7 billion in net withdrawals this year. Image by CryptoSlate ETF BTC 5.14% · 24h BlackRock investors pour $101 million into Ethereum as its Bitcoin ETF loses $119 million BlackRock's ETHA has attracted $186.6 million in net inflows while IBIT has suffered $1.6 billion in withdrawals. US spot Ethereum exchange-traded funds (ETFs) recorded their longest inflow streak since September as investors resumed withdrawing capital from Bitcoin funds. According to Farside Investors, Ethereum ETFs attracted $26.6 million on Dec. 21, marking a third consecutive session of net inflows and bringing total subscriptions over the period to approximately $119 million. In contrast, Bitcoin ETFs recorded $216.6 million in net withdrawals, erasing the previous session's modest inflow. The funds lost $1.9 billion in December, extending their net withdrawals for 2026 to about $7.7 billion. Bars above zero show net inflows and bars below zero show net outflows. Farside rounds daily totals to the nearest $100,000. Source: Farside Investors, Bitcoin ETF flows · Farside Investors, Ethereum ETF flows The divergence extends a trend that emerged last week, when Bitcoin ETFs suffered $902.4 million in withdrawals while Ethereum funds attracted $47.7 million. It has been particularly pronounced across BlackRock's cryptocurrency…",
+   "checked": {
+    "at": "2026-12-23T06:12:57+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "ref",
+   "title": "Exchange-traded fund",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Exchange-traded_fund",
+   "date": "2026-12-09",
+   "excerpt": "An exchange-traded fund (ETF) is a type of investment fund that is also an exchange-traded product; i.e., it is bought and sold on stock exchanges. ETFs own financial assets such as stocks, bonds, currencies, cryptocurrency, and futures contracts, as well as commodities such as gold bars. ETFs provide more diversification than owning an individual stock and more market liquidity than owning an individual bond.",
+   "checked": {
+    "at": "2026-12-23T06:12:57+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "ref",
+   "title": "Market maker",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Market_maker",
+   "date": "2026-12-04",
+   "excerpt": "A market maker is a firm or individual that provides liquidity by regularly quoting prices at which it is willing to buy an asset and sell it. It aims to earn the difference between those prices, known as the bid–ask spread, while managing the inventory and price risk created by its trades. By standing ready to trade on either side, market makers make it easier for other participants to buy or sell without waiting for a matching counterparty.",
+   "checked": {
+    "at": "2026-12-23T06:12:58+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Market Microstructure and Intermediation",
+   "url": "https://doi.org/10.1257/jep.10.3.135",
+   "publisher": "The Journal of Economic Perspectives",
+   "authors": [
+    "Daniel F. Spulber"
+   ],
+   "date": "1996",
+   "cited_by": 501,
+   "excerpt": "This paper emphasizes the important role played by intermediaries in the economy, including wholesalers, retailers, and financial firms. The paper defines an intermediary as an economic agent that purchases from suppliers for resale to buyers or that helps buyers and sellers meet and transact. Intermediaries coordinate transactions and provide the institutions of exchange that constitute market microstructure. Intermediaries set prices, manage inventories, coordinate exchange, and provide information through guarantees and delegated monitoring. These crucial activities help to explain how markets attain equilibrium prices and quantities. The paper suggests that the study of intermediation should be incorporated into mainstream economic analysis.",
+   "checked": {
+    "at": "2026-12-23T06:12:58+00:00",
+    "status": 302
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "What keeps stablecoins stable?",
+   "url": "https://doi.org/10.1016/j.jimonfin.2022.102777",
+   "publisher": "Journal of International Money and Finance",
+   "authors": [
+    "Richard K. Lyons",
+    "Ganesh Viswanath-Natraj"
+   ],
+   "date": "2022",
+   "cited_by": 352,
+   "excerpt": "Using trades between the stablecoin treasury and private investors, we quantify how improved arbitrage design stabilizes the price of the dominant stablecoin, Tether. We identify two 2019 design reforms: migration of Tether from the Omni to the Ethereum blockchain and decentralization of issuance. These reforms increased investor access to arbitrage trading with the treasury, reducing the absolute size of peg deviations by half. Further evidence for the importance of arbitrage design is present in the stability mechanism of the stablecoin DAI and in the creation of authorized merchants for the pegged coin WBTC.",
+   "checked": {
+    "at": "2026-12-23T06:12:58+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Price Impact of Order Book Events",
+   "url": "https://doi.org/10.1093/jjfinec/nbt003",
+   "publisher": "Journal of Financial Econometrics",
+   "authors": [
+    "Rama Cont",
+    "Arseniy Kukanov",
+    "Sasha F. Stoikov"
+   ],
+   "date": "2013",
+   "cited_by": 636,
+   "excerpt": "We study the price impact of order book events—limit orders, market orders, and cancellations—using the NYSE Trades and Quotes data for fifty U.S. stocks. We show that, over short time intervals, price changes are mainly driven by the order flow imbalance (OFI), defined as the imbalance between supply and demand at the best bid and ask prices. Our study reveals a linear relation between OFI and price changes, with a slope inversely proportional to the market depth. These results are shown to be robust to intraday seasonality effects, and stable across time scales and across stocks. This linear price impact model, together with a scaling argument, implies the empirically observed “square-root” relation between the magnitude of price moves and trading volume, but this relation is found to be noisy and less robust than the one based on OFI. We discuss a potential application of OFI as a measure of adverse selection in limit order executions and discuss the implications for intraday volatility dynamics.",
+   "checked": {
+    "at": "2026-12-23T06:12:58+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Price Discovery in Bitcoin ETF Market",
+   "url": "https://doi.org/10.1111/fire.70026",
+   "publisher": "Financial Review",
+   "authors": [
+    "Kiana Kia",
+    "Bo Liu",
+    "Qian Li"
+   ],
+   "date": "2025",
+   "cited_by": 15,
+   "excerpt": "In this study, we explore price discovery across the following three Bitcoin markets: spot, futures, and exchange‐traded funds (ETFs). Employing the fractionally cointegrated vector autoregressive (FCVAR) model, we estimate price discovery in each market using minute‐level price data from October 19, 2021, the launch date of the first US Bitcoin futures‐based Bitcoin ETF, to December 30, 2022. The trivariate FCVAR analysis reveals that the three markets are pairwise cointegrated. In the spot‐futures pair, the spot market emerges as the dominant force in price discovery, while in the spot–ETF pair, the ETF market assumes a leading role. Our paper is the first to show the importance of the newly introduced Bitcoin ETF market in the price discovery process. Extending the analysis to the more recent period, we find that the approval of spot‐based Bitcoin ETFs has weakened the price discovery contribution of the futures‐based ETF and Bitcoin spot market has since become the dominant venue for price discovery.",
+   "checked": {
+    "at": "2026-12-23T06:12:58+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The Impact of Derivatives on Spot Markets: Evidence from the Introduction of Bitcoin Futures Contracts",
+   "url": "https://doi.org/10.1287/mnsc.2023.4900",
+   "publisher": "Management Science",
+   "authors": [
+    "Patrick Augustin",
+    "Alexey Rubtsov",
+    "Donghwa Shin"
+   ],
+   "date": "2023",
+   "cited_by": 68,
+   "excerpt": "Cryptocurrencies provide a unique opportunity to identify how derivatives impact spot markets. They are fully fungible and trade across multiple spot exchanges at different prices, and futures contracts were selectively introduced on Bitcoin (BTC) exchange rates against the U.S. dollar (USD) in December 2017. Following the futures introduction, we find a significantly greater increase in cross-exchange price synchronicity for BTC–USD relative to other exchange rate pairs as demonstrated by an increase in price correlations and a reduction in arbitrage opportunities and volatility. We also find support for an increase in price efficiency, market quality, and liquidity. The evidence suggests that futures contracts allowed investors to circumvent arbitrage frictions associated with short-sale constraints, arbitrage risk associated with block confirmation time, and market segmentation. Overall, our analysis supports the view that the introduction of BTC–USD futures was beneficial to the Bitcoin spot market by making the underlying prices more informative. This paper was accepted by Will Cong, Special Section of Management Science: Blockchains and Crypto Economics. Funding: The authors acknowledge financial support from the Global Risk Institute. P. Augustin acknowledges financial support from the Canadian Derivatives Institute and from the Canada Research Chair Program of the…",
+   "checked": {
+    "at": "2026-12-23T06:12:58+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Does the introduction of US spot Bitcoin ETFs affect spot returns and volatility of major cryptocurrencies?",
+   "url": "https://doi.org/10.1016/j.qref.2025.102006",
+   "publisher": "The Quarterly Review of Economics and Finance",
+   "authors": [
+    "Vassilios Babalos",
+    "Elie I. Bouri",
+    "Rangan Gupta"
+   ],
+   "date": "2025",
+   "cited_by": 64,
+   "excerpt": "This paper provides the first empirical evidence of whether the introduction of US spot Bitcoin ETFs affected the returns and volatility of major cryptocurrencies . Using data from December 18, 2017 to March 15, 2024, we apply an event-study methodology within a GARCH-based framework. Our results reveal a significant effect of the introduction of spot Bitcoin ETFs on cryptocurrency returns and volatility. The analysis shows a positive impact for Bitcoin, Ethereum, and Litecoin spot price returns around the event date. The volatility of Bitcoin and Ripple spot markets decreased following the introduction of spot Bitcoin ETFs, which supports the stabilization hypothesis for these two cases. We also examine the volatility spillovers using a wavelet coherence approach, and reveal significant volatility spillovers from Grayscale Bitcoin ETF to Bitcoin futures and to a lesser extend to the Bitcoin spot market. Our findings enhance the limited understanding of the price discovery and functioning of the cryptocurrency markets , which could be useful for investors, regulators, and policymakers.",
+   "checked": {
+    "at": "2026-12-23T06:12:58+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Toxic Arbitrage",
+   "url": "https://doi.org/10.1093/rfs/hhw103",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Thierry Foucault",
+    "Roman Kozhan",
+    "Wing Wah Tham"
+   ],
+   "date": "2016",
+   "cited_by": 239,
+   "excerpt": "Short-lived arbitrage opportunities arise when prices adjust with a lag to new information. They are toxic because they expose dealers to the risk of trading at stale quotes. Hence, theory implies that more frequent toxic arbitrage opportunities and faster responses to these opportunities should impair liquidity. We provide supporting evidence using data on triangular arbitrage. As predicted, illiquidity is higher on days when the fraction of toxic arbitrage opportunities and arbitrageurs’ relative speed are higher. Overall, our findings suggest that the price efficiency gain of high-frequency arbitrage comes at the cost of increased adverse selection risk. Received March 25, 2015; editorial decision September 21, 2016 by Editor Andrew Karolyi.",
+   "checked": {
+    "at": "2026-12-23T06:12:58+00:00",
+    "status": 302
+   },
+   "n": 13
+  }
+ ],
+ "words": 933,
+ "read_min": 4,
+ "check": {
+  "supported": 20,
+  "partial": 8,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 0
+ },
+ "models": {
+  "gemini-3.6-flash": 12,
+  "gemini-3.5-flash": 2
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "ETH",
+    "name": "Ethereum",
+    "unit": "USDT",
+    "source": "Binance ETHUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/ETH_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      2252.8
+     ],
+     [
+      "2026-08-20",
+      2326.82
+     ],
+     [
+      "2026-08-21",
+      2516.3
+     ],
+     [
+      "2026-08-22",
+      2422.6
+     ],
+     [
+      "2026-08-23",
+      2463.41
+     ],
+     [
+      "2026-08-24",
+      2482.31
+     ],
+     [
+      "2026-08-25",
+      2442.64
+     ],
+     [
+      "2026-08-26",
+      2506.78
+     ],
+     [
+      "2026-08-27",
+      2510.94
+     ],
+     [
+      "2026-08-28",
+      2442.8
+     ],
+     [
+      "2026-08-29",
+      2457.67
+     ],
+     [
+      "2026-08-30",
+      2416.88
+     ],
+     [
+      "2026-08-31",
+      2467.65
+     ],
+     [
+      "2026-09-01",
+      2418.57
+     ],
+     [
+      "2026-09-02",
+      2391.92
+     ],
+     [
+      "2026-09-03",
+      2507.51
+     ],
+     [
+      "2026-09-04",
+      2455.85
+     ],
+     [
+      "2026-09-05",
+      2480.34
+     ],
+     [
+      "2026-09-06",
+      2514.48
+     ],
+     [
+      "2026-09-07",
+      2490.16
+     ],
+     [
+      "2026-09-08",
+      2485.06
+     ],
+     [
+      "2026-09-09",
+      2468.13
+     ],
+     [
+      "2026-09-10",
+      2438.27
+     ],
+     [
+      "2026-09-11",
+      2516.43
+     ],
+     [
+      "2026-09-12",
+      2525.93
+     ],
+     [
+      "2026-09-13",
+      2477.1
+     ],
+     [
+      "2026-09-14",
+      2515.75
+     ],
+     [
+      "2026-09-15",
+      2398.26
+     ],
+     [
+      "2026-09-16",
+      2418.26
+     ],
+     [
+      "2026-09-17",
+      2447.28
+     ],
+     [
+      "2026-09-18",
+      2612.14
+     ],
+     [
+      "2026-09-19",
+      2632.69
+     ],
+     [
+      "2026-09-20",
+      2645.21
+     ],
+     [
+      "2026-09-21",
+      2776.19
+     ],
+     [
+      "2026-09-22",
+      2753.63
+     ],
+     [
+      "2026-09-23",
+      2684.71
+     ],
+     [
+      "2026-09-24",
+      2688.05
+     ],
+     [
+      "2026-09-25",
+      2691.61
+     ],
+     [
+      "2026-09-26",
+      2696.33
+     ],
+     [
+      "2026-09-27",
+      2688.65
+     ],
+     [
+      "2026-09-28",
+      2688.71
+     ],
+     [
+      "2026-09-29",
+      2677.98
+     ],
+     [
+      "2026-09-30",
+      2686.01
+     ],
+     [
+      "2026-10-01",
+      2706.42
+     ],
+     [
+      "2026-10-02",
+      2668.59
+     ],
+     [
+      "2026-10-03",
+      2687.23
+     ],
+     [
+      "2026-10-04",
+      2726.94
+     ],
+     [
+      "2026-10-05",
+      2709.98
+     ],
+     [
+      "2026-10-06",
+      2697.49
+     ],
+     [
+      "2026-10-07",
+      2574.14
+     ],
+     [
+      "2026-10-08",
+      2474.8
+     ],
+     [
+      "2026-10-09",
+      2487.7
+     ],
+     [
+      "2026-10-10",
+      2506.52
+     ],
+     [
+      "2026-10-11",
+      2536.94
+     ],
+     [
+      "2026-10-12",
+      2447.17
+     ],
+     [
+      "2026-10-13",
+      2497.95
+     ],
+     [
+      "2026-10-14",
+      2421.6
+     ],
+     [
+      "2026-10-15",
+      2442.08
+     ],
+     [
+      "2026-10-16",
+      2423.54
+     ],
+     [
+      "2026-10-17",
+      2402.82
+     ],
+     [
+      "2026-10-18",
+      2410.31
+     ],
+     [
+      "2026-10-19",
+      2408.01
+     ],
+     [
+      "2026-10-20",
+      2449.2
+     ],
+     [
+      "2026-10-21",
+      2473.76
+     ],
+     [
+      "2026-10-22",
+      2389.14
+     ],
+     [
+      "2026-10-23",
+      2387.6
+     ],
+     [
+      "2026-10-24",
+      2358.82
+     ],
+     [
+      "2026-10-25",
+      2329.87
+     ],
+     [
+      "2026-10-26",
+      2324.55
+     ],
+     [
+      "2026-10-27",
+      2350.36
+     ],
+     [
+      "2026-10-28",
+      2359.68
+     ],
+     [
+      "2026-10-29",
+      2253.13
+     ],
+     [
+      "2026-10-30",
+      2245.54
+     ],
+     [
+      "2026-10-31",
+      2255.66
+     ],
+     [
+      "2026-11-01",
+      2275.31
+     ],
+     [
+      "2026-11-02",
+      2253.29
+     ],
+     [
+      "2026-11-03",
+      2274.77
+     ],
+     [
+      "2026-11-04",
+      2424.61
+     ],
+     [
+      "2026-11-05",
+      2238.01
+     ],
+     [
+      "2026-11-06",
+      2238.67
+     ],
+     [
+      "2026-11-07",
+      2240.24
+     ],
+     [
+      "2026-11-08",
+      2127.46
+     ],
+     [
+      "2026-11-09",
+      2135.24
+     ],
+     [
+      "2026-11-10",
+      2053.21
+     ],
+     [
+      "2026-11-11",
+      2056.36
+     ],
+     [
+      "2026-11-12",
+      2019.74
+     ],
+     [
+      "2026-11-13",
+      1929.88
+     ],
+     [
+      "2026-11-14",
+      1769.2
+     ],
+     [
+      "2026-11-15",
+      1835.35
+     ],
+     [
+      "2026-11-16",
+      1820.67
+     ],
+     [
+      "2026-11-17",
+      1824.88
+     ],
+     [
+      "2026-11-18",
+      1777.19
+     ],
+     [
+      "2026-11-19",
+      1757.32
+     ],
+     [
+      "2026-11-20",
+      1623.09
+     ],
+     [
+      "2026-11-21",
+      1685.63
+     ],
+     [
+      "2026-11-22",
+      1724.33
+     ],
+     [
+      "2026-11-23",
+      1710.65
+     ],
+     [
+      "2026-11-24",
+      1680.11
+     ],
+     [
+      "2026-11-25",
+      1692.65
+     ],
+     [
+      "2026-11-26",
+      1689.85
+     ],
+     [
+      "2026-11-27",
+      1662.48
+     ],
+     [
+      "2026-11-28",
+      1647.4
+     ],
+     [
+      "2026-11-29",
+      1656.21
+     ],
+     [
+      "2026-11-30",
+      1665.49
+     ],
+     [
+      "2026-12-01",
+      1663.52
+     ],
+     [
+      "2026-12-02",
+      1647.16
+     ],
+     [
+      "2026-12-03",
+      1614.46
+     ],
+     [
+      "2026-12-04",
+      1414.43
+     ],
+     [
+      "2026-12-05",
+      1329.78
+     ],
+     [
+      "2026-12-06",
+      1431.96
+     ],
+     [
+      "2026-12-07",
+      1442.96
+     ],
+     [
+      "2026-12-08",
+      1429.18
+     ],
+     [
+      "2026-12-09",
+      1510.15
+     ],
+     [
+      "2026-12-10",
+      1449.36
+     ],
+     [
+      "2026-12-11",
+      1449.66
+     ],
+     [
+      "2026-12-12",
+      1458.35
+     ],
+     [
+      "2026-12-13",
+      1469.86
+     ],
+     [
+      "2026-12-14",
+      1384.6
+     ],
+     [
+      "2026-12-15",
+      1381.24
+     ],
+     [
+      "2026-12-16",
+      1360.46
+     ],
+     [
+      "2026-12-17",
+      1437.69
+     ],
+     [
+      "2026-12-18",
+      1515.79
+     ],
+     [
+      "2026-12-19",
+      1564.01
+     ],
+     [
+      "2026-12-20",
+      1541.58
+     ],
+     [
+      "2026-12-21",
+      1487.46
+     ],
+     [
+      "2026-12-22",
+      1546.79
+     ]
+    ]
+   },
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ],
+     [
+      "2026-12-22",
+      5.011
+     ]
+    ]
+   }
+  ]
+ },
+ "queue_n": 462,
+ "queue_by": "omid",
+ "publish_at": "2026-12-24T12:30:00Z"
+}

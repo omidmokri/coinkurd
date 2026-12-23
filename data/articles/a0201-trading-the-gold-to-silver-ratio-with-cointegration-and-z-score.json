@@ -1,0 +1,1774 @@
+{
+ "slug": "a0201-trading-the-gold-to-silver-ratio-with-cointegration-and-z-score",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T06:23:54+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "GOLD",
+  "SILVER"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-22",
+   "close": 3607.3,
+   "chg_1d": -0.79,
+   "chg_1w": -3.5,
+   "chg_1m": 2.61,
+   "chg_1y": -17.78,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "SILVER",
+   "name": "Silver (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-22",
+   "close": 40.977,
+   "chg_1d": -2.26,
+   "chg_1w": -4.57,
+   "chg_1m": -0.14,
+   "chg_1y": -38.7,
+   "source": "COMEX silver futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/SI%3DF/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   [
+    [
+     5,
+     6
+    ],
+    [
+     7
+    ],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     12,
+     13
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     15
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    7
+   ],
+   [
+    5
+   ],
+   [
+    6
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [
+     {
+      "expr": "3607.3 ÷ 40.977",
+      "result": "88.03",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "3607.3 ÷ 40.977",
+      "result": "88.03",
+      "given": {
+       "hypothetical account size (USD)": 100000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "(88.03 - 75.0) ÷ 5.0",
+      "result": "2.61",
+      "given": {
+       "historical mean ratio": 75.0,
+       "historical standard deviation": 5.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1.0 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical account size (USD)": 100000.0,
+       "risk limit percentage": 1.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "88.03 - 75.00",
+      "result": "13.03",
+      "given": {
+       "historical mean ratio": 75.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Trading the Gold-to-Silver Ratio with Cointegration and Z-Score Models",
+   "dek": "Learn quantitative mean-reversion modeling for precious metals spreads using statistical arbitrage, cointegration testing, and precise risk execution frameworks.",
+   "sections": [
+    {
+     "h": "Macro Context: Yield Pressures and the Stretched Precious Metals Spread",
+     "t": [
+      "The 10-year Treasury note yield stands at 5.011%, while the 30-year bond yield reached 5.409% and the 2-year yield settled at 4.848%. Investors are evaluating monetary policy projections as probability markets indicate an 83.1% likelihood of a 25 basis point rate hike at the January 2027 Federal Reserve meeting, which would move the Fed funds target range from 4.0%–4.25% to 4.25%–4.5%.",
+      "Precious metals experienced notable sell-offs over the past week, with silver underperforming gold. COMEX gold futures closed at $3,607.30 per ounce after declining 3.5% over one week, while COMEX silver futures fell 4.57% over the same weekly period to close at $40.977 per ounce. Dividing the daily gold close by the silver close generates a stretched gold-to-silver ratio of 88.03."
+     ]
+    },
+    {
+     "h": "The Concept: Cointegration, Long-Term Equilibrium, and Relative Value Dynamics",
+     "t": [
+      "Pairs trading, originally developed by Gerry Bamberger and expanded by Nunzio Tartaglia's quantitative group at Morgan Stanley in the 1980s, functions as a market-neutral strategy enabling traders to profit from virtually any market conditions.",
+      "Cointegrated time series share a stationary linear combination over time. Cointegration describes a statistical condition where non-stationary time series variables drift in the short run but remain bound by a stable equilibrium.",
+      "For precious metals traders, modeling the ratio rather than trading directional momentum isolates relative value mispricings while neutralizing systemic market shocks."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Long-Horizon Stationarity and Error-Correction in Commodity Pairs",
+     "t": [
+      "A study by Gatev, Goetzmann, and Rouwenhorst analyzed daily stock data over 1962–2002 using normalized historical prices, demonstrating that simple trading rules produced average annualized excess returns of up to 11% for self-financing portfolios of pairs, with profits typically exceeding conservative transaction-cost estimates.",
+      "Findings confirmed that precious metals futures prices are cointegrated. Furthermore, research on commodity futures demonstrated that combining cointegration tests with filtering techniques achieved an out-of-sample cumulative return of 21% with a maximum drawdown of no more than 1%, outperforming buy-and-hold benchmarks.",
+      "Research on contract-for-difference pairs strategies established that a Bollinger Bands strategy provided the highest annualized return rate per unit risk; 32% of sample pairs ended up in loss, and 94% of those losses were explained by a cointegration break during the testing period."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Z-Scores, Johansen Cointegration, and Spread Calibration",
+     "t": [
+      "Quantifying a mean-reversion setup involves testing time series for stationary linear combinations. Accounting for asymmetry in the adjustment toward equilibrium can enhance error-correction models when there are asymmetric departures from equilibrium.",
+      "An optimal dynamic portfolio policy when trading is costly aims in front of the target portfolio and trades partially toward that current aim based on the mean-reversion speeds of the signals."
+     ]
+    },
+    {
+     "h": "Worked Example: Quantifying a Mean-Reversion Trade on Today's $3,607 Gold and $40.98 Silver Prices",
+     "t": [
+      "Consider a hypothetical trading account of $100,000 evaluating today's precious metals prices for a statistical mean-reversion trade. With COMEX gold futures trading at $3,607.30 per ounce and COMEX silver futures at $40.977 per ounce, the current gold-to-silver ratio is calculated as 3607.30 divided by 40.977, yielding 88.03.",
+      "This calculation produces a Z-score of +2.61, indicating the ratio is 2.61 standard deviations above its long-term average.",
+      "A trader enforcing a strict 1.0% risk limit on a hypothetical $100,000 account risks exactly $1,000 on the position.",
+      "Setting the target take-profit exit at the historical mean ratio of 75.00 yields an expected profit distance of 13.03 ratio points calculated as 88.03 minus 75.00."
+     ]
+    },
+    {
+     "h": "Risk Execution and Execution Pitfalls: Regime Shifts, Structural Breakouts, and Beta Mismatch",
+     "t": [
+      "Research on pair trading performance revealed that 32% of sample pairs ended up in loss, and 94% of those losses were explained by a cointegration break during the testing period.",
+      "Theoretical modeling using an Ornstein–Uhlenbeck process established optimal timing strategies for trading a mean-reverting price spread, showing that incorporating a stop-loss constraint limits maximum loss and that a higher stop-loss level implies a lower optimal take-profit level.",
+      "Do not build pair legs based on equal contract quantities without scaling for beta and dollar volatility; failing to neutralize underlying price sensitivities creates directional market exposure."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the live Gold-to-Silver ratio by dividing COMEX gold futures price by COMEX silver futures price.",
+    "Verify stationarity of ratio residuals using Augmented Dickey-Fuller or Johansen cointegration testing.",
+    "Compute the current ratio Z-score against a rolling historical mean and standard deviation.",
+    "Size position legs based on dollar-neutral beta ratios rather than equal contract counts.",
+    "Define fixed stop-loss exit thresholds to protect capital against structural cointegration breaks."
+   ],
+   "mistakes": [
+    "Confusing standard price correlation with structural cointegration, leading to pair trades on spreads that drift indefinitely.",
+    "Ignoring execution costs and bid-ask spread friction across two concurrent futures positions.",
+    "Failing to re-balance leg position sizes when volatility differences expand dollar exposure on one side of the trade."
+   ],
+   "terms": [
+    [
+     "Cointegration",
+     "A statistical property describing a stationary long-run equilibrium relationship among two or more non-stationary time series."
+    ],
+    [
+     "Pairs Trade",
+     "A market-neutral trading strategy categorized as a statistical arbitrage and convergence trading strategy."
+    ],
+    [
+     "Statistical Arbitrage",
+     "A quantitative trading framework utilizing short-term mean-reversion models across portfolios of financial securities."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "معامله نسبت طلا به نقره از طریق استراتژی‌های بازگشت به میانگین",
+   "dek": "آموزش مدل‌سازی کمی بازگشت به میانگین برای اسپرد فلزات گرانبها با استفاده از آربیتراژ آماری، آزمون هم‌انباشتگی و چارچوب‌های دقیق مدیریت و اجرای ریسک.",
+   "sections": [
+    {
+     "h": "بستر کلان: فشارهای بازدهی و کشیدگی اسپرد فلزات گرانبها",
+     "t": [
+      "بازدهی اوراق 10 ساله خزانه داری آمریکا در سطح 5.011% قرار دارد، در حالی که بازدهی اوراق 30 ساله به 5.409% رسیده و بازدهی اوراق 2 ساله در 4.848% تثبیت شده است. سرمایه‌گذاران در حال ارزیابی پیش‌بینی‌های سیاست پولی هستند، چرا که بازارهای احتمالات نشان‌دهنده احتمال 83.1% برای افزایش 25 نقطه پایه‌ای نرخ بهره در نشست ژانویه 2027 فدرال رزرو هستند؛ امری که محدوده هدف نرخ بهره فدرال رزرو را از 4.0%–4.25% به 4.25%–4.5% منتقل می‌کند.",
+      "فلزات گرانبها طی هفته گذشته شاهد افت قیمت قابل‌توجهی بودند و نقره عملکرد ضعیف‌تری نسبت به طلا داشت. آتی طلای COMEX پس از کاهش 3.5% طی یک هفته، در قیمت $3,607.30 به ازای هر اونس بسته شد، در حالی که آتی نقره COMEX با افت 4.57% در همان بازه هفتگی، در $40.977 به ازای هر اونس به کار خود پایان داد. تقسیم قیمت پایانی روزانه طلا بر نقره، نسبت کشیده شده طلا به نقره را در سطح 88.03 قرار می‌دهد."
+     ]
+    },
+    {
+     "h": "مفهوم پایه: هم‌انباشتگی، تعادل بلندمدت و دینامیک ارزش نسبی",
+     "t": [
+      "معامله جفت‌ارزها/دارایی‌ها (Pairs trading) که نخستین بار توسط Gerry Bamberger توسعه یافت و سپس توسط گروه کمی Nunzio Tartaglia در Morgan Stanley در دهه 1980 گسترش یافت، به عنوان یک استراتژی خنثی از بازار (market-neutral) عمل می‌کند که معامله‌گران را قادر می‌سازد تقریباً از هر شرایطی در بازار سود کسب کنند.",
+      "سری‌های زمانی هم‌انباشته (Cointegrated) دارای یک ترکیب خطی مانا (stationary) در طول زمان هستند. هم‌انباشتگی توصیف‌کننده یک وضعیت آماری است که در آن متغیرهای سری زمانی نامانا در کوتاه مدت نوسان می‌کنند اما همچنان در قالب یک تعادل پایدار محدود می‌مانند.",
+      "برای معامله‌گران فلزات گرانبها، مدل‌سازی نسبت به جای معامله بر اساس مومنتوم جهتی، قیمت‌گذاری‌های نادرست ارزش نسبی را ایزوله کرده و شوک‌های سیستماتیک بازار را خنثی می‌سازد."
+     ]
+    },
+    {
+     "h": "شواهد تجربی: مانایی افق‌بلند و تصحیح خطا در جفت‌های کالا",
+     "t": [
+      "مطالعه‌ای توسط Gatev، Goetzmann و Rouwenhorst بر روی داده‌های روزانه سهام طی سال‌های 1962–2002 با استفاده از قیمت‌های تاریخی نرمال‌شده نشان داد که قوانین معاملاتی ساده باعث ایجاد میانگین بازدهی مازاد سالانه تا 11% برای سبدهای خودتأمین مالی جفت‌ها شده است و سود حاصله معمولاً از برآوردهای محافظه‌کارانه هزینه‌های معاملاتی فراتر رفته است.",
+      "یافته‌ها تایید کردند که قیمت‌های آتی فلزات گرانبها هم‌انباشته هستند. علاوه بر این، تحقیقات بر روی آتی کالاها نشان داد که ترکیب آزمون‌های هم‌انباشتگی با تکنیک‌های فیلترینگ به بازدهی تجمعی خارج از نمونه 21% با حداکثر افت حساب (maximum drawdown) نه بیشتر از 1% دست یافته و عملکرد بهتری نسبت به بنچمارک‌های خرید و نگهداری (buy-and-hold) داشته است.",
+      "تحقیقات بر روی استراتژی‌های جفت‌های قرارداد مابه‌التفاوت (CFD) ثابت کرد که استراتژی باندهای بولینگر بالاترین نرخ بازدهی سالانه به ازای واحد ریسک را ارائه می‌دهد؛ 32% از جفت‌های نمونه با زیان مواجه شدند و 94% از آن زیان‌ها با شکست هم‌انباشتگی در طول دوره آزمایش توضیح داده شدند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: Z-Scores، هم‌انباشتگی جوهانسن و کالیبراسیون اسپرد",
+     "t": [
+      "کمی‌سازی یک موقعیت بازگشت به میانگین مستلزم آزمون سری‌های زمانی برای ترکیبات خطی مانا است. در نظر گرفتن عدم تقارن در تعدیل به سمت تعادل می‌تواند مدل‌های تصحیح خطا را در صورت وجود انحرافات غیرمتقارن از تعادل ارتقا دهد.",
+      "یک سیاست سبد دارایی دینامیک بهینه در شرایطی که معامله دارای هزینه است، نقطه‌ای جلوتر از سبد هدف را نشانه می‌رود و بر اساس سرعت بازگشت به میانگین سیگنال‌ها، به صورت جزئی به سمت آن هدف فعلی معامله می‌کند."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: کمی‌سازی معامله بازگشت به میانگین در قیمت‌های امروز طلای $3,607 و نقره $40.98",
+     "t": [
+      "یک حساب معاملاتی فرضی $100,000 را در نظر بگیرید که در حال ارزیابی قیمت‌های امروز فلزات گرانبها برای یک معامله آربیتراژ آماری بازگشت به میانگین است. با معامله آتی طلای COMEX در $3,607.30 به ازای هر اونس و آتی نقره COMEX در $40.977 به ازای هر اونس، نسبت فعلی طلا به نقره حاصل تقسیم 3607.30 بر 40.977 محاسبه شده که عدد 88.03 را به دست می‌دهد.",
+      "این محاسبه منجر به Z-score به میزان +2.61 می‌شود که نشان می‌دهد این نسبت 2.61 انحراف معیار بالاتر از میانگین بلندمدت خود قرار دارد.",
+      "معامله‌گری که حد ریسک سخت‌گیرانه 1.0% را روی یک حساب فرضی $100,000 اعمال می‌کند، دقیقاً $1,000 روی این موقعیت ریسک می‌کند.",
+      "تنظیم خروج حد سود (take-profit) هدف در میانگین تاریخی نسبت یعنی 75.00، فاصله سود متوقعی برابر با 13.03 واحد نسبت ایجاد می‌کند که حاصل تفریق 75.00 از 88.03 است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و تله‌های اجرایی: تغییرات رژیم، شکست‌های ساختاری و عدم تطابق بتا",
+     "t": [
+      "تحقیقات بر روی عملکرد معامله جفت‌ها نشان داد که 32% از جفت‌های نمونه به زیان ختم شدند و 94% از آن زیان‌ها با شکست هم‌انباشتگی در طول دوره آزمون قابل توضیح بودند.",
+      "مدل‌سازی نظری با استفاده از فرآیند اورنشتاین-اولنبک (Ornstein–Uhlenbeck)، استراتژی‌های زمان‌بندی بهینه را برای معامله اسپرد قیمتی بازگشتی به میانگین مشخص کرد و نشان داد که گنجاندن یک محدودیت حد زیان (stop-loss) حداکثر زیان را محدود می‌کند و سطح حد زیان بالاتر مستلزم سطح حد سود بهینه پایین‌تر است.",
+      "پایه‌های جفت معاملاتی را بر اساس تعداد قراردادهای برابر و بدون وزن‌دهی نسبت به بتا و نوسان دلاری نچینید؛ عدم خنثی‌سازی حساسیت‌های قیمتی زیرساختی، در تعادل بازار درگیری جهتی ایجاد می‌کند."
+     ]
+    }
+   ],
+   "checklist": [
+    "محاسبه زنده نسبت طلا به نقره از طریق تقسیم قیمت آتی طلای COMEX بر قیمت آتی نقره COMEX.",
+    "تایید مانایی پسماندهای نسبت با استفاده از آزمون‌های هم‌انباشتگی دیکافولر تعمیم‌یافته یا جوهانسن.",
+    "محاسبه Z-score نسبت فعلی در مقایسه با میانگین متحرک تاریخی و انحراف معیار.",
+    "حجم‌دهی به پایه‌های موقعیت معاملاتی بر اساس نسبت‌های بتای خنثی از دلار به جای تعداد قراردادهای برابر.",
+    "تعیین آستانه‌های خروج ثابت حد زیان برای محافظت از سرمایه در برابر شکست‌های ساختاری هم‌انباشتگی."
+   ],
+   "mistakes": [
+    "اشتباه گرفتن همبستگی معمولی قیمت‌ها با هم‌انباشتگی ساختاری، که منجر به معاملات جفت بر روی اسپردهایی می‌شود که به طور نامحدود انحراف می‌یابند.",
+    "نادیده گرفتن هزینه‌های اجرا و اصطکاک اسپرد پیشنهادی خرید/فروش (bid-ask spread) در دو موقعیت آتی همزمان.",
+    "عدم بازتوازن حجم پایه‌های معاملاتی زمانی که تفاوت‌های نوسان، ریسک دلاری یک سمت معامله را افزایش می‌دهد."
+   ],
+   "terms": [
+    [
+     "Cointegration",
+     "یک ویژگی آماری که توصیف‌کننده رابطه تعادلی بلندمدت و مانایی میان دو یا چند سری زمانی نامانا است."
+    ],
+    [
+     "Pairs Trade",
+     "یک استراتژی معاملاتی خنثی از بازار که در دسته آربیتراژ آماری و استراتژی‌های معاملاتی همگرایی دسته‌بندی می‌شود."
+    ],
+    [
+     "Statistical Arbitrage",
+     "یک چارچوب معاملاتی کمی که از مدل‌های بازگشت به میانگین کوتاه‌مدت در سبدهایی از اوراق بهادار استفاده می‌کند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مامەڵەکردن بە ڕێژەی زێڕ بۆ زیو لەڕێگەی مۆدێلەکانی Cointegration و Z-Score",
+   "dek": "فێری مۆدێلسازی چەندایەتیی گەڕانەوە بۆ ناوەند (mean-reversion) بە بۆ سپڕێدەكانی کانزا بەنرخەکان لەڕێگەی ئاربیتراژی ئاماری، تاقیکردنەوەی cointegration، و چوارچێوەی جێبەجێکردنی وردی مەترسی.",
+   "sections": [
+    {
+     "h": "کۆنتێکستی گەورەئابووری: گوشارەکانی Yield و سپڕێدی کشاوی کانزا بەنرخەکان",
+     "t": [
+      "ڕێژەی سوودی (yield) سەر پەڕەی قەرزی 10-ساڵەی خەزێنەی ئەمریکا لە 5.011% دایە، لە کاتێکدا yieldـی بۆندی 30-ساڵە گەیشتە 5.409% و هی 2-ساڵەش لە 4.848% جێگیر بوو. وەبەرهێنەران سەرقاڵی هەڵسەنگاندنی پێشبینییەکانی سیاسەتی نەختینەیین، لە کاتێکدا بازاڕەکانی ئەگەر (probability markets) ئەگەری 83.1% نیشان دەدەن بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی کانوونی دووەمی 2027ـی Federal Reserve، کە مەودای ئامانجی Fed funds لە 4.0%–4.25%ـەوە دەباتە 4.25%–4.5%.",
+      "کانزا بەنرخەکان لە ماوەی هەفتەی ڕابردوودا ڕووبەڕووی شەپۆلێکی فرۆشتنی بەرچاو بوونەوە، بە جۆرێک زیو ئاستی لە زێڕ نزمتر بوو. گرێبەستە داهاتووەکانی (futures) زێڕی COMEX لەسەر $3,607.30 بۆ هەر ئۆنسەیەک داخران پاش دابەزینی 3.5% لە ماوەی یەک هەفتەدا، لە کاتێکدا futuresـی زیوی COMEX بە ڕێژەی 4.57% لە هەمان ماوەی هەفتانەدا دابەزی و لەسەر $40.977 بۆ هەر ئۆنسەیەک داخرا. دابەشکردنی نرخی داخستنی ڕۆژانەی زێڕ بەسەر هی زیودا، ڕێژەی کشاوی زێڕ بۆ زیو لە ئاستی 88.03 دروست دەکات."
+     ]
+    },
+    {
+     "h": "چەمکەکە: Cointegration، هاوسەنگیی درێژخایەن، و دینامیکی بەهای ڕێژەیی",
+     "t": [
+      "مامەڵەی جووتەکان (pairs trading)، کە سەرەتا لەلایەن Gerry Bamberger پەرەی پێدرا و دواتر لە هەشتاکاندا لەلایەن گرووپی چەندایەتیی Nunzio Tartaglia لە Morgan Stanley فراوانتر کرا، وەک ستراتیژێکی بێلایەن لە بازاڕ (market-neutral) کاردەکات کە ڕێگە بە مامەڵەکاران دەدات لە نزیکەی هەموو بارودۆخێکی بازاڕدا قازانج بکەن.",
+      "زنجیرە کاتییە cointegrate-کراوەکان تێکەڵەیەکی هێڵیی جێگیر (stationary) بە تێپەڕبوونی کات پێکدەهێنن. چەمکی cointegration باس لە بارودۆخێکی ئاماری دەکات کە تێیدا گۆڕاوەکانی زنجیرەی کاتیی نایجێگیر لە ماوەی کورتخایەندا لادەدەن بەڵام بە هاوسەنگییەکی جێگیرەوە بەستراونەتەوە.",
+      "بۆ مامەڵەکارانی کانزا بەنرخەکان، مۆدێلسازیکردنی ڕێژەکە لە جیاتی مامەڵەکردن لەسەر ئاراستەی بازاڕ (directional momentum)، هەڵە نرخاندنەکانی بەهای ڕێژەیی جیا دەکاتەوە و لە هەمان کاتدا شۆکە سیستماتیكییەکانی بازاڕ بێلایەن دەکات."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەزموونی: جێگیریی درێژخایەن و Error-Correction لە جووتە کاڵاکاندا",
+     "t": [
+      "توێژینەوەیەک لەلایەن Gatev، Goetzmann، و Rouwenhorst شیکاری بۆ داتای ڕۆژانەی پشکەکان لە ماوەی 1962–2002 کرد بە بەکارهێنانی نرخە مێژووییە ئاساییکراوەکان (normalized)، کە دەریخست یاساکانی مامەڵەکردنی سادە ساڵانە گەڕاوەی زیادیی تێکڕایان تا 11% بەدەستهێناوە بۆ پۆرتفۆلیۆ خۆبژێوەکانی جووتەکان، بە شێوەیەک قازانجەکان بەگشتی لە خەمڵاندنە پارێزگارانەکانی تێچووی مامەڵە زیاتر بوون.",
+      "دەرەنجامەکان جەختیان کردەوە کە نرخەکانی گرێبەستە داهاتووەکانی کانزا بەنرخەکان cointegratedـن. سەرەڕای ئەوەش، توێژینەوە لەسەر داهاتووی کاڵاکان سەلماندی کە تێکەڵکردنی تاقیکردنەوەکانی cointegration لەگەڵ تەکنیکەکانی پاڵاوتن گەڕاوەی کەڵەکەبووی دەرەوەی نموونەی (out-of-sample) بە ڕێژەی 21% بەدەستهێناوە لەگەڵ ئەوپەڕی دابەزین (drawdown) کە لە 1% زیاتر نەبووە، بەمەش ئاستی لە پێوەرەکانی کڕین-و-ڕاگرتن (buy-and-hold) باشتر بووە.",
+      "توێژینەوە لەسەر ستراتیژەکانی جووتی گرێبەست بۆ جیاوازی (CFD) دەریخست کە ستراتیژی Bollinger Bands بەرزترین ڕێژەی گەڕاوەی ساڵانەی بۆ هەر یەکەیەکی مەترسی بەدەستهێناوە؛ 32%ـی جووتەکانی نموونەکە بە زیان کۆتاییان هات، و 94%ـی ئەو زیانانەش بەهۆی تێکچوونی cointegration لە ماوەی تاقیکردنەوەکەدا بووە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: Z-Scores، Johansen Cointegration، و دیاریکردنی سپڕێد",
+     "t": [
+      "پێوانەکردنی چوارچێوەیەکی گەڕانەوە بۆ ناوەند (mean-reversion) بریتییە لە تاقیکردنەوەی زنجیرە کاتییەکان بۆ دەرهێنانی تێکەڵە هێڵییە جێگیرەکان (stationary). لەبەرچاوگرتنی ناهاوسەنگی لە پرۆسەی ڕێکخستن بەرەو هاوسەنگی دەتوانێت مۆدێلەکانی چاکسازیی هەڵە (error-correction) باشتر بکات کاتێک لادانی ناهاوسەنگ لە هاوسەنگی ڕوودەدات.",
+      "سیاسەتێکی دینامیکیی گونجاوی پۆرتفۆلیۆ لە کاتێکدا مامەڵەکردن تێچووی هەیە، پێش پۆرتفۆلیۆی ئامانج دەگرێت و بە شێوەیەکی بەشەکی مامەڵە بەرەو ئەو ئامانجەی ئێستا دەکات لەسەر بنەمای خێرایی گەڕانەوە بۆ ناوەندی ئاماژەکان."
+     ]
+    },
+    {
+     "h": "نموونەی کرداری: پێوانەکردنی مامەڵەیەکی گەڕانەوە بۆ ناوەند لەسەر نرخەکانی ئەمڕۆی زێڕ بە $3,607 و زیو بە $40.98",
+     "t": [
+      "حیسابێکی مامەڵەکردنی گریمانەیی بە بڕی $100,000 لەبەرچاو بگرە کە نرخەکانی ئەمڕۆی کانزا بەنرخەکان هەڵدەسەنگێنێت بۆ مامەڵەیەکی ئاماریی گەڕانەوە بۆ ناوەند. لە کاتێکدا گرێبەستە داهاتووەکانی زێڕی COMEX بە $3,607.30 بۆ هەر ئۆنسەیەک و داهاتووەکانی زیوی COMEX بە $40.977 بۆ هەر ئۆنسەیەک مامەڵەیان پێوەدەکرێت، ڕێژەی ئێستای زێڕ بۆ زیو بە دابەشکردنی 3607.30 بەسەر 40.977 حیساب دەکرێت، کە دەکاتە 88.03.",
+      "ئەم حیسابکردنە Z-scoreـی +2.61 بەرهەمدەهێنێت، ئەمەش ئاماژەیە بۆ ئەوەی ڕێژەکە بە بڕی 2.61 لادانی پێوانەیی (standard deviation) لە سەرووی تێکڕای درێژخایەنی خۆیەتی.",
+      "مامەڵەکارێک کە سنوورێکی توندی مەترسیی 1.0% لەسەر حیسابێکی گریمانەیی $100,000 جێبەجێ دەکات، ڕێک بڕی $1,000 لەسەر ئەو پێگەیە دەخاتە مەترسییەوە.",
+      "دیاریکردنی ئامانجی دەرچوونی take-profit لەسەر تێکڕای مێژوویی ڕێژەکە لە 75.00 مەودای قازانجی پێشبینیکراو بە 13.03 خاڵی ڕێژەیی بەدەستدەهێنێت کە بە 88.03 کەمکردنی 75.00 حیساب کراوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئاستەنگەکانی جێبەجێکردن: گۆڕانی ڕژێم، شکانە پێکهاتەییەکان، و ناتەبایی بێتا (Beta)",
+     "t": [
+      "توێژینەوە لەسەر ئەدای مامەڵەی جووتەکان دەریخست کە 32%ـی جووتەکانی نموونەکە بە زیان کۆتاییان هات، و 94%ـی ئەو زیانانە بەهۆی تێکچوونی cointegration لە ماوەی تاقیکردنەوەکەدا ڕوویانداوە.",
+      "مۆدێلسازیی تیۆری بە بەکارهێنانی پرۆسەی Ornstein–Uhlenbeck ستراتیژەکانی کاتکردنی گونجاوی بۆ مامەڵەکردن بە سپڕێدێکی نرخیی گەڕاوە بۆ ناوەند دیاری کرد، و دەریخست کە دانانی سنووردارکردنی stop-loss ئەوپەڕی زیان سنووردار دەکات و ئاستێکی بەرزتری stop-loss بە واتای ئاستێکی گونجاوی نزمتر دێت بۆ take-profit.",
+      "پێگەکانی هەر لایەکی جووتەکە لەسەر بنەمای ژمارەی یەکسانی گرێبەست بنیاد مەنێ بەبێ هاوسەنگکردن بۆ beta و volatilityـی دۆلار؛ شکستهێنان لە بێلایەنکردنی هەستیاریی نرخە بنەڕەتییەکان دەبێتە هۆی دروستبوونی مەترسیی ئاراستەیی (directional) بازاڕ."
+     ]
+    }
+   ],
+   "checklist": [
+    "حیسابکردنی ڕێژەی ڕاستەوخۆی زێڕ بۆ زیو لەڕێگەی دابەشکردنی نرخی داهاتووی زێڕی COMEX بەسەر نرخی داهاتووی زیوی COMEX.",
+    "دڵنیابوونەوە لە جێگیریی پاشماوەکانی (residuals) ڕێژەکە بە بەکارهێنانی تاقیکردنەوەکانی Augmented Dickey-Fuller یان Johansen cointegration.",
+    "حیسابکردنی Z-scoreـی ئێستای ڕێژەکە لە بەرامبەر تێکڕا و لادانی پێوانەیی مێژوویی جووڵاو.",
+    "دیاریکردنی قەبارەی پێگەکان لەسەر بنەمای ڕێژەی بێتای بێلایەن لە دۆلار لە جیاتی ژمارەی یەکسانی گرێبەستەکان.",
+    "دیاریکردنی سنووری جێگیری دەرچوونی stop-loss بۆ پاراستنی سەرمایە لە ئەگەری شکان و نەمانی پێکهاتەیی cointegration."
+   ],
+   "mistakes": [
+    "تێکەڵکردنی هاوپەیوەندیی (correlation) ئاسایی نرخ لەگەڵ cointegrationـی پێکهاتەیی، کە دەبێتە هۆی مامەڵەکردنی جووتەکان لەسەر سپڕێدێک کە بەردەوام و بێسنوور لە یەکتر دوور دەکەونەوە.",
+    "فەرامۆشکردنی تێچووی جێبەجێکردن و لێکخشانی سپڕێدی bid-ask لەنێوان دوو پێگەی داهاتووی هاوکاتدا.",
+    "شکستهێنان لە ڕێکخستنەوەی قەبارەی پێگەکان کاتێک جیاوازییەکانی volatility دەبنە هۆی زیادبوونی بەرکەوتنی دۆلار لە لایەکی مامەڵەکەدا."
+   ],
+   "terms": [
+    [
+     "Cointegration",
+     "تایبەتمەندییەکی ئامارییە کە وەسفی پەیوەندییەکی هاوسەنگیی درێژخایەنی جێگیر دەکات لەنێوان دوو یان زیاتر لە زنجیرە کاتییە نایجێگیرەکاندا."
+    ],
+    [
+     "Pairs Trade",
+     "ستراتیژێکی مامەڵەکردنی بێلایەن لە بازاڕ کە لە پۆلی ئاربیتراژی ئاماری و مامەڵەی یەکگرتنەوە پۆلێن دەکرێت."
+    ],
+    [
+     "Statistical Arbitrage",
+     "چوارچێوەیەکی مامەڵەکردنی چەندایەتییە کە مۆدێلەکانی گەڕانەوە بۆ ناوەندی کورتخایەن بەکاردەهێنێت لەنێو پۆرتفۆلیۆی کاغەزە داراییەکاندا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-23",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 83.1, \"hold\": 14.4, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 60.4, \"hold\": 34.3, \"cut 25bp\": 3.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-23T06:06:24+00:00",
+    "status": 429
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+   "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-22T08:42: 10-year yield remains above 5% as investors look ahead to a key inflation gauge. The article's own text: U.S. Treasury yields were little changed on Tuesday as investors looked ahead to a key inflation gauge amid a holiday-shortened trading week. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu The 10-year Treasury note yield rose less than 1 basis point to 5.011%. The 30-year Treasury bond yield was up less than 1 basis point at 5.409%. The 2-year Treasury note yield was down less than 1 basis point to 4.848%. One basis point is equal to 0.01%, and yields and prices move in opposite directions. Wednesday will bring November's personal consumption expenditures index, the Federal Reserve's preferred inflation gauge, which investors will watch closely for clues on the central bank's future monetary policy. Economists polled by Dow Jones are expecting headline PCE to show a flat month-over-month reading but a year-over-year gain of 3.7%. The Fed is widely expected to hike rates with traders pricing in an 85% chance of a quarter-percentage-point hike in January, bringing the Fed funds target range to 4.25% to 4.5%, according to the CME FedWatch Tool . Investors assessed the latest consumer confidence reading on Tuesday, which showed a weakening to 92.2 in December from 102.4 in November, according to The…",
+   "checked": {
+    "at": "2026-12-23T06:06:24+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3607.3 on 2026-12-22; change over 1 day: -0.79%; change over 1 week: -3.5%; change over 1 month: 2.61%; change over 1 year: -17.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T06:06:23+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Silver (ounce) — COMEX silver futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/SI%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Silver (ounce) (USD/oz), source COMEX silver futures · Yahoo Finance: daily close 40.977 on 2026-12-22; change over 1 day: -2.26%; change over 1 week: -4.57%; change over 1 month: -0.14%; change over 1 year: -38.7%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T06:06:24+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "ref",
+   "title": "Pairs trade",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pairs_trade",
+   "date": "2026-09-23",
+   "excerpt": "A pairs trade or pair trading is a market neutral trading strategy enabling traders to profit from virtually any market conditions: uptrend, downtrend, or sideways movement. This strategy is categorized as a statistical arbitrage and convergence trading strategy. Pair trading was pioneered by Gerry Bamberger and later led by Nunzio Tartaglia's quantitative group at Morgan Stanley in the 1980s.",
+   "checked": {
+    "at": "2026-12-23T06:06:24+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "ref",
+   "title": "Statistical arbitrage",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Statistical_arbitrage",
+   "date": "2026-12-20",
+   "excerpt": "In finance, statistical arbitrage is a class of short-term financial trading strategies that employ mean reversion models involving broadly diversified portfolios of securities held for short periods of time. These strategies are supported by substantial mathematical, computational, and trading platforms.",
+   "checked": {
+    "at": "2026-12-23T06:06:24+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Cointegration",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cointegration",
+   "date": "2026-11-27",
+   "excerpt": "In econometrics, cointegration is a statistical property that describes a long-run equilibrium relationship among two or more time series variables, even if the individual series are non-stationary. In such cases, the variables may drift in the short run, but their linear combination is stationary, implying that they move together over time and remain bound by a stable equilibrium.",
+   "checked": {
+    "at": "2026-12-23T06:06:24+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Pairs Trading: Performance of a Relative-Value Arbitrage Rule",
+   "url": "https://doi.org/10.1093/rfs/hhj020",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Evan Gatev",
+    "William Nelson Goetzmann",
+    "K. Geert Rouwenhorst"
+   ],
+   "date": "2006",
+   "cited_by": 1063,
+   "excerpt": "We test a Wall Street investment strategy, “pairs trading,” with daily data over 1962–2002. Stocks are matched into pairs with minimum distance between normalized historical prices. A simple trading rule yields average annualized excess returns of up to 11% for self-financing portfolios of pairs. The profits typically exceed conservative transaction-cost estimates. Bootstrap results suggest that the “pairs” effect differs from previously documented reversal profits. Robustness of the excess returns indicates that pairs trading profits from temporary mispricing of close substitutes. We link the profitability to the presence of a common factor in the returns, different from conventional risk measures.",
+   "checked": {
+    "at": "2026-12-23T06:06:24+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "International Linkages of the Indian Commodity Futures Markets",
+   "url": "https://doi.org/10.4236/me.2011.23027",
+   "publisher": "Modern Economy",
+   "authors": [
+    "B. Rajesh Kumar",
+    "Ajay Pandey"
+   ],
+   "date": "2011",
+   "cited_by": 45,
+   "excerpt": "This paper investigates the cross market linkages of Indian commodity futures for nine commodities with futures markets outside India. These commodities range from highly tradable commodities to less tradable agricultural commodities. We analyze the cross market linkages in terms of return and volatility spillovers. The nine commodities consist of two agricultural commodities: Soybean, and Corn, three metals: Aluminum, Copper and Zinc, two precious metals: Gold and Silver, and two energy commodities: Crude oil and Natural gas. Return spillover is investigated through Johansen’s cointegration test, error correction model, Granger causality test and variance decomposition techniques. We apply Bivariate GARCH model (BEKK) to investtigate volatility spillover between India and other World markets. We find that futures prices of agricultural commodities traded at National Commodity Derivatives Exchange, India (NCDEX) and Chicago Board of Trade (CBOT), prices of precious metals traded at Multi Commodity Exchange, India (MCX) and NYMEX, prices of industrial metals traded at MCX and the London Metal Exchange (LME) and prices of energy commodities traded at MCX and NYMEX are cointegrated. In case of commodities, it is found that world markets have bigger (unidirectional) impact on Indian markets. In bivariate model, we found bi-directional return spillover between MCX and LME markets.…",
+   "checked": {
+    "at": "2026-12-23T06:06:25+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "An innovative high-frequency statistical arbitrage in Chinese futures market",
+   "url": "https://doi.org/10.1016/j.jik.2023.100429",
+   "publisher": "Journal of Innovation & Knowledge",
+   "authors": [
+    "Chengying He",
+    "Tianqi Wang",
+    "Xinwen Liu"
+   ],
+   "date": "2023",
+   "cited_by": 14,
+   "excerpt": "The primary use of futures is hedging risk. Traders in the spot market can hedge certain risks through the futures market. With the development of the futures market, the arbitrage transactions around futures have attracted increasingly attention. The aim of this paper is to establish an innovative and unique pairs trading framework, and use it to test the effectiveness of China's futures market. The framework for pairs trading is based on cointegration test, Kalman filter and Hurst index filtering. We use the data of 47 commodities with relatively good liquidity in the Chinese commodity futures market. We apply the representative index of China's commodity futures market, \"Wenhua Commodity Index\" as the benchmark, to evaluate the performance of the strategy and compare it with the benchmark model. This study found that, according to the pairs trading framework, after considering transaction costs, the cumulative return in the sample reached 81%, the cumulative return out of the sample was 21%. It is worth noting that the out-of-sample maximum drawdown achieved excellent results of no more than 1%. In the same period, trading the Wenhua Commodity Index with a \"buy and hold\" strategy achieved a gain of 31%, but with maximum drawdown reached 15%. The values of our paper are, first it proves that Chinese commodity futures market is not a weak-form efficient market, because…",
+   "checked": {
+    "at": "2026-12-23T06:06:25+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Pairs trading strategies in a cointegration framework: back-tested on CFD and optimized by profit factor",
+   "url": "https://doi.org/10.1080/00036846.2018.1545080",
+   "publisher": "Applied Economics",
+   "authors": [
+    "Zhe Huang",
+    "Franck Martin"
+   ],
+   "date": "2018",
+   "cited_by": 23,
+   "excerpt": "Statistical arbitrage is based on pairs trading of mean-reverting returns. We used cointegration approach and ECM-DCC-GARCH to construct 98 pairs of 152 stocks of 3 currencies. Stocks trading is done by Contract for Difference (CFD), a financial derivative product which facilitates short selling and provides a leverage up to 25 times. To measure the performance of a leveraged strategy, we introduced the profit factor which is the annualized return rate per unit risk. And the historical risk is measured by maximum drawdown. We compared three main strategies: percentage, standard deviation of cointegration long-term residuals and Bollinger Bands (dynamic standard deviation), with and without double confirmation of short-term standard deviation modelled by ECM-DCC-GARCH. Each of the three main strategies is optimized by two optimizers: absolute profit and profit factor. The optimization period goes from 2012–01-01 to 2014–12-31, and validation period is from 2015–01-01 to 2016–06-01. Our results showed that the USD Bollinger Bands strategy without double confirmation and optimized by profit factor, outperformed other strategies and provided the highest annualized return rate per unit risk; 32% of our sample pairs ended up in loss, and 94% of which are explained by a cointegration break during the testing period.",
+   "checked": {
+    "at": "2026-12-23T06:06:25+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Cointegration and Threshold Adjustment",
+   "url": "https://doi.org/10.1198/073500101316970395",
+   "publisher": "Journal of Business and Economic Statistics",
+   "authors": [
+    "Walter Enders",
+    "Pierre L. Siklos"
+   ],
+   "date": "2001",
+   "cited_by": 1450,
+   "excerpt": "This article proposes an extension to the Engle–Granger testing strategy by permitting asymmetry in the adjustment toward equilibrium in two different ways. We demonstrate that our test has good power and size properties over the Engle–Granger test when there are asymmetric departures from equilibrium. We consider an application—namely, whether there exists cointegration among interest rates for instruments with different maturities. This issue has been widely tested with mixed results. We argue that either cautious policy, or possibly opportunistic behavior on the part of the Federal Reserve implies that an equilibrium relationship between short- and long-term interest rates exists but that adjustments from disequilibrium are asymmetric in nature. Empirical tests using U.S. yields confirm the asymmetric nature of error correction among interest rates of different maturities.",
+   "checked": {
+    "at": "2026-12-23T06:06:24+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Testing for Common Trends",
+   "url": "https://doi.org/10.1080/01621459.1988.10478707",
+   "publisher": "Journal of the American Statistical Association",
+   "authors": [
+    "James H. Stock",
+    "Mark W. Watson"
+   ],
+   "date": "1988",
+   "cited_by": 2362,
+   "excerpt": "Cointegrated multiple time series share at least one common trend. Two tests are developed for the number of common stochastic trends (i.e., for the order of cointegration) in a multiple time series with and without drift. Both tests involve the roots of the ordinary least squares coefficient matrix obtained by regressing the series onto its first lag. Critical values for the tests are tabulated, and their power is examined in a Monte Carlo study. Economic time series are often modeled as having a unit root in their autoregressive representation, or (equivalently) as containing a stochastic trend. But both casual observation and economic theory suggest that many series might contain the same stochastic trends so that they are cointegrated. If each of n series is integrated of order 1 but can be jointly characterized by k > n stochastic trends, then the vector representation of these series has k unit roots and n — k distinct stationary linear combinations. Our proposed tests can be viewed alternatively as tests of the number of common trends, linearly independent cointegrating vectors, or autoregressive unit roots of the vector process. Both of the proposed tests are asymptotically similar. The first test (qf ) is developed under the assumption that certain components of the process have a finite-order vector autoregressive (VAR) representation, and the nuisance parameters…",
+   "checked": {
+    "at": "2026-12-23T06:06:25+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Dynamic Trading with Predictable Returns and Transaction Costs",
+   "url": "https://doi.org/10.1111/jofi.12080",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Nicolae Bogdan Garleanu",
+    "Lasse Heje Pedersen"
+   ],
+   "date": "2013",
+   "cited_by": 706,
+   "excerpt": "We derive a closed‐form optimal dynamic portfolio policy when trading is costly and security returns are predictable by signals with different mean‐reversion speeds. The optimal strategy is characterized by two principles: (1) aim in front of the target, and (2) trade partially toward the current aim. Specifically, the optimal updated portfolio is a linear combination of the existing portfolio and an “aim portfolio,” which is a weighted average of the current Markowitz portfolio (the moving target) and the expected Markowitz portfolios on all future dates (where the target is moving). Intuitively, predictors with slower mean‐reversion (alpha decay) get more weight in the aim portfolio. We implement the optimal strategy for commodity futures and find superior net returns relative to more naive benchmarks.",
+   "checked": {
+    "at": "2026-12-23T06:06:25+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "OPTIMAL MEAN REVERSION TRADING WITH TRANSACTION COSTS AND STOP-LOSS EXIT",
+   "url": "https://doi.org/10.1142/s021902491550020x",
+   "publisher": "International Journal of Theoretical and Applied Finance",
+   "authors": [
+    "Tim Leung",
+    "XIN LI"
+   ],
+   "date": "2015",
+   "cited_by": 116,
+   "excerpt": "Motivated by the industry practice of pairs trading, we study the optimal timing strategies for trading a mean-reverting price spread. An optimal double stopping problem is formulated to analyze the timing to start and subsequently liquidate the position subject to transaction costs. Modeling the price spread by an Ornstein–Uhlenbeck process, we apply a probabilistic methodology and rigorously derive the optimal price intervals for market entry and exit. As an extension, we incorporate a stop-loss constraint to limit the maximum loss. We show that the entry region is characterized by a bounded price interval that lies strictly above the stop-loss level. As for the exit timing, a higher stop-loss level always implies a lower optimal take-profit level. Both analytical and numerical results are provided to illustrate the dependence of timing strategies on model parameters such as transaction costs and stop-loss level.",
+   "checked": {
+    "at": "2026-12-23T06:06:25+00:00",
+    "status": 302
+   },
+   "n": 15
+  }
+ ],
+ "words": 760,
+ "read_min": 4,
+ "check": {
+  "supported": 15,
+  "partial": 13,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.6-flash": 3,
+  "gemini-3.5-flash": 1,
+  "gemini-3.8-flash": 2
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "GOLD",
+    "name": "Gold (ounce)",
+    "unit": "USD/oz",
+    "source": "COMEX gold futures · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/GC%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      4047.6
+     ],
+     [
+      "2026-06-25",
+      4096.3
+     ],
+     [
+      "2026-06-28",
+      4038.9
+     ],
+     [
+      "2026-06-29",
+      4038.5
+     ],
+     [
+      "2026-06-30",
+      4082.4
+     ],
+     [
+      "2026-07-01",
+      4125.7
+     ],
+     [
+      "2026-07-05",
+      4167.5
+     ],
+     [
+      "2026-07-06",
+      4157.4
+     ],
+     [
+      "2026-07-07",
+      4082.4
+     ],
+     [
+      "2026-07-08",
+      4140.8
+     ],
+     [
+      "2026-07-09",
+      4113.7
+     ],
+     [
+      "2026-07-12",
+      4005.7
+     ],
+     [
+      "2026-07-13",
+      4069.7
+     ],
+     [
+      "2026-07-14",
+      4051.8
+     ],
+     [
+      "2026-07-15",
+      3992.1
+     ],
+     [
+      "2026-07-16",
+      4018.8
+     ],
+     [
+      "2026-07-19",
+      4015.9
+     ],
+     [
+      "2026-07-20",
+      4076.4
+     ],
+     [
+      "2026-07-21",
+      4151.9
+     ],
+     [
+      "2026-07-22",
+      4050.2
+     ],
+     [
+      "2026-07-23",
+      4070.8
+     ],
+     [
+      "2026-07-26",
+      4077.0
+     ],
+     [
+      "2026-07-27",
+      4038.7
+     ],
+     [
+      "2026-07-28",
+      4036.3
+     ],
+     [
+      "2026-07-29",
+      4100.1
+     ],
+     [
+      "2026-07-30",
+      4107.0
+     ],
+     [
+      "2026-08-02",
+      4090.5
+     ],
+     [
+      "2026-08-03",
+      4152.6
+     ],
+     [
+      "2026-08-04",
+      4305.2
+     ],
+     [
+      "2026-08-05",
+      4299.6
+     ],
+     [
+      "2026-08-06",
+      4399.7
+     ],
+     [
+      "2026-08-09",
+      4419.7
+     ],
+     [
+      "2026-08-10",
+      4441.1
+     ],
+     [
+      "2026-08-11",
+      4467.5
+     ],
+     [
+      "2026-08-12",
+      4420.4
+     ],
+     [
+      "2026-08-13",
+      4437.3
+     ],
+     [
+      "2026-08-16",
+      4473.7
+     ],
+     [
+      "2026-08-17",
+      4420.6
+     ],
+     [
+      "2026-08-18",
+      4545.3
+     ],
+     [
+      "2026-08-19",
+      4571.4
+     ],
+     [
+      "2026-08-20",
+      4680.6
+     ],
+     [
+      "2026-08-23",
+      4697.8
+     ],
+     [
+      "2026-08-24",
+      4694.5
+     ],
+     [
+      "2026-08-25",
+      4653.3
+     ],
+     [
+      "2026-08-26",
+      4664.0
+     ],
+     [
+      "2026-08-27",
+      4529.9
+     ],
+     [
+      "2026-08-30",
+      4481.5
+     ],
+     [
+      "2026-08-31",
+      4396.4
+     ],
+     [
+      "2026-09-01",
+      4414.6
+     ],
+     [
+      "2026-09-02",
+      4539.9
+     ],
+     [
+      "2026-09-03",
+      4476.6
+     ],
+     [
+      "2026-09-07",
+      4439.0
+     ],
+     [
+      "2026-09-08",
+      4460.7
+     ],
+     [
+      "2026-09-09",
+      4407.3
+     ],
+     [
+      "2026-09-10",
+      4408.9
+     ],
+     [
+      "2026-09-13",
+      4351.9
+     ],
+     [
+      "2026-09-14",
+      4332.8
+     ],
+     [
+      "2026-09-15",
+      4387.5
+     ],
+     [
+      "2026-09-16",
+      4399.7
+     ],
+     [
+      "2026-09-17",
+      4424.9
+     ],
+     [
+      "2026-09-20",
+      4383.9
+     ],
+     [
+      "2026-09-21",
+      4376.4
+     ],
+     [
+      "2026-09-22",
+      4318.4
+     ],
+     [
+      "2026-09-23",
+      4298.0
+     ],
+     [
+      "2026-09-24",
+      4321.2
+     ],
+     [
+      "2026-09-27",
+      4168.4
+     ],
+     [
+      "2026-09-28",
+      4179.7
+     ],
+     [
+      "2026-09-29",
+      4186.7
+     ],
+     [
+      "2026-09-30",
+      4202.3
+     ],
+     [
+      "2026-10-01",
+      4162.3
+     ],
+     [
+      "2026-10-04",
+      4156.8
+     ],
+     [
+      "2026-10-05",
+      4187.1
+     ],
+     [
+      "2026-10-06",
+      4140.7
+     ],
+     [
+      "2026-10-07",
+      4157.0
+     ],
+     [
+      "2026-10-08",
+      4216.3
+     ],
+     [
+      "2026-10-11",
+      4190.6
+     ],
+     [
+      "2026-10-12",
+      4177.3
+     ],
+     [
+      "2026-10-13",
+      4107.9
+     ],
+     [
+      "2026-10-14",
+      4170.1
+     ],
+     [
+      "2026-10-15",
+      4181.1
+     ],
+     [
+      "2026-10-18",
+      4160.1
+     ],
+     [
+      "2026-10-19",
+      4142.6
+     ],
+     [
+      "2026-10-20",
+      4150.0
+     ],
+     [
+      "2026-10-21",
+      4060.4
+     ],
+     [
+      "2026-10-22",
+      4007.9
+     ],
+     [
+      "2026-10-25",
+      4038.4
+     ],
+     [
+      "2026-10-26",
+      4074.6
+     ],
+     [
+      "2026-10-27",
+      4051.6
+     ],
+     [
+      "2026-10-28",
+      4031.4
+     ],
+     [
+      "2026-10-29",
+      3898.9
+     ],
+     [
+      "2026-11-02",
+      3969.6
+     ],
+     [
+      "2026-11-03",
+      3940.4
+     ],
+     [
+      "2026-11-04",
+      4073.0
+     ],
+     [
+      "2026-11-05",
+      4113.5
+     ],
+     [
+      "2026-11-06",
+      4074.9
+     ],
+     [
+      "2026-11-09",
+      4114.5
+     ],
+     [
+      "2026-11-10",
+      4030.2
+     ],
+     [
+      "2026-11-11",
+      4000.5
+     ],
+     [
+      "2026-11-12",
+      3885.3
+     ],
+     [
+      "2026-11-13",
+      3886.3
+     ],
+     [
+      "2026-11-16",
+      3853.0
+     ],
+     [
+      "2026-11-17",
+      3864.2
+     ],
+     [
+      "2026-11-18",
+      3741.9
+     ],
+     [
+      "2026-11-19",
+      3685.5
+     ],
+     [
+      "2026-11-20",
+      3515.4
+     ],
+     [
+      "2026-11-23",
+      3651.4
+     ],
+     [
+      "2026-11-24",
+      3561.9
+     ],
+     [
+      "2026-11-25",
+      3535.8
+     ],
+     [
+      "2026-11-27",
+      3639.6
+     ],
+     [
+      "2026-11-30",
+      3665.8
+     ],
+     [
+      "2026-12-01",
+      3627.7
+     ],
+     [
+      "2026-12-02",
+      3679.5
+     ],
+     [
+      "2026-12-03",
+      3770.9
+     ],
+     [
+      "2026-12-04",
+      3783.3
+     ],
+     [
+      "2026-12-07",
+      3784.8
+     ],
+     [
+      "2026-12-08",
+      3797.1
+     ],
+     [
+      "2026-12-09",
+      3801.8
+     ],
+     [
+      "2026-12-10",
+      3745.8
+     ],
+     [
+      "2026-12-11",
+      3743.7
+     ],
+     [
+      "2026-12-14",
+      3689.6
+     ],
+     [
+      "2026-12-15",
+      3738.1
+     ],
+     [
+      "2026-12-16",
+      3638.8
+     ],
+     [
+      "2026-12-17",
+      3734.6
+     ],
+     [
+      "2026-12-18",
+      3677.9
+     ],
+     [
+      "2026-12-21",
+      3635.9
+     ],
+     [
+      "2026-12-22",
+      3607.3
+     ]
+    ]
+   },
+   {
+    "id": "SILVER",
+    "name": "Silver (ounce)",
+    "unit": "USD/oz",
+    "source": "COMEX silver futures · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/SI%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      58.348
+     ],
+     [
+      "2026-06-25",
+      59.217
+     ],
+     [
+      "2026-06-28",
+      58.175
+     ],
+     [
+      "2026-06-29",
+      59.477
+     ],
+     [
+      "2026-06-30",
+      60.085
+     ],
+     [
+      "2026-07-01",
+      60.643
+     ],
+     [
+      "2026-07-05",
+      61.92
+     ],
+     [
+      "2026-07-06",
+      60.931
+     ],
+     [
+      "2026-07-07",
+      58.164
+     ],
+     [
+      "2026-07-08",
+      60.378
+     ],
+     [
+      "2026-07-09",
+      59.809
+     ],
+     [
+      "2026-07-12",
+      57.634
+     ],
+     [
+      "2026-07-13",
+      58.772
+     ],
+     [
+      "2026-07-14",
+      57.11
+     ],
+     [
+      "2026-07-15",
+      55.898
+     ],
+     [
+      "2026-07-16",
+      56.038
+     ],
+     [
+      "2026-07-19",
+      56.802
+     ],
+     [
+      "2026-07-20",
+      58.835
+     ],
+     [
+      "2026-07-21",
+      60.019
+     ],
+     [
+      "2026-07-22",
+      57.798
+     ],
+     [
+      "2026-07-23",
+      58.656
+     ],
+     [
+      "2026-07-26",
+      58.472
+     ],
+     [
+      "2026-07-27",
+      57.296
+     ],
+     [
+      "2026-07-28",
+      57.863
+     ],
+     [
+      "2026-07-29",
+      58.815
+     ],
+     [
+      "2026-07-30",
+      57.591
+     ],
+     [
+      "2026-08-02",
+      57.667
+     ],
+     [
+      "2026-08-03",
+      60.056
+     ],
+     [
+      "2026-08-04",
+      62.099
+     ],
+     [
+      "2026-08-05",
+      61.439
+     ],
+     [
+      "2026-08-06",
+      63.332
+     ],
+     [
+      "2026-08-09",
+      65.106
+     ],
+     [
+      "2026-08-10",
+      64.769
+     ],
+     [
+      "2026-08-11",
+      65.555
+     ],
+     [
+      "2026-08-12",
+      64.873
+     ],
+     [
+      "2026-08-13",
+      64.988
+     ],
+     [
+      "2026-08-16",
+      66.121
+     ],
+     [
+      "2026-08-17",
+      63.941
+     ],
+     [
+      "2026-08-18",
+      65.734
+     ],
+     [
+      "2026-08-19",
+      68.026
+     ],
+     [
+      "2026-08-20",
+      69.466
+     ],
+     [
+      "2026-08-23",
+      68.541
+     ],
+     [
+      "2026-08-24",
+      68.636
+     ],
+     [
+      "2026-08-25",
+      67.99
+     ],
+     [
+      "2026-08-26",
+      69.429
+     ],
+     [
+      "2026-08-27",
+      66.995
+     ],
+     [
+      "2026-08-30",
+      66.221
+     ],
+     [
+      "2026-08-31",
+      64.618
+     ],
+     [
+      "2026-09-01",
+      64.723
+     ],
+     [
+      "2026-09-02",
+      66.973
+     ],
+     [
+      "2026-09-03",
+      66.047
+     ],
+     [
+      "2026-09-07",
+      66.297
+     ],
+     [
+      "2026-09-08",
+      67.942
+     ],
+     [
+      "2026-09-09",
+      64.284
+     ],
+     [
+      "2026-09-10",
+      64.554
+     ],
+     [
+      "2026-09-13",
+      63.513
+     ],
+     [
+      "2026-09-14",
+      63.236
+     ],
+     [
+      "2026-09-15",
+      64.288
+     ],
+     [
+      "2026-09-16",
+      65.47
+     ],
+     [
+      "2026-09-17",
+      66.556
+     ],
+     [
+      "2026-09-20",
+      65.825
+     ],
+     [
+      "2026-09-21",
+      65.932
+     ],
+     [
+      "2026-09-22",
+      64.382
+     ],
+     [
+      "2026-09-23",
+      63.457
+     ],
+     [
+      "2026-09-24",
+      64.245
+     ],
+     [
+      "2026-09-27",
+      61.22
+     ],
+     [
+      "2026-09-28",
+      60.668
+     ],
+     [
+      "2026-09-29",
+      60.098
+     ],
+     [
+      "2026-09-30",
+      60.725
+     ],
+     [
+      "2026-10-01",
+      59.977
+     ],
+     [
+      "2026-10-04",
+      60.869
+     ],
+     [
+      "2026-10-05",
+      61.168
+     ],
+     [
+      "2026-10-06",
+      59.899
+     ],
+     [
+      "2026-10-07",
+      59.064
+     ],
+     [
+      "2026-10-08",
+      60.67
+     ],
+     [
+      "2026-10-11",
+      60.141
+     ],
+     [
+      "2026-10-12",
+      59.161
+     ],
+     [
+      "2026-10-13",
+      55.55
+     ],
+     [
+      "2026-10-14",
+      56.837
+     ],
+     [
+      "2026-10-15",
+      56.995
+     ],
+     [
+      "2026-10-18",
+      56.974
+     ],
+     [
+      "2026-10-19",
+      57.706
+     ],
+     [
+      "2026-10-20",
+      57.422
+     ],
+     [
+      "2026-10-21",
+      54.764
+     ],
+     [
+      "2026-10-22",
+      53.711
+     ],
+     [
+      "2026-10-25",
+      54.108
+     ],
+     [
+      "2026-10-26",
+      54.293
+     ],
+     [
+      "2026-10-27",
+      53.457
+     ],
+     [
+      "2026-10-28",
+      52.191
+     ],
+     [
+      "2026-10-29",
+      49.097
+     ],
+     [
+      "2026-11-02",
+      50.72
+     ],
+     [
+      "2026-11-03",
+      49.587
+     ],
+     [
+      "2026-11-04",
+      52.12
+     ],
+     [
+      "2026-11-05",
+      52.233
+     ],
+     [
+      "2026-11-06",
+      51.803
+     ],
+     [
+      "2026-11-09",
+      52.564
+     ],
+     [
+      "2026-11-10",
+      51.101
+     ],
+     [
+      "2026-11-11",
+      51.881
+     ],
+     [
+      "2026-11-12",
+      49.972
+     ],
+     [
+      "2026-11-13",
+      49.031
+     ],
+     [
+      "2026-11-16",
+      46.785
+     ],
+     [
+      "2026-11-17",
+      47.288
+     ],
+     [
+      "2026-11-18",
+      44.999
+     ],
+     [
+      "2026-11-19",
+      44.318
+     ],
+     [
+      "2026-11-20",
+      41.035
+     ],
+     [
+      "2026-11-23",
+      43.147
+     ],
+     [
+      "2026-11-24",
+      40.76
+     ],
+     [
+      "2026-11-25",
+      40.052
+     ],
+     [
+      "2026-11-27",
+      43.167
+     ],
+     [
+      "2026-11-30",
+      42.918
+     ],
+     [
+      "2026-12-01",
+      42.798
+     ],
+     [
+      "2026-12-02",
+      44.237
+     ],
+     [
+      "2026-12-03",
+      45.926
+     ],
+     [
+      "2026-12-04",
+      45.683
+     ],
+     [
+      "2026-12-07",
+      44.634
+     ],
+     [
+      "2026-12-08",
+      44.924
+     ],
+     [
+      "2026-12-09",
+      45.467
+     ],
+     [
+      "2026-12-10",
+      43.903
+     ],
+     [
+      "2026-12-11",
+      43.292
+     ],
+     [
+      "2026-12-14",
+      41.73
+     ],
+     [
+      "2026-12-15",
+      42.938
+     ],
+     [
+      "2026-12-16",
+      41.381
+     ],
+     [
+      "2026-12-17",
+      43.322
+     ],
+     [
+      "2026-12-18",
+      42.746
+     ],
+     [
+      "2026-12-21",
+      41.925
+     ],
+     [
+      "2026-12-22",
+      40.977
+     ]
+    ]
+   }
+  ]
+ },
+ "queue_n": 201,
+ "queue_by": "omid",
+ "publish_at": "2026-12-23T16:30:00Z"
+}
