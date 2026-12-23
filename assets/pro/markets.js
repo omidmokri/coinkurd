@@ -718,9 +718,9 @@
         if (ix != null) { var a = bars[ix]; if (a.o !== b.o || a.h !== b.h || a.l !== b.l || a.c !== b.c) { bars[ix] = b; ch = true; } }
         else if (b.t > bars[bars.length - 1].t) { bars.push(b); ch = true; }
       });
-      self.live = true;
+      self.live = true; if (self.state !== 'poll') { self.state = 'poll'; self.tell('state'); }   /* read every few seconds */
       if (ch) { self.at = Date.now(); self.tell('tick', { bar: bars[bars.length - 1], isNew: false, closed: false }); self.tell('reset'); }
-    }).catch(function () { }).then(function () { if (!self.dead) self.st = setTimeout(function () { self.spot(); }, 5000); });
+    }).catch(function () { if (!self.dead && self.state === 'poll') { self.state = 'snap'; self.tell('state'); } }).then(function () { if (!self.dead) self.st = setTimeout(function () { self.spot(); }, 5000); });
   };
   /* the store is read again every 10 minutes (it changes once an hour): the newest candles replace the ones shown */
   Fx2Feed.prototype.poll = function () {
