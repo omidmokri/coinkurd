@@ -23,10 +23,10 @@
   var TFN = { '1m': '۱ دقیقه', '5m': '۵ دقیقه', '15m': '۱۵ دقیقه', '1h': '۱ ساعته', '2h': '۲ ساعته', '4h': '۴ ساعته', '1d': 'روزانه' };
   /* every chapter shows five charts, from the big picture down and back; the two sets take turns */
   var SLOTS = [['4h', '1h', '1d', '15m', '2h'], ['1d', '2h', '4h', '1h', '15m']];
-  /* forex on the site has daily reference rates only, too few candles for the indicators: gold, silver and the Nasdaq-100
-     run on their perpetual futures, which trade around the clock */
+  /* gold is the real spot ounce, as TradingView's OANDA:XAUUSD (FX_XAUUSD: Dukascopy candles and Swissquote's live bid,
+     owner 2026-12-23, Omid Dabbaghchi Mokri); silver and the Nasdaq-100 run on their perpetual futures */
   var SYMS = [
-    { s: 'BTC', n: 'بیت‌کوین', c: 'BTC' }, { s: 'XAU_PERP', n: 'طلا (انس جهانی)', q: 'GOLD' }, { s: 'ETH', n: 'اتریوم', c: 'ETH' },
+    { s: 'BTC', n: 'بیت‌کوین', c: 'BTC' }, { s: 'FX_XAUUSD', n: 'طلا (انس جهانی)', q: 'GOLD' }, { s: 'ETH', n: 'اتریوم', c: 'ETH' },
     { s: 'XRP', n: 'ریپل', c: 'XRP' }, { s: 'BNB', n: 'بی‌ان‌بی', c: 'BNB' }
   ];
   var INAME = {};                       /* indicator id → its Persian name, from the server's list */
