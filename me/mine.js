@@ -110,7 +110,7 @@
     var Q = d.list, i = ((day() + qOff) % Q.length + Q.length) % Q.length, q = Q[i], ql = /^[a-z]{2,4}$/.test(d.lang) ? d.lang : 'fa', qd = ql === 'fa' || ql === 'ckb' || QRTL[ql] ? 'rtl' : 'ltr';
     box.innerHTML = '<span class="mn-qk" aria-hidden="true">❝</span><div><small>' + e(t().qT) + '</small>' +
       '<p lang="' + ql + '" dir="' + qd + '"' + (QW() ? ' translate="no"' : '') + '>' + e(q.t) + '</p>' +
-      '<small class="mn-qa"><a href="/quotes/#q-' + q.n + '">— ' + e(d.au || QA[l] || QA.en) + '</a></small></div>' +
+      '<small class="mn-qa"' + (QW() ? ' translate="no"' : '') + '><a href="/quotes/#q-' + q.n + '">— ' + e(d.au || QA[l] || QA.en) + '</a></small></div>' +
       '<button class="btn mn-qn" type="button" id="mnQn">↻ ' + e(t().qNext) + '</button>';
     $('#mnQn').onclick = function () { qOff++; renderQuote(); };
   }

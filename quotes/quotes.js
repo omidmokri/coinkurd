@@ -114,7 +114,7 @@
     var ql = S.src, dir = ql === 'fa' || ql === 'ckb' || RTL[ql] ? 'rtl' : 'ltr', nt = WL() ? ' translate="no"' : '', ci = S.cats.indexOf(x.c), canShare = !!navigator.share;
     return '<article class="card qx-q" id="q-' + x.n + '">' +
       '<p class="qx-t" lang="' + ql + '" dir="' + dir + '"' + nt + '>' + esc(x.t) + '</p>' +
-      '<p class="qx-a">— ' + esc(S.au || AU[L()]) + '</p>' +
+      '<p class="qx-a"' + nt + '>— ' + esc(S.au || AU[L()]) + '</p>' +
       '<div class="row qx-f"><a class="chip num" href="#q-' + x.n + '">#' + dg(x.n) + '</a>' +
       (x.c ? '<button type="button" class="chip qx-c" data-ci="' + ci + '" lang="' + ql + '" dir="' + dir + '"' + nt + '>' + esc(x.c) + '</button>' : '') +
       '<button type="button" class="btn qx-s" data-n="' + x.n + '" aria-label="' + esc(T('linkL')) + '">🔗 ' + esc(canShare ? T('share') : T('link')) + '</button></div>' +

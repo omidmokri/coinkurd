@@ -40,6 +40,7 @@ from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ai  # noqa: E402
+import owner_name  # noqa: E402
 import pro_l10n  # noqa: E402
 import pro_langs  # noqa: E402
 
@@ -392,7 +393,8 @@ def translate_quotes(pool, key, code, ns, enq):
         d = load(p, {}) or {}
         cur = {q["n"]: q for q in d.get("quotes") or []}
         cur.update(got)
-        d.update({"author": {code: AUTHOR["en"], "en": AUTHOR["en"], "fa": AUTHOR["fa"]}, "lang": code,
+        own = owner_name.AR if code == "ar" else AUTHOR["fa"] if code in ("ur", "ps", "bal") else AUTHOR["en"]
+        d.update({"author": {code: own, "en": AUTHOR["en"], "fa": AUTHOR["fa"]}, "lang": code,
                   "quotes": [cur[n] for n in sorted(cur)], "by": "gemini, from the English"})
         dump(p, d, compact=True)
     return None if len(got) == len(ns) else f"{len(ns) - len(got)} of {len(ns)} failed their check"

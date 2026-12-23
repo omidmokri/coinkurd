@@ -32,6 +32,9 @@ import sys
 import time
 from html.parser import HTMLParser
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import owner_name  # noqa: E402
+
 FA = re.compile(r"[پچژگیکۀ\u200c]")   # Persian-only letters: never in an Arabic translation
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -623,9 +626,9 @@ def main():
                 cache.update(res)
                 done += len(res)
                 if done and done % 600 < 60:
-                    json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+                    owner_name.fix_all(cache, "ar"); json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
         print(f"translated {done}")
-        json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+        owner_name.fix_all(cache, "ar"); json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     elif todo:
         print("no translation engine (or --no-translate): the new strings wait for the next run")
 

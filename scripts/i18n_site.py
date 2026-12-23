@@ -50,6 +50,7 @@ import i18n_ar  # noqa: E402   (the reader: walk, Page, js_strings, variants, nu
 import i18n_glossary  # noqa: E402   (each language's own trading words, data/i18n_glossary.json)
 import pro_l10n  # noqa: E402  (PRIORITY, the quota day, the script table)
 import pro_langs  # noqa: E402
+import owner_name  # noqa: E402
 
 ROOT = i18n_ar.ROOT
 CACHE = os.path.join(ROOT, "data", "i18n")
@@ -356,6 +357,7 @@ def load_g(code):
 
 def save(code, s, fails=None, g=None):
     os.makedirs(CACHE, exist_ok=True)
+    owner_name.fix_all(s, code)                                  # Omid's name as he spells it, never «موکری» (owner, 2026-12-23)
     f_ = dict(sorted((fails if fails is not None else load_fails(code)).items()))
     f_ = {k: n for k, n in f_.items() if k not in s}      # one that came good later starts clean again
     g_ = sorted(k for k in (g if g is not None else load_g(code)) if k in s)
