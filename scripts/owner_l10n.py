@@ -482,6 +482,13 @@ def main(argv=None):
         list(ex.map(worker, pool.keys or [""]))
     print(f"done: {stats['ok']} ok, {stats['fail']} not kept, {pool.calls} Gemini calls")
     status()
+    # GitHub starts a schedule late or not at all; while work waits and a key still has quota today, the workflow
+    # starts the next run itself (the same as languages.yml); the chain ends when the work or the day's quota does
+    left = next(it, None) is not None
+    out = os.environ.get("GITHUB_OUTPUT")
+    if out and not FAKE:
+        with open(out, "a") as f:
+            f.write(f"more={'1' if left and pool.live() else '0'}\n")
     return 0
 
 

@@ -80,6 +80,7 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Translate
+        id: tr
         timeout-minutes: 30
         run: |
           python scripts/owner_l10n.py --seconds "${{ inputs.seconds || '1500' }}" \
@@ -104,3 +105,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --repo "${{ github.repository }}" --ref main || echo "::warning::could not ask for the rebuild"
+
+      - name: Start the next run while work and quota remain
+        if: steps.tr.outputs.more == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run owner-l10n.yml --repo "${{ github.repository }}" --ref main || echo "::warning::could not start the next run; the schedule picks it up"
