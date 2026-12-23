@@ -120,6 +120,8 @@ od+=max(b*(abs(s)>1e-4?(1.-exp(-clamp(s*d,-8.,40.)))/s:d),0.);
 float f=min(1.-exp(-od),uFH.w);vec3 fc=mix(fogColor,uFSunC,pow(max(dot(w,uFSun),0.),uFP.x)*uFP.y);return mix(c,fc,f);}
 #endif`;
 C.fog_fragment = '#ifdef USE_FOG\ngl_FragColor.rgb=arcFog(gl_FragColor.rgb,vFogV);\n#endif';
+/* a mirror-like highlight must not overflow the half-float picture: at its edge the average would turn into a black ring */
+C.opaque_fragment = C.opaque_fragment.replace('vec4( outgoingLight', 'vec4( min( outgoingLight, vec3( 14. ) )');
 const baseHook = function (s) { Object.assign(s.uniforms, GU); };
 Object.getPrototypeOf(T.MeshBasicMaterial.prototype).onBeforeCompile = baseHook;
 /* add shader code to a stock material: {u, vp, v, n, fp, map, rough, em, out} */
@@ -154,6 +156,8 @@ export function pass(frag, u, o) {
   return new T.RawShaderMaterial(Object.assign({ glslVersion: '300 es', vertexShader: VS, fragmentShader: 'precision highp float;precision highp int;in vec2 v;out vec4 o;\n' + frag, uniforms: u || {}, depthTest: false, depthWrite: false, fog: false }, o || {}));
 }
 function draw(R, m, rt) { fsMesh.material = m; R.setRenderTarget(rt); R.render(fsScene, fsCam); }
+/* for games that keep their own off-screen pictures (the sea's foam map) */
+export const gpu = { draw(m, rt) { draw(R, m, rt); R.setRenderTarget(null); }, over(sc, cam, rt) { const a = R.autoClear; R.autoClear = false; R.setRenderTarget(rt); R.render(sc, cam); R.setRenderTarget(null); R.autoClear = a; } };
 /* tiling noise for baked textures: every function takes the period, so the picture repeats without a seam */
 export const GLN = `
 float h1(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.y*1.0137);}
@@ -170,9 +174,12 @@ vec4 vor(vec2 p,float P,float j){vec2 i=floor(p),f=fract(p);float a=9.,b=9.;vec2
 /* ------------------------------------------------------------------ the engine */
 export const E = { state: 'load', ts: 1, t: 0, dt: 0, q: 0, Q: PRE[0], w: 1, h: 1, scale: 1, shake: 0, test: false };
 
-const F_DOWN = `uniform sampler2D a;uniform vec2 px;uniform float th;void main(){
-vec3 s=texture(a,v).rgb*.125,t;
-#define S(x,y) texture(a,v+px*vec2(x,y)).rgb
+const F_DOWN = `uniform sampler2D a;uniform vec2 px;uniform float th;
+/* one broken pixel (not a number) must not spread through the glow */
+vec3 ok(vec3 c){return vec3(c.r>=0.?min(c.r,60.):0.,c.g>=0.?min(c.g,60.):0.,c.b>=0.?min(c.b,60.):0.);}
+void main(){
+vec3 s=ok(texture(a,v).rgb)*.125,t;
+#define S(x,y) ok(texture(a,v+px*vec2(x,y)).rgb)
 s+=(S(-1.,-1.)+S(1.,-1.)+S(-1.,1.)+S(1.,1.))*.125;s+=(S(-2.,0.)+S(2.,0.)+S(0.,-2.)+S(0.,2.))*.0625;s+=(S(-2.,-2.)+S(2.,-2.)+S(-2.,2.)+S(2.,2.))*.03125;
 if(th>0.){s=min(s,vec3(24.));float l=max(s.r,max(s.g,s.b));float k=max(l-th,0.);k=max(k*k/(4.*th*.5+1e-4+k),l-th*1.35);s*=clamp(k/max(l,1e-4),0.,1.);}
 o=vec4(max(s,0.),1.);}`;
