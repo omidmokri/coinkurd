@@ -381,7 +381,7 @@ def chart_html(a, lg, names):
 
 
 def article_body(a, lg, names):
-    t = a["text"].get(lg) or a["text"]["en"]
+    t = a["text"].get(lg) or a["text"].get("en") or a["text"]["fa"]   # the owner's Persian-only articles (2026-12-23)
     ci = a["cites"]
     pub = a.get("_pub") or AS.publish_time(a)
     when = f"<span>{e(s('pub', lg))} <time datetime='{e(AS.publish_iso(a))}'>{pdate(pub, lg)}</time></span>" if pub else ""
@@ -455,8 +455,8 @@ def article_body(a, lg, names):
 
 
 def card(x, lg, names):
-    t = (x.get("title") or {}).get(lg) or (x.get("title") or {}).get("en", "")
-    d = (x.get("dek") or {}).get(lg) or (x.get("dek") or {}).get("en", "")
+    t = (x.get("title") or {}).get(lg) or (x.get("title") or {}).get("en") or (x.get("title") or {}).get("fa", "")
+    d = (x.get("dek") or {}).get(lg) or (x.get("dek") or {}).get("en") or (x.get("dek") or {}).get("fa", "")
     return (f"<a class='ar-card' href='/learn/articles/{e(x['slug'])}/' data-cat='{e(x.get('cat', ''))}'>"
             + chips(x, lg, names) + f"<h2>{te(t, lg)}</h2><p>{te(d, lg)}</p>"
             f"<span class='ar-cm'><span class='ar-by notranslate' translate='no'>{e(s('author', lg))}</span><span>{pdate(x['_pub'], lg) if x.get('_pub') else fdate(x.get('date'), lg)}</span><span>{e(s('min', lg, n=dg(x.get('read_min', 5), lg)))}</span>"

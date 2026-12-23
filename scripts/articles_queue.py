@@ -129,11 +129,24 @@ def too_close(t, others, limit=0.72):
 def order(items):
     """the writing (and so the publishing) order: the categories take turns, so readers never get ninety forex
     articles in a row; within a category the titles keep their own order"""
+    pri = (load(os.path.join(QDIR, "priority.json"), {}) or {}).get("first") or []
+    byn = {x["n"]: x for x in items}
+    head = [byn[n] for n in pri if n in byn]
+    seen = {x["n"] for x in head}
     by = {}
-    for it in sorted(items, key=lambda x: x["n"]):
-        by.setdefault(it["cat"], []).append(it)
+    for c in {x["cat"] for x in items}:
+        ed = [x for x in items if x["cat"] == c and x.get("by") != "omid" and x["n"] not in seen]
+        om = sorted((x for x in items if x["cat"] == c and x.get("by") == "omid" and x["n"] not in seen), key=lambda x: x["n"])
+        ed.sort(key=lambda x: x["n"])
+        mix = []
+        for i in range(max(len(ed), len(om))):
+            if i < len(ed):
+                mix.append(ed[i])
+            if i < len(om):
+                mix.append(om[i])
+        by[c] = mix
     cats = [c for _, _, c in RANGES if c in by] + [c for c in by if c not in {r[2] for r in RANGES}]
-    out, i = [], 0
+    out, i = list(head), 0
     while any(i < len(by[c]) for c in cats):
         for c in cats:
             if i < len(by[c]):
