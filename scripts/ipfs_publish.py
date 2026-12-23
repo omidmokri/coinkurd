@@ -8,7 +8,7 @@
 #   PINATA_JWT                      Pinata API key (JWT) with file write and delete rights
 # Free-plan limits (checked Dec 22, 2026 on filebase.com/docs/account/pricing and pinata.cloud):
 #   Filebase 5 GB storage, 10 GB traffic a month, 1 bucket, 1 IPNS name; Pinata 1 GB storage.
-#   So Filebase keeps the last 2 copies and Pinata only the newest (the copy is kept under ~920 MB).
+#   So Filebase keeps the last 2 copies and Pinata only the newest (the copy is kept under 850 MB).
 import base64
 import datetime
 import json
@@ -53,9 +53,18 @@ def filebase(car, cid, stamp):
         s3.create_bucket(Bucket=bucket)
         print("Filebase: made bucket", bucket)
     obj = PREFIX + stamp + ".car"
-    s3.upload_file(car, bucket, obj, ExtraArgs={"Metadata": {"import": "car"}})
-    got = s3.head_object(Bucket=bucket, Key=obj)["Metadata"].get("cid")
+    # One plain PUT (up to 5 GB): Filebase unpacks the CAR and answers with its root CID in x-amz-meta-cid.
+    with open(car, "rb") as f:
+        r = s3.put_object(Bucket=bucket, Key=obj, Body=f, Metadata={"import": "car"},
+                          ContentType="application/vnd.ipld.car")
+    got = (r.get("ResponseMetadata", {}).get("HTTPHeaders") or {}).get("x-amz-meta-cid")
+    for _ in range(30):
+        if got:
+            break
+        time.sleep(10)
+        got = s3.head_object(Bucket=bucket, Key=obj).get("Metadata", {}).get("cid")
     if got != cid:
+        s3.delete_object(Bucket=bucket, Key=obj)  # never leave a copy we could not check
         sys.exit("Filebase pinned %s, expected %s" % (got, cid))
     print("Filebase: pinned", cid, "as", bucket + "/" + obj)
 

@@ -138,7 +138,7 @@ def main():
     os.makedirs(out)
     kept = dropped = 0
     drop_by = {}
-    days = int(os.environ.get("IPFS_POST_DAYS", "30"))
+    days = int(os.environ.get("IPFS_POST_DAYS", "21"))
     with tarfile.open(os.path.join(work, "artifact.tar")) as t:
         old = old_post_ids(t, days)
         print("Posts older than %d days left out: %d" % (days, len(old)))
@@ -206,10 +206,10 @@ def main():
     for p, files in hits.items():
         print("::warning::%d kept files mention left-out /%s, e.g. %s" % (len(files), p, ", ".join(files[:4])))
 
-    limit = int(os.environ.get("IPFS_MAX_SITE_MB", "920"))
+    limit = int(os.environ.get("IPFS_MAX_SITE_MB", "850"))
     with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as o:
         o.write("artifact_id=%s\nbuilt_at=%s\nsize_mb=%.0f\n" % (art["id"], art["created_at"], kept / 1e6))
-    if kept > limit * 1024 * 1024:
+    if kept > limit * 1_000_000:
         sys.exit("Snapshot is %.0f MB, over the %d MB that fits Pinata's free 1 GB; trim scripts/ipfs_exclude.txt."
                  % (kept / 1e6, limit))
 
