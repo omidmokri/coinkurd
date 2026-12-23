@@ -1,0 +1,2120 @@
+{
+ "slug": "a0143-mean-reversion-strategies-in-stocks-with-extreme-price-deviation",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:34:55+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "NVDA",
+  "SPX",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-21",
+   "close": 141.44,
+   "chg_1d": 0.16,
+   "chg_1w": 14.42,
+   "chg_1m": -3.11,
+   "chg_1y": -18.78,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7,
+     2,
+     1
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     14
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     9,
+     8
+    ],
+    [
+     10
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     10,
+     11
+    ]
+   ],
+   [
+    [
+     13
+    ],
+    [
+     11
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    10
+   ],
+   [
+    14
+   ],
+   [],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "(790 ÷ 860 - 1) × 100",
+      "result": "-8.14",
+      "given": {}
+     },
+     {
+      "expr": "-8.14 ÷ 3",
+      "result": "-2.71",
+      "given": {
+       "hypothetical daily volatility (%)": 3
+      }
+     }
+    ],
+    [
+     {
+      "expr": "-8.14 × 0.8 × 0.8 × 0.8",
+      "result": "-4.17",
+      "given": {
+       "hypothetical AR(1) coefficient": 0.8
+      }
+     }
+    ],
+    [
+     {
+      "expr": "14.42 - 1.5 × 5.22",
+      "result": "6.59",
+      "given": {
+       "hypothetical beta": 1.5
+      }
+     },
+     {
+      "expr": "6.59 ÷ 4",
+      "result": "1.65",
+      "given": {
+       "hypothetical weekly residual volatility (%)": 4
+      }
+     }
+    ],
+    [
+     {
+      "expr": "17.0 ÷ (1 + -52.63 ÷ 100)",
+      "result": "35.89",
+      "given": {}
+     },
+     {
+      "expr": "(1.44 - 0.9) ÷ 1.44 × 100",
+      "result": "37.5",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "استراتژی‌های بازگشت به میانگین در سهام با انحراف قیمتی شدید",
+   "dek": "راهنمای نظری و عملی سنجش انحراف شدید قیمت سهم از تعادل آماری‌اش، تفکیک انحراف ناشی از نقدینگی از انحراف ناشی از اطلاعات، و محاسبهٔ گام‌به‌گام نمرهٔ انحراف و سرعت بازگشت با داده‌های هفتهٔ پایانی دسامبر 2026.",
+   "sections": [
+    {
+     "h": "بستر موضوع: نوسان‌های تک‌سهمی شدید پس از تخلیهٔ اهرم",
+     "t": [
+      "دسامبر 2026 نمونه‌های روشنی از انحراف شدید قیمت تک‌سهم‌ها داشته است. سهام مایکرون پس از رشد بیش از 7 درصدی در جلسهٔ پنجشنبه و بسته‌شدن کمی زیر 860 دلار، در معاملات پس از بازار حدود 8 درصد افت کرد و به حوالی 790 دلار رسید؛ آن هم با وجود گزارشی بهتر از انتظار. سهام نایکی نیز پس از کاهش 11 درصدی درآمد فصلی در پیش‌بازار 2.7 درصد افت کرد و به 33.08 دلار رسید.",
+      "این نوسان‌ها در زمینهٔ تخلیهٔ اهرم رخ داده است: بدهی حساب‌های اعتباری (Margin Debt) فقط در نوامبر 87.6 میلیارد دلار کاهش یافت و شاخص نیمه‌هادی فیلادلفیا 17.1 درصد سقوط کرد. هفتهٔ پیش از 14 دسامبر شاخص S&P 500 بیش از 3 درصد افت کرد، اما سپس بازار برگشت و S&P 500 در 21 دسامبر با رشد هفتگی 5.22 درصد در 7349.16 بسته شد؛ انویدیا در همین یک هفته 14.42 درصد رشد کرد، در حالی که بازده یک‌سالهٔ آن -18.78 درصد است.",
+      "شاخص VIX هم در 21 دسامبر به 17.0 رسید و تغییر یک‌ماههٔ آن -52.63 درصد بود. این ترکیب، یعنی جهش‌های تک‌سهمی بزرگ در محیطی که ترس کل بازار به‌سرعت فروکش کرده، دقیقاً زمینه‌ای است که راهبردهای بازگشت به میانگین (Mean Reversion) در آن هم فرصت و هم دام می‌بینند."
+     ]
+    },
+    {
+     "h": "مفهوم: انحراف شدید، تعادل آماری و نیمه‌عمر بازگشت",
+     "t": [
+      "بازگشت به میانگین یعنی وقتی متغیری از سطح تعادلی‌اش فاصله می‌گیرد، رانشی آن را به سمت تعادل برمی‌گرداند. مدل مرجع، فرایند اورنشتاین-اولنبک (Ornstein–Uhlenbeck) است که معادل پیوستهٔ فرایند AR(1) گسسته است: اگر مقدار فعلی بالاتر از میانگین بلندمدت باشد، رانش منفی است و برعکس. در سهام، متغیر مناسب معمولاً خود قیمت نیست، بلکه باقی‌ماندهٔ بازده سهم پس از حذف اثر بازار یا عوامل مشترک است.",
+      "دو پرسش هستهٔ هر راهبرد بازگشتی را می‌سازند. نخست، انحراف چقدر شدید است؟ که با نمرهٔ استانداردشده (Z-Score) باقی‌مانده سنجیده می‌شود. دوم، چرا انحراف رخ داده است؟ اگر فشار فروش اجباری یا کمبود نقدینگی علت باشد، فراهم‌کنندهٔ نقدینگی برای پذیرش ریسک پاداش می‌گیرد؛ اما اگر اطلاعات بنیادی تازه‌ای وارد قیمت شده باشد، «میانگین» خودش جابه‌جا شده و بازگشتی در کار نیست.",
+      "«فروش در وحشت یعنی دارایی‌ات را به کسی بدهی که آرام‌تر از تو بود؛ در بازار، آرامش همیشه خریدار دارایی‌های ترسیده است.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: بازگشت کوتاه‌مدت به‌عنوان پاداش تأمین نقدینگی",
+     "t": [
+      "لو و مک‌کینلی با آزمون نسبت واریانس روی بازده‌های هفتگی 1962 تا 1985 فرضیهٔ گام تصادفی را برای شاخص‌ها و سبدهای مرتب‌شده بر اساس اندازه به‌شدت رد کردند. لمان نیز نشان داد «برندگان» و «بازندگان» یک هفته تمایل نظام‌مند به بازگشت قابل‌توجه دارند و سود این راهبرد پس از اصلاح خطای اندازه‌گیری و برای سطوح معقول هزینهٔ معامله باقی می‌ماند.",
+      "ناگل بازده راهبردهای بازگشت کوتاه‌مدت را معادل بازده تأمین نقدینگی تفسیر کرد و نشان داد این بازده با شاخص VIX به‌خوبی پیش‌بینی می‌شود: بازده مورد انتظار و نسبت شارپ شرطی در دوره‌های آشوب جهش می‌کند، زیرا واسطه‌های محدودشده از نظر سرمایه عرضهٔ نقدینگی را کم می‌کنند.",
+      "آولانیدا و لی باقی‌ماندهٔ بازده سهام پس از عوامل PCA را فرایندی بازگشتی مدل کردند و پس از کسر هزینهٔ معامله، نسبت شارپ سالانهٔ متوسط 1.44 گزارش کردند؛ اما این عدد در 2003 تا 2007 فقط 0.9 بود. گیتف، گوتزمان و رووِنهورست هم در داده‌های روزانهٔ 1962 تا 2002 برای معاملات جفتی بازده مازاد سالانهٔ تا 11 درصد یافتند و آن را به قیمت‌گذاری نادرست موقت جانشین‌های نزدیک نسبت دادند.",
+      "افق زمانی تعیین‌کننده است: جگدیش و تیتمن نشان دادند در افق 3 تا 12 ماه، برندگان گذشته به بردن ادامه می‌دهند (مومنتوم). پس بازگشت به میانگین پدیده‌ای کوتاه‌مدت است و همان انحراف اگر به افق چندماهه کشیده شود، ممکن است در جهت روند ادامه یابد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: از انحراف خام تا سیگنال قابل‌اتکا",
+     "t": [
+      "گام اول، حذف اثر بازار: بازده سهم منهای ضریب بتا ضرب در بازده شاخص، باقی‌ماندهٔ اختصاصی را می‌دهد. انحرافی که کل بازار در آن شریک است، بازگشت اختصاصی ندارد.",
+      "گام دوم، استانداردسازی: باقی‌مانده بر انحراف معیار تاریخی خودش تقسیم می‌شود تا انحراف سهم‌های پرنوسان و کم‌نوسان قابل مقایسه شود.",
+      "گام سوم، تشخیص علت: انحراف هم‌زمان با گزارش سود یا تغییر راهنمایی شرکت، احتمالاً اطلاعاتی است؛ انحراف بدون خبر در روزهای فروش اجباری، احتمالاً نقدینگی‌محور است.",
+      "گام چهارم، تنظیم اندازه با رژیم نوسان: چون بازده تأمین نقدینگی با VIX تغییر می‌کند، انتظار بازده و اندازهٔ موقعیت باید در رژیم‌های آرام کوچک‌تر در نظر گرفته شود."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: نمرهٔ انحراف مایکرون و انویدیا",
+     "t": [
+      "مایکرون: حرکت از حدود 860 به حدود 790 دلار معادل -8.14 درصد است. با فرض انحراف معیار روزانهٔ فرضی 3 درصد، نمرهٔ انحراف حدود -2.71 می‌شود که از آستانهٔ فرضی 2 فراتر است.",
+      "اگر باقی‌مانده از فرایند AR(1) با ضریب فرضی 0.8 پیروی کند، انحراف مورد انتظار پس از سه روز حدود -4.17 درصد باقی می‌ماند؛ یعنی حتی در مدل بازگشتی، نیمی از انحراف پس از سه روز هنوز پابرجاست. اما چون این حرکت هم‌زمان با گزارش سود و راهنمایی درآمد رخ داده، طبق گام سوم بخشی از آن اطلاعاتی است و مدل بازگشتی ساده آن را دست‌بالا برآورد می‌کند.",
+      "انویدیا: بازده هفتگی 14.42 درصد در برابر 5.22 درصد شاخص است. با بتای فرضی 1.5، باقی‌ماندهٔ اختصاصی 6.59 درصد است و با انحراف معیار هفتگی فرضی 4 درصد، نمرهٔ انحراف 1.65 می‌شود؛ زیر آستانهٔ فرضی 2، پس این جهش با وجود ظاهر چشمگیر، از دید آماری «شدید» نیست.",
+      "رژیم نوسان: VIX با سطح 17.0 و تغییر ماهانهٔ -52.63 درصد، یک ماه پیش حدود 35.89 بوده است. بر پایهٔ یافتهٔ ناگل، پاداش تأمین نقدینگی در آن رژیم پرتنش‌تر بالاتر بوده و اکنون کمتر است. افت نسبت شارپ آولانیدا و لی از 1.44 به 0.9 هم معادل 37.5 درصد کاهش است و نشان می‌دهد همین راهبردها در دوره‌های آرام چقدر کم‌بازده می‌شوند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "خطر اصلی، جابه‌جایی خود میانگین است: وقتی اطلاعات بنیادی تغییر کرده، خرید پس از سقوط یا فروش پس از جهش به معنای ایستادن در برابر بازتعریف ارزش است. در افق چندماهه، شواهد مومنتوم جگدیش و تیتمن هشدار می‌دهد که انحراف می‌تواند ادامه یابد.",
+      "بازده بازگشت کوتاه‌مدت به هزینهٔ معامله بسیار حساس است و فرسایش آن در دوره‌های آرام مستند شده است. پارامترهای فرضی این مقاله (نوسان، بتا، ضریب AR) باید با دادهٔ واقعی هر سهم برآورد و خارج از نمونه آزموده شوند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "بازده سهم را پیش از هر محاسبه از اثر بازار یا عوامل مشترک پاک کنید.",
+    "انحراف را با نمرهٔ استانداردشده بسنجید، نه با درصد خام.",
+    "وجود خبر یا گزارش سود هم‌زمان با انحراف را بررسی کنید.",
+    "رژیم نوسان بازار (VIX) را در انتظار بازده لحاظ کنید.",
+    "هزینهٔ رفت‌وبرگشت معامله را از بازده مورد انتظار کم کنید."
+   ],
+   "mistakes": [
+    "یکی‌گرفتن جهش ناشی از اطلاعات تازه با انحراف ناشی از فشار نقدینگی.",
+    "استفاده از پارامترهای برآوردشده در دورهٔ پرتنش برای دورهٔ آرام.",
+    "نگه‌داشتن موقعیت بازگشتی در افق چندماهه که قلمرو مومنتوم است.",
+    "نادیده‌گرفتن بتا و تفسیر جهش هم‌جهت با کل بازار به‌عنوان انحراف اختصاصی."
+   ],
+   "terms": [
+    [
+     "Short-Term Reversal",
+     "تمایل بازده‌های افراطی یک هفته یا یک ماه به بازگشت در دورهٔ بعد؛ از منظر ناگل، پاداش تأمین نقدینگی."
+    ],
+    [
+     "Ornstein–Uhlenbeck Process",
+     "فرایند تصادفی با رانش به سمت میانگین بلندمدت؛ معادل پیوستهٔ AR(1)."
+    ],
+    [
+     "Z-Score",
+     "فاصلهٔ باقی‌ماندهٔ بازده از میانگین، تقسیم بر انحراف معیار آن."
+    ],
+    [
+     "Liquidity Provision",
+     "پذیرش طرف مقابل سفارش‌های فشاری در ازای پاداش مورد انتظار."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 141.44 on 2026-12-21; change over 1 day: 0.16%; change over 1 week: 14.42%; change over 1 month: -3.11%; change over 1 year: -18.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Micron beat forecasts, so why did its shares fall 8%? Five clues from the call",
+   "url": "https://investinglive.com/stocks/micron-beat-forecasts-so-why-did-its-shares-fall-8-five-clues-from-the-call/",
+   "publisher": "investingLive",
+   "date": "2026-12-18",
+   "excerpt": "Micron shares fell about 8% to around $790 after hours, after rising more than 7% in Thursday's session ... the stock had closed just under $860 ... More than 80% of this fiscal year's volume is already committed under contract, and so is about half of next year's.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Nike shares fall as second-quarter revenue and earnings miss Wall Street estimates",
+   "url": "https://finviz.com/news/435107/nike-shares-fall-27-as-second-quarter-revenue-and-earnings-miss-wall-street-estimates",
+   "publisher": "Finviz",
+   "date": "2026-12-18",
+   "excerpt": "declined 2.7% to $33.08 in pre-market trading … Quarterly revenue fell 11% year-on-year to $11.02 billion … approximately $100 million below consensus estimates … Earnings per share reached $0.37 … missing analyst expectations by $0.01",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "US Margin Debt Drops $119 Billion, Topping 2008, as Hedge Funds Flee AI Stocks",
+   "url": "https://beincrypto.com/us-margin-debt-drop-tops-2008/",
+   "publisher": "BeInCrypto",
+   "date": "2026-12-14",
+   "excerpt": "Americans borrowed a record $1.50 trillion from their brokers this year to buy stocks. In two months, that debt shrank by $119.3 billion ... This time, about 8% is gone, and hedge funds have already turned against tech stocks. November alone wiped out $87.6 billion, the largest one-month dollar drop in FINRA's records. ... The decline edges past the $118 billion slide in late 2008, FINRA data shows. ... Investors cut margin balances by $87.6 billion in November to $1.36 trillion, per FINRA data going back to 1997 ... the PHLX Semiconductor Index fell 17.1% ... November's $1.36 trillion balance is still higher than any month on record before May 2026.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Week of 12/14/2026: Equity Volatility Calm as Investors Monetize Hedges",
+   "url": "https://www.cboe.com/insights/posts/week-of-12-14-2026-equity-volatility-calm-as-investors-monetize-hedges/",
+   "publisher": "Cboe Global Markets (Mandy Xu)",
+   "date": "2026-12-14",
+   "excerpt": "with the SPX® Index down over 3% last week ... SPX 1M skew (25-delta ratio) flattened from the 90th percentile high to now the 57th percentile. ... suggesting investors were using the sell-off to monetize existing hedges",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Fads, Martingales, and Market Efficiency",
+   "url": "https://nber.org/papers/w2533",
+   "publisher": "NBER; The Quarterly Journal of Economics",
+   "date": "1990-02-01",
+   "excerpt": "systematic tendencies for current 'winners' and 'losers' in one week to experience sizeable return reversals ... These measured arbitrage profits persist after corrections for the mismeasurement of security returns ... for plausible levels of transactions costs.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Stock Market Prices Do Not Follow Random Walks: Evidence from a Simple Specification Test",
+   "url": "https://web.mit.edu/Alo/www/Papers/lo-mackinlay-88.html",
+   "publisher": "Review of Financial Studies (author's page, MIT)",
+   "date": "1988-01-01",
+   "excerpt": "In this article we test the random walk hypothesis for weekly stock market returns by comparing variance estimators derived from data sampled at difference frequencies. The random walk model is strongly rejected for the entire sample period (1962–1985) and for all subperiods for a variety of aggregate returns indexes and size-sorted portfolios.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Evaporating Liquidity",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:25:y:2012:i:7:p:2005-2039",
+   "publisher": "Oxford University Press / Society for Financial Studies",
+   "date": "2012-07-01",
+   "excerpt": "The returns of short-term reversal strategies in equity markets can be interpreted as a proxy for the returns from liquidity provision. Using this approach, this article shows that the return from liquidity provision is highly predictable with the VIX index. Expected returns and conditional Sharpe ratios from liquidity provision spike during periods of financial market turmoil. The results point to withdrawal of liquidity supply and an associated increase in the expected returns from liquidity provision, as a main driver behind the evaporation of liquidity during times of financial market turmoil, consistent with theories of liquidity provision by financially constrained intermediaries.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Statistical arbitrage in the US equities market",
+   "url": "https://ideas.repec.org/a/taf/quantf/v10y2010i7p761-782.html",
+   "publisher": "Taylor & Francis",
+   "date": "2010-08-01",
+   "excerpt": "In both cases, the idiosyncratic returns are modelled as mean-reverting processes ... After accounting for transaction costs, PCA-based strategies have an average annual Sharpe ratio of 1.44 ... with stronger performances prior to 2003. During 2003-2007, the average Sharpe ratio of PCA-based strategies was only 0.9.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Pairs Trading: Performance of a Relative-Value Arbitrage Rule",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:19:y:2006:i:3:p:797-827",
+   "publisher": "Oxford University Press",
+   "date": "2006-10-01",
+   "excerpt": "We test a Wall Street investment strategy, \"pairs trading,\" with daily data over 1962--2002. Stocks are matched into pairs with minimum distance between normalized historical prices. A simple trading rule yields average annualized excess returns of up to 11% for self-financing portfolios of pairs. The profits typically exceed conservative transaction-cost estimates. ... Robustness of the excess returns indicates that pairs trading profits from temporary mispricing of close substitutes.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v48y1993i1p65-91.html",
+   "publisher": "American Finance Association",
+   "date": "1993-03-01",
+   "excerpt": "strategies that buy stocks that have performed well in the past and sell stocks [that have performed poorly in the past] ... [Abstract, summarized on the page: these strategies generate significant positive returns over 3- to 12-month holding periods; the profits are not due to systematic risk or to delayed stock price reactions to common factors; part of the abnormal returns generated in the first year after portfolio formation dissipates in the following two years; a similar pattern of returns is found around the earnings announcements of past winners and losers.]",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "ref",
+   "title": "Ornstein–Uhlenbeck process",
+   "url": "https://en.wikipedia.org/wiki/Ornstein%E2%80%93Uhlenbeck_process",
+   "publisher": "Wikipedia",
+   "date": "2026-12-14",
+   "excerpt": "Over time, the process tends to drift towards its mean function: such a process is called mean-reverting. ... if the current value of the process is greater than the (long-term) mean, the drift will be negative. ... the continuous-time analogue of the discrete-time AR(1) process.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  }
+ ],
+ "words": 1182,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 143,
+ "queue_by": "omid",
+ "publish_at": "2027-04-19T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "NVDA",
+    "name": "Nvidia",
+    "unit": "USD",
+    "source": "Nvidia · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/NVDA/",
+    "pts": [
+     [
+      "2026-06-24",
+      199.0
+     ],
+     [
+      "2026-06-25",
+      195.74
+     ],
+     [
+      "2026-06-26",
+      192.53
+     ],
+     [
+      "2026-06-29",
+      194.97
+     ],
+     [
+      "2026-06-30",
+      200.09
+     ],
+     [
+      "2026-07-01",
+      197.58
+     ],
+     [
+      "2026-07-02",
+      194.83
+     ],
+     [
+      "2026-07-06",
+      195.55
+     ],
+     [
+      "2026-07-07",
+      196.93
+     ],
+     [
+      "2026-07-08",
+      204.12
+     ],
+     [
+      "2026-07-09",
+      202.78
+     ],
+     [
+      "2026-07-10",
+      210.96
+     ],
+     [
+      "2026-07-13",
+      203.53
+     ],
+     [
+      "2026-07-14",
+      211.8
+     ],
+     [
+      "2026-07-15",
+      212.5
+     ],
+     [
+      "2026-07-16",
+      207.4
+     ],
+     [
+      "2026-07-17",
+      202.81
+     ],
+     [
+      "2026-07-20",
+      203.28
+     ],
+     [
+      "2026-07-21",
+      207.29
+     ],
+     [
+      "2026-07-22",
+      212.06
+     ],
+     [
+      "2026-07-23",
+      208.76
+     ],
+     [
+      "2026-07-24",
+      206.84
+     ],
+     [
+      "2026-07-27",
+      196.51
+     ],
+     [
+      "2026-07-28",
+      197.01
+     ],
+     [
+      "2026-07-29",
+      190.01
+     ],
+     [
+      "2026-07-30",
+      195.04
+     ],
+     [
+      "2026-07-31",
+      200.75
+     ],
+     [
+      "2026-08-03",
+      206.64
+     ],
+     [
+      "2026-08-04",
+      211.94
+     ],
+     [
+      "2026-08-05",
+      219.22
+     ],
+     [
+      "2026-08-06",
+      218.99
+     ],
+     [
+      "2026-08-07",
+      223.96
+     ],
+     [
+      "2026-08-10",
+      217.55
+     ],
+     [
+      "2026-08-11",
+      217.5
+     ],
+     [
+      "2026-08-12",
+      224.09
+     ],
+     [
+      "2026-08-13",
+      225.3
+     ],
+     [
+      "2026-08-14",
+      225.16
+     ],
+     [
+      "2026-08-17",
+      225.01
+     ],
+     [
+      "2026-08-18",
+      219.74
+     ],
+     [
+      "2026-08-19",
+      217.56
+     ],
+     [
+      "2026-08-20",
+      216.85
+     ],
+     [
+      "2026-08-21",
+      214.72
+     ],
+     [
+      "2026-08-24",
+      208.48
+     ],
+     [
+      "2026-08-25",
+      213.05
+     ],
+     [
+      "2026-08-26",
+      209.66
+     ],
+     [
+      "2026-08-27",
+      227.98
+     ],
+     [
+      "2026-08-28",
+      217.55
+     ],
+     [
+      "2026-08-31",
+      220.78
+     ],
+     [
+      "2026-09-01",
+      217.44
+     ],
+     [
+      "2026-09-02",
+      224.41
+     ],
+     [
+      "2026-09-03",
+      228.45
+     ],
+     [
+      "2026-09-04",
+      230.36
+     ],
+     [
+      "2026-09-08",
+      225.73
+     ],
+     [
+      "2026-09-09",
+      223.67
+     ],
+     [
+      "2026-09-10",
+      218.36
+     ],
+     [
+      "2026-09-11",
+      218.29
+     ],
+     [
+      "2026-09-14",
+      210.96
+     ],
+     [
+      "2026-09-15",
+      212.17
+     ],
+     [
+      "2026-09-16",
+      213.9
+     ],
+     [
+      "2026-09-17",
+      219.34
+     ],
+     [
+      "2026-09-18",
+      222.27
+     ],
+     [
+      "2026-09-21",
+      227.38
+     ],
+     [
+      "2026-09-22",
+      228.87
+     ],
+     [
+      "2026-09-23",
+      225.51
+     ],
+     [
+      "2026-09-24",
+      224.58
+     ],
+     [
+      "2026-09-25",
+      225.07
+     ],
+     [
+      "2026-09-28",
+      228.86
+     ],
+     [
+      "2026-09-29",
+      227.21
+     ],
+     [
+      "2026-09-30",
+      228.38
+     ],
+     [
+      "2026-10-01",
+      230.86
+     ],
+     [
+      "2026-10-02",
+      233.95
+     ],
+     [
+      "2026-10-05",
+      238.9
+     ],
+     [
+      "2026-10-06",
+      239.24
+     ],
+     [
+      "2026-10-07",
+      237.47
+     ],
+     [
+      "2026-10-08",
+      230.48
+     ],
+     [
+      "2026-10-09",
+      229.28
+     ],
+     [
+      "2026-10-12",
+      226.32
+     ],
+     [
+      "2026-10-13",
+      228.52
+     ],
+     [
+      "2026-10-14",
+      221.3
+     ],
+     [
+      "2026-10-15",
+      217.23
+     ],
+     [
+      "2026-10-16",
+      214.13
+     ],
+     [
+      "2026-10-19",
+      217.09
+     ],
+     [
+      "2026-10-20",
+      216.47
+     ],
+     [
+      "2026-10-21",
+      221.97
+     ],
+     [
+      "2026-10-22",
+      212.21
+     ],
+     [
+      "2026-10-23",
+      210.96
+     ],
+     [
+      "2026-10-26",
+      216.0
+     ],
+     [
+      "2026-10-27",
+      217.94
+     ],
+     [
+      "2026-10-28",
+      215.38
+     ],
+     [
+      "2026-10-29",
+      213.66
+     ],
+     [
+      "2026-10-30",
+      204.64
+     ],
+     [
+      "2026-11-02",
+      202.06
+     ],
+     [
+      "2026-11-03",
+      206.69
+     ],
+     [
+      "2026-11-04",
+      200.13
+     ],
+     [
+      "2026-11-05",
+      181.6
+     ],
+     [
+      "2026-11-06",
+      186.64
+     ],
+     [
+      "2026-11-09",
+      178.67
+     ],
+     [
+      "2026-11-10",
+      168.89
+     ],
+     [
+      "2026-11-11",
+      173.73
+     ],
+     [
+      "2026-11-12",
+      166.19
+     ],
+     [
+      "2026-11-13",
+      162.85
+     ],
+     [
+      "2026-11-16",
+      156.14
+     ],
+     [
+      "2026-11-17",
+      155.46
+     ],
+     [
+      "2026-11-18",
+      150.96
+     ],
+     [
+      "2026-11-19",
+      145.98
+     ],
+     [
+      "2026-11-20",
+      125.53
+     ],
+     [
+      "2026-11-23",
+      165.05
+     ],
+     [
+      "2026-11-24",
+      155.38
+     ],
+     [
+      "2026-11-25",
+      149.3
+     ],
+     [
+      "2026-11-27",
+      150.49
+     ],
+     [
+      "2026-11-30",
+      152.55
+     ],
+     [
+      "2026-12-01",
+      156.67
+     ],
+     [
+      "2026-12-02",
+      151.72
+     ],
+     [
+      "2026-12-03",
+      150.57
+     ],
+     [
+      "2026-12-04",
+      138.81
+     ],
+     [
+      "2026-12-07",
+      130.87
+     ],
+     [
+      "2026-12-08",
+      129.86
+     ],
+     [
+      "2026-12-09",
+      132.82
+     ],
+     [
+      "2026-12-10",
+      125.57
+     ],
+     [
+      "2026-12-11",
+      127.53
+     ],
+     [
+      "2026-12-14",
+      123.62
+     ],
+     [
+      "2026-12-15",
+      119.22
+     ],
+     [
+      "2026-12-16",
+      123.28
+     ],
+     [
+      "2026-12-17",
+      137.77
+     ],
+     [
+      "2026-12-18",
+      141.22
+     ],
+     [
+      "2026-12-21",
+      141.44
+     ]
+    ]
+   },
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

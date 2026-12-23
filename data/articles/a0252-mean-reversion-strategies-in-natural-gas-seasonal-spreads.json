@@ -1,0 +1,1612 @@
+{
+ "slug": "a0252-mean-reversion-strategies-in-natural-gas-seasonal-spreads",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:35:14+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "NATGAS",
+  "OIL"
+ ],
+ "snapshot": [
+  {
+   "id": "NATGAS",
+   "name": "Natural gas",
+   "group": "commodity",
+   "unit": "USD/MMBtu",
+   "date": "2026-12-22",
+   "close": 3.579,
+   "chg_1d": 2.29,
+   "chg_1w": -7.09,
+   "chg_1m": 4.93,
+   "chg_1y": -10.17,
+   "source": "Natural gas · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NG%3DF/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI oil",
+   "group": "energy",
+   "unit": "USD/bbl",
+   "date": "2026-12-15",
+   "close": 77.73,
+   "chg_1m": -15.47,
+   "source": "FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     5,
+     4,
+     3
+    ],
+    [
+     4,
+     3,
+     1
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11,
+     12
+    ]
+   ],
+   [
+    [],
+    [
+     9
+    ],
+    [
+     13,
+     10
+    ],
+    [
+     7
+    ],
+    []
+   ],
+   [
+    [
+     6
+    ],
+    [
+     4,
+     3,
+     5
+    ],
+    [
+     6
+    ],
+    [
+     7,
+     6
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     10
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [
+    9
+   ],
+   [
+    8
+   ],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "3.571 - 3.114",
+      "result": "0.457",
+      "given": {}
+     },
+     {
+      "expr": "3.114 - 2.319",
+      "result": "0.795",
+      "given": {}
+     },
+     {
+      "expr": "2.319 - 2.296",
+      "result": "0.023",
+      "given": {}
+     },
+     {
+      "expr": "4.504 - 3.571",
+      "result": "0.933",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "219 ÷ 3537 × 100",
+      "result": "6.19",
+      "given": {}
+     },
+     {
+      "expr": "55 - 43",
+      "result": "12",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(0.023 - 0.15) ÷ 0.10",
+      "result": "-1.27",
+      "given": {
+       "hypothetical conditional mean (USD)": 0.15,
+       "hypothetical standard deviation (USD)": 0.1
+      }
+     }
+    ],
+    [
+     {
+      "expr": "0.457 × 10000",
+      "result": "4570",
+      "given": {}
+     },
+     {
+      "expr": "0.001 × 10000",
+      "result": "10",
+      "given": {
+       "CME minimum tick (USD/MMBtu)": 0.001
+      }
+     },
+     {
+      "expr": "100000 × 1 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical account (USD)": 100000,
+       "hypothetical risk per trade (%)": 1
+      }
+     },
+     {
+      "expr": "0.05 × 10000",
+      "result": "500",
+      "given": {
+       "hypothetical spread stop (USD)": 0.05
+      }
+     },
+     {
+      "expr": "1000 ÷ 500",
+      "result": "2",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "استراتژی‌های بازگشت به میانگین در اسپردهای فصلی گاز طبیعی",
+   "dek": "بیاموزید که اسپردهای تقویمی فصلی گاز طبیعی چرا و تا کجا به میانگین بازمی‌گردند، چگونه «میانگین» را با سطح ذخایر تعدیل کنید و با منحنی قراردادهای آتی هنری هاب در دسامبر 2026 اسپرد، نمرهٔ انحراف و ریسک دلاری هر قرارداد را گام‌به‌گام محاسبه کنید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: ذخایر بالاتر از دامنهٔ پنج‌ساله و منحنی پرشیب زمستانی",
+     "t": [
+      "گزارش ذخایر هفتهٔ منتهی به 11 دسامبر 2026 برداشت 55 میلیارد فوت مکعب (Bcf) را نشان داد، بیشتر از برداشت 43 میلیاردی مورد انتظار بازار. با این حال کل گاز در ذخایر به 3,756 میلیارد فوت مکعب رسید که 219 میلیارد بالاتر از میانگین پنج‌سالهٔ 3,537 و بالاتر از دامنهٔ تاریخی پنج‌ساله است.",
+      "قرارداد ژانویهٔ 2027 در 17 دسامبر با افت 7.44 درصدی از 3.897 به 3.607 دلار بر میلیون بی‌تی‌یو (MMBtu) رسید. انجمن گاز آمریکا گزارش داد که در 10 دسامبر نوار قراردادهای آتی (Strip) 0.90 دلار پایین‌تر از ماه نزدیک تسویه شد که بزرگ‌ترین تخفیف از 28 ژانویهٔ 2026 بود. قرارداد پیوستهٔ گاز در 22 دسامبر در 3.579 دلار بسته شد با تغییر هفتگی -7.09 درصد.",
+      "در همین ماه تغییر قیمت نفت WTI -15.47 درصد بود، اما ساختار گاز بیش از هر چیز از آب‌وهوا و ذخایر فرمان می‌گیرد. منحنی قراردادها در 20 دسامبر چنین بود: فوریه 3.114، مارس 2.319، آوریل 2.296 و ژانویهٔ 2028 برابر 4.504 دلار. این منحنی موضوع اصلی این مقاله است."
+     ]
+    },
+    {
+     "h": "مفهوم: اسپرد تقویمی، نظریهٔ ذخیره‌سازی و میانگینِ مشروط",
+     "t": [
+      "اسپرد تقویمی (Calendar Spread) تفاوت قیمت دو قرارداد آتی با ماه تحویل متفاوت است؛ مثلاً ژانویه منهای فوریه یا مارس منهای آوریل. در گاز طبیعی این تفاوت ماهیت فصلی دارد، چون تقاضای گرمایشی در زمستان‌های سرد قیمت را بالا می‌برد و ذخیره‌سازی پلی میان فصل تزریق و فصل برداشت است.",
+      "نظریهٔ ذخیره‌سازی (Theory of Storage) تفاوت قیمت آتی و نقد را با نرخ بهره، هزینهٔ انبارداری و بازده رفاهی (Convenience Yield) توضیح می‌دهد. پیامد عملی آن این است که «میانگین» یک اسپرد فصلی عدد ثابتی نیست: وقتی ذخایر فراوان است، بازده رفاهی پایین و اسپردهای زمستان به بهار باریک‌تر است؛ وقتی ذخایر کم است، همان اسپرد پهن می‌شود. پس بازگشت به میانگین باید نسبت به میانگینِ مشروط به ذخایر سنجیده شود.",
+      "اسپرد مارس-آوریل در ادبیات بازار «بیوه‌ساز» (Widow Maker) نامیده می‌شود، زیرا آخرین ماه فصل برداشت را با نخستین ماه فصل تزریق مقایسه می‌کند و یک موج سرمای دیرهنگام می‌تواند آن را در چند روز چند برابر کند."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: فصلی‌بودن بازده رفاهی، ذخایر و ایستایی اسپردها",
+     "t": [
+      "فاما و فرنچ در بررسی 21 کالا شواهدی یافتند که پایه (Basis) هم به نرخ بهره و هم به فصلی‌بودن بازده رفاهی واکنش نشان می‌دهد؛ یعنی الگوی فصلی بخشی ساختاری از منحنی است نه ناکارایی.",
+      "گورتون، هایاشی و رووِنهورست با داده‌های 31 کالا در 1971 تا 2010 نشان دادند بازده رفاهی تابعی نزولی و غیرخطی از ذخایر است و پایهٔ آتی و نوسان قیمت نقد، وضعیت ذخایر را بازتاب می‌دهند. این همان منطق تعدیل میانگین با ذخایر است.",
+      "مو نشان داد غافلگیری آب‌وهوایی هم بر میانگین شرطی و هم بر نوسان شرطی قیمت گاز اثر معنادار دارد و نوسان در روز انتشار گزارش ذخایر به‌طور محسوسی بالاتر است. بنابراین سرعت بازگشت اسپرد در روزهای گزارش و موج‌های دمایی ثابت نمی‌ماند.",
+      "گیرما و پالسون نشان دادند اسپردهای میان نفت خام و فراورده‌ها ایستا هستند و فرصت‌های آربیتراژ ریسکی در آن‌ها از نظر تاریخی سودآور بوده است، هرچند خودشان تأکید می‌کنند نمی‌توان مطمئن بود این فرصت‌ها هنوز وجود دارند. گیتف و همکاران نیز سود قاعدهٔ فاصلهٔ ساده را به قیمت‌گذاری نادرست موقت جانشین‌های نزدیک نسبت دادند؛ دو قرارداد متوالی گاز نمونهٔ روشن جانشین نزدیک‌اند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: بازگشت به میانگینِ تعدیل‌شده با ذخایر",
+     "t": [
+      "گام اول، ساخت سری اسپرد: برای هر جفت ماه (ژانویه-فوریه، مارس-آوریل، زمستان امسال-زمستان بعد) اسپرد روزانه در سال‌های گذشته در همان تاریخ تقویمی ساخته می‌شود تا اثر فصل حذف شود.",
+      "گام دوم، شرطی‌کردن میانگین: سال‌های تاریخی بر اساس انحراف ذخایر از میانگین پنج‌ساله گروه‌بندی می‌شوند و فقط سال‌های با وضعیت ذخیرهٔ مشابه مبنای میانگین و انحراف معیار قرار می‌گیرند.",
+      "گام سوم، مدل بازگشت: انحراف اسپرد از میانگین شرطی با فرایند اورنشتاین-اولنبک یا AR(1) مدل می‌شود؛ رانش وقتی اسپرد بالاتر از میانگین است منفی است. سرعت بازگشت در روزهای گزارش ذخایر جداگانه برآورد می‌شود.",
+      "گام چهارم، اندازه‌گذاری بر اساس ارزش دلاری: هر قرارداد هنری هاب 10,000 میلیون بی‌تی‌یو است، پس هر سنت تغییر اسپرد ارزش دلاری مشخصی دارد و حد زیان باید به دلار تعریف شود نه به سنت.",
+      "«استراتژی‌ای که فقط در یک نوع بازار جواب می‌دهد، استراتژی نیست؛ فصلی است که تمام می‌شود.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: اسپردهای منحنی هنری هاب در 20 دسامبر",
+     "t": [
+      "محاسبهٔ اسپردها: ژانویه-فوریه 0.457 دلار، فوریه-مارس 0.795 دلار، مارس-آوریل تنها 0.023 دلار و ژانویهٔ 2028 منهای ژانویهٔ 2027 برابر 0.933 دلار است. اسپرد باریک مارس-آوریل در کنار کونتانگوی (Contango) زمستان به زمستان، همان تصویری است که نظریهٔ ذخیره‌سازی در شرایط ذخایر فراوان پیش‌بینی می‌کند.",
+      "محاسبهٔ وضعیت ذخایر: مازاد 219 میلیارد فوت مکعبی بر میانگین 3,537 معادل 6.19 درصد است که با رقم 6.2 درصد انجمن گاز آمریکا سازگار است. برداشت 55 میلیاردی در برابر انتظار 43 میلیارد، 12 میلیارد غافلگیری صعودی بود، اما قرارداد ماه نزدیک باز هم 7.44 درصد افت کرد؛ یعنی پیش‌بینی دما بر داده‌های گذشته غلبه داشت.",
+      "نمرهٔ انحراف: اگر میانگین شرطیِ فرضی اسپرد مارس-آوریل در سال‌های با ذخایر مشابه 0.15 دلار و انحراف معیار فرضی آن 0.10 دلار باشد، نمرهٔ انحراف -1.27 است؛ یعنی انحراف وجود دارد اما به آستانهٔ فرضی 2 نرسیده است.",
+      "ارزش دلاری و اندازه: ارزش اسپرد ژانویه-فوریه در هر قرارداد 4,570 دلار و هر تیک 0.001 دلاری معادل 10 دلار است. برای حساب فرضی 100,000 دلاری با ریسک فرضی 1 درصد (1,000 دلار) و حد زیان فرضی 0.05 دلار روی اسپرد (500 دلار در هر جفت قرارداد)، حداکثر 2 جفت قرارداد مجاز است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "ایستایی تاریخی تضمینی برای آینده نیست؛ حتی پژوهش‌هایی که سود آربیتراژ اسپرد را یافته‌اند، دربارهٔ تداوم آن تردید دارند. موج سرمای دیرهنگام می‌تواند اسپرد مارس-آوریل را در چند روز از چند سنت به چند ده سنت برساند و ریسک دُم آن نامتقارن است.",
+      "نوسان در روز گزارش ذخایر و پس از غافلگیری‌های دمایی جهش می‌کند؛ حد زیان‌هایی که بر پایهٔ نوسان روزهای عادی تنظیم شده‌اند، در این روزها کافی نیستند. انقضای قراردادها و غلتاندن موقعیت هم هزینه و ریسک اجرایی دارد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "اسپرد را با همان تاریخ تقویمی در سال‌های گذشته مقایسه کنید.",
+    "میانگین و انحراف معیار را فقط از سال‌های با وضعیت ذخایر مشابه بگیرید.",
+    "تقویم گزارش هفتگی ذخایر و پیش‌بینی دما را پیش از ورود بررسی کنید.",
+    "حد زیان را به دلار در هر جفت قرارداد تعریف کنید.",
+    "تاریخ انقضای هر دو پایه و هزینهٔ غلتاندن را در نظر بگیرید."
+   ],
+   "mistakes": [
+    "استفاده از میانگین خام چندساله بدون تعدیل با سطح ذخایر.",
+    "فرض متقارن‌بودن ریسک اسپرد مارس-آوریل.",
+    "تعمیم نوسان روزهای عادی به روزهای گزارش ذخایر.",
+    "تفسیر یک غافلگیری برداشت به‌عنوان سیگنال قطعی بدون توجه به پیش‌بینی دما."
+   ],
+   "terms": [
+    [
+     "Calendar Spread",
+     "تفاوت قیمت دو قرارداد آتی یک کالا با ماه‌های تحویل متفاوت."
+    ],
+    [
+     "Convenience Yield",
+     "منفعت ضمنی نگه‌داشتن کالای فیزیکی که با افزایش ذخایر به‌صورت غیرخطی کاهش می‌یابد."
+    ],
+    [
+     "Theory of Storage",
+     "نظریه‌ای که پایه را با نرخ بهره، هزینهٔ انبارداری و بازده رفاهی توضیح می‌دهد."
+    ],
+    [
+     "Contango",
+     "وضعیتی که قیمت قرارداد دورتر از قرارداد نزدیک‌تر بالاتر است."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Natural gas — Natural gas · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NG%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Natural gas (USD/MMBtu), source Natural gas · Yahoo Finance: daily close 3.579 on 2026-12-22; change over 1 day: 2.29%; change over 1 week: -7.09%; change over 1 month: 4.93%; change over 1 year: -10.17%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "WTI oil — FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-15",
+   "excerpt": "WTI oil (USD/bbl), source FRED DCOILWTICO: daily close 77.73 on 2026-12-15; change over 1 month: -15.47%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Natural Gas Market Indicators – December 17, 2026",
+   "url": "https://aga.org/research-policy/resource-library/natural-gas-market-indicators-december-17-2026/",
+   "publisher": "American Gas Association",
+   "date": "2026-12-17",
+   "excerpt": "reaching an 11-month high of $3.97/MMBtu on December 10 before easing to $3.90/MMBtu on December 16. On December 10, the strip settled $0.90/MMBtu below the prompt month, its largest discount since January 28, 2026. ... Henry Hub spot prices will average $3.03/MMBtu for the 2026-2027 winter ... Net withdrawals from lower 48 underground storage totaled 55 Bcf for the week ending December 11 ... leaving inventories 6.2% above average and 4.2% above year-ago levels.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Natural Gas Storage Hits a 10-Year Mid-December High as January Futures Drop 7.44%",
+   "url": "https://energynewsbeat.co/enb-publisher-picks/natural-gas-storage-hits-a-10-year-mid-december-high-as-january-futures-drop-7-44/",
+   "publisher": "Energy News Beat",
+   "date": "2026-12-18",
+   "excerpt": "Stocks fell by 55 Bcf during the week ... 153 Bcf higher than last year at this time and 219 Bcf above the five-year average of 3,537 Bcf. At 3,756 Bcf, total working gas is above the five-year historical range. ... January 2027 futures settled Thursday, December 17, at $3.607/MMBtu ... lost 29.00 cents per million British thermal units, or 7.44% ... from the $3.897 settle on December 16 ... the lowest settlement since December 8, 2026",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "US Natural Gas Stocks Fall (news stream)",
+   "url": "https://tradingeconomics.com/united-states/natural-gas-stocks-change/news/511166",
+   "publisher": "Trading Economics",
+   "date": "2026-12-17",
+   "excerpt": "fell by 55 billion cubic feet (bcf) to 3,756 bcf ... exceeding market expectations of a 43 bcf drawdown",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "web",
+   "title": "Natural Gas Futures (NYMEX:NG1!) — contracts list",
+   "url": "https://in.tradingview.com/symbols/NYMEX-NG1!/contracts",
+   "publisher": "TradingView",
+   "date": "2026-12-20",
+   "excerpt": "NGF2027 2026-12-29 3.571 | NGG2027 2027-01-27 3.114 | NGH2027 2027-02-24 2.319 | NGJ2027 2027-03-29 2.296 ... NGZ2027 2027-11-26 3.936 | NGF2028 2027-12-29 4.504",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Natural Gas futures product overview",
+   "url": "https://www.cmegroup.com/education/courses/introduction-to-natural-gas/nat-gas-product-overview.html",
+   "publisher": "CME Group",
+   "date": "2026-12-23",
+   "excerpt": "Each Henry Hub futures contract represents 10,000 million British thermal units of deliverable natural gas. ... minimum tick price of $.001 per MMBtu ... Heating demand drives natural gas price higher during unusually cold winters.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Commodity Futures Prices: Some Evidence on Forecast Power, Premiums, and the Theory of Storage",
+   "url": "https://doi.org/10.1086/296385",
+   "publisher": "University of Chicago Press",
+   "date": "1987-01-01",
+   "excerpt": "The theory of storage explains the difference between contemporaneous futures and spot prices (the basis) [in terms of] interest rates, warehousing costs, and convenience yields ... We find evidence of forecast power for 10 of 21 commodities and time-varying expected premiums for five commodities.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Fundamentals of Commodity Futures Returns",
+   "url": "https://econpapers.repec.org/RePEc:oup:revfin:v:17:y:2013:i:1:p:35-105",
+   "publisher": "Oxford University Press",
+   "date": "2013-01-01",
+   "excerpt": "Commodity futures risk premiums vary across commodities and over time depending on the level of physical inventories. The convenience yield is a decreasing, nonlinear function of inventories. Price measures, such as the futures basis, prior futures returns, prior spot returns, and spot price volatilities reflect the state of inventories and are informative about commodity futures risk premiums. We verify these theoretical predictions using a comprehensive data set on 31 commodity futures and physical inventories between 1971 and 2010. We find no evidence that the positions of participants in futures markets predict risk premiums on commodity futures.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Weather, Storage, and Natural Gas Price Dynamics: Fundamentals and Volatility",
+   "url": "https://iaee.org/en/students/best_papers/Xiaoyi_Mu2.pdf",
+   "publisher": "Elsevier (published version); IAEE (paper text)",
+   "date": "2007",
+   "excerpt": "the weather surprise variable has a significant effect on the conditional volatility of natural gas prices ... volatility is considerably higher on Monday and the day when natural gas storage report is released ... a significant impact of the weather surprise on both the conditional mean and conditional volatility",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Risk arbitrage opportunities in petroleum futures spreads",
+   "url": "https://ideas.repec.org/a/wly/jfutmk/v19y1999i8p931-955.html",
+   "publisher": "John Wiley & Sons",
+   "date": "1999-12-01",
+   "excerpt": "[Abstract, as summarized on the page: crude oil, unleaded gasoline and heating oil futures prices are cointegrated and the spreads between crude oil and its end products are stationary; risk arbitrage opportunities in three commonly traded petroleum futures spreads were profitable historically and statistically significant; moving averages are valid test variables for measuring spreads.] \"one cannot be certain that these opportunities still exist.\"",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Pairs Trading: Performance of a Relative-Value Arbitrage Rule",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:19:y:2006:i:3:p:797-827",
+   "publisher": "Oxford University Press",
+   "date": "2006-10-01",
+   "excerpt": "We test a Wall Street investment strategy, \"pairs trading,\" with daily data over 1962--2002. Stocks are matched into pairs with minimum distance between normalized historical prices. A simple trading rule yields average annualized excess returns of up to 11% for self-financing portfolios of pairs. The profits typically exceed conservative transaction-cost estimates. ... Robustness of the excess returns indicates that pairs trading profits from temporary mispricing of close substitutes.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "ref",
+   "title": "Ornstein–Uhlenbeck process",
+   "url": "https://en.wikipedia.org/wiki/Ornstein%E2%80%93Uhlenbeck_process",
+   "publisher": "Wikipedia",
+   "date": "2026-12-14",
+   "excerpt": "Over time, the process tends to drift towards its mean function: such a process is called mean-reverting. ... if the current value of the process is greater than the (long-term) mean, the drift will be negative. ... the continuous-time analogue of the discrete-time AR(1) process.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  }
+ ],
+ "words": 1134,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 252,
+ "queue_by": "omid",
+ "publish_at": "2027-04-19T20:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "NATGAS",
+    "name": "Natural gas",
+    "unit": "USD/MMBtu",
+    "source": "Natural gas · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/NG%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      3.343
+     ],
+     [
+      "2026-06-25",
+      3.231
+     ],
+     [
+      "2026-06-28",
+      3.181
+     ],
+     [
+      "2026-06-29",
+      3.275
+     ],
+     [
+      "2026-06-30",
+      3.22
+     ],
+     [
+      "2026-07-01",
+      3.196
+     ],
+     [
+      "2026-07-05",
+      3.245
+     ],
+     [
+      "2026-07-06",
+      3.265
+     ],
+     [
+      "2026-07-07",
+      3.212
+     ],
+     [
+      "2026-07-08",
+      3.012
+     ],
+     [
+      "2026-07-09",
+      2.94
+     ],
+     [
+      "2026-07-12",
+      2.897
+     ],
+     [
+      "2026-07-13",
+      2.904
+     ],
+     [
+      "2026-07-14",
+      2.924
+     ],
+     [
+      "2026-07-15",
+      2.858
+     ],
+     [
+      "2026-07-16",
+      2.911
+     ],
+     [
+      "2026-07-19",
+      2.86
+     ],
+     [
+      "2026-07-20",
+      2.865
+     ],
+     [
+      "2026-07-21",
+      2.925
+     ],
+     [
+      "2026-07-22",
+      2.916
+     ],
+     [
+      "2026-07-23",
+      2.871
+     ],
+     [
+      "2026-07-26",
+      2.767
+     ],
+     [
+      "2026-07-27",
+      2.662
+     ],
+     [
+      "2026-07-28",
+      2.725
+     ],
+     [
+      "2026-07-29",
+      2.758
+     ],
+     [
+      "2026-07-30",
+      2.747
+     ],
+     [
+      "2026-08-02",
+      2.781
+     ],
+     [
+      "2026-08-03",
+      2.682
+     ],
+     [
+      "2026-08-04",
+      2.688
+     ],
+     [
+      "2026-08-05",
+      2.64
+     ],
+     [
+      "2026-08-06",
+      2.662
+     ],
+     [
+      "2026-08-09",
+      2.794
+     ],
+     [
+      "2026-08-10",
+      2.767
+     ],
+     [
+      "2026-08-11",
+      2.804
+     ],
+     [
+      "2026-08-12",
+      2.727
+     ],
+     [
+      "2026-08-13",
+      2.733
+     ],
+     [
+      "2026-08-16",
+      2.69
+     ],
+     [
+      "2026-08-17",
+      2.776
+     ],
+     [
+      "2026-08-18",
+      2.814
+     ],
+     [
+      "2026-08-19",
+      2.733
+     ],
+     [
+      "2026-08-20",
+      2.773
+     ],
+     [
+      "2026-08-23",
+      2.782
+     ],
+     [
+      "2026-08-24",
+      2.77
+     ],
+     [
+      "2026-08-25",
+      2.842
+     ],
+     [
+      "2026-08-26",
+      2.907
+     ],
+     [
+      "2026-08-27",
+      2.888
+     ],
+     [
+      "2026-08-30",
+      2.935
+     ],
+     [
+      "2026-08-31",
+      2.904
+     ],
+     [
+      "2026-09-01",
+      2.956
+     ],
+     [
+      "2026-09-02",
+      2.913
+     ],
+     [
+      "2026-09-03",
+      2.975
+     ],
+     [
+      "2026-09-07",
+      2.916
+     ],
+     [
+      "2026-09-08",
+      2.822
+     ],
+     [
+      "2026-09-09",
+      2.834
+     ],
+     [
+      "2026-09-10",
+      2.831
+     ],
+     [
+      "2026-09-13",
+      2.896
+     ],
+     [
+      "2026-09-14",
+      2.919
+     ],
+     [
+      "2026-09-15",
+      2.891
+     ],
+     [
+      "2026-09-16",
+      2.901
+     ],
+     [
+      "2026-09-17",
+      2.912
+     ],
+     [
+      "2026-09-20",
+      2.836
+     ],
+     [
+      "2026-09-21",
+      2.965
+     ],
+     [
+      "2026-09-22",
+      3.023
+     ],
+     [
+      "2026-09-23",
+      3.297
+     ],
+     [
+      "2026-09-24",
+      3.196
+     ],
+     [
+      "2026-09-27",
+      3.0
+     ],
+     [
+      "2026-09-28",
+      3.011
+     ],
+     [
+      "2026-09-29",
+      3.026
+     ],
+     [
+      "2026-09-30",
+      2.967
+     ],
+     [
+      "2026-10-01",
+      3.035
+     ],
+     [
+      "2026-10-04",
+      3.066
+     ],
+     [
+      "2026-10-05",
+      3.114
+     ],
+     [
+      "2026-10-06",
+      3.203
+     ],
+     [
+      "2026-10-07",
+      3.168
+     ],
+     [
+      "2026-10-08",
+      3.22
+     ],
+     [
+      "2026-10-11",
+      3.167
+     ],
+     [
+      "2026-10-12",
+      3.283
+     ],
+     [
+      "2026-10-13",
+      3.198
+     ],
+     [
+      "2026-10-14",
+      3.236
+     ],
+     [
+      "2026-10-15",
+      3.116
+     ],
+     [
+      "2026-10-18",
+      3.058
+     ],
+     [
+      "2026-10-19",
+      2.963
+     ],
+     [
+      "2026-10-20",
+      2.79
+     ],
+     [
+      "2026-10-21",
+      2.796
+     ],
+     [
+      "2026-10-22",
+      2.64
+     ],
+     [
+      "2026-10-25",
+      2.602
+     ],
+     [
+      "2026-10-26",
+      2.697
+     ],
+     [
+      "2026-10-27",
+      2.817
+     ],
+     [
+      "2026-10-28",
+      2.952
+     ],
+     [
+      "2026-10-29",
+      2.898
+     ],
+     [
+      "2026-11-02",
+      2.856
+     ],
+     [
+      "2026-11-03",
+      2.895
+     ],
+     [
+      "2026-11-04",
+      2.959
+     ],
+     [
+      "2026-11-05",
+      2.947
+     ],
+     [
+      "2026-11-06",
+      2.998
+     ],
+     [
+      "2026-11-09",
+      3.218
+     ],
+     [
+      "2026-11-10",
+      3.296
+     ],
+     [
+      "2026-11-11",
+      3.215
+     ],
+     [
+      "2026-11-12",
+      3.34
+     ],
+     [
+      "2026-11-13",
+      3.23
+     ],
+     [
+      "2026-11-16",
+      3.122
+     ],
+     [
+      "2026-11-17",
+      3.208
+     ],
+     [
+      "2026-11-18",
+      3.372
+     ],
+     [
+      "2026-11-19",
+      3.268
+     ],
+     [
+      "2026-11-20",
+      3.411
+     ],
+     [
+      "2026-11-23",
+      3.184
+     ],
+     [
+      "2026-11-24",
+      3.323
+     ],
+     [
+      "2026-11-25",
+      3.269
+     ],
+     [
+      "2026-11-27",
+      3.491
+     ],
+     [
+      "2026-11-30",
+      3.383
+     ],
+     [
+      "2026-12-01",
+      3.485
+     ],
+     [
+      "2026-12-02",
+      3.552
+     ],
+     [
+      "2026-12-03",
+      3.659
+     ],
+     [
+      "2026-12-04",
+      3.584
+     ],
+     [
+      "2026-12-07",
+      3.477
+     ],
+     [
+      "2026-12-08",
+      3.607
+     ],
+     [
+      "2026-12-09",
+      3.648
+     ],
+     [
+      "2026-12-10",
+      3.974
+     ],
+     [
+      "2026-12-11",
+      3.971
+     ],
+     [
+      "2026-12-14",
+      3.939
+     ],
+     [
+      "2026-12-15",
+      3.852
+     ],
+     [
+      "2026-12-16",
+      3.897
+     ],
+     [
+      "2026-12-17",
+      3.607
+     ],
+     [
+      "2026-12-18",
+      3.571
+     ],
+     [
+      "2026-12-21",
+      3.499
+     ],
+     [
+      "2026-12-22",
+      3.579
+     ]
+    ]
+   },
+   {
+    "id": "OIL",
+    "name": "WTI oil",
+    "unit": "USD/bbl",
+    "source": "FRED DCOILWTICO",
+    "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+    "pts": [
+     [
+      "2026-06-24",
+      71.92
+     ],
+     [
+      "2026-06-25",
+      69.23
+     ],
+     [
+      "2026-06-28",
+      70.75
+     ],
+     [
+      "2026-06-29",
+      69.5
+     ],
+     [
+      "2026-06-30",
+      68.58
+     ],
+     [
+      "2026-07-01",
+      68.69
+     ],
+     [
+      "2026-07-05",
+      68.55
+     ],
+     [
+      "2026-07-06",
+      70.44
+     ],
+     [
+      "2026-07-07",
+      73.52
+     ],
+     [
+      "2026-07-08",
+      72.08
+     ],
+     [
+      "2026-07-09",
+      71.41
+     ],
+     [
+      "2026-07-12",
+      78.14
+     ],
+     [
+      "2026-07-13",
+      79.34
+     ],
+     [
+      "2026-07-14",
+      79.6
+     ],
+     [
+      "2026-07-15",
+      78.95
+     ],
+     [
+      "2026-07-16",
+      82.49
+     ],
+     [
+      "2026-07-19",
+      83.23
+     ],
+     [
+      "2026-07-20",
+      84.91
+     ],
+     [
+      "2026-07-21",
+      86.83
+     ],
+     [
+      "2026-07-22",
+      92.19
+     ],
+     [
+      "2026-07-23",
+      89.31
+     ],
+     [
+      "2026-07-26",
+      82.61
+     ],
+     [
+      "2026-07-27",
+      79.26
+     ],
+     [
+      "2026-07-28",
+      84.46
+     ],
+     [
+      "2026-07-29",
+      83.59
+     ],
+     [
+      "2026-07-30",
+      84.67
+     ],
+     [
+      "2026-08-02",
+      80.34
+     ],
+     [
+      "2026-08-03",
+      75.77
+     ],
+     [
+      "2026-08-04",
+      75.22
+     ],
+     [
+      "2026-08-05",
+      77.29
+     ],
+     [
+      "2026-08-06",
+      78.18
+     ],
+     [
+      "2026-08-09",
+      82.13
+     ],
+     [
+      "2026-08-10",
+      83.2
+     ],
+     [
+      "2026-08-11",
+      83.27
+     ],
+     [
+      "2026-08-12",
+      81.25
+     ],
+     [
+      "2026-08-13",
+      82.4
+     ],
+     [
+      "2026-08-16",
+      84.5
+     ],
+     [
+      "2026-08-17",
+      84.94
+     ],
+     [
+      "2026-08-18",
+      85.83
+     ],
+     [
+      "2026-08-19",
+      87.83
+     ],
+     [
+      "2026-08-20",
+      87.06
+     ],
+     [
+      "2026-08-23",
+      85.01
+     ],
+     [
+      "2026-08-24",
+      82.36
+     ],
+     [
+      "2026-08-25",
+      82.23
+     ],
+     [
+      "2026-08-26",
+      83.53
+     ],
+     [
+      "2026-08-27",
+      83.4
+     ],
+     [
+      "2026-08-30",
+      85.76
+     ],
+     [
+      "2026-08-31",
+      90.22
+     ],
+     [
+      "2026-09-01",
+      91.01
+     ],
+     [
+      "2026-09-02",
+      91.3
+     ],
+     [
+      "2026-09-03",
+      91.48
+     ],
+     [
+      "2026-09-07",
+      93.03
+     ],
+     [
+      "2026-09-08",
+      96.05
+     ],
+     [
+      "2026-09-09",
+      102.48
+     ],
+     [
+      "2026-09-10",
+      100.05
+     ],
+     [
+      "2026-09-13",
+      101.39
+     ],
+     [
+      "2026-09-14",
+      105.83
+     ],
+     [
+      "2026-09-15",
+      102.43
+     ],
+     [
+      "2026-09-16",
+      101.91
+     ],
+     [
+      "2026-09-17",
+      100.3
+     ],
+     [
+      "2026-09-20",
+      95.78
+     ],
+     [
+      "2026-09-21",
+      94.59
+     ],
+     [
+      "2026-09-22",
+      92.16
+     ],
+     [
+      "2026-09-23",
+      94.61
+     ],
+     [
+      "2026-09-24",
+      92.41
+     ],
+     [
+      "2026-09-27",
+      92.6
+     ],
+     [
+      "2026-09-28",
+      89.38
+     ],
+     [
+      "2026-09-29",
+      90.42
+     ],
+     [
+      "2026-09-30",
+      92.87
+     ],
+     [
+      "2026-10-01",
+      91.11
+     ],
+     [
+      "2026-10-04",
+      89.43
+     ],
+     [
+      "2026-10-05",
+      89.44
+     ],
+     [
+      "2026-10-06",
+      88.28
+     ],
+     [
+      "2026-10-07",
+      91.49
+     ],
+     [
+      "2026-10-08",
+      91.85
+     ],
+     [
+      "2026-10-11",
+      93.74
+     ],
+     [
+      "2026-10-12",
+      94.14
+     ],
+     [
+      "2026-10-13",
+      95.09
+     ],
+     [
+      "2026-10-14",
+      97.97
+     ],
+     [
+      "2026-10-15",
+      101.41
+     ],
+     [
+      "2026-10-18",
+      103.66
+     ],
+     [
+      "2026-10-19",
+      101.79
+     ],
+     [
+      "2026-10-20",
+      97.15
+     ],
+     [
+      "2026-10-21",
+      99.47
+     ],
+     [
+      "2026-10-22",
+      103.27
+     ],
+     [
+      "2026-10-25",
+      101.76
+     ],
+     [
+      "2026-10-26",
+      99.9
+     ],
+     [
+      "2026-10-27",
+      102.78
+     ],
+     [
+      "2026-10-28",
+      102.0
+     ],
+     [
+      "2026-10-29",
+      104.12
+     ],
+     [
+      "2026-11-02",
+      96.46
+     ],
+     [
+      "2026-11-03",
+      96.09
+     ],
+     [
+      "2026-11-04",
+      88.12
+     ],
+     [
+      "2026-11-05",
+      90.52
+     ],
+     [
+      "2026-11-06",
+      90.83
+     ],
+     [
+      "2026-11-09",
+      86.85
+     ],
+     [
+      "2026-11-10",
+      86.04
+     ],
+     [
+      "2026-11-11",
+      86.53
+     ],
+     [
+      "2026-11-12",
+      88.74
+     ],
+     [
+      "2026-11-13",
+      88.56
+     ],
+     [
+      "2026-11-16",
+      85.72
+     ],
+     [
+      "2026-11-17",
+      86.01
+     ],
+     [
+      "2026-11-18",
+      83.26
+     ],
+     [
+      "2026-11-19",
+      83.21
+     ],
+     [
+      "2026-11-20",
+      83.98
+     ],
+     [
+      "2026-11-23",
+      80.17
+     ],
+     [
+      "2026-11-24",
+      82.05
+     ],
+     [
+      "2026-11-25",
+      83.68
+     ],
+     [
+      "2026-11-27",
+      83.08
+     ],
+     [
+      "2026-11-30",
+      82.4
+     ],
+     [
+      "2026-12-01",
+      86.41
+     ],
+     [
+      "2026-12-02",
+      86.99
+     ],
+     [
+      "2026-12-03",
+      84.36
+     ],
+     [
+      "2026-12-04",
+      83.15
+     ],
+     [
+      "2026-12-07",
+      81.59
+     ],
+     [
+      "2026-12-08",
+      82.29
+     ],
+     [
+      "2026-12-09",
+      82.01
+     ],
+     [
+      "2026-12-10",
+      81.91
+     ],
+     [
+      "2026-12-11",
+      77.2
+     ],
+     [
+      "2026-12-14",
+      77.52
+     ],
+     [
+      "2026-12-15",
+      76.08
+     ],
+     [
+      "2026-12-16",
+      78.34
+     ],
+     [
+      "2026-12-17",
+      81.51
+     ],
+     [
+      "2026-12-18",
+      81.25
+     ],
+     [
+      "2026-12-21",
+      81.94
+     ],
+     [
+      "2026-12-22",
+      84.34
+     ]
+    ]
+   }
+  ]
+ }
+}

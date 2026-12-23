@@ -1,0 +1,2175 @@
+{
+ "slug": "a0257-trading-strategies-based-on-inventory-and-demand-signals",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:35:15+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "OIL",
+  "BRENT",
+  "COPPER"
+ ],
+ "snapshot": [
+  {
+   "id": "OIL",
+   "name": "WTI oil",
+   "group": "energy",
+   "unit": "USD/bbl",
+   "date": "2026-12-15",
+   "close": 77.73,
+   "chg_1m": -15.47,
+   "source": "FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  },
+  {
+   "id": "BRENT",
+   "name": "Brent crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-22",
+   "close": 93.9,
+   "chg_1d": 3.63,
+   "chg_1w": 12.9,
+   "chg_1m": 1.44,
+   "chg_1y": 55.28,
+   "source": "Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/"
+  },
+  {
+   "id": "COPPER",
+   "name": "Copper",
+   "group": "commodity",
+   "unit": "USD/lb",
+   "date": "2026-12-22",
+   "close": 5.3885,
+   "chg_1d": -0.51,
+   "chg_1w": 2.77,
+   "chg_1m": -1.62,
+   "chg_1y": -0.94,
+   "source": "Copper · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/HG%3DF/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     2,
+     1,
+     7,
+     8,
+     3,
+     9
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     10
+    ],
+    []
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11,
+     15
+    ],
+    [
+     12
+    ],
+    [
+     14,
+     13
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     4,
+     12,
+     7
+    ],
+    [
+     5,
+     8
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     14
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    10
+   ],
+   [
+    6
+   ],
+   [
+    4
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "860000 ÷ 1000000",
+      "result": "0.86",
+      "given": {
+       "barrels per million": 1000000
+      }
+     },
+     {
+      "expr": "-2.1 - 0.86",
+      "result": "-2.96",
+      "given": {}
+     },
+     {
+      "expr": "2.96 ÷ 422.5 × 100",
+      "result": "0.70",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "422.5 ÷ 0.99",
+      "result": "426.8",
+      "given": {
+       "one minus one percent": 0.99
+      }
+     },
+     {
+      "expr": "426.8 - 422.5",
+      "result": "4.3",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(81.25 - 79.91) ÷ 79.91 × 100",
+      "result": "1.677",
+      "given": {}
+     },
+     {
+      "expr": "(81.25 - 69.74) ÷ 69.74 × 100",
+      "result": "16.50",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2.44 ÷ (85.61 - 2.44) × 100",
+      "result": "2.93",
+      "given": {}
+     },
+     {
+      "expr": "1.98 ÷ (78.06 - 1.98) × 100",
+      "result": "2.60",
+      "given": {}
+     },
+     {
+      "expr": "0.3 × 2",
+      "result": "0.6",
+      "given": {
+       "hypothetical naive sensitivity (% per million bbl)": 0.3
+      }
+     },
+     {
+      "expr": "0.6 × 2.96",
+      "result": "1.776",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "استراتژی‌های معاملاتی مبتنی بر سیگنال‌های موجودی و تقاضا",
+   "dek": "بیاموزید که چگونه گزارش‌های هفتگی موجودی، فاصلهٔ ذخایر از میانگین پنج‌ساله و شیب منحنی قراردادهای آتی را به یک چارچوب کمی برای تشخیص کمیابی یا مازاد تبدیل کنید و چرا باید پیش از هر تفسیر، شوک تقاضا را از شوک عرضه جدا کرد.",
+   "sections": [
+    {
+     "h": "بستر موضوع: افت غیرمنتظرهٔ ذخایر نفت و منحنی در حالت بک‌وردیشن",
+     "t": [
+      "اداره اطلاعات انرژی آمریکا گزارش داد ذخایر نفت خام در هفتهٔ منتهی به 11 دسامبر 2.1 میلیون بشکه کاهش یافت و به 422.5 میلیون بشکه رسید، در حالی که تحلیلگران افزایش 860000 بشکه‌ای انتظار داشتند. همان روز برنت 2.44 دلار بالا رفت و به 85.61 دلار رسید و وست تگزاس 1.98 دلار رشد کرد و 78.06 دلار شد.",
+      "با این رقم، ذخایر نفت خام 1 درصد زیر میانگین پنج‌ساله است؛ ذخایر بنزین 3.1 افزایش یافت و حدود 2 درصد بالاتر از میانگین پنج‌ساله است و ذخایر نفت‌گاز حدود 5 درصد پایین‌تر از آن قرار دارد.",
+      "در ثبت سایت، برنت روی 93.9 دلار و با رشد هفتگی 12.9 درصد بسته شده و آخرین قیمت نقدی وست تگزاس در FRED برابر 77.73 دلار با تغییر یک‌ماههٔ −15.47 درصد است؛ حملات به نفتکش‌ها بخشی از این حرکت را توضیح می‌دهد. هم‌زمان شمار دکل‌های نفتی آمریکا با چهار دکل افزایش به 476 رسیده و در مس، با قیمت 5.3885 دلار در پوند و رشد هفتگی 2.77 درصد، اختلاف قرارداد نزدیک و بعدی در چین به بیش از 6000 یوآن در تن رسیده و موجودی همچنان پایین است."
+     ]
+    },
+    {
+     "h": "مفهوم: نظریهٔ انبارداری و بازده رفاه",
+     "t": [
+      "نظریهٔ انبارداری (Theory of Storage) تفاوت قیمت آتی و نقدی، یعنی بیس، را با نرخ بهره، هزینهٔ انبارداری و بازده رفاه (Convenience Yield) توضیح می‌دهد. بازده رفاه منفعت نگه‌داشتن کالای فیزیکی در دسترس است؛ وقتی ذخایر کم است، این منفعت بالا می‌رود و قیمت نقدی از آتی بالاتر می‌نشیند (بک‌وردیشن).",
+      "گورتون، هایاشی و روونهورست نشان دادند بازده رفاه تابعی نزولی و غیرخطی از موجودی است: کاهش ذخایر وقتی سطح آن پایین است اثر بسیار بزرگ‌تری از همان کاهش در سطح بالای موجودی دارد. به همین دلیل سیگنال موجودی باید نسبی خوانده شود، نه مطلق.",
+      "«کمیابی به‌تنهایی ارزش نمی‌سازد؛ جهان پر از چیزهای کمیابی است که هیچ‌کس نمی‌خواهدشان. ارزش، کمیابی‌ای است که کسی برایش دلیل دارد.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: موجودی، صرف ریسک و ماهیت شوک",
+     "t": [
+      "گورتون و همکاران با داده‌های 31 قرارداد آتی کالایی میان 1971 تا 2010 نشان دادند صرف ریسک آتی‌ها با سطح موجودی فیزیکی تغییر می‌کند و سنجه‌های قیمتی مانند بیس و بازده‌های گذشته وضعیت موجودی را بازتاب می‌دهند؛ اما موقعیت فعالان بازار آتی صرف ریسک را پیش‌بینی نمی‌کند.",
+      "فاما و فرنچ در بررسی 21 کالا شواهد قدرت پیش‌بینی را برای 10 کالا و صرف مورد انتظار متغیر را برای 5 کالا یافتند. ارب و هاروی نیز ساختار زمانی و مومنتوم را منبع بازده بالاتر از میانگین دانستند و دربارهٔ تعمیم عملکرد گذشته هشدار دادند.",
+      "هالووا، کوروف و کوچر نشان دادند برآوردهای ساده از واکنش قیمت به غافلگیری موجودی به‌دلیل خطای اندازه‌گیری اریب دارند؛ ضرایب اصلاح‌شده برای فرآورده‌های نفتی حدود دو برابر و برای گاز طبیعی حدود چهار برابر برآورد ساده است.",
+      "کیلیان نشان داد شوک‌های قیمت نفت از سه منبع می‌آیند: عرضه، تقاضای کل کالاهای صنعتی و تقاضای خاص بازار نفت. کیلیان و مورفی جزء سفته‌بازانه را با دادهٔ موجودی شناسایی کردند و جهش 2003 تا 2008 را به افزایش غیرمنتظرهٔ مصرف جهانی در چرخهٔ تجاری نسبت دادند، نه کمبود عرضه."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: چهار لایهٔ سیگنال موجودی و تقاضا",
+     "t": [
+      "غافلگیری: تفاوت تغییر واقعی ذخایر با انتظار بازار را بسنجید، نه خود تغییر را؛ قیمت فقط به بخش غیرمنتظره واکنش نشان می‌دهد.",
+      "سطح نسبی: فاصلهٔ ذخایر از میانگین پنج‌سالهٔ فصلی را ثبت کنید؛ به‌دلیل رابطهٔ غیرخطی، یک غافلگیری در سطح پایین موجودی وزن بیشتری دارد.",
+      "تأیید از منحنی: شیب قراردادهای نزدیک و دور را بسنجید؛ بک‌وردیشن هم‌جهت با کاهش ذخایر، سیگنال کمیابی را تأیید می‌کند.",
+      "تفکیک شوک: پیش از نتیجه‌گیری بپرسید کاهش ذخایر از تقاضای قوی آمده یا از اختلال عرضه؛ پیامدهای این دو برای پایداری حرکت یکسان نیست."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: امتیازدهی به گزارش هفتگی نفت",
+     "t": [
+      "گام 1، غافلگیری: تغییر واقعی −2.1 و انتظار +0.86 میلیون بشکه بود؛ غافلگیری −2.96 میلیون بشکه است که برابر 0.70 درصد کل ذخایر 422.5 میلیونی است.",
+      "گام 2، فاصله از میانگین پنج‌ساله: اگر 422.5 میلیون بشکه 1 درصد زیر میانگین باشد، میانگین حدود 426.8 میلیون بشکه و کسری حدود 4.3 میلیون بشکه است.",
+      "گام 3، شیب منحنی: قرارداد ژانویهٔ وست تگزاس 81.25 و قرارداد مارس 79.91 دلار است؛ بک‌وردیشن دوماهه 1.677 درصد است. تا قرارداد ژانویهٔ 2028 با 69.74 دلار، اختلاف 16.50 درصد است؛ یعنی بازار کمیابی نزدیک را کوتاه‌مدت می‌بیند.",
+      "گام 4، اندازهٔ واکنش واقعی: رشد روزانهٔ برنت 2.93 درصد و وست تگزاس 2.60 درصد بود. اگر حساسیت سادهٔ فرضی 0.3 درصد به ازای هر میلیون بشکه باشد، ضریب اصلاح‌شدهٔ تقریباً دوبرابری 0.6 و واکنش برآوردی 1.776 درصد می‌شود؛ باقی‌ماندهٔ حرکت احتمالاً از خبرهای عرضه مانند حملات به نفتکش‌ها آمده است.",
+      "گام 5، جمع‌بندی سیگنال‌ها: غافلگیری منفی، ذخایر زیر میانگین و بک‌وردیشن هم‌جهت‌اند؛ اما ذخایر بنزین بالای میانگین و افزایش دکل‌ها نشان می‌دهد سمت تقاضای فرآورده و عرضهٔ آیندهٔ آمریکا هم‌صدا نیستند. پس سیگنال کمیابی کوتاه‌مدت است و پایداری آن به تفکیک شوک بستگی دارد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "گزارش‌های هفتگی پرنویزند و بازنگری می‌شوند؛ ضریب حساسیت در این مثال فرضی است و فقط روش را نشان می‌دهد.",
+      "وقتی قیمت با خبرهای ژئوپلیتیک جهش می‌کند، سهم سیگنال موجودی از حرکت کوچک می‌شود و تفسیر تک‌عاملی گمراه‌کننده است. ترکیب شوک‌ها در طول زمان عوض می‌شود و رابطه‌های تاریخی را ناپایدار می‌کند.",
+      "بک‌وردیشن تند ریسک جابه‌جایی قرارداد و نوسان قرارداد نزدیک را بالا می‌برد؛ اندازهٔ موقعیت را با نوسان قرارداد نزدیک تنظیم کنید، نه با میانگین منحنی. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "غافلگیری موجودی را نسبت به انتظار بازار محاسبه کرده‌اید؟",
+    "فاصلهٔ ذخایر از میانگین پنج‌سالهٔ فصلی را ثبت کرده‌اید؟",
+    "شیب منحنی آتی را در سررسیدهای نزدیک و دور سنجیده‌اید؟",
+    "ذخایر فرآورده‌ها را کنار نفت خام دیده‌اید؟",
+    "منشأ شوک، عرضه یا تقاضا، را پیش از تفسیر تعیین کرده‌اید؟"
+   ],
+   "mistakes": [
+    "واکنش به تغییر خام ذخایر به جای بخش غیرمنتظرهٔ آن.",
+    "خطی فرض‌کردن اثر موجودی بر قیمت در همهٔ سطوح ذخایر.",
+    "نسبت‌دادن کل حرکت روز گزارش به داده‌های موجودی و نادیده‌گرفتن اخبار عرضه.",
+    "تعمیم بازده گذشتهٔ راهبردهای ساختار زمانی بدون آزمون خارج از نمونه."
+   ],
+   "terms": [
+    [
+     "Convenience Yield",
+     "بازده رفاه؛ منفعت نگه‌داشتن کالای فیزیکی که با کاهش موجودی به‌طور غیرخطی افزایش می‌یابد."
+    ],
+    [
+     "Backwardation",
+     "بک‌وردیشن؛ وضعیتی که قیمت قرارداد نزدیک بالاتر از قراردادهای دورتر است."
+    ],
+    [
+     "Inventory Surprise",
+     "غافلگیری موجودی؛ تفاوت تغییر گزارش‌شدهٔ ذخایر با انتظار پیشین بازار."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "WTI oil — FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-15",
+   "excerpt": "WTI oil (USD/bbl), source FRED DCOILWTICO: daily close 77.73 on 2026-12-15; change over 1 month: -15.47%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Brent crude oil — Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Brent crude oil (USD/bbl), source Brent crude oil · Yahoo Finance: daily close 93.9 on 2026-12-22; change over 1 day: 3.63%; change over 1 week: 12.9%; change over 1 month: 1.44%; change over 1 year: 55.28%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Copper — Copper · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/HG%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Copper (USD/lb), source Copper · Yahoo Finance: daily close 5.3885 on 2026-12-22; change over 1 day: -0.51%; change over 1 week: 2.77%; change over 1 month: -1.62%; change over 1 year: -0.94%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "US crude stocks fall, gasoline and distillate inventories rise, EIA says",
+   "url": "https://boereport.com/2026/12/16/us-crude-stocks-fall-gasoline-and-distillate-inventories-rise-eia-says-5/amp/",
+   "publisher": "BOE Report (Reuters)",
+   "date": "2026-12-16",
+   "excerpt": "Crude inventories fell by 2.1 million barrels to 422.5 million barrels in the week ended December 11 … compared with analysts' expectations in a Reuters poll for an 860,000-barrel rise … Global Brent futures were up $2.44 a barrel to $85.61 … US West Texas Intermediate futures were at $78.06 a barrel, up $1.98",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Weekly Crude Oil Storage as of December 11, 2026",
+   "url": "https://www.oilandgas360.com/crude-inventories-12-11/",
+   "publisher": "Oil & Gas 360",
+   "date": "2026-12-16",
+   "excerpt": "At 422.5 million barrels, U.S. crude oil inventories are 1% below the five-year average ... decreased by 2.1 million barrels from the previous week. ... Total motor gasoline inventories increased by 3.1 from last week ... are about 2% above the five year average ... Distillate fuel inventories increased by 0.6 from last week ... are about 5% below the five year average",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "web",
+   "title": "Light Crude Oil Futures (NYMEX:CL1!) — contracts list",
+   "url": "https://in.tradingview.com/symbols/NYMEX-CL1!/contracts",
+   "publisher": "TradingView",
+   "date": "2026-12-20",
+   "excerpt": "CLF2027 2026-12-21 81.25 | CLG2027 2027-01-20 80.69 | CLH2027 2027-02-22 79.91 | CLJ2027 2027-03-22 78.94 ... CLZ2027 2027-11-19 70.46 | CLF2028 2027-12-20 69.74",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Brent rises 0.6% on Dec 21 as Iran steps up tanker attacks",
+   "url": "https://nationthailand.com/news/world/40074861",
+   "publisher": "Nation Thailand",
+   "date": "2026-12-21",
+   "excerpt": "US West Texas Intermediate (WTI) for January delivery gained 0.4% to US$81.58 a barrel. The more actively traded February WTI contract climbed 0.5% to US$81.09 a barrel. ... a 6.2% gain in the week to December 18, when the international benchmark closed at US$90.02 a barrel. ... Brent crude is up 49% since the start of the year ... the IEA forecast global oil production of 106.9 million barrels a day in 2027",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "US energy firms' drilling rig count rises to highest since April 2024, says Baker Hughes",
+   "url": "https://boereport.com/2026/12/18/us-energy-firms-drilling-rig-count-rises-to-highest-since-april-2024-says-baker-hughes/amp/",
+   "publisher": "BOE Report (Reuters)",
+   "date": "2026-12-18",
+   "excerpt": "The total oil and gas rig count, an early indicator of future output, rose by four to 612 in the week to December 18. ... Baker Hughes said this week's increase puts the total rig count up 70 rigs, or 13%, from this time last year. ... oil rigs rose by four to 476 this week, their highest since April 2025 ... while gas rigs held at 126 and miscellaneous rigs held at 10. ... crude output will rise from a record 13.7 million barrels per day in 2025",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "Daily: Backwardation widens further while copper inventory recovers in China",
+   "url": "https://www.mysteel.net/analysis/5152214-daily-backwardation-widens-further-while-copper-inventory-recovers-in-china",
+   "publisher": "Mysteel",
+   "date": "2026-12-08",
+   "excerpt": "Copper prices continued fluctuating on December 7, rising in China while dropping at the LME. ... The spread between cu2612 and cu2701 widened to more than Yuan 6,000/tonne ... Refined copper retail inventory in China increased as of December 7, though the overall level stayed low.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The Fundamentals of Commodity Futures Returns",
+   "url": "https://econpapers.repec.org/RePEc:oup:revfin:v:17:y:2013:i:1:p:35-105",
+   "publisher": "Oxford University Press",
+   "date": "2013-01-01",
+   "excerpt": "Commodity futures risk premiums vary across commodities and over time depending on the level of physical inventories. The convenience yield is a decreasing, nonlinear function of inventories. Price measures, such as the futures basis, prior futures returns, prior spot returns, and spot price volatilities reflect the state of inventories and are informative about commodity futures risk premiums. We verify these theoretical predictions using a comprehensive data set on 31 commodity futures and physical inventories between 1971 and 2010. We find no evidence that the positions of participants in futures markets predict risk premiums on commodity futures.",
+   "authors": "Gary B. Gorton, Fumio Hayashi, K. Geert Rouwenhorst",
+   "venue": "Review of Finance 17(1), 35-105",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Commodity Futures Prices: Some Evidence on Forecast Power, Premiums, and the Theory of Storage",
+   "url": "https://doi.org/10.1086/296385",
+   "publisher": "University of Chicago Press",
+   "date": "1987-01-01",
+   "excerpt": "The theory of storage explains the difference between contemporaneous futures and spot prices (the basis) [in terms of] interest rates, warehousing costs, and convenience yields ... We find evidence of forecast power for 10 of 21 commodities and time-varying expected premiums for five commodities.",
+   "authors": "Eugene F. Fama, Kenneth R. French",
+   "venue": "Journal of Business 60(1), 55-73",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Noisy Inventory Announcements and Energy Prices",
+   "url": "https://ideas.repec.org/a/wly/jfutmk/v34y2014i10p911-933.html",
+   "publisher": "Wiley",
+   "date": "2014-10-01",
+   "excerpt": "Previous estimates of this effect suffer from bias due to measurement error in inventory surprises. ... We utilize intraday futures data for three petroleum commodities and natural gas ... The ITC coefficient estimates are about twice as large as OLS estimates for petroleum commodities and about four times as large as OLS estimates for natural gas.",
+   "authors": "Marketa W. Halova, Alexander Kurov, Oleg Kucher",
+   "venue": "Journal of Futures Markets 34(10), 911-933",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "The Role of Inventories and Speculative Trading in the Global Market for Crude Oil",
+   "url": "https://econpapers.repec.org/RePEc:wly:japmet:v:29:y:2014:i:3:p:454-478",
+   "publisher": "Wiley (Journal of Applied Econometrics)",
+   "date": "2014-04-01",
+   "excerpt": "We develop a structural model of the global market for crude oil ... The speculative component of the real price of oil is identified with the help of data on oil inventories. ... Our estimates rule out explanations of the 2003–2008 oil price surge based on unexpectedly diminishing oil supplies ... this surge was caused by unexpected increases in world oil consumption driven by the global business cycle.",
+   "authors": "Lutz Kilian, Daniel Murphy",
+   "venue": "Journal of Applied Econometrics 29(3), 454-478",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Not All Oil Price Shocks Are Alike: Disentangling Demand and Supply Shocks in the Crude Oil Market",
+   "url": "https://ideas.repec.org/a/aea/aecrev/v99y2009i3p1053-69.html",
+   "publisher": "IDEAS/RePEc",
+   "date": "2009-06-01",
+   "excerpt": "Shocks to the real price of oil may reflect oil supply shocks, shocks to the global demand for all industrial commodities, or demand shocks that are specific to the crude oil market. Each shock has different effects on the real price of oil and on US macroeconomic aggregates. Changes in the composition of shocks help explain why regressions of macroeconomic aggregates on oil prices tend to be unstable.",
+   "authors": "Lutz Kilian",
+   "venue": "American Economic Review 99(3), 1053-69",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "The Strategic and Tactical Value of Commodity Futures",
+   "url": "https://doi.org/10.2469/faj.v62.n2.4084",
+   "publisher": "Financial Analysts Journal",
+   "date": "2006-03-01",
+   "excerpt": "First, portfolios of commodity futures that periodically rebalance may have equity-like excess returns. The rebalancing return is attributable to portfolio diversification, not to seemingly fundamental influences. ... individual commodity futures have historically averaged close to zero excess return ... term structure and momentum strategies as sources of above-average returns, while cautioning against extrapolating past performance.",
+   "authors": "Claude B. Erb, Campbell R. Harvey",
+   "venue": null,
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 15
+  }
+ ],
+ "words": 1016,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 257,
+ "queue_by": "omid",
+ "publish_at": "2027-04-27T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "OIL",
+    "name": "WTI oil",
+    "unit": "USD/bbl",
+    "source": "FRED DCOILWTICO",
+    "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+    "pts": [
+     [
+      "2026-06-24",
+      71.92
+     ],
+     [
+      "2026-06-25",
+      69.23
+     ],
+     [
+      "2026-06-28",
+      70.75
+     ],
+     [
+      "2026-06-29",
+      69.5
+     ],
+     [
+      "2026-06-30",
+      68.58
+     ],
+     [
+      "2026-07-01",
+      68.69
+     ],
+     [
+      "2026-07-05",
+      68.55
+     ],
+     [
+      "2026-07-06",
+      70.44
+     ],
+     [
+      "2026-07-07",
+      73.52
+     ],
+     [
+      "2026-07-08",
+      72.08
+     ],
+     [
+      "2026-07-09",
+      71.41
+     ],
+     [
+      "2026-07-12",
+      78.14
+     ],
+     [
+      "2026-07-13",
+      79.34
+     ],
+     [
+      "2026-07-14",
+      79.6
+     ],
+     [
+      "2026-07-15",
+      78.95
+     ],
+     [
+      "2026-07-16",
+      82.49
+     ],
+     [
+      "2026-07-19",
+      83.23
+     ],
+     [
+      "2026-07-20",
+      84.91
+     ],
+     [
+      "2026-07-21",
+      86.83
+     ],
+     [
+      "2026-07-22",
+      92.19
+     ],
+     [
+      "2026-07-23",
+      89.31
+     ],
+     [
+      "2026-07-26",
+      82.61
+     ],
+     [
+      "2026-07-27",
+      79.26
+     ],
+     [
+      "2026-07-28",
+      84.46
+     ],
+     [
+      "2026-07-29",
+      83.59
+     ],
+     [
+      "2026-07-30",
+      84.67
+     ],
+     [
+      "2026-08-02",
+      80.34
+     ],
+     [
+      "2026-08-03",
+      75.77
+     ],
+     [
+      "2026-08-04",
+      75.22
+     ],
+     [
+      "2026-08-05",
+      77.29
+     ],
+     [
+      "2026-08-06",
+      78.18
+     ],
+     [
+      "2026-08-09",
+      82.13
+     ],
+     [
+      "2026-08-10",
+      83.2
+     ],
+     [
+      "2026-08-11",
+      83.27
+     ],
+     [
+      "2026-08-12",
+      81.25
+     ],
+     [
+      "2026-08-13",
+      82.4
+     ],
+     [
+      "2026-08-16",
+      84.5
+     ],
+     [
+      "2026-08-17",
+      84.94
+     ],
+     [
+      "2026-08-18",
+      85.83
+     ],
+     [
+      "2026-08-19",
+      87.83
+     ],
+     [
+      "2026-08-20",
+      87.06
+     ],
+     [
+      "2026-08-23",
+      85.01
+     ],
+     [
+      "2026-08-24",
+      82.36
+     ],
+     [
+      "2026-08-25",
+      82.23
+     ],
+     [
+      "2026-08-26",
+      83.53
+     ],
+     [
+      "2026-08-27",
+      83.4
+     ],
+     [
+      "2026-08-30",
+      85.76
+     ],
+     [
+      "2026-08-31",
+      90.22
+     ],
+     [
+      "2026-09-01",
+      91.01
+     ],
+     [
+      "2026-09-02",
+      91.3
+     ],
+     [
+      "2026-09-03",
+      91.48
+     ],
+     [
+      "2026-09-07",
+      93.03
+     ],
+     [
+      "2026-09-08",
+      96.05
+     ],
+     [
+      "2026-09-09",
+      102.48
+     ],
+     [
+      "2026-09-10",
+      100.05
+     ],
+     [
+      "2026-09-13",
+      101.39
+     ],
+     [
+      "2026-09-14",
+      105.83
+     ],
+     [
+      "2026-09-15",
+      102.43
+     ],
+     [
+      "2026-09-16",
+      101.91
+     ],
+     [
+      "2026-09-17",
+      100.3
+     ],
+     [
+      "2026-09-20",
+      95.78
+     ],
+     [
+      "2026-09-21",
+      94.59
+     ],
+     [
+      "2026-09-22",
+      92.16
+     ],
+     [
+      "2026-09-23",
+      94.61
+     ],
+     [
+      "2026-09-24",
+      92.41
+     ],
+     [
+      "2026-09-27",
+      92.6
+     ],
+     [
+      "2026-09-28",
+      89.38
+     ],
+     [
+      "2026-09-29",
+      90.42
+     ],
+     [
+      "2026-09-30",
+      92.87
+     ],
+     [
+      "2026-10-01",
+      91.11
+     ],
+     [
+      "2026-10-04",
+      89.43
+     ],
+     [
+      "2026-10-05",
+      89.44
+     ],
+     [
+      "2026-10-06",
+      88.28
+     ],
+     [
+      "2026-10-07",
+      91.49
+     ],
+     [
+      "2026-10-08",
+      91.85
+     ],
+     [
+      "2026-10-11",
+      93.74
+     ],
+     [
+      "2026-10-12",
+      94.14
+     ],
+     [
+      "2026-10-13",
+      95.09
+     ],
+     [
+      "2026-10-14",
+      97.97
+     ],
+     [
+      "2026-10-15",
+      101.41
+     ],
+     [
+      "2026-10-18",
+      103.66
+     ],
+     [
+      "2026-10-19",
+      101.79
+     ],
+     [
+      "2026-10-20",
+      97.15
+     ],
+     [
+      "2026-10-21",
+      99.47
+     ],
+     [
+      "2026-10-22",
+      103.27
+     ],
+     [
+      "2026-10-25",
+      101.76
+     ],
+     [
+      "2026-10-26",
+      99.9
+     ],
+     [
+      "2026-10-27",
+      102.78
+     ],
+     [
+      "2026-10-28",
+      102.0
+     ],
+     [
+      "2026-10-29",
+      104.12
+     ],
+     [
+      "2026-11-02",
+      96.46
+     ],
+     [
+      "2026-11-03",
+      96.09
+     ],
+     [
+      "2026-11-04",
+      88.12
+     ],
+     [
+      "2026-11-05",
+      90.52
+     ],
+     [
+      "2026-11-06",
+      90.83
+     ],
+     [
+      "2026-11-09",
+      86.85
+     ],
+     [
+      "2026-11-10",
+      86.04
+     ],
+     [
+      "2026-11-11",
+      86.53
+     ],
+     [
+      "2026-11-12",
+      88.74
+     ],
+     [
+      "2026-11-13",
+      88.56
+     ],
+     [
+      "2026-11-16",
+      85.72
+     ],
+     [
+      "2026-11-17",
+      86.01
+     ],
+     [
+      "2026-11-18",
+      83.26
+     ],
+     [
+      "2026-11-19",
+      83.21
+     ],
+     [
+      "2026-11-20",
+      83.98
+     ],
+     [
+      "2026-11-23",
+      80.17
+     ],
+     [
+      "2026-11-24",
+      82.05
+     ],
+     [
+      "2026-11-25",
+      83.68
+     ],
+     [
+      "2026-11-27",
+      83.08
+     ],
+     [
+      "2026-11-30",
+      82.4
+     ],
+     [
+      "2026-12-01",
+      86.41
+     ],
+     [
+      "2026-12-02",
+      86.99
+     ],
+     [
+      "2026-12-03",
+      84.36
+     ],
+     [
+      "2026-12-04",
+      83.15
+     ],
+     [
+      "2026-12-07",
+      81.59
+     ],
+     [
+      "2026-12-08",
+      82.29
+     ],
+     [
+      "2026-12-09",
+      82.01
+     ],
+     [
+      "2026-12-10",
+      81.91
+     ],
+     [
+      "2026-12-11",
+      77.2
+     ],
+     [
+      "2026-12-14",
+      77.52
+     ],
+     [
+      "2026-12-15",
+      76.08
+     ],
+     [
+      "2026-12-16",
+      78.34
+     ],
+     [
+      "2026-12-17",
+      81.51
+     ],
+     [
+      "2026-12-18",
+      81.25
+     ],
+     [
+      "2026-12-21",
+      81.94
+     ],
+     [
+      "2026-12-22",
+      84.34
+     ]
+    ]
+   },
+   {
+    "id": "BRENT",
+    "name": "Brent crude oil",
+    "unit": "USD/bbl",
+    "source": "Brent crude oil · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      75.26
+     ],
+     [
+      "2026-06-25",
+      71.99
+     ],
+     [
+      "2026-06-28",
+      73.15
+     ],
+     [
+      "2026-06-29",
+      72.92
+     ],
+     [
+      "2026-06-30",
+      71.57
+     ],
+     [
+      "2026-07-01",
+      71.8
+     ],
+     [
+      "2026-07-05",
+      71.99
+     ],
+     [
+      "2026-07-06",
+      74.16
+     ],
+     [
+      "2026-07-07",
+      78.02
+     ],
+     [
+      "2026-07-08",
+      76.3
+     ],
+     [
+      "2026-07-09",
+      76.01
+     ],
+     [
+      "2026-07-12",
+      83.3
+     ],
+     [
+      "2026-07-13",
+      84.73
+     ],
+     [
+      "2026-07-14",
+      84.95
+     ],
+     [
+      "2026-07-15",
+      84.23
+     ],
+     [
+      "2026-07-16",
+      88.1
+     ],
+     [
+      "2026-07-19",
+      89.22
+     ],
+     [
+      "2026-07-20",
+      91.01
+     ],
+     [
+      "2026-07-21",
+      94.07
+     ],
+     [
+      "2026-07-22",
+      100.69
+     ],
+     [
+      "2026-07-23",
+      96.78
+     ],
+     [
+      "2026-07-26",
+      88.36
+     ],
+     [
+      "2026-07-27",
+      84.09
+     ],
+     [
+      "2026-07-28",
+      90.74
+     ],
+     [
+      "2026-07-29",
+      89.03
+     ],
+     [
+      "2026-07-30",
+      90.12
+     ],
+     [
+      "2026-08-02",
+      83.77
+     ],
+     [
+      "2026-08-03",
+      79.36
+     ],
+     [
+      "2026-08-04",
+      79.45
+     ],
+     [
+      "2026-08-05",
+      82.49
+     ],
+     [
+      "2026-08-06",
+      83.55
+     ],
+     [
+      "2026-08-09",
+      87.72
+     ],
+     [
+      "2026-08-10",
+      88.91
+     ],
+     [
+      "2026-08-11",
+      88.98
+     ],
+     [
+      "2026-08-12",
+      87.07
+     ],
+     [
+      "2026-08-13",
+      88.52
+     ],
+     [
+      "2026-08-16",
+      90.87
+     ],
+     [
+      "2026-08-17",
+      91.02
+     ],
+     [
+      "2026-08-18",
+      91.62
+     ],
+     [
+      "2026-08-19",
+      93.78
+     ],
+     [
+      "2026-08-20",
+      94.39
+     ],
+     [
+      "2026-08-23",
+      92.17
+     ],
+     [
+      "2026-08-24",
+      88.58
+     ],
+     [
+      "2026-08-25",
+      87.84
+     ],
+     [
+      "2026-08-26",
+      89.7
+     ],
+     [
+      "2026-08-27",
+      89.31
+     ],
+     [
+      "2026-08-30",
+      90.49
+     ],
+     [
+      "2026-08-31",
+      94.65
+     ],
+     [
+      "2026-09-01",
+      95.63
+     ],
+     [
+      "2026-09-02",
+      95.52
+     ],
+     [
+      "2026-09-03",
+      96.28
+     ],
+     [
+      "2026-09-07",
+      97.92
+     ],
+     [
+      "2026-09-08",
+      101.21
+     ],
+     [
+      "2026-09-09",
+      107.63
+     ],
+     [
+      "2026-09-10",
+      104.61
+     ],
+     [
+      "2026-09-13",
+      105.68
+     ],
+     [
+      "2026-09-14",
+      108.75
+     ],
+     [
+      "2026-09-15",
+      105.83
+     ],
+     [
+      "2026-09-16",
+      104.82
+     ],
+     [
+      "2026-09-17",
+      103.87
+     ],
+     [
+      "2026-09-20",
+      100.34
+     ],
+     [
+      "2026-09-21",
+      99.25
+     ],
+     [
+      "2026-09-22",
+      103.08
+     ],
+     [
+      "2026-09-23",
+      106.6
+     ],
+     [
+      "2026-09-24",
+      104.32
+     ],
+     [
+      "2026-09-27",
+      105.28
+     ],
+     [
+      "2026-09-28",
+      102.59
+     ],
+     [
+      "2026-09-29",
+      103.53
+     ],
+     [
+      "2026-09-30",
+      102.31
+     ],
+     [
+      "2026-10-01",
+      102.25
+     ],
+     [
+      "2026-10-04",
+      100.32
+     ],
+     [
+      "2026-10-05",
+      100.58
+     ],
+     [
+      "2026-10-06",
+      100.2
+     ],
+     [
+      "2026-10-07",
+      104.28
+     ],
+     [
+      "2026-10-08",
+      104.72
+     ],
+     [
+      "2026-10-11",
+      106.65
+     ],
+     [
+      "2026-10-12",
+      105.69
+     ],
+     [
+      "2026-10-13",
+      106.06
+     ],
+     [
+      "2026-10-14",
+      105.92
+     ],
+     [
+      "2026-10-15",
+      109.86
+     ],
+     [
+      "2026-10-18",
+      109.55
+     ],
+     [
+      "2026-10-19",
+      108.79
+     ],
+     [
+      "2026-10-20",
+      108.82
+     ],
+     [
+      "2026-10-21",
+      113.17
+     ],
+     [
+      "2026-10-22",
+      116.72
+     ],
+     [
+      "2026-10-25",
+      115.81
+     ],
+     [
+      "2026-10-26",
+      113.88
+     ],
+     [
+      "2026-10-27",
+      115.32
+     ],
+     [
+      "2026-10-28",
+      114.88
+     ],
+     [
+      "2026-10-29",
+      117.64
+     ],
+     [
+      "2026-11-02",
+      104.77
+     ],
+     [
+      "2026-11-03",
+      103.6
+     ],
+     [
+      "2026-11-04",
+      94.62
+     ],
+     [
+      "2026-11-05",
+      98.29
+     ],
+     [
+      "2026-11-06",
+      98.32
+     ],
+     [
+      "2026-11-09",
+      92.57
+     ],
+     [
+      "2026-11-10",
+      91.49
+     ],
+     [
+      "2026-11-11",
+      92.76
+     ],
+     [
+      "2026-11-12",
+      95.82
+     ],
+     [
+      "2026-11-13",
+      95.84
+     ],
+     [
+      "2026-11-16",
+      92.44
+     ],
+     [
+      "2026-11-17",
+      93.14
+     ],
+     [
+      "2026-11-18",
+      91.95
+     ],
+     [
+      "2026-11-19",
+      91.98
+     ],
+     [
+      "2026-11-20",
+      92.57
+     ],
+     [
+      "2026-11-23",
+      89.37
+     ],
+     [
+      "2026-11-24",
+      91.4
+     ],
+     [
+      "2026-11-25",
+      94.61
+     ],
+     [
+      "2026-11-27",
+      95.44
+     ],
+     [
+      "2026-11-30",
+      95.66
+     ],
+     [
+      "2026-12-01",
+      94.79
+     ],
+     [
+      "2026-12-02",
+      95.33
+     ],
+     [
+      "2026-12-03",
+      92.94
+     ],
+     [
+      "2026-12-04",
+      91.63
+     ],
+     [
+      "2026-12-07",
+      89.89
+     ],
+     [
+      "2026-12-08",
+      90.75
+     ],
+     [
+      "2026-12-09",
+      89.7
+     ],
+     [
+      "2026-12-10",
+      90.18
+     ],
+     [
+      "2026-12-11",
+      84.77
+     ],
+     [
+      "2026-12-14",
+      84.78
+     ],
+     [
+      "2026-12-15",
+      83.17
+     ],
+     [
+      "2026-12-16",
+      86.18
+     ],
+     [
+      "2026-12-17",
+      89.66
+     ],
+     [
+      "2026-12-18",
+      90.02
+     ],
+     [
+      "2026-12-21",
+      90.61
+     ],
+     [
+      "2026-12-22",
+      93.9
+     ]
+    ]
+   },
+   {
+    "id": "COPPER",
+    "name": "Copper",
+    "unit": "USD/lb",
+    "source": "Copper · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/HG%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      6.0705
+     ],
+     [
+      "2026-06-25",
+      6.1415
+     ],
+     [
+      "2026-06-28",
+      6.0975
+     ],
+     [
+      "2026-06-29",
+      6.1925
+     ],
+     [
+      "2026-06-30",
+      6.1235
+     ],
+     [
+      "2026-07-01",
+      6.1145
+     ],
+     [
+      "2026-07-05",
+      6.178
+     ],
+     [
+      "2026-07-06",
+      6.1715
+     ],
+     [
+      "2026-07-07",
+      6.0545
+     ],
+     [
+      "2026-07-08",
+      6.215
+     ],
+     [
+      "2026-07-09",
+      6.2335
+     ],
+     [
+      "2026-07-12",
+      6.233
+     ],
+     [
+      "2026-07-13",
+      6.33
+     ],
+     [
+      "2026-07-14",
+      6.2935
+     ],
+     [
+      "2026-07-15",
+      6.296
+     ],
+     [
+      "2026-07-16",
+      6.22
+     ],
+     [
+      "2026-07-19",
+      6.299
+     ],
+     [
+      "2026-07-20",
+      6.511
+     ],
+     [
+      "2026-07-21",
+      6.451
+     ],
+     [
+      "2026-07-22",
+      6.305
+     ],
+     [
+      "2026-07-23",
+      6.32
+     ],
+     [
+      "2026-07-26",
+      6.339
+     ],
+     [
+      "2026-07-27",
+      6.322
+     ],
+     [
+      "2026-07-28",
+      6.2735
+     ],
+     [
+      "2026-07-29",
+      6.4445
+     ],
+     [
+      "2026-07-30",
+      6.436
+     ],
+     [
+      "2026-08-02",
+      6.514
+     ],
+     [
+      "2026-08-03",
+      6.6185
+     ],
+     [
+      "2026-08-04",
+      6.703
+     ],
+     [
+      "2026-08-05",
+      6.687
+     ],
+     [
+      "2026-08-06",
+      6.5705
+     ],
+     [
+      "2026-08-09",
+      6.5945
+     ],
+     [
+      "2026-08-10",
+      6.612
+     ],
+     [
+      "2026-08-11",
+      6.597
+     ],
+     [
+      "2026-08-12",
+      6.5925
+     ],
+     [
+      "2026-08-13",
+      6.5995
+     ],
+     [
+      "2026-08-16",
+      6.604
+     ],
+     [
+      "2026-08-17",
+      6.4825
+     ],
+     [
+      "2026-08-18",
+      6.4875
+     ],
+     [
+      "2026-08-19",
+      6.46
+     ],
+     [
+      "2026-08-20",
+      6.5795
+     ],
+     [
+      "2026-08-23",
+      6.599
+     ],
+     [
+      "2026-08-24",
+      6.7095
+     ],
+     [
+      "2026-08-25",
+      6.5945
+     ],
+     [
+      "2026-08-26",
+      6.587
+     ],
+     [
+      "2026-08-27",
+      6.562
+     ],
+     [
+      "2026-08-30",
+      6.5935
+     ],
+     [
+      "2026-08-31",
+      6.5065
+     ],
+     [
+      "2026-09-01",
+      6.501
+     ],
+     [
+      "2026-09-02",
+      6.577
+     ],
+     [
+      "2026-09-03",
+      6.597
+     ],
+     [
+      "2026-09-07",
+      6.739
+     ],
+     [
+      "2026-09-08",
+      6.8035
+     ],
+     [
+      "2026-09-09",
+      6.467
+     ],
+     [
+      "2026-09-10",
+      6.4695
+     ],
+     [
+      "2026-09-13",
+      6.33
+     ],
+     [
+      "2026-09-14",
+      6.3685
+     ],
+     [
+      "2026-09-15",
+      6.4315
+     ],
+     [
+      "2026-09-16",
+      6.5865
+     ],
+     [
+      "2026-09-17",
+      6.615
+     ],
+     [
+      "2026-09-20",
+      6.6865
+     ],
+     [
+      "2026-09-21",
+      6.7595
+     ],
+     [
+      "2026-09-22",
+      6.678
+     ],
+     [
+      "2026-09-23",
+      6.7185
+     ],
+     [
+      "2026-09-24",
+      6.6955
+     ],
+     [
+      "2026-09-27",
+      6.566
+     ],
+     [
+      "2026-09-28",
+      6.5435
+     ],
+     [
+      "2026-09-29",
+      6.559
+     ],
+     [
+      "2026-09-30",
+      6.482
+     ],
+     [
+      "2026-10-01",
+      6.492
+     ],
+     [
+      "2026-10-04",
+      6.5855
+     ],
+     [
+      "2026-10-05",
+      6.5945
+     ],
+     [
+      "2026-10-06",
+      6.5965
+     ],
+     [
+      "2026-10-07",
+      6.519
+     ],
+     [
+      "2026-10-08",
+      6.6425
+     ],
+     [
+      "2026-10-11",
+      6.6985
+     ],
+     [
+      "2026-10-12",
+      6.678
+     ],
+     [
+      "2026-10-13",
+      6.6115
+     ],
+     [
+      "2026-10-14",
+      6.5115
+     ],
+     [
+      "2026-10-15",
+      6.531
+     ],
+     [
+      "2026-10-18",
+      6.538
+     ],
+     [
+      "2026-10-19",
+      6.5665
+     ],
+     [
+      "2026-10-20",
+      6.543
+     ],
+     [
+      "2026-10-21",
+      6.3625
+     ],
+     [
+      "2026-10-22",
+      6.476
+     ],
+     [
+      "2026-10-25",
+      6.508
+     ],
+     [
+      "2026-10-26",
+      6.622
+     ],
+     [
+      "2026-10-27",
+      6.6415
+     ],
+     [
+      "2026-10-28",
+      6.581
+     ],
+     [
+      "2026-10-29",
+      6.4585
+     ],
+     [
+      "2026-11-02",
+      6.5435
+     ],
+     [
+      "2026-11-03",
+      6.3785
+     ],
+     [
+      "2026-11-04",
+      6.403
+     ],
+     [
+      "2026-11-05",
+      6.249
+     ],
+     [
+      "2026-11-06",
+      6.218
+     ],
+     [
+      "2026-11-09",
+      6.3285
+     ],
+     [
+      "2026-11-10",
+      6.2195
+     ],
+     [
+      "2026-11-11",
+      6.2745
+     ],
+     [
+      "2026-11-12",
+      6.1825
+     ],
+     [
+      "2026-11-13",
+      6.0795
+     ],
+     [
+      "2026-11-16",
+      5.9975
+     ],
+     [
+      "2026-11-17",
+      5.976
+     ],
+     [
+      "2026-11-18",
+      5.6595
+     ],
+     [
+      "2026-11-19",
+      5.625
+     ],
+     [
+      "2026-11-20",
+      5.477
+     ],
+     [
+      "2026-11-23",
+      5.627
+     ],
+     [
+      "2026-11-24",
+      5.3625
+     ],
+     [
+      "2026-11-25",
+      5.3325
+     ],
+     [
+      "2026-11-27",
+      5.517
+     ],
+     [
+      "2026-11-30",
+      5.462
+     ],
+     [
+      "2026-12-01",
+      5.504
+     ],
+     [
+      "2026-12-02",
+      5.589
+     ],
+     [
+      "2026-12-03",
+      5.618
+     ],
+     [
+      "2026-12-04",
+      5.578
+     ],
+     [
+      "2026-12-07",
+      5.469
+     ],
+     [
+      "2026-12-08",
+      5.5025
+     ],
+     [
+      "2026-12-09",
+      5.5785
+     ],
+     [
+      "2026-12-10",
+      5.475
+     ],
+     [
+      "2026-12-11",
+      5.389
+     ],
+     [
+      "2026-12-14",
+      5.235
+     ],
+     [
+      "2026-12-15",
+      5.2435
+     ],
+     [
+      "2026-12-16",
+      5.2225
+     ],
+     [
+      "2026-12-17",
+      5.4115
+     ],
+     [
+      "2026-12-18",
+      5.383
+     ],
+     [
+      "2026-12-21",
+      5.416
+     ],
+     [
+      "2026-12-22",
+      5.3885
+     ]
+    ]
+   }
+  ]
+ }
+}

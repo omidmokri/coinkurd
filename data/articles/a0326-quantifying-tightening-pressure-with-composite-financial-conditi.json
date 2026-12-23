@@ -1,0 +1,2111 @@
+{
+ "slug": "a0326-quantifying-tightening-pressure-with-composite-financial-conditi",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:35:33+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "DXY",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     7
+    ],
+    [
+     4,
+     1,
+     2
+    ],
+    [
+     5,
+     6,
+     3
+    ]
+   ],
+   [
+    [],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    []
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     8
+    ],
+    [],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     2,
+     5,
+     4,
+     3
+    ],
+    [
+     7
+    ],
+    [],
+    [
+     7,
+     10
+    ]
+   ],
+   [
+    [],
+    [
+     8
+    ],
+    [
+     9
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    9
+   ],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "2.18 ÷ 1.5",
+      "result": "1.453",
+      "given": {
+       "hypothetical s.d. of DXY 1m change (%)": 1.5
+      }
+     },
+     {
+      "expr": "71 ÷ 40",
+      "result": "1.775",
+      "given": {
+       "hypothetical s.d. of HY spread change (bp)": 40
+      }
+     },
+     {
+      "expr": "28 ÷ 20",
+      "result": "1.4",
+      "given": {
+       "hypothetical s.d. of real-yield change (bp)": 20
+      }
+     },
+     {
+      "expr": "-52.63 ÷ 25",
+      "result": "-2.105",
+      "given": {
+       "hypothetical s.d. of VIX 1m change (%)": 25
+      }
+     }
+    ],
+    [
+     {
+      "expr": "(1.453 + 1.775 + 1.4 - 2.105) ÷ 4",
+      "result": "0.631",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.3 × (1.453 + 1.775 + 1.4) + 0.1 × -2.105",
+      "result": "1.178",
+      "given": {
+       "hypothetical weight, other components": 0.3,
+       "hypothetical weight, VIX": 0.1
+      }
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "کمی‌سازی فشار انقباضی از طریق شاخص‌های شرایط مالی مرکب",
+   "dek": "آموزش کمی‌سازی فشار انقباضی با شاخص‌های شرایط مالی مرکب: از روش میانگین وزنی متغیرهای استانداردشدهٔ شاخص NFCI تا وزن‌دهی مدل‌محور FCI-G فدرال رزرو، و تفاوت «سطح» شرایط مالی با «جهت تغییر» آن روی دادهٔ امروز.",
+   "sections": [
+    {
+     "h": "بستر موضوع: سطح شرایط مالی آسان، اما جهت آن انقباضی",
+     "t": [
+      "آخرین مقدار شاخص شرایط مالی ملی شیکاگو (NFCI) برابر −0.433 است؛ مقدار منفی یعنی شرایط مالی آسان‌تر از میانگین تاریخی. با این حال چند جزء مهم در هفته‌های اخیر در جهت انقباض حرکت کرده‌اند.",
+      "بازده واقعی 10 ساله از ابتدای نوامبر 28 واحد پایه بالا رفته و به 2.90 درصد رسیده است، در کنار بازده اسمی 5.01 درصد؛ در ثبت سایت، بازده 10 ساله روی 5.02 درصد است. شاخص دلار با رشد یک‌ماههٔ 2.18 درصد به 106.16 رسیده است.",
+      "در بازار اعتبار، اسپرد اوراق پربازده از اواخر اکتبر 71 واحد پایه باز شده و به 385 رسیده است؛ در بازار ریپو نیز نرخ قراردادهای پایان سال حدود 4.34 درصد و 9 واحد پایه بالاتر از دامنهٔ هدف فدرال رزرو قیمت خورد. در مقابل، VIX با تغییر یک‌ماههٔ −52.63 درصد به 17.0 رسیده و در جهت انبساطی است."
+     ]
+    },
+    {
+     "h": "مفهوم: شاخص شرایط مالی مرکب چه چیزی را می‌سنجد",
+     "t": [
+      "شاخص شرایط مالی (Financial Conditions Index) ده‌ها متغیر بازار پول، اعتبار، سهام، ارز و مسکن را در یک عدد خلاصه می‌کند. پرسش کمی این است که هر متغیر با چه وزنی وارد شود. دو رویکرد اصلی وجود دارد: وزن‌دهی آماری و وزن‌دهی مدل‌محور.",
+      "در رویکرد آماری، NFCI میانگین وزنی 105 سنجهٔ فعالیت مالی است که هر کدام نسبت به میانگین نمونه سنجیده و بر انحراف معیار نمونه تقسیم می‌شود؛ سه زیرشاخص ریسک، اعتبار و اهرم دارد، مقدار مثبت آن با شرایط سخت‌تر از میانگین همراه بوده و نسخهٔ تعدیل‌شده اثر فعالیت اقتصادی و تورم را پیش از ساخت شاخص حذف می‌کند.",
+      "در رویکرد مدل‌محور، شاخص FCI-G فدرال رزرو هفت متغیر، از جمله نرخ وجوه فدرال، بازده 10 سالهٔ خزانه، نرخ وام مسکن 30 ساله، بازده اوراق BBB، شاخص سهام، قیمت مسکن و شاخص دلار را با وزن‌هایی از مدل FRB/US ترکیب می‌کند؛ وزن‌ها اثر تجمعی بر رشد تولید ناخالص داخلی در سال بعد را می‌سنجند و مقدار مثبت یعنی باد مخالف رشد.",
+      "«پول را با جشن تزریق می‌کنند و با بیانیه‌ای خشک پس می‌گیرند؛ انقباض پولی معمولاً کم‌سروصداتر از انبساط شروع می‌شود.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: شرایط مالی، دم پایینی رشد را جابه‌جا می‌کند",
+     "t": [
+      "آدریان، بویارچنکو و جانونه نشان دادند وخامت شرایط مالی با افزایش نوسان شرطی و کاهش میانگین شرطی رشد تولید همراه است؛ در نتیجه چندک‌های پایین رشد با شرایط مالی تغییر می‌کنند و چندک‌های بالا در طول زمان پایدار می‌مانند. پس کاربرد اصلی شاخص، سنجش ریسک نزولی رشد است، نه پیش‌بینی نقطه‌ای.",
+      "هاتزیوس و همکاران پیوند شرایط مالی و فعالیت اقتصادی را بررسی کردند و شاخصی با سری زمانی طولانی‌تر ساختند. براو و باترز دو شاخص تازه برای سنجش رابطهٔ بازارهای مالی سنتی و نوظهور با یکدیگر و با شرایط اقتصادی معرفی کردند که پایهٔ NFCI است.",
+      "ایلینگ و لیو تنش مالی را نیرویی تعریف کردند که عدم‌قطعیت و تغییر انتظار زیان بر عاملان اقتصادی وارد می‌کند؛ متغیری پیوسته که مقادیر حدی آن بحران نام دارد. آن‌ها نشان دادند وزن‌دهی با تحلیل عاملی و معیارهای مبتنی بر GARCH بهتر از برخی تعریف‌های رایج بحران با ارزیابی خود بانک مرکزی منطبق است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: ساختن یک سنجهٔ «فشار» از تغییرات",
+     "t": [
+      "سطح را از تغییر جدا کنید: سطح شاخص می‌گوید شرایط نسبت به تاریخ کجاست؛ تغییر یک یا سه‌ماهه می‌گوید فشار به کدام سمت است. FCI-G نیز به همین دلیل پنجرهٔ نگاه به عقب یک یا سه‌ساله دارد.",
+      "هر جزء را استاندارد کنید: تغییر را بر انحراف معیار تاریخی همان افق تقسیم کنید تا واحدها (واحد پایه، درصد، امتیاز) قابل جمع شوند.",
+      "علامت‌ها را یکسان کنید: افزایش بازده، اسپرد و دلار انقباضی است و کاهش VIX انبساطی.",
+      "وزن را آگاهانه انتخاب کنید: وزن برابر ساده و شفاف است؛ وزن مدل‌محور به اثر هر متغیر بر رشد نزدیک‌تر است اما به فرض‌های مدل وابسته است."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: شاخص فشار چهارجزئی",
+     "t": [
+      "گام 1، استانداردسازی: با انحراف معیارهای یک‌ماههٔ فرضی 1.5 درصد برای دلار، 40 واحد پایه برای اسپرد پربازده، 20 واحد پایه برای بازده واقعی و 25 درصد برای VIX، نمره‌های استاندارد به ترتیب 1.453، 1.775، 1.4 و −2.105 به دست می‌آیند. علامت VIX منفی است چون افت آن انبساطی است.",
+      "گام 2، وزن برابر: میانگین چهار نمره برابر 0.631 است؛ یعنی فشار خالص حدود 0.6 انحراف معیار در جهت انقباض، در حالی که سطح NFCI هنوز منفی است.",
+      "گام 3، حساسیت به وزن: اگر وزن VIX به 0.1 کاهش یابد و 0.3 به هر یک از سه جزء دیگر برسد (فرضی)، شاخص به 1.178 می‌رسد. یعنی نتیجه به‌شدت به این بستگی دارد که آرامش بازار سهام چه سهمی از شاخص داشته باشد.",
+      "گام 4، تفسیر: سطح −0.433 به‌اضافهٔ فشار مثبت 0.631 یعنی شرایط هنوز آسان اما رو به سخت‌شدن است؛ در چارچوب رشد در معرض ریسک، چنین حرکتی پیش از هر چیز دم پایینی توزیع رشد را جابه‌جا می‌کند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "انحراف معیارها و وزن‌های این مثال فرضی‌اند و برای نمایش روش انتخاب شده‌اند؛ پیش از هر استفاده باید از دادهٔ تاریخی همان افق برآورد شوند.",
+      "شاخص‌های ترکیبی همبستگی میان اجزا را نادیده نمی‌گیرند: دلار، بازده و اسپرد اغلب با هم حرکت می‌کنند و جمع ساده می‌تواند یک شوک را سه بار بشمارد. NFCI برای همین وزن‌ها را از ساختار عاملی داده‌ها می‌گیرد.",
+      "شاخص شرایط مالی ابزار سنجش ریسک کلان است، نه زمان‌بندی معامله؛ اثر آن بر رشد در افق یک‌ساله سنجیده می‌شود. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "سطح شاخص و تغییر آن را جداگانه گزارش کرده‌اید؟",
+    "اجزا را با انحراف معیار همان افق استاندارد کرده‌اید؟",
+    "علامت هر جزء را در جهت انقباض یکسان کرده‌اید؟",
+    "حساسیت نتیجه به وزن‌ها را آزموده‌اید؟",
+    "نتیجه را با یک شاخص رسمی مانند NFCI یا FCI-G مقایسه کرده‌اید؟"
+   ],
+   "mistakes": [
+    "خواندن مقدار منفی NFCI به‌عنوان نبود فشار انقباضی، بدون نگاه به جهت تغییر.",
+    "جمع‌کردن متغیرهایی با واحدهای متفاوت بدون استانداردسازی.",
+    "شمارش چندبارهٔ یک شوک از طریق اجزای به‌شدت همبسته.",
+    "استفاده از شاخص برای پیش‌بینی نقطه‌ای رشد، به جای سنجش ریسک نزولی آن."
+   ],
+   "terms": [
+    [
+     "NFCI",
+     "شاخص شرایط مالی ملی بانک فدرال رزرو شیکاگو؛ میانگین وزنی سنجه‌های استانداردشده که مقدار مثبت آن شرایط سخت‌تر از میانگین را نشان می‌دهد."
+    ],
+    [
+     "FCI-G",
+     "شاخص شرایط مالی فدرال رزرو که وزن‌هایش از اثر هر متغیر بر رشد تولید در سال بعد می‌آید."
+    ],
+    [
+     "Growth-at-Risk",
+     "رشد در معرض ریسک؛ سنجش چندک‌های پایین توزیع رشد آینده به‌عنوان تابعی از شرایط مالی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Real yields continue a relentless climb higher",
+   "url": "https://tipswatch.com/2026/12/06/real-yields-continue-a-relentless-climb-higher/",
+   "publisher": "Tipswatch",
+   "date": "2026-12-07",
+   "excerpt": "The 10-year real yield, for example, has increased 28 basis points since November 1. ... currently at 2.90% for a 10-year TIPS, versus 5.01% nominal for a 10-year T-note. The inflation-breakeven rate, which equates to inflation expectations, is 2.11%.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Riskiest US junk bonds signal mounting distress, fuel broader credit fears",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-16/riskiest-us-junk-bonds-signal-mounting-distress-fuel-broader-credit",
+   "publisher": "Kitco (Reuters)",
+   "date": "2026-12-16",
+   "excerpt": "The premium investors demand to hold risky CCC-rated bonds rather than those rated BB — the highest junk rating — hit 1,150 basis points on Friday, the widest in three years of data ... continue to trade at relatively tight spreads of around 230 basis points ... Only a small portion of the overall high-yield market trades at spreads exceeding 1,000 basis points ... Borrowers that appeared financially sound when funding costs were 2% ... may look significantly more leveraged when refinancing at rates closer to 10% ... US high-yield credit spreads have widened by 71 basis points since late October to 385 ... those on investment grade have expanded by 15 basis points to 101",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "US funding markets face modest year-end stress, but debt ceiling risks loom",
+   "url": "https://kfgo.com/2026/12/18/us-funding-markets-face-modest-year-end-stress-but-debt-ceiling-risks-loom/",
+   "publisher": "KFGO / Reuters",
+   "date": "2026-12-18",
+   "excerpt": "Repo rates have climbed in recent weeks as heavy government debt issuance ... repos for December 31 to January 2 were priced at around 4.34% on Wednesday, 9 basis points above the Fed's target range ... nearly $99 billion from the SRP",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "web",
+   "title": "Chicago Fed National Financial Conditions Index (NFCI) — FRED graph",
+   "url": "https://fred.stlouisfed.org/graph?graph_id=731016",
+   "publisher": "Federal Reserve Bank of St. Louis (FRED) / Federal Reserve Bank of Chicago",
+   "date": "2026-12-11",
+   "excerpt": "Latest observation: 2026-12-11: -0.433. Positive values of the NFCI indicate financial conditions that are tighter than average ... negative values indicate financial conditions that are looser than average.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "National Financial Conditions Index (NFCI): About",
+   "url": "https://www.chicagofed.org/research/data/nfci/about",
+   "publisher": "Federal Reserve Bank of Chicago",
+   "date": "2026-12-23",
+   "excerpt": "105 measures of financial activity ... The three subindexes of the NFCI (risk, credit and leverage) ... is a weighted average of a large number of variables ... expressed relative to their sample averages and scaled by their sample standard deviations ... Positive values of the NFCI have been historically associated with tighter-than-average financial conditions ... while negative values have been historically associated with looser-than-average financial conditions ... each constructed to have an average value of zero and a standard deviation of one over a sample period extending back to 1971 ... removes the variation in the individual indicators attributable to economic activity and inflation before computing the index",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "A New Index to Measure U.S. Financial Conditions (FEDS Notes)",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/a-new-index-to-measure-us-financial-conditions-20230630.html",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2023-06-30",
+   "excerpt": "the federal funds rate, the 10-year Treasury yield, the 30-year fixed mortgage rate, the triple-B corporate bond yield, ... the Dow Jones total stock market index, the Zillow house price index, and the nominal broad dollar index ... using weights implied by the FRB/US model and other models in use at the Federal Reserve Board ... quantify the cumulative effects ... real gross domestic product (GDP) growth over the subsequent year ... a lookback window ... either one or three years ... positive (negative) values measure headwinds (tailwinds) to GDP growth over the next year",
+   "authors": "Andrea Ajello, Michele Cavallo, Giovanni Favara, William B. Peterman, John W. Schindler IV, Nitish R. Sinha",
+   "venue": null,
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Vulnerable Growth",
+   "url": "https://econpapers.repec.org/RePEc:aea:aecrev:v:109:y:2019:i:4:p:1263-89",
+   "publisher": "American Economic Association",
+   "date": "2019-04-01",
+   "excerpt": "We study the conditional distribution of GDP growth as a function of economic and financial conditions. ... Deteriorating financial conditions are associated with an increase in the conditional volatility and a decline in the conditional mean of GDP growth, leading the lower quantiles of GDP growth to vary with financial conditions and the upper quantiles to be stable over time",
+   "authors": "Tobias Adrian, Nina Boyarchenko, Domenico Giannone",
+   "venue": "American Economic Review 109(4), 1263-89",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Financial Conditions Indexes: A Fresh Look after the Financial Crisis",
+   "url": "https://www.nber.org/papers/w16150",
+   "publisher": "National Bureau of Economic Research",
+   "date": "2010-01-01",
+   "excerpt": "This paper explores the link between financial conditions and economic activity. [Abstract as read on the NBER page, summarised: the paper builds a new financial conditions index with three innovations, including a longer time series back to 1970, and finds that as of the end of 2009 financial conditions were somewhat worse than normal.]",
+   "authors": "Jan Hatzius, Peter Hooper, Frederic S. Mishkin, Kermit L. Schoenholtz, Mark W. Watson",
+   "venue": null,
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Monitoring Financial Stability: A Financial Conditions Index Approach",
+   "url": "https://chicagofed.org/publications/economic-perspectives/2011/1q-brave-butters",
+   "publisher": "Federal Reserve Bank of Chicago",
+   "date": "2011-01-01",
+   "excerpt": "Monitoring financial stability requires an understanding of both how traditional and evolving financial markets relate to each other and how they relate to economic conditions. This article describes two new indexes of financial conditions that aim to quantify these relationships.",
+   "authors": "Scott Brave, R. Andrew Butters",
+   "venue": "Economic Perspectives, Federal Reserve Bank of Chicago",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "An Index of Financial Stress for Canada",
+   "url": "https://econpapers.repec.org/RePEc:bca:bocawp:03-14",
+   "publisher": "Bank of Canada",
+   "date": "2003-01-01",
+   "excerpt": "The authors develop an index of financial stress for the Canadian financial system. Stress is defined as the force exerted on economic agents by uncertainty and changing expectations of loss in financial markets and institutions. It is a continuous variable with a spectrum of values, where extreme values are called financial crises. Information about financial stress is extracted from a wide array of financial variables using several techniques, including factor analysis, econometric benchmarking, and generalized autoregressive conditional heteroscedasticity (GARCH) modelling. An internal Bank of Canada survey is used to condition the choice of variables and to evaluate their ability to reflect the responses to the survey regarding highly stressful financial events. The authors show that alternative measures of financial crises suggested by the literature do not accurately reflect the results of the survey, while several measures developed in this paper do reflect them.",
+   "authors": "Mark Illing, Ying Liu",
+   "venue": null,
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  }
+ ],
+ "words": 1021,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 326,
+ "queue_by": "omid",
+ "publish_at": "2027-04-27T20:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

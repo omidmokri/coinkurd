@@ -1,0 +1,1571 @@
+{
+ "slug": "a0754-weather-and-heating-and-cooling-degree-days-hdd-and-cdd-in-energ",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:37:29+00:00",
+ "cat": "commodities",
+ "level": "intermediate",
+ "markets": [
+  "NATGAS",
+  "OIL"
+ ],
+ "snapshot": [
+  {
+   "id": "NATGAS",
+   "name": "Natural gas",
+   "group": "commodity",
+   "unit": "USD/MMBtu",
+   "date": "2026-12-22",
+   "close": 3.579,
+   "chg_1d": 2.29,
+   "chg_1w": -7.09,
+   "chg_1m": 4.93,
+   "chg_1y": -10.17,
+   "source": "Natural gas · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NG%3DF/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI oil",
+   "group": "energy",
+   "unit": "USD/bbl",
+   "date": "2026-12-15",
+   "close": 77.73,
+   "chg_1m": -15.47,
+   "source": "FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     7,
+     3
+    ],
+    [
+     8
+    ],
+    []
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     9
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     7
+    ],
+    [
+     4,
+     8
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    7
+   ],
+   [
+    7
+   ],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "(40 + 20) ÷ 2",
+      "result": "30",
+      "given": {
+       "hypothetical high (F)": 40,
+       "hypothetical low (F)": 20
+      }
+     },
+     {
+      "expr": "65 - 30",
+      "result": "35",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "175 - 128",
+      "result": "47",
+      "given": {}
+     },
+     {
+      "expr": "47 ÷ 175 × 100",
+      "result": "26.86",
+      "given": {}
+     },
+     {
+      "expr": "216 - 128",
+      "result": "88",
+      "given": {}
+     },
+     {
+      "expr": "88 ÷ 216 × 100",
+      "result": "40.74",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "3756 - 3537",
+      "result": "219",
+      "given": {}
+     },
+     {
+      "expr": "219 ÷ 3537 × 100",
+      "result": "6.19",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "3.897 - 3.607",
+      "result": "0.29",
+      "given": {}
+     },
+     {
+      "expr": "0.29 ÷ 3.897 × 100",
+      "result": "7.44",
+      "given": {}
+     },
+     {
+      "expr": "0.29 × 10000",
+      "result": "2900",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "آب‌وهوا و درجه‌روزهای گرمایش و سرمایش (HDD و CDD) در معاملات انرژی",
+   "dek": "بیاموزید که درجه‌روزهای گرمایش و سرمایش چگونه محاسبه می‌شوند، چرا بازار گاز به غافلگیری آب‌وهوایی واکنش می‌دهد و چطور کسری HDD، مازاد انبار و ارزش قرارداد را روی دادهٔ دسامبر 2026 کمی کنیم.",
+   "sections": [
+    {
+     "h": "بستر موضوع: آغاز زمستانی گرم‌تر از نرمال و انبار گاز بالاتر از میانگین",
+     "t": [
+      "بر پایهٔ دادهٔ NOAA که انجمن گاز آمریکا (AGA) منتشر می‌کند، مجموع درجه‌روزهای گرمایش (HDD) آمریکا در هفتهٔ منتهی به 5 دسامبر 2026 برابر 128 بود؛ در حالی که نرمال همین هفته 175 و رقم سال قبل 216 است. یعنی هفته 26.9 درصد گرم‌تر از نرمال و 40.7 درصد گرم‌تر از سال گذشته بوده است.",
+      "انبار گاز طبیعی در هفتهٔ منتهی به 11 دسامبر با برداشت 55 میلیارد فوت مکعب به 3756 میلیارد فوت مکعب رسید؛ 219 میلیارد فوت مکعب بالاتر از میانگین پنج‌ساله. قرارداد آتی ژانویهٔ 2027 در 17 دسامبر با افت 7.44 درصدی در 3.607 دلار بر میلیون BTU تسویه شد.",
+      "دادهٔ سایت نیز قیمت آتی گاز طبیعی را در 2026-12-22 برابر 3.579 دلار با تغییر هفتگی -7.09 درصد نشان می‌دهد؛ نفت WTI در 2026-12-15 در 77.73 دلار بود و در یک ماه -15.47 درصد تغییر کرد."
+     ]
+    },
+    {
+     "h": "مفهوم: درجه‌روز گرمایش و سرمایش چگونه ساخته می‌شود",
+     "t": [
+      "درجه‌روز (Degree Day) میزان سردی یا گرمی یک مکان را می‌سنجد. ابتدا دمای میانگین روز از میانگین بیشینه و کمینه به دست می‌آید و با دمای پایه مقایسه می‌شود؛ در آمریکا دمای پایه 65 درجهٔ فارنهایت است. اگر میانگین بالاتر از 65 باشد، اختلاف آن «درجه‌روز سرمایش» (CDD) و اگر پایین‌تر باشد، اختلاف آن «درجه‌روز گرمایش» (HDD) است.",
+      "منطق اقتصادی ساده است: هر چه HDD بیشتر، نیاز به گرمایش و مصرف گاز و فرآورده‌های نفتی بیشتر؛ هر چه CDD بیشتر، بار برق تابستانی و مصرف گاز نیروگاه‌ها بیشتر. CME نیز تصریح می‌کند تقاضای گرمایش در زمستان‌های غیرعادی سرد قیمت گاز طبیعی را بالا می‌برد. هر قرارداد آتی هنری هاب معادل 10000 میلیون BTU است.",
+      "«سرمایه‌گذار بلندمدت هم احساس دارد؛ فقط یاد گرفته نمودار روزانه را مثل هوای امروز ببیند، نه مثل اقلیم.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: غافلگیری آب‌وهوایی، نه خود آب‌وهوا",
+     "t": [
+      "مو (Energy Economics، 2007) نشان می‌دهد متغیر «غافلگیری آب‌وهوایی» هم بر میانگین شرطی و هم بر نوسان شرطی قیمت گاز طبیعی اثر معنادار دارد و نوسان در روز دوشنبه و روز انتشار گزارش انبار به‌طور محسوسی بالاتر است.",
+      "کمپبل و دیبولد (JASA، 2005) با مدل سری زمانی دمای میانگین روزانهٔ شهرهای آمریکا، پویایی قوی در میانگین شرطی و واریانس شرطی دما پیدا می‌کنند و نتیجه می‌گیرند چنین پیش‌بینی‌هایی برای فعالان مشتقات آب‌وهوایی سودمند است.",
+      "در بازار آب پرتقال، که حساسیت آن به یخبندان شناخته‌شده است، بودوخ و همکاران نشان می‌دهند عوامل بنیادی آب‌وهوایی حدود 50 درصد تغییرات بازده را توضیح می‌دهند، هرچند فقط 4.5 درصد روزهای زمستان با دمای یخبندان هم‌زمان است. پیام مشترک: قیمت با پیش‌بینی جلو می‌رود و تنها انحراف از انتظار، خبر است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: از پیش‌بینی دما تا فشار بر قیمت",
+     "t": [
+      "HDD پیش‌بینی‌شده را با نرمال و با سال قبل مقایسه کنید؛ انحراف از نرمال بخش تقاضای غافلگیرکننده است.",
+      "تغییر پیش‌بینی میان دو اجرای مدل را دنبال کنید؛ طبق یافتهٔ مو، غافلگیری است که میانگین و نوسان قیمت را جابه‌جا می‌کند.",
+      "انبار را کنار آب‌وهوا بخوانید: مازاد انبار نسبت به میانگین پنج‌ساله، اثر یک موج سرما را کم‌رنگ‌تر می‌کند.",
+      "ساختار منحنی را ببینید: به گزارش AGA، در 10 دسامبر قیمت استریپ زمستان 0.90 دلار زیر قرارداد نزدیک بسته شد که بزرگ‌ترین تخفیف از 28 ژانویهٔ 2026 بود؛ یعنی بازار سرما را عمدتاً به ماه نزدیک نسبت می‌دهد.",
+      "بازار جهانی LNG را فراموش نکنید: هنری هاب از 4.0 دلار در 11 دسامبر به 3.6 دلار در 18 دسامبر رسید، هم‌زمان با افت قیمت‌های آسیا و اروپا."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: از درجه‌روز تا ارزش قرارداد",
+     "t": [
+      "گام اول، HDD یک روز فرضی: بیشینهٔ فرضی 40 و کمینهٔ فرضی 20 درجهٔ فارنهایت؛ میانگین 30 و HDD برابر 35 است.",
+      "گام دوم، کسری هفتگی: 175 منهای 128 یعنی 47 درجه‌روز کمتر از نرمال، معادل 26.86 درصد؛ همان عدد 26.9 درصد گزارش AGA. نسبت به سال قبل، 88 درجه‌روز کمتر یعنی 40.74 درصد.",
+      "گام سوم، مازاد انبار: 3756 منهای 3537 برابر 219 میلیارد فوت مکعب، یعنی 6.19 درصد بالاتر از میانگین پنج‌ساله؛ نزدیک به 6.2 درصدی که AGA گزارش کرد.",
+      "گام چهارم، ارزش دلاری حرکت: افت تسویه از 3.897 به 3.607 دلار یعنی 0.29 دلار بر میلیون BTU، معادل 7.44 درصد. با اندازهٔ قرارداد 10000 میلیون BTU، این حرکت 2900 دلار برای هر قرارداد است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "هفته‌ای گرم‌تر از نرمال به‌خودی‌خود خبر نیست اگر پیش‌بینی‌ها از قبل آن را نشان داده باشند؛ قیمت به غافلگیری واکنش نشان می‌دهد و نوسان در روز گزارش انبار بیشتر است.",
+      "دمای پایهٔ 65 درجه قراردادی آمریکایی است و جمع ملی HDD وزن مناطق مختلف را خلاصه می‌کند؛ یک موج سرما در منطقه‌ای پرمصرف ممکن است اثر بزرگ‌تری از عدد ملی داشته باشد.",
+      "اهرم قراردادهای انرژی بالاست: حرکت 0.29 دلاری در یک روز معادل 2900 دلار برای هر قرارداد بود. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "HDD یا CDD پیش‌بینی‌شده را با نرمال و با سال قبل مقایسه کرده‌اید؟",
+    "تغییر پیش‌بینی میان اجراهای مدل را به‌جای سطح مطلق دما دنبال می‌کنید؟",
+    "مازاد یا کسری انبار نسبت به میانگین پنج‌ساله را محاسبه کرده‌اید؟",
+    "زمان انتشار گزارش هفتگی انبار را در برنامهٔ ریسک خود لحاظ کرده‌اید؟",
+    "ارزش دلاری هر حرکت قیمت را بر پایهٔ اندازهٔ قرارداد می‌دانید؟"
+   ],
+   "mistakes": [
+    "واکنش به دمای امروز به‌جای انحراف آن از پیش‌بینی و نرمال.",
+    "نادیده گرفتن انبار و تولید هنگام تفسیر یک موج سرما.",
+    "یکسان گرفتن اثر HDD ملی با اثر سرما در مناطق پرمصرف.",
+    "دست‌کم گرفتن نوسان روز گزارش انبار و روز دوشنبه."
+   ],
+   "terms": [
+    [
+     "HDD",
+     "درجه‌روز گرمایش؛ مقدار پایین‌بودن دمای میانگین روز از دمای پایه، معیار نیاز به گرمایش."
+    ],
+    [
+     "CDD",
+     "درجه‌روز سرمایش؛ مقدار بالاتربودن دمای میانگین روز از دمای پایه، معیار نیاز به سرمایش."
+    ],
+    [
+     "Weather Surprise",
+     "انحراف دمای واقع‌شده یا پیش‌بینی تازه از انتظار قبلی بازار که قیمت و نوسان را جابه‌جا می‌کند."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Natural gas — Natural gas · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NG%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Natural gas (USD/MMBtu), source Natural gas · Yahoo Finance: daily close 3.579 on 2026-12-22; change over 1 day: 2.29%; change over 1 week: -7.09%; change over 1 month: 4.93%; change over 1 year: -10.17%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "WTI oil — FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-15",
+   "excerpt": "WTI oil (USD/bbl), source FRED DCOILWTICO: daily close 77.73 on 2026-12-15; change over 1 month: -15.47%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "web",
+   "title": "Weekly Regional Heating Degree Days, week ending December 5, 2026 (AGA memo)",
+   "url": "https://www.aga.org/wp-content/uploads/2026/12/WEEKLYREGIONALHDD_Pierson-Paul-4.pdf",
+   "publisher": "American Gas Association (data: NOAA)",
+   "date": "2026-12-05",
+   "excerpt": "A heating degree day is a measure of the coldness of the weather experienced ... A daily mean temperature represents the sum of the high and low reading, divided by two. ... United States 128 216 175 40.7 Warmer 26.9 Warmer",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Natural Gas Storage Hits a 10-Year Mid-December High as January Futures Drop 7.44%",
+   "url": "https://energynewsbeat.co/enb-publisher-picks/natural-gas-storage-hits-a-10-year-mid-december-high-as-january-futures-drop-7-44/",
+   "publisher": "Energy News Beat",
+   "date": "2026-12-18",
+   "excerpt": "Stocks fell by 55 Bcf during the week ... 153 Bcf higher than last year at this time and 219 Bcf above the five-year average of 3,537 Bcf. At 3,756 Bcf, total working gas is above the five-year historical range. ... January 2027 futures settled Thursday, December 17, at $3.607/MMBtu ... lost 29.00 cents per million British thermal units, or 7.44% ... from the $3.897 settle on December 16 ... the lowest settlement since December 8, 2026",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Natural Gas Market Indicators – December 17, 2026",
+   "url": "https://aga.org/research-policy/resource-library/natural-gas-market-indicators-december-17-2026/",
+   "publisher": "American Gas Association",
+   "date": "2026-12-17",
+   "excerpt": "reaching an 11-month high of $3.97/MMBtu on December 10 before easing to $3.90/MMBtu on December 16. On December 10, the strip settled $0.90/MMBtu below the prompt month, its largest discount since January 28, 2026. ... Henry Hub spot prices will average $3.03/MMBtu for the 2026-2027 winter ... Net withdrawals from lower 48 underground storage totaled 55 Bcf for the week ending December 11 ... leaving inventories 6.2% above average and 4.2% above year-ago levels.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Natural gas prices weekly update – JKM, TTF and Henry Hub (21 December 2026)",
+   "url": "https://globallnghub.com/natural-gas-prices-weekly-update-jkm-ttf-and-henry-hub-21-december-2026/",
+   "publisher": "Global LNG Hub",
+   "date": "2026-12-21",
+   "excerpt": "fell to USD 22.5/MBtu on 18 December ... from USD 23.7/MBtu the previous weekend (11 December) ... It rose to USD 22.6/MBtu on 15 December ... fell again to USD 21.3/MBtu on 16 December ... TTF rebounded to USD 21.9/MBtu on 17 December ... It continued to decline on 16 December due to the rollover to February delivery ... a decrease in the number of vessels transiting the Strait of Hormuz ... fell to USD 3.6/MBtu on 18 December ... from USD 4.0/MBtu the previous weekend (11 December)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Degree days — Energy Explained",
+   "url": "https://www.eia.gov/Energyexplained/units-and-calculators/degree-days.php",
+   "publisher": "U.S. Energy Information Administration",
+   "excerpt": "Degree days are measures of how cold or warm a location is. Degree days compare the mean (the high temperature plus the low temperature, divided by 2) outdoor temperature to a standard temperature; we use 65° Fahrenheit (F) in the United States. ... If the mean temperature is above 65°F, we subtract the base temperature (65°F) from the mean, and the result is Cooling Degree Days (CDD).",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Natural Gas futures product overview",
+   "url": "https://www.cmegroup.com/education/courses/introduction-to-natural-gas/nat-gas-product-overview.html",
+   "publisher": "CME Group",
+   "date": "2026-12-23",
+   "excerpt": "Each Henry Hub futures contract represents 10,000 million British thermal units of deliverable natural gas. ... minimum tick price of $.001 per MMBtu ... Heating demand drives natural gas price higher during unusually cold winters.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Weather, Storage, and Natural Gas Price Dynamics: Fundamentals and Volatility",
+   "url": "https://iaee.org/en/students/best_papers/Xiaoyi_Mu2.pdf",
+   "publisher": "Elsevier (published version); IAEE (paper text)",
+   "date": "2007",
+   "excerpt": "the weather surprise variable has a significant effect on the conditional volatility of natural gas prices ... volatility is considerably higher on Monday and the day when natural gas storage report is released ... a significant impact of the weather surprise on both the conditional mean and conditional volatility",
+   "authors": "Xiaoyi Mu",
+   "venue": "Energy Economics (2007)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Weather Forecasting for Weather Derivatives",
+   "url": "https://ideas.repec.org/a/bes/jnlasa/v100y2005p6-16.html",
+   "publisher": "American Statistical Association",
+   "date": "2005",
+   "excerpt": "We take a simple time-series approach to modeling and forecasting daily average temperature in U.S. cities, ... Time-series modeling reveals both strong conditional mean dynamics and conditional variance dynamics ... The approach can easily be used to produce not only short-horizon point forecasts ... We conclude that additional inquiry into nonstructural weather forecasting methods will likely prove useful",
+   "authors": "Sean D. Campbell, Francis X. Diebold",
+   "venue": "Journal of the American Statistical Association, vol. 100, pp. 6-16",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Do Asset Prices Reflect Fundamentals? Freshly Squeezed Evidence from the OJ Market",
+   "url": "https://nber.org/papers/w9515",
+   "publisher": "NBER; published in Journal of Financial Economics 83(2), 2007",
+   "date": "2003-02-24",
+   "excerpt": "cites the frozen concentrated orange juice (FCOJ) futures market as a prominent example ... can explain approximately 50% of the return variation ... only 4.5% of the days in winter coincide with freezing temperatures",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 928,
+ "read_min": 4,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 754,
+ "queue_by": "editor",
+ "publish_at": "2027-04-20T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "NATGAS",
+    "name": "Natural gas",
+    "unit": "USD/MMBtu",
+    "source": "Natural gas · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/NG%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      3.343
+     ],
+     [
+      "2026-06-25",
+      3.231
+     ],
+     [
+      "2026-06-28",
+      3.181
+     ],
+     [
+      "2026-06-29",
+      3.275
+     ],
+     [
+      "2026-06-30",
+      3.22
+     ],
+     [
+      "2026-07-01",
+      3.196
+     ],
+     [
+      "2026-07-05",
+      3.245
+     ],
+     [
+      "2026-07-06",
+      3.265
+     ],
+     [
+      "2026-07-07",
+      3.212
+     ],
+     [
+      "2026-07-08",
+      3.012
+     ],
+     [
+      "2026-07-09",
+      2.94
+     ],
+     [
+      "2026-07-12",
+      2.897
+     ],
+     [
+      "2026-07-13",
+      2.904
+     ],
+     [
+      "2026-07-14",
+      2.924
+     ],
+     [
+      "2026-07-15",
+      2.858
+     ],
+     [
+      "2026-07-16",
+      2.911
+     ],
+     [
+      "2026-07-19",
+      2.86
+     ],
+     [
+      "2026-07-20",
+      2.865
+     ],
+     [
+      "2026-07-21",
+      2.925
+     ],
+     [
+      "2026-07-22",
+      2.916
+     ],
+     [
+      "2026-07-23",
+      2.871
+     ],
+     [
+      "2026-07-26",
+      2.767
+     ],
+     [
+      "2026-07-27",
+      2.662
+     ],
+     [
+      "2026-07-28",
+      2.725
+     ],
+     [
+      "2026-07-29",
+      2.758
+     ],
+     [
+      "2026-07-30",
+      2.747
+     ],
+     [
+      "2026-08-02",
+      2.781
+     ],
+     [
+      "2026-08-03",
+      2.682
+     ],
+     [
+      "2026-08-04",
+      2.688
+     ],
+     [
+      "2026-08-05",
+      2.64
+     ],
+     [
+      "2026-08-06",
+      2.662
+     ],
+     [
+      "2026-08-09",
+      2.794
+     ],
+     [
+      "2026-08-10",
+      2.767
+     ],
+     [
+      "2026-08-11",
+      2.804
+     ],
+     [
+      "2026-08-12",
+      2.727
+     ],
+     [
+      "2026-08-13",
+      2.733
+     ],
+     [
+      "2026-08-16",
+      2.69
+     ],
+     [
+      "2026-08-17",
+      2.776
+     ],
+     [
+      "2026-08-18",
+      2.814
+     ],
+     [
+      "2026-08-19",
+      2.733
+     ],
+     [
+      "2026-08-20",
+      2.773
+     ],
+     [
+      "2026-08-23",
+      2.782
+     ],
+     [
+      "2026-08-24",
+      2.77
+     ],
+     [
+      "2026-08-25",
+      2.842
+     ],
+     [
+      "2026-08-26",
+      2.907
+     ],
+     [
+      "2026-08-27",
+      2.888
+     ],
+     [
+      "2026-08-30",
+      2.935
+     ],
+     [
+      "2026-08-31",
+      2.904
+     ],
+     [
+      "2026-09-01",
+      2.956
+     ],
+     [
+      "2026-09-02",
+      2.913
+     ],
+     [
+      "2026-09-03",
+      2.975
+     ],
+     [
+      "2026-09-07",
+      2.916
+     ],
+     [
+      "2026-09-08",
+      2.822
+     ],
+     [
+      "2026-09-09",
+      2.834
+     ],
+     [
+      "2026-09-10",
+      2.831
+     ],
+     [
+      "2026-09-13",
+      2.896
+     ],
+     [
+      "2026-09-14",
+      2.919
+     ],
+     [
+      "2026-09-15",
+      2.891
+     ],
+     [
+      "2026-09-16",
+      2.901
+     ],
+     [
+      "2026-09-17",
+      2.912
+     ],
+     [
+      "2026-09-20",
+      2.836
+     ],
+     [
+      "2026-09-21",
+      2.965
+     ],
+     [
+      "2026-09-22",
+      3.023
+     ],
+     [
+      "2026-09-23",
+      3.297
+     ],
+     [
+      "2026-09-24",
+      3.196
+     ],
+     [
+      "2026-09-27",
+      3.0
+     ],
+     [
+      "2026-09-28",
+      3.011
+     ],
+     [
+      "2026-09-29",
+      3.026
+     ],
+     [
+      "2026-09-30",
+      2.967
+     ],
+     [
+      "2026-10-01",
+      3.035
+     ],
+     [
+      "2026-10-04",
+      3.066
+     ],
+     [
+      "2026-10-05",
+      3.114
+     ],
+     [
+      "2026-10-06",
+      3.203
+     ],
+     [
+      "2026-10-07",
+      3.168
+     ],
+     [
+      "2026-10-08",
+      3.22
+     ],
+     [
+      "2026-10-11",
+      3.167
+     ],
+     [
+      "2026-10-12",
+      3.283
+     ],
+     [
+      "2026-10-13",
+      3.198
+     ],
+     [
+      "2026-10-14",
+      3.236
+     ],
+     [
+      "2026-10-15",
+      3.116
+     ],
+     [
+      "2026-10-18",
+      3.058
+     ],
+     [
+      "2026-10-19",
+      2.963
+     ],
+     [
+      "2026-10-20",
+      2.79
+     ],
+     [
+      "2026-10-21",
+      2.796
+     ],
+     [
+      "2026-10-22",
+      2.64
+     ],
+     [
+      "2026-10-25",
+      2.602
+     ],
+     [
+      "2026-10-26",
+      2.697
+     ],
+     [
+      "2026-10-27",
+      2.817
+     ],
+     [
+      "2026-10-28",
+      2.952
+     ],
+     [
+      "2026-10-29",
+      2.898
+     ],
+     [
+      "2026-11-02",
+      2.856
+     ],
+     [
+      "2026-11-03",
+      2.895
+     ],
+     [
+      "2026-11-04",
+      2.959
+     ],
+     [
+      "2026-11-05",
+      2.947
+     ],
+     [
+      "2026-11-06",
+      2.998
+     ],
+     [
+      "2026-11-09",
+      3.218
+     ],
+     [
+      "2026-11-10",
+      3.296
+     ],
+     [
+      "2026-11-11",
+      3.215
+     ],
+     [
+      "2026-11-12",
+      3.34
+     ],
+     [
+      "2026-11-13",
+      3.23
+     ],
+     [
+      "2026-11-16",
+      3.122
+     ],
+     [
+      "2026-11-17",
+      3.208
+     ],
+     [
+      "2026-11-18",
+      3.372
+     ],
+     [
+      "2026-11-19",
+      3.268
+     ],
+     [
+      "2026-11-20",
+      3.411
+     ],
+     [
+      "2026-11-23",
+      3.184
+     ],
+     [
+      "2026-11-24",
+      3.323
+     ],
+     [
+      "2026-11-25",
+      3.269
+     ],
+     [
+      "2026-11-27",
+      3.491
+     ],
+     [
+      "2026-11-30",
+      3.383
+     ],
+     [
+      "2026-12-01",
+      3.485
+     ],
+     [
+      "2026-12-02",
+      3.552
+     ],
+     [
+      "2026-12-03",
+      3.659
+     ],
+     [
+      "2026-12-04",
+      3.584
+     ],
+     [
+      "2026-12-07",
+      3.477
+     ],
+     [
+      "2026-12-08",
+      3.607
+     ],
+     [
+      "2026-12-09",
+      3.648
+     ],
+     [
+      "2026-12-10",
+      3.974
+     ],
+     [
+      "2026-12-11",
+      3.971
+     ],
+     [
+      "2026-12-14",
+      3.939
+     ],
+     [
+      "2026-12-15",
+      3.852
+     ],
+     [
+      "2026-12-16",
+      3.897
+     ],
+     [
+      "2026-12-17",
+      3.607
+     ],
+     [
+      "2026-12-18",
+      3.571
+     ],
+     [
+      "2026-12-21",
+      3.499
+     ],
+     [
+      "2026-12-22",
+      3.579
+     ]
+    ]
+   },
+   {
+    "id": "OIL",
+    "name": "WTI oil",
+    "unit": "USD/bbl",
+    "source": "FRED DCOILWTICO",
+    "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+    "pts": [
+     [
+      "2026-06-24",
+      71.92
+     ],
+     [
+      "2026-06-25",
+      69.23
+     ],
+     [
+      "2026-06-28",
+      70.75
+     ],
+     [
+      "2026-06-29",
+      69.5
+     ],
+     [
+      "2026-06-30",
+      68.58
+     ],
+     [
+      "2026-07-01",
+      68.69
+     ],
+     [
+      "2026-07-05",
+      68.55
+     ],
+     [
+      "2026-07-06",
+      70.44
+     ],
+     [
+      "2026-07-07",
+      73.52
+     ],
+     [
+      "2026-07-08",
+      72.08
+     ],
+     [
+      "2026-07-09",
+      71.41
+     ],
+     [
+      "2026-07-12",
+      78.14
+     ],
+     [
+      "2026-07-13",
+      79.34
+     ],
+     [
+      "2026-07-14",
+      79.6
+     ],
+     [
+      "2026-07-15",
+      78.95
+     ],
+     [
+      "2026-07-16",
+      82.49
+     ],
+     [
+      "2026-07-19",
+      83.23
+     ],
+     [
+      "2026-07-20",
+      84.91
+     ],
+     [
+      "2026-07-21",
+      86.83
+     ],
+     [
+      "2026-07-22",
+      92.19
+     ],
+     [
+      "2026-07-23",
+      89.31
+     ],
+     [
+      "2026-07-26",
+      82.61
+     ],
+     [
+      "2026-07-27",
+      79.26
+     ],
+     [
+      "2026-07-28",
+      84.46
+     ],
+     [
+      "2026-07-29",
+      83.59
+     ],
+     [
+      "2026-07-30",
+      84.67
+     ],
+     [
+      "2026-08-02",
+      80.34
+     ],
+     [
+      "2026-08-03",
+      75.77
+     ],
+     [
+      "2026-08-04",
+      75.22
+     ],
+     [
+      "2026-08-05",
+      77.29
+     ],
+     [
+      "2026-08-06",
+      78.18
+     ],
+     [
+      "2026-08-09",
+      82.13
+     ],
+     [
+      "2026-08-10",
+      83.2
+     ],
+     [
+      "2026-08-11",
+      83.27
+     ],
+     [
+      "2026-08-12",
+      81.25
+     ],
+     [
+      "2026-08-13",
+      82.4
+     ],
+     [
+      "2026-08-16",
+      84.5
+     ],
+     [
+      "2026-08-17",
+      84.94
+     ],
+     [
+      "2026-08-18",
+      85.83
+     ],
+     [
+      "2026-08-19",
+      87.83
+     ],
+     [
+      "2026-08-20",
+      87.06
+     ],
+     [
+      "2026-08-23",
+      85.01
+     ],
+     [
+      "2026-08-24",
+      82.36
+     ],
+     [
+      "2026-08-25",
+      82.23
+     ],
+     [
+      "2026-08-26",
+      83.53
+     ],
+     [
+      "2026-08-27",
+      83.4
+     ],
+     [
+      "2026-08-30",
+      85.76
+     ],
+     [
+      "2026-08-31",
+      90.22
+     ],
+     [
+      "2026-09-01",
+      91.01
+     ],
+     [
+      "2026-09-02",
+      91.3
+     ],
+     [
+      "2026-09-03",
+      91.48
+     ],
+     [
+      "2026-09-07",
+      93.03
+     ],
+     [
+      "2026-09-08",
+      96.05
+     ],
+     [
+      "2026-09-09",
+      102.48
+     ],
+     [
+      "2026-09-10",
+      100.05
+     ],
+     [
+      "2026-09-13",
+      101.39
+     ],
+     [
+      "2026-09-14",
+      105.83
+     ],
+     [
+      "2026-09-15",
+      102.43
+     ],
+     [
+      "2026-09-16",
+      101.91
+     ],
+     [
+      "2026-09-17",
+      100.3
+     ],
+     [
+      "2026-09-20",
+      95.78
+     ],
+     [
+      "2026-09-21",
+      94.59
+     ],
+     [
+      "2026-09-22",
+      92.16
+     ],
+     [
+      "2026-09-23",
+      94.61
+     ],
+     [
+      "2026-09-24",
+      92.41
+     ],
+     [
+      "2026-09-27",
+      92.6
+     ],
+     [
+      "2026-09-28",
+      89.38
+     ],
+     [
+      "2026-09-29",
+      90.42
+     ],
+     [
+      "2026-09-30",
+      92.87
+     ],
+     [
+      "2026-10-01",
+      91.11
+     ],
+     [
+      "2026-10-04",
+      89.43
+     ],
+     [
+      "2026-10-05",
+      89.44
+     ],
+     [
+      "2026-10-06",
+      88.28
+     ],
+     [
+      "2026-10-07",
+      91.49
+     ],
+     [
+      "2026-10-08",
+      91.85
+     ],
+     [
+      "2026-10-11",
+      93.74
+     ],
+     [
+      "2026-10-12",
+      94.14
+     ],
+     [
+      "2026-10-13",
+      95.09
+     ],
+     [
+      "2026-10-14",
+      97.97
+     ],
+     [
+      "2026-10-15",
+      101.41
+     ],
+     [
+      "2026-10-18",
+      103.66
+     ],
+     [
+      "2026-10-19",
+      101.79
+     ],
+     [
+      "2026-10-20",
+      97.15
+     ],
+     [
+      "2026-10-21",
+      99.47
+     ],
+     [
+      "2026-10-22",
+      103.27
+     ],
+     [
+      "2026-10-25",
+      101.76
+     ],
+     [
+      "2026-10-26",
+      99.9
+     ],
+     [
+      "2026-10-27",
+      102.78
+     ],
+     [
+      "2026-10-28",
+      102.0
+     ],
+     [
+      "2026-10-29",
+      104.12
+     ],
+     [
+      "2026-11-02",
+      96.46
+     ],
+     [
+      "2026-11-03",
+      96.09
+     ],
+     [
+      "2026-11-04",
+      88.12
+     ],
+     [
+      "2026-11-05",
+      90.52
+     ],
+     [
+      "2026-11-06",
+      90.83
+     ],
+     [
+      "2026-11-09",
+      86.85
+     ],
+     [
+      "2026-11-10",
+      86.04
+     ],
+     [
+      "2026-11-11",
+      86.53
+     ],
+     [
+      "2026-11-12",
+      88.74
+     ],
+     [
+      "2026-11-13",
+      88.56
+     ],
+     [
+      "2026-11-16",
+      85.72
+     ],
+     [
+      "2026-11-17",
+      86.01
+     ],
+     [
+      "2026-11-18",
+      83.26
+     ],
+     [
+      "2026-11-19",
+      83.21
+     ],
+     [
+      "2026-11-20",
+      83.98
+     ],
+     [
+      "2026-11-23",
+      80.17
+     ],
+     [
+      "2026-11-24",
+      82.05
+     ],
+     [
+      "2026-11-25",
+      83.68
+     ],
+     [
+      "2026-11-27",
+      83.08
+     ],
+     [
+      "2026-11-30",
+      82.4
+     ],
+     [
+      "2026-12-01",
+      86.41
+     ],
+     [
+      "2026-12-02",
+      86.99
+     ],
+     [
+      "2026-12-03",
+      84.36
+     ],
+     [
+      "2026-12-04",
+      83.15
+     ],
+     [
+      "2026-12-07",
+      81.59
+     ],
+     [
+      "2026-12-08",
+      82.29
+     ],
+     [
+      "2026-12-09",
+      82.01
+     ],
+     [
+      "2026-12-10",
+      81.91
+     ],
+     [
+      "2026-12-11",
+      77.2
+     ],
+     [
+      "2026-12-14",
+      77.52
+     ],
+     [
+      "2026-12-15",
+      76.08
+     ],
+     [
+      "2026-12-16",
+      78.34
+     ],
+     [
+      "2026-12-17",
+      81.51
+     ],
+     [
+      "2026-12-18",
+      81.25
+     ],
+     [
+      "2026-12-21",
+      81.94
+     ],
+     [
+      "2026-12-22",
+      84.34
+     ]
+    ]
+   }
+  ]
+ }
+}

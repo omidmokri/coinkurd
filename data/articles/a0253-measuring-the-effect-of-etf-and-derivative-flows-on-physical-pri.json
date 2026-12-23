@@ -1,0 +1,1651 @@
+{
+ "slug": "a0253-measuring-the-effect-of-etf-and-derivative-flows-on-physical-pri",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:35:14+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "GOLD",
+  "SILVER"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-22",
+   "close": 3607.3,
+   "chg_1d": -0.79,
+   "chg_1w": -3.5,
+   "chg_1m": 2.61,
+   "chg_1y": -17.78,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "SILVER",
+   "name": "Silver (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-22",
+   "close": 40.977,
+   "chg_1d": -2.26,
+   "chg_1w": -4.57,
+   "chg_1m": -0.14,
+   "chg_1y": -38.7,
+   "source": "COMEX silver futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/SI%3DF/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     8
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     6,
+     7,
+     5
+    ],
+    []
+   ],
+   [
+    [
+     3
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     7
+    ],
+    []
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6
+    ],
+    [
+     4
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     7,
+     6,
+     5
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [],
+    [
+     10
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [
+    7
+   ],
+   [
+    4
+   ]
+  ],
+  "mistakes": [
+   [
+    3
+   ],
+   [],
+   [
+    7
+   ],
+   []
+  ],
+  "terms": [
+   [],
+   [
+    7
+   ],
+   [
+    13
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "211 ÷ 479 × 100",
+      "result": "44.05",
+      "given": {}
+     },
+     {
+      "expr": "211 ÷ 4256 × 100",
+      "result": "4.96",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4256 × 32150.7466 × 3607.3 ÷ 1000000000",
+      "result": "493.6",
+      "given": {
+       "troy ounces per tonne (unit conversion)": 32150.7466,
+       "USD per billion": 1000000000
+      }
+     },
+     {
+      "expr": "4256 ÷ 100",
+      "result": "42.56",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "132002 - 24373",
+      "result": "107629",
+      "given": {}
+     },
+     {
+      "expr": "107629 × 100 ÷ 32150.7466",
+      "result": "334.76",
+      "given": {
+       "troy ounces per tonne (unit conversion)": 32150.7466
+      }
+     },
+     {
+      "expr": "334.76 ÷ 4256 × 100",
+      "result": "7.87",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "97.39 - 71.42",
+      "result": "25.97",
+      "given": {}
+     },
+     {
+      "expr": "25.97 ÷ 97.39 × 100",
+      "result": "26.67",
+      "given": {}
+     },
+     {
+      "expr": "8428 × 5000 ÷ 1000000",
+      "result": "42.14",
+      "given": {
+       "ounces per million": 1000000
+      }
+     },
+     {
+      "expr": "42.14 ÷ 71.42 × 100",
+      "result": "59",
+      "given": {}
+     },
+     {
+      "expr": "4428 × 5000 ÷ 1000000",
+      "result": "22.14",
+      "given": {}
+     },
+     {
+      "expr": "22.14 ÷ 71.42 × 100",
+      "result": "31",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "8.5 ÷ 144 × 100",
+      "result": "5.9",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "اندازه‌گیری اثر جریان‌های ETF و محصولات مشتقه بر قیمت فیزیکی",
+   "dek": "آموزش کمی‌سازی سهم ETFها، موقعیت‌های آتی و موجودی انبار در شکل‌گیری قیمت طلا و نقره، با هم‌واحدکردن گام‌به‌گام داده‌های دسامبر 2026 به تن و اونس.",
+   "sections": [
+    {
+     "h": "بستر موضوع: افت فلزات، خروج نقره از انبارها و رکورد ذخایر ETF طلا",
+     "t": [
+      "طلای آتی بورس کامکس در 22 دسامبر 2026 روی 3607.3 دلار بسته شد؛ −3.5 درصد در یک هفته و −17.78 درصد در یک سال. نقره در 40.977 دلار با −4.57 درصد هفتگی و −38.7 درصد سالانه بسته شد. در 10 دسامبر، روزی که بازار چشم‌انداز افزایش نرخ فدرال رزرو را قیمت‌گذاری کرد، طلای نقد 3.9 درصد و صندوق SPDR Gold Shares (GLD) 4.1 درصد افت کردند.",
+      "در سمت سرمایه‌گذاری، شورای جهانی طلا گزارش داد ETFهای طلا در فصل سوم 211 تن ورودی جذب کردند و ذخایرشان به رکورد 4256 تن رسید، در حالی که تقاضای شمش و سکه به 268 تن کاهش یافت. در چین اما ETFها در نوامبر 8.5 تن فروختند و هم‌زمان برداشت فیزیکی از بورس طلای شانگهای به 144 تن رسید.",
+      "در نقره، فقط در یک هفته 12.5 میلیون اونس از انبارهای کامکس خارج شد و موجودی ثبت‌شده (Registered) از 97.39 میلیون اونس در پایان نوامبر به 71.42 میلیون اونس در 14 دسامبر رسید. هم‌زمان مدیران پول در نقرهٔ استاندارد کامکس موقعیت خالص فروش 4428 قرارداد داشتند.",
+      "این تصویر سه‌لایه (ETF، بازار آتی، انبار فیزیکی) پرسش اصلی را می‌سازد: قیمتی که می‌بینیم چقدر از جریان ابزارهای مالی و چقدر از عرضه و تقاضای فیزیکی می‌آید؟"
+     ]
+    },
+    {
+     "h": "مفهوم: سه مجرای انتقال از ابزار مالی به فلز",
+     "t": [
+      "مجرای اول، ایجاد و بازخرید: در ETF با پشتوانهٔ فیزیکی، ورود پول به صدور واحد تازه و خرید شمش منجر می‌شود و خروج پول به فروش شمش؛ پس جریان ETF مستقیماً تقاضای فیزیکی است، اما با انگیزهٔ مالی.",
+      "مجرای دوم، بازار آتی: بخش بزرگ کشف قیمت در قراردادهای آتی انجام می‌شود و آربیتراژ میان آتی و نقد قیمت فیزیکی را به آن می‌بندد. موقعیت سفته‌بازان و هج‌کنندگان از راه صرف ریسک و «فشار پوشش ریسک» بر قیمت اثر می‌گذارد.",
+      "مجرای سوم، موجودی انبار: انتقال فلز میان دسته‌های ثبت‌شده و واجد شرایط، یا خروج آن از انبار برای تحویل، ظرفیت پاسخ‌گویی بازار به تقاضای ناگهانی را تغییر می‌دهد.",
+      "«در بازار کالا، موجودی انبارها همان نقشی را دارد که دفتر سفارش در بازار سهام؛ قیمت لحظه‌ای می‌گوید امروز چه خبر است و انبار می‌گوید چقدر جا برای غافلگیری مانده.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: مالی‌شدن کالاها و فشار موقعیت‌ها",
+     "t": [
+      "تانگ و شیونگ (2012) در Financial Analysts Journal نشان دادند هم‌زمان با رشد سریع سرمایه‌گذاری شاخصی در کالاها از اوایل دههٔ 2000، قیمت آتی کالاهای غیرانرژی در آمریکا به‌طور فزاینده با نفت همبسته شد.",
+      "گزارش NBER از همین پژوهش، ورود 200 میلیارد دلار به شاخص‌های آتی کالا از اوایل 2000 تا 30 ژوئن 2008 را ثبت می‌کند و نشان می‌دهد افزایش همبستگی با نفت پس از 2004 در کالاهای شاخص‌های پرطرفدار S&P-GSCI و DJ-UBS شدیدتر بود، در حالی که هم‌حرکتی قیمت‌ها در چین در 2006 تا 2008 ثابت ماند؛ یک مقایسهٔ طبیعی که اثر جریان شاخصی را از اثر بنیادی جدا می‌کند.",
+      "کانگ، رونوِن‌هورست و تانگ (2020) در Journal of Finance نشان دادند تغییرات کوتاه‌مدت موقعیت عمدتاً از تقاضای نقدشوندگی معامله‌گران غیرتجاری و تغییرات بلندمدت از تقاضای پوشش ریسک تجاری‌ها می‌آید و این دو با علامت مخالف بر بازده مورد انتظار آتی اثر دارند. دِروُن، نیجمن و فلد (2000) در 20 بازار آتی نشان دادند فشار پوشش ریسک حتی برای بازده دارایی پایه قدرت توضیحی دارد.",
+      "در بازار سهام، بن‌دیوید و همکاران (2018) نشان دادند مالکیت ETF نوسان را بالا می‌برد و خودهمبستگی منفی قیمت را افزایش می‌دهد؛ سازوکار آربیتراژ ETF در فلزات هم مشابه است، هرچند تعمیم مستقیم آن نتایج به طلا نیازمند آزمون جداگانه است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: ترازنامهٔ کاغذ در برابر فلز",
+     "t": [
+      "جریان ETF را به تن تبدیل کنید و با کل تقاضای سرمایه‌گذاری و تقاضای شمش و سکه مقایسه کنید تا سهم «تقاضای مالی» از تقاضای فیزیکی مشخص شود.",
+      "موقعیت خالص مدیران پول در آتی را با اندازهٔ قرارداد به اونس و تن تبدیل کنید تا با ذخایر ETF و موجودی انبار هم‌واحد شود.",
+      "نسبت اعلامیه‌های تحویل به موجودی ثبت‌شده را پایش کنید؛ افزایش آن نشانهٔ فشار فیزیکی است، نه فقط فشار کاغذی.",
+      "تفاوت رفتار مناطق را جدا کنید؛ همان ماهی که ETFهای چینی فروشنده بودند، تقاضای عمده‌فروشی فیزیکی در چین قوی بود.",
+      "اختلاف بازده ETF و قیمت نقد را در روزهای پرنوسان بسنجید تا هزینهٔ ردیابی و فشار بازخرید دیده شود."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: هم‌واحدکردن ETF، آتی و انبار",
+     "t": [
+      "گام 1، سهم ETF از تقاضای سرمایه‌گذاری: ورودی 211 تنی ETFها در فصل سوم، 44.05 درصد از تقاضای سرمایه‌گذاری 479 تنی بود و برابر 4.96 درصد از کل ذخایر 4256 تنی.",
+      "گام 2، ارزش دلاری ذخایر: با تبدیل استاندارد 32150.7466 اونس تروا در هر تن و قیمت 3607.3 دلار، ذخایر 4256 تنی حدود 493.6 میلیارد دلار می‌ارزد. هر 1 درصد خروج از این ذخایر یعنی فروش فیزیکی حدود 42.56 تن.",
+      "گام 3، آتی طلا به تن: مدیران پول 132002 قرارداد خرید و 24373 قرارداد فروش دارند؛ خالص 107629 قرارداد. با اندازهٔ استاندارد 100 اونس برای هر قرارداد طلای کامکس، این موقعیت معادل 334.76 تن یا 7.87 درصد ذخایر ETF است.",
+      "گام 4، فشار فیزیکی در نقره: موجودی ثبت‌شده 25.97 میلیون اونس یا 26.67 درصد کم شد. 8428 اعلامیهٔ تحویل تا 10 دسامبر با 5000 اونس در هر قرارداد برابر 42.14 میلیون اونس است؛ معادل 59 درصد موجودی ثبت‌شدهٔ 14 دسامبر. فروش خالص مدیران پول (4428 قرارداد) معادل 22.14 میلیون اونس یا 31 درصد همان موجودی است.",
+      "گام 5، تقابل منطقه‌ای: فروش 8.5 تنی ETFهای چینی در نوامبر فقط 5.9 درصد برداشت 144 تنی از بورس شانگهای بود. در این ماه جریان کاغذی محلی در برابر تقاضای فیزیکی کوچک بود."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "کاهش موجودی ثبت‌شده همیشه خروج فیزیکی نیست؛ در هفتهٔ اول دسامبر حدود نیمی از افت نقره به جابه‌جایی برچسب میان دسته‌ها شبیه بود و موجودی واجد شرایط اکنون فقط اندکی بالاتر از سطح پایان نوامبر است.",
+      "اعداد با تاریخ‌های متفاوت (فصل سوم، نوامبر، هفتهٔ دسامبر) را نمی‌توان بی‌احتیاط جمع زد؛ هر نسبت را با تاریخ ثبت آن گزارش کنید. اندازهٔ قرارداد و ضریب تبدیل تن هم باید صریح نوشته شوند.",
+      "هم‌زمانی جریان و قیمت علّیت نیست؛ تجربهٔ چین در 2006 تا 2008 نشان داد برای جدا کردن اثر جریان به گروه مقایسه نیاز است. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "همهٔ جریان‌ها و موقعیت‌ها را به یک واحد (تن یا اونس) تبدیل کرده‌ام.",
+    "اندازهٔ قرارداد و ضریب تبدیل را صریح نوشته‌ام.",
+    "تاریخ هر داده را کنار نسبت محاسبه‌شده ثبت کرده‌ام.",
+    "جابه‌جایی برچسب انبار را از خروج واقعی فلز جدا کرده‌ام.",
+    "جریان‌های منطقه‌ای (آمریکا، چین) را جداگانه تحلیل کرده‌ام."
+   ],
+   "mistakes": [
+    "یکی‌گرفتن جریان ETF با کل تقاضای سرمایه‌گذاری.",
+    "مقایسهٔ تعداد قرارداد با تن بدون تبدیل واحد.",
+    "تفسیر هر کاهش موجودی ثبت‌شده به‌عنوان کمبود فیزیکی.",
+    "تعمیم نتیجهٔ یک ماه یا یک بازار به رابطهٔ علّی پایدار."
+   ],
+   "terms": [
+    [
+     "Creation/Redemption",
+     "سازوکار صدور و ابطال واحدهای ETF که در صندوق‌های با پشتوانهٔ فیزیکی به خرید یا فروش شمش منجر می‌شود."
+    ],
+    [
+     "Registered vs Eligible Inventory",
+     "موجودی ثبت‌شده فلزی است که برای تحویل قرارداد آتی آماده است؛ موجودی واجد شرایط در انبار مورد تأیید است اما برای تحویل ثبت نشده."
+    ],
+    [
+     "Hedging Pressure",
+     "اثر عدم توازن موقعیت هج‌کنندگان بر صرف ریسک و بازده قراردادهای آتی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3607.3 on 2026-12-22; change over 1 day: -0.79%; change over 1 week: -3.5%; change over 1 month: 2.61%; change over 1 year: -17.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Silver (ounce) — COMEX silver futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/SI%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Silver (ounce) (USD/oz), source COMEX silver futures · Yahoo Finance: daily close 40.977 on 2026-12-22; change over 1 day: -2.26%; change over 1 week: -4.57%; change over 1 month: -0.14%; change over 1 year: -38.7%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Gold Demand Trends Q3 2026: Investment — Healthy ETF demand contrasts with weaker bar and coin buying",
+   "url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/investment",
+   "publisher": "World Gold Council",
+   "date": "2026-11-03",
+   "excerpt": "Investment demand (excl. OTC) reached 479t in Q3, 14% below the exceptionally strong level recorded in Q3’25 … Global gold ETFs attracted 211t of inflows, taking holdings to a record 4,256t … Bar and coin demand fell to 268t as retail investors awaited a clear price trend. … expectations that US interest rates would remain higher for longer … higher interest rates raised the opportunity cost of holding gold",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "China gold market update: strong wholesale demand in November",
+   "url": "https://www.gold.org/goldhub/gold-focus/2026/12/china-gold-market-update-strong-wholesale-demand-november",
+   "publisher": "World Gold Council",
+   "date": "2026-12-14",
+   "excerpt": "Gold withdrawals from the Shanghai Gold Exchange (SGE) reached 144t in November, up 53% m/m and surging 71% y/y … China's net gold imports continued to rise in October, reaching 149t; 16% higher m/m and the strongest since June … a positive local gold price premium during most of the month drove imports up … Chinese gold ETFs shed 8.5t (RMB6.6bn, US$984mn) in November, snapping their four-month inflow streak … The PBoC reported a 20t gold addition in November, extending its gold accumulation streak to 25 consecutive months … The LBMA Gold Price PM in USD declined 6.6% while the SHAUPM in RMB fell 8.2%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "CFTC gold and silver positioning reports",
+   "url": "https://goldsilver.com/industry-news/goldsilver-news/cftc-gold-silver-positioning-reports/",
+   "publisher": "GoldSilver",
+   "date": "2026-12-18",
+   "excerpt": "managed money held 132,002 long and 24,373 short standard COMEX gold contracts, for a net long of 107,629. ... In standard COMEX silver, the group held 14,078 longs and 18,506 shorts, for a net short of 4,428. ... Compared with December 8, managed-money silver shorts fell by 561 contracts, while longs fell by 1,589. ... The net short grew by 1,028 contracts because the reduction in longs was larger.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Silver Flowing Out of COMEX and London Vaults",
+   "url": "https://www.moneymetals.com/news/2026/12/15/silver-flowing-out-of-comex-and-london-vaults-005442",
+   "publisher": "Money Metals Exchange",
+   "date": "2026-12-15",
+   "excerpt": "Last week, 12.5 million ounces of silver left COMEX vaults, continuing a three-week outflow trend. ... Since November 20, total COMEX silver stocks have dropped by 29.21 million ounces (909 tonnes). ... Meanwhile, December delivery notices reached 8,428 contracts through December 10. This represents 42.14 million ounces, around 56 percent of current registered stocks. ... Over the last three weeks, registered inventory fell by 26.50 million ounces, a 26.2 percent decline. Registered stocks are now at their lowest level since 2023. ... However, approved CME vaults still hold 301 million ounces of silver ... The London Bullion Market Association reported a 28.84-million-ounce decline in its silver inventories in November",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "If You Own Silver, Watch What Is Leaving New York’s Vaults",
+   "url": "https://www.fxempire.com/forecasts/article/if-you-own-silver-watch-what-is-leaving-new-yorks-vaults-1652484",
+   "publisher": "FXEmpire",
+   "date": "2026-12-15",
+   "excerpt": "Registered silver dropped from 97.39 million ounces at November end to 71.42 million ounces by December 14 ... Eligible silver is now only slightly above its end-of-November level, while the total stock has fallen by about 23.7 million ounces. ... In the first week of December, about half of the fall up to then looked like relabeling. ... Silver closed at $41.96 an ounce on December 14, on MetalCharts' figures. That is about 11% below its close on December 9, the day the Federal Reserve raised its benchmark rate. ... Each futures contract is 5,000 ounces.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Gold mining shares fall nearly 7% as gold drops 4% and silver 8% on Fed rate-hike outlook",
+   "url": "https://theoregongroup.com/latest-news/gold-mining-shares-fall-nearly-7-as-gold-drops-4-and-silver-8-on-fed-rate-hike-outlook/",
+   "publisher": "The Oregon Group",
+   "date": "2026-12-11",
+   "excerpt": "Spot gold fell 3.9% to about US$3,682 an ounce on December 10 ... spot silver fell 8.0% to about US$43.14 ... GDX fell 6.9% to US$78.49 ... against a 4.1% fall for the SPDR Gold Shares ETF (GLD) ... to raise its policy rate by 25 basis points to a range of 4.00% to 4.25%. ... The median projection now shows the rate at 4.6% at the end of 2027, about 50 basis points higher than today",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Index Investment and the Financialization of Commodities",
+   "url": "https://ideas.repec.org/a/taf/ufajxx/v68y2012i6p54-74.html",
+   "publisher": "Taylor & Francis (CFA Institute)",
+   "date": "2012-11-01",
+   "excerpt": "The authors found that, concurrent with the rapidly growing index investment in commodity markets since the early 2000s, prices of non-energy commodity futures in the United States have become increasingly correlated with oil prices",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "The Financialization of Commodity Markets (NBER Reporter 2014 No. 2)",
+   "url": "https://www.nber.org/reporter/2014number2/financialization-commodity-markets",
+   "publisher": "NBER",
+   "date": "2014-07-03",
+   "excerpt": "investment inflows to various commodity futures indices from early 2000 to June 30, 2008 totaled $200 billion. ... had little co-movement with stocks or with each other ... futures prices of non-energy commodities became increasingly correlated with oil prices after 2004 ... more pronounced for commodities in the popular S&P-GSCI and DJ-UBS commodity investment indices ... co-movements of commodity futures prices in China remained stable in 2006-8",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Do ETFs Increase Volatility?",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:73:y:2018:i:6:p:2471-2535",
+   "publisher": "Journal of Finance",
+   "date": "2018-12-01",
+   "excerpt": "stocks with higher ETF ownership display significantly higher volatility. ... ETF ownership increases the negative autocorrelation in stock prices. ... stocks with high ETF ownership earn a significant risk premium of up to 56 basis points monthly",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "A Tale of Two Premiums: The Role of Hedgers and Speculators in Commodity Futures Markets",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:75:y:2020:i:1:p:377-417",
+   "publisher": "Journal of Finance",
+   "date": "2020-02-01",
+   "excerpt": "Short-term position changes are driven mainly by the liquidity demands of noncommercial traders, while long-term variation is driven primarily by the hedging demands of commercial traders. These two components influence expected futures returns with opposite signs.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Hedging Pressure Effects in Futures Markets",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v55y2000i3p1437-1456.html",
+   "publisher": "American Finance Association / Wiley",
+   "date": "2000-06-01",
+   "excerpt": "We present a simple model implying that futures risk premia depend on both own‐market and cross‐market hedging pressures. ... Empirical evidence from 20 futures markets, divided into four groups ... (financial, agricultural, mineral, and currency) ... both the futures own hedging pressure and cross‐hedging pressures ... significantly affect futures returns ... These effects remain significant after controlling for a measure of price pressure. ... hedging pressure also contains explanatory power for returns on the underlying asset",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  }
+ ],
+ "words": 1149,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 253,
+ "queue_by": "omid",
+ "publish_at": "2027-04-21T08:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "GOLD",
+    "name": "Gold (ounce)",
+    "unit": "USD/oz",
+    "source": "COMEX gold futures · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/GC%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      4047.6
+     ],
+     [
+      "2026-06-25",
+      4096.3
+     ],
+     [
+      "2026-06-28",
+      4038.9
+     ],
+     [
+      "2026-06-29",
+      4038.5
+     ],
+     [
+      "2026-06-30",
+      4082.4
+     ],
+     [
+      "2026-07-01",
+      4125.7
+     ],
+     [
+      "2026-07-05",
+      4167.5
+     ],
+     [
+      "2026-07-06",
+      4157.4
+     ],
+     [
+      "2026-07-07",
+      4082.4
+     ],
+     [
+      "2026-07-08",
+      4140.8
+     ],
+     [
+      "2026-07-09",
+      4113.7
+     ],
+     [
+      "2026-07-12",
+      4005.7
+     ],
+     [
+      "2026-07-13",
+      4069.7
+     ],
+     [
+      "2026-07-14",
+      4051.8
+     ],
+     [
+      "2026-07-15",
+      3992.1
+     ],
+     [
+      "2026-07-16",
+      4018.8
+     ],
+     [
+      "2026-07-19",
+      4015.9
+     ],
+     [
+      "2026-07-20",
+      4076.4
+     ],
+     [
+      "2026-07-21",
+      4151.9
+     ],
+     [
+      "2026-07-22",
+      4050.2
+     ],
+     [
+      "2026-07-23",
+      4070.8
+     ],
+     [
+      "2026-07-26",
+      4077.0
+     ],
+     [
+      "2026-07-27",
+      4038.7
+     ],
+     [
+      "2026-07-28",
+      4036.3
+     ],
+     [
+      "2026-07-29",
+      4100.1
+     ],
+     [
+      "2026-07-30",
+      4107.0
+     ],
+     [
+      "2026-08-02",
+      4090.5
+     ],
+     [
+      "2026-08-03",
+      4152.6
+     ],
+     [
+      "2026-08-04",
+      4305.2
+     ],
+     [
+      "2026-08-05",
+      4299.6
+     ],
+     [
+      "2026-08-06",
+      4399.7
+     ],
+     [
+      "2026-08-09",
+      4419.7
+     ],
+     [
+      "2026-08-10",
+      4441.1
+     ],
+     [
+      "2026-08-11",
+      4467.5
+     ],
+     [
+      "2026-08-12",
+      4420.4
+     ],
+     [
+      "2026-08-13",
+      4437.3
+     ],
+     [
+      "2026-08-16",
+      4473.7
+     ],
+     [
+      "2026-08-17",
+      4420.6
+     ],
+     [
+      "2026-08-18",
+      4545.3
+     ],
+     [
+      "2026-08-19",
+      4571.4
+     ],
+     [
+      "2026-08-20",
+      4680.6
+     ],
+     [
+      "2026-08-23",
+      4697.8
+     ],
+     [
+      "2026-08-24",
+      4694.5
+     ],
+     [
+      "2026-08-25",
+      4653.3
+     ],
+     [
+      "2026-08-26",
+      4664.0
+     ],
+     [
+      "2026-08-27",
+      4529.9
+     ],
+     [
+      "2026-08-30",
+      4481.5
+     ],
+     [
+      "2026-08-31",
+      4396.4
+     ],
+     [
+      "2026-09-01",
+      4414.6
+     ],
+     [
+      "2026-09-02",
+      4539.9
+     ],
+     [
+      "2026-09-03",
+      4476.6
+     ],
+     [
+      "2026-09-07",
+      4439.0
+     ],
+     [
+      "2026-09-08",
+      4460.7
+     ],
+     [
+      "2026-09-09",
+      4407.3
+     ],
+     [
+      "2026-09-10",
+      4408.9
+     ],
+     [
+      "2026-09-13",
+      4351.9
+     ],
+     [
+      "2026-09-14",
+      4332.8
+     ],
+     [
+      "2026-09-15",
+      4387.5
+     ],
+     [
+      "2026-09-16",
+      4399.7
+     ],
+     [
+      "2026-09-17",
+      4424.9
+     ],
+     [
+      "2026-09-20",
+      4383.9
+     ],
+     [
+      "2026-09-21",
+      4376.4
+     ],
+     [
+      "2026-09-22",
+      4318.4
+     ],
+     [
+      "2026-09-23",
+      4298.0
+     ],
+     [
+      "2026-09-24",
+      4321.2
+     ],
+     [
+      "2026-09-27",
+      4168.4
+     ],
+     [
+      "2026-09-28",
+      4179.7
+     ],
+     [
+      "2026-09-29",
+      4186.7
+     ],
+     [
+      "2026-09-30",
+      4202.3
+     ],
+     [
+      "2026-10-01",
+      4162.3
+     ],
+     [
+      "2026-10-04",
+      4156.8
+     ],
+     [
+      "2026-10-05",
+      4187.1
+     ],
+     [
+      "2026-10-06",
+      4140.7
+     ],
+     [
+      "2026-10-07",
+      4157.0
+     ],
+     [
+      "2026-10-08",
+      4216.3
+     ],
+     [
+      "2026-10-11",
+      4190.6
+     ],
+     [
+      "2026-10-12",
+      4177.3
+     ],
+     [
+      "2026-10-13",
+      4107.9
+     ],
+     [
+      "2026-10-14",
+      4170.1
+     ],
+     [
+      "2026-10-15",
+      4181.1
+     ],
+     [
+      "2026-10-18",
+      4160.1
+     ],
+     [
+      "2026-10-19",
+      4142.6
+     ],
+     [
+      "2026-10-20",
+      4150.0
+     ],
+     [
+      "2026-10-21",
+      4060.4
+     ],
+     [
+      "2026-10-22",
+      4007.9
+     ],
+     [
+      "2026-10-25",
+      4038.4
+     ],
+     [
+      "2026-10-26",
+      4074.6
+     ],
+     [
+      "2026-10-27",
+      4051.6
+     ],
+     [
+      "2026-10-28",
+      4031.4
+     ],
+     [
+      "2026-10-29",
+      3898.9
+     ],
+     [
+      "2026-11-02",
+      3969.6
+     ],
+     [
+      "2026-11-03",
+      3940.4
+     ],
+     [
+      "2026-11-04",
+      4073.0
+     ],
+     [
+      "2026-11-05",
+      4113.5
+     ],
+     [
+      "2026-11-06",
+      4074.9
+     ],
+     [
+      "2026-11-09",
+      4114.5
+     ],
+     [
+      "2026-11-10",
+      4030.2
+     ],
+     [
+      "2026-11-11",
+      4000.5
+     ],
+     [
+      "2026-11-12",
+      3885.3
+     ],
+     [
+      "2026-11-13",
+      3886.3
+     ],
+     [
+      "2026-11-16",
+      3853.0
+     ],
+     [
+      "2026-11-17",
+      3864.2
+     ],
+     [
+      "2026-11-18",
+      3741.9
+     ],
+     [
+      "2026-11-19",
+      3685.5
+     ],
+     [
+      "2026-11-20",
+      3515.4
+     ],
+     [
+      "2026-11-23",
+      3651.4
+     ],
+     [
+      "2026-11-24",
+      3561.9
+     ],
+     [
+      "2026-11-25",
+      3535.8
+     ],
+     [
+      "2026-11-27",
+      3639.6
+     ],
+     [
+      "2026-11-30",
+      3665.8
+     ],
+     [
+      "2026-12-01",
+      3627.7
+     ],
+     [
+      "2026-12-02",
+      3679.5
+     ],
+     [
+      "2026-12-03",
+      3770.9
+     ],
+     [
+      "2026-12-04",
+      3783.3
+     ],
+     [
+      "2026-12-07",
+      3784.8
+     ],
+     [
+      "2026-12-08",
+      3797.1
+     ],
+     [
+      "2026-12-09",
+      3801.8
+     ],
+     [
+      "2026-12-10",
+      3745.8
+     ],
+     [
+      "2026-12-11",
+      3743.7
+     ],
+     [
+      "2026-12-14",
+      3689.6
+     ],
+     [
+      "2026-12-15",
+      3738.1
+     ],
+     [
+      "2026-12-16",
+      3638.8
+     ],
+     [
+      "2026-12-17",
+      3734.6
+     ],
+     [
+      "2026-12-18",
+      3677.9
+     ],
+     [
+      "2026-12-21",
+      3635.9
+     ],
+     [
+      "2026-12-22",
+      3607.3
+     ]
+    ]
+   },
+   {
+    "id": "SILVER",
+    "name": "Silver (ounce)",
+    "unit": "USD/oz",
+    "source": "COMEX silver futures · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/SI%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      58.348
+     ],
+     [
+      "2026-06-25",
+      59.217
+     ],
+     [
+      "2026-06-28",
+      58.175
+     ],
+     [
+      "2026-06-29",
+      59.477
+     ],
+     [
+      "2026-06-30",
+      60.085
+     ],
+     [
+      "2026-07-01",
+      60.643
+     ],
+     [
+      "2026-07-05",
+      61.92
+     ],
+     [
+      "2026-07-06",
+      60.931
+     ],
+     [
+      "2026-07-07",
+      58.164
+     ],
+     [
+      "2026-07-08",
+      60.378
+     ],
+     [
+      "2026-07-09",
+      59.809
+     ],
+     [
+      "2026-07-12",
+      57.634
+     ],
+     [
+      "2026-07-13",
+      58.772
+     ],
+     [
+      "2026-07-14",
+      57.11
+     ],
+     [
+      "2026-07-15",
+      55.898
+     ],
+     [
+      "2026-07-16",
+      56.038
+     ],
+     [
+      "2026-07-19",
+      56.802
+     ],
+     [
+      "2026-07-20",
+      58.835
+     ],
+     [
+      "2026-07-21",
+      60.019
+     ],
+     [
+      "2026-07-22",
+      57.798
+     ],
+     [
+      "2026-07-23",
+      58.656
+     ],
+     [
+      "2026-07-26",
+      58.472
+     ],
+     [
+      "2026-07-27",
+      57.296
+     ],
+     [
+      "2026-07-28",
+      57.863
+     ],
+     [
+      "2026-07-29",
+      58.815
+     ],
+     [
+      "2026-07-30",
+      57.591
+     ],
+     [
+      "2026-08-02",
+      57.667
+     ],
+     [
+      "2026-08-03",
+      60.056
+     ],
+     [
+      "2026-08-04",
+      62.099
+     ],
+     [
+      "2026-08-05",
+      61.439
+     ],
+     [
+      "2026-08-06",
+      63.332
+     ],
+     [
+      "2026-08-09",
+      65.106
+     ],
+     [
+      "2026-08-10",
+      64.769
+     ],
+     [
+      "2026-08-11",
+      65.555
+     ],
+     [
+      "2026-08-12",
+      64.873
+     ],
+     [
+      "2026-08-13",
+      64.988
+     ],
+     [
+      "2026-08-16",
+      66.121
+     ],
+     [
+      "2026-08-17",
+      63.941
+     ],
+     [
+      "2026-08-18",
+      65.734
+     ],
+     [
+      "2026-08-19",
+      68.026
+     ],
+     [
+      "2026-08-20",
+      69.466
+     ],
+     [
+      "2026-08-23",
+      68.541
+     ],
+     [
+      "2026-08-24",
+      68.636
+     ],
+     [
+      "2026-08-25",
+      67.99
+     ],
+     [
+      "2026-08-26",
+      69.429
+     ],
+     [
+      "2026-08-27",
+      66.995
+     ],
+     [
+      "2026-08-30",
+      66.221
+     ],
+     [
+      "2026-08-31",
+      64.618
+     ],
+     [
+      "2026-09-01",
+      64.723
+     ],
+     [
+      "2026-09-02",
+      66.973
+     ],
+     [
+      "2026-09-03",
+      66.047
+     ],
+     [
+      "2026-09-07",
+      66.297
+     ],
+     [
+      "2026-09-08",
+      67.942
+     ],
+     [
+      "2026-09-09",
+      64.284
+     ],
+     [
+      "2026-09-10",
+      64.554
+     ],
+     [
+      "2026-09-13",
+      63.513
+     ],
+     [
+      "2026-09-14",
+      63.236
+     ],
+     [
+      "2026-09-15",
+      64.288
+     ],
+     [
+      "2026-09-16",
+      65.47
+     ],
+     [
+      "2026-09-17",
+      66.556
+     ],
+     [
+      "2026-09-20",
+      65.825
+     ],
+     [
+      "2026-09-21",
+      65.932
+     ],
+     [
+      "2026-09-22",
+      64.382
+     ],
+     [
+      "2026-09-23",
+      63.457
+     ],
+     [
+      "2026-09-24",
+      64.245
+     ],
+     [
+      "2026-09-27",
+      61.22
+     ],
+     [
+      "2026-09-28",
+      60.668
+     ],
+     [
+      "2026-09-29",
+      60.098
+     ],
+     [
+      "2026-09-30",
+      60.725
+     ],
+     [
+      "2026-10-01",
+      59.977
+     ],
+     [
+      "2026-10-04",
+      60.869
+     ],
+     [
+      "2026-10-05",
+      61.168
+     ],
+     [
+      "2026-10-06",
+      59.899
+     ],
+     [
+      "2026-10-07",
+      59.064
+     ],
+     [
+      "2026-10-08",
+      60.67
+     ],
+     [
+      "2026-10-11",
+      60.141
+     ],
+     [
+      "2026-10-12",
+      59.161
+     ],
+     [
+      "2026-10-13",
+      55.55
+     ],
+     [
+      "2026-10-14",
+      56.837
+     ],
+     [
+      "2026-10-15",
+      56.995
+     ],
+     [
+      "2026-10-18",
+      56.974
+     ],
+     [
+      "2026-10-19",
+      57.706
+     ],
+     [
+      "2026-10-20",
+      57.422
+     ],
+     [
+      "2026-10-21",
+      54.764
+     ],
+     [
+      "2026-10-22",
+      53.711
+     ],
+     [
+      "2026-10-25",
+      54.108
+     ],
+     [
+      "2026-10-26",
+      54.293
+     ],
+     [
+      "2026-10-27",
+      53.457
+     ],
+     [
+      "2026-10-28",
+      52.191
+     ],
+     [
+      "2026-10-29",
+      49.097
+     ],
+     [
+      "2026-11-02",
+      50.72
+     ],
+     [
+      "2026-11-03",
+      49.587
+     ],
+     [
+      "2026-11-04",
+      52.12
+     ],
+     [
+      "2026-11-05",
+      52.233
+     ],
+     [
+      "2026-11-06",
+      51.803
+     ],
+     [
+      "2026-11-09",
+      52.564
+     ],
+     [
+      "2026-11-10",
+      51.101
+     ],
+     [
+      "2026-11-11",
+      51.881
+     ],
+     [
+      "2026-11-12",
+      49.972
+     ],
+     [
+      "2026-11-13",
+      49.031
+     ],
+     [
+      "2026-11-16",
+      46.785
+     ],
+     [
+      "2026-11-17",
+      47.288
+     ],
+     [
+      "2026-11-18",
+      44.999
+     ],
+     [
+      "2026-11-19",
+      44.318
+     ],
+     [
+      "2026-11-20",
+      41.035
+     ],
+     [
+      "2026-11-23",
+      43.147
+     ],
+     [
+      "2026-11-24",
+      40.76
+     ],
+     [
+      "2026-11-25",
+      40.052
+     ],
+     [
+      "2026-11-27",
+      43.167
+     ],
+     [
+      "2026-11-30",
+      42.918
+     ],
+     [
+      "2026-12-01",
+      42.798
+     ],
+     [
+      "2026-12-02",
+      44.237
+     ],
+     [
+      "2026-12-03",
+      45.926
+     ],
+     [
+      "2026-12-04",
+      45.683
+     ],
+     [
+      "2026-12-07",
+      44.634
+     ],
+     [
+      "2026-12-08",
+      44.924
+     ],
+     [
+      "2026-12-09",
+      45.467
+     ],
+     [
+      "2026-12-10",
+      43.903
+     ],
+     [
+      "2026-12-11",
+      43.292
+     ],
+     [
+      "2026-12-14",
+      41.73
+     ],
+     [
+      "2026-12-15",
+      42.938
+     ],
+     [
+      "2026-12-16",
+      41.381
+     ],
+     [
+      "2026-12-17",
+      43.322
+     ],
+     [
+      "2026-12-18",
+      42.746
+     ],
+     [
+      "2026-12-21",
+      41.925
+     ],
+     [
+      "2026-12-22",
+      40.977
+     ]
+    ]
+   }
+  ]
+ }
+}

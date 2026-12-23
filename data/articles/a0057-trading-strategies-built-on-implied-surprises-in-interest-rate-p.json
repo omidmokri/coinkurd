@@ -1,0 +1,2199 @@
+{
+ "slug": "a0057-trading-strategies-built-on-implied-surprises-in-interest-rate-p",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:34:37+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "DXY",
+  "EURUSD",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.069,
+   "chg_1d": -0.16,
+   "chg_1w": -0.4,
+   "chg_1m": -2.28,
+   "chg_1y": -9.14,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     8,
+     7,
+     9
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   [
+    [
+     16
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     10,
+     15
+    ],
+    [
+     11,
+     14
+    ],
+    [
+     12,
+     13
+    ]
+   ],
+   [
+    [],
+    [
+     6
+    ],
+    [],
+    [
+     11
+    ],
+    [
+     10,
+     14
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     5
+    ],
+    [
+     5
+    ],
+    [
+     5
+    ],
+    [
+     15,
+     4
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     15,
+     10
+    ],
+    [
+     7
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    16
+   ],
+   [
+    6
+   ],
+   [],
+   [
+    11
+   ],
+   [
+    10
+   ],
+   []
+  ],
+  "mistakes": [
+   [],
+   [
+    6
+   ],
+   [
+    7
+   ],
+   [
+    11,
+    9
+   ]
+  ],
+  "terms": [
+   [
+    16
+   ],
+   [
+    11
+   ],
+   [
+    12
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "70 + 30 + 3",
+      "result": "103",
+      "given": {}
+     },
+     {
+      "expr": "70 ÷ 103 × 100",
+      "result": "67.96",
+      "given": {}
+     },
+     {
+      "expr": "30 ÷ 103 × 100",
+      "result": "29.13",
+      "given": {}
+     },
+     {
+      "expr": "3 ÷ 103 × 100",
+      "result": "2.91",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "67.96 ÷ 100 × 25 + 2.91 ÷ 100 × 50",
+      "result": "18.45",
+      "given": {
+       "hypothetical size of a larger hike (bp)": 50
+      }
+     }
+    ],
+    [
+     {
+      "expr": "56 ÷ (56 + 43) × 100",
+      "result": "56.57",
+      "given": {}
+     },
+     {
+      "expr": "56.57 ÷ 100 × 25",
+      "result": "14.14",
+      "given": {}
+     },
+     {
+      "expr": "18.45 - 14.14",
+      "result": "4.31",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "25 - 18.45",
+      "result": "6.55",
+      "given": {}
+     },
+     {
+      "expr": "18.45 ÷ 6.55",
+      "result": "2.82",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "18.45 ÷ 25 × 1",
+      "result": "0.74",
+      "given": {}
+     },
+     {
+      "expr": "7349.16 × 0.74 ÷ 100",
+      "result": "54.4",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "استراتژی‌های معاملاتی مبتنی بر سوپرایزهای ضمنی در بازارهای پیش‌بینی نرخ بهره",
+   "dek": "بیاموزید که چگونه از احتمال‌های بازارهای پیش‌بینی، سناریوهای غافلگیری نشست بعدی را پیش از وقوع بسازید، عدم‌تقارن آن‌ها را بسنجید و قاعدهٔ واکنش دلار و بازده را پیش از اعلام تصمیم، به‌صورت آموزشی و کمّی طراحی کنید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: نشست ژانویه 2027 که بازارها هنوز درباره‌اش هم‌نظر نیستند",
+     "t": [
+      "فدرال رزرو در 9 دسامبر 2026 دامنهٔ هدف نرخ وجوه فدرال را یک‌چهارم واحد درصد بالا برد و به 4 تا 4.25 درصد رساند؛ رأی کمیته 12 به 0 بود. Cboe همان روز نوشت که در خود تصمیم غافلگیری‌ای نبود، اما نقطه‌چین‌ها دو افزایش یک‌چهارم درصدی دیگر را برای سال بعد نشان می‌داد و 8 نفر از 18 سیاست‌گذار حتی افزایش سوم را محتمل می‌دانستند.",
+      "از این لحظه، کانون توجه بازار پیش‌بینی به نشست ژانویه منتقل شد. در Kalshi احتمال افزایش 25 واحد پایه (bp) در ژانویه از 56 درصد در 8 دسامبر به 70 درصد رسید و احتمال ثابت‌ماندن نرخ از 43 به 30 درصد افت کرد. سه روز بعد، احتمال ثابت‌ماندن در Kalshi به 24 درصد رسید، در حالی که در Polymarket برای همان پرسش 77 درصد ثبت شده بود. این شکاف بزرگ میان دو بازار، نقطهٔ شروع بحث این مقاله است.",
+      "در بازار ارز هم تصویر یکدست نیست: شاخص دلار (DXY) در 21 دسامبر روی 106.16 بسته شد و در یک ماه 2.18 درصد بالا رفته است؛ EUR/USD در 22 دسامبر روی 1.069 بود و بازده 10 سالهٔ خزانهٔ آمریکا 5.02 درصد ثبت شد."
+     ]
+    },
+    {
+     "h": "مفهوم: سوپرایز ضمنی پیش از رویداد، نه پس از آن",
+     "t": [
+      "سوپرایز سیاستی (Monetary Policy Surprise) معمولاً پس از اعلام تصمیم و به‌صورت «تغییر واقعی منهای تغییر مورد انتظار» محاسبه می‌شود. اما معامله‌گر نهادی پیش از نشست به «سوپرایز ضمنی سناریویی» نیاز دارد: اگر بانک مرکزی هر یک از گزینه‌ها را انتخاب کند، غافلگیری بازار چقدر خواهد بود؟ تغییر مورد انتظار از حاصل‌ضرب احتمال هر پیامد در اندازهٔ تغییر نرخ آن ساخته می‌شود؛ همان منطقی که ابزار FedWatch بورس CME با تبدیل قیمت آتی وجوه فدرال به احتمال افزایش یا کاهش 25bp به کار می‌برد.",
+      "نکتهٔ کلیدی عدم‌تقارن است: وقتی بازار یک پیامد را بسیار محتمل می‌داند، وقوع آن سوپرایز کوچکی می‌سازد و وقوع پیامد مقابل، سوپرایز بزرگی. استراتژی‌های مبتنی بر سوپرایز ضمنی دقیقاً روی همین عدم‌تقارن بنا می‌شوند: اندازهٔ ریسک هر سناریو، نه احتمال آن، تعیین‌کنندهٔ طراحی پوشش یا موقعیت است.",
+      "«ذهن ما احتمال‌ها را گرد می‌کند: نود درصد را حتمی می‌بیند و ده درصد را ناممکن؛ بیشتر غافلگیری‌های بازار در همین گردکردن زاده می‌شوند.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: بازار فقط به بخش پیش‌بینی‌نشده واکنش می‌دهد",
+     "t": [
+      "Kuttner با جدا کردن تغییر نرخ هدف به دو بخش پیش‌بینی‌شده و پیش‌بینی‌نشده از طریق آتی وجوه فدرال نشان داد که واکنش بازده اوراق به بخش پیش‌بینی‌شده عملاً صفر است و به بخش پیش‌بینی‌نشده بزرگ و بسیار معنادار. Bernanke و Kuttner برای سهام برآورد کردند که کاهش غیرمنتظرهٔ فرضی 25 واحد پایه‌ای با حدود 1 درصد افزایش شاخص‌های گستردهٔ سهام همراه است.",
+      "Gürkaynak، Sack و Swanson نشان دادند که یک عامل کافی نیست: عامل «نرخ هدف فعلی» و عامل «مسیر آینده سیاست» هر دو لازم‌اند و بیانیه‌ها اثر بسیار بزرگ‌تری بر بازده بلندمدت خزانه دارند. در بازار ارز نیز پژوهش پرتواتر دربارهٔ واکنش نرخ ارز به اقدام‌ها و بیانیه‌های FOMC نتیجه گرفت که بخش غافلگیرکنندهٔ بیانیه بیشترین سهم از تغییرات قابل‌توضیح را دارد.",
+      "دربارهٔ کیفیت خود ابزار، Wolfers و Zitzewitz گزارش کردند که پیش‌بینی‌های بازارهای پیش‌بینی معمولاً نسبتاً دقیق‌اند و از بیشتر معیارهای نسبتاً پیچیده بهتر عمل می‌کنند. پژوهشگران فدرال رزرو نیز Kalshi را به‌عنوان روشی بازارمحور برای سنجش بلادرنگ انتظارات کلان بررسی و با پیش‌بینی‌های پیمایشی مقایسه کرده‌اند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: پنج گام ساخت قاعدهٔ مبتنی بر سوپرایز ضمنی",
+     "t": [
+      "احتمال‌ها را از چند منبع جمع کنید و نرمال کنید؛ جمع قیمت پیامدها به‌دلیل اسپرد و کارمزد ممکن است با 100 برابر نباشد.",
+      "شکاف میان منابع را خودش یک سیگنال کیفیت بدانید: وقتی دو بازار برای یک پرسش ارقامی مانند 24 و 77 درصد نشان می‌دهند، روش قیمت‌گذاری (میانگین بهترین پیشنهاد خرید و فروش در برابر آخرین قیمت معامله) و نقدشوندگی را پیش از هر محاسبه بررسی کنید.",
+      "برای هر سناریو سوپرایز را جداگانه حساب کنید و نسبت بزرگ‌ترین به کوچک‌ترین را به‌عنوان شاخص عدم‌تقارن ثبت کنید.",
+      "عامل نرخ و عامل مسیر را جدا کنید؛ تغییر احتمال نشست‌های بعدی در همان روز، معادل سوپرایز مسیر است.",
+      "حساسیت دارایی به سوپرایز را با رگرسیون روی پنجره‌های زمانی کوتاه اطراف اعلام‌ها برآورد کنید، نه با فرض؛ و قاعدهٔ اندازهٔ موقعیت را پیش از نشست بر اساس زیان سناریوی بدتر ثبت کنید."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: سناریوهای غافلگیری نشست ژانویه",
+     "t": [
+      "گام 1، نرمال‌سازی قیمت‌های 9 دسامبر: جمع سه پیامد Kalshi برابر 103 است؛ پس احتمال نرمال‌شدهٔ افزایش 25bp برابر 67.96 درصد، ثابت‌ماندن 29.13 درصد و افزایش بیشتر از 25bp برابر 2.91 درصد است.",
+      "گام 2، تغییر مورد انتظار: با اندازهٔ فرضی 50bp برای پیامد «بیش از 25bp»، تغییر مورد انتظار نشست ژانویه 18.45 واحد پایه است.",
+      "گام 3، سوپرایز مسیر در روز نشست دسامبر: پیش از نشست، با 56 درصد افزایش و 43 درصد ثابت‌ماندن، احتمال نرمال‌شدهٔ افزایش 56.57 درصد و تغییر مورد انتظار 14.14bp بود. پس بیانیه و نقطه‌چین‌ها حدود 4.31 واحد پایه سوپرایز مسیر برای ژانویه ساختند، در حالی که سوپرایز نرخ دسامبر نزدیک صفر بود (احتمال پیشین 98 درصد).",
+      "گام 4، سناریوها: اگر در ژانویه نرخ 25bp بالا برود، سوپرایز 6.55+ واحد پایه است؛ اگر نرخ ثابت بماند، سوپرایز 18.45- واحد پایه. نسبت عدم‌تقارن 2.82 است، یعنی سناریوی کم‌احتمال‌تر تقریباً سه برابر سنگین‌تر است.",
+      "گام 5، ترجمه به قیمت با فرض خطی‌بودن برآورد Bernanke و Kuttner (1 درصد به ازای 25bp): سوپرایز 18.45- واحد پایه معادل حدود 0.74 درصد واکنش شاخص سهام است که روی S&P 500 با بستهٔ 7349.16 حدود 54.4 واحد می‌شود. این عدد فقط مرتبهٔ بزرگی را نشان می‌دهد، نه پیش‌بینی.",
+      "گام 6، آزمون علامت: در خود 9 دسامبر، با وجود افزایش نرخ و لحن انقباضی، دلار ابتدا جهش کرد اما با حدود 0.14 درصد افت بسته شد و بازده 10 ساله 5.5 واحد پایه پایین آمد. یعنی حتی جهت واکنش ارز به سوپرایز مسیر تضمین‌شده نیست و قاعده باید این احتمال را در نظر بگیرد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "خطای منبع: وقتی Kalshi احتمال ثابت‌ماندن را 24 درصد و Polymarket 77 درصد نشان می‌دهد، هر سوپرایز ضمنی که فقط بر یکی تکیه کند، ممکن است صرفاً بازتاب نقدشوندگی یا روش قیمت‌گذاری همان بازار باشد.",
+      "خطای مدل: ضریب Bernanke و Kuttner از دوره‌ای دیگر و برای سهام برآورد شده و انتقال خطی آن به رژیم کنونی یا به بازار ارز معتبر نیست؛ واکنش جفت‌ارزها به سیاست بانک مرکزی طرف مقابل نیز وابسته است. همچنین Kuttner نشان داد که اقدام غافلگیرکننده اثر کمی بر انتظار اقدام‌های نزدیک بعدی دارد، پس سوپرایز یک نشست را به نشست‌های بعد تعمیم ندهید.",
+      "ریسک اجرا: در دقایق اعلام، اسپرد ارز و اوراق باز می‌شود و قیمت ممکن است پیش از رسیدن به سطح تعادل نوسان دوطرفه داشته باشد؛ همان رفت‌وبرگشتی که دلار در 9 دسامبر تجربه کرد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "احتمال‌ها را از دست‌کم دو بازار پیش‌بینی و FedWatch جمع و نرمال کردید؟",
+    "روش قیمت‌گذاری هر بازار (میانگین پیشنهادها یا آخرین معامله) را بررسی کردید؟",
+    "سوپرایز هر سناریو و نسبت عدم‌تقارن را پیش از نشست ثبت کردید؟",
+    "عامل نرخ را از عامل مسیر جدا کردید؟",
+    "حساسیت دارایی را از داده‌های رویدادی خودتان برآورد کردید، نه از یک ضریب قدیمی؟",
+    "اندازهٔ موقعیت را بر اساس زیان سناریوی سنگین‌تر تعیین کردید؟"
+   ],
+   "mistakes": [
+    "یکی‌گرفتن احتمال بالا با سوپرایز صفر؛ پیامد کم‌احتمال سوپرایز بزرگ می‌سازد.",
+    "تکیه بر یک بازار پیش‌بینی منفرد با نقدشوندگی کم.",
+    "فرض اینکه افزایش نرخ همیشه دلار را تقویت می‌کند؛ روز 9 دسامبر خلاف آن را نشان داد.",
+    "نادیده گرفتن بیانیه و نقطه‌چین‌ها و توجه فقط به تصمیم نرخ."
+   ],
+   "terms": [
+    [
+     "Implied Surprise",
+     "تفاوت تغییر نرخ در یک سناریو با تغییر مورد انتظاری که از احتمال‌های بازار ساخته می‌شود."
+    ],
+    [
+     "Path Factor",
+     "بخشی از غافلگیری سیاستی که به مسیر آیندهٔ نرخ مربوط است و بیشتر از بیانیه‌ها می‌آید."
+    ],
+    [
+     "Prediction Market",
+     "بازاری که قیمت قراردادهای دودویی آن تقریبی از احتمال ضمنی پیامدهاست."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.069 on 2026-12-22; change over 1 day: -0.16%; change over 1 week: -0.4%; change over 1 month: -2.28%; change over 1 year: -9.14%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Fed Interest Rate Odds: January Hike Chances Surge to 70% After December Increase",
+   "url": "https://news.kalshi.com/p/fed-interest-rate-odds-january-hike-chances-surge-to-70-after-december-increase",
+   "publisher": "Kalshi News",
+   "date": "2026-12-09",
+   "excerpt": "Kalshi's market for the Fed's January meeting shows a 70% chance of a 25-basis-point rate hike, up from 56% on Dec. 8, 2026. ... Traders also see a 30% chance of rates remaining unchanged, down from 43%, ... a 3% chance of an increase of more than 25 basis points. ... Kalshi priced a 98% chance of a December increase",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Fed January hold odds fall on Kalshi",
+   "url": "https://unusualwhales.com/news/fed-january-hold-odds-fall-kalshi-2026-12-12",
+   "publisher": "Unusual Whales",
+   "date": "2026-12-12",
+   "excerpt": "Kalshi traders now price a 24% chance of no change in January, compared with 34% a day earlier. ... where traders priced a 77% chance of no change, compared with 24% on Kalshi.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Hawkish Hike, Weaker Dollar: Inside the Fed Day Reversal",
+   "url": "https://www.babypips.com/news/headline-hawkish-hike-weaker-dollar-inside-fed-day-reversal-2026-12-10",
+   "publisher": "BabyPips",
+   "date": "2026-12-10",
+   "excerpt": "raised interest rates by 25 basis points to a 4.00% to 4.25% range during their December 2026 meeting ... voted unanimously in favor of the hike ... initially spiked on the hike announcement but wound up erasing these gains and more ... ultimately closing about 0.14% lower. ... fell 5.5 basis points to about 4.96%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Federal Reserve issues FOMC statement",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2026-12-09",
+   "excerpt": "December 09, 2026 ... The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent ... Inflation remains elevated. ... approved the following statement for release by a 12-0 vote",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "No Surprise on Rate Hike, Plenty on What’s Ahead",
+   "url": "https://www.cboe.com/insights/posts/no-surprise-on-rate-hike-plenty-on-whats-ahead/",
+   "publisher": "Cboe Global Markets",
+   "date": "2026-12-09",
+   "excerpt": "There were no surprises on the Federal Reserve’s decision to raise interest rates by a quarter point today … which had policymakers penciling in two quarter-point hikes next year, compared with none at September’s meeting … eight of the 18 policymakers think a third hike might be needed … Treasury yields fell despite potential rate hikes ahead.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Monetary policy surprises and interest rates: Evidence from the Fed funds futures market",
+   "url": "https://ideas.repec.org/a/eee/moneco/v47y2001i3p523-544.html",
+   "publisher": "Elsevier",
+   "date": "2001-06-01",
+   "excerpt": "using data from the futures market for federal funds to separate changes in the target funds rate into anticipated and unanticipated components. Bond rates' response to anticipated changes is essentially zero, while their response to unanticipated movements is large and highly significant. Surprise policy actions have little effect on near-term expectations of future actions, which helps explain the failure of the expectations hypothesis on the short end of the yield curve.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Do Actions Speak Louder Than Words? The Response of Asset Prices to Monetary Policy Actions and Statements",
+   "url": "https://econpapers.repec.org/RePEc:ijc:ijcjou:y:2005:q:2:a:2",
+   "publisher": "International Journal of Central Banking",
+   "date": "2005-05-01",
+   "excerpt": "We test whether these effects are adequately captured by a single factor-changes in the federal funds rate target - and find that they are not. Instead, we find that two factors are required. These factors have a structural interpretation as a current federal funds rate target factor and a future path of policy factor, with the latter closely associated with Federal Open Market Committee statements. ... using a new intraday data set going back to 1990. ... with statements having a much greater impact on longer-term Treasury yields.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Prediction Markets",
+   "url": "https://econpapers.repec.org/RePEc:aea:jecper:v:18:y:2004:i:2:p:107-126",
+   "publisher": "American Economic Association (EconPapers record)",
+   "date": "2004",
+   "excerpt": "market-generated forecasts are typically fairly accurate, and that they outperform most moderately sophisticated benchmarks.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Kalshi and the Rise of Macro Markets",
+   "url": "https://federalreserve.gov/econres/feds/kalshi-and-the-rise-of-macro-markets.htm",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2026-02-18",
+   "excerpt": "Prediction markets offer a new market-based approach to measuring macroeconomic expectations in real-time. [The authors assess the accuracy of forecasts from Kalshi, a federally regulated prediction market, compare them with survey-based and other market-implied forecasts, and study how the market reacts to economic news and policy signals.]",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "The high-frequency response of exchange rates to monetary policy actions and statements",
+   "url": "https://ideas.repec.org/a/eee/jbfina/v35y2011i2p478-489.html",
+   "publisher": "Elsevier",
+   "date": "2011",
+   "excerpt": "investigates the impact of US monetary policy on the level and volatility of exchange rates ... news about monetary policy stemming separately from policy decisions ... the surprise component of statements accounting for most of the explainable variation ... exchange rates tend to absorb FOMC monetary surprises",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "What Explains the Stock Market's Reaction to Federal Reserve Policy?",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:60:y:2005:i:3:p:1221-1257",
+   "publisher": "Journal of Finance",
+   "date": "2005-06-01",
+   "excerpt": "a hypothetical unanticipated 25-basis-point cut in the federal funds rate target is associated with about a 1% increase in broad stock indexes ... effects on expected excess returns account for the largest part of the response of stock prices",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 15
+  },
+  {
+   "kind": "ref",
+   "title": "Understanding the CME Group FedWatch Tool Methodology",
+   "url": "https://www.cmegroup.com/articles/2023/understanding-the-cme-group-fedwatch-tool-methodology.html",
+   "publisher": "CME Group",
+   "date": "2023-01-01",
+   "excerpt": "remembering the EFFR(Avg) is simply 100 – current contract price for said month ... EFFR(Start)T = { EFFR(Avg)T – [ (M/M+N) * EFFR(End)T ] } / (N/M+N) ... Then calculate the equivalent number of 25bp hikes or cuts: (Expected EFFR Change)/0.25. ... this tool calculates the probability of a hike/cut of 25bps, and the probability of no hikes/cuts.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 16
+  }
+ ],
+ "words": 1263,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 57,
+ "queue_by": "omid",
+ "publish_at": "2027-04-24T04:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   },
+   {
+    "id": "EURUSD",
+    "name": "EUR/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      1.1394
+     ],
+     [
+      "2026-07-01",
+      1.1383
+     ],
+     [
+      "2026-07-02",
+      1.1399
+     ],
+     [
+      "2026-07-03",
+      1.1448
+     ],
+     [
+      "2026-07-06",
+      1.1415
+     ],
+     [
+      "2026-07-07",
+      1.1433
+     ],
+     [
+      "2026-07-08",
+      1.1404
+     ],
+     [
+      "2026-07-09",
+      1.1435
+     ],
+     [
+      "2026-07-10",
+      1.143
+     ],
+     [
+      "2026-07-13",
+      1.1424
+     ],
+     [
+      "2026-07-14",
+      1.1405
+     ],
+     [
+      "2026-07-15",
+      1.1406
+     ],
+     [
+      "2026-07-16",
+      1.1467
+     ],
+     [
+      "2026-07-17",
+      1.1435
+     ],
+     [
+      "2026-07-20",
+      1.1426
+     ],
+     [
+      "2026-07-21",
+      1.1418
+     ],
+     [
+      "2026-07-22",
+      1.1408
+     ],
+     [
+      "2026-07-23",
+      1.1392
+     ],
+     [
+      "2026-07-24",
+      1.1377
+     ],
+     [
+      "2026-07-27",
+      1.1389
+     ],
+     [
+      "2026-07-28",
+      1.1367
+     ],
+     [
+      "2026-07-29",
+      1.138
+     ],
+     [
+      "2026-07-30",
+      1.1476
+     ],
+     [
+      "2026-07-31",
+      1.1485
+     ],
+     [
+      "2026-08-03",
+      1.1535
+     ],
+     [
+      "2026-08-04",
+      1.1515
+     ],
+     [
+      "2026-08-05",
+      1.1554
+     ],
+     [
+      "2026-08-06",
+      1.1542
+     ],
+     [
+      "2026-08-07",
+      1.1535
+     ],
+     [
+      "2026-08-10",
+      1.1555
+     ],
+     [
+      "2026-08-11",
+      1.154
+     ],
+     [
+      "2026-08-12",
+      1.1545
+     ],
+     [
+      "2026-08-13",
+      1.1534
+     ],
+     [
+      "2026-08-14",
+      1.1567
+     ],
+     [
+      "2026-08-17",
+      1.1593
+     ],
+     [
+      "2026-08-18",
+      1.1576
+     ],
+     [
+      "2026-08-19",
+      1.1605
+     ],
+     [
+      "2026-08-20",
+      1.1681
+     ],
+     [
+      "2026-08-21",
+      1.1699
+     ],
+     [
+      "2026-08-24",
+      1.1664
+     ],
+     [
+      "2026-08-25",
+      1.1662
+     ],
+     [
+      "2026-08-26",
+      1.1669
+     ],
+     [
+      "2026-08-27",
+      1.1645
+     ],
+     [
+      "2026-08-28",
+      1.1643
+     ],
+     [
+      "2026-08-31",
+      1.1596
+     ],
+     [
+      "2026-09-01",
+      1.159
+     ],
+     [
+      "2026-09-02",
+      1.1578
+     ],
+     [
+      "2026-09-03",
+      1.1615
+     ],
+     [
+      "2026-09-04",
+      1.1622
+     ],
+     [
+      "2026-09-07",
+      1.1622
+     ],
+     [
+      "2026-09-08",
+      1.1614
+     ],
+     [
+      "2026-09-09",
+      1.1652
+     ],
+     [
+      "2026-09-10",
+      1.1616
+     ],
+     [
+      "2026-09-11",
+      1.1592
+     ],
+     [
+      "2026-09-14",
+      1.1551
+     ],
+     [
+      "2026-09-15",
+      1.1539
+     ],
+     [
+      "2026-09-16",
+      1.1537
+     ],
+     [
+      "2026-09-17",
+      1.1481
+     ],
+     [
+      "2026-09-18",
+      1.146
+     ],
+     [
+      "2026-09-21",
+      1.149
+     ],
+     [
+      "2026-09-22",
+      1.1463
+     ],
+     [
+      "2026-09-23",
+      1.1411
+     ],
+     [
+      "2026-09-24",
+      1.1367
+     ],
+     [
+      "2026-09-25",
+      1.1403
+     ],
+     [
+      "2026-09-28",
+      1.1378
+     ],
+     [
+      "2026-09-29",
+      1.1355
+     ],
+     [
+      "2026-09-30",
+      1.1355
+     ],
+     [
+      "2026-10-01",
+      1.1298
+     ],
+     [
+      "2026-10-02",
+      1.1225
+     ],
+     [
+      "2026-10-05",
+      1.1204
+     ],
+     [
+      "2026-10-06",
+      1.1269
+     ],
+     [
+      "2026-10-07",
+      1.1177
+     ],
+     [
+      "2026-10-08",
+      1.1186
+     ],
+     [
+      "2026-10-09",
+      1.1206
+     ],
+     [
+      "2026-10-12",
+      1.1181
+     ],
+     [
+      "2026-10-13",
+      1.1188
+     ],
+     [
+      "2026-10-14",
+      1.1195
+     ],
+     [
+      "2026-10-15",
+      1.1208
+     ],
+     [
+      "2026-10-16",
+      1.1253
+     ],
+     [
+      "2026-10-19",
+      1.1225
+     ],
+     [
+      "2026-10-20",
+      1.1215
+     ],
+     [
+      "2026-10-21",
+      1.1234
+     ],
+     [
+      "2026-10-22",
+      1.1205
+     ],
+     [
+      "2026-10-23",
+      1.1193
+     ],
+     [
+      "2026-10-26",
+      1.1188
+     ],
+     [
+      "2026-10-27",
+      1.115
+     ],
+     [
+      "2026-10-28",
+      1.1133
+     ],
+     [
+      "2026-10-29",
+      1.113
+     ],
+     [
+      "2026-10-30",
+      1.1172
+     ],
+     [
+      "2026-11-02",
+      1.1216
+     ],
+     [
+      "2026-11-03",
+      1.1179
+     ],
+     [
+      "2026-11-04",
+      1.1267
+     ],
+     [
+      "2026-11-05",
+      1.1224
+     ],
+     [
+      "2026-11-06",
+      1.1165
+     ],
+     [
+      "2026-11-09",
+      1.1193
+     ],
+     [
+      "2026-11-10",
+      1.1214
+     ],
+     [
+      "2026-11-11",
+      1.1127
+     ],
+     [
+      "2026-11-12",
+      1.1081
+     ],
+     [
+      "2026-11-13",
+      1.1052
+     ],
+     [
+      "2026-11-16",
+      1.1014
+     ],
+     [
+      "2026-11-17",
+      1.0989
+     ],
+     [
+      "2026-11-18",
+      1.0968
+     ],
+     [
+      "2026-11-19",
+      1.0992
+     ],
+     [
+      "2026-11-20",
+      1.099
+     ],
+     [
+      "2026-11-23",
+      1.0939
+     ],
+     [
+      "2026-11-24",
+      1.0963
+     ],
+     [
+      "2026-11-25",
+      1.0935
+     ],
+     [
+      "2026-11-26",
+      1.0975
+     ],
+     [
+      "2026-11-27",
+      1.0957
+     ],
+     [
+      "2026-11-30",
+      1.0894
+     ],
+     [
+      "2026-12-01",
+      1.0907
+     ],
+     [
+      "2026-12-02",
+      1.0856
+     ],
+     [
+      "2026-12-03",
+      1.0827
+     ],
+     [
+      "2026-12-04",
+      1.0801
+     ],
+     [
+      "2026-12-07",
+      1.0865
+     ],
+     [
+      "2026-12-08",
+      1.0846
+     ],
+     [
+      "2026-12-09",
+      1.088
+     ],
+     [
+      "2026-12-10",
+      1.0855
+     ],
+     [
+      "2026-12-11",
+      1.082
+     ],
+     [
+      "2026-12-14",
+      1.0754
+     ],
+     [
+      "2026-12-15",
+      1.0733
+     ],
+     [
+      "2026-12-16",
+      1.0704
+     ],
+     [
+      "2026-12-17",
+      1.0711
+     ],
+     [
+      "2026-12-18",
+      1.0704
+     ],
+     [
+      "2026-12-21",
+      1.0707
+     ],
+     [
+      "2026-12-22",
+      1.069
+     ]
+    ]
+   },
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   }
+  ]
+ }
+}
