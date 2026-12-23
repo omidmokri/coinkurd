@@ -61,7 +61,7 @@
   }
   /* The price chip in the header, on every page and in the apps: it takes turns through coins, gold, silver, currencies,
      indices and big stocks, one every few seconds, all in US dollars. Coins are live (Binance socket, assets/live.js,
-     through hidden probes); the rest come from /data/quotes.json (scripts/quotes.py, Yahoo, every 15 minutes).
+     through hidden probes); the rest come from /data/quotes.json (scripts/quotes.py, Yahoo; gold and silver the spot ounce, live below).
      Hover or focus holds it still; with reduced motion it changes without moving, more slowly. */
   var Q = [
     ['BTC', 'c', 'بیت‌کوین', 'بیتکۆین', 'Bitcoin', 'BTC'],
@@ -94,7 +94,7 @@
       e.preventDefault(); w.ekDeck.open('market', (w.ekNX && w.ekNX.door && w.ekNX.door('market')) || a);
     });
     var tv = a.querySelector('.nx-tv'), sy = tv.querySelector('.nx-sym'), pb = tv.querySelector('b'), cg = tv.querySelector('.nx-chg'), now = a.querySelector('.nx-now');
-    var quotes = {}, k = 0, held = false, timer = null;
+    var quotes = {}, k = 0, held = false, timer = null, spotQ = {}, spotT = null;
     /* in a world language (German, Urdu …) the English name goes through the page translator (assets/i18n.js) by
        itself: joined to its price it has no entry, and the chip and its spoken text stayed English */
     function W(t) { return world() && w.ekTr ? w.ekTr(t) : t; }
@@ -110,7 +110,10 @@
         if (!r || !(r.p > 0)) return null;
         return { t: fmtUsd(r.p), c: r.ch != null ? r.ch : r.pc > 0 ? (r.p / r.pc - 1) * 100 : null, at: r.t };
       }
-      var o = quotes[q[0]]; if (!o || !(o.p > 0)) return null;
+      var o = quotes[q[0]], sp = spotQ[q[0]];
+      /* gold and silver: the live bid when it is newer than the recorded price; the previous close stays the recorded one */
+      if (sp && (!o || !(o.t > sp.t))) return { t: '$' + num(sp.p, o && o.d != null ? o.d : (q[0] === 'GOLD' ? 1 : 2)), c: o && o.pc > 0 ? (sp.p / o.pc - 1) * 100 : null, live: Date.now() / 1000 - sp.t < 120, at: sp.t };
+      if (!o || !(o.p > 0)) return null;
       var dgt = o.d != null ? o.d : o.p >= 1000 ? 0 : 2;
       return { t: (q[1] === 'f' || q[1] === 'i' ? '' : '$') + num(o.p, dgt), c: o.pc > 0 ? (o.p / o.pc - 1) * 100 : null, at: o.t };
     }
@@ -136,6 +139,25 @@
         }
       }
     }
+    /* gold and silver follow the spot ounce live, as /market's gold chart does: the site's own server reads the bid
+       every few seconds (77-216-236-152.sslip.io/v1/spot, Swissquote), and the chip asks it every 10 seconds while the
+       page is in view. Without it, the recorded price of /data/quotes.json stays (Omid Dabbaghchi Mokri, 2026-12-23) */
+    var SPOTU = 'https://77-216-236-152.sslip.io/v1/spot', SPOTK = { XAUUSD: 'GOLD', XAGUSD: 'SILVER' };
+    function spotLive() {
+      clearTimeout(spotT); spotT = setTimeout(spotLive, 10000);
+      if (d.hidden || !w.fetch) return;
+      fetch(SPOTU).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || !j.q || typeof j.q !== 'object') return;
+        var now = Date.now() / 1000, ch = false;
+        Object.keys(SPOTK).forEach(function (pr) {
+          var o = j.q[pr], p = o && +o.p, t = o && +o.t;
+          if (!(p > 0) || !isFinite(p) || !(t > 0) || now - t > 4 * 86400) return;
+          spotQ[SPOTK[pr]] = { p: p, t: t }; ch = true;
+        });
+        if (ch && (Q[k][0] === 'GOLD' || Q[k][0] === 'SILVER')) { var v = val(Q[k]); if (v) paint(Q[k], v); }
+      }, function () { });
+    }
+    d.addEventListener('visibilitychange', function () { if (!d.hidden) spotLive(); });
     function run() { clearInterval(timer); timer = setInterval(function () { if (!held && !d.hidden) show(true); }, RM ? 8000 : 4200); }
     ['mouseenter', 'focus'].forEach(function (ev) { a.addEventListener(ev, function () { held = true; }); });
     ['mouseleave', 'blur'].forEach(function (ev) { a.addEventListener(ev, function () { held = false; }); });
@@ -146,13 +168,13 @@
     fetch('/data/quotes.json?v=' + Math.floor(Date.now() / 3e5)).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.q) quotes = j.q; show(false); }, function () { });
     /* until the socket speaks, coins show the site's recorded price, and the title says when it was recorded */
     ticker().then(function () { seed(); show(false); }, function () { });
-    run(); live();
+    run(); live(); spotLive();
     /* back online after a drop (assets/offline.js): fresh recorded prices, then the live feed again */
     w.addEventListener('ek-online', function () {
       tickP = null;
       fetch('/data/quotes.json?v=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.q) quotes = j.q; show(false); }, function () { });
       ticker().then(function () { seed(); show(false); }, function () { });
-      live();
+      live(); spotLive();
     });
   }
   w.nxUI = { seed: seed, esc: esc, lang: lang, pick: pick, tri: tri, dg: dg, magnet: magnet, ticker: ticker, live: live, fmtUsd: fmtUsd, hhmm: hhmm, RM: RM, FINE: FINE };
