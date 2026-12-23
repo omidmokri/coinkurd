@@ -156,8 +156,9 @@ def articles_on_disk(*dirs):
 
 
 # ------------------------------------------------------------------------------------------------ --titles
-def make_titles(max_calls=40):
+def make_titles(max_calls=40, seconds=840):
     import articles as A
+    A.DEADLINE = time.time() + seconds                 # leaves the job time to commit what it made
     q = load_queue()
     items = q["items"]
     if len(items) >= TARGET:
@@ -196,6 +197,8 @@ Answer as JSON: {{"titles": ["...", "..."]}}"""
             r, _ = A.gem(prompt, think="low", temperature=0.9, max_tokens=8000)
         except Exception as ex:  # noqa: BLE001
             print("::warning::titles call failed:", ex)
+            if "time is up" in str(ex):
+                break
             time.sleep(10)
             continue
         added = 0
