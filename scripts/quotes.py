@@ -6,6 +6,9 @@ Android and Windows apps show, and the Windows app's tray): gold, silver, the ma
 large US stocks and the main coins. Writes data/quotes.json; assets/nx.js and the Windows app read it.
 
 Sources (free, no key, each already used by the site from GitHub's runners, see scripts/markets.py):
+  - Gold and silver: the spot ounce (XAU/USD, XAG/USD), as on /market and TradingView's OANDA:XAUUSD, not COMEX
+    futures (which run about $10 above it): Swissquote's public quote (bid), the previous forex day's close from the
+    site's own Dukascopy store (data/fxo, scripts/fx_ohlc.py). When Swissquote fails, the store's last hour.
   - Yahoo Finance chart API (meta.regularMarketPrice): futures, FX, indices, stocks. Unofficial, so when it fails
     the site's own last daily close (data/markets/index.json, scripts/markets.py) is used and marked "close".
   - Binance public market data: the coins (the browser replaces them with the live socket price anyway).
@@ -16,9 +19,10 @@ import json
 import math
 import os
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import requests
+from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "quotes.json")
@@ -28,13 +32,16 @@ MAX_AGE = 4 * 86400
 
 # id: (Yahoo symbol, group, decimals) — the order is the chip's order of appearance between the coins
 YAHOO = {
-    "GOLD": ("GC=F", "metal", 1), "SILVER": ("SI=F", "metal", 2),
     "EURUSD": ("EURUSD=X", "fx", 4), "GBPUSD": ("GBPUSD=X", "fx", 4), "USDJPY": ("JPY=X", "fx", 2),
     "NDX": ("^NDX", "index", 0), "SPX": ("^GSPC", "index", 0),
     "AAPL": ("AAPL", "stock", 2), "MSFT": ("MSFT", "stock", 2), "NVDA": ("NVDA", "stock", 2), "AMZN": ("AMZN", "stock", 2),
     "GOOGL": ("GOOGL", "stock", 2), "META": ("META", "stock", 2), "TSLA": ("TSLA", "stock", 2),
 }
 COINS = {"BTC": "BTCUSDT", "ETH": "ETHUSDT", "SOL": "SOLUSDT"}
+# id: (metal, decimals) — spot gold and silver in US dollars per ounce (Omid Dabbaghchi Mokri, 2026-12-23)
+SPOT = {"GOLD": ("XAU", 1), "SILVER": ("XAG", 2)}
+FXO = os.path.join(ROOT, "data", "fxo")
+NY = ZoneInfo("America/New_York")
 
 
 def ok(v):
@@ -67,6 +74,57 @@ def binance(sym):
     raise ValueError("binance failed")
 
 
+def fx_day(t):
+    """the forex day a moment belongs to: 17:00 to 17:00 New York, dated by the day it ends on (as scripts/fx_ohlc.py)"""
+    d = (datetime.fromtimestamp(t, timezone.utc).astimezone(NY) + timedelta(hours=7)).date()
+    return int(datetime(d.year, d.month, d.day, tzinfo=timezone.utc).timestamp())
+
+
+def store_rows(pair, tf, n=2):
+    """the newest rows of the site's own spot store (data/fxo/<pair>/<tf>/<chunk>.json), oldest first"""
+    d = os.path.join(FXO, pair, tf)
+    out = []
+    try:
+        names = sorted(f for f in os.listdir(d) if f.endswith(".json"))
+    except OSError:
+        return out
+    for fn in reversed(names[-n:]):
+        try:
+            with open(os.path.join(d, fn), encoding="utf-8") as f:
+                rows = [r for r in json.load(f) if isinstance(r, list) and len(r) >= 5 and ok(r[4])]
+        except (OSError, ValueError):
+            continue
+        out = rows + out
+    return out
+
+
+def spot(metal, now):
+    """spot price of an ounce: Swissquote's bid now, the previous forex day's close from the store"""
+    pair = metal + "USD"
+    days = [r for r in store_rows(pair, "1d") if r[0] < fx_day(now)]
+    pc = float(days[-1][4]) if days and fx_day(now) - days[-1][0] <= 4 * 86400 else None
+    try:
+        r = requests.get("https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/%s/USD" % metal,
+                         headers=UA, timeout=12)
+        r.raise_for_status()
+        best = None                                             # as the server's live candles read it (markets.mjs spotRead)
+        for pl in r.json():
+            L = [x for x in (pl.get("spreadProfilePrices") or []) if isinstance(x, dict)] if isinstance(pl, dict) else []
+            sp = next((x for x in L if x.get("spreadProfile") == "prime"), L[0] if L else None)
+            ts = pl.get("ts") if isinstance(pl, dict) else None
+            if sp and ok(sp.get("bid")) and isinstance(ts, (int, float)) and ts > 0:
+                best = (float(sp["bid"]), ts)
+                break
+        if best and now - best[1] / 1000 <= MAX_AGE:
+            return {"p": best[0], "pc": pc, "t": int(best[1] / 1000), "src": "swissquote"}
+        raise ValueError("no quote")
+    except (requests.RequestException, ValueError, TypeError, AttributeError) as e:
+        hours = store_rows(pair, "1h")
+        if hours:
+            return {"p": float(hours[-1][4]), "pc": pc, "t": int(hours[-1][0]) + 3599, "src": "close"}
+        raise ValueError("spot failed: %s" % str(e)[:60])
+
+
 def daily():
     try:
         with open(IDX, encoding="utf-8") as f:
@@ -83,6 +141,15 @@ def main():
     except (OSError, ValueError):
         old = {}
     D, q, errs = daily(), {}, []
+    for k, (metal, dg) in SPOT.items():
+        try:
+            v = spot(metal, now)
+        except Exception as e:                                  # noqa: BLE001
+            errs.append("%s: %s" % (k, str(e)[:80]))
+            v = old.get(k) if (old.get(k) or {}).get("src") in ("swissquote", "close") else None
+        if v and now - int(v.get("t") or 0) <= MAX_AGE:
+            v.update({"g": "metal", "d": dg})
+            q[k] = v
     for k, (ys, grp, dg) in YAHOO.items():
         v = None
         try:
@@ -114,8 +181,8 @@ def main():
             if v.get(f) is not None:
                 v[f] = round(v[f], 6)
     out = {"t": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-           "note": "p latest price in USD (coins in USDT, u), pc previous close, t unix time of p; src yahoo | binance | close "
-                   "(the site's last daily close, data/markets)", "q": q}
+           "note": "p latest price in USD (coins in USDT, u), pc previous close, t unix time of p; src yahoo | binance | swissquote "
+                   "(spot gold and silver) | close (the site's last daily close, data/markets, or spot hour, data/fxo)", "q": q}
     if errs:
         out["errors"] = errs[:20]
     if len(q) < 3 and old:
