@@ -1,0 +1,2279 @@
+{
+ "slug": "2026-12-23-navigating-energy-shocks-and-yield-spillovers-across-global-mark",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T20:15:44+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "OIL",
+  "BRENT",
+  "US10Y",
+  "GOLD",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-22",
+   "close": 3607.3,
+   "chg_1d": -0.79,
+   "chg_1w": -3.5,
+   "chg_1m": 2.61,
+   "chg_1y": -17.78,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.01,
+   "chg_1d": 0.62,
+   "chg_1w": 3.11,
+   "chg_1m": -0.83,
+   "chg_1y": 21.72,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-22",
+   "close": 84.34,
+   "chg_1d": 2.93,
+   "chg_1w": 10.86,
+   "chg_1m": 0.43,
+   "chg_1y": 48.85,
+   "source": "WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/"
+  },
+  {
+   "id": "BRENT",
+   "name": "Brent crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-22",
+   "close": 93.9,
+   "chg_1d": 3.63,
+   "chg_1w": 12.9,
+   "chg_1m": 1.44,
+   "chg_1y": 55.28,
+   "source": "Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     10,
+     11,
+     4
+    ],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    12
+   ],
+   [
+    13
+   ],
+   [
+    14
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [
+     {
+      "expr": "5.03 - 4.863",
+      "result": "0.167",
+      "given": {}
+     }
+    ],
+    [],
+    [
+     {
+      "expr": "93.9 - 84.34",
+      "result": "9.56",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "100000 × 1.5 ÷ 100",
+      "result": "1500",
+      "given": {
+       "hypothetical account size (USD)": 100000.0,
+       "risk allocation (%)": 1.5
+      }
+     }
+    ],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Navigating Energy Shocks and Yield Spillovers Across Global Markets",
+   "dek": "A framework for evaluating energy price movements, interest rate transmission mechanisms, and cross-asset risk positioning for international traders.",
+   "sections": [
+    {
+     "h": "Context: Energy Surge Meets Sticky Inflation and 5% Bond Yields",
+     "t": [
+      "Headline personal consumption expenditures price index printed at an annual rate of 3.8% in November, exceeding market expectations of 3.7%. Meanwhile, core inflation excluding food and energy accelerated to a three-year high of 3.4%, above consensus estimates of 3.3%.",
+      "In response to persistent inflation pressure, benchmark interest rates across the US Treasury yield curve moved higher. The yield on the 10-year Treasury note reached 5.03%, while the 2-year Treasury yield rose to 4.863% and the 30-year bond yield reached 5.426%.",
+      "The curve spread between the 10-year Treasury yield of 5.03% and the 2-year Treasury yield of 4.863% stands at 0.167 percentage points.",
+      "At the same time, global energy benchmark prices experienced substantial price increases. Brent crude oil settled at $93.90 per barrel after gaining 12.9% over a one-week period, while WTI crude oil reached $84.34 per barrel.",
+      "The price difference between Brent crude oil at $93.90 per barrel and WTI crude oil at $84.34 per barrel creates a spread of $9.56 per barrel across regional benchmarks.",
+      "On Kalshi prediction markets, the market-implied odds of a 25 basis point interest rate hike at the January 27, 2027 Federal Reserve meeting reached 85.8%."
+     ]
+    },
+    {
+     "h": "The Transmission Mechanism: How Commodity Shocks Impact Inflation Expectations",
+     "t": [
+      "Energy shocks propagate through financial markets via direct and indirect transmission channels. When crude oil prices rise rapidly, input costs for transport, industrial manufacturing, and agriculture increase immediately, driving headline consumer inflation above central bank target levels.",
+      "Central banks monitoring core inflation evaluate whether headline price increases will unanchor long-term inflation expectations. If energy cost increases spill over into broader wages and services, monetary authorities respond by holding policy interest rates higher or executing additional interest rate hikes.",
+      "Rising short-term policy rate expectations push nominal sovereign yields higher across intermediate and long-dated maturities. As nominal yields rise faster than expected inflation, real interest rates expand. Higher real yields increase the opportunity cost of holding non-yielding store-of-value assets such as physical gold, while strengthening currency benchmarks tied to higher sovereign yields."
+     ]
+    },
+    {
+     "h": "Empirical Research on Energy Volatility, Real Yields, and Asset Correlations",
+     "t": [
+      "The macroeconomic impact of crude oil price movements depends on whether the shock is driven by oil supply shocks, global demand for all industrial commodities, or demand shocks specific to the crude oil market, with each shock having different effects on the real price of oil and US macroeconomic aggregates.",
+      "Academic research studying the term structure of interest rates showed that core, food, and energy inflation combine into a single total inflation measure, while downplaying the pass-through effect of short-lived food and energy shocks on inflation and interest rates.",
+      "Analyzing market interactions in Energy Reports, researchers established that non-linear relationships exist between crude oil prices, interest rates, and clean energy stock prices, where increased oil prices can stimulate short-term speculative investments but have a negative impact on clean energy stock prices in the long-run.",
+      "An IMF Working Paper examining international monetary policy spillovers demonstrated that the traditional signaling channel of monetary policy plays a leading role in affecting longer-term bond yields across emerging market economies."
+     ]
+    },
+    {
+     "h": "Cross-Asset Strategy: Trading Commodity Spillovers Across Rates and FX",
+     "t": [
+      "To navigate complex market spillover environments, cross-asset traders construct analytical workflows that connect energy signals with rates and currency instruments.",
+      "Measure yield curve differentials: Monitor the spread between short-duration policy rates and benchmark long-duration sovereign bonds to identify shifts in inflation expectations and central bank policy stances.",
+      "Evaluate real yield shifts: Subtract market break-even inflation expectations from nominal bond yields to determine the trajectory of real interest rates, which governs capital flows between non-yielding assets and sovereign debt.",
+      "Monitor cross-market correlation shifts: Calculate rolling correlations between energy futures, benchmark yields, and major currency indices. When correlations flip from negative to positive, adjust risk limits to account for systemic spillovers.",
+      "Always adjust position sizing dynamically based on asset volatility rather than using static contract amounts when cross-market volatility indicators move higher."
+     ]
+    },
+    {
+     "h": "Worked Scenario: Positioning Across Brent, US 10-Year, and Gold Today",
+     "t": [
+      "Consider a cross-asset trading framework evaluating current market levels. COMEX gold futures closed at $3607.30 per ounce, while the US dollar index closed at 106.16 points and Brent crude oil traded at $93.90 per barrel.",
+      "Assume a hypothetical portfolio with an account balance of $100,000 USD and a maximum risk allocation of 1.5% per position. The maximum dollar amount allocated to risk for a new position is calculated as $1,500 USD.",
+      "When benchmark sovereign yields move near multi-year highs, cross-asset correlations can shift rapidly, making fixed position sizes dangerous without continuous volatility re-scaling."
+     ]
+    }
+   ],
+   "checklist": [
+    "Track headline inflation releases against core figures to distinguish between short-lived energy shocks and persistent price trends.",
+    "Calculate the spread across sovereign yield curve tenors daily to identify changes in market-implied central bank policy trajectories.",
+    "Recalculate position sizing across commodity and interest rate instruments using ATR or realized volatility when market volatility rises.",
+    "Verify implied probabilities from rate futures and decision markets prior to entering momentum trades in energy or precious metals.",
+    "Maintain strict stop-loss limits calibrated to account equity percentages rather than nominal price distance."
+   ],
+   "mistakes": [
+    "Assuming high crude oil prices always lead to immediate central bank interest rate hikes without verifying whether inflation stems from global demand or localized supply shocks.",
+    "Holding unhedged long positions in non-yielding assets like gold while real sovereign bond yields are expanding rapidly.",
+    "Ignoring yield curve slope movements and relying solely on single-instrument technical indicators during periods of cross-market macro spillovers.",
+    "Failing to adjust trade position sizing downward when asset correlations across rates, commodities, and FX converge during market shocks."
+   ],
+   "terms": [
+    [
+     "Yield curve",
+     "A representation showing the relationship between interest rate yields and time to maturity for a set of comparable debt securities."
+    ],
+    [
+     "Spillover",
+     "An impact experienced in one region or across the world due to an independent event occurring from an unrelated environment."
+    ],
+    [
+     "Internal rate of return",
+     "A method of calculating an investment rate of return that excludes external factors such as the risk-free rate, inflation, or financial risk."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "مدیریت شوک‌های انرژی و سرایت بازدهی در بازارهای جهانی",
+   "dek": "چارچوبی برای ارزیابی تحرکات قیمت انرژی، سازوکارهای انتقال نرخ بهره، و موقعیت‌یابی ریسک میان‌دارایی برای معامله‌گران بین‌المللی.",
+   "sections": [
+    {
+     "h": "زمینه‌سازی: تلاقی جهش انرژی با تورم چسبنده و بازدهی ۵ درصدی اوراق قرضه",
+     "t": [
+      "شاخص قیمت هزینه‌های مصرف شخصی (PCE) در ماه نوامبر نرخ سالانه ۳.۸٪ را ثبت کرد که از انتظارات ۳.۷ درصدی بازار فراتر رفت. در همین حال، تورم هسته (بدون احتساب مواد غذایی و انرژی) به بالاترین سطح سه ساله خود یعنی ۳.۴٪ شتاب گرفت که بالاتر از برآوردهای اجماع ۳.۳ درصدی بود.",
+      "در پاسخ به فشارهای تورمی مداوم، نرخ‌های بهره پایه در سراسر منحنی بازدهی اوراق خزانه آمریکا افزایش یافت. بازدهی اوراق ۱۰ ساله خزانه به ۵.۰۳٪ رسید، در حالی که بازدهی اوراق ۲ ساله خزانه به ۴.۸۶۳٪ و بازدهی اوراق ۳۰ ساله به ۵.۴۲۶٪ افزایش یافت.",
+      "اسپرد منحنی بین بازدهی اوراق ۱۰ ساله خزانه ۵.۰۳٪ و بازدهی اوراق ۲ ساله خزانه ۴.۸۶۳٪ در سطح ۰.۱۶۷ واحد درصد قرار دارد.",
+      "هم‌زمان، قیمت‌های پایه انرژی در جهان شاهد افزایش قابل‌توجهی بودند. نفت خام Brent پس از رشد ۱۲.۹ درصدی طی یک دوره یک‌هفته‌ای، در قیمت ۹۳.۹۰ دلار به ازای هر بشکه بسته شد، در حالی که نفت خام WTI به ۸۴.۳۴ دلار به ازای هر بشکه رسید.",
+      "تفاوت قیمت بین نفت خام Brent در ۹۳.۹۰ دلار به ازای هر بشکه و نفت خام WTI در ۸۴.۳۴ دلار به ازای هر بشکه، اسپردی معادل ۹.۵۶ دلار به ازای هر بشکه را در میان شاخص‌های منطقه‌ای ایجاد می‌کند.",
+      "در بازارهای پیش‌بینی Kalshi، احتمال ضریب بازار برای افزایش ۲۵ واحد پایه‌ای نرخ بهره در نشست ۲۷ ژانویه ۲۰۲۷ فدرال رزرو به ۸۵.۸٪ رسید."
+     ]
+    },
+    {
+     "h": "سازوکار انتقال: شوک‌های کالایی چگونه بر انتظارات تورمی تاثیر می‌گذارند",
+     "t": [
+      "شوک‌های انرژی از طریق کانال‌های انتقال مستقیم و غیرمستقیم در بازارهای مالی گسترش می‌یابند. هنگامی که قیمت نفت خام به سرعت افزایش می‌یابد، هزینه‌های نهاده برای حمل‌ونقل، تولید صنعتی و کشاورزی بلافاصله افزایش یافته و تورم عمومی مصرف‌کننده را به بالای سطوح هدف بانک مرکزی می‌راند.",
+      "بانک‌های مرکزی که تورم هسته را رصد می‌کنند، ارزیابی می‌نمایند که آیا افزایش قیمت‌های عمومی باعث از بین رفتن لنگر انتظارات تورمی بلندمدت می‌شود یا خیر. اگر افزایش هزینه انرژی به دستمزدها و خدمات گسترده‌تر سرایت کند، مقامات پولی با نگه‌داشتن نرخ‌های بهره در سطوح بالاتر یا اجرای افزایش‌های مجدد نرخ بهره واکنش نشان می‌دهند.",
+      "افزایش انتظارات نرخ بهره پولی کوتاه‌مدت، بازدهی اسمی اوراق قرضه دولتی را در سررسیدهای میان‌مدت و بلندمدت بالا می‌برد. از آنجا که بازدهی اسمی سریع‌تر از تورم انتظاری رشد می‌کند، نرخ‌های بهره واقعی گسترش می‌یابند. بازدهی واقعی بالاتر، هزینه فرصت نگهداری دارایی‌های ذخیره ارزش بدون بازده (مانند طلای فیزیکی) را افزایش داده و در عین حال شاخص‌های ارز وابسته به بازدهی بالاتر اوراق دولتی را تقویت می‌کند."
+     ]
+    },
+    {
+     "h": "تحقیقات تجربی در مورد نوسانات انرژی، بازدهی واقعی و همبستگی دارایی‌ها",
+     "t": [
+      "تأثیر کلان اقتصادی تحرکات قیمت نفت خام به این بستگی دارد که آیا شوک ناشی از شوک‌های عرضه نفت، تقاضای جهانی برای همه کالاهای صنعتی، یا شوک‌های تقاضای خاص بازار نفت خام است؛ چرا که هر شوک آثار متفاوتی بر قیمت واقعی نفت و متغیرهای کلان اقتصادی آمریکا دارد.",
+      "تحقیقات دانشگاهی بررسی‌کننده ساختار زمانی نرخ‌های بهره نشان داد که تورم هسته، مواد غذایی و انرژی در یک سنجه تورم کل ترکیب می‌شوند، در حالی که اثر انتشاری شوک‌های کوتاه‌مدت مواد غذایی و انرژی بر تورم و نرخ‌های بهره کم‌اهمیت جلوه داده می‌شود.",
+      "تحلیل‌گران با بررسی تعاملات بازار در گزارش‌های انرژی دریافتند که روابط غیرخطی بین قیمت نفت خام، نرخ‌های بهره و قیمت سهام انرژی‌های پاک وجود دارد؛ به‌طوری که افزایش قیمت نفت می‌تواند سرمایه‌گذاری‌های مضاربه‌ای کوتاه‌مدت را تحریک کند اما در بلندمدت تأثیر منفی بر قیمت سهام انرژی‌های پاک دارد.",
+      "یک مقاله پژوهشی IMF که سرایت‌های بین‌المللی سیاست‌های پولی را بررسی می‌کند نشان داد که کانال سنتی سیگنال‌دهی سیاست پولی، نقش پیشرویی در تأثیرگذاری بر بازدهی اوراق قرضه بلندمدت در اقتصادهای نوظهور ایفا می‌کند."
+     ]
+    },
+    {
+     "h": "استراتژی میان‌دارایی: معامله سرایت‌های کالایی در نرخ‌ها و بازار ارز (FX)",
+     "t": [
+      "برای مدیریت محیط‌های پیچیده سرایت بازار، معامله‌گران میان‌دارایی گردش‌های کاری تحلیلی ایجاد می‌کنند که سیگنال‌های انرژی را به ابزارهای نرخ بهره و ارز متصل می‌سازد.",
+      "اندازه‌گیری دیفرانسیل‌های منحنی بازدهی: اسپرد بین نرخ‌های پولی کوتاه‌مدت و اوراق قرضه دولتی شاخص بلندمدت را رصد کنید تا تغییرات در انتظارات تورمی و رویکردهای سیاست‌گذاری بانک مرکزی را شناسایی نمایید.",
+      "ارزیابی تغییرات بازدهی واقعی: انتظارات تورمی نقطه به نقطه (Break-even) بازار را از بازدهی اسمی اوراق قرضه کسر کنید تا مسیر نرخ‌های بهره واقعی مشخص شود؛ مسیری که جریان‌های سرمایه بین دارایی‌های بدون بازده و بدهی‌های دولتی را هدایت می‌کند.",
+      "رصد تغییرات همبستگی میان‌بازاری: همبستگی‌های متحرک (Rolling) بین آتی انرژی، بازدهی‌های شاخص و شاخص‌های اصلی ارز را محاسبه کنید. وقتی همبستگی‌ها از منفی به مثبت تغییر می‌کنند، حد ریسک را برای لحاظ کردن سرایت‌های سیستماتیک تنظیم کنید.",
+      "هنگام افزایش شاخص‌های نوسان میان‌بازاری، همواره حجم موقعیت‌ها (Position Sizing) را بر اساس نوسانات دارایی به صورت پویا تنظیم کنید، نه اینکه از مقادیر ثابت قرارداد استفاده نمایید."
+     ]
+    },
+    {
+     "h": "سناریوی عملی: موقعیت‌یابی امروز در Brent، اوراق ۱۰ ساله آمریکا و طلا",
+     "t": [
+      "یک چارچوب معاملاتی میان‌دارایی را در ارزیابی سطوح فعلی بازار در نظر بگیرید. معاملات آتی طلای COMEX در ۳۶۰۷.۳۰ دلار به ازای هر اونس بسته شد، در حالی که شاخص دلار آمریکا در ۱۰۶.۱۶ واحد بسته شد و نفت خام Brent در ۹۳.۹۰ دلار به ازای هر بشکه معامله گردید.",
+      "یک سبد سرمایه‌گذاری فرضی با موجودی حساب ۱۰۰,۰۰۰ دلار آمریکا و حداکثر تخصیص ریسک ۱.۵٪ برای هر موقعیت را در نظر بگیرید. حداکثر مبلغ دلاری تخصیص‌یافته به ریسک برای یک موقعیت جدید ۱,۵۰۰ دلار آمریکا محاسبه می‌شود.",
+      "هنگامی که بازدهی اوراق قرضه دولتی شاخص به نزدیکی سقف‌های چندساله حرکت می‌کند، همبستگی‌های میان‌دارایی می‌توانند به سرعت تغییر کنند؛ موضوعی که اندازه‌ ثبات موقعیت‌ها را بدون بازسنجی مداوم نوسانات خطرناک می‌سازد."
+     ]
+    }
+   ],
+   "checklist": [
+    "گزارش‌های تورم عمومی را در برابر آمار هسته پیگیری کنید تا شوک‌های کوتاه‌مدت انرژی از روندهای تورمی مداوم تفکیک شوند.",
+    "اسپرد سررسیدهای مختلف منحنی بازدهی اوراق دولتی را به صورت روزانه محاسبه کنید تا تغییرات مسیر سیاست پولی بانک مرکزی که در نرخ‌های بازار لحاظ شده مشخص گردد.",
+    "هنگام افزایش نوسانات بازار، حجم موقعیت‌ها در ابزارهای کالایی و نرخ بهره را با استفاده از ATR یا نوسانات تحقق‌یافته مجدداً محاسبه کنید.",
+    "قبل از ورود به معاملات روندی (Momentum) در انرژی یا فلزات گرانبها، احتمالات ضمنی مشتق‌شده از آتی نرخ بهره و بازدهای پیش‌بینی را تایید کنید.",
+    "حدود حد ضرر (Stop-Loss) سخت‌گیرانه‌ای برقرار کنید که بر اساس درصدی از ارزش حساب تنظیم شده باشند، نه فاصله قیمتی اسمی."
+   ],
+   "mistakes": [
+    "فرض اینکه قیمت‌های بالای نفت خام همیشه منجر به افزایش فوری نرخ بهره بانک مرکزی می‌شود، بدون بررسی این موضوع که آیا تورم ناشی از تقاضای جهانی است یا شوک‌های عرضه منطقه‌ای.",
+    "نگه داشتن موقعیت‌های خرید (Long) پوشش‌نداده‌شده در دارایی‌های بدون بازده مانند طلا در حالی که بازدهی واقعی اوراق قرضه دولتی به سرعت در حال گسترش است.",
+    "نادیده گرفتن تحرکات شیب منحنی بازدهی و اتکای صرف به اندیکاتورهای فنی تک‌ابزاری در دوره‌های سرایت کلان میان‌بازاری.",
+    "عدم کاهش حجم موقعیت‌های معاملاتی هنگام همگرایی همبستگی دارایی‌ها در نرخ‌ها، کالاها و FX طی شوک‌های بازار."
+   ],
+   "terms": [
+    [
+     "Yield curve",
+     "نموداری که رابطه بین بازدهی نرخ بهره و زمان تا سررسید را برای مجموعه‌ای از اوراق بدهی مشابه نشان می‌دهد."
+    ],
+    [
+     "Spillover",
+     "تأثیری که در یک منطقه یا در سراسر جهان به دلیل وقوع یک رویداد مستقل در محیطی غیرمرتبط تجربه می‌شود."
+    ],
+    [
+     "Internal rate of return",
+     "روشی برای محاسبه نرخ بازگشت سرمایه‌گذاری که عوامل خارجی مانند نرخ بدون ریسک، تورم یا ریسک مالی را مستثنی می‌کند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێنیشاندەریی شۆکەکانی وزە و کاریگەرییە پەڕیوەکانی داهات لەسەر بازاڕە جیهانییەکان",
+   "dek": "چوارچێوەیەک بۆ هەڵسەنگاندنی جووڵەی نرخەکانی وزە، میتۆدەکانی گواستنەوەی ڕێژەی سوود، و پێگەی مەترسیی نێوان داراییە جیاوازەکان بۆ بازرگانە نێودەوڵەتییەکان.",
+   "sections": [
+    {
+     "h": "سیاق: بەرزبوونی نرخی وزە لەگەڵ هەڵئاوسانی بەردەوام و داهاتی ٥٪ی سەندەکان بەرهەڤ دەبێت",
+     "t": [
+      "پێوەری سەرەکیی خەرجییەکانی بەکاربردنی کەسی (PCE) لە مانگی تشرینی دووەمدا بە ڕێژەی ساڵانەی 3.8% تۆمارکرا، کە تێپەڕاندنی پێشبینییەکانی بازاڕ بوو کە 3.7% بوو. لە هەمان کاتدا، هەڵئاوسانی بنەڕەتی (core inflation) بەبێ خۆراک و وزە بۆ بەرزترین ئاستی سێ ساڵەی خۆی بەرزبووەوە بۆ 3.4%، کە بەرزتر بوو لە پێشبینییە کۆدەنگییەکان کە 3.3% بوو.",
+      "لە وەڵامی گوشاری بەردەوامی هەڵئاوسان، ڕێژەی سوودی پێوەر لە سەرانسەری کەڤی داهاتی گەنجینەی ئەمریکادا (US Treasury yield curve) بەرزبووەوە. داهاتی سەندی ١٠ ساڵەی گەنجینە گەیشتە 5.03%، لە کاتێکدا داهاتی سەندی ٢ ساڵە بەرزبووەوە بۆ 4.863% و داهاتی سەندی ٣٠ ساڵەش گەیشتە 5.426%.",
+      "جیاوازیی کەڤ لە نێوان داهاتی سەندی ١٠ ساڵەی گەنجینە لە 5.03% و داهاتی سەندی ٢ ساڵەی گەنجینە لە 4.863% بریتییە لە 0.167 خاڵی سەدی.",
+      "لە هەمان کاتدا، نرخەکانی پێوەری جیهانیی وزە ڕووبەڕووی بەرزبوونەوەی بەرچاو بوونەوە. نەوتی خاوی Brent بە 93.90$ بۆ هەر بەرمیلێک جێگیر بوو دوای ئەوەی لە ماوەی هەفتەیەکدا 12.9%ی قازانج کرد، لە کاتێکدا نەوتی خاوی WTI گەیشتە 84.34$ بۆ هەر بەرمیلێک.",
+      "جیاوازیی نرخ لە نێوان نەوتی خاوی Brent بە 93.90$ بۆ هەر بەرمیلێک و نەوتی خاوی WTI بە 84.34$ بۆ هەر بەرمیلێک، سپڕێدێک (spread)ی 9.56$ بۆ هەر بەرمیلێک لە نێوان پێوەرە هەرێمییەکاندا دروست دەکات.",
+      "لە بازاڕەکانی پێشبینیی Kalshi، ئەگەری دەستنیشانکراوی بازاڕ بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی ٢٥ خاڵی بنەڕەتی لە کۆبوونەوەی ٢٧ی کانوونی دووەمی ٢٠٢٧ی Federal Reserve گەیشتە 85.8%."
+     ]
+    },
+    {
+     "h": "میکانیزمی گواستنەوە: شۆکەکانی کەلوپەل چۆن کاریگەری لەسەر پێشبینییەکانی هەڵئاوسان دادەنێن",
+     "t": [
+      "شۆکەکانی وزە لە ڕێگەی کەناڵە ڕاستەوخۆ و ناڕاستەوخۆکانی گواستنەوەوە بە بازاڕە داراییەکاندا بڵاودەبنەوە. کاتێک نرخەکانی نەوتی خاو بە خێرایی بەرزدەبنەوە، تێچووی کەرەستە سەرەتاییەکان بۆ گواستنەوە، بەرهەمهێنانی پیشەسازی و کشتوکاڵ دەستبەجێ بەرزدەبنەوە، کە ئەمەش هەڵئاوسانی سەرەکیی بەکاربەر (headline consumer inflation) بۆ سەرووی ئامانجەکانی بانکی ناوەندی دەبات.",
+      "بانکە ناوەندییەکان کە چاودێریی هەڵئاوسانی بنەڕەتی دەکەن، هەڵسەنگاندن بۆ ئەوە دەکەن ئایا بەرزبوونەوەی نرخەکانی سەرەکی دەبێتە هۆی تێکدانی سەقامگیریی پێشبینییەکانی هەڵئاوسانی ماوەدرێژ یان نا. ئەگەر بەرزبوونەوەی تێچووی وزە پەڕییەوە بۆ مووچە و خزمەتگوزارییە بەربڵاوەکان، دەسەڵاتدارانی دراویی وەڵام دەدەنەوە بە هێشتنەوەی ڕێژەی سوودی سیاسی لە ئاستی بەرزدا یان ئەنجامدانی بەرزکردنەوەی زیاتری ڕێژەی سوود.",
+      "بەرزبوونەوەی پێشبینییەکانی ڕێژەی سوودی سیاسیی ماوەکورت، داهاتە ناوەکییە سەروەرییەکان (nominal sovereign yields) لە سەرانسەری ماوەی گەیشتنەپێگەیشتنی مامناوەند و ماوەدرێژدا بەرەو سەرەوە دەبات. کاتێک داهاتە ناوەکییەکان خێراتر لە هەڵئاوسانی پێشبینیکراو بەرزدەبنەوە، ڕێژەی سوودی ڕاستەقینە زیاد دەکات. بەرزبوونەوەی داهاتە ڕاستەقینەکان تێچووی دەرفەت بۆ هێشتنەوەی داراییەکانی پارێزەری بەها کە داهاتیان نییە (وەک زێڕی فیزیکی) زیاد دەکات، لە کاتێکدا پێوەرەکانی دراو بەهێز دەکات کە بە داهاتە سەروەرییە بەرزەکانەوە بەستراونەتەوە."
+     ]
+    },
+    {
+     "h": "توێژینەوەی ئەزموونی لەسەر نەسەقامگیریی وزە، داهاتی ڕاستەقینە، و هاوبەستەیی داراییەکان",
+     "t": [
+      "کاریگەریی ماکرۆئابووریی جووڵەی نرخەکانی نەوتی خاو بەستراوەتەوە بەوەی کە ئایا شۆکەکە لە ئەنجامی شۆکی خستنەڕووی نەوتەوەیە، یان داواکاریی جیهانی بۆ هەموو کەلوپەلە پیشەسازییەکان، یانیش شۆکەکانی داواکاریی تایبەت بە بازاڕی نەوتی خاو، کە هەر شۆکێک کاریگەریی جیاوازی هەیە لەسەر نرخی ڕاستەقینەی نەوت و کۆکراوە ماکرۆئابوورییەکانی ئەمریکا.",
+      "توێژینەوە ئۆتۆنۆمییەکان کە دیراسەی پێکهاتەی ماوەی ڕێژەکانی سوودیان کردووە، دەریانخستووە کە هەڵئاوسانی بنەڕەتی، خۆراک و وزە یەکدەگرن بۆ دروستکردنی یەک پێوەری گشتیی هەڵئاوسان، لە کاتێکدا کاریگەریی تێپەڕبوونی شۆکەکانی ماوەکورتی خۆراک و وزە لەسەر هەڵئاوسان و ڕێژەی سوود کەم دەکەنەوە.",
+      "شیکردنەوەی کارلێکەکانی بازاڕ لە ڕاپۆرتەکانی وزەدا، توێژەران سەلماندیان کە پەیوەندیی نا-هێڵی لە نێوان نرخەکانی نەوتی خاو، ڕێژەی سوود، و نرخەکانی پشکی وزەی پاکدا هەیە، کە تێیدا بەرزبوونەوەی نرخەکانی نەوت دەتوانێت هاندەر بێت بۆ وەبەرهێنانی کاتی و مەزەندەیی (speculative) لە ماوەی کورتدا بەڵام کاریگەریی نەرێنی هەبێت لەسەر نرخەکانی پشکی وزەی پاک لە ماوەی درێژدا.",
+      "پەڕاوێکی کاری IMF کە دیراسەی کاریگەرییە پەڕیوەکانی سیاسەتی دراویی نێودەوڵەتی دەکات دەریخست کە کەناڵی ئاماژەدهێنانی نەریتیی سیاسەتی دراویی ڕۆڵی سەرەکی دەگێڕێت لە کاریگەری دانان لەسەر داهاتی سەندە ماوەدرێژەکان لە سەرانسەری ئابوورییە تازەپێگەیشتووەکاندا."
+     ]
+    },
+    {
+     "h": "ستراتیژیی نێوان داراییەکان: بازرگانیکردن لەسەر کاریگەرییە پەڕیوەکانی کەلوپەل لە نێوان ڕێژەکان و FX",
+     "t": [
+      "بۆ ڕێنماییکردن لە ژینگەکانی ئاڵۆزی کاریگەریی پەڕیوی بازاڕ، بازرگانانی نێوان داراییەکان (cross-asset traders) شێوازی کاری شیکاری دادەڕێژن کە ئاماژەکانی وزە دەبەستێتەوە بە ئامرازەکانی ڕێژەی سوود و دراوەکانەوە.",
+      "پێوانی جیاوازییەکانی کەڤی داهات: چاودێریی سپڕێدی نێوان ڕێژەکانی سیاسەتی ماوەکورت و سەندە سەروەرییە ماوەدرێژەکانی پێوەر بکە بۆ دەستنیشانکردنی گۆڕانکارییەکان لە پێشبینییەکانی هەڵئاوسان و هەڵوێستەکانی سیاسەتی بانکی ناوەندی.",
+      "هەڵسەنگاندنی گۆڕانکارییەکانی داهاتی ڕاستەقینە: پێشبینییەکانی هەڵئاوسانی سەرلەبەری بازاڕ لە داهاتی سەندە ناوەکییەکان دەربکە بۆ دیاریکردنی ئاڕاستەی ڕێژەی سوودی ڕاستەقینە، کە کۆنتڕۆڵی ڕەوتی سەرمایە دەکات لە نێوان داراییە بێ داهاتەکان و قەرزی سەروەریدا.",
+      "چاودێریی گۆڕانکارییە هاوبەستەییەکانی نێوان بازاڕەکان: هاوبەستەیی خولاو (rolling correlations) لە نێوان گرێبەستەکانی داهاتووی وزە، داهاتەکانی پێوەر، و پێوەرە سەرەکییەکانی دراو بژمێرە. کاتێک هاوبەستەیییەکان لە نەرێنییەوە دەگۆڕێن بۆ ئەرێنی، سنوورەکانی مەترسی بگونجێنە بۆ لەبەرچاوگرتنی کاریگەرییە پەڕیوە سیستەمییەکان.",
+      "هەمیشە قەبارەی پێگەکان (position sizing) بە شێوەیەکی داینامیکی لەسەر بنەمای نەسەقامگیریی داراییەکان بگونجێنە لەبری بەکارهێنانی بڕی گرێبەستی جێگیر کاتێک پێوەرەکانی نەسەقامگیریی نێوان بازاڕەکان بەرەو سەرەوە دەجووڵێن."
+     ]
+    },
+    {
+     "h": "سێناریۆی جێبەجێکراو: دیاریکردنی پێگە لە نێوان Brent، سەندی ١٠ ساڵەی ئەمریکا، و زێڕدا ئەمڕۆ",
+     "t": [
+      "چوارچێوەیەکی بازرگانیی نێوان داراییەکان لە بەرچاو بگرە کە هەڵسەنگاندن بۆ ئاستەکانی ئێستای بازاڕ دەکات. گرێبەستەکانی داهاتووی زێڕ لە COMEX لە 3607.30$ بۆ هەر ئۆنسەیەک داخران، لە کاتێکدا پێوەری دۆلاری ئەمریکی لە 106.16 خاڵدا داخرابوو و نەوتی خاوی Brent بە 93.90$ بۆ هەر بەرمیلێک بازرگانیی پێوەکرا.",
+      "پۆرتفۆلیۆیەکی فەرزکراو لە بەرچاو بگرە بە باڵانسی هەژماری 100,000$ USD و مەترسیی تەرخانکراوی زۆرترین 1.5% بۆ هەر پێگەیەک. زۆرترین بڕی دۆلار کە بۆ مەترسیی پێگەیەکی نوێ تەرخان دەکرێت بە 1,500$ USD هەژمار دەکرێت.",
+      "کاتێک داهاتە سەروەرییەکانی پێوەر لە نزیک بەرزترین ئاستەکانی چەند ساڵەی خۆیاندا دەجووڵێنەوە، هاوبەستەیییەکانی نێوان داراییەکان دەتوانن بە خێرایی بگوڕێن، کە ئەمەش قەبارەی پێگە جێگیرەکان مەترسیدار دەکات بەبێ دووبارە پێوەرکردنەوەی بەردەوامی نەسەقامگیری."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەدواداوچوون بۆ بڵاوکراوەکانی هەڵئاوسانی سەرەکی بکە بە بەراورد لەگەڵ ئامارە بنەڕەتییەکان بۆ جیاکردنەوەی نێوان شۆکەکانی ماوەکورتی وزە و ڕەوتەکانی بەردەوامی نرخ.",
+    "ڕۆژانە سپڕێدی نێوان ماوەکانی کەڤی داهاتی سەروەری بژمێرە بۆ دەستنیشانکردنی گۆڕانکارییەکان لە ئاڕاستەی سیاسەتی بانکی ناوەندیی دیاریکراوی بازاڕ.",
+    "دووبارە قەبارەی پێگەکان لە سەرانسەری ئامرازەکانی کەلوپەل و ڕێژەی سووددا بژمێرەوە بە بەکارهێنانی ATR یان نەسەقامگیریی هاتووەدی کاتێک نەسەقامگیریی بازاڕ بەرزدەبێتەوە.",
+    "پشتیڕاستکردنەوە بۆ ئەگەڕە دیاریکراوەکانی گرێبەستەکانی داهاتووی ڕێژە و بازاڕەکانی بڕیاردان بکە پێش چوونە ناو بازرگانییەکانی مۆمێنتۆم لە وزە یان فلزاتە گرانبەهاکاندا.",
+    "سنوورەکانی stop-loss ی توند ڕابگرە کە بەپێی ڕێژەی سەدیی سەرمایەی هەژمارەکە پلەبەند کرابن لەبری دووریی نرخی ناوەکی."
+   ],
+   "mistakes": [
+    "داڕشتنی فەرز بەوەی نرخە بەرزەکانی نەوتی خاو هەمیشە دەبنە هۆی بەرزکردنەوەی دەستبەجێی ڕێژەی سوودی بانکی ناوەندی بەبێ پشتیڕاستکردنەوەی ئەوەی ئایا هەڵئاوسان لە داواکاریی جیهانییەوە سەرچاوەی گرتووە یان شۆکەکانی خستنەڕووی ناوچەیی.",
+    "هێشتنەوەی پێگە ماوەدرێژەکان (long positions) بەبێ پەرژین (unhedged) لە داراییە بێ داهاتەکاندا وەک زێڕ لە کاتێکدا داهاتی ڕاستەقینەی سەندە سەروەرییەکان بە خێرایی لە بەرفراوانبووندایە.",
+    "پشتگوێخستنی جووڵەی لێژیی کەڤی داهات و پشتبەستنی تەواو بە پێوەرە تەکنیکییەکانی یەک ئامراز لە ماوەی کاریگەرییە پەڕیوە ماکرۆییەکانی نێوان بازاڕەکاندا.",
+    "فەشەلهێنان لە کەمکردنەوەی قەبارەی پێگەی بازرگانی بەرەو خوارەوە کاتێک هاوبەستەیییەکانی دارایی لە سەرانسەری ڕێژەکان، کەلوپەلەکان، و FX لە کاتی شۆکەکانی بازاڕدا لێک نزیک دەبنەوە."
+   ],
+   "terms": [
+    [
+     "Yield curve",
+     "نوێنەرایەتییەکە پەیوەندیی نێوان داهاتی ڕێژەی سوود و کاتی گەیشتنەپێگەیشتن بۆ کۆمەڵێک سەندی قەرزی بەراوردکار نیشان دەدات."
+    ],
+    [
+     "Spillover",
+     "کاریگەرییەکە لە ناوچەیەکدا یان لە سەرانسەری جیهاندا هەستی پێدەکرێت بەهۆی ڕووداوێکی سەربەخۆوە کە لە ژینگەیەکی پەیوەندینەدارەوە ڕوودەدات."
+    ],
+    [
+     "Internal rate of return",
+     "میتۆدێکی هەژمارکردنی ڕێژەی داهاتی وەبەرهێنانە کە هۆکارە دەرەکییەکانی وەک ڕێژەی بێ مەترسی، هەڵئاوسان، یان مەترسیی دارایی دەکاتە دەرەوە."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "Fed's preferred inflation gauge was 3.8% in November, higher than expected, adding to pressure on Fed",
+   "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-23",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-23T13:37: Fed's preferred inflation gauge was 3.8% in November, higher than expected, adding to pressure on Fed. The article's own text: Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Inflation remained elevated in November as core inflation hit a multiyear high, placing more pressure on the Federal Reserve to keep raising rates in the new year. The personal consumption expenditures price index , the Fed's preferred inflation gauge, showed a seasonally adjusted annual inflation rate of 3.8%, higher than the 3.7% that economists polled by Dow Jones had expected. October's inflation figure was revised higher to 3.9%. Excluding food and energy, the core PCE rose to a three-year high of 3.4%, the Commerce Department reported Wednesday. The Dow Jones consensus estimate for core inflation was also 3.3%. The core reading is viewed as a more dependable indicator of longer-term trends. U.S. equity futures took a hit after the release of the hotter-than-expected inflation data, while Treasury yields moved higher. The 10-year Treasury note yield rose above 5.02%. Concerns about sticky inflation have weighed on the market this month, with investors fearing that more interest rate hikes from the Fed would spur a slowdown in…",
+   "checked": {
+    "at": "2026-12-23T20:09:50+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Treasury yields are little changed ahead of PCE inflation data",
+   "url": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-23",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-23T10:06: Treasury yields are little changed ahead of PCE inflation data. The article's own text: Investors assessed the Federal Reserve's preferred inflation gauge that came in hotter than expected. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Treasury yields ticked higher Wednesday after the Federal Reserve's preferred inflation gauge came in hotter than expected, adding to the view that the central bank's next move is higher. The yield on the 10-year Treasury note — the benchmark for mortgages, auto loans and credit card debt — rose almost 2 basis points to 5.03%. The yield on the 2-year Treasury note, which typically reflects short-term Federal Reserve interest rate expectations, inched higher by 2 basis points to 4.863%. The longer-dated 30-year Treasury bond yield was up more than 1 basis point at 5.426%. One basis point is equal to 0.01%, and yields and prices move in opposite directions. November's personal consumption expenditures price index showed a 3.8% rise on a year over year basis, hotter than the Dow Jones consensus estimate of a 3.7% gain. Core inflation accelerated to a three-year high, the inflation measure showed. The measure, which strips out volatile food and energy prices, jumped 3.4% on a year over year basis, the biggest such increase since November 2023.…",
+   "checked": {
+    "at": "2026-12-23T20:09:50+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "WTI crude oil — WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "WTI crude oil (USD/bbl), source WTI crude oil · Yahoo Finance: daily close 84.34 on 2026-12-22; change over 1 day: 2.93%; change over 1 week: 10.86%; change over 1 month: 0.43%; change over 1 year: 48.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T20:09:09+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Brent crude oil — Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Brent crude oil (USD/bbl), source Brent crude oil · Yahoo Finance: daily close 93.9 on 2026-12-22; change over 1 day: 3.63%; change over 1 week: 12.9%; change over 1 month: 1.44%; change over 1 year: 55.28%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T20:09:10+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-23",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 85.8, \"hold\": 11.3, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 60.4, \"hold\": 34.3, \"cut 25bp\": 3.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-23T20:09:50+00:00",
+    "status": 429
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Not All Oil Price Shocks Are Alike: Disentangling Demand and Supply Shocks in the Crude Oil Market",
+   "url": "https://doi.org/10.1257/aer.99.3.1053",
+   "publisher": "American Economic Review",
+   "authors": [
+    "Lutz Kilian"
+   ],
+   "date": "2009",
+   "cited_by": 5675,
+   "excerpt": "Shocks to the real price of oil may reflect oil supply shocks, shocks to the global demand for all industrial commodities, or demand shocks that are specific to the crude oil market. Each shock has different effects on the real price of oil and on US macroeconomic aggregates. Changes in the composition of shocks help explain why regressions of macroeconomic aggregates on oil prices tend to be unstable. Evidence that the recent surge in oil prices was driven primarily by global demand shocks helps explain why this shock so far has failed to cause a major recession in the United States. (JEL E31, E32, Q41, Q43)",
+   "checked": {
+    "at": "2026-12-23T20:09:51+00:00",
+    "status": 302
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Core and ‘Crust’: Consumer Prices and the Term Structure of Interest Rates",
+   "url": "https://doi.org/10.1093/rfs/hhz094",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Andrea Ajello",
+    "Luca Benzoni",
+    "Olena Chyruk"
+   ],
+   "date": "2019",
+   "cited_by": 59,
+   "excerpt": "We propose a no-arbitrage model of the nominal and real term structures that accommodates the different persistence and volatility of distinct inflation components. Core, food, and energy inflation combine into a single total inflation measure that ties nominal and real risk-free bond prices together. The model successfully extracts market participants’ expectations of future inflation from nominal yields and inflation data. Estimation uncovers a factor structure common to core inflation and interest rates and downplays the pass-through effect of short-lived food and energy shocks on inflation and interest rates. Model forecasts systematically outperform survey forecasts and other benchmarks. Authors have furnished an Internet Appendix, which is available on the Oxford University Press Web site next to the link to the final published paper online.",
+   "checked": {
+    "at": "2026-12-23T20:09:51+00:00",
+    "status": 302
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Asymmetric pass-through between oil prices and the stock prices of clean energy firms: New evidence from a nonlinear analysis",
+   "url": "https://doi.org/10.1016/j.egyr.2019.01.002",
+   "publisher": "Energy Reports",
+   "authors": [
+    "Barış Kocaarslan",
+    "Uğur Soytaş"
+   ],
+   "date": "2019",
+   "cited_by": 173,
+   "excerpt": "There is an ongoing debate on how oil prices affect the stock prices of clean energy companies. We contribute to this debate by questioning the possibility of asymmetric linkages between oil prices, interest rates, and the stock prices of clean energy and technology firms. Using a recently developed approach (nonlinear auto-regressive distributed lag (NARDL) model), we document that ignoring the presence of nonlinearities leads to misleading results. The analyses reveal significant asymmetric effects among the variables of interest. Our findings suggest that the impacts of positive and negative changes in the oil prices, interest rates and technology stock prices on clean energy stock prices substantially vary in the short-and long-run. More specifically, our results point out that the increased investments in clean energy stocks appear to be due to speculative attacks along with an increase in oil prices in the short-run. But, in the long-run, the increased oil price has a negative impact on clean energy stock prices and this impact is asymmetric. Last but not least, the results also emphasize the importance of business cycle fluctuations for the clean energy stock performance in the long-run. The implications of this paper are noteworthy for energy economists, policymakers, and investors in the energy and financial markets.",
+   "checked": {
+    "at": "2026-12-23T20:09:51+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Spillovers from United States Monetary Policy on Emerging Markets: Different This Time?",
+   "url": "https://doi.org/10.5089/9781498380423.001",
+   "publisher": "IMF Working Paper",
+   "authors": [
+    "Jiaqian Chen",
+    "Tommaso Mancini Griffoli",
+    "Ratna Sahay"
+   ],
+   "date": "2014",
+   "cited_by": 236,
+   "excerpt": "The impact of monetary policy in large advanced countries on emerging market economies—dubbed spillovers—is hotly debated in global and national policy circles. When the U.S. resorted to unconventional monetary policy, spillovers on asset prices and capital flows were significant, though remained smaller in countries with better fundamentals. This was not because monetary policy shocks changed (in size, sign or impact on stance). In fact, the traditional signaling channel of monetary policy continued to play the leading role in transmitting shocks, relative to other channels, affecting longer-term bond yields. Instead, we find that larger spillovers stem more from structural factors, such as the use of new instruments (asset purchases). We obtain these results by developing a new methodology to extract, separate, and interpret U.S. monetary policy shocks.",
+   "checked": {
+    "at": "2026-12-23T20:09:51+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3607.3 on 2026-12-22; change over 1 day: -0.79%; change over 1 week: -3.5%; change over 1 month: 2.61%; change over 1 year: -17.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T20:09:09+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T20:09:09+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "Yield curve",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yield_curve",
+   "date": "2026-12-02",
+   "excerpt": "A yield curve shows the relationship between yields and time to maturity for a set of comparable debt securities. In practice the term usually refers to curves built from a single issuer or market segment so that credit quality and other features are as similar as possible, for example the U.S. Treasury curve for government bonds.",
+   "checked": {
+    "at": "2026-12-23T20:09:51+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "ref",
+   "title": "Spillover (economics)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Spillover_(economics)",
+   "date": "2026-12-09",
+   "excerpt": "In economics, a spillover is a positive or a negative, but more often negative, impact experienced in one region or across the world due to an independent event occurring from an unrelated environment.",
+   "checked": {
+    "at": "2026-12-23T20:09:51+00:00",
+    "status": 200
+   },
+   "n": 13
+  },
+  {
+   "kind": "ref",
+   "title": "Internal rate of return",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Internal_rate_of_return",
+   "date": "2026-11-16",
+   "excerpt": "Internal rate of return (IRR) is a method of calculating an investment's rate of return. The term internal refers to the fact that the calculation excludes external factors, such as the risk-free rate, inflation, the cost of capital, or financial risk.",
+   "checked": {
+    "at": "2026-12-23T20:09:51+00:00",
+    "status": 200
+   },
+   "n": 14
+  }
+ ],
+ "words": 944,
+ "read_min": 4,
+ "check": {
+  "supported": 28,
+  "partial": 7,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 2
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "OIL",
+    "name": "WTI oil",
+    "unit": "USD/bbl",
+    "source": "FRED DCOILWTICO",
+    "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+    "pts": [
+     [
+      "2026-06-24",
+      71.92
+     ],
+     [
+      "2026-06-25",
+      69.23
+     ],
+     [
+      "2026-06-28",
+      70.75
+     ],
+     [
+      "2026-06-29",
+      69.5
+     ],
+     [
+      "2026-06-30",
+      68.58
+     ],
+     [
+      "2026-07-01",
+      68.69
+     ],
+     [
+      "2026-07-05",
+      68.55
+     ],
+     [
+      "2026-07-06",
+      70.44
+     ],
+     [
+      "2026-07-07",
+      73.52
+     ],
+     [
+      "2026-07-08",
+      72.08
+     ],
+     [
+      "2026-07-09",
+      71.41
+     ],
+     [
+      "2026-07-12",
+      78.14
+     ],
+     [
+      "2026-07-13",
+      79.34
+     ],
+     [
+      "2026-07-14",
+      79.6
+     ],
+     [
+      "2026-07-15",
+      78.95
+     ],
+     [
+      "2026-07-16",
+      82.49
+     ],
+     [
+      "2026-07-19",
+      83.23
+     ],
+     [
+      "2026-07-20",
+      84.91
+     ],
+     [
+      "2026-07-21",
+      86.83
+     ],
+     [
+      "2026-07-22",
+      92.19
+     ],
+     [
+      "2026-07-23",
+      89.31
+     ],
+     [
+      "2026-07-26",
+      82.61
+     ],
+     [
+      "2026-07-27",
+      79.26
+     ],
+     [
+      "2026-07-28",
+      84.46
+     ],
+     [
+      "2026-07-29",
+      83.59
+     ],
+     [
+      "2026-07-30",
+      84.67
+     ],
+     [
+      "2026-08-02",
+      80.34
+     ],
+     [
+      "2026-08-03",
+      75.77
+     ],
+     [
+      "2026-08-04",
+      75.22
+     ],
+     [
+      "2026-08-05",
+      77.29
+     ],
+     [
+      "2026-08-06",
+      78.18
+     ],
+     [
+      "2026-08-09",
+      82.13
+     ],
+     [
+      "2026-08-10",
+      83.2
+     ],
+     [
+      "2026-08-11",
+      83.27
+     ],
+     [
+      "2026-08-12",
+      81.25
+     ],
+     [
+      "2026-08-13",
+      82.4
+     ],
+     [
+      "2026-08-16",
+      84.5
+     ],
+     [
+      "2026-08-17",
+      84.94
+     ],
+     [
+      "2026-08-18",
+      85.83
+     ],
+     [
+      "2026-08-19",
+      87.83
+     ],
+     [
+      "2026-08-20",
+      87.06
+     ],
+     [
+      "2026-08-23",
+      85.01
+     ],
+     [
+      "2026-08-24",
+      82.36
+     ],
+     [
+      "2026-08-25",
+      82.23
+     ],
+     [
+      "2026-08-26",
+      83.53
+     ],
+     [
+      "2026-08-27",
+      83.4
+     ],
+     [
+      "2026-08-30",
+      85.76
+     ],
+     [
+      "2026-08-31",
+      90.22
+     ],
+     [
+      "2026-09-01",
+      91.01
+     ],
+     [
+      "2026-09-02",
+      91.3
+     ],
+     [
+      "2026-09-03",
+      91.48
+     ],
+     [
+      "2026-09-07",
+      93.03
+     ],
+     [
+      "2026-09-08",
+      96.05
+     ],
+     [
+      "2026-09-09",
+      102.48
+     ],
+     [
+      "2026-09-10",
+      100.05
+     ],
+     [
+      "2026-09-13",
+      101.39
+     ],
+     [
+      "2026-09-14",
+      105.83
+     ],
+     [
+      "2026-09-15",
+      102.43
+     ],
+     [
+      "2026-09-16",
+      101.91
+     ],
+     [
+      "2026-09-17",
+      100.3
+     ],
+     [
+      "2026-09-20",
+      95.78
+     ],
+     [
+      "2026-09-21",
+      94.59
+     ],
+     [
+      "2026-09-22",
+      92.16
+     ],
+     [
+      "2026-09-23",
+      94.61
+     ],
+     [
+      "2026-09-24",
+      92.41
+     ],
+     [
+      "2026-09-27",
+      92.6
+     ],
+     [
+      "2026-09-28",
+      89.38
+     ],
+     [
+      "2026-09-29",
+      90.42
+     ],
+     [
+      "2026-09-30",
+      92.87
+     ],
+     [
+      "2026-10-01",
+      91.11
+     ],
+     [
+      "2026-10-04",
+      89.43
+     ],
+     [
+      "2026-10-05",
+      89.44
+     ],
+     [
+      "2026-10-06",
+      88.28
+     ],
+     [
+      "2026-10-07",
+      91.49
+     ],
+     [
+      "2026-10-08",
+      91.85
+     ],
+     [
+      "2026-10-11",
+      93.74
+     ],
+     [
+      "2026-10-12",
+      94.14
+     ],
+     [
+      "2026-10-13",
+      95.09
+     ],
+     [
+      "2026-10-14",
+      97.97
+     ],
+     [
+      "2026-10-15",
+      101.41
+     ],
+     [
+      "2026-10-18",
+      103.66
+     ],
+     [
+      "2026-10-19",
+      101.79
+     ],
+     [
+      "2026-10-20",
+      97.15
+     ],
+     [
+      "2026-10-21",
+      99.47
+     ],
+     [
+      "2026-10-22",
+      103.27
+     ],
+     [
+      "2026-10-25",
+      101.76
+     ],
+     [
+      "2026-10-26",
+      99.9
+     ],
+     [
+      "2026-10-27",
+      102.78
+     ],
+     [
+      "2026-10-28",
+      102.0
+     ],
+     [
+      "2026-10-29",
+      104.12
+     ],
+     [
+      "2026-11-02",
+      96.46
+     ],
+     [
+      "2026-11-03",
+      96.09
+     ],
+     [
+      "2026-11-04",
+      88.12
+     ],
+     [
+      "2026-11-05",
+      90.52
+     ],
+     [
+      "2026-11-06",
+      90.83
+     ],
+     [
+      "2026-11-09",
+      86.85
+     ],
+     [
+      "2026-11-10",
+      86.04
+     ],
+     [
+      "2026-11-11",
+      86.53
+     ],
+     [
+      "2026-11-12",
+      88.74
+     ],
+     [
+      "2026-11-13",
+      88.56
+     ],
+     [
+      "2026-11-16",
+      85.72
+     ],
+     [
+      "2026-11-17",
+      86.01
+     ],
+     [
+      "2026-11-18",
+      83.26
+     ],
+     [
+      "2026-11-19",
+      83.21
+     ],
+     [
+      "2026-11-20",
+      83.98
+     ],
+     [
+      "2026-11-23",
+      80.17
+     ],
+     [
+      "2026-11-24",
+      82.05
+     ],
+     [
+      "2026-11-25",
+      83.68
+     ],
+     [
+      "2026-11-27",
+      83.08
+     ],
+     [
+      "2026-11-30",
+      82.4
+     ],
+     [
+      "2026-12-01",
+      86.41
+     ],
+     [
+      "2026-12-02",
+      86.99
+     ],
+     [
+      "2026-12-03",
+      84.36
+     ],
+     [
+      "2026-12-04",
+      83.15
+     ],
+     [
+      "2026-12-07",
+      81.59
+     ],
+     [
+      "2026-12-08",
+      82.29
+     ],
+     [
+      "2026-12-09",
+      82.01
+     ],
+     [
+      "2026-12-10",
+      81.91
+     ],
+     [
+      "2026-12-11",
+      77.2
+     ],
+     [
+      "2026-12-14",
+      77.52
+     ],
+     [
+      "2026-12-15",
+      76.08
+     ],
+     [
+      "2026-12-16",
+      78.34
+     ],
+     [
+      "2026-12-17",
+      81.51
+     ],
+     [
+      "2026-12-18",
+      81.25
+     ],
+     [
+      "2026-12-21",
+      81.94
+     ],
+     [
+      "2026-12-22",
+      84.34
+     ]
+    ]
+   },
+   {
+    "id": "BRENT",
+    "name": "Brent crude oil",
+    "unit": "USD/bbl",
+    "source": "Brent crude oil · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      75.26
+     ],
+     [
+      "2026-06-25",
+      71.99
+     ],
+     [
+      "2026-06-28",
+      73.15
+     ],
+     [
+      "2026-06-29",
+      72.92
+     ],
+     [
+      "2026-06-30",
+      71.57
+     ],
+     [
+      "2026-07-01",
+      71.8
+     ],
+     [
+      "2026-07-05",
+      71.99
+     ],
+     [
+      "2026-07-06",
+      74.16
+     ],
+     [
+      "2026-07-07",
+      78.02
+     ],
+     [
+      "2026-07-08",
+      76.3
+     ],
+     [
+      "2026-07-09",
+      76.01
+     ],
+     [
+      "2026-07-12",
+      83.3
+     ],
+     [
+      "2026-07-13",
+      84.73
+     ],
+     [
+      "2026-07-14",
+      84.95
+     ],
+     [
+      "2026-07-15",
+      84.23
+     ],
+     [
+      "2026-07-16",
+      88.1
+     ],
+     [
+      "2026-07-19",
+      89.22
+     ],
+     [
+      "2026-07-20",
+      91.01
+     ],
+     [
+      "2026-07-21",
+      94.07
+     ],
+     [
+      "2026-07-22",
+      100.69
+     ],
+     [
+      "2026-07-23",
+      96.78
+     ],
+     [
+      "2026-07-26",
+      88.36
+     ],
+     [
+      "2026-07-27",
+      84.09
+     ],
+     [
+      "2026-07-28",
+      90.74
+     ],
+     [
+      "2026-07-29",
+      89.03
+     ],
+     [
+      "2026-07-30",
+      90.12
+     ],
+     [
+      "2026-08-02",
+      83.77
+     ],
+     [
+      "2026-08-03",
+      79.36
+     ],
+     [
+      "2026-08-04",
+      79.45
+     ],
+     [
+      "2026-08-05",
+      82.49
+     ],
+     [
+      "2026-08-06",
+      83.55
+     ],
+     [
+      "2026-08-09",
+      87.72
+     ],
+     [
+      "2026-08-10",
+      88.91
+     ],
+     [
+      "2026-08-11",
+      88.98
+     ],
+     [
+      "2026-08-12",
+      87.07
+     ],
+     [
+      "2026-08-13",
+      88.52
+     ],
+     [
+      "2026-08-16",
+      90.87
+     ],
+     [
+      "2026-08-17",
+      91.02
+     ],
+     [
+      "2026-08-18",
+      91.62
+     ],
+     [
+      "2026-08-19",
+      93.78
+     ],
+     [
+      "2026-08-20",
+      94.39
+     ],
+     [
+      "2026-08-23",
+      92.17
+     ],
+     [
+      "2026-08-24",
+      88.58
+     ],
+     [
+      "2026-08-25",
+      87.84
+     ],
+     [
+      "2026-08-26",
+      89.7
+     ],
+     [
+      "2026-08-27",
+      89.31
+     ],
+     [
+      "2026-08-30",
+      90.49
+     ],
+     [
+      "2026-08-31",
+      94.65
+     ],
+     [
+      "2026-09-01",
+      95.63
+     ],
+     [
+      "2026-09-02",
+      95.52
+     ],
+     [
+      "2026-09-03",
+      96.28
+     ],
+     [
+      "2026-09-07",
+      97.92
+     ],
+     [
+      "2026-09-08",
+      101.21
+     ],
+     [
+      "2026-09-09",
+      107.63
+     ],
+     [
+      "2026-09-10",
+      104.61
+     ],
+     [
+      "2026-09-13",
+      105.68
+     ],
+     [
+      "2026-09-14",
+      108.75
+     ],
+     [
+      "2026-09-15",
+      105.83
+     ],
+     [
+      "2026-09-16",
+      104.82
+     ],
+     [
+      "2026-09-17",
+      103.87
+     ],
+     [
+      "2026-09-20",
+      100.34
+     ],
+     [
+      "2026-09-21",
+      99.25
+     ],
+     [
+      "2026-09-22",
+      103.08
+     ],
+     [
+      "2026-09-23",
+      106.6
+     ],
+     [
+      "2026-09-24",
+      104.32
+     ],
+     [
+      "2026-09-27",
+      105.28
+     ],
+     [
+      "2026-09-28",
+      102.59
+     ],
+     [
+      "2026-09-29",
+      103.53
+     ],
+     [
+      "2026-09-30",
+      102.31
+     ],
+     [
+      "2026-10-01",
+      102.25
+     ],
+     [
+      "2026-10-04",
+      100.32
+     ],
+     [
+      "2026-10-05",
+      100.58
+     ],
+     [
+      "2026-10-06",
+      100.2
+     ],
+     [
+      "2026-10-07",
+      104.28
+     ],
+     [
+      "2026-10-08",
+      104.72
+     ],
+     [
+      "2026-10-11",
+      106.65
+     ],
+     [
+      "2026-10-12",
+      105.69
+     ],
+     [
+      "2026-10-13",
+      106.06
+     ],
+     [
+      "2026-10-14",
+      105.92
+     ],
+     [
+      "2026-10-15",
+      109.86
+     ],
+     [
+      "2026-10-18",
+      109.55
+     ],
+     [
+      "2026-10-19",
+      108.79
+     ],
+     [
+      "2026-10-20",
+      108.82
+     ],
+     [
+      "2026-10-21",
+      113.17
+     ],
+     [
+      "2026-10-22",
+      116.72
+     ],
+     [
+      "2026-10-25",
+      115.81
+     ],
+     [
+      "2026-10-26",
+      113.88
+     ],
+     [
+      "2026-10-27",
+      115.32
+     ],
+     [
+      "2026-10-28",
+      114.88
+     ],
+     [
+      "2026-10-29",
+      117.64
+     ],
+     [
+      "2026-11-02",
+      104.77
+     ],
+     [
+      "2026-11-03",
+      103.6
+     ],
+     [
+      "2026-11-04",
+      94.62
+     ],
+     [
+      "2026-11-05",
+      98.29
+     ],
+     [
+      "2026-11-06",
+      98.32
+     ],
+     [
+      "2026-11-09",
+      92.57
+     ],
+     [
+      "2026-11-10",
+      91.49
+     ],
+     [
+      "2026-11-11",
+      92.76
+     ],
+     [
+      "2026-11-12",
+      95.82
+     ],
+     [
+      "2026-11-13",
+      95.84
+     ],
+     [
+      "2026-11-16",
+      92.44
+     ],
+     [
+      "2026-11-17",
+      93.14
+     ],
+     [
+      "2026-11-18",
+      91.95
+     ],
+     [
+      "2026-11-19",
+      91.98
+     ],
+     [
+      "2026-11-20",
+      92.57
+     ],
+     [
+      "2026-11-23",
+      89.37
+     ],
+     [
+      "2026-11-24",
+      91.4
+     ],
+     [
+      "2026-11-25",
+      94.61
+     ],
+     [
+      "2026-11-27",
+      95.44
+     ],
+     [
+      "2026-11-30",
+      95.66
+     ],
+     [
+      "2026-12-01",
+      94.79
+     ],
+     [
+      "2026-12-02",
+      95.33
+     ],
+     [
+      "2026-12-03",
+      92.94
+     ],
+     [
+      "2026-12-04",
+      91.63
+     ],
+     [
+      "2026-12-07",
+      89.89
+     ],
+     [
+      "2026-12-08",
+      90.75
+     ],
+     [
+      "2026-12-09",
+      89.7
+     ],
+     [
+      "2026-12-10",
+      90.18
+     ],
+     [
+      "2026-12-11",
+      84.77
+     ],
+     [
+      "2026-12-14",
+      84.78
+     ],
+     [
+      "2026-12-15",
+      83.17
+     ],
+     [
+      "2026-12-16",
+      86.18
+     ],
+     [
+      "2026-12-17",
+      89.66
+     ],
+     [
+      "2026-12-18",
+      90.02
+     ],
+     [
+      "2026-12-21",
+      90.61
+     ],
+     [
+      "2026-12-22",
+      93.9
+     ]
+    ]
+   },
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   }
+  ]
+ }
+}
