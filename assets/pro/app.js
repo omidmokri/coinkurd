@@ -1027,7 +1027,7 @@
     this.msg(T('loading'));
     var I = P.inst ? P.inst(c.sym) : null, tfo = P.parseTF(c.tf);
     if (tfo && tfo.tick && !(P.isBitstamp && P.isBitstamp(c.sym))) { c.tf = '1m'; tfo = P.parseTF(c.tf); toast(T('tickNo', { s: P.pair(c.sym) })); paintTop(); save(); }   /* owner 2026-12-21 (Omid Dabbaghchi Mokri) */
-    if (I && tfo && tfo.sec < I.minSec) { c.tf = I.minSec >= 86400 ? '1d' : I.minSec >= 3600 ? '1h' : '5m'; toast(T('tfMin', { s: P.pair(c.sym), tf: tfLabel(c.tf) })); paintTop(); save(); }
+    if (I && tfo && tfo.sec < I.minSec) { c.tf = I.minSec >= 86400 ? '1d' : I.minSec >= 3600 ? '1h' : I.minSec >= 900 ? '15m' : '5m'; toast(T('tfMin', { s: P.pair(c.sym), tf: tfLabel(c.tf) })); paintTop(); save(); }
     this.sub = P.feed(c.sym, c.tf, function (what, F, x) { self.onFeed(what, F, x); }, P.inst(c.sym) && P.inst(c.sym).kind === 'usdt' ? c.ex : null);
     if (!this.sub) { this.msg(T('badTf')); return; }
     this.feed = this.sub.feed;
@@ -1054,7 +1054,7 @@
     } else if (what === 'state') { this.legend();
       /* a market with daily (or hourly) candles only, opened on a shorter timeframe: the chart moves to its shortest one, as
          TradingView does for such a symbol, instead of an empty chart (Omid Dabbaghchi Mokri) */
-      if (F.state === 'error' && F.err === 'tf') { var In = P.inst(this.cfg.sym) || {}, cur = P.parseTF(this.cfg.tf), to = In.minSec >= 86400 ? '1d' : In.minSec >= 3600 ? '1h' : null;
+      if (F.state === 'error' && F.err === 'tf') { var In = P.inst(this.cfg.sym) || {}, cur = P.parseTF(this.cfg.tf), to = In.minSec >= 86400 ? '1d' : In.minSec >= 3600 ? '1h' : In.minSec >= 900 ? '15m' : null;
         if (to && In.kind !== 'fut' && !(P.isPerp && P.isPerp(this.cfg.sym)) && cur && cur.sec < In.minSec && this._tfAuto !== this.cfg.sym) { var me = this; this._tfAuto = this.cfg.sym; setTimeout(function () { me.setTF(to); }, 0); return; } }
       if (F.state === 'error') this.msg(F.err === 'rate' ? T('noRate', { c: P.quoteOf ? P.quoteOf(this.cfg.sym) : '' }) : F.err === 'tf' ? (P.isPerp && P.isPerp(this.cfg.sym) ? T('perpTf') : (P.inst(this.cfg.sym) || {}).dom ? T('domTf') : T('gmDaily')) : F.err === 'exdown' && P.isPerp && P.isPerp(this.cfg.sym) ? T('perpDown') : F.err === 'exdown' ? T('exNoData', { s: P.pair ? P.pair(this.cfg.sym) : this.cfg.sym, x: P.isBitstamp && P.isBitstamp(this.cfg.sym) ? 'Bitstamp' : P.exName ? P.exName(F.ex) : F.ex }) : T('noData', { s: this.cfg.sym })); }
   };
