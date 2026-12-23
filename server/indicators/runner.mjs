@@ -131,8 +131,10 @@ async function candles(s, tf) {
 const live = new Map();
 async function liveCandles(s, tf) {
   const k = MK.kindOf(s);
-  if (!k || k.kind !== 'perp' || !Object.prototype.hasOwnProperty.call(MK.TFX, tf) || !MK.tfOk(k, tf)) return [400, { error: 'bad' }];
-  const key = s + '|' + tf + '|' + Math.floor(Date.now() / 10e3);
+  // gold and silver spot too (FX_XAUUSD, FX_XAGUSD): the store's bars and the live bid (owner 2026-12-23, Omid Dabbaghchi Mokri)
+  const spot = !!k && k.kind === 'fx2' && MK.M15.has(k.a + k.b);
+  if (!k || (k.kind !== 'perp' && !spot) || !Object.prototype.hasOwnProperty.call(MK.TFX, tf) || !MK.tfOk(k, tf)) return [400, { error: 'bad' }];
+  const key = s + '|' + tf + '|' + Math.floor(Date.now() / (spot ? 4e3 : 10e3));
   let e = live.get(key);
   if (!e) {
     e = MK.marketRows(s, tf, Math.floor(Date.now() / 1000), []).then(r => { if (!r || !r.length) throw new Error('empty'); return r.slice(-1500); });
@@ -351,7 +353,9 @@ async function flushWant(key) {
 // ---- the important markets are kept ready on every timeframe: every minute, each result of Omid's main indicators that a
 // newer candle has made old (or that is missing) is asked first, as a chart open on the site would ask it
 const envList = (v, d) => String(v || d).split(',').map(x => x.trim()).filter(Boolean);
-const WARM_SYMS = envList(process.env.WARM_SYMS, 'BTC,ETH,XAU_PERP,XAG_PERP,SOL,BNB,XRP,DOGE,BTC_PERP,ETH_PERP').filter(x => MK.SYM_RE.test(x));
+const WARM_SYMS = envList(process.env.WARM_SYMS, 'BTC,ETH,FX_XAUUSD,XAU_PERP,XAG_PERP,SOL,BNB,XRP,DOGE,BTC_PERP,ETH_PERP').filter(x => MK.SYM_RE.test(x));
+if (!WARM_SYMS.includes('FX_XAUUSD')) WARM_SYMS.splice(2, 0, 'FX_XAUUSD');          // spot gold is always kept warm (owner 2026-12-23)
+MK.spotStart(DATA);                                                                   // the live bid of gold and silver
 const WARM_FAST = new Set(envList(process.env.WARM_FAST, 'BTC,ETH,XAU_PERP'));          // also on 1 minute
 const WARM_MAX = +process.env.WARM_MAX || 80;          // after his list, the biggest markets, as far as the helpers keep up
 const WARM_BACKLOG = +process.env.WARM_BACKLOG || 0;   // most asked runs waiting at once (0: 12 for each helper)

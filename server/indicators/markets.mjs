@@ -11,6 +11,9 @@
 //   USDT_EUR     that rate itself, one value a day
 //   FX_EURUSD    one currency against another: the 25 main pairs from the site's own candle store (data/fxo, Dukascopy's
 //                bid candles with their volume, 1 hour and up, the candles the chart draws); the rest from the daily rates
+//   FX_XAUUSD    the world ounce of gold (and FX_XAGUSD of silver) in dollars, real spot as on TradingView's OANDA:XAUUSD:
+//                the store's Dukascopy bid candles from 15 minutes up, and the bars after the store's last one from
+//                Swissquote's public bid, read here every 5 seconds (owner 2026-12-23, «دادهای طلا ... آپدیت نیست»)
 //   IR_USD       Iran's free market from tgju, in toman (÷10); the world ounce of gold and silver stay in dollars
 //   IR_GFATASH   the IME gold and silver funds, from tgju, daily, in toman, repaired as the site repairs them
 //   BTC_BS       Bitstamp's own USD market
@@ -66,7 +69,10 @@ const FXP = ['EURUSD', 'USDJPY', 'GBPUSD', 'AUDUSD', 'USDCAD', 'USDCHF', 'NZDUSD
   'EURAUD', 'EURCAD', 'AUDNZD', 'GBPAUD', 'GBPCAD', 'USDCNY', 'USDTRY', 'USDINR', 'USDBRL', 'USDMXN', 'USDZAR', 'USDSEK', 'USDNOK', 'USDPLN', 'USDKRW', 'USDRUB'];
 // the pairs the site keeps real candles for (coinkurd scripts/fx_ohlc.py and assets/pro/markets.js FXR, Omid Dabbaghchi Mokri)
 const FXR = new Set(['EURUSD', 'USDJPY', 'GBPUSD', 'AUDUSD', 'USDCAD', 'USDCHF', 'NZDUSD', 'EURJPY', 'EURGBP', 'GBPJPY', 'EURCHF', 'AUDJPY',
-  'CADJPY', 'CHFJPY', 'EURAUD', 'EURCAD', 'AUDNZD', 'GBPAUD', 'GBPCAD', 'USDTRY', 'USDMXN', 'USDZAR', 'USDSEK', 'USDNOK', 'USDPLN']);
+  'CADJPY', 'CHFJPY', 'EURAUD', 'EURCAD', 'AUDNZD', 'GBPAUD', 'GBPCAD', 'USDTRY', 'USDMXN', 'USDZAR', 'USDSEK', 'USDNOK', 'USDPLN',
+  'XAUUSD', 'XAGUSD']);
+// gold and silver keep 15-minute candles in the store too, and a live bar from Swissquote (see spotRows)
+const M15 = new Set(['XAUUSD', 'XAGUSD']);
 const FUTC = ['BTC', 'ETH'];
 const SITE = 'https://entekhab.net';
 // E_ keys: [source, what]
@@ -102,6 +108,7 @@ function tfOk(k, tf) {
   if (!k || !TFX[tf]) return false;
   if (k.kind === 'ir') return TFX[tf] >= (IRCAT[k.key][3] ? DAY : 300);
   if (k.kind === 'gm') return TFX[tf] >= DAY || (TFX[tf] >= 3600 && TFX[tf] % 3600 === 0);   // days; hours where the site's file carries them
+  if (k.kind === 'fx2' && M15.has(k.a + k.b)) return TFX[tf] >= DAY || (TFX[tf] >= 900 && TFX[tf] % 900 === 0);      // its quarters
   if (k.kind === 'fx2' && FXR.has(k.a + k.b)) return TFX[tf] >= DAY || (TFX[tf] >= 3600 && TFX[tf] % 3600 === 0);   // the store's hours
   if (k.kind === 'fx2' || k.kind === 'fxr') return TFX[tf] >= DAY;
   if (k.kind === 'ext' && k.src === 'cmc') return TFX[tf] >= 3600;
@@ -468,15 +475,91 @@ function fxoChunks(base, a, b) {
   const d = new Date(a * 1000), e = new Date(b * 1000), out = [];
   let y = d.getUTCFullYear(), m = d.getUTCMonth();
   const ey = e.getUTCFullYear(), em = e.getUTCMonth();
-  if (base === '1h') { while (y < ey || (y === ey && m <= em)) { out.push(y + '-' + String(m + 1).padStart(2, '0')); if (++m > 11) { m = 0; y++; } } }
+  if (base === '15m') { for (let w = a - (((a - 345600) % 604800) + 604800) % 604800; w <= b; w += 604800) out.push(new Date(w * 1000).toISOString().slice(0, 10)); }
+  else if (base === '1h') { while (y < ey || (y === ey && m <= em)) { out.push(y + '-' + String(m + 1).padStart(2, '0')); if (++m > 11) { m = 0; y++; } } }
   else for (; y <= ey; y++) out.push(String(y));
   return out;
 }
+// the forex day starts at 17:00 New York (daylight saving included); intraday bars of 2 hours and more start with it, as on
+// TradingView and the brokers (4 hours: 17:00, 21:00, 01:00 … New York), and a day is dated by the day it ends on
+const NYO = new Map();
+let NYF = null;
+function nyOff(t) {
+  const k = Math.floor(t / DAY); if (NYO.has(k)) return NYO.get(k);
+  let o = 18000;
+  try {
+    NYF = NYF || new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' });
+    const u = (k * DAY + 43200) * 1000, q = {};
+    for (const p of NYF.formatToParts(new Date(u))) q[p.type] = +p.value;
+    o = Math.round((u - Date.UTC(q.year, q.month - 1, q.day, q.hour % 24, q.minute)) / 1000);
+  } catch { }
+  NYO.set(k, o); if (NYO.size > 4000) NYO.delete(NYO.keys().next().value);
+  return o;
+}
+function fxDay0(t) { const o = nyOff(t), s = t - o + 25200; return s - ((s % DAY) + DAY) % DAY - 25200 + o; }
+const fxDayKey = t => fxDay0(t) + DAY - (((fxDay0(t) + DAY) % DAY) + DAY) % DAY;      // 00:00 UTC of the date the day ends on
+function fxBucket(t, tf) {
+  if (tf === '1d') return fxDayKey(t);
+  if (tf === '1w') { const d = fxDayKey(t); return d - (((d - 345600) % 604800) + 604800) % 604800; }
+  if (tf === '1M') return monthStart(fxDayKey(t));
+  const s = TFX[tf]; if (s >= DAY) return null;
+  const d0 = fxDay0(t); return d0 + Math.floor((t - d0) / s) * s;
+}
+function fxRoll(rows, tf) {
+  const out = []; let cur = null;
+  for (const r of rows) {
+    const k = fxBucket(r[0], tf);
+    if (!cur || cur[0] !== k) { cur = [k, r[1], r[2], r[3], r[4], r[5] || 0]; out.push(cur); }
+    else { if (r[2] > cur[2]) cur[2] = r[2]; if (r[3] < cur[3]) cur[3] = r[3]; cur[4] = r[4]; cur[5] += r[5] || 0; }
+  }
+  return out;
+}
+// ---- the live bid of gold and silver: Swissquote's public quote feed, every 5 seconds, kept as 1-minute bars (three
+// days, written to disk every minute so a restart keeps them). Only a quote whose own time moved counts: the market's
+// weekend and daily break add no bar.
+const SQI = { XAUUSD: 'XAU/USD', XAGUSD: 'XAG/USD' }, SPOT = new Map(), SPOT_KEEP = 3 * DAY;
+let spotDir = null, spotTimer = null, spotSaved = 0;
+async function spotRead(pair) {
+  const j = await getJ('https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/' + SQI[pair], 6000);
+  if (!Array.isArray(j)) return null;
+  for (const p of j) {
+    const L = p && Array.isArray(p.spreadProfilePrices) ? p.spreadProfilePrices : [];
+    const q = L.find(x => x && x.spreadProfile === 'prime') || L[0];
+    if (q && +q.bid > 0 && +p.ts > 0) return { t: Math.floor(+p.ts / 1000), bid: +q.bid };
+  }
+  return null;
+}
+function spotPut(pair, t, px) {
+  let e = SPOT.get(pair); if (!e) SPOT.set(pair, e = { bars: [], last: 0 });
+  if (!(t > e.last)) return; e.last = t;
+  const m = t - t % 60, b = e.bars[e.bars.length - 1];
+  if (b && b[0] === m) { if (px > b[2]) b[2] = px; if (px < b[3]) b[3] = px; b[4] = px; b[5]++; }
+  else if (!b || m > b[0]) { e.bars.push([m, px, px, px, px, 1]); while (e.bars.length && e.bars[0][0] < t - SPOT_KEEP) e.bars.shift(); }
+}
+async function spotTick() {
+  for (const pair of Object.keys(SQI)) { try { const q = await spotRead(pair); if (q && q.t <= Date.now() / 1000 + 60) spotPut(pair, q.t, q.bid); } catch { } }
+  if (spotDir && Date.now() - spotSaved > 60e3) {
+    spotSaved = Date.now();
+    try { const fs = await import('node:fs/promises'); const o = {}; for (const [k, v] of SPOT) o[k] = v; await fs.writeFile(spotDir + '/spot.json.tmp', JSON.stringify(o)); await fs.rename(spotDir + '/spot.json.tmp', spotDir + '/spot.json'); } catch { }
+  }
+}
+async function spotStart(dir) {
+  if (spotTimer) return; spotDir = dir || null;
+  if (spotDir) { try { const fs = await import('node:fs/promises'); const o = JSON.parse(await fs.readFile(spotDir + '/spot.json', 'utf8')); for (const k of Object.keys(SQI)) if (o[k] && Array.isArray(o[k].bars)) SPOT.set(k, { bars: o[k].bars.filter(b => Array.isArray(b) && b.length === 6 && b[0] > Date.now() / 1000 - SPOT_KEEP), last: +o[k].last || 0 }); } catch { } }
+  spotTimer = setInterval(() => { spotTick().catch(() => { }); }, 5000);
+  spotTick().catch(() => { });
+}
+// the live bars after `from` (the end of what the store holds), in the chart's timeframe
+function spotRows(pair, tf, from) {
+  const e = SPOT.get(pair); if (!e) return [];
+  return fxRoll(e.bars.filter(b => b[0] >= from).map(b => [b[0], b[1], b[2], b[3], b[4], 0]), tf);
+}
 async function fxoRows(pair, tf, now, T) {
-  const ix = await fxoIndex().catch(() => null), base = TFX[tf] >= DAY ? '1d' : '1h';
+  const ix = await fxoIndex().catch(() => null), sec = TFX[tf];
+  const base = sec >= DAY ? '1d' : M15.has(pair) && (sec < 3600 || sec % 3600) ? '15m' : '1h';
   const e = ix && ix.s && ix.s[pair] && ix.s[pair][base];
   if (!Array.isArray(e) || !(e[0] > 0) || !(e[1] >= e[0]) || e[1] < now - 5 * DAY) return null;      // not filled in yet
-  const bsec = base === '1d' ? DAY : 3600, need = Math.min(60000, 1100 * Math.ceil(TFX[tf] / bsec));
+  const bsec = base === '1d' ? DAY : base === '15m' ? 900 : 3600, need = Math.min(60000, 1100 * Math.ceil(TFX[tf] / bsec));
   const keys = fxoChunks(base, e[0], e[1]), newest = keys[keys.length - 1];
   let got = [];
   for (let i = keys.length - 1; i >= 0 && got.length < need; i--) {
@@ -486,7 +569,18 @@ async function fxoRows(pair, tf, now, T) {
     got = a.filter(x => Array.isArray(x) && x[0] > 0 && x[4] > 0).map(x => [+x[0], +x[1], +x[2], +x[3], +x[4], +x[5] || 0]).concat(got);
   }
   got.sort((p, q) => p[0] - q[0]);
-  return tf === base ? got : rollUp(got, tf, false);
+  let out = tf === base ? got : sec < DAY ? fxRoll(got, tf) : rollUp(got, tf, false);
+  // gold and silver: the store's last bars and the bar still open, from the live bid (the store ends an hour or two back)
+  if (M15.has(pair) && SPOT.has(pair)) {
+    const q = ix.s[pair]['15m'], h = ix.s[pair]['1h'];
+    const from = Math.max(Array.isArray(q) ? q[1] + 900 : 0, Array.isArray(h) ? h[1] + 3600 : 0), live = from ? spotRows(pair, tf, from) : [];
+    for (const r of live) {
+      const p = out[out.length - 1];
+      if (p && p[0] === r[0]) { if (r[2] > p[2]) p[2] = r[2]; if (r[3] < p[3]) p[3] = r[3]; p[4] = r[4]; }
+      else if (!p || r[0] > p[0]) out.push(r);
+    }
+  }
+  return out;
 }
 function crossRows(pa, pb, tf) {
   const Q = new Map(pb), base = [];
@@ -668,4 +762,4 @@ async function universe() {
   return { coins, ranked: rank.size > 0, fut: FUTC, ir: Object.entries(IRCAT).map(([k, v]) => [k, v[1], v[4]]), fx2: FXP, cur, tfs: TF_IDS };
 }
 
-export { marketRows, spreadRows, universe, kindOf, tfOk, TFX, TF_IDS, SYM_RE };
+export { marketRows, spreadRows, universe, kindOf, tfOk, TFX, TF_IDS, SYM_RE, spotStart, M15 };
