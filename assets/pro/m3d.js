@@ -39,6 +39,8 @@
   function h(s) { var t = d.createElement('template'); t.innerHTML = s.trim(); return t.content.firstChild; }
   function $(s, r) { return (r || d).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
+  /* the start of the bar that holds time t: weeks start on Monday 00:00 UTC, as on the chart and at Binance (the epoch was a Thursday) */
+  function floorT(t, sec) { var off = sec % 604800 === 0 ? 345600 : 0; return Math.floor((t - off) / sec) * sec + off; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function num(v) { v = +v; return isFinite(v) ? v : NaN; }
   function fp(p) { return P.fmt ? P.fmt(p) : (+p).toFixed(2); }
@@ -152,7 +154,7 @@
   }
   /* columns of colSec seconds from base candles (and live trades). Returns [{t, o, h, l, c, v, buy, sell, ks, bs, ss, poc, n}] */
   function columns(M, colSec) {
-    var base = M.base, step = M.step, t0 = Math.floor(M.t0 / colSec) * colSec, cols = [], cur = null, rows = null;
+    var base = M.base, step = M.step, t0 = floorT(M.t0, colSec), cols = [], cur = null, rows = null;
     function flush() {
       if (!cur) return;
       var ks = Object.keys(rows).map(Number).sort(function (a, b) { return a - b; }), n = ks.length;
@@ -247,7 +249,7 @@
     var pair = inst && (inst.kind === 'usdt' || inst.kind === 'xq') && P.bsym ? P.bsym(sym) : (/^[A-Z0-9]{1,12}$/.test(sym) ? sym + 'USDT' : null);
     if (inst && inst.kind && inst.kind !== 'usdt' && inst.kind !== 'xq') pair = null;
     var tfSec = IV[ivName(sec)] ? sec : Object.keys(IV).map(function (k) { return IV[k]; }).filter(function (x) { return x <= sec; }).pop() || 60;
-    var nb = spanBars(tfSec), now = Math.floor(Date.now() / 1000), end = Math.floor(now / tfSec) * tfSec + tfSec, start = end - nb * tfSec;
+    var nb = spanBars(tfSec), now = Math.floor(Date.now() / 1000), end = floorT(now, tfSec) + tfSec, start = end - nb * tfSec;
     var M = { sym: sym, pair: pair, coin: inst && inst.base ? inst.base : sym, tfSec: tfSec, t0: start, t1: end, trades: {}, src: null, fp: false, live: null };
     function fromChart() {
       var bars = (cell.bars || []).filter(function (b) { return b.t >= start; });
@@ -288,7 +290,7 @@
   }
   function loadMany(cellM, n, prog) {
     var tfSec = cellM.tfSec >= 900 ? cellM.tfSec : 900, iv = ivName(tfSec); if (!IV[iv]) { iv = '1h'; tfSec = 3600; }
-    var nb = 240, end = Math.floor(Date.now() / 1000 / tfSec) * tfSec + tfSec, start = end - nb * tfSec;
+    var nb = 240, end = floorT(Math.floor(Date.now() / 1000), tfSec) + tfSec, start = end - nb * tfSec;
     return probe('s').then(function (ok) {
       if (!ok) throw new Error('binance');
       return topMarkets(n, cellM.pair);
@@ -312,9 +314,9 @@
       arr.forEach(function (x) {
         if (!x || x.rows.length < Math.min(24, N / 4)) return;
         var c = new Float64Array(N), v = new Float64Array(N), tb = new Float64Array(N), ok = new Uint8Array(N), byT = {};
-        x.rows.forEach(function (b) { byT[b.t] = b; });
+        x.rows.forEach(function (b) { var jb = Math.floor((b.t - start) / tfSec); if (jb >= 0 && jb < N) byT[jb] = b; });
         var last = NaN, first = -1;
-        for (var j = 0; j < N; j++) { var b = byT[start + j * tfSec]; if (b) { last = b.c; v[j] = b.v; tb[j] = b.tb; ok[j] = 1; if (first < 0) first = j; } c[j] = last; }
+        for (var j = 0; j < N; j++) { var b = byT[j]; if (b) { last = b.c; v[j] = b.v; tb[j] = b.tb; ok[j] = 1; if (first < 0) first = j; } c[j] = last; }
         if (first < 0) return;
         mk.push({ pair: x.pair, coin: x.coin, c: c, v: v, tb: tb, ok: ok, first: first, rows: x.rows });
       });
@@ -1207,7 +1209,7 @@
   /* the usual move of the coin: standard deviation of log moves over the last 120 chart bars */
   function coneOf() {
     var M = V.M, sec = M.tfSec, by = {}, closes = [];
-    M.base.forEach(function (b) { by[Math.floor(b.t / sec) * sec] = b.c; });
+    M.base.forEach(function (b) { by[floorT(b.t, sec)] = b.c; });
     Object.keys(by).map(Number).sort(function (a, b) { return a - b; }).slice(-121).forEach(function (t) { closes.push(by[t]); });
     var r = []; for (var i = 1; i < closes.length; i++) if (closes[i] > 0 && closes[i - 1] > 0) r.push(Math.log(closes[i] / closes[i - 1]));
     var m = r.reduce(function (a, b) { return a + b; }, 0) / Math.max(1, r.length), sd = Math.sqrt(r.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / Math.max(1, r.length - 1)) || 0.01;
