@@ -47,10 +47,30 @@ def collect(root):
     return paths
 
 
+def load_key(secret):
+    """The update key from the secret: a PEM private key (MESH_SIGN_KEY), or any long random text
+    (MESH_SIGN_SEED) from which the same P-256 key is derived every time with HKDF-SHA256."""
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+    if secret.lstrip().startswith(b'-----BEGIN'):
+        return serialization.load_pem_private_key(secret, password=None)
+    if len(secret.strip()) < 32:
+        raise SystemExit('mesh_bundle: MESH_SIGN_SEED must be at least 32 characters')
+    n = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551
+    raw = HKDF(hashes.SHA256(), 48, b'entekhab.net mesh', b'site update key v1').derive(secret.strip())
+    return ec.derive_private_key(int.from_bytes(raw, 'big') % (n - 1) + 1, ec.SECP256R1())
+
+
+def pub_hex(key):
+    n = key.public_key().public_numbers()
+    return '%064x%064x' % (n.x, n.y)
+
+
 def build(root, out, key_pem, version=None):
     from cryptography.hazmat.primitives import hashes, serialization
     from cryptography.hazmat.primitives.asymmetric import ec, utils
-    key = serialization.load_pem_private_key(key_pem, password=None)
+    key = load_key(key_pem)
     os.makedirs(os.path.join(out, 'f'), exist_ok=True)
     files, total = [], 0
     for p in collect(root):
@@ -80,9 +100,10 @@ def build(root, out, key_pem, version=None):
 if __name__ == '__main__':
     root = sys.argv[1]
     out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(root, 'offline', 'mesh')
-    pem = os.environ.get('MESH_SIGN_KEY', '').strip()
+    pem = (os.environ.get('MESH_SIGN_KEY', '') or os.environ.get('MESH_SIGN_SEED', '')).strip()
     if not pem:
-        print('mesh_bundle: MESH_SIGN_KEY not set; no copy written')
+        print('mesh_bundle: MESH_SIGN_KEY / MESH_SIGN_SEED not set; no copy written')
         sys.exit(0)
+    print('mesh_bundle: public key ' + pub_hex(load_key(pem.encode())))  # the public half only; it goes into the apps
     n, t = build(root, out, pem.encode())
     print('mesh_bundle: %d files, %d KB' % (n, t // 1024))
