@@ -193,12 +193,16 @@ def main():
         errors.append(str(e))
     except Exception as e:  # keep going so the other service still gets its copy
         errors.append("Filebase: %s" % e)
-    try:
-        pn = pinata(car, cid, stamp)
-    except SystemExit as e:
-        errors.append(str(e))
-    except Exception as e:
-        errors.append("Pinata: %s" % e)
+    # Pinata's free plan refuses both ways a whole site can reach it: CAR upload (403 "car uploads are not allowed
+    # on the free plan") and pin by CID (403 "not supported by the current plan type"), both seen Dec 23, 2026.
+    # So it stays off unless PINATA_ON is set (for a paid plan later); the second copy is the GitHub Release.
+    if os.environ.get("PINATA_ON"):
+        try:
+            pn = pinata(car, cid, stamp)
+        except SystemExit as e:
+            errors.append(str(e))
+        except Exception as e:
+            errors.append("Pinata: %s" % e)
 
     pinned = [n for n, r in (("filebase", fb), ("pinata", pn)) if r and (n != "pinata" or r.get("cid") == cid)]
     if pinned:

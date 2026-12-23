@@ -3,9 +3,10 @@ name: Web3 backup (IPFS copy of the site)
 # Author: Omid Dabbaghchi Mokri
 # Once a day: takes the site exactly as the last GitHub Pages build left it (already leak-guarded), trims build caches
 # (scripts/ipfs_exclude.txt), packs it as one IPFS CAR, opens it through a local IPFS gateway to check the pages work,
-# then pins it on Filebase and Pinata (free plans), moves the IPNS name to it, keeps the CAR as a GitHub Release and
+# then pins it on Filebase (free plan), moves the IPNS name to it, keeps the CAR as a GitHub Release and
 # records the address in data/ipfs.json. If GitHub Pages is ever down, entekhab.net still opens from IPFS.
-# Free only: no paid plan, no card. Keys live in repo secrets FILEBASE_KEY, FILEBASE_SECRET, PINATA_JWT.
+# Free only: no paid plan, no card. Keys live in repo secrets FILEBASE_KEY, FILEBASE_SECRET (PINATA_JWT unused:
+# Pinata's free plan takes neither CAR uploads nor pin-by-CID).
 on:
   schedule:
     - cron: "17 2 * * *"
@@ -161,11 +162,12 @@ jobs:
         run: |
           CID=${{ steps.car.outputs.cid }}
           IPNS=$(python3 -c 'import json;print(json.load(open("data/ipfs.json")).get("ipns") or "")')
-          check() {  # up to 10 minutes: a new copy takes a while to be found on the network
-            for i in $(seq 40); do
-              code=$(curl -s -o /tmp/g -w '%{http_code}' --max-time 60 "$1")
+          check() {  # a few minutes each: a new copy takes a while to be found on the network
+            for i in $(seq 8); do
+              code=$(curl -s -o /tmp/g -w '%{http_code}' --max-time 45 "$1")
               if [ "$code" = 200 ] && grep -q 'entekhab' /tmp/g; then echo "OK   $1 ($(stat -c %s /tmp/g) bytes, try $i)"; return 0; fi
-              sleep 15
+              [ "$code" = 429 ] && [ $i -ge 2 ] && break   # the gateway limits GitHub's shared runners; not the copy's fault
+              sleep 20
             done
             echo "::warning::did not open: $1 (last HTTP $code)"; return 1
           }
