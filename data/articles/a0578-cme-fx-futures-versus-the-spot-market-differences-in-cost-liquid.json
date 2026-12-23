@@ -1,0 +1,1625 @@
+{
+ "slug": "a0578-cme-fx-futures-versus-the-spot-market-differences-in-cost-liquid",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T18:07:25+00:00",
+ "cat": "forex",
+ "level": "intermediate",
+ "markets": [
+  "EURUSD",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.069,
+   "chg_1d": -0.16,
+   "chg_1w": -0.4,
+   "chg_1m": -2.28,
+   "chg_1y": -9.14,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     13
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     11,
+     12
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     7,
+     5
+    ],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     11,
+     12,
+     7
+    ],
+    [
+     7
+    ],
+    [],
+    [
+     4,
+     6
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     10
+    ],
+    [
+     7
+    ],
+    [
+     4
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    10
+   ],
+   [
+    5
+   ],
+   [
+    7
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "125000 × 1.069",
+      "result": "133625",
+      "given": {}
+     },
+     {
+      "expr": "125000 × 0.00005",
+      "result": "6.25",
+      "given": {}
+     },
+     {
+      "expr": "6.25 ÷ 133625 × 100",
+      "result": "0.0047",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1.069 × (1+4.15 ÷ 100 × 0.25) ÷ (1+2.75 ÷ 100 × 0.25)",
+      "result": "1.0727",
+      "given": {
+       "hypothetical horizon (years)": 0.25
+      }
+     },
+     {
+      "expr": "1.0727-1.069",
+      "result": "0.0037",
+      "given": {}
+     },
+     {
+      "expr": "0.0037 ÷ 0.00005",
+      "result": "74",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "6.25+2 × 2",
+      "result": "10.25",
+      "given": {
+       "hypothetical commission per side (USD)": 2
+      }
+     },
+     {
+      "expr": "10.25 ÷ 133625 × 100",
+      "result": "0.0077",
+      "given": {}
+     },
+     {
+      "expr": "125000 × 0.0001",
+      "result": "12.5",
+      "given": {
+       "hypothetical spot spread": 0.0001
+      }
+     }
+    ],
+    [
+     {
+      "expr": "133625 ÷ 3000",
+      "result": "44.54",
+      "given": {
+       "hypothetical initial margin (USD)": 3000
+      }
+     }
+    ],
+    [
+     {
+      "expr": "90 ÷ (9.6 × 1000) × 100",
+      "result": "0.94",
+      "given": {
+       "billions per trillion": 1000
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "قراردادهای آتی ارزی CME در برابر بازار نقدی: تفاوت هزینه، نقدینگی و شفافیت",
+   "dek": "راهنمای نظری و عملی مقایسهٔ قرارداد آتی یورو در CME با بازار نقدی یورو/دلار: از ساختار هزینه و عمق نقدینگی تا شفافیت قیمت، با محاسبهٔ قیمت منصفانهٔ آتی بر پایهٔ نرخ‌های بهرهٔ همین هفته.",
+   "sections": [
+    {
+     "h": "بستر موضوع: رکوردهای حجم آتی ارزی در ماه افزایش نرخ‌ها",
+     "t": [
+      "نرخ مرجع یورو/دلار روز 22 دسامبر 2026 در 1.069 بسته شد و در یک سال −9.14 درصد تغییر کرده است؛ شاخص دلار در همین مدت 7.85 درصد بالا رفته است. قرارداد آتی یورو در CME روز 10 دسامبر در 1.0755 تسویه شد که پایین‌ترین سطح از مارس 2025 بود.",
+      "در همین ماه، میانگین حجم روزانهٔ قراردادهای ارزی CME در نوامبر به 1.1 میلیون قرارداد رسید و 45 درصد رشد کرد، و حجم روزانهٔ اسمی بازار نقدی EBS متعلق به همین گروه با رشد 34 درصدی به 70 میلیارد دلار رسید. قرارداد آتی یورو/دلار نیز روز 9 دسامبر با 1.2 میلیون قرارداد (حدود 164 میلیارد دلار) رکورد حجم یک‌روزه ثبت کرد.",
+      "وقتی فدرال رزرو نرخ بهره بر ذخایر را به 4.15 درصد و بانک مرکزی اروپا نرخ سپرده را به 2.75 درصد رسانده، تفاوت نرخ‌ها مستقیماً در قیمت آتی ارزی می‌نشیند. انتخاب میان آتی و نقدی دیگر فقط سلیقه نیست؛ مسئلهٔ هزینه، نقدینگی و شفافیت است."
+     ]
+    },
+    {
+     "h": "مفهوم: دو ساختار متفاوت برای یک نرخ ارز",
+     "t": [
+      "بازار نقدی ارز (Spot FX) خارج از بورس و غیرمتمرکز است: معامله میان بانک‌ها، بازارسازها و پلتفرم‌ها انجام می‌شود، هزینه اغلب در اسپرد پنهان است و طرف مقابل ریسک اعتباری و اجرایی دارد. CME همین تفاوت را چنین خلاصه می‌کند: در بازار نقدی شفافیت کم است و «آخرین نگاه» (Last Look) رایج است.",
+      "قرارداد آتی ارزی (FX Futures) استاندارد و متمرکز است: قرارداد یورو 125000 یورو حجم دارد، کوچک‌ترین تغییر قیمتش 0.00005 برابر 6.25 دلار است، تقریباً شبانه‌روز روی Globex معامله می‌شود و با تحویل فیزیکی تسویه می‌شود. اتاق پایاپای CME طرف همهٔ معاملات است و همه همان قیمت‌ها و معاملات را می‌بینند.",
+      "قیمت منصفانهٔ آتی از برابری نرخ بهرهٔ پوشش‌داده‌شده (CIP) به دست می‌آید: F = S × (1 + r$ × t) ÷ (1 + r€ × t). پس تفاوت قیمت آتی و نقدی هزینه نیست، بلکه بازتاب اختلاف نرخ بهره است."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: کشف قیمت و انحراف از برابری نرخ بهره",
+     "t": [
+      "کابررا، وانگ و یانگ (2009) با دادهٔ درون‌روزی یورو و ین در سه بازار الکترونیک، یعنی آتی عادی و E-mini روی Globex و بازار نقدی بین‌بانکی EBS، دریافتند که برخلاف شواهد بازار سهام، بازار نقدی در دورهٔ نمونه به‌طور پیوسته در کشف قیمت پیشتاز بوده است.",
+      "در مقابل، تسه، شیانگ و فانگ (2006) نشان دادند پلتفرم‌های الکترونیک کشف قیمت را کاراتر از تالار معاملاتی انجام می‌دهند و قراردادهای آتی الکترونیک Globex بیشترین سهم کشف قیمت را در یورو داشته‌اند. یعنی نقش رهبری به دوره، ارز و ساختار بازار بستگی دارد.",
+      "دو، تپر و وردلان (2018) نشان دادند انحراف از CIP در ارزهای اصلی فرصت‌های آربیتراژ بزرگ، پایدار و نظام‌مند ایجاد می‌کند که با ریسک اعتباری یا هزینهٔ معامله توضیح داده نمی‌شود و در پایان فصل‌ها شدیدتر است. پس قیمت آتی همیشه دقیقاً روی فرمول نظری نمی‌نشیند.",
+      "از نظر اندازه، گردش روزانهٔ بازار خارج از بورس ارز در آوریل 2025 به 9.6 تریلیون دلار رسید و گردش نقدی 42 درصد رشد کرد؛ دلار در 89 درصد معاملات یک طرف بود."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: مقایسهٔ آتی و نقدی در چهار محور",
+     "t": [
+      "هزینه: در آتی، اسپرد قابل مشاهده و کمیسیون صریح است؛ در نقدی، هزینه معمولاً در اسپرد قیمت گنجانده می‌شود. هزینهٔ کل رفت‌وبرگشت را بر حسب درصد ارزش اسمی مقایسه کنید.",
+      "نقدینگی: عمق کل بازار نقدی بسیار بزرگ‌تر است، اما پراکنده؛ نقدینگی آتی متمرکز است و در رویدادهای مهم رکورد می‌زند. ساعت معامله و کاهش نقدینگی پایان سال را هم در نظر بگیرید.",
+      "شفافیت و ریسک طرف مقابل: آتی دفتر سفارش عمومی و اتاق پایاپای دارد؛ در نقدی، کیفیت اجرا به کارگزار و قواعد آخرین نگاه وابسته است.",
+      "قیمت‌گذاری: پیش از مقایسهٔ قیمت‌ها، اختلاف نرخ بهره و سررسید را حذف کنید؛ تفاوت آتی و نقدی را با فرمول CIP بسنجید، نه با چشم."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: ارزش اسمی، تیک و قیمت منصفانهٔ سه‌ماهه",
+     "t": [
+      "گام اول، ارزش اسمی و ارزش تیک: یک قرارداد یورو با نرخ 1.069 حدود 133625 دلار ارزش اسمی دارد. ارزش هر تیک 6.25 دلار است که معادل 0.0047 درصد ارزش اسمی است.",
+      "گام دوم، قیمت منصفانهٔ سه‌ماهه: با نرخ دلاری 4.15 درصد، نرخ یورویی 2.75 درصد و افق 0.25 سال (فرضی برای سررسید سه‌ماهه)، قیمت منصفانهٔ آتی 1.0727 می‌شود؛ یعنی 0.0037 بالاتر از نقدی، معادل 74 تیک. این اختلاف حاصل تفاوت نرخ بهره است، نه سود یا زیان.",
+      "گام سوم، هزینهٔ رفت‌وبرگشت: اگر اسپرد آتی 1 تیک و کمیسیون هر طرف 2 دلار باشد (فرضی)، هزینهٔ کل 10.25 دلار یا 0.0077 درصد ارزش اسمی است. برای همان حجم 125000 یورو در بازار نقدی با اسپرد فرضی 0.0001، هزینه 12.5 دلار می‌شود.",
+      "گام چهارم، اهرم: با وجه تضمین اولیهٔ فرضی 3000 دلار، اهرم مؤثر 44.54 برابر است؛ یعنی حرکت 1 درصدی نرخ تقریباً 44.54 درصد وجه تضمین را جابه‌جا می‌کند.",
+      "گام پنجم، مقیاس: حجم روزانهٔ آتی و اختیار ارزی CME (90 میلیارد دلار) در برابر گردش روزانهٔ 9.6 تریلیون دلاری بازار خارج از بورس (هر تریلیون 1000 میلیارد) حدود 0.94 درصد است؛ مقایسه‌ای تقریبی، چون گردش خارج از بورس سوآپ‌ها را هم دربر دارد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "اهرم بالای آتی با وجه تضمین کم، فراخوان وجه تضمین را در نوسان‌های تند محتمل می‌کند؛ اندازهٔ موقعیت را بر حسب ارزش اسمی بسنجید، نه وجه تضمین.",
+      "قیمت آتی را با قیمت نقدی مستقیم مقایسه نکنید؛ اختلاف نرخ بهره و انحراف از CIP به‌ویژه در پایان فصل و پایان سال می‌تواند فاصله را تغییر دهد.",
+      "قرارداد یورو تحویل فیزیکی دارد؛ نگه‌داشتن موقعیت تا سررسید بدون برنامهٔ تمدید (Roll) می‌تواند به تحویل ارز منجر شود.",
+      "رکوردهای حجم در یک روز خاص تضمین نقدینگی در همهٔ ساعت‌ها نیست؛ در ساعت‌های کم‌حجم اسپرد هر دو بازار گسترده‌تر می‌شود. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "ارزش اسمی هر قرارداد و ارزش تیک را پیش از معامله محاسبه کرده‌ام.",
+    "قیمت منصفانهٔ آتی را با نرخ‌های بهرهٔ روز و سررسید محاسبه کرده‌ام.",
+    "هزینهٔ کل رفت‌وبرگشت شامل اسپرد و کمیسیون را در هر دو بازار مقایسه کرده‌ام.",
+    "تاریخ سررسید و برنامهٔ تمدید را مشخص کرده‌ام.",
+    "اهرم مؤثر را بر حسب ارزش اسمی، نه وجه تضمین، سنجیده‌ام."
+   ],
+   "mistakes": [
+    "تفسیر اختلاف قیمت آتی و نقدی به‌عنوان فرصت آربیتراژ بدون حذف اختلاف نرخ بهره.",
+    "نادیده‌گرفتن هزینهٔ پنهان در اسپرد بازار نقدی.",
+    "فراموش‌کردن تحویل فیزیکی و سررسید قرارداد آتی.",
+    "اندازه‌گیری ریسک با وجه تضمین به‌جای ارزش اسمی."
+   ],
+   "terms": [
+    [
+     "Covered Interest Parity (CIP)",
+     "رابطه‌ای که قیمت آتی ارز را از نرخ نقدی و اختلاف نرخ بهرهٔ دو ارز تعیین می‌کند."
+    ],
+    [
+     "Last Look",
+     "حق بازارساز در بازار نقدی برای رد یا تأیید سفارش پس از دریافت آن."
+    ],
+    [
+     "Tick Value",
+     "ارزش دلاری کوچک‌ترین تغییر قیمت قرارداد؛ در قرارداد یورو 6.25 دلار."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.069 on 2026-12-22; change over 1 day: -0.16%; change over 1 week: -0.4%; change over 1 month: -2.28%; change over 1 year: -9.14%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "CME Group Hits Record November ADV of 39.5 Million Contracts",
+   "url": "https://www.cmegroup.com/media-room/press-releases/2026/12/02/cme-group-hits-recordnovemberadvof395millioncontractsup19yearove",
+   "publisher": "CME Group",
+   "date": "2026-12-02",
+   "excerpt": "today reported its average daily volume (ADV) reached a new November record of 39.5 million contracts ... Foreign Exchange ADV of 1.1 million contracts ... Foreign Exchange ADV increased 45% ... Japanese Yen futures ADV increased 45% to 191,000 contracts ... EBS Spot FX ADNV increased 34% to $70 billion",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Record participation and liquidity when it matters most (FX year in review 2026)",
+   "url": "https://www.cmegroup.com/articles/2026/fx-year-in-review.html",
+   "publisher": "CME Group",
+   "date": "2026-12-18",
+   "excerpt": "With FX futures and options average daily volume (ADV) reaching $90 billion ... OI across FX futures and options reached a record 4.41 million contracts on September 4 ... Large FX futures open interest holders climbed to an all-time high of 1,446 in late August 2026 ... the single-day volume record for EUR/USD futures of 1.2 million contracts (~$164 billion) on December 9 ... EBS spot FX volumes grew steadily across the year, rising 34% year-on-year (YoY) to $70 billion in November",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "web",
+   "title": "Welcome to CME FX Futures",
+   "url": "https://cmegroup.com/trading/why-futures/welcome-to-cme-fx-futures.html",
+   "publisher": "CME Group",
+   "date": "2026-12-19",
+   "excerpt": "CME Clearing backs all trades, mitigating counterparty credit risk ... Face counterparty & execution risk ... See the same prices, quotes, trades as everyone else in the marketplace ... Little to no transparency, last look commonly used ... Spreads often built into prices ... Plus known, universal margin requirements ... Free up capital via lower margin requirements",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "ref",
+   "title": "Global FX trading hits $9.6 trillion per day in April 2025 and OTC interest rate derivatives surge 79%",
+   "url": "https://www.bis.org/media-releases/20250930-global-fx-trading-hits-96-trillion-day-april-2025-and-otc-interest-rate-derivatives-surge-79",
+   "publisher": "Bank for International Settlements",
+   "date": "2025-09-30",
+   "excerpt": "trading in FX markets reached $9.6 trillion per day in April 2025, up 28% from 2022. ... Turnover of FX spot increased by 42% and outright forwards rose 60%. ... The US dollar held its place as the most-traded currency – it was on one side of 89% of all FX trades in April 2025.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "CME Group Euro FX (contract specifications)",
+   "url": "https://www.marketswiki.com/wiki/CME_Group_Euro_FX",
+   "publisher": "MarketsWiki",
+   "excerpt": "Contract Unit: 125,000 Euro ... Minimum Price Fluctuation: Outrights: 0.00005 per Euro increment = $6.25 ... CME Globex: Sunday - Friday 5:00 p.m. - 4:00 p.m. (6:00 p.m. - 5:00 p.m. ET) ... Settlement Method: Deliverable",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Do futures lead price discovery in electronic foreign exchange markets?",
+   "url": "https://econpapers.repec.org/RePEc:wly:jfutmk:v:29:y:2009:i:2:p:137-156",
+   "publisher": "Journal of Futures Markets (Wiley)",
+   "date": "2009",
+   "excerpt": "Using intraday data, this study investigates the contribution to the price discovery of Euro and Japanese Yen exchange rates in three foreign exchange markets based on electronic trading systems: the CME GLOBEX regular futures, E‐mini futures, and the EBS interdealer spot market. Contrary to evidence in equity markets and more recent evidence in foreign exchange markets, the spot market is found to consistently lead the price discovery process for both currencies during the sample period.",
+   "authors": "Juan Cabrera, Tao Wang, Jian Yang",
+   "venue": "Journal of Futures Markets 29(2), 137-156",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Price discovery in the foreign exchange futures market",
+   "url": "https://econpapers.repec.org/RePEc:wly:jfutmk:v:26:y:2006:i:11:p:1131-1143",
+   "publisher": "Journal of Futures Markets (Wiley)",
+   "date": "2006",
+   "excerpt": "The overall results show that electronic trading platforms facilitate price discovery more efficiently than floor trading. ... GLOBEX electronic futures contracts provide the most price discovery in the euro;",
+   "authors": "Yiuman Tse, Ju Xiang, Joseph K. W. Fung",
+   "venue": "Journal of Futures Markets 26(11), 1131-1143",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Deviations from Covered Interest Rate Parity",
+   "url": "https://dspace.mit.edu/handle/1721.1/128481",
+   "publisher": "Wiley / American Finance Association",
+   "date": "2018-05-01",
+   "excerpt": "We find that deviations from the covered interest rate parity (CIP) condition imply large, persistent, and systematic arbitrage opportunities in one of the largest asset markets in the world. Contrary to the common view, these deviations for major currencies are not explained away by credit risk or transaction costs. They are particularly strong for forward contracts that appear on banks' balance sheets at the end of the quarter, pointing to a causal effect of banking regulation on asset prices. The CIP deviations also appear significantly correlated with other fixed income spreads and with nominal interest rates.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "news",
+   "title": "Implementation Note issued December 9, 2026",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2026-12-09",
+   "excerpt": "voted unanimously to raise the interest rate paid on reserve balances to 4.15 percent, effective December 10, 2026 ... Conduct standing overnight repurchase agreement operations at a rate of 4.25 percent ... Conduct standing overnight reverse repurchase agreement operations at an offering rate of 4.0 percent",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "news",
+   "title": "ECB raises rates (December 2026)",
+   "url": "https://stockanalysis.com/news/ecb-raises-rates-december-2026/",
+   "publisher": "StockAnalysis",
+   "date": "2026-12-17",
+   "excerpt": "The European Central Bank lifted its key interest rate by 0.25% on Thursday, from 2.50% to 2.75%, ... The new 2.75% level is the deposit rate's highest since March 2025. ... Banks will pay 2.90% for weekly loans from the ECB and 3.15% for overnight loans, starting December 23.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "news",
+   "title": "Euro FX futures drop to 1.0750 as U.S. dollar strengthens on CPI",
+   "url": "https://www.cmegroup.com/videos/2026/12/10/euro-fx-futures-drop-to-1-0750-as-u-s-dollar-strengthens-on-cpi.html",
+   "publisher": "CME Group",
+   "date": "2026-12-10",
+   "excerpt": "Euro FX futures declined to an intraday low of 1.0750 before settling at 1.0755, marking a new year-to-date low and the lowest level since March 2025. ... The euro has fallen roughly 4.5% since early November ... as a strengthening U.S. dollar gained further momentum following a persistent CPI print ... implied volatility measured by the CME Group CVOL Index moved higher alongside the currency's retreat.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  }
+ ],
+ "words": 1069,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 578,
+ "queue_by": "editor",
+ "publish_at": "2027-05-21T20:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "EURUSD",
+    "name": "EUR/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      1.1394
+     ],
+     [
+      "2026-07-01",
+      1.1383
+     ],
+     [
+      "2026-07-02",
+      1.1399
+     ],
+     [
+      "2026-07-03",
+      1.1448
+     ],
+     [
+      "2026-07-06",
+      1.1415
+     ],
+     [
+      "2026-07-07",
+      1.1433
+     ],
+     [
+      "2026-07-08",
+      1.1404
+     ],
+     [
+      "2026-07-09",
+      1.1435
+     ],
+     [
+      "2026-07-10",
+      1.143
+     ],
+     [
+      "2026-07-13",
+      1.1424
+     ],
+     [
+      "2026-07-14",
+      1.1405
+     ],
+     [
+      "2026-07-15",
+      1.1406
+     ],
+     [
+      "2026-07-16",
+      1.1467
+     ],
+     [
+      "2026-07-17",
+      1.1435
+     ],
+     [
+      "2026-07-20",
+      1.1426
+     ],
+     [
+      "2026-07-21",
+      1.1418
+     ],
+     [
+      "2026-07-22",
+      1.1408
+     ],
+     [
+      "2026-07-23",
+      1.1392
+     ],
+     [
+      "2026-07-24",
+      1.1377
+     ],
+     [
+      "2026-07-27",
+      1.1389
+     ],
+     [
+      "2026-07-28",
+      1.1367
+     ],
+     [
+      "2026-07-29",
+      1.138
+     ],
+     [
+      "2026-07-30",
+      1.1476
+     ],
+     [
+      "2026-07-31",
+      1.1485
+     ],
+     [
+      "2026-08-03",
+      1.1535
+     ],
+     [
+      "2026-08-04",
+      1.1515
+     ],
+     [
+      "2026-08-05",
+      1.1554
+     ],
+     [
+      "2026-08-06",
+      1.1542
+     ],
+     [
+      "2026-08-07",
+      1.1535
+     ],
+     [
+      "2026-08-10",
+      1.1555
+     ],
+     [
+      "2026-08-11",
+      1.154
+     ],
+     [
+      "2026-08-12",
+      1.1545
+     ],
+     [
+      "2026-08-13",
+      1.1534
+     ],
+     [
+      "2026-08-14",
+      1.1567
+     ],
+     [
+      "2026-08-17",
+      1.1593
+     ],
+     [
+      "2026-08-18",
+      1.1576
+     ],
+     [
+      "2026-08-19",
+      1.1605
+     ],
+     [
+      "2026-08-20",
+      1.1681
+     ],
+     [
+      "2026-08-21",
+      1.1699
+     ],
+     [
+      "2026-08-24",
+      1.1664
+     ],
+     [
+      "2026-08-25",
+      1.1662
+     ],
+     [
+      "2026-08-26",
+      1.1669
+     ],
+     [
+      "2026-08-27",
+      1.1645
+     ],
+     [
+      "2026-08-28",
+      1.1643
+     ],
+     [
+      "2026-08-31",
+      1.1596
+     ],
+     [
+      "2026-09-01",
+      1.159
+     ],
+     [
+      "2026-09-02",
+      1.1578
+     ],
+     [
+      "2026-09-03",
+      1.1615
+     ],
+     [
+      "2026-09-04",
+      1.1622
+     ],
+     [
+      "2026-09-07",
+      1.1622
+     ],
+     [
+      "2026-09-08",
+      1.1614
+     ],
+     [
+      "2026-09-09",
+      1.1652
+     ],
+     [
+      "2026-09-10",
+      1.1616
+     ],
+     [
+      "2026-09-11",
+      1.1592
+     ],
+     [
+      "2026-09-14",
+      1.1551
+     ],
+     [
+      "2026-09-15",
+      1.1539
+     ],
+     [
+      "2026-09-16",
+      1.1537
+     ],
+     [
+      "2026-09-17",
+      1.1481
+     ],
+     [
+      "2026-09-18",
+      1.146
+     ],
+     [
+      "2026-09-21",
+      1.149
+     ],
+     [
+      "2026-09-22",
+      1.1463
+     ],
+     [
+      "2026-09-23",
+      1.1411
+     ],
+     [
+      "2026-09-24",
+      1.1367
+     ],
+     [
+      "2026-09-25",
+      1.1403
+     ],
+     [
+      "2026-09-28",
+      1.1378
+     ],
+     [
+      "2026-09-29",
+      1.1355
+     ],
+     [
+      "2026-09-30",
+      1.1355
+     ],
+     [
+      "2026-10-01",
+      1.1298
+     ],
+     [
+      "2026-10-02",
+      1.1225
+     ],
+     [
+      "2026-10-05",
+      1.1204
+     ],
+     [
+      "2026-10-06",
+      1.1269
+     ],
+     [
+      "2026-10-07",
+      1.1177
+     ],
+     [
+      "2026-10-08",
+      1.1186
+     ],
+     [
+      "2026-10-09",
+      1.1206
+     ],
+     [
+      "2026-10-12",
+      1.1181
+     ],
+     [
+      "2026-10-13",
+      1.1188
+     ],
+     [
+      "2026-10-14",
+      1.1195
+     ],
+     [
+      "2026-10-15",
+      1.1208
+     ],
+     [
+      "2026-10-16",
+      1.1253
+     ],
+     [
+      "2026-10-19",
+      1.1225
+     ],
+     [
+      "2026-10-20",
+      1.1215
+     ],
+     [
+      "2026-10-21",
+      1.1234
+     ],
+     [
+      "2026-10-22",
+      1.1205
+     ],
+     [
+      "2026-10-23",
+      1.1193
+     ],
+     [
+      "2026-10-26",
+      1.1188
+     ],
+     [
+      "2026-10-27",
+      1.115
+     ],
+     [
+      "2026-10-28",
+      1.1133
+     ],
+     [
+      "2026-10-29",
+      1.113
+     ],
+     [
+      "2026-10-30",
+      1.1172
+     ],
+     [
+      "2026-11-02",
+      1.1216
+     ],
+     [
+      "2026-11-03",
+      1.1179
+     ],
+     [
+      "2026-11-04",
+      1.1267
+     ],
+     [
+      "2026-11-05",
+      1.1224
+     ],
+     [
+      "2026-11-06",
+      1.1165
+     ],
+     [
+      "2026-11-09",
+      1.1193
+     ],
+     [
+      "2026-11-10",
+      1.1214
+     ],
+     [
+      "2026-11-11",
+      1.1127
+     ],
+     [
+      "2026-11-12",
+      1.1081
+     ],
+     [
+      "2026-11-13",
+      1.1052
+     ],
+     [
+      "2026-11-16",
+      1.1014
+     ],
+     [
+      "2026-11-17",
+      1.0989
+     ],
+     [
+      "2026-11-18",
+      1.0968
+     ],
+     [
+      "2026-11-19",
+      1.0992
+     ],
+     [
+      "2026-11-20",
+      1.099
+     ],
+     [
+      "2026-11-23",
+      1.0939
+     ],
+     [
+      "2026-11-24",
+      1.0963
+     ],
+     [
+      "2026-11-25",
+      1.0935
+     ],
+     [
+      "2026-11-26",
+      1.0975
+     ],
+     [
+      "2026-11-27",
+      1.0957
+     ],
+     [
+      "2026-11-30",
+      1.0894
+     ],
+     [
+      "2026-12-01",
+      1.0907
+     ],
+     [
+      "2026-12-02",
+      1.0856
+     ],
+     [
+      "2026-12-03",
+      1.0827
+     ],
+     [
+      "2026-12-04",
+      1.0801
+     ],
+     [
+      "2026-12-07",
+      1.0865
+     ],
+     [
+      "2026-12-08",
+      1.0846
+     ],
+     [
+      "2026-12-09",
+      1.088
+     ],
+     [
+      "2026-12-10",
+      1.0855
+     ],
+     [
+      "2026-12-11",
+      1.082
+     ],
+     [
+      "2026-12-14",
+      1.0754
+     ],
+     [
+      "2026-12-15",
+      1.0733
+     ],
+     [
+      "2026-12-16",
+      1.0704
+     ],
+     [
+      "2026-12-17",
+      1.0711
+     ],
+     [
+      "2026-12-18",
+      1.0704
+     ],
+     [
+      "2026-12-21",
+      1.0707
+     ],
+     [
+      "2026-12-22",
+      1.069
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}

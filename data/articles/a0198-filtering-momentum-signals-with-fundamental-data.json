@@ -1,0 +1,2153 @@
+{
+ "slug": "a0198-filtering-momentum-signals-with-fundamental-data",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T18:05:14+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "AAPL",
+  "NVDA"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "AAPL",
+   "name": "Apple",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-21",
+   "close": 342.01,
+   "chg_1d": 1.26,
+   "chg_1w": 2.81,
+   "chg_1m": -2.06,
+   "chg_1y": 25.65,
+   "source": "Apple · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/AAPL/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-21",
+   "close": 141.44,
+   "chg_1d": 0.16,
+   "chg_1w": 14.42,
+   "chg_1m": -3.11,
+   "chg_1y": -18.78,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     1,
+     2,
+     3,
+     4
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9,
+     10,
+     11
+    ],
+    []
+   ],
+   [
+    [
+     13
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     9,
+     12
+    ],
+    []
+   ],
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     10
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [],
+    [
+     7
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    7
+   ],
+   [],
+   [
+    8,
+    10
+   ],
+   [
+    9,
+    12
+   ],
+   []
+  ],
+  "mistakes": [
+   [],
+   [
+    12
+   ],
+   [
+    11
+   ],
+   []
+  ],
+  "terms": [
+   [
+    7
+   ],
+   [
+    10
+   ],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "((1 + 25.65 ÷ 100) ÷ (1 + -2.06 ÷ 100) - 1) × 100",
+      "result": "28.29",
+      "given": {}
+     },
+     {
+      "expr": "((1 + -5.21 ÷ 100) ÷ (1 + -7.93 ÷ 100) - 1) × 100",
+      "result": "2.95",
+      "given": {}
+     },
+     {
+      "expr": "((1 + -18.78 ÷ 100) ÷ (1 + -3.11 ÷ 100) - 1) × 100",
+      "result": "-16.17",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.93 × 12",
+      "result": "11.16",
+      "given": {}
+     },
+     {
+      "expr": "-0.37 × 12",
+      "result": "-4.44",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.5 × 90 + 0.5 × 30",
+      "result": "60",
+      "given": {
+       "وزن هر جزء": 0.5,
+       "صدک مومنتوم فرضی الف": 90,
+       "صدک سودآوری فرضی الف": 30
+      }
+     },
+     {
+      "expr": "0.5 × 75 + 0.5 × 85",
+      "result": "80",
+      "given": {
+       "صدک مومنتوم فرضی ب": 75,
+       "صدک سودآوری فرضی ب": 85
+      }
+     }
+    ],
+    [
+     {
+      "expr": "17.3 - 14.0",
+      "result": "3.3",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "استراتژی‌های فیلتر کردن سیگنال‌های مومنتوم با داده‌های بنیادی",
+   "dek": "راهنمای نظری و عملی ترکیب مومنتوم قیمتی با فیلترهای بنیادی (غافلگیری سود، سودآوری ناخالص و کیفیت) و فیلتر وضعیت بازار، با محاسبهٔ گام‌به‌گام مومنتوم دوازده‌ماهه منهای یک ماه روی دادهٔ امروز.",
+   "sections": [
+    {
+     "h": "بستر موضوع: چرخش رهبری بازار و فاصلهٔ قیمت از بنیاد",
+     "t": [
+      "طبق گزارش 17 دسامبر AAII، شاخص راسل 1000 ارزشی بیش از 28 واحد درصد از راسل 1000 رشدی جلوتر است و نسبت قیمت به سود آن در پایان نوامبر 17.0 بود؛ تنها 5.0 درصد کمتر از نسبت 17.9 برای شاخص رشدی.",
+      "در همین حال فکت‌ست برآورد می‌کند رشد سود S&P 500 در 2027 برابر 16.4 درصد باشد؛ اما برای هفت شرکت بزرگ موسوم به «هفت شگفت‌انگیز» 14.0 درصد و برای 493 شرکت دیگر 17.3 درصد. یعنی انتظار رشد بنیادی دیگر بر همان سهم‌هایی متمرکز نیست که سال‌ها رهبر مومنتوم قیمتی بودند.",
+      "دادهٔ سایت این واگرایی را در قیمت‌ها هم نشان می‌دهد: تا 21 دسامبر، تغییر یک‌سالهٔ اپل 25.65 درصد، مایکروسافت -5.21 درصد و انویدیا -18.78 درصد بوده، در حالی که S&P 500 در همین مدت 8.48 درصد رشد کرده است."
+     ]
+    },
+    {
+     "h": "مفهوم: مومنتوم قیمتی و چرا به فیلتر نیاز دارد",
+     "t": [
+      "مومنتوم مقطعی (Cross-Sectional Momentum) یعنی خرید فرضی برندگان و فروش بازندگان گذشته؛ جگدیش و تیتمن نشان دادند این راهبرد در افق‌های نگهداری 3 تا 12 ماهه بازده مثبت معنادار دارد، اما بخشی از بازده غیرعادی سال اول در دو سال بعد از بین می‌رود.",
+      "فیلتر بنیادی دو هدف دارد: جداکردن مومنتومی که پشتوانهٔ خبر سود دارد از مومنتومی که فقط از جریان قیمت می‌آید، و کاهش ریسک سقوط. چن، جگدیش و لاکونیشوک نشان دادند بازده گذشته و غافلگیری سود گذشته هر کدام پس از کنترل دیگری رانش بزرگی در بازده آینده پیش‌بینی می‌کنند.",
+      "سه خانوادهٔ فیلتر رایج‌اند: مومنتوم سود (غافلگیری سود و بازنگری برآوردها)، سودآوری (سود ناخالص به دارایی) و کیفیت (سودآوری، رشد و ایمنی). فیلتر چهارم بنیادی نیست اما مکمل است: وضعیت بازار و نوسان.",
+      "«بردهای کوچکِ پرتکرار و باخت بزرگِ نادر، ظاهر استراتژی موفق را دارند؛ تا روزی که امید ریاضی صورت‌حسابش را بفرستد.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: بنیاد، وضعیت بازار و سقوط مومنتوم",
+     "t": [
+      "چوردیا و شیواکومار دریافتند مومنتوم قیمتی را جزء سیستماتیک مومنتوم سود توضیح می‌دهد و بازده سبد صفرسرمایه‌ای مبتنی بر سود با فعالیت اقتصادی آینده رابطهٔ معنادار دارد.",
+      "نووی-مارکس نشان داد سودآوری، با معیار سود ناخالص به دارایی، تقریباً هم‌اندازهٔ نسبت ارزش دفتری به بازار قدرت توضیح بازده دارد و شرکت‌های سودآور بازده بالاتری دارند. در پژوهش اسنس، فراتزینی و پدرسن، عامل کیفیت منهای زباله (QMJ) در نمونهٔ آمریکا بازده غیرعادی ماهانهٔ 39، 51 و 60 واحد پایه در مدل‌های CAPM، سه‌عاملی و چهارعاملی داشت.",
+      "کوپر، گوتیرز و حمید با دادهٔ 1929 تا 1995 نشان دادند میانگین سود ماهانهٔ مومنتوم پس از بازده مثبت بازار 0.93 درصد و پس از بازده منفی بازار -0.37 درصد بوده است.",
+      "دانیل و موسکوویتز نشان دادند سقوط‌های مومنتوم تا حدی قابل پیش‌بینی‌اند: در وضعیت‌های هراس، پس از افت بازار و در نوسان بالا رخ می‌دهند و با بازگشت بازار هم‌زمان‌اند؛ راهبرد پویای مبتنی بر پیش‌بینی میانگین و واریانس مومنتوم، آلفا و نسبت شارپ را تقریباً دو برابر کرد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: قیف سه‌مرحله‌ای",
+     "t": [
+      "مرحلهٔ 1، رتبه‌بندی مومنتوم: بازده دوازده ماه گذشته به‌جز آخرین ماه (12-1) را محاسبه کنید؛ حذف ماه آخر برای پرهیز از اثر بازگشت کوتاه‌مدت است.",
+      "مرحلهٔ 2، فیلتر بنیادی: از میان برندگان فقط سهم‌هایی را نگه دارید که غافلگیری سود مثبت یا سودآوری ناخالص بالاتر از میانه دارند؛ از میان بازندگان، سهم‌های با غافلگیری منفی و کیفیت پایین را جدا کنید.",
+      "مرحلهٔ 3، فیلتر رژیم: وقتی بازده گذشتهٔ بازار منفی و نوسان بالاست، وزن کل راهبرد را کاهش دهید؛ این همان مدیریت پویای ریسک است که در شواهد دانیل و موسکوویتز اثر سقوط را کم کرد.",
+      "ترکیب را با امتیاز مرکب بسازید، نه با فیلتر صفر و یک؛ فیلترهای سخت تعداد سهم‌ها را به‌شدت کم و ریسک تمرکز را زیاد می‌کنند."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: مومنتوم 12-1 و امتیاز مرکب",
+     "t": [
+      "گام 1، مومنتوم 12-1 با فرمول (1 + بازده یک‌ساله) تقسیم بر (1 + بازده یک‌ماهه) منهای 1: برای اپل 28.29 درصد، برای مایکروسافت 2.95 درصد و برای انویدیا -16.17 درصد. این یک تقریب است، چون بازهٔ یک‌ساله و یک‌ماههٔ داده دقیقاً هم‌پوشان با تعریف دانشگاهی نیست.",
+      "گام 2، فیلتر وضعیت بازار: بازده یک‌سالهٔ S&P 500 مثبت و برابر 8.48 درصد است؛ در رژیم پس از بازار صعودی، میانگین سود ماهانهٔ 0.93 درصد در مقیاس سالانهٔ ساده برابر 11.16 درصد است، در حالی که رژیم نزولی -0.37 درصد ماهانه یعنی منفی 4.44 درصد سالانه بوده است.",
+      "گام 3، امتیاز مرکب برای دو سهم فرضی: سهم الف صدک مومنتوم 90 و صدک سودآوری 30 دارد؛ سهم ب صدک مومنتوم 75 و صدک سودآوری 85. با وزن برابر، امتیاز الف 60 و امتیاز ب 80 است؛ یعنی فیلتر بنیادی برندهٔ قیمتی ضعیف از نظر سودآوری را پایین‌تر می‌برد.",
+      "گام 4، شکاف رشد سود: اختلاف رشد برآوردی 17.3 درصدی 493 شرکت با 14.0 درصد هفت شرکت بزرگ برابر 3.3 واحد درصد است؛ فیلتر مومنتوم سود این شکاف را در سطح هر سهم وارد رتبه‌بندی می‌کند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "سقوط مومنتوم معمولاً در بازگشت تند بازار پس از افت رخ می‌دهد؛ فیلتر بنیادی این ریسک را حذف نمی‌کند و مدیریت نوسان هم لازم است.",
+      "دادهٔ بنیادی با تأخیر منتشر می‌شود؛ استفاده از عدد سود پیش از تاریخ انتشار واقعی، سوگیری نگاه به آینده (Look-ahead Bias) می‌سازد.",
+      "بخشی از بازده مومنتوم در دو سال بعد برمی‌گردد؛ نگه‌داشتن طولانی برندگان با این استدلال که «بنیاد خوب است» افق راهبرد را مخدوش می‌کند.",
+      "این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "مومنتوم را با تعریف 12-1 و بدون ماه آخر محاسبه کرده‌ام.",
+    "دادهٔ بنیادی را فقط پس از تاریخ انتشار واقعی وارد کرده‌ام.",
+    "حداقل یک فیلتر سود و یک فیلتر سودآوری یا کیفیت دارم.",
+    "وزن راهبرد را در رژیم پس از بازار نزولی و نوسان بالا کاهش می‌دهم.",
+    "نتایج را با و بدون فیلتر، پس از هزینهٔ معامله، مقایسه کرده‌ام."
+   ],
+   "mistakes": [
+    "استفاده از فیلترهای صفر و یک که سبد را بیش از حد متمرکز می‌کند.",
+    "نادیده‌گرفتن وضعیت بازار در حالی که سود مومنتوم پس از بازار نزولی منفی بوده است.",
+    "یکی‌دانستن ارزانی با کیفیت؛ عامل کیفیت بر سودآوری، رشد و ایمنی تکیه دارد، نه بر قیمت پایین.",
+    "تعمیم نتیجهٔ سه سهم شناخته‌شده به کل بازار."
+   ],
+   "terms": [
+    [
+     "Momentum (12-1)",
+     "بازده تجمعی دوازده ماه گذشته بدون آخرین ماه؛ معیار رایج رتبه‌بندی مومنتوم مقطعی."
+    ],
+    [
+     "Gross Profitability",
+     "سود ناخالص تقسیم بر کل دارایی؛ معیار سودآوری با قدرت توضیحی نزدیک به ارزش دفتری به بازار."
+    ],
+    [
+     "Momentum Crash",
+     "دوره‌های نادر اما پیاپی بازده منفی شدید مومنتوم که در وضعیت هراس و بازگشت بازار رخ می‌دهد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Apple — Apple · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/AAPL/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Apple (USD), source Apple · Yahoo Finance: daily close 342.01 on 2026-12-21; change over 1 day: 1.26%; change over 1 week: 2.81%; change over 1 month: -2.06%; change over 1 year: 25.65%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Microsoft — Microsoft · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MSFT/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Microsoft (USD), source Microsoft · Yahoo Finance: daily close 458.76 on 2026-12-21; change over 1 day: 1.46%; change over 1 week: 7.14%; change over 1 month: -7.93%; change over 1 year: -5.21%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 141.44 on 2026-12-21; change over 1 day: 0.16%; change over 1 week: 14.42%; change over 1 month: -3.11%; change over 1 year: -18.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "December Charts of Interest: Value Makes a Comeback",
+   "url": "https://www.aaii.com/investingideas/article/582998-december-charts-of-interest-value-makes-a-comeback",
+   "publisher": "AAII",
+   "date": "2026-12-17",
+   "excerpt": "The Russell 1000 Value index is leading the Russell 1000 Growth index by more than 28 percentage points ... The Russell 1000 Value ended November with a price-earnings (P/E) ratio of 17.0. ... This was just 5.0% below the Russell 1000 Growth's price-earnings ratio of 17.9.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "S&P 500 CY 2027 Earnings Preview: Analysts Expect Earnings Growth of 16.4%",
+   "url": "https://insight.factset.com/sp-500-cy-2027-earnings-preview-analysts-expect-earnings-growth-of-16.4",
+   "publisher": "FactSet Insight",
+   "date": "2026-12-18",
+   "excerpt": "The estimated (year-over-year) earnings growth rate for CY 2027 is 16.4% ... the estimated (year-over-year) revenue growth rate for CY 2027 is 9.9% ... the estimated earnings growth rate for the S&P 500 for CY 2027 would fall to 9.5% from 16.4% ... the “Magnificent 7” companies are expected to report earnings growth of 14.0% for CY 2027 ... the other 493 S&P 500 companies are expected to report earnings growth of 17.3% for CY 2027",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v48y1993i1p65-91.html",
+   "publisher": "American Finance Association",
+   "date": "1993-03-01",
+   "excerpt": "strategies that buy stocks that have performed well in the past and sell stocks [that have performed poorly in the past] ... [Abstract, summarized on the page: these strategies generate significant positive returns over 3- to 12-month holding periods; the profits are not due to systematic risk or to delayed stock price reactions to common factors; part of the abnormal returns generated in the first year after portfolio formation dissipates in the following two years; a similar pattern of returns is found around the earnings announcements of past winners and losers.]",
+   "authors": "Narasimhan Jegadeesh; Sheridan Titman",
+   "venue": "The Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Momentum Strategies",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v51y1996i5p1681-1713.html",
+   "publisher": "American Finance Association",
+   "date": "1996-12-01",
+   "excerpt": "The results suggest a market that responds only gradually to new information. [Abstract, summarized on the page: past returns and past earnings surprises each predict large drifts in future returns after controlling for the other; analysts' earnings forecasts also respond sluggishly to past news.]",
+   "authors": "Louis K. C. Chan; Narasimhan Jegadeesh; Josef Lakonishok",
+   "venue": "The Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Momentum crashes",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:122:y:2016:i:2:p:221-247",
+   "publisher": "Elsevier",
+   "date": "2016-11-01",
+   "excerpt": "Despite their strong positive average returns across numerous asset classes, momentum strategies can experience infrequent and persistent strings of negative returns. These momentum crashes are partly forecastable. They occur in panic states, following market declines and when market volatility is high, and are contemporaneous with market rebounds. ... An implementable dynamic momentum strategy based on forecasts of momentum's mean and variance approximately doubles the alpha and Sharpe ratio of a static momentum strategy",
+   "authors": "Kent Daniel; Tobias J. Moskowitz",
+   "venue": "Journal of Financial Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The other side of value: The gross profitability premium",
+   "url": "https://doi.org/10.1016/j.jfineco.2013.01.003",
+   "publisher": "Elsevier",
+   "date": "2013-04-01",
+   "excerpt": "Profitability, measured by gross profits-to-assets, has roughly the same power as book-to-market … Profitable firms generate significantly higher returns than unprofitable firms … These results are difficult to reconcile with popular explanations of the value premium",
+   "authors": "Robert Novy-Marx",
+   "venue": "Journal of Financial Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Quality minus junk",
+   "url": "https://doi.org/10.1007/s11142-018-9470-2",
+   "publisher": "Springer",
+   "date": "2019-03-01",
+   "excerpt": "We define quality as characteristics that investors should be willing to pay a higher price for. Theoretically, we provide a tractable valuation model that shows how stock prices should increase in their quality characteristics: profitability, growth, and safety. Empirically, we find that high-quality stocks do have higher prices on average but not by a large margin. Perhaps because of this puzzlingly modest impact of quality on price, high-quality stocks have high risk-adjusted returns. Indeed, a quality-minus-junk (QMJ) factor that goes long high-quality stocks and shorts low-quality stocks earns significant risk-adjusted returns in the United States and across 24 countries. The price of quality varies over time, reaching a low during the internet bubble, and a low price of quality predicts a high future return of QMJ. … Our sample consists of 54,616 stocks covering 24 countries between June 1957 and December 2016. … In our U.S. long sample, a QMJ portfolio that is long high-quality stocks and short junk stocks delivers CAPM, three-, and four-factor abnormal returns of 39, 51, and 60 basis points per month (with corresponding t-statistics of 5.43, 8.90, and 9.95). Similarly, in our global broad sample, the QMJ factor earns abnormal returns of 51, 61 and 61 basis points per month (with corresponding t-statistics of 5.76, 8.75, and 8.07). … QMJ returns are high during market downturns, presenting a challenge to risk-based explanations … Rather than exhibiting crash risk, if anything, QMJ exhibits a mild positive convexity, … it benefits from flight to quality during crises. … quality appears to hedge (as opposed being correlated to) periods of market distress.",
+   "authors": "Clifford S. Asness; Andrea Frazzini; Lasse Heje Pedersen",
+   "venue": "Review of Accounting Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Market States and Momentum",
+   "url": "https://academicnewsletter.sufe.edu.cn/info/361185",
+   "publisher": "Wiley (Journal of Finance)",
+   "date": "2004",
+   "excerpt": "Momentum profits depend on the state of the market, as predicted. ... From 1929 to 1995, the mean monthly momentum profit following positive market returns is 0.93% ... whereas the mean profit following negative market returns is -0.37%. ... The up-market momentum reverses in the long-run.",
+   "authors": "Michael J. Cooper; Roberto C. Gutierrez Jr.; Allaudeen Hameed",
+   "venue": "The Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Earnings and price momentum",
+   "url": "https://dro.deakin.edu.au/articles/journal_contribution/Earnings_and_price_momentum/21028549",
+   "publisher": "Journal of Financial Economics",
+   "date": "2006-06-01",
+   "excerpt": "This paper examines whether earnings momentum and price momentum are related. ... we find that price momentum is captured by the systematic component of earnings momentum. ... returns to the earnings-based zero-investment portfolio are significantly related to future macroeconomic activity.",
+   "authors": "Tarun Chordia; Lakshmanan Shivakumar",
+   "venue": "Journal of Financial Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  }
+ ],
+ "words": 1034,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 198,
+ "queue_by": "omid",
+ "publish_at": "2027-06-07T08:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "AAPL",
+    "name": "Apple",
+    "unit": "USD",
+    "source": "Apple · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/AAPL/",
+    "pts": [
+     [
+      "2026-06-24",
+      293.08
+     ],
+     [
+      "2026-06-25",
+      275.15
+     ],
+     [
+      "2026-06-26",
+      283.78
+     ],
+     [
+      "2026-06-29",
+      281.74
+     ],
+     [
+      "2026-06-30",
+      289.36
+     ],
+     [
+      "2026-07-01",
+      294.38
+     ],
+     [
+      "2026-07-02",
+      308.63
+     ],
+     [
+      "2026-07-06",
+      312.66
+     ],
+     [
+      "2026-07-07",
+      310.66
+     ],
+     [
+      "2026-07-08",
+      313.39
+     ],
+     [
+      "2026-07-09",
+      316.22
+     ],
+     [
+      "2026-07-10",
+      315.32
+     ],
+     [
+      "2026-07-13",
+      317.31
+     ],
+     [
+      "2026-07-14",
+      314.86
+     ],
+     [
+      "2026-07-15",
+      327.5
+     ],
+     [
+      "2026-07-16",
+      333.26
+     ],
+     [
+      "2026-07-17",
+      333.74
+     ],
+     [
+      "2026-07-20",
+      326.59
+     ],
+     [
+      "2026-07-21",
+      327.74
+     ],
+     [
+      "2026-07-22",
+      325.89
+     ],
+     [
+      "2026-07-23",
+      321.66
+     ],
+     [
+      "2026-07-24",
+      333.02
+     ],
+     [
+      "2026-07-27",
+      336.91
+     ],
+     [
+      "2026-07-28",
+      340.08
+     ],
+     [
+      "2026-07-29",
+      338.19
+     ],
+     [
+      "2026-07-30",
+      333.43
+     ],
+     [
+      "2026-07-31",
+      308.91
+     ],
+     [
+      "2026-08-03",
+      303.42
+     ],
+     [
+      "2026-08-04",
+      309.38
+     ],
+     [
+      "2026-08-05",
+      311.0
+     ],
+     [
+      "2026-08-06",
+      312.41
+     ],
+     [
+      "2026-08-07",
+      313.33
+     ],
+     [
+      "2026-08-10",
+      308.26
+     ],
+     [
+      "2026-08-11",
+      304.91
+     ],
+     [
+      "2026-08-12",
+      302.25
+     ],
+     [
+      "2026-08-13",
+      305.26
+     ],
+     [
+      "2026-08-14",
+      305.93
+     ],
+     [
+      "2026-08-17",
+      305.59
+     ],
+     [
+      "2026-08-18",
+      310.03
+     ],
+     [
+      "2026-08-19",
+      316.83
+     ],
+     [
+      "2026-08-20",
+      311.3
+     ],
+     [
+      "2026-08-21",
+      309.35
+     ],
+     [
+      "2026-08-24",
+      310.34
+     ],
+     [
+      "2026-08-25",
+      309.9
+     ],
+     [
+      "2026-08-26",
+      313.45
+     ],
+     [
+      "2026-08-27",
+      314.58
+     ],
+     [
+      "2026-08-28",
+      319.7
+     ],
+     [
+      "2026-08-31",
+      316.85
+     ],
+     [
+      "2026-09-01",
+      325.13
+     ],
+     [
+      "2026-09-02",
+      324.96
+     ],
+     [
+      "2026-09-03",
+      328.21
+     ],
+     [
+      "2026-09-04",
+      319.97
+     ],
+     [
+      "2026-09-08",
+      316.22
+     ],
+     [
+      "2026-09-09",
+      315.34
+     ],
+     [
+      "2026-09-10",
+      326.57
+     ],
+     [
+      "2026-09-11",
+      332.27
+     ],
+     [
+      "2026-09-14",
+      333.08
+     ],
+     [
+      "2026-09-15",
+      331.34
+     ],
+     [
+      "2026-09-16",
+      332.41
+     ],
+     [
+      "2026-09-17",
+      337.0
+     ],
+     [
+      "2026-09-18",
+      336.13
+     ],
+     [
+      "2026-09-21",
+      338.98
+     ],
+     [
+      "2026-09-22",
+      339.75
+     ],
+     [
+      "2026-09-23",
+      337.02
+     ],
+     [
+      "2026-09-24",
+      335.92
+     ],
+     [
+      "2026-09-25",
+      341.07
+     ],
+     [
+      "2026-09-28",
+      338.4
+     ],
+     [
+      "2026-09-29",
+      329.4
+     ],
+     [
+      "2026-09-30",
+      333.02
+     ],
+     [
+      "2026-10-01",
+      330.32
+     ],
+     [
+      "2026-10-02",
+      333.69
+     ],
+     [
+      "2026-10-05",
+      332.89
+     ],
+     [
+      "2026-10-06",
+      333.63
+     ],
+     [
+      "2026-10-07",
+      336.67
+     ],
+     [
+      "2026-10-08",
+      340.42
+     ],
+     [
+      "2026-10-09",
+      336.64
+     ],
+     [
+      "2026-10-12",
+      340.97
+     ],
+     [
+      "2026-10-13",
+      341.27
+     ],
+     [
+      "2026-10-14",
+      342.96
+     ],
+     [
+      "2026-10-15",
+      342.0
+     ],
+     [
+      "2026-10-16",
+      343.46
+     ],
+     [
+      "2026-10-19",
+      342.94
+     ],
+     [
+      "2026-10-20",
+      339.5
+     ],
+     [
+      "2026-10-21",
+      343.99
+     ],
+     [
+      "2026-10-22",
+      348.22
+     ],
+     [
+      "2026-10-23",
+      347.73
+     ],
+     [
+      "2026-10-26",
+      343.91
+     ],
+     [
+      "2026-10-27",
+      347.1
+     ],
+     [
+      "2026-10-28",
+      343.83
+     ],
+     [
+      "2026-10-29",
+      348.91
+     ],
+     [
+      "2026-10-30",
+      344.63
+     ],
+     [
+      "2026-11-02",
+      338.32
+     ],
+     [
+      "2026-11-03",
+      331.9
+     ],
+     [
+      "2026-11-04",
+      349.51
+     ],
+     [
+      "2026-11-05",
+      344.17
+     ],
+     [
+      "2026-11-06",
+      342.37
+     ],
+     [
+      "2026-11-09",
+      350.69
+     ],
+     [
+      "2026-11-10",
+      348.51
+     ],
+     [
+      "2026-11-11",
+      355.63
+     ],
+     [
+      "2026-11-12",
+      354.88
+     ],
+     [
+      "2026-11-13",
+      356.27
+     ],
+     [
+      "2026-11-16",
+      352.78
+     ],
+     [
+      "2026-11-17",
+      351.91
+     ],
+     [
+      "2026-11-18",
+      352.45
+     ],
+     [
+      "2026-11-19",
+      349.21
+     ],
+     [
+      "2026-11-20",
+      342.56
+     ],
+     [
+      "2026-11-23",
+      349.08
+     ],
+     [
+      "2026-11-24",
+      354.07
+     ],
+     [
+      "2026-11-25",
+      355.58
+     ],
+     [
+      "2026-11-27",
+      358.54
+     ],
+     [
+      "2026-11-30",
+      354.0
+     ],
+     [
+      "2026-12-01",
+      351.19
+     ],
+     [
+      "2026-12-02",
+      350.95
+     ],
+     [
+      "2026-12-03",
+      346.85
+     ],
+     [
+      "2026-12-04",
+      345.87
+     ],
+     [
+      "2026-12-07",
+      349.46
+     ],
+     [
+      "2026-12-08",
+      354.05
+     ],
+     [
+      "2026-12-09",
+      352.27
+     ],
+     [
+      "2026-12-10",
+      341.43
+     ],
+     [
+      "2026-12-11",
+      338.65
+     ],
+     [
+      "2026-12-14",
+      332.67
+     ],
+     [
+      "2026-12-15",
+      327.68
+     ],
+     [
+      "2026-12-16",
+      326.57
+     ],
+     [
+      "2026-12-17",
+      328.73
+     ],
+     [
+      "2026-12-18",
+      337.76
+     ],
+     [
+      "2026-12-21",
+      342.01
+     ]
+    ]
+   },
+   {
+    "id": "NVDA",
+    "name": "Nvidia",
+    "unit": "USD",
+    "source": "Nvidia · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/NVDA/",
+    "pts": [
+     [
+      "2026-06-24",
+      199.0
+     ],
+     [
+      "2026-06-25",
+      195.74
+     ],
+     [
+      "2026-06-26",
+      192.53
+     ],
+     [
+      "2026-06-29",
+      194.97
+     ],
+     [
+      "2026-06-30",
+      200.09
+     ],
+     [
+      "2026-07-01",
+      197.58
+     ],
+     [
+      "2026-07-02",
+      194.83
+     ],
+     [
+      "2026-07-06",
+      195.55
+     ],
+     [
+      "2026-07-07",
+      196.93
+     ],
+     [
+      "2026-07-08",
+      204.12
+     ],
+     [
+      "2026-07-09",
+      202.78
+     ],
+     [
+      "2026-07-10",
+      210.96
+     ],
+     [
+      "2026-07-13",
+      203.53
+     ],
+     [
+      "2026-07-14",
+      211.8
+     ],
+     [
+      "2026-07-15",
+      212.5
+     ],
+     [
+      "2026-07-16",
+      207.4
+     ],
+     [
+      "2026-07-17",
+      202.81
+     ],
+     [
+      "2026-07-20",
+      203.28
+     ],
+     [
+      "2026-07-21",
+      207.29
+     ],
+     [
+      "2026-07-22",
+      212.06
+     ],
+     [
+      "2026-07-23",
+      208.76
+     ],
+     [
+      "2026-07-24",
+      206.84
+     ],
+     [
+      "2026-07-27",
+      196.51
+     ],
+     [
+      "2026-07-28",
+      197.01
+     ],
+     [
+      "2026-07-29",
+      190.01
+     ],
+     [
+      "2026-07-30",
+      195.04
+     ],
+     [
+      "2026-07-31",
+      200.75
+     ],
+     [
+      "2026-08-03",
+      206.64
+     ],
+     [
+      "2026-08-04",
+      211.94
+     ],
+     [
+      "2026-08-05",
+      219.22
+     ],
+     [
+      "2026-08-06",
+      218.99
+     ],
+     [
+      "2026-08-07",
+      223.96
+     ],
+     [
+      "2026-08-10",
+      217.55
+     ],
+     [
+      "2026-08-11",
+      217.5
+     ],
+     [
+      "2026-08-12",
+      224.09
+     ],
+     [
+      "2026-08-13",
+      225.3
+     ],
+     [
+      "2026-08-14",
+      225.16
+     ],
+     [
+      "2026-08-17",
+      225.01
+     ],
+     [
+      "2026-08-18",
+      219.74
+     ],
+     [
+      "2026-08-19",
+      217.56
+     ],
+     [
+      "2026-08-20",
+      216.85
+     ],
+     [
+      "2026-08-21",
+      214.72
+     ],
+     [
+      "2026-08-24",
+      208.48
+     ],
+     [
+      "2026-08-25",
+      213.05
+     ],
+     [
+      "2026-08-26",
+      209.66
+     ],
+     [
+      "2026-08-27",
+      227.98
+     ],
+     [
+      "2026-08-28",
+      217.55
+     ],
+     [
+      "2026-08-31",
+      220.78
+     ],
+     [
+      "2026-09-01",
+      217.44
+     ],
+     [
+      "2026-09-02",
+      224.41
+     ],
+     [
+      "2026-09-03",
+      228.45
+     ],
+     [
+      "2026-09-04",
+      230.36
+     ],
+     [
+      "2026-09-08",
+      225.73
+     ],
+     [
+      "2026-09-09",
+      223.67
+     ],
+     [
+      "2026-09-10",
+      218.36
+     ],
+     [
+      "2026-09-11",
+      218.29
+     ],
+     [
+      "2026-09-14",
+      210.96
+     ],
+     [
+      "2026-09-15",
+      212.17
+     ],
+     [
+      "2026-09-16",
+      213.9
+     ],
+     [
+      "2026-09-17",
+      219.34
+     ],
+     [
+      "2026-09-18",
+      222.27
+     ],
+     [
+      "2026-09-21",
+      227.38
+     ],
+     [
+      "2026-09-22",
+      228.87
+     ],
+     [
+      "2026-09-23",
+      225.51
+     ],
+     [
+      "2026-09-24",
+      224.58
+     ],
+     [
+      "2026-09-25",
+      225.07
+     ],
+     [
+      "2026-09-28",
+      228.86
+     ],
+     [
+      "2026-09-29",
+      227.21
+     ],
+     [
+      "2026-09-30",
+      228.38
+     ],
+     [
+      "2026-10-01",
+      230.86
+     ],
+     [
+      "2026-10-02",
+      233.95
+     ],
+     [
+      "2026-10-05",
+      238.9
+     ],
+     [
+      "2026-10-06",
+      239.24
+     ],
+     [
+      "2026-10-07",
+      237.47
+     ],
+     [
+      "2026-10-08",
+      230.48
+     ],
+     [
+      "2026-10-09",
+      229.28
+     ],
+     [
+      "2026-10-12",
+      226.32
+     ],
+     [
+      "2026-10-13",
+      228.52
+     ],
+     [
+      "2026-10-14",
+      221.3
+     ],
+     [
+      "2026-10-15",
+      217.23
+     ],
+     [
+      "2026-10-16",
+      214.13
+     ],
+     [
+      "2026-10-19",
+      217.09
+     ],
+     [
+      "2026-10-20",
+      216.47
+     ],
+     [
+      "2026-10-21",
+      221.97
+     ],
+     [
+      "2026-10-22",
+      212.21
+     ],
+     [
+      "2026-10-23",
+      210.96
+     ],
+     [
+      "2026-10-26",
+      216.0
+     ],
+     [
+      "2026-10-27",
+      217.94
+     ],
+     [
+      "2026-10-28",
+      215.38
+     ],
+     [
+      "2026-10-29",
+      213.66
+     ],
+     [
+      "2026-10-30",
+      204.64
+     ],
+     [
+      "2026-11-02",
+      202.06
+     ],
+     [
+      "2026-11-03",
+      206.69
+     ],
+     [
+      "2026-11-04",
+      200.13
+     ],
+     [
+      "2026-11-05",
+      181.6
+     ],
+     [
+      "2026-11-06",
+      186.64
+     ],
+     [
+      "2026-11-09",
+      178.67
+     ],
+     [
+      "2026-11-10",
+      168.89
+     ],
+     [
+      "2026-11-11",
+      173.73
+     ],
+     [
+      "2026-11-12",
+      166.19
+     ],
+     [
+      "2026-11-13",
+      162.85
+     ],
+     [
+      "2026-11-16",
+      156.14
+     ],
+     [
+      "2026-11-17",
+      155.46
+     ],
+     [
+      "2026-11-18",
+      150.96
+     ],
+     [
+      "2026-11-19",
+      145.98
+     ],
+     [
+      "2026-11-20",
+      125.53
+     ],
+     [
+      "2026-11-23",
+      165.05
+     ],
+     [
+      "2026-11-24",
+      155.38
+     ],
+     [
+      "2026-11-25",
+      149.3
+     ],
+     [
+      "2026-11-27",
+      150.49
+     ],
+     [
+      "2026-11-30",
+      152.55
+     ],
+     [
+      "2026-12-01",
+      156.67
+     ],
+     [
+      "2026-12-02",
+      151.72
+     ],
+     [
+      "2026-12-03",
+      150.57
+     ],
+     [
+      "2026-12-04",
+      138.81
+     ],
+     [
+      "2026-12-07",
+      130.87
+     ],
+     [
+      "2026-12-08",
+      129.86
+     ],
+     [
+      "2026-12-09",
+      132.82
+     ],
+     [
+      "2026-12-10",
+      125.57
+     ],
+     [
+      "2026-12-11",
+      127.53
+     ],
+     [
+      "2026-12-14",
+      123.62
+     ],
+     [
+      "2026-12-15",
+      119.22
+     ],
+     [
+      "2026-12-16",
+      123.28
+     ],
+     [
+      "2026-12-17",
+      137.77
+     ],
+     [
+      "2026-12-18",
+      141.22
+     ],
+     [
+      "2026-12-21",
+      141.44
+     ]
+    ]
+   }
+  ]
+ }
+}

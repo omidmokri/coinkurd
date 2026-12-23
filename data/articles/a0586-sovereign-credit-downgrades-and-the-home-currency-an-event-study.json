@@ -1,0 +1,2195 @@
+{
+ "slug": "a0586-sovereign-credit-downgrades-and-the-home-currency-an-event-study",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T18:07:28+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "EURUSD",
+  "DXY",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.069,
+   "chg_1d": -0.16,
+   "chg_1w": -0.4,
+   "chg_1m": -2.28,
+   "chg_1y": -9.14,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     4,
+     3
+    ],
+    [
+     5,
+     15
+    ],
+    [
+     9,
+     8
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     10,
+     11,
+     14
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     13,
+     14
+    ]
+   ],
+   [
+    [
+     5,
+     15
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     10
+    ],
+    [
+     11,
+     13
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [],
+    [
+     1
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     11,
+     13
+    ],
+    [
+     6
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    12
+   ],
+   [
+    10
+   ],
+   [
+    11
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "2.40 - 2.58",
+      "result": "-0.18",
+      "given": {}
+     },
+     {
+      "expr": "1.98 - 2.58",
+      "result": "-0.60",
+      "given": {}
+     },
+     {
+      "expr": "4.08 - 4.05",
+      "result": "0.03",
+      "given": {}
+     },
+     {
+      "expr": "4.46 - 4.43",
+      "result": "0.03",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2.34 - 2.56",
+      "result": "-0.22",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "-2.28 ÷ 21",
+      "result": "-0.1086",
+      "given": {
+       "تعداد فرضی روزهای معاملاتی ماه": 21
+      }
+     }
+    ],
+    [
+     {
+      "expr": "-0.60 - -0.1086",
+      "result": "-0.4914",
+      "given": {
+       "بازده فرضی روز رویداد (درصد)": -0.6,
+       "انحراف معیار روزانهٔ فرضی (درصد)": 0.45,
+       "آستانهٔ دوطرفهٔ 5 درصد": 1.96
+      }
+     },
+     {
+      "expr": "-0.4914 ÷ 0.45",
+      "result": "-1.092",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "-0.20 + -0.4914 + 0.15",
+      "result": "-0.5414",
+      "given": {
+       "بازده غیرعادی فرضی روز قبل (درصد)": -0.2,
+       "بازده غیرعادی فرضی روز بعد (درصد)": 0.15,
+       "انحراف معیار روزانهٔ فرضی (درصد)": 0.45,
+       "جذر تقریبی 3": 1.732
+      }
+     },
+     {
+      "expr": "0.45 × 1.732",
+      "result": "0.7794",
+      "given": {}
+     },
+     {
+      "expr": "-0.5414 ÷ 0.7794",
+      "result": "-0.69",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "-0.4914 ÷ -9.14 × 100",
+      "result": "5.38",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "اثر کاهش رتبه اعتباری حاکمیتی بر ارز کشور: مطالعه رویدادی در اقتصادهای پیشرفته",
+   "dek": "راهنمای نظری و عملی مطالعهٔ رویدادی (Event Study) برای سنجش اثر کاهش رتبهٔ اعتباری حاکمیتی بر ارز کشورهای پیشرفته؛ از معمای پناهگاه‌بودن اوراق آمریکا پس از سه کاهش رتبه تا محاسبهٔ بازده غیرعادی یورو با دادهٔ همین هفته.",
+   "sections": [
+    {
+     "h": "بستر موضوع: دلار قوی، یوروی ضعیف و حافظهٔ سه کاهش رتبهٔ آمریکا",
+     "t": [
+      "نرخ مرجع EUR/USD در 22 دسامبر روی 1.069 ثبت شد؛ تغییر یورو در برابر دلار در یک ماه -2.28 درصد و در یک سال -9.14 درصد است. تغییر یک‌سالهٔ پوند -5.18 درصد بوده، شاخص دلار در 21 دسامبر روی 106.16 با رشد سالانهٔ 7.85 درصد بسته شد و بازده ده‌سالهٔ آمریکا 5.02 درصد بود.",
+      "در همین فضا، این هفته مروری تاریخی بر سه کاهش رتبهٔ آمریکا منتشر شد: S&P در 2011، فیچ در 2023 و مودیز در 2025. جمع‌بندی آن برای کاهش رتبهٔ 2025 این است که تا پایان روز معاملاتی بعد تقریباً چیزی تکان نخورد؛ مودیز از 1917 به آمریکا Aaa داده بود و با این اقدام هیچ‌یک از سه مؤسسه رتبهٔ برتر را برای آمریکا حفظ نکرد.",
+      "در اروپا نیز مودیز در آوریل 2026 رتبهٔ بلژیک را از Aa3 به A1 کاهش داد و S&P در اکتبر 2025 فرانسه را با استناد به «عدم‌قطعیت‌های چشمگیر مالی» پایین آورد؛ تحلیلگران آن زمان هشدار دادند کاهش بیشتر می‌تواند فشار تازه‌ای بر یورو وارد کند. پرسش این مقاله این است که چنین رویدادهایی واقعاً چه اثری بر ارز اقتصادهای پیشرفته دارند و چگونه باید آن را اندازه گرفت."
+     ]
+    },
+    {
+     "h": "مفهوم: رتبهٔ حاکمیتی، کانال‌های اثر و منطق مطالعهٔ رویدادی",
+     "t": [
+      "رتبهٔ اعتباری حاکمیتی نظر یک مؤسسهٔ رتبه‌بندی دربارهٔ احتمال ایفای تعهدات دولت است. کانتور و پکر (1996) نشان دادند شش عامل نقش اصلی را در تعیین رتبه دارند: درآمد سرانه، رشد تولید، تورم، بدهی خارجی، سطح توسعه و سابقهٔ نکول؛ و رتبه‌ها مستقل از اطلاعات عمومی بر بازده بازار اثر می‌گذارند.",
+      "اثر بر ارز از سه کانال می‌گذرد: کانال ریسک اعتباری (بالارفتن صرف ریسک اوراق دولتی و خروج سرمایه)، کانال سرریز (اثر خبر یک کشور بر ارز همسایگان) و کانال پناهگاه امن، که در آن خود خبر بد، ریسک‌گریزی جهانی را بالا می‌برد و تقاضا برای دارایی‌های نقدشونده را حتی در کشور کاهش‌یافته افزایش می‌دهد.",
+      "مطالعهٔ رویدادی بازده غیرعادی (Abnormal Return) را می‌سنجد: بازده واقعی ارز در پنجرهٔ رویداد منهای بازده «عادی» برآوردشده از یک پنجرهٔ تخمین پیش از رویداد. جمع این بازده‌ها در چند روز، بازده غیرعادی تجمعی (CAR) است و معنی‌داری آن با نسبت آن به انحراف معیار سنجیده می‌شود."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: ارزها به چشم‌انداز بیشتر از خود رتبه واکنش نشان می‌دهند",
+     "t": [
+      "الساکا و اپ‌گویلیم (2012) در Journal of International Money and Finance واکنش بازار نقدی ارز به سیگنال‌های فیچ، مودیز و S&P را در دورهٔ 1994 تا 2010 بررسی کردند: اخبار مثبت و منفی اعتباری هم بر ارز کشور رتبه‌گیرنده و هم بر ارز کشورهای دیگر اثر دارد، اقدام‌های چشم‌انداز و دیده‌بانی (Outlook/Watch) و تغییرات چندپله‌ای اثر بیشتری دارند و واکنش‌ها میان اقتصادهای نوظهور و پیشرفته تفاوت چشمگیری دارد.",
+      "همان نویسندگان (2013) برای اروپا و آسیای مرکزی، دورهٔ پیش از بحران (2000 تا 2006) را با دورهٔ بحران (2006 تا 2010) مقایسه کردند: اثر سیگنال‌های چشم‌انداز و دیده‌بانی قوی‌تر از تغییر واقعی رتبه است، واکنش‌ها و سرریزها در دورهٔ بحران بسیار قوی‌ترند و اخبار منفی هر سه مؤسسه اثر دارد، در حالی که از اخبار مثبت فقط خبر مودیز واکنش ایجاد می‌کند.",
+      "آفونسو، فورچری و گومز (2012) با دادهٔ اروپایی واکنش معنی‌دار اسپرد اوراق دولتی به تغییر رتبه و چشم‌انداز، به‌ویژه در اعلام‌های منفی، و اثر ماندگار برای کشورهای تازه کاهش‌یافته را گزارش کردند. لانگستاف و همکاران (2011) نیز نشان دادند یک مؤلفهٔ اصلی واحد 64 درصد تغییرات اسپرد اعتباری حاکمیتی را توضیح می‌دهد؛ یعنی بخش بزرگ ریسک حاکمیتی جهانی است، نه ملی."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: طراحی مطالعهٔ رویدادی برای ارز",
+     "t": [
+      "تعریف رویداد: تاریخ و ساعت دقیق اعلام را ثبت کنید. هر سه کاهش رتبهٔ آمریکا پس از بسته‌شدن بازار سهام اعلام شد، پس «روز صفر» روز معاملاتی بعد است.",
+      "تفکیک نوع خبر: کاهش رتبه، چشم‌انداز منفی و دیده‌بانی را جدا کنید و تعداد پله‌ها را ثبت کنید، چون شواهد نشان می‌دهد اثر این سه یکسان نیست.",
+      "مدل بازده عادی: میانگین بازده روزانهٔ پنجرهٔ تخمین، یا مدل بازاری که حرکت شاخص دلار را کنترل می‌کند تا اثر دلار جهانی از اثر خبر جدا شود.",
+      "آزمون معنی‌داری: بازده غیرعادی را بر انحراف معیار پنجرهٔ تخمین تقسیم کنید و برای پنجرهٔ چندروزه انحراف معیار را با جذر تعداد روزها مقیاس دهید.",
+      "کنترل سرریز: برای کشوری در منطقهٔ یورو، اثر بر یورو را باید سرریز به کل منطقه دید، نه اثر بر «ارز آن کشور» به‌تنهایی."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: سه رویداد آمریکا و یک رویداد فرضی برای یورو",
+     "t": [
+      "گام 1، واکنش بازده ده‌ساله در روز بعد: در کاهش 2011 بازده از 2.58 به 2.40 درصد رسید، یعنی 0.18 واحد درصد افت و یک ماه بعد 0.60 واحد درصد افت. در 2023 تغییر روز بعد مثبت 0.03 و در 2025 نیز مثبت 0.03 واحد درصد بود.",
+      "گام 2، معمای پناهگاه: در دوشنبهٔ پس از کاهش 2011، S&P 500 حدود 6.7 درصد سقوط کرد اما بازده ده‌سالهٔ آمریکا از 2.56 به 2.34 درصد افت کرد؛ یعنی 0.22 واحد درصد کاهش بازده و رشد قیمت همان اوراقی که رتبه‌شان پایین آمده بود. طلا نیز 3.7 درصد بالا رفت. در 2023 افت S&P 500 روز بعد 1.38 درصد بود.",
+      "گام 3، بازده عادی یورو: تغییر یک‌ماههٔ -2.28 درصدی EUR/USD را بر 21 روز معاملاتی فرضی تقسیم می‌کنیم؛ بازده عادی روزانه منفی 0.1086 درصد است.",
+      "گام 4، بازده غیرعادی: فرض کنید در روز پس از کاهش رتبهٔ فرضی یک عضو منطقهٔ یورو، EUR/USD منفی 0.60 درصد بازده بدهد (عدد فرضی). بازده غیرعادی منفی 0.4914 درصد است. با انحراف معیار روزانهٔ فرضی 0.45 درصد، آمارهٔ t برابر منفی 1.092 می‌شود که از آستانهٔ 1.96 کوچک‌تر است؛ پس حتی افتی که در نمودار بزرگ به نظر می‌رسد، از نظر آماری از نوسان عادی جدا نمی‌شود.",
+      "گام 5، پنجرهٔ سه‌روزه: اگر بازده‌های غیرعادی روزهای منفی 1، صفر و مثبت 1 به‌ترتیب -0.20، -0.4914 و 0.15 درصد باشند (فرضی)، CAR برابر منفی 0.5414 است. انحراف معیار سه‌روزه 0.45 ضرب در 1.732 (جذر تقریبی 3) یعنی 0.7794 است و t برابر منفی 0.69 می‌شود.",
+      "گام 6، مقیاس: قدر مطلق اثر روز رویداد فقط 5.38 درصد از قدر مطلق تغییر یک‌سالهٔ -9.14 درصدی یورو است؛ روند کلان دلار، نه خبر رتبه، عامل غالب سال 2026 بوده است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "نمونهٔ اقتصادهای پیشرفته کوچک است؛ سه رویداد آمریکا سه رفتار متفاوت داشتند و میانگین‌گرفتن از آن‌ها نتیجهٔ آماری قابل اتکا نمی‌دهد.",
+      "کاهش رتبه اغلب پیش‌بینی‌شده است؛ چشم‌انداز منفی و دیده‌بانی پیش از آن بخشی از اثر را جذب می‌کنند و بررسی فقط روز کاهش، اثر را کم‌برآورد می‌کند.",
+      "در بحران‌های جهانی، اثر پناهگاه می‌تواند علامت را برعکس کند؛ همان‌طور که در 2011 اوراق کشور کاهش‌یافته گران‌تر شد.",
+      "این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "زمان دقیق اعلام و نخستین روز معاملاتی پس از آن را ثبت کرده‌ام.",
+    "نوع سیگنال (کاهش، چشم‌انداز، دیده‌بانی) و تعداد پله‌ها را جدا کرده‌ام.",
+    "اثر شاخص دلار را از بازده ارز کنترل کرده‌ام.",
+    "معنی‌داری را با انحراف معیار پنجرهٔ تخمین آزموده‌ام، نه با چشم.",
+    "سرریز به ارز مشترک یا کشورهای همسایه را در نظر گرفته‌ام."
+   ],
+   "mistakes": [
+    "نسبت‌دادن کل حرکت روز رویداد به خبر رتبه بدون کسر بازده عادی.",
+    "فرض اینکه کاهش رتبه همیشه ارز و اوراق کشور را تضعیف می‌کند.",
+    "تعمیم نتایج بازارهای نوظهور به اقتصادهای پیشرفته.",
+    "نادیده‌گرفتن اقدام‌های چشم‌انداز منفی که پیش از کاهش رتبه آمده‌اند."
+   ],
+   "terms": [
+    [
+     "Sovereign Credit Rating",
+     "رتبهٔ اعتباری حاکمیتی؛ ارزیابی مؤسسهٔ رتبه‌بندی از توان و تمایل دولت به بازپرداخت بدهی."
+    ],
+    [
+     "Abnormal Return",
+     "بازده غیرعادی؛ تفاوت بازده واقعی با بازده مورد انتظار مدل در پنجرهٔ رویداد."
+    ],
+    [
+     "Credit Outlook / Watch",
+     "سیگنال‌های پیش‌نگر مؤسسهٔ رتبه‌بندی دربارهٔ جهت احتمالی تغییر رتبه که در شواهد اثری قوی‌تر از خود تغییر رتبه دارند."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.069 on 2026-12-22; change over 1 day: -0.16%; change over 1 week: -0.4%; change over 1 month: -2.28%; change over 1 year: -9.14%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "GBP/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "GBP/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.2786 on 2026-12-22; change over 1 day: 0.0%; change over 1 week: -0.3%; change over 1 month: -2.2%; change over 1 year: -5.18%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "US credit rating downgrades: a history (S&P 2011, Fitch 2023, Moody's 2025)",
+   "url": "https://www.davemanuel.com/2026/12/12/us-credit-rating-downgrades-history/",
+   "publisher": "davemanuel.com",
+   "date": "2026-12-12",
+   "excerpt": "| Downgrade | 10-yr yield before | Next day | A month later | S&P 500 next day | | S&P, Aug. 5, 2011 | 2.58% | 2.40% | 1.98% (Sept. 6, 2011) | -6.66% | | Fitch, Aug. 1, 2023 | 4.05% | 4.08% | 4.09% (Aug. 31, 2023) | -1.38% | | Moody's, May 16, 2025 | 4.43% | 4.46% | 4.46% (June 16, 2025) | +0.09% | ... \"The 2025 cut barely moved anything by the close of the next trading day.\" ... \"Moody's had rated the United States Aaa since 1917, and this left no top rating at any of the three.\"",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Stocks tumble after S&P downgrade (CNNMoney, August 8, 2011)",
+   "url": "https://money.cnn.com/2011/08/08/markets/markets_newyork/index.htm",
+   "publisher": "CNNMoney",
+   "date": "2011-08-08",
+   "excerpt": "\"The Dow Jones industrial average (INDU) sank 635 points, or 5.6%, to 10,810.\" \"The S&P 500 (SPX) lost 80 points, or 6.7%, to 1,120.\" \"And the Nasdaq Composite (COMP) dropped 175 points, or 6.9%, to 2,358.\" \"The yield on the benchmark 10-year U.S. Treasury fell to 2.34% from 2.56% late Friday.\" \"Gold futures for December delivery surged $61.40, or 3.7%, to top $1,713.20 an ounce\" \"jumped 44% to 45.98, the highest level since early 2009.\" \"S&P's downgrade of the United States' credit rating by one notch to \"AA+\"\"",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Wall Street ends down, investors step back after Fitch US rating cut (Reuters)",
+   "url": "https://business.inquirer.net/?p=413756",
+   "publisher": "Reuters via INQUIRER.net",
+   "date": "2023-08-03",
+   "excerpt": "\"the S&P 500 lost 63.34 points, or 1.38 percent, to 4,513.39\" \"The Dow Jones Industrial Average fell 348.16 points, or 0.98 percent, to 35,282.52\" \"the Nasdaq Composite dropped 310.47 points, or 2.17 percent, to 13,973.45\" \"the yield on U.S. 10-year Treasury notes rose to its highest in nearly nine months\" \"Fitch downgraded the United States to AA+ from AAA late on Tuesday\"",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Will France's credit downgrade trigger a bond sell-off? (Cash Call, Andrew Wong)",
+   "url": "https://www.thestandard.com.hk/insights/article/314547/Will-Frances-credit-downgrade-trigger-a-bond-sell-off-Cash-Call-Andrew-Wong",
+   "publisher": "The Standard (Hong Kong)",
+   "date": "2025-10-20",
+   "excerpt": "citing significant fiscal uncertainties despite the submission of the 2026 budget to parliament ... could trigger further sell-offs of French government bonds ... put additional pressure on the euro",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "Moody's downgrades Belgium's financial rating",
+   "url": "https://www.brusselstimes.com/belgium/2084505/moodys-downgrades-belgiums-financial-rating",
+   "publisher": "The Brussels Times",
+   "date": "2026-04-17",
+   "excerpt": "Moody’s has downgraded Belgium’s sovereign credit rating from Aa3 to A1 ... citing concerns over growth prospects, fiscal deterioration, and rising public debt ... those measures are deemed insufficient to counter the pressures from higher interest costs",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Foreign exchange market reactions to sovereign credit news",
+   "url": "https://econpapers.repec.org/RePEc:eee:jimfin:v:31:y:2012:i:4:p:845-864",
+   "publisher": "Elsevier",
+   "date": "2012",
+   "excerpt": "We analyse the reaction of the foreign exchange spot market to sovereign credit signals by Fitch, Moody’s and S&P ... during 1994–2010 ... positive and negative credit news affects both the own-country exchange rate ... other countries’ exchange rates ... Fitch signals induce the most timely market responses ... Credit outlook and watch actions and multiple notch rating changes have more impact ... Considerable differences in the market reactions to sovereign credit events ... emerging versus developed economies",
+   "authors": "Rasha Alsakka; Owain ap Gwilym",
+   "venue": "Journal of International Money and Finance, 31(4), 845-864",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Rating agencies' signals during the European sovereign debt crisis: Market impact and spillovers",
+   "url": "https://econpapers.repec.org/RePEc:eee:jeborg:v:85:y:2013:i:c:p:144-162",
+   "publisher": "Elsevier",
+   "date": "2013",
+   "excerpt": "prior to (2000–2006) and during the crisis (2006–2010) ... rating agencies’ signals do affect the own-country exchange rate ... we identify strong spillover effects to other countries’ exchange rates in the region ... the impact of outlook and watch signals is stronger than the impact of actual rating changes ... Market reactions and spillovers are far stronger during the financial crisis period than pre-crisis. ... Negative news from all three major agencies has an impact, whereas only Moody's positive news produces a reaction. ... Negative news from Fitch tends to have the strongest effect.",
+   "authors": "Rasha Alsakka; Owain ap Gwilym",
+   "venue": "Journal of Economic Behavior & Organization, 85, 144-162",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Determinants and impact of sovereign credit ratings",
+   "url": "https://ideas.repec.org/a/fip/fednep/y1996ioctp37-53nv.2no.2.html",
+   "publisher": "Federal Reserve Bank of New York",
+   "date": "1996-10-01",
+   "excerpt": "Of the large number of criteria used by the two agencies, six factors appear to play an important role in determining a country's credit rating: per capita income, GDP growth, inflation, external debt, level of economic development, and default history. In addition, the authors find that sovereign ratings influence market yields--particularly those on non-investment-grade issues--independently of any correlation with publicly available information.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Sovereign credit ratings and financial markets linkages: Application to European data",
+   "url": "https://ideas.repec.org/a/eee/jimfin/v31y2012i3p606-638.html",
+   "publisher": "Elsevier",
+   "date": "2012-06-01",
+   "excerpt": "Our results show significant responses of government bond yield spreads to changes in rating notations and outlook, particularly in the case of negative announcements. Announcements are not anticipated at 1–2 months horizon but there is bi-directional causality between ratings and spreads within 1–2 weeks; spillover effects especially among EMU countries and from lower rated countries to higher rated countries; and persistence effects for recently downgraded countries.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "How Sovereign Is Sovereign Credit Risk?",
+   "url": "https://dspace.mit.edu/handle/1721.1/65581",
+   "publisher": "American Economic Association",
+   "date": "2011",
+   "excerpt": "We study the nature of sovereign credit risk using an extensive set of sovereign CDS data. We find that the majority of sovereign credit risk can be linked to global factors. A single principal component accounts for 64 percent of the variation in sovereign credit spreads. ... We decompose credit spreads into their risk premium and default risk components. On average, the risk premium represents about a third of the credit spread.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  },
+  {
+   "kind": "ref",
+   "title": "United States federal government credit-rating downgrades",
+   "url": "https://en.wikipedia.org/wiki/United_States_federal_government_credit-rating_downgrades",
+   "publisher": "Wikipedia",
+   "date": "2026-12-07",
+   "excerpt": "reduced the country's rating from AAA (outstanding) to AA+ (excellent) on August 5, 2011. ... All three major U.S. stock indexes declined between five and seven percent in one day. ... On August 1, 2023 Fitch downgraded the United States's long-term credit rating from AAA to AA+. ... On May 16, 2025, Moody's downgraded the US debt rating to Aa1 from Aaa.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 15
+  }
+ ],
+ "words": 1220,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 586,
+ "queue_by": "editor",
+ "publish_at": "2027-05-28T20:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "EURUSD",
+    "name": "EUR/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      1.1394
+     ],
+     [
+      "2026-07-01",
+      1.1383
+     ],
+     [
+      "2026-07-02",
+      1.1399
+     ],
+     [
+      "2026-07-03",
+      1.1448
+     ],
+     [
+      "2026-07-06",
+      1.1415
+     ],
+     [
+      "2026-07-07",
+      1.1433
+     ],
+     [
+      "2026-07-08",
+      1.1404
+     ],
+     [
+      "2026-07-09",
+      1.1435
+     ],
+     [
+      "2026-07-10",
+      1.143
+     ],
+     [
+      "2026-07-13",
+      1.1424
+     ],
+     [
+      "2026-07-14",
+      1.1405
+     ],
+     [
+      "2026-07-15",
+      1.1406
+     ],
+     [
+      "2026-07-16",
+      1.1467
+     ],
+     [
+      "2026-07-17",
+      1.1435
+     ],
+     [
+      "2026-07-20",
+      1.1426
+     ],
+     [
+      "2026-07-21",
+      1.1418
+     ],
+     [
+      "2026-07-22",
+      1.1408
+     ],
+     [
+      "2026-07-23",
+      1.1392
+     ],
+     [
+      "2026-07-24",
+      1.1377
+     ],
+     [
+      "2026-07-27",
+      1.1389
+     ],
+     [
+      "2026-07-28",
+      1.1367
+     ],
+     [
+      "2026-07-29",
+      1.138
+     ],
+     [
+      "2026-07-30",
+      1.1476
+     ],
+     [
+      "2026-07-31",
+      1.1485
+     ],
+     [
+      "2026-08-03",
+      1.1535
+     ],
+     [
+      "2026-08-04",
+      1.1515
+     ],
+     [
+      "2026-08-05",
+      1.1554
+     ],
+     [
+      "2026-08-06",
+      1.1542
+     ],
+     [
+      "2026-08-07",
+      1.1535
+     ],
+     [
+      "2026-08-10",
+      1.1555
+     ],
+     [
+      "2026-08-11",
+      1.154
+     ],
+     [
+      "2026-08-12",
+      1.1545
+     ],
+     [
+      "2026-08-13",
+      1.1534
+     ],
+     [
+      "2026-08-14",
+      1.1567
+     ],
+     [
+      "2026-08-17",
+      1.1593
+     ],
+     [
+      "2026-08-18",
+      1.1576
+     ],
+     [
+      "2026-08-19",
+      1.1605
+     ],
+     [
+      "2026-08-20",
+      1.1681
+     ],
+     [
+      "2026-08-21",
+      1.1699
+     ],
+     [
+      "2026-08-24",
+      1.1664
+     ],
+     [
+      "2026-08-25",
+      1.1662
+     ],
+     [
+      "2026-08-26",
+      1.1669
+     ],
+     [
+      "2026-08-27",
+      1.1645
+     ],
+     [
+      "2026-08-28",
+      1.1643
+     ],
+     [
+      "2026-08-31",
+      1.1596
+     ],
+     [
+      "2026-09-01",
+      1.159
+     ],
+     [
+      "2026-09-02",
+      1.1578
+     ],
+     [
+      "2026-09-03",
+      1.1615
+     ],
+     [
+      "2026-09-04",
+      1.1622
+     ],
+     [
+      "2026-09-07",
+      1.1622
+     ],
+     [
+      "2026-09-08",
+      1.1614
+     ],
+     [
+      "2026-09-09",
+      1.1652
+     ],
+     [
+      "2026-09-10",
+      1.1616
+     ],
+     [
+      "2026-09-11",
+      1.1592
+     ],
+     [
+      "2026-09-14",
+      1.1551
+     ],
+     [
+      "2026-09-15",
+      1.1539
+     ],
+     [
+      "2026-09-16",
+      1.1537
+     ],
+     [
+      "2026-09-17",
+      1.1481
+     ],
+     [
+      "2026-09-18",
+      1.146
+     ],
+     [
+      "2026-09-21",
+      1.149
+     ],
+     [
+      "2026-09-22",
+      1.1463
+     ],
+     [
+      "2026-09-23",
+      1.1411
+     ],
+     [
+      "2026-09-24",
+      1.1367
+     ],
+     [
+      "2026-09-25",
+      1.1403
+     ],
+     [
+      "2026-09-28",
+      1.1378
+     ],
+     [
+      "2026-09-29",
+      1.1355
+     ],
+     [
+      "2026-09-30",
+      1.1355
+     ],
+     [
+      "2026-10-01",
+      1.1298
+     ],
+     [
+      "2026-10-02",
+      1.1225
+     ],
+     [
+      "2026-10-05",
+      1.1204
+     ],
+     [
+      "2026-10-06",
+      1.1269
+     ],
+     [
+      "2026-10-07",
+      1.1177
+     ],
+     [
+      "2026-10-08",
+      1.1186
+     ],
+     [
+      "2026-10-09",
+      1.1206
+     ],
+     [
+      "2026-10-12",
+      1.1181
+     ],
+     [
+      "2026-10-13",
+      1.1188
+     ],
+     [
+      "2026-10-14",
+      1.1195
+     ],
+     [
+      "2026-10-15",
+      1.1208
+     ],
+     [
+      "2026-10-16",
+      1.1253
+     ],
+     [
+      "2026-10-19",
+      1.1225
+     ],
+     [
+      "2026-10-20",
+      1.1215
+     ],
+     [
+      "2026-10-21",
+      1.1234
+     ],
+     [
+      "2026-10-22",
+      1.1205
+     ],
+     [
+      "2026-10-23",
+      1.1193
+     ],
+     [
+      "2026-10-26",
+      1.1188
+     ],
+     [
+      "2026-10-27",
+      1.115
+     ],
+     [
+      "2026-10-28",
+      1.1133
+     ],
+     [
+      "2026-10-29",
+      1.113
+     ],
+     [
+      "2026-10-30",
+      1.1172
+     ],
+     [
+      "2026-11-02",
+      1.1216
+     ],
+     [
+      "2026-11-03",
+      1.1179
+     ],
+     [
+      "2026-11-04",
+      1.1267
+     ],
+     [
+      "2026-11-05",
+      1.1224
+     ],
+     [
+      "2026-11-06",
+      1.1165
+     ],
+     [
+      "2026-11-09",
+      1.1193
+     ],
+     [
+      "2026-11-10",
+      1.1214
+     ],
+     [
+      "2026-11-11",
+      1.1127
+     ],
+     [
+      "2026-11-12",
+      1.1081
+     ],
+     [
+      "2026-11-13",
+      1.1052
+     ],
+     [
+      "2026-11-16",
+      1.1014
+     ],
+     [
+      "2026-11-17",
+      1.0989
+     ],
+     [
+      "2026-11-18",
+      1.0968
+     ],
+     [
+      "2026-11-19",
+      1.0992
+     ],
+     [
+      "2026-11-20",
+      1.099
+     ],
+     [
+      "2026-11-23",
+      1.0939
+     ],
+     [
+      "2026-11-24",
+      1.0963
+     ],
+     [
+      "2026-11-25",
+      1.0935
+     ],
+     [
+      "2026-11-26",
+      1.0975
+     ],
+     [
+      "2026-11-27",
+      1.0957
+     ],
+     [
+      "2026-11-30",
+      1.0894
+     ],
+     [
+      "2026-12-01",
+      1.0907
+     ],
+     [
+      "2026-12-02",
+      1.0856
+     ],
+     [
+      "2026-12-03",
+      1.0827
+     ],
+     [
+      "2026-12-04",
+      1.0801
+     ],
+     [
+      "2026-12-07",
+      1.0865
+     ],
+     [
+      "2026-12-08",
+      1.0846
+     ],
+     [
+      "2026-12-09",
+      1.088
+     ],
+     [
+      "2026-12-10",
+      1.0855
+     ],
+     [
+      "2026-12-11",
+      1.082
+     ],
+     [
+      "2026-12-14",
+      1.0754
+     ],
+     [
+      "2026-12-15",
+      1.0733
+     ],
+     [
+      "2026-12-16",
+      1.0704
+     ],
+     [
+      "2026-12-17",
+      1.0711
+     ],
+     [
+      "2026-12-18",
+      1.0704
+     ],
+     [
+      "2026-12-21",
+      1.0707
+     ],
+     [
+      "2026-12-22",
+      1.069
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   },
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   }
+  ]
+ }
+}

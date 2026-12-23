@@ -1,0 +1,1543 @@
+{
+ "slug": "a0687-testing-classical-technical-analysis-in-stocks-lo-mamaysky-and-w",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T18:08:04+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "NDX",
+  "SPX"
+ ],
+ "snapshot": [
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 27897.92,
+   "chg_1d": 0.26,
+   "chg_1w": 7.5,
+   "chg_1m": 5.21,
+   "chg_1y": 11.51,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3,
+     5
+    ],
+    [
+     1,
+     4,
+     5,
+     2
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     6
+    ],
+    []
+   ],
+   [
+    [
+     6,
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   [
+    [
+     6,
+     10
+    ],
+    []
+   ],
+   [
+    [
+     3,
+     5
+    ],
+    [
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     9
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     6,
+     8
+    ],
+    [
+     10
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [
+    6
+   ],
+   [
+    10
+   ],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    6
+   ],
+   [
+    10
+   ],
+   [
+    5
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "6 ÷ 25951.63 × 100",
+      "result": "0.023",
+      "given": {}
+     },
+     {
+      "expr": "623 - 451",
+      "result": "172",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(17.5 + 54.0 - 13.7 + 40.1) ÷ 4",
+      "result": "24.48",
+      "given": {}
+     },
+     {
+      "expr": "54.0 + 13.7",
+      "result": "67.7",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(27897.92 - 25951.63) ÷ 25951.63 × 100",
+      "result": "7.50",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "26 × 5 ÷ 100",
+      "result": "1.3",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "10 × 0.3",
+      "result": "3",
+      "given": {
+       "hypothetical trades per year": 10,
+       "hypothetical round-trip cost (%)": 0.3
+      }
+     },
+     {
+      "expr": "5 - 3",
+      "result": "2",
+      "given": {}
+     },
+     {
+      "expr": "7 - 3",
+      "result": "4",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "آزمون تحلیل تکنیکال کلاسیک در سهام: شواهد Lo، Mamaysky و Wang درباره الگوهای نموداری",
+   "dek": "درک کنید که Lo، Mamaysky و Wang چگونه الگوهای نموداری را با رگرسیون کرنل به تعریف الگوریتمی تبدیل و آزمون کردند، و همین چارچوب را با محاسبهٔ گام‌به‌گام روی تقاطع مرگ Nasdaq-100 در دسامبر 2026 به کار ببرید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: تقاطع مرگ در Nasdaq-100 و جهش یک‌هفته‌ای پس از آن",
+     "t": [
+      "شاخص Nasdaq-100 روز 14 دسامبر 2026 با افت 1.37 درصدی روی 25951.63 بسته شد و فقط حدود 6 واحد بالاتر از میانگین 200 روزه قرار گرفت؛ فاصلهٔ دو میانگین متحرک از حدود 623 واحد در 3 دسامبر به حدود 451 واحد در 7 دسامبر رسیده بود و بازار منتظر «تقاطع مرگ» (Death Cross) بود. سابقهٔ این الگو پراکنده است: پس از تقاطع دسامبر 2018 شاخص 16.5 درصد دیگر افت کرد اما یک سال بعد 17.5 درصد بالاتر بود؛ پس از مارس 2022، 25.0 درصد افت و زیان یک‌سالهٔ 13.7 درصدی ثبت شد.",
+      "یک هفته بعد تصویر برگشت: در دادهٔ سایت Nasdaq-100 روز 21 دسامبر روی 27897.92 بسته شد، با رشد هفتگی 7.5 درصد، و S&P 500 در هفتهٔ منتهی به 19 دسامبر 3.33 درصد بالا رفت و روز 21 دسامبر روی 7349.16 بسته شد. ChartSchool هم یادآوری می‌کند که تقاطع مرگ و تقاطع طلایی گاهی ادامه پیدا نمی‌کنند. همین دوگانگی پرسش اصلی این مطلب است: آیا الگوهای نموداری کلاسیک واقعاً اطلاعات دارند؟"
+     ]
+    },
+    {
+     "h": "مفهوم: الگوی نموداری به‌عنوان یک تعریف الگوریتمی",
+     "t": [
+      "Lo، Mamaysky و Wang ایراد اصلی تحلیل تکنیکال را ذهنی بودن تشخیص الگو دانستند و راه‌حلی خودکار پیشنهاد کردند: ابتدا قیمت با رگرسیون کرنل ناپارامتریک (Nonparametric Kernel Regression) هموار می‌شود تا نوسان‌های تصادفی حذف شوند؛ سپس اکسترمم‌های محلی منحنی هموار استخراج و الگوهایی مانند سر و شانه یا کف دوقلو بر اساس ترتیب و اندازهٔ این اکسترمم‌ها تعریف می‌شوند.",
+      "نوآوری دوم آزمون است: به جای پرسیدن اینکه آیا یک الگو «سودآور» است، توزیع بازده روزانهٔ پس از الگو (توزیع شرطی) با توزیع بازده بدون شرط مقایسه می‌شود. اگر الگو اطلاعاتی نداشته باشد، دو توزیع باید یکسان باشند.",
+      "«الگوهای نموداری فرمول نیستند، اثر انگشت‌اند؛ نشان می‌دهند ترس و امید از کجا گذشته‌اند، نه اینکه حتماً دوباره از همان‌جا خواهند گذشت.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: از Brock تا Lo و آزمون جست‌وجوی داده",
+     "t": [
+      "Lo، Mamaysky و Wang این روش را روی تعداد زیادی از سهام آمریکا در دورهٔ 1962 تا 1996 اجرا کردند و نتیجه گرفتند چند شاخص تکنیکال اطلاعات افزایشی (Incremental Information) دارند و ممکن است ارزش عملی داشته باشند. پیش‌تر، Brock، Lakonishok و LeBaron با دادهٔ شاخص داوجونز از 1897 تا 1986 و روش بوت‌استرپ نشان داده بودند که سیگنال‌های خرید میانگین متحرک و شکست دامنه بازده بیشتر و نوسان کمتری از سیگنال‌های فروش دارند و نتایج با چهار مدل صفر رایج سازگار نیست.",
+      "Savin، Weller و Zvingelis الگوریتم Lo و همکاران را با فیلترهایی برگرفته از الگوهای رایج تحلیلگران اصلاح کردند و با دادهٔ S&P 500 و راسل 2000 در 1990 تا 1999 بازده اضافهٔ تعدیل‌شده با ریسک 5 تا 7 درصد در سال برای راهبرد مشروط به الگوی سر و شانه یافتند.",
+      "در سوی دیگر، Sullivan، Timmermann و White با روش «بررسی واقعیت» (Reality Check) هالبرت وایت، جهان 26 قاعدهٔ Brock و همکاران را گسترش دادند و روی 100 سال دادهٔ داوجونز اثر جست‌وجوی داده (Data Snooping) را سنجیدند. منطق وایت ساده است: وقتی یک مجموعه داده چند بار برای انتخاب مدل استفاده شود، نتیجهٔ خوب ممکن است صرفاً حاصل شانس باشد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: چهار آزمون پیش از اعتماد به یک الگو",
+     "t": [
+      "یک: الگو را دقیق و قابل تکرار تعریف کنید، با پارامتر هموارسازی و قواعد اکسترمم مشخص، تا دو تحلیلگر روی یک نمودار به یک نتیجه برسند. دو: توزیع بازده پس از الگو را با توزیع بدون شرط همان سهم و همان دوره مقایسه کنید، نه با صفر. سه: تعداد قواعد و پارامترهایی را که امتحان کرده‌اید ثبت کنید و با روشی مانند Reality Check برای جست‌وجوی داده تعدیل کنید. چهار: نتیجه را خارج از نمونه و پس از هزینهٔ معامله بسنجید.",
+      "این چارچوب، تحلیل تکنیکال را از ادعای پیش‌گویی به یک فرضیهٔ آماری تبدیل می‌کند: الگو یا اطلاعات افزایشی دارد یا ندارد، و پاسخ آن با داده داده می‌شود نه با یک نمونهٔ چشمگیر."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: تقاطع مرگ Nasdaq-100 زیر ذره‌بین آماری",
+     "t": [
+      "گام 1، فاصلهٔ نسبی: فاصلهٔ حدود 6 واحدی شاخص از میانگین 200 روزه در سطح 25951.63 تنها 0.023 درصد است؛ یعنی «تقاطع» در محدوده‌ای رخ می‌دهد که یک روز معمولی معاملاتی به‌راحتی آن را جابه‌جا می‌کند. فاصلهٔ دو میانگین هم از 623 به 451 واحد، یعنی 172 واحد، کم شده بود.",
+      "گام 2، نمونهٔ تاریخی: بازده یک‌سالهٔ پس از چهار تقاطع گزارش‌شده 17.5، 54.0، منفی 13.7 و 40.1 درصد است؛ میانگین 24.48 درصد و دامنهٔ 67.7 واحد درصد. با چهار مشاهده و این پراکندگی، هیچ آزمون آماری نمی‌تواند میانگین را از صفر یا از بازده بدون شرط بازار متمایز کند.",
+      "گام 3، پیامد کوتاه‌مدت: از 25951.63 در 14 دسامبر تا 27897.92 در 21 دسامبر، شاخص 7.50 درصد بالا رفت؛ یک مشاهدهٔ منفرد که خلاف تفسیر نزولی الگو بود و همان‌قدر بی‌ارزش است که یک تأیید منفرد.",
+      "گام 4، جست‌وجوی داده: اگر 26 قاعده با سطح معناداری 5 درصد آزموده شوند و هیچ‌کدام واقعاً اطلاعات نداشته باشند، به‌طور میانگین 1.3 قاعده تصادفاً «معنادار» به نظر می‌رسند.",
+      "گام 5، هزینه: با بازده اضافهٔ 5 تا 7 درصد سالانهٔ الگوی سر و شانه، اگر راهبرد فرضی 10 معامله در سال با هزینهٔ رفت‌وبرگشت 0.3 درصد داشته باشد، هزینهٔ سالانه 3 درصد و بازده خالص 2 تا 4 درصد می‌شود."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "اطلاعات افزایشی با سودآوری یکی نیست: Lo و همکاران تفاوت توزیع‌ها را نشان دادند، نه راهبردی که پس از هزینه و ریسک برنده باشد. نتایج دوره‌های 1962 تا 1996 یا 1990 تا 1999 هم ممکن است در بازاری با معاملات الگوریتمی گسترده تضعیف شده باشد.",
+      "خطر اصلی، دیدن الگو پس از وقوع است: تحلیلگری که پارامترها را پس از دیدن نمودار تنظیم می‌کند، عملاً همان جست‌وجوی داده‌ای را انجام می‌دهد که وایت دربارهٔ آن هشدار داده است. هر الگو باید پیش از آزمون تعریف و ثبت شود.",
+      "این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "تعریف الگو را پیش از دیدن داده بنویسید و ثبت کنید.",
+    "توزیع بازده شرطی را با توزیع بدون شرط مقایسه کنید.",
+    "تعداد کل قواعد آزموده‌شده را برای تعدیل جست‌وجوی داده نگه دارید.",
+    "آزمون را خارج از نمونه و با هزینهٔ معامله تکرار کنید.",
+    "اندازهٔ نمونه را پیش از هر نتیجه‌گیری بشمارید."
+   ],
+   "mistakes": [
+    "نتیجه‌گیری از چند نمونهٔ تاریخی چشمگیر.",
+    "یکی‌گرفتن اطلاعات افزایشی با سود قابل تحقق.",
+    "تنظیم پارامترهای الگو پس از دیدن نمودار.",
+    "مقایسهٔ بازده پس از الگو با صفر به جای بازده بدون شرط."
+   ],
+   "terms": [
+    [
+     "Kernel Regression",
+     "روش ناپارامتریک هموارسازی که هر نقطه را با میانگین وزنی نقاط مجاور برآورد می‌کند."
+    ],
+    [
+     "Data Snooping",
+     "استفادهٔ مکرر از یک مجموعه داده برای انتخاب مدل که نتیجهٔ خوب تصادفی را واقعی جلوه می‌دهد."
+    ],
+    [
+     "Death Cross",
+     "عبور میانگین متحرک کوتاه‌مدت، معمولاً 50 روزه، به زیر میانگین بلندمدت، معمولاً 200 روزه."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 27897.92 on 2026-12-21; change over 1 day: 0.26%; change over 1 week: 7.5%; change over 1 month: 5.21%; change over 1 year: 11.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "The Nasdaq-100 Is About to Flash a Death Cross",
+   "url": "https://247wallst.com/investing/2026/12/15/the-nasdaq-100-is-about-to-flash-a-death-cross/",
+   "publisher": "24/7 Wall St.",
+   "date": "2026-12-15",
+   "excerpt": "The Nasdaq-100 closed at 25,951.63 on Monday, Dec. 14, 2026, down 1.37%. ... about 6 points above its two-hundred-day average ... The gap between the two averages was about 623 points on Dec. 3 and about 451 points on Dec. 7. ... After Dec. 3, 2018, at 7,062.13, it fell another 16.5% by Dec. 24 but was 17.5% higher about 252 sessions later. The April 30, 2020 cross came near the bottom, and the index was 54.0% higher a year later. The March 2, 2022 cross, at 14,243.69, was followed by a 25.0% drop and a 13.7% loss a year later. After April 14, 2025, at 18,796.02, the low was only 5.3% lower, and the index was 40.1% higher a year later.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "S&P 500 gains 3.33% for the week as tech rebound offsets rate pressure",
+   "url": "https://journalarta.com/en/2026/12/19/sp-500-gains-3-33-for-the-week-as-tech-rebound-offsets-rate-pressure/",
+   "publisher": "Journal Arta",
+   "date": "2026-12-19",
+   "excerpt": "The S&P 500 ended Friday at 7,301.33 after a three-session advance … up 1.46% for the session and 3.33% over five sessions … The VIX closed Friday at 17.39, down 14.67% for the session … 6.62% below its October 6 one-year high",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "ref",
+   "title": "Trading the Death Cross",
+   "url": "https://chartschool.stockcharts.com/table-of-contents/trading-strategies-and-models/trading-strategies/moving-average-trading-strategies/trading-the-death-cross",
+   "publisher": "StockCharts ChartSchool",
+   "excerpt": "typically the 50-day simple moving average (SMA) ... most commonly a 200-day SMA ... Death Cross and Golden Cross events occasionally fail to follow through ... the bearish indication may or may not follow through.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Foundations of Technical Analysis: Computational Algorithms, Statistical Inference, and Empirical Implementation",
+   "url": "https://web.mit.edu/Alo/www/Papers/techanal.html",
+   "publisher": "MIT (author page); The Journal of Finance",
+   "date": "2000",
+   "excerpt": "we propose a systematic and automatic approach to technical pattern recognition using nonparametric kernel regression ... apply this method to a large number of U.S. stocks from 1962 to 1996 ... By comparing the unconditional empirical distribution of daily stock returns to the conditional distribution ... such as head-and-shoulders or double-bottoms ... several technical indicators do provide incremental information and may have some practical value",
+   "authors": "Andrew W. Lo, Harry Mamaysky, Jiang Wang",
+   "venue": "The Journal of Finance 55(4), 1705-1765",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Simple Technical Trading Rules and the Stochastic Properties of Stock Returns",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v47y1992i5p1731-64.html",
+   "publisher": "Journal of Finance (IDEAS/RePEc record)",
+   "date": "1992",
+   "excerpt": "tests two of the simplest and most popular trading rules--moving average and trading range break ... by utilizing the Dow Jones Index from 1897 to 1986 ... Standard statistical analysis is extended through the use of bootstrap techniques. ... Buy signals consistently generate higher returns than sell signals ... the returns following buy signals are less volatile than returns following sell signals ... The returns obtained from these strategies are not consistent with four popular null models",
+   "authors": "William Brock, Josef Lakonishok, Blake LeBaron",
+   "venue": "The Journal of Finance 47(5), 1731-1764",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "The Predictive Power of 'Head-and-Shoulders' Price Patterns in the U.S. Stock Market",
+   "url": "https://ideas.repec.org/a/oup/jfinec/v5yi2p243-265.html",
+   "publisher": "Journal of Financial Econometrics, Oxford University Press (IDEAS/RePEc record)",
+   "date": "2007",
+   "excerpt": "Risk-adjusted excess returns to a trading strategy conditioned on 'head-and-shoulders' price patterns are 5-7% per year ... With data from the S&P 500 and the Russell 2000 over the period 1990-1999 ... We use the pattern recognition algorithm of Lo, Mamaysky, and Wang (2000) with some modifications ... The modifications include the use of filters based on typical price patterns identified by a technical analyst.",
+   "authors": "Gene Savin, Paul Weller, Jānis Zvingelis",
+   "venue": "Journal of Financial Econometrics 5(2), 243-265",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Data-Snooping, Technical Trading Rule Performance, and the Bootstrap",
+   "url": "https://doi.org/10.1111/0022-1082.00163",
+   "publisher": "Wiley / American Finance Association",
+   "date": "1999",
+   "excerpt": "In this paper we utilize White's Reality Check bootstrap methodology (White (1999)) to evaluate simple technical trading rules while quantifying the data-snooping bias and fully adjusting for its effect in the context of the full universe from which the trading rules were drawn. ... We consider the study of Brock, Lakonishok, and LeBaron (1992), expand their universe of 26 trading rules, apply the rules to 100 years of daily data on the Dow Jones Industrial Average, and determine the effects of data-snooping.",
+   "authors": "Ryan Sullivan, Allan Timmermann, Halbert White",
+   "venue": "The Journal of Finance 54(5)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "A Reality Check for Data Snooping",
+   "url": "https://doi.org/10.1111/1468-0262.00152",
+   "publisher": "The Econometric Society",
+   "date": "2000",
+   "excerpt": "Data snooping occurs when a given set of data is used more than once for purposes of inference or model selection. When such data reuse occurs, there is always the possibility that any satisfactory results obtained may simply be due to chance rather than to any merit inherent in the method yielding the results. This problem is practically unavoidable in the analysis of time-series data, as typically only a single history measuring a given phenomenon of interest is available for analysis. ... a straightforward procedure for testing the null hypothesis that the best model encountered in a specification search has no predictive superiority over a given benchmark model.",
+   "authors": "Halbert White",
+   "venue": "Econometrica 68(5)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  }
+ ],
+ "words": 1079,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 687,
+ "queue_by": "editor",
+ "publish_at": "2027-06-03T04:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "NDX",
+    "name": "Nasdaq 100",
+    "unit": "pts",
+    "source": "Nasdaq 100 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5ENDX/",
+    "pts": [
+     [
+      "2026-06-24",
+      29220.06
+     ],
+     [
+      "2026-06-25",
+      29440.32
+     ],
+     [
+      "2026-06-26",
+      29118.24
+     ],
+     [
+      "2026-06-29",
+      29774.75
+     ],
+     [
+      "2026-06-30",
+      30276.35
+     ],
+     [
+      "2026-07-01",
+      29809.13
+     ],
+     [
+      "2026-07-02",
+      29329.21
+     ],
+     [
+      "2026-07-06",
+      29697.87
+     ],
+     [
+      "2026-07-07",
+      29173.02
+     ],
+     [
+      "2026-07-08",
+      29252.56
+     ],
+     [
+      "2026-07-09",
+      29727.1
+     ],
+     [
+      "2026-07-10",
+      29825.11
+     ],
+     [
+      "2026-07-13",
+      29264.1
+     ],
+     [
+      "2026-07-14",
+      29586.29
+     ],
+     [
+      "2026-07-15",
+      29502.6
+     ],
+     [
+      "2026-07-16",
+      29025.77
+     ],
+     [
+      "2026-07-17",
+      28592.66
+     ],
+     [
+      "2026-07-20",
+      28604.23
+     ],
+     [
+      "2026-07-21",
+      29155.18
+     ],
+     [
+      "2026-07-22",
+      28998.1
+     ],
+     [
+      "2026-07-23",
+      28454.81
+     ],
+     [
+      "2026-07-24",
+      28128.34
+     ],
+     [
+      "2026-07-27",
+      28039.21
+     ],
+     [
+      "2026-07-28",
+      27763.13
+     ],
+     [
+      "2026-07-29",
+      27192.31
+     ],
+     [
+      "2026-07-30",
+      28106.35
+     ],
+     [
+      "2026-07-31",
+      28274.2
+     ],
+     [
+      "2026-08-03",
+      28776.8
+     ],
+     [
+      "2026-08-04",
+      29733.16
+     ],
+     [
+      "2026-08-05",
+      29487.79
+     ],
+     [
+      "2026-08-06",
+      29373.33
+     ],
+     [
+      "2026-08-07",
+      29722.3
+     ],
+     [
+      "2026-08-10",
+      29621.8
+     ],
+     [
+      "2026-08-11",
+      29525.48
+     ],
+     [
+      "2026-08-12",
+      29742.6
+     ],
+     [
+      "2026-08-13",
+      30084.5
+     ],
+     [
+      "2026-08-14",
+      30046.14
+     ],
+     [
+      "2026-08-17",
+      29995.38
+     ],
+     [
+      "2026-08-18",
+      29490.96
+     ],
+     [
+      "2026-08-19",
+      29426.02
+     ],
+     [
+      "2026-08-20",
+      29213.16
+     ],
+     [
+      "2026-08-21",
+      29308.86
+     ],
+     [
+      "2026-08-24",
+      29023.18
+     ],
+     [
+      "2026-08-25",
+      29209.23
+     ],
+     [
+      "2026-08-26",
+      29224.52
+     ],
+     [
+      "2026-08-27",
+      29641.56
+     ],
+     [
+      "2026-08-28",
+      29433.43
+     ],
+     [
+      "2026-08-31",
+      29456.97
+     ],
+     [
+      "2026-09-01",
+      29077.22
+     ],
+     [
+      "2026-09-02",
+      29143.33
+     ],
+     [
+      "2026-09-03",
+      29482.32
+     ],
+     [
+      "2026-09-04",
+      29544.15
+     ],
+     [
+      "2026-09-08",
+      29507.7
+     ],
+     [
+      "2026-09-09",
+      29421.55
+     ],
+     [
+      "2026-09-10",
+      29103.51
+     ],
+     [
+      "2026-09-11",
+      29368.44
+     ],
+     [
+      "2026-09-14",
+      29127.16
+     ],
+     [
+      "2026-09-15",
+      28937.84
+     ],
+     [
+      "2026-09-16",
+      28945.06
+     ],
+     [
+      "2026-09-17",
+      29446.98
+     ],
+     [
+      "2026-09-18",
+      29644.17
+     ],
+     [
+      "2026-09-21",
+      30482.35
+     ],
+     [
+      "2026-09-22",
+      30732.4
+     ],
+     [
+      "2026-09-23",
+      30470.29
+     ],
+     [
+      "2026-09-24",
+      30478.86
+     ],
+     [
+      "2026-09-25",
+      30608.13
+     ],
+     [
+      "2026-09-28",
+      30276.81
+     ],
+     [
+      "2026-09-29",
+      30339.33
+     ],
+     [
+      "2026-09-30",
+      30408.5
+     ],
+     [
+      "2026-10-01",
+      30501.56
+     ],
+     [
+      "2026-10-02",
+      30807.93
+     ],
+     [
+      "2026-10-05",
+      31076.44
+     ],
+     [
+      "2026-10-06",
+      31224.47
+     ],
+     [
+      "2026-10-07",
+      31160.08
+     ],
+     [
+      "2026-10-08",
+      30725.81
+     ],
+     [
+      "2026-10-09",
+      30883.15
+     ],
+     [
+      "2026-10-12",
+      30664.7
+     ],
+     [
+      "2026-10-13",
+      30569.48
+     ],
+     [
+      "2026-10-14",
+      29950.82
+     ],
+     [
+      "2026-10-15",
+      29935.6
+     ],
+     [
+      "2026-10-16",
+      29187.55
+     ],
+     [
+      "2026-10-19",
+      29529.35
+     ],
+     [
+      "2026-10-20",
+      29490.28
+     ],
+     [
+      "2026-10-21",
+      29822.52
+     ],
+     [
+      "2026-10-22",
+      28958.69
+     ],
+     [
+      "2026-10-23",
+      28957.53
+     ],
+     [
+      "2026-10-26",
+      29273.4
+     ],
+     [
+      "2026-10-27",
+      29651.44
+     ],
+     [
+      "2026-10-28",
+      29813.16
+     ],
+     [
+      "2026-10-29",
+      29402.51
+     ],
+     [
+      "2026-10-30",
+      28384.85
+     ],
+     [
+      "2026-11-02",
+      27989.82
+     ],
+     [
+      "2026-11-03",
+      28180.26
+     ],
+     [
+      "2026-11-04",
+      28437.17
+     ],
+     [
+      "2026-11-05",
+      26629.81
+     ],
+     [
+      "2026-11-06",
+      26989.99
+     ],
+     [
+      "2026-11-09",
+      27907.63
+     ],
+     [
+      "2026-11-10",
+      27740.79
+     ],
+     [
+      "2026-11-11",
+      28374.25
+     ],
+     [
+      "2026-11-12",
+      28289.19
+     ],
+     [
+      "2026-11-13",
+      27943.74
+     ],
+     [
+      "2026-11-16",
+      27197.15
+     ],
+     [
+      "2026-11-17",
+      27001.78
+     ],
+     [
+      "2026-11-18",
+      27116.26
+     ],
+     [
+      "2026-11-19",
+      26517.05
+     ],
+     [
+      "2026-11-20",
+      25028.98
+     ],
+     [
+      "2026-11-23",
+      26746.1
+     ],
+     [
+      "2026-11-24",
+      26214.17
+     ],
+     [
+      "2026-11-25",
+      26046.9
+     ],
+     [
+      "2026-11-27",
+      26726.39
+     ],
+     [
+      "2026-11-30",
+      27065.43
+     ],
+     [
+      "2026-12-01",
+      27523.77
+     ],
+     [
+      "2026-12-02",
+      27367.56
+     ],
+     [
+      "2026-12-03",
+      27610.99
+     ],
+     [
+      "2026-12-04",
+      26895.39
+     ],
+     [
+      "2026-12-07",
+      26454.18
+     ],
+     [
+      "2026-12-08",
+      26691.38
+     ],
+     [
+      "2026-12-09",
+      26852.44
+     ],
+     [
+      "2026-12-10",
+      25980.12
+     ],
+     [
+      "2026-12-11",
+      26312.85
+     ],
+     [
+      "2026-12-14",
+      25951.63
+     ],
+     [
+      "2026-12-15",
+      25728.48
+     ],
+     [
+      "2026-12-16",
+      26252.68
+     ],
+     [
+      "2026-12-17",
+      27406.29
+     ],
+     [
+      "2026-12-18",
+      27826.76
+     ],
+     [
+      "2026-12-21",
+      27897.92
+     ]
+    ]
+   },
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   }
+  ]
+ }
+}

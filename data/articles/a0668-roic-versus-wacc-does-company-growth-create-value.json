@@ -1,0 +1,1605 @@
+{
+ "slug": "a0668-roic-versus-wacc-does-company-growth-create-value",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T18:07:57+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     5,
+     4,
+     6
+    ],
+    []
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     12
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     1,
+     3
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     11,
+     13
+    ]
+   ],
+   [
+    [
+     1,
+     3
+    ],
+    [],
+    [],
+    [
+     4
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     6
+    ],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "tip",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    7
+   ],
+   [
+    7
+   ],
+   [
+    8
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "5.02+1.2 × 4.62",
+      "result": "10.56",
+      "given": {
+       "hypothetical beta": 1.2
+      }
+     }
+    ],
+    [
+     {
+      "expr": "6 × (1-21 ÷ 100)",
+      "result": "4.74",
+      "given": {
+       "hypothetical pre-tax cost of debt (%)": 6,
+       "hypothetical tax rate (%)": 21
+      }
+     },
+     {
+      "expr": "(80 × 10.56+20 × 4.74) ÷ 100",
+      "result": "9.40",
+      "given": {
+       "hypothetical equity weight (%)": 80,
+       "hypothetical debt weight (%)": 20
+      }
+     }
+    ],
+    [
+     {
+      "expr": "12-9.40",
+      "result": "2.60",
+      "given": {
+       "hypothetical ROIC (%)": 12
+      }
+     },
+     {
+      "expr": "2.60 × 100 ÷ 100",
+      "result": "2.6",
+      "given": {
+       "hypothetical invested capital (USD bn)": 100
+      }
+     }
+    ],
+    [
+     {
+      "expr": "30.8 × 4",
+      "result": "123.2",
+      "given": {}
+     },
+     {
+      "expr": "(7-9.40) × 123.2 ÷ 100",
+      "result": "-2.96",
+      "given": {
+       "hypothetical marginal ROIC (%)": 7
+      }
+     }
+    ],
+    [
+     {
+      "expr": "10+(20-10) × (1-38 ÷ 100)",
+      "result": "16.2",
+      "given": {
+       "hypothetical current ROIC (%)": 20
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "نرخ بازده سرمایه (ROIC) در برابر WACC: آیا رشد شرکت ارزش ایجاد می‌کند",
+   "dek": "درک کنید که رشد درآمد و سرمایه‌گذاری فقط وقتی ارزش می‌سازد که بازده سرمایهٔ به‌کاررفته از هزینهٔ سرمایه بیشتر باشد، و این آزمون را با بازده اوراق ده‌سالهٔ امروز و موج هزینه‌های سرمایه‌ای هوش مصنوعی گام‌به‌گام انجام دهید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: موج سرمایه‌گذاری هوش مصنوعی و نرخ بهرهٔ بالا",
+     "t": [
+      "بازده اوراق خزانهٔ ده‌سالهٔ آمریکا روز 21 دسامبر 2026 در 5.02 درصد بسته شد و S&P 500 در یک سال 8.48 درصد رشد کرده است. دامودران صرف ریسک ضمنی سهام را در یکم دسامبر 4.62 درصد برآورد کرده است. یعنی کف بازده مورد انتظار سرمایه‌گذاران امروز بالاتر از بیشتر سال‌های دههٔ گذشته است.",
+      "در همین حال شرکت‌ها با شتاب سرمایه‌گذاری می‌کنند: در فصل سوم 2026 هزینه‌های سرمایه‌ای شرکت‌های S&P 500 برای نخستین بار از 2021 از مجموع سود نقدی و بازخرید سهام پیشی گرفت. اوراکل در یک فصل 30.8 میلیارد دلار هزینهٔ سرمایه‌ای داشت (در برابر 18.6 میلیارد دلار یک سال پیش‌تر) و جریان نقد آزادش منفی 24.4 میلیارد دلار شد؛ میکرون هم میان 9 تا 17 دسامبر 19.12 میلیارد دلار سهام خود را بازخرید کرد.",
+      "پرسش اصلی برای تحلیلگر این است: آیا این رشد عظیم دارایی‌ها ارزش می‌آفریند یا فقط اندازهٔ شرکت را بزرگ می‌کند؟ پاسخ در مقایسهٔ دو عدد است: ROIC و WACC."
+     ]
+    },
+    {
+     "h": "مفهوم: سود اقتصادی، فاصلهٔ ROIC و WACC",
+     "t": [
+      "نرخ بازده سرمایهٔ به‌کاررفته (ROIC) نسبت سود عملیاتی خالص پس از مالیات (NOPAT) به میانگین سرمایهٔ به‌کاررفته است و نشان می‌دهد شرکت سرمایهٔ سهام‌داران و وام‌دهندگان را با چه کارایی به سود تبدیل می‌کند. میانگین موزون هزینهٔ سرمایه (WACC) حداقل بازدهی است که تأمین‌کنندگان سرمایه طلب می‌کنند؛ تفاوت این دو را «بازده مازاد» یا «سود اقتصادی» می‌نامند.",
+      "ارزش افزودهٔ اقتصادی (EVA) همین ایده را به دلار تبدیل می‌کند: NOPAT منهای حاصل‌ضرب هزینهٔ سرمایه در سرمایهٔ به‌کاررفته. ارزش زمانی ساخته می‌شود که بازده سرمایهٔ اقتصادی شرکت از هزینهٔ همان سرمایه بیشتر باشد.",
+      "نتیجهٔ مهم: رشد به‌خودی‌خود خنثی است. اگر ROIC سرمایهٔ تازه بالاتر از WACC باشد، رشد ارزش می‌آفریند؛ اگر برابر باشد، ارزشی اضافه نمی‌شود؛ و اگر کمتر باشد، هر دلار رشد ارزش سهام‌داران را می‌کاهد."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: سودآوری، سرمایه‌گذاری و بازگشت به میانگین",
+     "t": [
+      "فاما و فرنچ (2015) در مدل پنج‌عاملی خود عامل‌های سودآوری و سرمایه‌گذاری را به اندازه و ارزش افزودند و نشان دادند که مشکل اصلی مدل، بازده پایین سهام کوچکی است که با وجود سودآوری پایین، زیاد سرمایه‌گذاری می‌کنند؛ دقیقاً همان الگوی رشد بدون ارزش.",
+      "نووی‌مارکس (2013) نشان داد سودآوری، با معیار سود ناخالص به دارایی، تقریباً همان قدرت توضیح‌دهندگی نسبت ارزش دفتری به بازار را دارد و شرکت‌های سودآور بازده به‌طور معناداری بالاتری از شرکت‌های کم‌سود دارند.",
+      "تیتمن، وی و شی (2004) دریافتند شرکت‌هایی که سرمایه‌گذاری خود را به‌شدت افزایش می‌دهند، پس از آن بازده تعدیل‌شده با معیار منفی دارند و این اثر در شرکت‌هایی با جریان نقد بالاتر و بدهی کمتر، یعنی اختیار بیشتر برای امپراتوری‌سازی، قوی‌تر است.",
+      "فاما و فرنچ (2000) هم نشان دادند سودآوری در محیط رقابتی به میانگین بازمی‌گردد و نرخ برآوردشدهٔ این بازگشت حدود 38 درصد در سال است. پس ROIC بالای امروز را نمی‌توان بی‌تغییر به آینده امتداد داد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: آزمون ارزش‌آفرینی رشد در چهار گام",
+     "t": [
+      "گام 1، برآورد WACC: هزینهٔ سهام از نرخ بدون ریسک به‌علاوهٔ بتا ضرب در صرف ریسک بازار، و هزینهٔ بدهی پس از مالیات؛ سپس میانگین موزون با وزن ارزش بازار.",
+      "گام 2، محاسبهٔ ROIC فعلی و ROIC حاشیه‌ای: علاوه بر بازده کل سرمایه، بازده سرمایهٔ تازه را جداگانه بسنجید؛ ارزش رشد به ROIC حاشیه‌ای بستگی دارد، نه به میانگین تاریخی.",
+      "گام 3، تبدیل فاصله به دلار: EVA برابر است با (ROIC − WACC) × سرمایهٔ به‌کاررفته؛ برای پروژه‌های تازه همین را با سرمایهٔ جدید حساب کنید.",
+      "گام 4، بازگشت به میانگین: ROIC بالا را با نرخ بازگشت به میانگین کاهش دهید و بازار رقابتی را فرض پیش‌فرض بگیرید. بورس توکیو نیز از شرکت‌ها خواسته مدیریت آگاه از هزینهٔ سرمایه را افشا کنند و نرخ افشا در بازار پرایم به 94 درصد رسیده است."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: WACC با بازده 5.02 درصدی و پروژهٔ سرمایه‌بر فرضی",
+     "t": [
+      "گام اول، هزینهٔ سهام: با نرخ بدون ریسک 5.02 درصد، صرف ریسک 4.62 درصد و بتای فرضی 1.2، هزینهٔ سهام 10.56 درصد می‌شود.",
+      "گام دوم، هزینهٔ بدهی و WACC: با هزینهٔ بدهی پیش از مالیات 6 درصد و نرخ مالیات 21 درصد (هر دو فرضی)، هزینهٔ بدهی پس از مالیات 4.74 درصد است. با وزن فرضی 80 درصد سهام و 20 درصد بدهی، WACC برابر 9.40 درصد می‌شود.",
+      "گام سوم، ارزش‌آفرینی کسب‌وکار فعلی: شرکتی فرضی با سرمایهٔ به‌کاررفتهٔ 100 میلیارد دلار و ROIC برابر 12 درصد، فاصلهٔ 2.60 واحد درصدی با WACC دارد و سالانه 2.6 میلیارد دلار EVA می‌سازد.",
+      "گام چهارم، رشد سرمایه‌بر: اگر همین شرکت هر فصل به اندازهٔ هزینهٔ سرمایه‌ای اخیر اوراکل، یعنی 30.8 میلیارد دلار، سرمایه‌گذاری کند، در چهار فصل 123.2 میلیارد دلار سرمایهٔ تازه به کار می‌گیرد. اگر ROIC حاشیه‌ای این سرمایه 7 درصد (فرضی) باشد، EVA سالانهٔ آن −2.96 میلیارد دلار است؛ یعنی رشد، ارزش موجود را بیش از جبران می‌خورد. نقطهٔ سربه‌سر ROIC حاشیه‌ای برابر همان 9.40 درصد است.",
+      "گام پنجم، بازگشت به میانگین: اگر ROIC شرکتی 20 درصد و میانگین صنعت 10 درصد باشد (فرضی)، با نرخ بازگشت 38 درصد در سال، ROIC سال بعد حدود 16.2 درصد برآورد می‌شود؛ هنوز بالاتر از WACC، اما با فاصلهٔ کمتر."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "WACC به ورودی‌هایش بسیار حساس است؛ تغییر بتا یا صرف ریسک چند دهم واحد درصد می‌تواند حکم ارزش‌آفرینی را برگرداند. همیشه تحلیل حساسیت انجام دهید.",
+      "ROIC حسابداری با سرمایه‌گذاری‌های در جریان ساخت مخدوش می‌شود: پروژه‌ای که هنوز درآمد ندارد، ROIC امروز را پایین می‌آورد اما ممکن است در سال‌های بعد بازده بالایی بسازد. افق زمانی را صریح کنید.",
+      "بازخرید سهام ارزش نمی‌سازد مگر قیمت بازخرید کمتر از ارزش ذاتی باشد؛ رقم بزرگ بازخرید را با ROIC اشتباه نگیرید.",
+      "«در شیدایی راه‌آهن، بسیاری از سرمایه‌گذاران ورشکست شدند اما ریل‌ها ماندند؛ حباب‌ها گاهی زیرساخت آینده را با پول بازندگان امروز می‌سازند.» — امید دباغچی مکری",
+      "این نوشته هیچ شرکتی را ارزش‌گذاری نمی‌کند و اعداد مثال فرضی‌اند؛ مقصود فقط آموزش روش است. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "WACC را با نرخ بدون ریسک و صرف ریسک به‌روز محاسبه کرده‌ام.",
+    "ROIC حاشیه‌ای سرمایهٔ تازه را جدا از ROIC تاریخی سنجیده‌ام.",
+    "فاصلهٔ ROIC و WACC را به EVA دلاری تبدیل کرده‌ام.",
+    "اثر بازگشت سودآوری به میانگین را در پیش‌بینی لحاظ کرده‌ام.",
+    "تحلیل حساسیت WACC به بتا و صرف ریسک را انجام داده‌ام."
+   ],
+   "mistakes": [
+    "یکی‌گرفتن رشد درآمد یا دارایی با رشد ارزش.",
+    "مقایسهٔ ROIC با بازده سود هر سهم به‌جای WACC.",
+    "امتداد ROIC استثنایی امروز به چندین سال آینده بدون بازگشت به میانگین.",
+    "نادیده‌گرفتن افزایش هزینهٔ سرمایه هنگام بالا رفتن نرخ بهره."
+   ],
+   "terms": [
+    [
+     "ROIC",
+     "سود عملیاتی خالص پس از مالیات تقسیم بر میانگین سرمایهٔ به‌کاررفته."
+    ],
+    [
+     "WACC",
+     "میانگین موزون هزینهٔ سهام و بدهی؛ حداقل بازده مورد انتظار تأمین‌کنندگان سرمایه."
+    ],
+    [
+     "Economic Value Added (EVA)",
+     "سود عملیاتی منهای هزینهٔ کل سرمایهٔ به‌کاررفته؛ سنجهٔ دلاری سود اقتصادی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "web",
+   "title": "Damodaran Online — implied equity risk premium update",
+   "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+   "publisher": "NYU Stern (Aswath Damodaran)",
+   "date": "2026-12-01",
+   "excerpt": "Implied ERP on December 1, 2026 = 4.62% (Trailing 12 month, with adjusted payout) ... with the US treasury rate of 4.96% used as the riskfree rate in US dollars",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Oracle says $24.4 billion cash burn reflects thin customer prepayments",
+   "url": "https://cryptobriefing.com/oracle-24-billion-cash-burn-prepayments/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-14",
+   "excerpt": "Oracle burned through $24.4 billion in free cash flow last quarter. The burn was far deeper than the expected negative $14.5 billion. ... Capital expenditure, mostly on data centers, hit $30.8 billion for the quarter, up from $18.6 billion a year earlier. ... [Operating cash flow rose 210% to $6.4 billion.] ... Revenue rose 38% year over year to $22.1 billion. ... [a $20 billion capital raise in the quarter, including $10 billion in senior notes and 86.2 million shares sold at $116] ... [full-year fiscal 2027 capex guidance of $90-95 billion] ... [Oracle targets positive free cash flow in the second half of fiscal 2028 and more than $30 billion for fiscal 2029]",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Stock Buybacks Soar To Records Even As Cash Heads To AI Spending (Bloomberg News)",
+   "url": "https://www.fa-mag.com/news/stock-buybacks-soar-to-records-even-as-cash-heads-to-ai-spending-89434.html?section=152",
+   "publisher": "Financial Advisor Magazine / Bloomberg News",
+   "date": "2026-12-03",
+   "excerpt": "Completed buybacks in S&P 500 companies reached $825.4 billion in the first three quarters of 2026 ... US companies announced a record $1.59 trillion in buybacks this year through Nov. 30, 22% higher ... in the overall S&P 500 Information Technology Index, completed repurchases climbed to $255.2 billion ... In the third quarter, capex topped shareholder cash returns via dividends and buybacks for the first time since 2021 ... The bank is accounting for a 0.5 percentage-point contribution to EPS growth from net buybacks in 2027 ... As of Dec. 1, 93% of the S&P 500 companies by weight were outside their earnings blackout window",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Micron’s $19.1B Buyback in 7 Days Is 2.4x Its Prior Total",
+   "url": "https://fourweekmba.com/ai-microns-19-1b-buyback-in-7-days-is-2-4x-its-prior-total/",
+   "publisher": "FourWeekMBA",
+   "date": "2026-12-18",
+   "excerpt": "Micron repurchased 25 million of its own shares for $19.12 billion between 9 and 17 December, its quarterly report shows. ... That is 2.4 times the $7.84 billion it had spent in total under its buyback program through 3 December, by our arithmetic. ... Through 3 December, the 10-Q says, Micron had repurchased an aggregate $7.84 billion under its 2018 authorization. ... The 25 million shares are about 2.2% of the roughly 1.135 billion shares outstanding on 3 December, by our arithmetic. ... the 10-Q puts the remaining amount at $52.04 billion.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Return on capital (Return on invested capital)",
+   "url": "https://en.wikipedia.org/wiki/Return_on_invested_capital",
+   "publisher": "Wikipedia",
+   "excerpt": "Return on capital (ROC), or return on invested capital (ROIC), is a ratio used in finance, valuation and accounting, as a measure of the profitability and value-creating potential of companies relative to the amount of capital invested by shareholders and other debtholders. It indicates how effective a company is at turning capital into profits. ... ROIC = NOPAT/Average Invested Capital ... Since return on invested capital is said to measure the ability of a firm to generate a return on its capital, and since WACC is said to measure the minimum expected return demanded by the firm's capital providers, the difference between ROIC and WACC is sometimes referred to as a firm's \"excess return\", or \"economic profit\".",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Economic value added",
+   "url": "https://en.wikipedia.org/wiki/Economic_value_added",
+   "publisher": "Wikipedia",
+   "excerpt": "EVA = NOPAT – (c × capital) ... NOPAT is profits derived from a company's operations after cash taxes but before financing costs ... c = cost of capital, or the weighted average cost of capital (WACC). ... Capital is the amount of cash invested in the business, net of depreciation. ... The idea is that value is created when the return on the firm's economic capital employed exceeds the cost of that capital",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "A five-factor asset pricing model",
+   "url": "https://ideas.repec.org/a/eee/jfinec/v116y2015i1p1-22.html",
+   "publisher": "Elsevier",
+   "date": "2015-04-01",
+   "excerpt": "A five-factor model directed at capturing the size, value, profitability, and investment patterns in average stock returns performs better than the three-factor model of Fama and French (FF, 1993). The model's main problem is its failure to capture the low average returns on small stocks whose returns behave like those of firms that invest a lot despite low profitability. The model's performance is not sensitive to the way its factors are defined. With the addition of profitability and investment factors, the value factor of the FF three-factor model becomes redundant for describing average returns in the sample we examine.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The other side of value: The gross profitability premium",
+   "url": "https://doi.org/10.1016/j.jfineco.2013.01.003",
+   "publisher": "Elsevier",
+   "date": "2013-04-01",
+   "excerpt": "Profitability, measured by gross profits-to-assets, has roughly the same power as book-to-market … Profitable firms generate significantly higher returns than unprofitable firms … These results are difficult to reconcile with popular explanations of the value premium",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Forecasting Profitability and Earnings",
+   "url": "https://ideas.repec.org/a/ucp/jnlbus/v73y2000i2p161-75.html",
+   "publisher": "University of Chicago Press",
+   "date": "2000-04-01",
+   "excerpt": "There is a strong presumption in economics that, in a competitive environment, profitability is mean reverting. We provide corroborating evidence. In a simple partial adjustment model, the estimated rate of mean reversion is about 38% per year. But a simple partial adjustment model with a uniform rate of mean reversion misses rich nonlinear patterns in the behavior of profitability. Specifically, we find that mean reversion is faster when profitability is below its mean and when it is further from its mean in either direction. We also show that the mean reversion in profitability produces predictable variation in earnings.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Capital Investments and Stock Returns",
+   "url": "https://ideas.repec.org/a/cup/jfinqa/v39y2004i04p677-700_00.html",
+   "publisher": "Cambridge University Press",
+   "date": "2004-12-01",
+   "excerpt": "Firms that substantially increase capital investments subsequently achieve negative benchmark-adjusted returns. The negative abnormal capital investment/return relation is shown to be stronger for firms that have greater investment discretion, i.e., firms with higher cash flows and lower debt ratios, and is shown to be significant only in time periods when hostile takeovers were less prevalent. These observations are consistent with the hypothesis that investors tend to underreact to the empire building implications of increased investment expenditures. Although firms that increase capital investments tend to have high past returns and often issue equity, the negative abnormal capital investment/return relation is independent of the previously documented long-term return reversal and secondary equity issue anomalies.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "ref",
+   "title": "Management That Is Conscious of Cost of Capital and Stock Price: Situation in the Fourth Year and Future Approaches",
+   "url": "https://www.jpx.co.jp/english/corporate/news/news-releases/1020/vk0khi000002tecd-att/vk0khi000002tefb.pdf",
+   "publisher": "Tokyo Stock Exchange, Listing Department",
+   "date": "2026-10-27",
+   "excerpt": "In the Prime Market, the disclosure rate has reached 94%. ... the disclosure rate remains at 55%. ... the overall disclosure rate (Prime + Standard) is 97%. ... PBR and ROE are, overall, showing an improving trend. ... 62% of Japanese companies have a PBR of 1x or more and ROE of 8% or more.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  }
+ ],
+ "words": 1081,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 668,
+ "queue_by": "editor",
+ "publish_at": "2027-05-22T00:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   }
+  ]
+ }
+}

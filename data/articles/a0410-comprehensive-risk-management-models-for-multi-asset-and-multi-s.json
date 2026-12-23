@@ -1,0 +1,2197 @@
+{
+ "slug": "a0410-comprehensive-risk-management-models-for-multi-asset-and-multi-s",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T18:06:27+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "US10Y",
+  "GOLD"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-22",
+   "close": 3607.3,
+   "chg_1d": -0.79,
+   "chg_1w": -3.5,
+   "chg_1m": 2.61,
+   "chg_1y": -17.78,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     4
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     1,
+     2,
+     3,
+     6
+    ]
+   ],
+   [
+    [],
+    [
+     7
+    ],
+    []
+   ],
+   [
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     13
+    ]
+   ],
+   [
+    [
+     8,
+     6
+    ],
+    [],
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     11
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     11
+    ],
+    [
+     4
+    ],
+    [
+     6,
+     11
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     9
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [
+    12
+   ],
+   [
+    8
+   ],
+   [
+    11
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "16 × 16",
+      "result": "256",
+      "given": {
+       "hypothetical equity vol (%)": 16
+      }
+     },
+     {
+      "expr": "7 × 7",
+      "result": "49",
+      "given": {
+       "hypothetical bond vol (%)": 7
+      }
+     },
+     {
+      "expr": "15 × 15",
+      "result": "225",
+      "given": {
+       "hypothetical gold vol (%)": 15
+      }
+     },
+     {
+      "expr": "0.3 × 16 × 7",
+      "result": "33.6",
+      "given": {
+       "hypothetical stock-bond correlation": 0.3,
+       "equity weight": 0.4,
+       "gold weight": 0.2
+      }
+     }
+    ],
+    [
+     {
+      "expr": "0.4 × 0.4 × 256 + 0.4 × 0.4 × 49 + 0.2 × 0.2 × 225 + 2 × 0.4 × 0.4 × 33.6",
+      "result": "68.552",
+      "given": {
+       "equity weight": 0.4,
+       "gold weight": 0.2
+      }
+     },
+     {
+      "expr": "0.4 × (256 × 0.4 + 33.6 × 0.4)",
+      "result": "46.336",
+      "given": {}
+     },
+     {
+      "expr": "46.336 ÷ 68.552 × 100",
+      "result": "67.59",
+      "given": {}
+     },
+     {
+      "expr": "0.4 × (33.6 × 0.4 + 49 × 0.4)",
+      "result": "13.216",
+      "given": {}
+     },
+     {
+      "expr": "13.216 ÷ 68.552 × 100",
+      "result": "19.28",
+      "given": {}
+     },
+     {
+      "expr": "0.2 × 225 × 0.2",
+      "result": "9",
+      "given": {}
+     },
+     {
+      "expr": "9 ÷ 68.552 × 100",
+      "result": "13.13",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "8.28 × 8.28",
+      "result": "68.56",
+      "given": {
+       "square root of 68.552, approx. (%)": 8.28
+      }
+     },
+     {
+      "expr": "10 ÷ 8.28",
+      "result": "1.21",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.4 × 17.1 + 0.4 × 2 + 0.2 × 4",
+      "result": "8.44",
+      "given": {
+       "equity weight": 0.4,
+       "gold weight": 0.2
+      }
+     },
+     {
+      "expr": "8.44 × 1.21",
+      "result": "10.21",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "مدل‌های جامع مدیریت ریسک برای پرتفوی‌های چنددارایی و چنداستراتژی",
+   "dek": "راهنمای نظری و عملی ساختن یک چارچوب لایه‌ای مدیریت ریسک برای پرتفوی چنددارایی و چنداستراتژی: برآورد پایدار کوواریانس، بودجه‌بندی سهم ریسک، ریزش مورد انتظار، آزمون فشار یکپارچه و هدف‌گذاری نوسان، با محاسبهٔ گام‌به‌گام روی شرایط بازار دسامبر 2026.",
+   "sections": [
+    {
+     "h": "بستر موضوع: اهرم‌زدایی، همبستگی مثبت سهام و اوراق و افت طلا",
+     "t": [
+      "بدهی حساب‌های اعتباری (Margin Debt) در آمریکا در دو ماه 119.3 میلیارد دلار کاهش یافت و تنها در نوامبر 87.6 میلیارد دلار کم شد که بزرگ‌ترین افت یک‌ماههٔ دلاری در سوابق FINRA است؛ هم‌زمان شاخص نیمه‌هادی فیلادلفیا 17.1 درصد سقوط کرد. این تصویر کلاسیک فروش اجباری در استراتژی‌های اهرمی و هم‌جهت است.",
+      "به گزارش Cboe، S&P 500 در هفتهٔ پیش از 14 دسامبر بیش از 3 درصد افت کرد، اما شیب نوسان ضمنی یک‌ماهه از صدک 90 به صدک 57 رسید؛ یعنی سرمایه‌گذاران از افت برای نقد کردن پوشش‌های ریسک موجود استفاده کردند.",
+      "بر پایهٔ داده‌های سایت، S&P 500 در 21 دسامبر روی 7349.16 و با بازده یک‌سالهٔ 8.48 درصد، بازده ده‌سالهٔ خزانه 5.02 درصد و طلا در 22 دسامبر روی 3607.3 دلار با تغییر یک‌سالهٔ −17.78 درصد بسته شد. هم‌زمان، تی. رو پرایس یادآوری می‌کند همبستگی سهام و اوراق در سال‌های اخیر به‌طور چشمگیری بالا رفته است؛ یعنی دو ستون سنتی تنوع‌بخشی دیگر خودبه‌خود یکدیگر را پوشش نمی‌دهند."
+     ]
+    },
+    {
+     "h": "مفهوم: ریسک را در سطح عامل، سهم و دنباله بسنجید، نه در سطح سرمایه",
+     "t": [
+      "در پرتفوی چنددارایی و چنداستراتژی، وزن سرمایه گمراه‌کننده است. یک مدل جامع ریسک پنج لایه دارد: برآورد پایدار ماتریس کوواریانس، تجزیهٔ ریسک کل به «سهم ریسک» (Risk Contribution) هر دارایی یا استراتژی، سنجش دنبالهٔ توزیع با ریزش مورد انتظار (Expected Shortfall)، آزمون فشار با سناریوهای دارای احتمال، و قاعدهٔ تنظیم اهرم بر اساس نوسان.",
+      "در لایهٔ استراتژی‌ها، خطر اصلی هم‌پوشانی پنهان است: استراتژی‌هایی که روی کاغذ مستقل‌اند، ممکن است در یک عامل مشترک (مثلاً مومنتوم سهام فناوری یا اهرم) موقعیت داشته باشند و در روز فشار همه با هم زیان کنند. شمار «شرط‌های مستقل» پرتفوی، معیار واقعی تنوع است، نه شمار استراتژی‌ها.",
+      "«مدیریت ریسک بیش از آنکه ریاضی باشد اخلاق است: احترام به پولی که برای به‌دست‌آوردنش عمر خرج شده است.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: خطای برآورد، دنبالهٔ توزیع و اهرم",
+     "t": [
+      "لدوا و ولف (2003) تأکید کردند ماتریس کوواریانس نمونه‌ای نباید برای بهینه‌سازی پرتفوی به کار رود، چون خطای برآوردی دارد که بیش از همه بهینه‌ساز میانگین‌واریانس را منحرف می‌کند؛ روش «انقباض» (Shrinkage) ضرایب افراطی را به مقادیر میانی نزدیک می‌کند. دمیگل، گارلاپی و اوپال (2009) در Review of Financial Studies نشان دادند از 14 مدل در هفت مجموعه داده، هیچ‌کدام به‌طور پایدار از قاعدهٔ وزن برابر بهتر نبود و برای غلبه بر آن در پرتفوی 25 دارایی حدود 3000 ماه داده لازم است.",
+      "اسنس، فراتزینی و پدرسن (2012) در Financial Analysts Journal نشان دادند دارایی‌های کم‌ریسک‌تر بازده تعدیل‌شده با ریسک بالاتری دارند و بهره‌گیری از آن نیازمند اهرم است؛ این منطق «برابری ریسک» (Risk Parity) است. هاروی و همکاران (2018) با هدف نوسان سالانهٔ 10 درصد دریافتند هدف‌گذاری نوسان برای سهام و اعتبار نسبت شارپ را از 0.40 به 0.48 تا 0.51 بهبود می‌دهد و احتمال بازده‌های بسیار منفی را کم می‌کند.",
+      "آچربی و تاشه (2002) نشان دادند ریزش مورد انتظار، برخلاف ارزش در معرض ریسک (VaR) که در حالت کلی معیاری منسجم نیست، با تعریف دقیق منسجم است و حتی در جایی که برآوردگرهای معمول VaR شکست می‌خورند، قابل برآورد است. برکوویتز (1999) در مقالهٔ فدرال رزرو پیشنهاد کرد آزمون فشار به‌جای اجرا بیرون از مدل ریسک، با تخصیص احتمال به هر سناریو درون مدل ادغام شود."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: پنج لایهٔ مدل جامع",
+     "t": [
+      "لایهٔ 1، کوواریانس: ماتریس را با انقباض برآورد کنید و همبستگی سهام و اوراق را در دو رژیم رشد و تورم جداگانه بسنجید.",
+      "لایهٔ 2، سهم ریسک: سهم هر جزء از واریانس کل را با حاصل‌ضرب وزن در کوواریانس آن با پرتفوی، تقسیم بر واریانس کل حساب کنید و برای هر استراتژی سقف سهم ریسک تعیین کنید.",
+      "لایهٔ 3، دنباله: به‌جای VaR، ریزش مورد انتظار را گزارش کنید و حد زیان را روی آن بگذارید.",
+      "لایهٔ 4، آزمون فشار: سناریوهایی مانند فروش اجباری اهرمی یا همبستگی مثبت سهام و اوراق را با احتمال مشخص درون مدل وارد کنید.",
+      "لایهٔ 5، اهرم: اهرم کل را با نسبت نوسان هدف به نوسان برآوردی تنظیم کنید و برای آن سقف مطلق بگذارید، چون هدف‌گذاری نوسان در شوک ناگهانی دیر واکنش نشان می‌دهد.",
+      "معیار تنوع: شمار مؤثر شرط‌های مستقل را با تحلیل مؤلفه‌های اصلی بسنجید؛ میوچی شاخصی مبتنی بر آنتروپی برای این کار پیشنهاد کرده است."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: سهم ریسک، اهرم هدف و آزمون فشار",
+     "t": [
+      "گام 1، ورودی‌ها (همه فرضی): وزن سهام 0.4، اوراق 0.4 و طلا 0.2؛ نوسان سالانهٔ سهام 16، اوراق 7 و طلا 15 درصد؛ همبستگی سهام و اوراق 0.3 (رژیم همبستگی مثبت) و همبستگی طلا با هر دو صفر. واریانس‌ها 16 × 16 = 256، 7 × 7 = 49 و 15 × 15 = 225 و کوواریانس سهام و اوراق 0.3 × 16 × 7 = 33.6 است.",
+      "گام 2، واریانس پرتفوی: 0.4 × 0.4 × 256 + 0.4 × 0.4 × 49 + 0.2 × 0.2 × 225 + 2 × 0.4 × 0.4 × 33.6 = 68.552. سهم ریسک سهام 0.4 × (256 × 0.4 + 33.6 × 0.4) = 46.336 یعنی 46.336 ÷ 68.552 × 100 = 67.59 درصد؛ اوراق 0.4 × (33.6 × 0.4 + 49 × 0.4) = 13.216 یعنی 13.216 ÷ 68.552 × 100 = 19.28 درصد؛ و طلا 0.2 × 225 × 0.2 = 9 یعنی 9 ÷ 68.552 × 100 = 13.13 درصد. سهامی که وزن سرمایه‌ای 0.4 دارد، حدود دو سوم ریسک را می‌سازد.",
+      "گام 3، اهرم با هدف نوسان: جذر 68.552 تقریباً 8.28 درصد است (کنترل: 8.28 × 8.28 = 68.56). با نوسان هدف 10 درصدی که در پژوهش هاروی و همکاران به کار رفته، ضریب اهرم 10 ÷ 8.28 = 1.21 می‌شود.",
+      "گام 4، آزمون فشار: سناریویی را در نظر بگیرید که بخش سهام به اندازهٔ افت 17.1 درصدی شاخص نیمه‌هادی در نوامبر زیان کند و در رژیم همبستگی مثبت، اوراق 2 و طلا 4 درصد افت کنند (افت اوراق و طلا فرضی). زیان پرتفوی بدون اهرم 0.4 × 17.1 + 0.4 × 2 + 0.2 × 4 = 8.44 درصد و با اهرم گام 3 برابر 8.44 × 1.21 = 10.21 درصد است؛ بیش از یک سال کامل نوسان هدف در یک ماه.",
+      "تفسیر: مدل جامع همین تناقض را آشکار می‌کند؛ هدف‌گذاری نوسان در حالت عادی اهرم را بالا می‌برد، اما وقتی سهام و اوراق هم‌جهت می‌شوند، همان اهرم زیان سناریوی فشار را بزرگ‌تر می‌کند. پس سقف اهرم باید از آزمون فشار بیاید، نه فقط از نوسان."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "همبستگی‌ها ثابت نیستند؛ کوواریانسی که در دورهٔ آرام برآورد شده، در دورهٔ فروش اجباری سهم ریسک واقعی را کمتر از واقع نشان می‌دهد.",
+      "بهینه‌سازی کامل با ورودی‌های پرخطا ممکن است از تخصیص سادهٔ وزن برابر بدتر عمل کند؛ پیچیدگی مدل جای کیفیت داده را نمی‌گیرد.",
+      "اعداد این مثال فرضی‌اند و فقط سازوکار را نشان می‌دهند؛ نوسان‌ها، همبستگی‌ها و سناریوها را باید از دادهٔ خود پرتفوی برآورد کرد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "ماتریس کوواریانس را با روش انقباض و برای چند رژیم بازار برآورد کرده‌ام.",
+    "سهم ریسک هر دارایی و هر استراتژی را، نه فقط وزن سرمایه، گزارش می‌کنم.",
+    "حد زیان را روی ریزش مورد انتظار گذاشته‌ام، نه فقط روی VaR.",
+    "سناریوی همبستگی مثبت سهام و اوراق و فروش اجباری اهرمی را آزموده‌ام.",
+    "برای ضریب اهرم ناشی از هدف‌گذاری نوسان سقف مطلق تعیین کرده‌ام."
+   ],
+   "mistakes": [
+    "یکی‌دانستن وزن سرمایه با سهم ریسک در پرتفوی چنددارایی.",
+    "استفاده از کوواریانس نمونه‌ای خام در بهینه‌ساز میانگین‌واریانس.",
+    "شمردن تعداد استراتژی‌ها به‌جای شمار شرط‌های مستقل به‌عنوان معیار تنوع.",
+    "اجرای آزمون فشار بیرون از مدل ریسک و بدون نسبت‌دادن احتمال به سناریوها."
+   ],
+   "terms": [
+    [
+     "Risk Contribution",
+     "سهم ریسک؛ بخشی از واریانس یا نوسان کل پرتفوی که به یک دارایی یا استراتژی نسبت داده می‌شود."
+    ],
+    [
+     "Expected Shortfall",
+     "ریزش مورد انتظار؛ میانگین زیان در بدترین بخش توزیع بازده، که برخلاف VaR معیاری منسجم است."
+    ],
+    [
+     "Covariance Shrinkage",
+     "انقباض کوواریانس؛ ترکیب ماتریس نمونه‌ای با یک ساختار هدف برای کاهش خطای برآورد."
+    ],
+    [
+     "Volatility Targeting",
+     "هدف‌گذاری نوسان؛ تنظیم اندازهٔ موقعیت به نسبت معکوس نوسان برآوردی برای ثابت نگه داشتن ریسک."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3607.3 on 2026-12-22; change over 1 day: -0.79%; change over 1 week: -3.5%; change over 1 month: 2.61%; change over 1 year: -17.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "US Margin Debt Drops $119 Billion, Topping 2008, as Hedge Funds Flee AI Stocks",
+   "url": "https://beincrypto.com/us-margin-debt-drop-tops-2008/",
+   "publisher": "BeInCrypto",
+   "date": "2026-12-14",
+   "excerpt": "Americans borrowed a record $1.50 trillion from their brokers this year to buy stocks. In two months, that debt shrank by $119.3 billion ... This time, about 8% is gone, and hedge funds have already turned against tech stocks. November alone wiped out $87.6 billion, the largest one-month dollar drop in FINRA's records. ... The decline edges past the $118 billion slide in late 2008, FINRA data shows. ... Investors cut margin balances by $87.6 billion in November to $1.36 trillion, per FINRA data going back to 1997 ... the PHLX Semiconductor Index fell 17.1% ... November's $1.36 trillion balance is still higher than any month on record before May 2026.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Week of 12/14/2026: Equity Volatility Calm as Investors Monetize Hedges",
+   "url": "https://www.cboe.com/insights/posts/week-of-12-14-2026-equity-volatility-calm-as-investors-monetize-hedges/",
+   "publisher": "Cboe Global Markets (Mandy Xu)",
+   "date": "2026-12-14",
+   "excerpt": "with the SPX® Index down over 3% last week ... SPX 1M skew (25-delta ratio) flattened from the 90th percentile high to now the 57th percentile. ... suggesting investors were using the sell-off to monetize existing hedges",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "web",
+   "title": "Resetting expectations for diversification — 2027 Global Market Outlook",
+   "url": "https://www.troweprice.com/en/us/insights/resetting-expectations-for-diversification-twenty-twenty-seven-global-market-outlook",
+   "publisher": "T. Rowe Price",
+   "date": "2026-11-01",
+   "excerpt": "Stock‑bond correlations have risen markedly in recent years. ... For much of the period before the early 2000s, stock‑bond correlations were also positive. ... Stock‑bond correlations partly reflect whether markets are responding primarily to changes in growth or inflation expectations. ... With U.S. core inflation at 2.6% in September, inflation is near a range ... This suggests that relatively modest changes in inflation could influence whether the two asset classes move together ... Higher stock‑bond correlations do not mean diversification is unachievable.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Dow Slides 1,767 Points as Hawkish Fed, Sticky 3.7% CPI and AI Funding Pause Trigger Second-Worst Week of 2026",
+   "url": "https://hdfcsky.com/news/dow-slides-1767-points-as-hawkish-fed-sticky-3-7percent-cpi-and-ai-funding-pause-trigger-second-worst-week-of-2026",
+   "publisher": "HDFC Sky",
+   "date": "2026-12-12",
+   "excerpt": "Dow Slides 1,767 Points as Hawkish Fed, Sticky 3.7% CPI and AI Funding Pause Trigger Second-Worst Week of 2026 ... renewed doubts over the financing of artificial-intelligence infrastructure combined to suppress risk appetite",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Honey, I shrunk the sample covariance matrix",
+   "url": "https://ideas.repec.org/p/upf/upfgen/691.html",
+   "publisher": "Universitat Pompeu Fabra (IDEAS/RePEc record)",
+   "date": "2003",
+   "excerpt": "nobody should be using the sample covariance matrix for the purpose of portfolio optimization. ... It contains estimation error of the kind most likely to perturb a mean-variance optimizer. ... This tends to pull the most extreme coefficients towards more central values ... substantially increases the realized information ratio of the active portfolio manager",
+   "authors": "Olivier Ledoit, Michael Wolf",
+   "venue": "UPF Economics and Business Working Paper (IDEAS record)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Optimal Versus Naive Diversification: How Inefficient is the 1-N Portfolio Strategy?",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:22:y:2009:i:5:p:1915-1953",
+   "publisher": "Oxford University Press / Society for Financial Studies",
+   "date": "2009-05-01",
+   "excerpt": "Of the 14 models we evaluate across seven empirical datasets, none is consistently better than the 1-N rule in terms of Sharpe ratio, certainty-equivalent return, or turnover, which indicates that, out of sample, the gain from optimal diversification is more than offset by estimation error. ... the estimation window needed for the sample-based mean-variance strategy and its extensions to outperform the 1-N benchmark is around 3000 months for a portfolio with 25 assets and about 6000 months for a portfolio with 50 assets.",
+   "authors": "Victor DeMiguel, Lorenzo Garlappi, Raman Uppal",
+   "venue": "Review of Financial Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Leverage Aversion and Risk Parity",
+   "url": "https://ideas.repec.org/a/taf/ufajxx/v68y2012i1p47-59.html",
+   "publisher": "Taylor & Francis (RePEc record)",
+   "date": "2012-01-01",
+   "excerpt": "Safer assets must offer higher risk-adjusted returns than riskier assets. Consuming the high risk-adjusted returns offered by safer assets requires leverage, which creates an opportunity for investors with the ability and willingness to apply leverage.",
+   "authors": "Clifford S. Asness, Andrea Frazzini, Lasse H. Pedersen",
+   "venue": "Financial Analysts Journal",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The Impact of Volatility Targeting",
+   "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P135_The_impact_of.pdf",
+   "publisher": "Portfolio Management Research",
+   "date": "2018-09-01",
+   "excerpt": "We find that Sharpe ratios are higher with volatility scaling for risk assets (equities and credit), ... We show that volatility targeting consistently reduces the likelihood of extreme returns ... We will set the volatility target to 10% annualized throughout. ... Volatility-scaled returns are simply inversely proportional to a conditional volatility estimate ... The Sharpe ratio improves from 0.40 (unscaled) to between 0.48 and 0.51 (volatility scaled). ... In particular, the lower probability of very negative returns (left-tail events) is valuable for investors.",
+   "authors": "Campbell R. Harvey, Edward Hoyle, Russell Korgaonkar, Sandy Rattray, Matthew Sargaison, Otto Van Hemert",
+   "venue": "Journal of Portfolio Management",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "On the coherence of Expected Shortfall",
+   "url": "https://www.arxiv.org/abs/cond-mat/0104295",
+   "publisher": "arXiv / Journal of Banking & Finance",
+   "date": "2002-05-02",
+   "excerpt": "most definitions of ES lead to the same results when applied to continuous loss distributions. Differences may appear when the underlying loss distributions have discontinuities. In this case even the coherence property of ES can get lost unless one took care of the details in its definition. ... which in general is not a coherent risk measure. ... this Expected Shortfall can be estimated effectively even in cases where the usual estimators for VaR fail.",
+   "authors": "Carlo Acerbi, Dirk Tasche",
+   "venue": "Journal of Banking & Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "A Coherent Framework for Stress-Testing",
+   "url": "https://www.federalreserve.gov/econres/feds/a-coherent-framework-for-stress-testing.htm",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "1999-08-01",
+   "excerpt": "The current practice is to stress-test outside the basic risk model. ... The stress scenarios, conducted outside the model, are never explicitly assigned probabilities. As such, there is no guidance as to the importance or revelance of the results of stress-tests. ... folding the stress-tests into the risk model, thereby requiring all scenarios to be assigned probabilities.",
+   "authors": "Jeremy Berkowitz",
+   "venue": "Finance and Economics Discussion Series",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Managing diversification",
+   "url": "https://risk.net/node/1500233",
+   "publisher": "Risk.net",
+   "date": "2009-05-01",
+   "excerpt": "a diversification index that represents the effective number of bets in a portfolio ... based on entropy and constrained principal component analysis",
+   "authors": "Attilio Meucci",
+   "venue": "Risk",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  }
+ ],
+ "words": 1291,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 410,
+ "queue_by": "omid",
+ "publish_at": "2027-05-26T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "GOLD",
+    "name": "Gold (ounce)",
+    "unit": "USD/oz",
+    "source": "COMEX gold futures · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/GC%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      4047.6
+     ],
+     [
+      "2026-06-25",
+      4096.3
+     ],
+     [
+      "2026-06-28",
+      4038.9
+     ],
+     [
+      "2026-06-29",
+      4038.5
+     ],
+     [
+      "2026-06-30",
+      4082.4
+     ],
+     [
+      "2026-07-01",
+      4125.7
+     ],
+     [
+      "2026-07-05",
+      4167.5
+     ],
+     [
+      "2026-07-06",
+      4157.4
+     ],
+     [
+      "2026-07-07",
+      4082.4
+     ],
+     [
+      "2026-07-08",
+      4140.8
+     ],
+     [
+      "2026-07-09",
+      4113.7
+     ],
+     [
+      "2026-07-12",
+      4005.7
+     ],
+     [
+      "2026-07-13",
+      4069.7
+     ],
+     [
+      "2026-07-14",
+      4051.8
+     ],
+     [
+      "2026-07-15",
+      3992.1
+     ],
+     [
+      "2026-07-16",
+      4018.8
+     ],
+     [
+      "2026-07-19",
+      4015.9
+     ],
+     [
+      "2026-07-20",
+      4076.4
+     ],
+     [
+      "2026-07-21",
+      4151.9
+     ],
+     [
+      "2026-07-22",
+      4050.2
+     ],
+     [
+      "2026-07-23",
+      4070.8
+     ],
+     [
+      "2026-07-26",
+      4077.0
+     ],
+     [
+      "2026-07-27",
+      4038.7
+     ],
+     [
+      "2026-07-28",
+      4036.3
+     ],
+     [
+      "2026-07-29",
+      4100.1
+     ],
+     [
+      "2026-07-30",
+      4107.0
+     ],
+     [
+      "2026-08-02",
+      4090.5
+     ],
+     [
+      "2026-08-03",
+      4152.6
+     ],
+     [
+      "2026-08-04",
+      4305.2
+     ],
+     [
+      "2026-08-05",
+      4299.6
+     ],
+     [
+      "2026-08-06",
+      4399.7
+     ],
+     [
+      "2026-08-09",
+      4419.7
+     ],
+     [
+      "2026-08-10",
+      4441.1
+     ],
+     [
+      "2026-08-11",
+      4467.5
+     ],
+     [
+      "2026-08-12",
+      4420.4
+     ],
+     [
+      "2026-08-13",
+      4437.3
+     ],
+     [
+      "2026-08-16",
+      4473.7
+     ],
+     [
+      "2026-08-17",
+      4420.6
+     ],
+     [
+      "2026-08-18",
+      4545.3
+     ],
+     [
+      "2026-08-19",
+      4571.4
+     ],
+     [
+      "2026-08-20",
+      4680.6
+     ],
+     [
+      "2026-08-23",
+      4697.8
+     ],
+     [
+      "2026-08-24",
+      4694.5
+     ],
+     [
+      "2026-08-25",
+      4653.3
+     ],
+     [
+      "2026-08-26",
+      4664.0
+     ],
+     [
+      "2026-08-27",
+      4529.9
+     ],
+     [
+      "2026-08-30",
+      4481.5
+     ],
+     [
+      "2026-08-31",
+      4396.4
+     ],
+     [
+      "2026-09-01",
+      4414.6
+     ],
+     [
+      "2026-09-02",
+      4539.9
+     ],
+     [
+      "2026-09-03",
+      4476.6
+     ],
+     [
+      "2026-09-07",
+      4439.0
+     ],
+     [
+      "2026-09-08",
+      4460.7
+     ],
+     [
+      "2026-09-09",
+      4407.3
+     ],
+     [
+      "2026-09-10",
+      4408.9
+     ],
+     [
+      "2026-09-13",
+      4351.9
+     ],
+     [
+      "2026-09-14",
+      4332.8
+     ],
+     [
+      "2026-09-15",
+      4387.5
+     ],
+     [
+      "2026-09-16",
+      4399.7
+     ],
+     [
+      "2026-09-17",
+      4424.9
+     ],
+     [
+      "2026-09-20",
+      4383.9
+     ],
+     [
+      "2026-09-21",
+      4376.4
+     ],
+     [
+      "2026-09-22",
+      4318.4
+     ],
+     [
+      "2026-09-23",
+      4298.0
+     ],
+     [
+      "2026-09-24",
+      4321.2
+     ],
+     [
+      "2026-09-27",
+      4168.4
+     ],
+     [
+      "2026-09-28",
+      4179.7
+     ],
+     [
+      "2026-09-29",
+      4186.7
+     ],
+     [
+      "2026-09-30",
+      4202.3
+     ],
+     [
+      "2026-10-01",
+      4162.3
+     ],
+     [
+      "2026-10-04",
+      4156.8
+     ],
+     [
+      "2026-10-05",
+      4187.1
+     ],
+     [
+      "2026-10-06",
+      4140.7
+     ],
+     [
+      "2026-10-07",
+      4157.0
+     ],
+     [
+      "2026-10-08",
+      4216.3
+     ],
+     [
+      "2026-10-11",
+      4190.6
+     ],
+     [
+      "2026-10-12",
+      4177.3
+     ],
+     [
+      "2026-10-13",
+      4107.9
+     ],
+     [
+      "2026-10-14",
+      4170.1
+     ],
+     [
+      "2026-10-15",
+      4181.1
+     ],
+     [
+      "2026-10-18",
+      4160.1
+     ],
+     [
+      "2026-10-19",
+      4142.6
+     ],
+     [
+      "2026-10-20",
+      4150.0
+     ],
+     [
+      "2026-10-21",
+      4060.4
+     ],
+     [
+      "2026-10-22",
+      4007.9
+     ],
+     [
+      "2026-10-25",
+      4038.4
+     ],
+     [
+      "2026-10-26",
+      4074.6
+     ],
+     [
+      "2026-10-27",
+      4051.6
+     ],
+     [
+      "2026-10-28",
+      4031.4
+     ],
+     [
+      "2026-10-29",
+      3898.9
+     ],
+     [
+      "2026-11-02",
+      3969.6
+     ],
+     [
+      "2026-11-03",
+      3940.4
+     ],
+     [
+      "2026-11-04",
+      4073.0
+     ],
+     [
+      "2026-11-05",
+      4113.5
+     ],
+     [
+      "2026-11-06",
+      4074.9
+     ],
+     [
+      "2026-11-09",
+      4114.5
+     ],
+     [
+      "2026-11-10",
+      4030.2
+     ],
+     [
+      "2026-11-11",
+      4000.5
+     ],
+     [
+      "2026-11-12",
+      3885.3
+     ],
+     [
+      "2026-11-13",
+      3886.3
+     ],
+     [
+      "2026-11-16",
+      3853.0
+     ],
+     [
+      "2026-11-17",
+      3864.2
+     ],
+     [
+      "2026-11-18",
+      3741.9
+     ],
+     [
+      "2026-11-19",
+      3685.5
+     ],
+     [
+      "2026-11-20",
+      3515.4
+     ],
+     [
+      "2026-11-23",
+      3651.4
+     ],
+     [
+      "2026-11-24",
+      3561.9
+     ],
+     [
+      "2026-11-25",
+      3535.8
+     ],
+     [
+      "2026-11-27",
+      3639.6
+     ],
+     [
+      "2026-11-30",
+      3665.8
+     ],
+     [
+      "2026-12-01",
+      3627.7
+     ],
+     [
+      "2026-12-02",
+      3679.5
+     ],
+     [
+      "2026-12-03",
+      3770.9
+     ],
+     [
+      "2026-12-04",
+      3783.3
+     ],
+     [
+      "2026-12-07",
+      3784.8
+     ],
+     [
+      "2026-12-08",
+      3797.1
+     ],
+     [
+      "2026-12-09",
+      3801.8
+     ],
+     [
+      "2026-12-10",
+      3745.8
+     ],
+     [
+      "2026-12-11",
+      3743.7
+     ],
+     [
+      "2026-12-14",
+      3689.6
+     ],
+     [
+      "2026-12-15",
+      3738.1
+     ],
+     [
+      "2026-12-16",
+      3638.8
+     ],
+     [
+      "2026-12-17",
+      3734.6
+     ],
+     [
+      "2026-12-18",
+      3677.9
+     ],
+     [
+      "2026-12-21",
+      3635.9
+     ],
+     [
+      "2026-12-22",
+      3607.3
+     ]
+    ]
+   }
+  ]
+ }
+}

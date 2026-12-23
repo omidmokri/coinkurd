@@ -1,0 +1,1707 @@
+{
+ "slug": "a0589-fx-one-touch-options-extracting-the-implied-probability-of-touch",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T18:07:29+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "EURUSD",
+  "USDJPY"
+ ],
+ "snapshot": [
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.069,
+   "chg_1d": -0.16,
+   "chg_1w": -0.4,
+   "chg_1m": -2.28,
+   "chg_1y": -9.14,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-22",
+   "close": 161.684,
+   "chg_1d": 0.04,
+   "chg_1w": -0.22,
+   "chg_1m": 1.64,
+   "chg_1y": 3.41,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     6,
+     9
+    ],
+    [
+     7
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13,
+     15
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     8
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     6,
+     3
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     1
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     2,
+     3,
+     12
+    ],
+    [],
+    [
+     14
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3
+   ],
+   [
+    8
+   ],
+   [
+    7
+   ],
+   [
+    6
+   ],
+   [
+    3
+   ]
+  ],
+  "mistakes": [
+   [
+    7
+   ],
+   [
+    12
+   ],
+   [
+    11
+   ],
+   [
+    6
+   ]
+  ],
+  "terms": [
+   [
+    6
+   ],
+   [
+    7
+   ],
+   [
+    3
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "16 ÷ 256",
+      "result": "0.0625",
+      "given": {
+       "assumed trading days per year (hypothetical)": 256,
+       "assumed horizon in trading days (hypothetical)": 16
+      }
+     },
+     {
+      "expr": "0.25 × 0.25",
+      "result": "0.0625",
+      "given": {
+       "square root of 16/256": 0.25
+      }
+     },
+     {
+      "expr": "6.05 × 0.25",
+      "result": "1.5125",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1 + 1.5125 ÷ 100",
+      "result": "1.015125",
+      "given": {}
+     },
+     {
+      "expr": "1.069 × 1.015125",
+      "result": "1.08517",
+      "given": {}
+     },
+     {
+      "expr": "1.08517 - 1.069",
+      "result": "0.01617",
+      "given": {}
+     },
+     {
+      "expr": "0.01617 × 10000",
+      "result": "161.7",
+      "given": {
+       "pips per unit": 10000
+      }
+     }
+    ],
+    [
+     {
+      "expr": "(1 - 0.682689492137086) ÷ 2",
+      "result": "0.158655",
+      "given": {}
+     },
+     {
+      "expr": "2 × 0.158655",
+      "result": "0.3173",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2 × 1.5125",
+      "result": "3.025",
+      "given": {}
+     },
+     {
+      "expr": "1.069 × (1 + 3.025 ÷ 100)",
+      "result": "1.10134",
+      "given": {}
+     },
+     {
+      "expr": "1 - 0.954499736103642",
+      "result": "0.0455",
+      "given": {}
+     },
+     {
+      "expr": "0.3173 ÷ 0.0455",
+      "result": "6.97",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 0.995 × 0.3173",
+      "result": "31571",
+      "given": {
+       "hypothetical payout (USD)": 100000,
+       "hypothetical discount factor": 0.995
+      }
+     },
+     {
+      "expr": "0.28 × 100",
+      "result": "28",
+      "given": {
+       "hypothetical dealer quote (share of payout)": 0.28
+      }
+     },
+     {
+      "expr": "0.28 ÷ 0.995",
+      "result": "0.2814",
+      "given": {}
+     },
+     {
+      "expr": "(0.3173 - 0.2814) × 100",
+      "result": "3.6",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "اختیارهای One-Touch ارزی: استخراج احتمال ضمنی لمس یک سطح قیمت",
+   "dek": "بیاموزید که قیمت یک اختیار One-Touch ارزی چگونه به احتمال ریسک‌خنثای لمس یک سطح تبدیل می‌شود، چرا این احتمال تقریباً دو برابر احتمال «پایان بالاتر از سطح» است و نوسان ضمنی و چولگی امروز EUR/USD این عدد را چگونه جابه‌جا می‌کنند.",
+   "sections": [
+    {
+     "h": "بستر موضوع: یورو در نهمین هفتهٔ افت و نوسان ضمنی آرام",
+     "t": [
+      "EUR/USD در 22 دسامبر روی 1.069 بسته شد؛ تغییر یک‌ماهه -2.28 درصد و تغییر یک‌ساله -9.14 درصد بود. به گزارش FXStreet، یورو پس از افزایش نرخ بانک مرکزی اروپا سود خود را فقط یک روز نگه داشت، نزدیک 1.0650 معامله شد و نُه هفتهٔ پیاپی افت کرده است.",
+      "بانک مرکزی اروپا در 17 دسامبر نرخ سپرده را از 2.50 به 2.75 درصد رساند. با وجود این رویداد، بازار اختیار آرام است: طبق جدول Saxo در 22 دسامبر، نوسان ضمنی در پول (ATM) یک‌ماههٔ EUR/USD برابر 6.05 و یک‌هفته‌ای 5.25 بود و ریسک ریورسال 25 دلتای یک‌ماهه -0.87 ثبت شد.",
+      "در چنین بازاری پرسش رایج معامله‌گر نقدی این است: «احتمال اینکه قیمت تا چند هفتهٔ آینده به فلان سطح برسد چقدر است؟» اختیار One-Touch دقیقاً همین پرسش را قیمت‌گذاری می‌کند و قیمتش را می‌توان به احتمال ضمنی برگرداند."
+     ]
+    },
+    {
+     "h": "مفهوم: قیمت One-Touch به‌عنوان احتمال تنزیل‌شده",
+     "t": [
+      "One-Touch نوعی اختیار مانع با پرداخت ثابت است: اگر نرخ ارز در طول عمر قرارداد حتی یک بار سطح مانع را لمس کند، مبلغ ثابتی پرداخت می‌شود؛ وگرنه هیچ. خانوادهٔ اختیارهای دودویی (Binary) در مدل بلک-شولز قیمتی برابر «احتمال ریسک‌خنثای پرداخت ضرب در مبلغ، تنزیل‌شده به ارزش حال» دارند.",
+      "تفاوت One-Touch با دودویی اروپایی در مسیر است: دودویی اروپایی فقط قیمت سررسید را می‌سنجد، اما One-Touch بیشینه یا کمینهٔ مسیر را. اصل بازتاب (Reflection Principle) برای فرایند وینر می‌گوید احتمال «پایان بالاتر از سطح» نصف احتمال «رسیدن به سطح» است؛ پس در مدل بدون رانش، احتمال لمس دو برابر احتمال پایان فراتر از مانع است.",
+      "در بازار ارز، رانش ریسک‌خنثی از تفاوت نرخ بهرهٔ داخلی و خارجی می‌آید؛ همان گسترشی که گارمن و کولهاگن در 1983 به بلک-شولز افزودند. وقتی رانش صفر نباشد، تقارن سادهٔ بازتاب کمی به سود جهت رانش به هم می‌خورد."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: پایش گسسته، اسمایل و پوشش ایستا",
+     "t": [
+      "برادی، گلسرمن و کو (1997) نشان دادند قراردادهایی که مانع را در لحظه‌های گسسته پایش می‌کنند با جابه‌جایی مانع به اندازهٔ ضریب exp(β σ √Δt) با β تقریباً 0.5826، با دقت چشمگیری از فرمول پیوسته قیمت می‌خورند؛ One-Touch با پایش روزانه، احتمال لمس کمتری از نسخهٔ پیوسته دارد.",
+      "بیتس (1996) در اختیارهای مارک آلمان نشان داد مدل نوسان تصادفی بدون جهش نمی‌تواند «اسمایل» نوسان و کشیدگی اضافی ضمنی را توضیح دهد. برای One-Touch این یعنی نوسان ثابت، احتمال لمس سطوح دور را کمتر از واقع برآورد می‌کند.",
+      "کار، الیس و گوپتا (1998) برای چند اختیار نامتعارف پوشش ایستا با اختیارهای معمولی ساختند و روش خود را برای اسمایل و «فراون» نوسان هم معتبر دانستند؛ پیوند قیمت One-Touch با سطح اسمایل از همین منطق پوشش می‌آید. کاستانیا و مرکوریو (2007) روش Vanna-Volga را که میز اختیار ارز برای تعدیل قیمت این ابزارها به کار می‌برد پشتوانهٔ نظری دادند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: از قیمت به احتمال در چهار گام",
+     "t": [
+      "گام اول: افق و نوسان را هم‌تراز کنید؛ برای افق چند هفته‌ای از نوسان ATM یک‌ماهه استفاده کنید و آن را با جذر زمان به افق برسانید.",
+      "گام دوم: فاصلهٔ مانع از قیمت لحظه‌ای را بر حسب σ√T بیان کنید؛ این همان «امتیاز z» است.",
+      "گام سوم: احتمال پایان فراتر از مانع را از جدول توزیع نرمال بخوانید و طبق اصل بازتاب دو برابر کنید؛ در ±1σ و ±2σ جدول مستقیماً سهم خارج از بازه را می‌دهد.",
+      "گام چهارم: قیمت بازار One-Touch (درصدی از مبلغ پرداخت) را بر عامل تنزیل تقسیم کنید تا احتمال ضمنی بازار به دست آید؛ فاصلهٔ آن تا برآورد مدل ساده، اثر چولگی، رانش و پایش گسسته را نشان می‌دهد."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: احتمال لمس سطوح بالای EUR/USD",
+     "t": [
+      "گام 1: سال را 256 روز معاملاتی و افق را 16 روز فرض می‌کنیم (فرضی) تا نسبت زمان 0.0625 و جذر آن 0.25 شود. با نوسان یک‌ماههٔ 6.05 درصد، انحراف معیار افق برابر 1.5125 درصد است.",
+      "گام 2: مانع یک‌سیگمایی: با تقریب لگاریتم برای حرکت‌های کوچک، مانع بالایی 1.069 ضرب در 1.015125 یعنی حدود 1.08517 است؛ فاصله 0.01617 یا تقریباً 161.7 پیپ.",
+      "گام 3: احتمال لمس: سهم توزیع نرمال درون ±1σ برابر 0.682689 است؛ احتمال پایان بالاتر از مانع 0.158655 و طبق اصل بازتاب احتمال لمس 0.3173 یا 31.73 درصد می‌شود؛ همان سهم «خارج از بازه» در جدول.",
+      "گام 4: مانع دوسیگمایی: فاصله 3.025 درصد و مانع حدود 1.10134 است؛ احتمال لمس 0.0455 یا 4.55 درصد. دو برابر شدن فاصله احتمال را حدود هفت برابر کمتر کرده است.",
+      "گام 5: از قیمت به احتمال: فرض کنید پرداخت 100000 دلار و عامل تنزیل 0.995 باشد (فرضی). ارزش مدل ساده برای مانع یک‌سیگمایی 31571 دلار است. اگر یک قیمت‌دهنده همین قرارداد را 28 درصد مبلغ پرداخت اعلام کند (فرضی)، احتمال ضمنی بازار 0.2814 است؛ یعنی حدود 3.6 واحد درصد کمتر از مدل بدون چولگی. ریسک ریورسال منفی -0.87 که اختیار فروش یورو را گران‌تر از اختیار خرید نشان می‌دهد، با ارزان‌تر بودن لمس سطوح بالایی هم‌جهت است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "احتمال استخراج‌شده ریسک‌خنثی است، نه احتمال واقعی؛ صرف ریسک و تقاضای پوشش در آن نشسته است و نباید آن را پیش‌بینی جهت بازار خواند.",
+      "فرض نوسان ثابت، دم‌های پهن را نادیده می‌گیرد؛ در جفت‌ارزی مانند USD/JPY با ریسک ریورسال یک‌ماههٔ -1.59 و سابقهٔ مداخله، احتمال لمس سطوح پایینی می‌تواند به‌مراتب بیشتر از برآورد ساده باشد.",
+      "«احتمال کم با احتمال صفر یکی نیست؛ در بازاری که هر روز میلیون‌ها معامله دارد، رویدادهای نادر هم دیر یا زود نوبتشان می‌رسد.» — امید دباغچی مکری",
+      "اختیارهای دودویی خرد در اتحادیهٔ اروپا ممنوع شده‌اند و ESMA گزارش کرده بود 74-89 درصد حساب‌های خرد در محصولات مشابه زیان می‌دهند؛ مثال این مقاله فقط ابزار تحلیل احتمال است، نه معرفی محصول.",
+      "سطوح مانع، قیمت‌دهنده، عامل تنزیل و افق در مثال فرضی‌اند و فقط سازوکار محاسبه را نشان می‌دهند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "آیا نوسان ضمنی با افق قرارداد هم‌تراز شده و با جذر زمان تبدیل شده است؟",
+    "آیا فاصلهٔ مانع بر حسب σ√T بیان شده، نه فقط بر حسب پیپ؟",
+    "آیا احتمال پایان فراتر از مانع طبق اصل بازتاب دو برابر شده است؟",
+    "آیا قیمت بازار بر عامل تنزیل تقسیم شده است؟",
+    "آیا جهت ریسک ریورسال با جهت مانع مقایسه شده است؟"
+   ],
+   "mistakes": [
+    "خلط احتمال لمس با احتمال پایان در سطح؛ اولی تقریباً دو برابر دومی است.",
+    "استفاده از نوسان ATM برای مانع‌های دور بدون توجه به اسمایل.",
+    "نادیده گرفتن پایش گسسته در قراردادهایی که مانع را فقط در لحظه‌های معین بررسی می‌کنند.",
+    "تفسیر احتمال ریسک‌خنثی به‌عنوان پیش‌بینی قطعی بازار."
+   ],
+   "terms": [
+    [
+     "One-Touch Option",
+     "اختیاری با پرداخت ثابت که اگر قیمت در طول عمر قرارداد سطح مانع را لمس کند، پرداخت می‌شود."
+    ],
+    [
+     "Reflection Principle",
+     "قضیه‌ای دربارهٔ بیشینهٔ مسیر فرایند وینر که احتمال لمس را دو برابر احتمال پایان فراتر از سطح می‌داند."
+    ],
+    [
+     "Risk Reversal",
+     "تفاوت نوسان ضمنی اختیار خرید و فروش 25 دلتا؛ نشانگر چولگی مورد انتظار بازار."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.069 on 2026-12-22; change over 1 day: -0.16%; change over 1 week: -0.4%; change over 1 month: -2.28%; change over 1 year: -9.14%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "USD/JPY — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "USD/JPY (JPY), source ECB reference rate · Frankfurter (close only): daily close 161.684 on 2026-12-22; change over 1 day: 0.04%; change over 1 week: -0.22%; change over 1 month: 1.64%; change over 1 year: 3.41%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "web",
+   "title": "FX options: ATM volatilities and 25-delta risk reversals (22 Dec 2026, 0700 GMT)",
+   "url": "https://fxowebtools.saxobank.com/otc.html",
+   "publisher": "Saxo Bank FX Options web tools",
+   "date": "2026-12-22",
+   "excerpt": "22 Dec 2026, 0700 GMT … ATM Volatilities: Pair | Spot | 1w | 1m | 3m | 6m | 9m | 1y … EURUSD | 1.0679 (-0.05%) | 5.25 (-0.73) | 6.05 (-0.24) | 6.35 (-0.22) | 6.6 (-0.07) | 6.56 (-0.05) | 6.58 (-0.02) … USDJPY | 161.58 (-0.18%) | 4 (-0.75) | 5.89 (-0.36) | 7.06 (-0.25) | 7.48 (-0.14) | 7.72 (-0.13) | 7.93 (-0.07) … 25-Delta Risk Reversal: Pair | Spot | 1w | 1m | 3m | 6m | 9m | 1y … EURUSD | 1.0679 (-0.05%) | -0.68 (+0.06) | -0.87 (-0.02) | -0.91 (+0.01) | -0.95 (+0) | -0.89 (-0.01) | -0.87 (-0.02) … USDJPY | 161.58 (-0.18%) | -1.32 (+0.23) | -1.59 (+0.03) | -1.53 (+0.02) | -1.11 (+0.02) | -0.77 (+0.01) | -0.54 (-0.01)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Euro keeps its gain from the ECB rate rise for a single day",
+   "url": "https://www.fxstreet.com/news/euro-keeps-its-gain-from-the-ecb-rate-rise-for-a-single-day-202612182219",
+   "publisher": "FXStreet",
+   "date": "2026-12-18",
+   "excerpt": "The euro last traded near 1.0650, in line with Wednesday's low and its weakest level since March 2025. ... EUR/USD has fallen for nine straight weeks, its longest run since 2023. ... raised its deposit rate to 2.75%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "ECB raises rates (December 2026)",
+   "url": "https://stockanalysis.com/news/ecb-raises-rates-december-2026/",
+   "publisher": "StockAnalysis",
+   "date": "2026-12-17",
+   "excerpt": "The European Central Bank lifted its key interest rate by 0.25% on Thursday, from 2.50% to 2.75%, ... The new 2.75% level is the deposit rate's highest since March 2025. ... Banks will pay 2.90% for weekly loans from the ECB and 3.15% for overnight loans, starting December 23.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "ref",
+   "title": "Binary option — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Binary_option",
+   "publisher": "Wikipedia",
+   "excerpt": "In the standard Black–Scholes model, one can interpret the premium of the binary option in the risk-neutral world ... as the expected value = probability of being in-the-money * unit, discounted to the present value.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Reflection principle (Wiener process) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Reflection_principle_(Wiener_process)",
+   "publisher": "Wikipedia",
+   "excerpt": "the reflection principle for a Wiener process states that if the path of a Wiener process f(t) reaches a value ... More formally, the reflection principle refers to a theorem concerning the distribution of the supremum ... Hence, the probability of finishing above is half that of reaching",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "68–95–99.7 rule — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/68%E2%80%9395%E2%80%9399.7_rule",
+   "publisher": "Wikipedia",
+   "excerpt": "approximately 68%, 95%, and 99.7% of the values lie within one, two, and three standard deviations ... | μ ± σ | 0.682689492137086 | 0.3173 = 31.73 % | 1 in 3 | Twice or thrice a week | ... | μ ± 2 σ | 0.954499736103642 | 0.04550 = 4.550 % | 1 in 22 | Every three weeks |",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Foreign exchange option — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Foreign_exchange_option",
+   "publisher": "Wikipedia",
+   "excerpt": "In 1983 Garman and Kohlhagen extended the Black–Scholes model to cope with the presence of two interest rates ... [r_d] is domestic risk free ... [r_f] is foreign risk free simple interest rate ... Then the domestic currency value of a call option into the foreign currency is",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Foreign currency option values",
+   "url": "https://econpapers.repec.org/RePEc:eee:jimfin:v:2:y:1983:i:3:p:231-237",
+   "publisher": "Elsevier",
+   "date": "1983",
+   "excerpt": "Foreign currency option values ... Mark B. Garman and Steven W. Kohlhagen ... Journal of International Money and Finance, 1983, vol. 2, issue 3, 231-237",
+   "authors": "Mark B. Garman, Steven W. Kohlhagen",
+   "venue": "Journal of International Money and Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "A Continuity Correction for Discrete Barrier Options",
+   "url": "https://ideas.repec.org/a/bla/mathfi/v7y1997i4p325-349.html",
+   "publisher": "Wiley Blackwell",
+   "date": "1997-10-01",
+   "excerpt": "Many (if not most) real contracts with barrier provisions specify discrete monitoring instants ... We show, however, that discrete barrier options can be priced with remarkable accuracy ... by applying a simple continuity correction to the barrier. The correction shifts the barrier away from the underlying by a factor of exp(bet sig sqrt dt) ... where bet approx 0.5826, sig is the underlying volatility, and dt is the time between monitoring instants.",
+   "authors": "Mark Broadie, Paul Glasserman, Steven Kou",
+   "venue": "Mathematical Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Jumps and Stochastic Volatility: Exchange Rate Processes Implicit in Deutsche Mark Options",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v9y1996i1p69-107.html",
+   "publisher": "The Review of Financial Studies",
+   "date": "1996",
+   "excerpt": "The parameters implicit in deutsche mark (DM) options of the model and various submodels are estimated over the period 1984 to 1991 via nonlinear generalized least squares … The stochastic volatility submodel cannot explain the \"volatility smile\" evidence of implicit excess kurtosis, … except under parameters implausible given the time series properties of implicit volatilities.",
+   "authors": "David S. Bates",
+   "venue": "Review of Financial Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Static hedging of exotic options",
+   "url": "https://academicnewsletter.sufe.edu.cn/info/361861",
+   "publisher": "Journal of Finance (Wiley)",
+   "date": "1998-06-01",
+   "excerpt": "This paper develops static hedges for several exotic options using standard options. The method relies on a relationship between European puts and calls with different strike prices. The analysis allows for constant volatility or for volatility smiles or frowns.",
+   "authors": "Peter Carr, Katrina Ellis, Vishal Gupta",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "ref",
+   "title": "ESMA agrees to prohibit binary options and restrict CFDs to protect retail investors",
+   "url": "https://www.esma.europa.eu/node/84933",
+   "publisher": "European Securities and Markets Authority (ESMA)",
+   "date": "2018-03-27",
+   "excerpt": "30:1 for major currency pairs; ... 20:1 for non-major currency pairs, gold and major indices; ... 10:1 for commodities other than gold and non-major equity indices; ... 5:1 for individual equities and other reference values; ... 2:1 for cryptocurrencies; ... 50% of minimum required margin ... an overall guaranteed limit on retail client losses ... 74-89% of retail accounts typically lose money on their investments",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "The vanna-volga method for implied volatilities",
+   "url": "https://www.risk.net/risk-magazine/technical-paper/1506580/the-vanna-volga-method-implied-volatilities",
+   "publisher": "Risk magazine",
+   "date": "2007-03-01",
+   "excerpt": "The vanna-volga method is a popular approach for constructing implied-volatility curves in the options market. In this article, Antonio Castagna and Fabio Mercurio give it both theoretical and practical support",
+   "authors": "Antonio Castagna, Fabio Mercurio",
+   "venue": "Risk magazine",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 15
+  }
+ ],
+ "words": 1096,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 589,
+ "queue_by": "editor",
+ "publish_at": "2027-05-30T20:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "EURUSD",
+    "name": "EUR/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      1.1394
+     ],
+     [
+      "2026-07-01",
+      1.1383
+     ],
+     [
+      "2026-07-02",
+      1.1399
+     ],
+     [
+      "2026-07-03",
+      1.1448
+     ],
+     [
+      "2026-07-06",
+      1.1415
+     ],
+     [
+      "2026-07-07",
+      1.1433
+     ],
+     [
+      "2026-07-08",
+      1.1404
+     ],
+     [
+      "2026-07-09",
+      1.1435
+     ],
+     [
+      "2026-07-10",
+      1.143
+     ],
+     [
+      "2026-07-13",
+      1.1424
+     ],
+     [
+      "2026-07-14",
+      1.1405
+     ],
+     [
+      "2026-07-15",
+      1.1406
+     ],
+     [
+      "2026-07-16",
+      1.1467
+     ],
+     [
+      "2026-07-17",
+      1.1435
+     ],
+     [
+      "2026-07-20",
+      1.1426
+     ],
+     [
+      "2026-07-21",
+      1.1418
+     ],
+     [
+      "2026-07-22",
+      1.1408
+     ],
+     [
+      "2026-07-23",
+      1.1392
+     ],
+     [
+      "2026-07-24",
+      1.1377
+     ],
+     [
+      "2026-07-27",
+      1.1389
+     ],
+     [
+      "2026-07-28",
+      1.1367
+     ],
+     [
+      "2026-07-29",
+      1.138
+     ],
+     [
+      "2026-07-30",
+      1.1476
+     ],
+     [
+      "2026-07-31",
+      1.1485
+     ],
+     [
+      "2026-08-03",
+      1.1535
+     ],
+     [
+      "2026-08-04",
+      1.1515
+     ],
+     [
+      "2026-08-05",
+      1.1554
+     ],
+     [
+      "2026-08-06",
+      1.1542
+     ],
+     [
+      "2026-08-07",
+      1.1535
+     ],
+     [
+      "2026-08-10",
+      1.1555
+     ],
+     [
+      "2026-08-11",
+      1.154
+     ],
+     [
+      "2026-08-12",
+      1.1545
+     ],
+     [
+      "2026-08-13",
+      1.1534
+     ],
+     [
+      "2026-08-14",
+      1.1567
+     ],
+     [
+      "2026-08-17",
+      1.1593
+     ],
+     [
+      "2026-08-18",
+      1.1576
+     ],
+     [
+      "2026-08-19",
+      1.1605
+     ],
+     [
+      "2026-08-20",
+      1.1681
+     ],
+     [
+      "2026-08-21",
+      1.1699
+     ],
+     [
+      "2026-08-24",
+      1.1664
+     ],
+     [
+      "2026-08-25",
+      1.1662
+     ],
+     [
+      "2026-08-26",
+      1.1669
+     ],
+     [
+      "2026-08-27",
+      1.1645
+     ],
+     [
+      "2026-08-28",
+      1.1643
+     ],
+     [
+      "2026-08-31",
+      1.1596
+     ],
+     [
+      "2026-09-01",
+      1.159
+     ],
+     [
+      "2026-09-02",
+      1.1578
+     ],
+     [
+      "2026-09-03",
+      1.1615
+     ],
+     [
+      "2026-09-04",
+      1.1622
+     ],
+     [
+      "2026-09-07",
+      1.1622
+     ],
+     [
+      "2026-09-08",
+      1.1614
+     ],
+     [
+      "2026-09-09",
+      1.1652
+     ],
+     [
+      "2026-09-10",
+      1.1616
+     ],
+     [
+      "2026-09-11",
+      1.1592
+     ],
+     [
+      "2026-09-14",
+      1.1551
+     ],
+     [
+      "2026-09-15",
+      1.1539
+     ],
+     [
+      "2026-09-16",
+      1.1537
+     ],
+     [
+      "2026-09-17",
+      1.1481
+     ],
+     [
+      "2026-09-18",
+      1.146
+     ],
+     [
+      "2026-09-21",
+      1.149
+     ],
+     [
+      "2026-09-22",
+      1.1463
+     ],
+     [
+      "2026-09-23",
+      1.1411
+     ],
+     [
+      "2026-09-24",
+      1.1367
+     ],
+     [
+      "2026-09-25",
+      1.1403
+     ],
+     [
+      "2026-09-28",
+      1.1378
+     ],
+     [
+      "2026-09-29",
+      1.1355
+     ],
+     [
+      "2026-09-30",
+      1.1355
+     ],
+     [
+      "2026-10-01",
+      1.1298
+     ],
+     [
+      "2026-10-02",
+      1.1225
+     ],
+     [
+      "2026-10-05",
+      1.1204
+     ],
+     [
+      "2026-10-06",
+      1.1269
+     ],
+     [
+      "2026-10-07",
+      1.1177
+     ],
+     [
+      "2026-10-08",
+      1.1186
+     ],
+     [
+      "2026-10-09",
+      1.1206
+     ],
+     [
+      "2026-10-12",
+      1.1181
+     ],
+     [
+      "2026-10-13",
+      1.1188
+     ],
+     [
+      "2026-10-14",
+      1.1195
+     ],
+     [
+      "2026-10-15",
+      1.1208
+     ],
+     [
+      "2026-10-16",
+      1.1253
+     ],
+     [
+      "2026-10-19",
+      1.1225
+     ],
+     [
+      "2026-10-20",
+      1.1215
+     ],
+     [
+      "2026-10-21",
+      1.1234
+     ],
+     [
+      "2026-10-22",
+      1.1205
+     ],
+     [
+      "2026-10-23",
+      1.1193
+     ],
+     [
+      "2026-10-26",
+      1.1188
+     ],
+     [
+      "2026-10-27",
+      1.115
+     ],
+     [
+      "2026-10-28",
+      1.1133
+     ],
+     [
+      "2026-10-29",
+      1.113
+     ],
+     [
+      "2026-10-30",
+      1.1172
+     ],
+     [
+      "2026-11-02",
+      1.1216
+     ],
+     [
+      "2026-11-03",
+      1.1179
+     ],
+     [
+      "2026-11-04",
+      1.1267
+     ],
+     [
+      "2026-11-05",
+      1.1224
+     ],
+     [
+      "2026-11-06",
+      1.1165
+     ],
+     [
+      "2026-11-09",
+      1.1193
+     ],
+     [
+      "2026-11-10",
+      1.1214
+     ],
+     [
+      "2026-11-11",
+      1.1127
+     ],
+     [
+      "2026-11-12",
+      1.1081
+     ],
+     [
+      "2026-11-13",
+      1.1052
+     ],
+     [
+      "2026-11-16",
+      1.1014
+     ],
+     [
+      "2026-11-17",
+      1.0989
+     ],
+     [
+      "2026-11-18",
+      1.0968
+     ],
+     [
+      "2026-11-19",
+      1.0992
+     ],
+     [
+      "2026-11-20",
+      1.099
+     ],
+     [
+      "2026-11-23",
+      1.0939
+     ],
+     [
+      "2026-11-24",
+      1.0963
+     ],
+     [
+      "2026-11-25",
+      1.0935
+     ],
+     [
+      "2026-11-26",
+      1.0975
+     ],
+     [
+      "2026-11-27",
+      1.0957
+     ],
+     [
+      "2026-11-30",
+      1.0894
+     ],
+     [
+      "2026-12-01",
+      1.0907
+     ],
+     [
+      "2026-12-02",
+      1.0856
+     ],
+     [
+      "2026-12-03",
+      1.0827
+     ],
+     [
+      "2026-12-04",
+      1.0801
+     ],
+     [
+      "2026-12-07",
+      1.0865
+     ],
+     [
+      "2026-12-08",
+      1.0846
+     ],
+     [
+      "2026-12-09",
+      1.088
+     ],
+     [
+      "2026-12-10",
+      1.0855
+     ],
+     [
+      "2026-12-11",
+      1.082
+     ],
+     [
+      "2026-12-14",
+      1.0754
+     ],
+     [
+      "2026-12-15",
+      1.0733
+     ],
+     [
+      "2026-12-16",
+      1.0704
+     ],
+     [
+      "2026-12-17",
+      1.0711
+     ],
+     [
+      "2026-12-18",
+      1.0704
+     ],
+     [
+      "2026-12-21",
+      1.0707
+     ],
+     [
+      "2026-12-22",
+      1.069
+     ]
+    ]
+   },
+   {
+    "id": "USDJPY",
+    "name": "USD/JPY",
+    "unit": "JPY",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      162.436
+     ],
+     [
+      "2026-07-01",
+      162.708
+     ],
+     [
+      "2026-07-02",
+      161.584
+     ],
+     [
+      "2026-07-03",
+      161.146
+     ],
+     [
+      "2026-07-06",
+      162.339
+     ],
+     [
+      "2026-07-07",
+      161.891
+     ],
+     [
+      "2026-07-08",
+      162.487
+     ],
+     [
+      "2026-07-09",
+      162.414
+     ],
+     [
+      "2026-07-10",
+      161.872
+     ],
+     [
+      "2026-07-13",
+      162.141
+     ],
+     [
+      "2026-07-14",
+      162.218
+     ],
+     [
+      "2026-07-15",
+      162.388
+     ],
+     [
+      "2026-07-16",
+      162.196
+     ],
+     [
+      "2026-07-17",
+      162.352
+     ],
+     [
+      "2026-07-20",
+      162.384
+     ],
+     [
+      "2026-07-21",
+      162.743
+     ],
+     [
+      "2026-07-22",
+      163.07
+     ],
+     [
+      "2026-07-23",
+      163.474
+     ],
+     [
+      "2026-07-24",
+      163.822
+     ],
+     [
+      "2026-07-27",
+      163.64
+     ],
+     [
+      "2026-07-28",
+      163.913
+     ],
+     [
+      "2026-07-29",
+      163.682
+     ],
+     [
+      "2026-07-30",
+      162.94
+     ],
+     [
+      "2026-07-31",
+      160.235
+     ],
+     [
+      "2026-08-03",
+      156.68
+     ],
+     [
+      "2026-08-04",
+      157.412
+     ],
+     [
+      "2026-08-05",
+      157.59
+     ],
+     [
+      "2026-08-06",
+      157.832
+     ],
+     [
+      "2026-08-07",
+      158.336
+     ],
+     [
+      "2026-08-10",
+      158.641
+     ],
+     [
+      "2026-08-11",
+      159.203
+     ],
+     [
+      "2026-08-12",
+      159.091
+     ],
+     [
+      "2026-08-13",
+      159.329
+     ],
+     [
+      "2026-08-14",
+      159.013
+     ],
+     [
+      "2026-08-17",
+      159.225
+     ],
+     [
+      "2026-08-18",
+      159.701
+     ],
+     [
+      "2026-08-19",
+      159.087
+     ],
+     [
+      "2026-08-20",
+      158.762
+     ],
+     [
+      "2026-08-21",
+      158.697
+     ],
+     [
+      "2026-08-24",
+      159.122
+     ],
+     [
+      "2026-08-25",
+      159.235
+     ],
+     [
+      "2026-08-26",
+      159.071
+     ],
+     [
+      "2026-08-27",
+      159.39
+     ],
+     [
+      "2026-08-28",
+      159.684
+     ],
+     [
+      "2026-08-31",
+      159.727
+     ],
+     [
+      "2026-09-01",
+      160.164
+     ],
+     [
+      "2026-09-02",
+      159.596
+     ],
+     [
+      "2026-09-03",
+      156.014
+     ],
+     [
+      "2026-09-04",
+      156.247
+     ],
+     [
+      "2026-09-07",
+      154.75
+     ],
+     [
+      "2026-09-08",
+      154.297
+     ],
+     [
+      "2026-09-09",
+      153.27
+     ],
+     [
+      "2026-09-10",
+      154.175
+     ],
+     [
+      "2026-09-11",
+      154.037
+     ],
+     [
+      "2026-09-14",
+      154.549
+     ],
+     [
+      "2026-09-15",
+      155.005
+     ],
+     [
+      "2026-09-16",
+      155.049
+     ],
+     [
+      "2026-09-17",
+      155.692
+     ],
+     [
+      "2026-09-18",
+      157.888
+     ],
+     [
+      "2026-09-21",
+      157.267
+     ],
+     [
+      "2026-09-22",
+      157.175
+     ],
+     [
+      "2026-09-23",
+      157.918
+     ],
+     [
+      "2026-09-24",
+      158.855
+     ],
+     [
+      "2026-09-25",
+      157.59
+     ],
+     [
+      "2026-09-28",
+      156.882
+     ],
+     [
+      "2026-09-29",
+      157.12
+     ],
+     [
+      "2026-09-30",
+      156.997
+     ],
+     [
+      "2026-10-01",
+      157.984
+     ],
+     [
+      "2026-10-02",
+      157.675
+     ],
+     [
+      "2026-10-05",
+      158.229
+     ],
+     [
+      "2026-10-06",
+      158.089
+     ],
+     [
+      "2026-10-07",
+      158.227
+     ],
+     [
+      "2026-10-08",
+      158.278
+     ],
+     [
+      "2026-10-09",
+      158.255
+     ],
+     [
+      "2026-10-12",
+      158.599
+     ],
+     [
+      "2026-10-13",
+      158.125
+     ],
+     [
+      "2026-10-14",
+      158.455
+     ],
+     [
+      "2026-10-15",
+      157.976
+     ],
+     [
+      "2026-10-16",
+      158.02
+     ],
+     [
+      "2026-10-19",
+      158.245
+     ],
+     [
+      "2026-10-20",
+      158.128
+     ],
+     [
+      "2026-10-21",
+      157.878
+     ],
+     [
+      "2026-10-22",
+      157.046
+     ],
+     [
+      "2026-10-23",
+      156.803
+     ],
+     [
+      "2026-10-26",
+      157.445
+     ],
+     [
+      "2026-10-27",
+      157.821
+     ],
+     [
+      "2026-10-28",
+      157.963
+     ],
+     [
+      "2026-10-29",
+      158.059
+     ],
+     [
+      "2026-10-30",
+      157.25
+     ],
+     [
+      "2026-11-02",
+      157.899
+     ],
+     [
+      "2026-11-03",
+      158.288
+     ],
+     [
+      "2026-11-04",
+      158.25
+     ],
+     [
+      "2026-11-05",
+      158.455
+     ],
+     [
+      "2026-11-06",
+      158.325
+     ],
+     [
+      "2026-11-09",
+      157.947
+     ],
+     [
+      "2026-11-10",
+      158.177
+     ],
+     [
+      "2026-11-11",
+      159.234
+     ],
+     [
+      "2026-11-12",
+      159.697
+     ],
+     [
+      "2026-11-13",
+      159.998
+     ],
+     [
+      "2026-11-16",
+      159.597
+     ],
+     [
+      "2026-11-17",
+      159.296
+     ],
+     [
+      "2026-11-18",
+      159.418
+     ],
+     [
+      "2026-11-19",
+      159.971
+     ],
+     [
+      "2026-11-20",
+      158.644
+     ],
+     [
+      "2026-11-23",
+      159.073
+     ],
+     [
+      "2026-11-24",
+      159.071
+     ],
+     [
+      "2026-11-25",
+      159.323
+     ],
+     [
+      "2026-11-26",
+      159.262
+     ],
+     [
+      "2026-11-27",
+      159.542
+     ],
+     [
+      "2026-11-30",
+      159.638
+     ],
+     [
+      "2026-12-01",
+      159.87
+     ],
+     [
+      "2026-12-02",
+      161.358
+     ],
+     [
+      "2026-12-03",
+      160.349
+     ],
+     [
+      "2026-12-04",
+      161.05
+     ],
+     [
+      "2026-12-07",
+      160.433
+     ],
+     [
+      "2026-12-08",
+      160.658
+     ],
+     [
+      "2026-12-09",
+      161.195
+     ],
+     [
+      "2026-12-10",
+      161.198
+     ],
+     [
+      "2026-12-11",
+      161.201
+     ],
+     [
+      "2026-12-14",
+      161.865
+     ],
+     [
+      "2026-12-15",
+      162.042
+     ],
+     [
+      "2026-12-16",
+      162.014
+     ],
+     [
+      "2026-12-17",
+      161.189
+     ],
+     [
+      "2026-12-18",
+      161.5
+     ],
+     [
+      "2026-12-21",
+      161.623
+     ],
+     [
+      "2026-12-22",
+      161.684
+     ]
+    ]
+   }
+  ]
+ }
+}

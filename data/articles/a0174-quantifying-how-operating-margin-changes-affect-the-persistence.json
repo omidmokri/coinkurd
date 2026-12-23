@@ -1,0 +1,1644 @@
+{
+ "slug": "a0174-quantifying-how-operating-margin-changes-affect-the-persistence",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T18:05:05+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "NDX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 27897.92,
+   "chg_1d": 0.26,
+   "chg_1w": 7.5,
+   "chg_1m": 5.21,
+   "chg_1y": 11.51,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     11
+    ]
+   ],
+   [
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     10,
+     7
+    ],
+    [
+     9
+    ],
+    [
+     11
+    ],
+    [
+     6
+    ],
+    []
+   ],
+   [
+    [
+     3
+    ],
+    [],
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     4
+    ],
+    [
+     3
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "(22089 - 16058) ÷ 16058 × 100",
+      "result": "37.56",
+      "given": {}
+     },
+     {
+      "expr": "(14659 - 11327) ÷ 11327 × 100",
+      "result": "29.42",
+      "given": {}
+     },
+     {
+      "expr": "(7430 - 4731) ÷ 4731 × 100",
+      "result": "57.05",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "57.05 ÷ 37.56",
+      "result": "1.52",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4731 ÷ 16058 × 100",
+      "result": "29.46",
+      "given": {}
+     },
+     {
+      "expr": "7430 ÷ 22089 × 100",
+      "result": "33.64",
+      "given": {}
+     },
+     {
+      "expr": "33.64 - 29.46",
+      "result": "4.18",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "7430 - 4731",
+      "result": "2699",
+      "given": {}
+     },
+     {
+      "expr": "22089 - 16058",
+      "result": "6031",
+      "given": {}
+     },
+     {
+      "expr": "6031 × 29.46 ÷ 100",
+      "result": "1776.73",
+      "given": {}
+     },
+     {
+      "expr": "22089 × 4.18 ÷ 100",
+      "result": "923.32",
+      "given": {}
+     },
+     {
+      "expr": "1776.73 ÷ (1776.73 + 923.32) × 100",
+      "result": "65.8",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "7430 + 24418",
+      "result": "31848",
+      "given": {}
+     },
+     {
+      "expr": "30825 - 12033",
+      "result": "18792",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "18792 ÷ 24",
+      "result": "783",
+      "given": {
+       "عمر مفید فرضی (فصل)": 24
+      }
+     },
+     {
+      "expr": "783 ÷ 22089 × 100",
+      "result": "3.54",
+      "given": {}
+     },
+     {
+      "expr": "3.54 ÷ 4.18 × 100",
+      "result": "84.7",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "33.64 - 30",
+      "result": "3.64",
+      "given": {
+       "میانگین بلندمدت فرضی حاشیه (درصد)": 30
+      }
+     },
+     {
+      "expr": "3.64 × (100 - 38) ÷ 100",
+      "result": "2.26",
+      "given": {}
+     },
+     {
+      "expr": "30 + 2.26",
+      "result": "32.26",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "کمی‌سازی اثر تغییرات حاشیه عملیاتی بر پایداری روند قیمتی",
+   "dek": "آموزش کمی‌سازی «کیفیت» گسترش حاشیهٔ عملیاتی با سه آزمون اهرم عملیاتی، پشتوانهٔ نقدی و استهلاک آیندهٔ سرمایه‌گذاری، و پیوند آن با ماندگاری روند قیمت؛ با تفکیک گام‌به‌گام گزارش فصل دوم مالی 2027 اوراکل.",
+   "sections": [
+    {
+     "h": "بستر موضوع: رشد 57 درصدی سود عملیاتی و جریان نقد آزاد منفی",
+     "t": [
+      "شاخص S&P 500 در 21 دسامبر روی 7349.16 بسته شد و در یک هفته 5.22 درصد بالا رفت؛ نزدک 100 در همین هفته 7.5 درصد رشد کرد. بازگشت سهام فناوری بار دیگر پرسش قدیمی را جلو آورده است: کدام گسترش حاشیه، روند قیمت را ماندگار می‌کند و کدام فقط یک جهش فصلی است؟",
+      "اوراکل در 14 دسامبر گزارش داد درآمد فصلی 38 درصد به 22.1 میلیارد دلار و سود عملیاتی GAAP 57 درصد به 7.4 میلیارد دلار رسیده است؛ در همان فصل جریان نقد آزاد منفی 24.4 میلیارد دلار بود. سهم در معاملات پس از بازار 3.2 درصد بالا رفت و تعهدات اجرانشده به 638 میلیارد دلار رسید.",
+      "این گزارش نمونهٔ کاملی برای این مقاله است، چون حاشیهٔ عملیاتی بالا رفته اما منبع آن، پشتوانهٔ نقدی آن و هزینهٔ آینده‌ای که سرمایه‌گذاری سنگین امروز می‌سازد، سه پرسش جدا هستند."
+     ]
+    },
+    {
+     "h": "مفهوم: حاشیهٔ عملیاتی، اهرم عملیاتی و کیفیت گسترش حاشیه",
+     "t": [
+      "حاشیهٔ عملیاتی سود عملیاتی تقسیم بر درآمد است. درجهٔ اهرم عملیاتی (DOL) درصد تغییر سود عملیاتی تقسیم بر درصد تغییر درآمد است؛ عدد بزرگ‌تر از 1 یعنی هزینه‌ها کندتر از درآمد رشد کرده‌اند و بخشی از هزینه ثابت است.",
+      "تغییر سود عملیاتی را می‌توان به دو جزء تجزیه کرد: «اثر حجم» یعنی رشد درآمد ضرب در حاشیهٔ قبلی، و «اثر حاشیه» یعنی درآمد جدید ضرب در تغییر حاشیه. اثر حجم وابسته به تقاضاست و اثر حاشیه وابسته به ساختار هزینه؛ پایداری این دو یکسان نیست.",
+      "کیفیت گسترش حاشیه با دو پرسش دیگر هم سنجیده می‌شود: آیا سود عملیاتی با جریان نقد پشتیبانی می‌شود، و آیا هزینه‌های سرمایه‌ای امروز، فردا به‌شکل استهلاک به صورت سود و زیان برمی‌گردند؟"
+     ]
+    },
+    {
+     "h": "تحقیقات تجربی: بازگشت به میانگین، تفکیک دوپونت و تثبیت روی سود",
+     "t": [
+      "فاما و فرنچ (2000) نشان دادند سودآوری در محیط رقابتی به میانگین بازمی‌گردد و نرخ برآوردی بازگشت حدود 38 درصد در سال است؛ این بازگشت وقتی سودآوری از میانگین دورتر است سریع‌تر می‌شود. فیرفیلد و یان (2001) دریافتند تغییر حاشیه و تغییر گردش دارایی، جداگانه، برای پیش‌بینی تغییر بازده دارایی سال بعد مفیدند.",
+      "سلیمان (2008) در The Accounting Review نشان داد دو جزء دوپونت، حاشیه و گردش دارایی، ویژگی‌های متفاوتی دارند و با بازده‌های غیرعادی آینده پیوند دارند. نوی-مارکس (2011) با معیار تازه‌ای از اهرم عملیاتی نشان داد این اهرم بازده‌های مقطعی را پیش‌بینی می‌کند.",
+      "اسلون (1996) نشان داد ماندگاری سود به سهم اقلام تعهدی و نقدی آن بستگی دارد، اما قیمت‌ها چنان رفتار می‌کنند که گویی سرمایه‌گذاران روی خود سود «تثبیت» شده‌اند؛ سبد پوششی کم‌تعهدی در برابر پرتعهدی 10.4 درصد بازده با t برابر 4.71 داشت. جگدیش و لیونات نیز دریافتند رانش پس از اعلام سود وقتی قوی‌تر است که شگفتی درآمد هم‌جهت شگفتی سود باشد.",
+      "تیتمن، وی و شی (2004) نشان دادند شرکت‌هایی که سرمایه‌گذاری سرمایه‌ای خود را به‌شدت بالا می‌برند، بعداً بازده تعدیل‌شده با معیار منفی دارند؛ پیوندی مستقیم میان جهش هزینهٔ سرمایه‌ای و ضعف روند آینده."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سه آزمون کیفیت حاشیه",
+     "t": [
+      "آزمون منبع: DOL و سهم اثر حجم و اثر حاشیه را حساب کنید. گسترشی که عمدتاً از رشد درآمد همراه با شگفتی درآمد می‌آید، طبق شواهد رانش، پایه‌ای محکم‌تر از گسترشی دارد که فقط از کاهش هزینه است.",
+      "آزمون نقد: سود عملیاتی را با جریان نقد آزاد مقایسه کنید. شکاف بزرگ و رو به رشد یعنی بخش بزرگی از روند قیمت روی عددی بنا شده که بازار ممکن است بعداً بازقیمت‌گذاری کند.",
+      "آزمون استهلاک آینده: افزایش هزینهٔ سرمایه‌ای را بر عمر مفید تقسیم کنید و اثر آن را بر حاشیهٔ فصل‌های آینده بسنجید.",
+      "آزمون بازگشت: فاصلهٔ حاشیهٔ فعلی از میانگین بلندمدت شرکت را با نرخ بازگشت پژوهشی تعدیل کنید تا حاشیهٔ مورد انتظار سال بعد به دست آید.",
+      "«هر سود بزرگ یک پرسش پنهان همراه دارد: می‌توانم دوباره آن را بسازم؟ اگر پاسخ منفی است، آن سود هنوز مهارت نیست، فقط یک رویداد است.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: کالبدشکافی حاشیهٔ اوراکل",
+     "t": [
+      "گام 1، رشدها: رشد درآمد 37.56 درصد، رشد هزینه‌های عملیاتی 29.42 درصد و رشد سود عملیاتی 57.05 درصد است.",
+      "گام 2، اهرم عملیاتی: DOL برابر 1.52 است؛ هر 1 درصد رشد درآمد حدود 1.52 درصد رشد سود عملیاتی ساخته است.",
+      "گام 3، حاشیه: حاشیهٔ عملیاتی از 29.46 به 33.64 درصد رسید، یعنی 4.18 واحد درصد گسترش.",
+      "گام 4، تجزیه: افزایش سود عملیاتی 2699 میلیون دلار است. اثر حجم (افزایش درآمد 6031 ضرب در حاشیهٔ قبلی) 1776.73 و اثر حاشیه 923.32 میلیون دلار است؛ یعنی حدود 65.8 درصد از رشد سود از حجم آمده است.",
+      "گام 5، پشتوانهٔ نقدی: سود عملیاتی 7430 و جریان نقد آزاد منفی 24418 میلیون دلار است؛ شکاف 31848 میلیون دلار است و هزینهٔ سرمایه‌ای فصل از 12033 به 30825 میلیون دلار رسیده، یعنی 18792 میلیون دلار بیشتر.",
+      "گام 6، استهلاک آینده: اگر این افزایش هزینهٔ سرمایه‌ای با عمر مفید فرضی 24 فصل (6 سال) مستهلک شود، هر فصل 783 میلیون دلار استهلاک می‌افزاید؛ با درآمد ثابت، این 3.54 واحد درصد از حاشیه می‌کاهد، یعنی 84.7 درصد از گسترش 4.18 واحدی همین فصل.",
+      "گام 7، بازگشت به میانگین: با میانگین بلندمدت فرضی 30 درصد و نرخ بازگشت 38 درصد در سال، فاصلهٔ 3.64 واحدی پس از یک سال به 2.26 واحد کوچک می‌شود و حاشیهٔ مورد انتظار 32.26 درصد است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "نرخ بازگشت 38 درصدی میانگین نمونهٔ بزرگ است و برای یک شرکت با مزیت رقابتی یا چرخهٔ سرمایه‌گذاری خاص می‌تواند بسیار متفاوت باشد.",
+      "ترکیب استهلاک آینده با درآمد ثابت عمداً بدبینانه است؛ اگر تعهدات اجرانشده به درآمد تبدیل شوند، اثر حجم می‌تواند استهلاک را جبران کند.",
+      "حاشیهٔ GAAP و غیر GAAP را در یک مقایسه مخلوط نکنید؛ رشد سود عملیاتی غیر GAAP اوراکل 39 درصد بود، نه 57 درصد.",
+      "این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "رشد درآمد، هزینه و سود عملیاتی را از صورت سود و زیان محاسبه کرده‌ام.",
+    "اثر حجم و اثر حاشیه را جدا کرده‌ام.",
+    "سود عملیاتی را با جریان نقد آزاد مقایسه کرده‌ام.",
+    "استهلاک آیندهٔ هزینه‌های سرمایه‌ای را برآورد کرده‌ام.",
+    "فاصلهٔ حاشیه از میانگین بلندمدت را با نرخ بازگشت تعدیل کرده‌ام."
+   ],
+   "mistakes": [
+    "برابر دانستن هر گسترش حاشیه با بهبود پایدار سودآوری.",
+    "نادیده‌گرفتن جریان نقد آزاد منفی کنار سود عملیاتی رو به رشد.",
+    "مخلوط‌کردن ارقام GAAP و غیر GAAP در یک سری زمانی.",
+    "برون‌یابی خطی حاشیهٔ یک فصل برای چند سال آینده."
+   ],
+   "terms": [
+    [
+     "Degree of Operating Leverage (DOL)",
+     "درصد تغییر سود عملیاتی تقسیم بر درصد تغییر درآمد."
+    ],
+    [
+     "Operating Margin",
+     "حاشیهٔ عملیاتی؛ نسبت سود عملیاتی به درآمد."
+    ],
+    [
+     "Accruals",
+     "اقلام تعهدی؛ بخشی از سود که هنوز به جریان نقد تبدیل نشده و ماندگاری کمتری دارد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 27897.92 on 2026-12-21; change over 1 day: 0.26%; change over 1 week: 7.5%; change over 1 month: 5.21%; change over 1 year: 11.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Oracle Announces Strong Q2 Results, Beating Revenue Guidance by Nearly $1 Billion",
+   "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion",
+   "publisher": "Oracle Corporation (investor relations)",
+   "date": "2026-12-14",
+   "excerpt": "Total quarterly revenues increased 38% to $22.1 billion ... GAAP operating income was up 57% to $7.4 billion ... non-GAAP operating income was up 39% to $9.3 billion ... Free cash flow for the quarter was negative $24.4 billion ... (income statement, $ in millions, Q2 FY27 | Q2 FY26) Total revenues | 22,089 | 16,058 ... Total operating expenses | 14,659 | 11,327 ... Operating income | 7,430 | 4,731 ... Capital expenditures | 30,825 | 12,033 ... Free cash flow | (24,418) | (9,967)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Oracle revenue grows 38% to $22.1B and beats forecasts, backlog slips from $664B to $638B",
+   "url": "https://stockanalysis.com/news/orcl-q2-fy2027-earnings-beat/",
+   "publisher": "Stock Analysis",
+   "date": "2026-12-14",
+   "excerpt": "Oracle shares rose 3.2% in after-hours trading. ... were $638B at the end of November, up $115B from a year earlier.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "paper",
+   "title": "Operating Leverage",
+   "url": "https://econpapers.repec.org/RePEc:oup:revfin:v:15:y:2011:i:1:p:103-134",
+   "publisher": "Oxford University Press (EconPapers record)",
+   "date": "2011",
+   "excerpt": "I derive and test implications of the operating leverage hypothesis for the cross-section of expected returns. Using a novel measure of operating leverage, I document that operating leverage predicts returns in the cross-section, and that strategies formed by sorting on operating leverage earn significant excess returns.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Forecasting Profitability and Earnings",
+   "url": "https://ideas.repec.org/a/ucp/jnlbus/v73y2000i2p161-75.html",
+   "publisher": "University of Chicago Press",
+   "date": "2000-04-01",
+   "excerpt": "There is a strong presumption in economics that, in a competitive environment, profitability is mean reverting. We provide corroborating evidence. In a simple partial adjustment model, the estimated rate of mean reversion is about 38% per year. But a simple partial adjustment model with a uniform rate of mean reversion misses rich nonlinear patterns in the behavior of profitability. Specifically, we find that mean reversion is faster when profitability is below its mean and when it is further from its mean in either direction. We also show that the mean reversion in profitability produces predictable variation in earnings.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Using Asset Turnover and Profit Margin to Forecast Changes in Profitability",
+   "url": "https://ideas.repec.org/a/spr/reaccs/v6y2001i4d10.1023_a1012430513430.html",
+   "publisher": "Springer",
+   "date": "2001-12-01",
+   "excerpt": "We provide evidence that disaggregating return on assets into asset turnover and profit margin does not provide incremental information for forecasting the change in return on assets one year ahead, but that disaggregating the change in return on assets into the change in asset turnover and the change in profit margin is useful in forecasting the change in return on assets one year ahead.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "The Use of DuPont Analysis by Market Participants",
+   "url": "https://doi.org/10.2308/accr.2008.83.3.823",
+   "publisher": "American Accounting Association (The Accounting Review)",
+   "date": "2008",
+   "excerpt": "decomposes return on net operating assets into two multiplicative components: profit margin and asset turnover. ... These two accounting ratios measure different constructs and, accordingly, have different properties. ... associations between the DuPont components and stock returns ... future abnormal returns",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Do Stock Prices Fully Reflect Information in Accruals and Cash Flows about Future Earnings?",
+   "url": "https://www.cuhk.edu.hk/acy2/workshop/June2009Wasley/1996TAR).pdf",
+   "publisher": "American Accounting Association (The Accounting Review)",
+   "date": "1996-07-01",
+   "excerpt": "This paper investigates whether stock prices reflect information about future earnings contained in the accrual and cash flow components of current earnings. The extent to which current earnings performance persists intothe future is shown to depend on the relative magnitudes of the cash and accrual components of current earnings. However, stock prices are found to act as if investors \"fixate\" on earnings, failing to reflect fully information contained in the accrual and cash flow components of current earnings until that information impacts future earnings. ... The return to a hedge portfolio taking a long position in the lowest portfolio and an equally valued short position in the highest portfolio is 10.4% (t=4.71). ... The corresponding hedge portfolio return is 4.8% (t=3.15). ... The corresponding hedge portfolio return is 2.9% (t=1.64).",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "web",
+   "title": "Post-Earnings-Announcement Drift: The Role of Revenue Surprises and Earnings Persistence (working paper)",
+   "url": "https://archive.nyu.edu/bitstream/2451/27572/2/SSRN-id416302.pdf",
+   "publisher": "NYU Stern",
+   "date": "2003-06-12",
+   "excerpt": "the earnings drift is stronger when the revenue surprise is in the same direction as the earnings surprise ... Table 4: average quarterly hedge returns of about 1.94% for the earnings-based portfolio and about 2.21% for the earnings-and-sales portfolio; in the analyst-forecast sample, 2.20% and 3.62%.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Capital Investments and Stock Returns",
+   "url": "https://ideas.repec.org/a/cup/jfinqa/v39y2004i04p677-700_00.html",
+   "publisher": "Cambridge University Press",
+   "date": "2004-12-01",
+   "excerpt": "Firms that substantially increase capital investments subsequently achieve negative benchmark-adjusted returns. The negative abnormal capital investment/return relation is shown to be stronger for firms that have greater investment discretion, i.e., firms with higher cash flows and lower debt ratios, and is shown to be significant only in time periods when hostile takeovers were less prevalent. These observations are consistent with the hypothesis that investors tend to underreact to the empire building implications of increased investment expenditures. Although firms that increase capital investments tend to have high past returns and often issue equity, the negative abnormal capital investment/return relation is independent of the previously documented long-term return reversal and secondary equity issue anomalies.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1058,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 174,
+ "queue_by": "omid",
+ "publish_at": "2027-05-28T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "NDX",
+    "name": "Nasdaq 100",
+    "unit": "pts",
+    "source": "Nasdaq 100 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5ENDX/",
+    "pts": [
+     [
+      "2026-06-24",
+      29220.06
+     ],
+     [
+      "2026-06-25",
+      29440.32
+     ],
+     [
+      "2026-06-26",
+      29118.24
+     ],
+     [
+      "2026-06-29",
+      29774.75
+     ],
+     [
+      "2026-06-30",
+      30276.35
+     ],
+     [
+      "2026-07-01",
+      29809.13
+     ],
+     [
+      "2026-07-02",
+      29329.21
+     ],
+     [
+      "2026-07-06",
+      29697.87
+     ],
+     [
+      "2026-07-07",
+      29173.02
+     ],
+     [
+      "2026-07-08",
+      29252.56
+     ],
+     [
+      "2026-07-09",
+      29727.1
+     ],
+     [
+      "2026-07-10",
+      29825.11
+     ],
+     [
+      "2026-07-13",
+      29264.1
+     ],
+     [
+      "2026-07-14",
+      29586.29
+     ],
+     [
+      "2026-07-15",
+      29502.6
+     ],
+     [
+      "2026-07-16",
+      29025.77
+     ],
+     [
+      "2026-07-17",
+      28592.66
+     ],
+     [
+      "2026-07-20",
+      28604.23
+     ],
+     [
+      "2026-07-21",
+      29155.18
+     ],
+     [
+      "2026-07-22",
+      28998.1
+     ],
+     [
+      "2026-07-23",
+      28454.81
+     ],
+     [
+      "2026-07-24",
+      28128.34
+     ],
+     [
+      "2026-07-27",
+      28039.21
+     ],
+     [
+      "2026-07-28",
+      27763.13
+     ],
+     [
+      "2026-07-29",
+      27192.31
+     ],
+     [
+      "2026-07-30",
+      28106.35
+     ],
+     [
+      "2026-07-31",
+      28274.2
+     ],
+     [
+      "2026-08-03",
+      28776.8
+     ],
+     [
+      "2026-08-04",
+      29733.16
+     ],
+     [
+      "2026-08-05",
+      29487.79
+     ],
+     [
+      "2026-08-06",
+      29373.33
+     ],
+     [
+      "2026-08-07",
+      29722.3
+     ],
+     [
+      "2026-08-10",
+      29621.8
+     ],
+     [
+      "2026-08-11",
+      29525.48
+     ],
+     [
+      "2026-08-12",
+      29742.6
+     ],
+     [
+      "2026-08-13",
+      30084.5
+     ],
+     [
+      "2026-08-14",
+      30046.14
+     ],
+     [
+      "2026-08-17",
+      29995.38
+     ],
+     [
+      "2026-08-18",
+      29490.96
+     ],
+     [
+      "2026-08-19",
+      29426.02
+     ],
+     [
+      "2026-08-20",
+      29213.16
+     ],
+     [
+      "2026-08-21",
+      29308.86
+     ],
+     [
+      "2026-08-24",
+      29023.18
+     ],
+     [
+      "2026-08-25",
+      29209.23
+     ],
+     [
+      "2026-08-26",
+      29224.52
+     ],
+     [
+      "2026-08-27",
+      29641.56
+     ],
+     [
+      "2026-08-28",
+      29433.43
+     ],
+     [
+      "2026-08-31",
+      29456.97
+     ],
+     [
+      "2026-09-01",
+      29077.22
+     ],
+     [
+      "2026-09-02",
+      29143.33
+     ],
+     [
+      "2026-09-03",
+      29482.32
+     ],
+     [
+      "2026-09-04",
+      29544.15
+     ],
+     [
+      "2026-09-08",
+      29507.7
+     ],
+     [
+      "2026-09-09",
+      29421.55
+     ],
+     [
+      "2026-09-10",
+      29103.51
+     ],
+     [
+      "2026-09-11",
+      29368.44
+     ],
+     [
+      "2026-09-14",
+      29127.16
+     ],
+     [
+      "2026-09-15",
+      28937.84
+     ],
+     [
+      "2026-09-16",
+      28945.06
+     ],
+     [
+      "2026-09-17",
+      29446.98
+     ],
+     [
+      "2026-09-18",
+      29644.17
+     ],
+     [
+      "2026-09-21",
+      30482.35
+     ],
+     [
+      "2026-09-22",
+      30732.4
+     ],
+     [
+      "2026-09-23",
+      30470.29
+     ],
+     [
+      "2026-09-24",
+      30478.86
+     ],
+     [
+      "2026-09-25",
+      30608.13
+     ],
+     [
+      "2026-09-28",
+      30276.81
+     ],
+     [
+      "2026-09-29",
+      30339.33
+     ],
+     [
+      "2026-09-30",
+      30408.5
+     ],
+     [
+      "2026-10-01",
+      30501.56
+     ],
+     [
+      "2026-10-02",
+      30807.93
+     ],
+     [
+      "2026-10-05",
+      31076.44
+     ],
+     [
+      "2026-10-06",
+      31224.47
+     ],
+     [
+      "2026-10-07",
+      31160.08
+     ],
+     [
+      "2026-10-08",
+      30725.81
+     ],
+     [
+      "2026-10-09",
+      30883.15
+     ],
+     [
+      "2026-10-12",
+      30664.7
+     ],
+     [
+      "2026-10-13",
+      30569.48
+     ],
+     [
+      "2026-10-14",
+      29950.82
+     ],
+     [
+      "2026-10-15",
+      29935.6
+     ],
+     [
+      "2026-10-16",
+      29187.55
+     ],
+     [
+      "2026-10-19",
+      29529.35
+     ],
+     [
+      "2026-10-20",
+      29490.28
+     ],
+     [
+      "2026-10-21",
+      29822.52
+     ],
+     [
+      "2026-10-22",
+      28958.69
+     ],
+     [
+      "2026-10-23",
+      28957.53
+     ],
+     [
+      "2026-10-26",
+      29273.4
+     ],
+     [
+      "2026-10-27",
+      29651.44
+     ],
+     [
+      "2026-10-28",
+      29813.16
+     ],
+     [
+      "2026-10-29",
+      29402.51
+     ],
+     [
+      "2026-10-30",
+      28384.85
+     ],
+     [
+      "2026-11-02",
+      27989.82
+     ],
+     [
+      "2026-11-03",
+      28180.26
+     ],
+     [
+      "2026-11-04",
+      28437.17
+     ],
+     [
+      "2026-11-05",
+      26629.81
+     ],
+     [
+      "2026-11-06",
+      26989.99
+     ],
+     [
+      "2026-11-09",
+      27907.63
+     ],
+     [
+      "2026-11-10",
+      27740.79
+     ],
+     [
+      "2026-11-11",
+      28374.25
+     ],
+     [
+      "2026-11-12",
+      28289.19
+     ],
+     [
+      "2026-11-13",
+      27943.74
+     ],
+     [
+      "2026-11-16",
+      27197.15
+     ],
+     [
+      "2026-11-17",
+      27001.78
+     ],
+     [
+      "2026-11-18",
+      27116.26
+     ],
+     [
+      "2026-11-19",
+      26517.05
+     ],
+     [
+      "2026-11-20",
+      25028.98
+     ],
+     [
+      "2026-11-23",
+      26746.1
+     ],
+     [
+      "2026-11-24",
+      26214.17
+     ],
+     [
+      "2026-11-25",
+      26046.9
+     ],
+     [
+      "2026-11-27",
+      26726.39
+     ],
+     [
+      "2026-11-30",
+      27065.43
+     ],
+     [
+      "2026-12-01",
+      27523.77
+     ],
+     [
+      "2026-12-02",
+      27367.56
+     ],
+     [
+      "2026-12-03",
+      27610.99
+     ],
+     [
+      "2026-12-04",
+      26895.39
+     ],
+     [
+      "2026-12-07",
+      26454.18
+     ],
+     [
+      "2026-12-08",
+      26691.38
+     ],
+     [
+      "2026-12-09",
+      26852.44
+     ],
+     [
+      "2026-12-10",
+      25980.12
+     ],
+     [
+      "2026-12-11",
+      26312.85
+     ],
+     [
+      "2026-12-14",
+      25951.63
+     ],
+     [
+      "2026-12-15",
+      25728.48
+     ],
+     [
+      "2026-12-16",
+      26252.68
+     ],
+     [
+      "2026-12-17",
+      27406.29
+     ],
+     [
+      "2026-12-18",
+      27826.76
+     ],
+     [
+      "2026-12-21",
+      27897.92
+     ]
+    ]
+   }
+  ]
+ }
+}

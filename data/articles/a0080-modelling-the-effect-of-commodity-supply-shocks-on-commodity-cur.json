@@ -1,0 +1,2209 @@
+{
+ "slug": "a0080-modelling-the-effect-of-commodity-supply-shocks-on-commodity-cur",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T18:04:33+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "BRENT",
+  "COPPER",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "BRENT",
+   "name": "Brent crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-22",
+   "close": 93.9,
+   "chg_1d": 3.63,
+   "chg_1w": 12.9,
+   "chg_1m": 1.44,
+   "chg_1y": 55.28,
+   "source": "Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/"
+  },
+  {
+   "id": "COPPER",
+   "name": "Copper",
+   "group": "commodity",
+   "unit": "USD/lb",
+   "date": "2026-12-22",
+   "close": 5.3885,
+   "chg_1d": -0.51,
+   "chg_1w": 2.77,
+   "chg_1m": -1.62,
+   "chg_1y": -0.94,
+   "source": "Copper · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/HG%3DF/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6,
+     8,
+     9
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     14
+    ],
+    []
+   ],
+   [
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     15,
+     16
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     11
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     15
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     13,
+     6
+    ],
+    [
+     2,
+     10,
+     8
+    ]
+   ],
+   [
+    [],
+    [
+     14
+    ],
+    [
+     15
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    14
+   ],
+   [
+    5
+   ],
+   [
+    11
+   ],
+   [
+    7,
+    3
+   ],
+   [
+    13,
+    12
+   ]
+  ],
+  "mistakes": [
+   [
+    6,
+    9
+   ],
+   [
+    14
+   ],
+   [
+    8
+   ],
+   [
+    15
+   ]
+  ],
+  "terms": [
+   [
+    11
+   ],
+   [
+    13
+   ],
+   [
+    14
+   ],
+   [
+    5
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "103.1 + 2.3",
+      "result": "105.4",
+      "given": {}
+     },
+     {
+      "expr": "2.3 ÷ 105.4 × 100",
+      "result": "2.18",
+      "given": {}
+     },
+     {
+      "expr": "0.55 ÷ 103.1 × 100",
+      "result": "0.53",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "5 × 0.2 × 0.5",
+      "result": "0.5",
+      "given": {
+       "hypothetical export weight": 0.2,
+       "hypothetical FX elasticity": 0.5
+      }
+     }
+    ],
+    [
+     {
+      "expr": "100 ÷ 1.4415",
+      "result": "69.37",
+      "given": {}
+     },
+     {
+      "expr": "0.5 - (-0.2)",
+      "result": "0.7",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "3.263 + 156 ÷ 100",
+      "result": "4.823",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "5 × 0.233",
+      "result": "1.165",
+      "given": {}
+     },
+     {
+      "expr": "100000 × (0.5 + 1.165) ÷ 100",
+      "result": "1665",
+      "given": {
+       "hypothetical notional (USD)": 100000
+      }
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "مدل‌سازی اثر شوک‌های عرضه کالا بر ارزهای کالامحور",
+   "dek": "آموزش کمی‌سازی اثر شوک عرضهٔ نفت و فلزات بر دلار کانادا، دلار استرالیا و کرون نروژ: بیاموزید که چرا جهش 12.9 درصدی برنت در یک هفته به تقویت ارزهای صادرکنندگان نینجامید و چگونه سهم صادرات، نوع شوک و تفاوت نرخ بهره را در یک مدل ساده کنار هم بگذارید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: شوک عرضهٔ خلیج فارس و ارزهایی که واکنش نشان ندادند",
+     "t": [
+      "نفت برنت در 22 دسامبر 2026 روی 93.9 دلار بسته شد؛ 12.9 درصد بالاتر از یک هفته پیش و 55.28 درصد بالاتر از یک سال قبل. پیش از آن، برنت در هفتهٔ منتهی به 18 دسامبر 6.2 درصد رشد کرده و روی 90.02 دلار ایستاده بود و گزارش‌ها این جهش را به تشدید حمله به نفتکش‌ها نسبت می‌دادند.",
+      "طبق گزارش دسامبر آژانس بین‌المللی انرژی (IEA)، عرضهٔ جهانی نفت در نوامبر 2.3 میلیون بشکه در روز کاهش یافت و به 103.1 میلیون بشکه رسید؛ صادرات کشورهای خلیج فارس نزدیک به 1 میلیون بشکه در روز افت کرد و ظرفیت مازاد مؤثر اوپک‌پلاس فقط 0.55 میلیون بشکه در روز برآورد شد. این تعریف کلاسیک یک «شوک عرضه» است: کمبود از سمت تولید، نه از رونق تقاضا.",
+      "با این حال، USD/CAD در همان هفته کمی بالای 1.4400 و نزدیک سقف 21 ماهه بود و FXStreet نوشت که رشد 5 درصدی هفتگی نفت «معمولاً به دلار کانادا کمک می‌کند و این بار نکرد». دلار استرالیا به کف 17 ماهه در 0.6400 رسید و شاخص دلار آمریکا سقف 21 ماهه را در 106.25 ثبت کرد. Norges Bank هم گفت کرون پس از تقویت اکتبر دوباره تضعیف شده و اکنون «تا حدی ضعیف‌تر از فرض» بانک است."
+     ]
+    },
+    {
+     "h": "مفهوم: ارز کالامحور، رابطهٔ مبادله و منشأ شوک",
+     "t": [
+      "«ارز کالامحور» (Commodity Currency) ارز کشوری است که کالاهای اولیه سهم بزرگی از صادراتش دارند؛ در نتیجه قیمت جهانی آن کالاها از راه «رابطهٔ مبادله» (Terms of Trade) یعنی نسبت قیمت صادرات به واردات، بر نرخ ارز واقعی اثر می‌گذارد. Chen و Rogoff دربارهٔ استرالیا، کانادا و نیوزیلند همین را نشان دادند.",
+      "نکتهٔ کلیدی این است که همهٔ جهش‌های قیمت یکسان نیستند. Kilian نشان داد افزایش قیمت واقعی نفت می‌تواند از شوک عرضه، شوک تقاضای کل برای کالاهای صنعتی، یا شوک تقاضای خاص بازار نفت بیاید و هر کدام اثر متفاوتی دارد. برای ارز صادرکننده، شوک عرضه‌ای که در کشور دیگری رخ داده (مثلاً اختلال در خلیج فارس) درآمد صادراتی را بالا می‌برد، اما اگر همان شوک با فرار از ریسک و تقویت دلار همراه شود، اثر خالص می‌تواند خنثی یا حتی منفی باشد.",
+      "بنابراین یک مدل حداقلی سه جزء دارد: (الف) تغییر قیمت کالا ضرب در وزن آن در سبد صادرات، (ب) ضریب حساسیت نرخ ارز به شاخص قیمت کالای صادراتی، و (ج) جزء مالی شامل تفاوت نرخ بهره و قدرت عمومی دلار. منشأ شوک تعیین می‌کند کدام جزء غالب است."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: رابطه هست، اما ناپایدار و هم‌زمان",
+     "t": [
+      "Cashin، Céspedes و Sahay برای 58 کشور صادرکنندهٔ کالا در دورهٔ 1980 تا 2002 شاخص ماهانهٔ قیمت صادرات کالایی ساختند و رابطهٔ بلندمدت میان نرخ ارز واقعی و قیمت واقعی کالا را فقط در حدود یک‌سوم کشورها یافتند. پس برچسب «ارز کالامحور» را نباید بدیهی گرفت.",
+      "Amano و van Norden در دادهٔ 1973 تا 1992 کانادا دریافتند که نرخ ارز واقعی با رابطهٔ مبادله هم‌انباشته است، اما بهبود 1 درصدی رابطهٔ مبادلهٔ انرژی به تضعیف 0.233 درصدی نرخ ارز واقعی منجر شده؛ نتیجه‌ای که خود نویسندگان آن را خلاف دیدگاه رایج می‌دانند. این یافته هشدار می‌دهد که علامت ضریب انرژی برای کانادا قطعی نیست.",
+      "Ferraro، Rogoff و Rossi در دادهٔ روزانه رابطهٔ «بسیار کوتاه‌مدت» و پایدار میان تغییر قیمت کالای صادراتی اصلی و نرخ ارز اسمی یافتند، اما وقتی از تغییرات با وقفه استفاده کردند، قدرت پیش‌بینی «زودگذر» بود. Chen، Rogoff و Rossi نیز نشان دادند ارزهای کالامحور قیمت کالا را بهتر پیش‌بینی می‌کنند تا برعکس. نتیجهٔ عملی: مدل را برای توضیح هم‌زمان به کار ببرید، نه برای پیش‌بینی نرخ ارز از روی قیمت دیروز نفت."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: چهار گام برای تفکیک شوک",
+     "t": [
+      "گام اول، اندازهٔ شوک عرضه: کاهش تولید یا صادرات را به نسبت کل عرضهٔ جهانی بیان کنید و آن را با ظرفیت مازاد مقایسه کنید؛ هرچه ظرفیت مازاد کمتر باشد، همان کمبود اثر قیمتی بزرگ‌تری دارد.",
+      "گام دوم، وزن صادراتی: تغییر قیمت را در وزن کالا در سبد صادرات کشور ضرب کنید. ارزی که کالای آسیب‌دیده را صادر نمی‌کند، از این کانال سودی نمی‌برد.",
+      "گام سوم، جزء مالی: تفاوت نرخ بهرهٔ کوتاه‌مدت با آمریکا و روند شاخص دلار را جداگانه بسنجید؛ اگر دلار در حال ثبت سقف چندماهه است، بخشی از اثر کالایی خنثی می‌شود.",
+      "گام چهارم، آزمون هم‌زمانی: پیش‌بینی مدل را با حرکت واقعی همان دوره مقایسه کنید و شکاف را «باقی‌ماندهٔ مالی» بنامید، نه سیگنال معاملاتی."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: دلار کانادا در هفتهٔ جهش نفت",
+     "t": [
+      "گام 1، اندازهٔ شوک: عرضهٔ اکتبر برابر 105.4 میلیون بشکه در روز بوده و کاهش 2.3 میلیونی یعنی 2.18 درصد از عرضهٔ جهانی. ظرفیت مازاد 0.55 میلیونی فقط 0.53 درصد عرضهٔ نوامبر است؛ یعنی بازار سپری برای جبران کمبود ندارد.",
+      "گام 2، پیش‌بینی مدل کالایی: با وزن فرضی 0.2 برای نفت در سبد صادرات و ضریب فرضی 0.5 برای حساسیت نرخ ارز به شاخص کالایی، رشد 5 درصدی هفتگی نفت باید دلار کانادا را حدود 0.5 درصد تقویت کند.",
+      "گام 3، واقعیت: دلار کانادا با نرخ 1.4415 در برابر هر دلار آمریکا معامله شد که معادل 69.37 سنت آمریکاست، و در کل هفته 0.2 درصد ضعیف شد. شکاف میان پیش‌بینی و واقعیت 0.7 واحد درصد است.",
+      "گام 4، جزء مالی: بازده اوراق دوسالهٔ کانادا 3.263 درصد و حدود 156 واحد پایه پایین‌تر از معادل آمریکایی بود؛ پس بازده دوسالهٔ آمریکا تقریباً 4.823 درصد است. هم‌زمان شاخص دلار در 21 دسامبر روی 106.16 بسته شد و در یک ماه 2.18 درصد بالا رفت. این شکاف نرخ و قدرت دلار بخش بزرگی از 0.7 واحد درصد باقی‌مانده را توضیح می‌دهد.",
+      "گام 5، آزمون علامت: اگر ضریب Amano و van Norden را به کار ببریم، بهبود 5 درصدی رابطهٔ مبادلهٔ انرژی به‌جای تقویت، تضعیف 1.165 درصدی نرخ ارز واقعی را نشان می‌دهد. برای پوزیشن فرضی 100000 دلاری، اختلاف میان دو مدل (0.5 درصد تقویت در برابر 1.165 درصد تضعیف) معادل 1665 دلار است؛ یعنی انتخاب مدل از خودِ شوک مهم‌تر است.",
+      "مس نیز همین پیام را دارد: مس 22 دسامبر روی 5.3885 دلار در هر پوند بسته شد و در یک هفته 2.77 درصد بالا رفت، و مس سه‌ماههٔ لندن حدود 11965 دلار در هر تن بود؛ با این همه دلار استرالیا کف 17 ماهه ساخت و هم‌زمان شاخص دلار سقف 21 ماهه را ثبت کرد؛ یعنی در این دوره جزء مالی، یعنی قدرت عمومی دلار، بر کانال کالایی غلبه کرده است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "«در جهان پرتنش، زنجیره‌ی تأمین از کارایی به اطمینان کوچ می‌کند؛ ارزان‌ترین مسیر دیگر بهترین مسیر نیست، مطمئن‌ترینش است.» — امید دباغچی مکری",
+      "ضرایب مدل، چه از ادبیات و چه از برازش خودتان، در طول زمان تغییر می‌کنند؛ Kilian توضیح می‌دهد که تغییر ترکیب شوک‌ها دلیل ناپایداری رگرسیون‌های مبتنی بر قیمت نفت است. ضریب یک دهه را بی‌آزمون به هفتهٔ جاری تعمیم ندهید.",
+      "رابطهٔ ارز و کالا بیشتر هم‌زمان است تا پیش‌بینی‌کننده؛ استفاده از قیمت دیروز نفت برای پیش‌بینی نرخ ارز فردا، طبق شواهد، مزیت پایداری ندارد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "منشأ شوک (عرضه، تقاضای کل یا تقاضای خاص) را پیش از هر محاسبه مشخص کرده‌اید.",
+    "اندازهٔ شوک را به نسبت عرضهٔ جهانی و ظرفیت مازاد بیان کرده‌اید.",
+    "وزن کالا در سبد صادرات کشور را لحاظ کرده‌اید، نه فقط تیتر قیمت را.",
+    "جزء مالی (تفاوت نرخ بهره و شاخص دلار) را جداگانه سنجیده‌اید.",
+    "علامت و اندازهٔ ضریب را با بیش از یک مطالعه مقایسه کرده‌اید."
+   ],
+   "mistakes": [
+    "فرض اینکه هر جهش نفت دلار کانادا یا کرون را تقویت می‌کند.",
+    "استفاده از ضریب ثابت تاریخی در دوره‌ای که ترکیب شوک‌ها عوض شده است.",
+    "نادیده‌گرفتن تقویت عمومی دلار آمریکا هنگام ارزیابی ارزهای کالامحور.",
+    "استفاده از تغییرات با وقفهٔ قیمت کالا به‌عنوان سیگنال پیش‌بینی نرخ ارز."
+   ],
+   "terms": [
+    [
+     "Commodity Currency",
+     "ارزی که به سبب سهم بزرگ کالاهای اولیه در صادرات، با قیمت جهانی آن کالاها هم‌حرکت است."
+    ],
+    [
+     "Terms of Trade",
+     "رابطهٔ مبادله؛ نسبت قیمت صادرات به قیمت واردات یک کشور."
+    ],
+    [
+     "Supply Shock",
+     "تغییر قیمت ناشی از اختلال یا تغییر در تولید و عرضه، در برابر شوک‌های تقاضا."
+    ],
+    [
+     "Spare Capacity",
+     "ظرفیت مازاد؛ تولیدی که می‌توان در کوتاه‌مدت به بازار افزود و سپر شوک عرضه است."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Brent crude oil — Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Brent crude oil (USD/bbl), source Brent crude oil · Yahoo Finance: daily close 93.9 on 2026-12-22; change over 1 day: 3.63%; change over 1 week: 12.9%; change over 1 month: 1.44%; change over 1 year: 55.28%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Copper — Copper · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/HG%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Copper (USD/lb), source Copper · Yahoo Finance: daily close 5.3885 on 2026-12-22; change over 1 day: -0.51%; change over 1 week: 2.77%; change over 1 month: -1.62%; change over 1 year: -0.94%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Brent rises 0.6% on Dec 21 as Iran steps up tanker attacks",
+   "url": "https://nationthailand.com/news/world/40074861",
+   "publisher": "Nation Thailand",
+   "date": "2026-12-21",
+   "excerpt": "US West Texas Intermediate (WTI) for January delivery gained 0.4% to US$81.58 a barrel. The more actively traded February WTI contract climbed 0.5% to US$81.09 a barrel. ... a 6.2% gain in the week to December 18, when the international benchmark closed at US$90.02 a barrel. ... Brent crude is up 49% since the start of the year ... the IEA forecast global oil production of 106.9 million barrels a day in 2027",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Oil Market Report - December 2026",
+   "url": "https://iea.org/reports/oil-market-report-december-2026",
+   "publisher": "International Energy Agency (IEA)",
+   "date": "2026-12-11",
+   "excerpt": "Global oil demand is set to contract by 2.7 mb/d both in 4Q26 and for 2026 as a whole. ... World oil supply fell by 2.3 mb/d m-o-m in November to 103.1 mb/d ... Gulf oil exports to world markets decreased by nearly 1 mb/d to 17.8 mb/d ... Flows through the Strait of Hormuz were broadly steady at 11.8 mb/d ... Global observed stocks fell by 38 mb, or -1.3 mb/d, in November ... [OPEC+ table, November 2026] Total OPEC+ crude supply 36.27 mb/d; sustainable capacity 43.95 mb/d; effective spare capacity 0.55 mb/d.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Softer Canadian inflation sends the Loonie to a second weekly fall",
+   "url": "https://www.fxstreet.com/news/softer-canadian-inflation-sends-the-loonie-to-a-second-weekly-fall-202612182315",
+   "publisher": "FXStreet",
+   "date": "2026-12-18",
+   "excerpt": "USD/CAD is just above 1.4400, with Wednesday's 21-month high near 1.4500. ... inflation, which fell to 2.4% in November ... A 5% weekly rise in Crude Oil would usually help the Loonie and did not.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Canadian dollar heads for weekly decline as interest rate divergence weighs (Reuters)",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-18/canadian-dollar-heads-weekly-decline-interest-rate-divergence-weighs",
+   "publisher": "Kitco / Reuters",
+   "date": "2026-12-18",
+   "excerpt": "The loonie was trading 0.2% higher at 1.4415 per US dollar, or 69.37 US cents ... For the week, it was down 0.2%, its second straight weekly decline ... US crude futures were trading 0.4% higher at $81.85 a barrel ... The 2-year was up 3.5 basis points at 3.263% but remained about 156 basis points below the equivalent US rate ... Data on Monday showed that Canada's annual inflation rate slowed to 2.4% in November from 3.1% in October ... Investors expect the Bank of Canada to pause its tightening campaign in January even as they bet on another rate hike",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "AUD/USD makes fresh 17-month low as Australian Dollar underperforms",
+   "url": "https://www.fxstreet.com/news/06400-aud-usd-makes-fresh-17-month-low-as-australian-dollar-underperforms-202612160914",
+   "publisher": "FXStreet",
+   "date": "2026-12-16",
+   "excerpt": "The Australian Dollar (AUD) slides to a fresh 17-month low at 0.6400 against the US Dollar (USD). In the European trade, the US Dollar Index (DXY) posts a fresh 21-month high at 106.25. [Table: AUD 0.51% lower and NZD 0.52% lower against the USD.]",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "Norges Bank: policy rate decision (17 December 2026)",
+   "url": "https://www.norges-bank.no/en/news-events/news/Press-releases/2026/2026-12-17-rate/",
+   "publisher": "Norges Bank",
+   "date": "2026-12-17",
+   "excerpt": "Norges Bank's Monetary Policy and Financial Stability Committee decided to keep the policy rate unchanged at 4.5% at its meeting on 16 December. ... The krone appreciated markedly in October but has since depreciated again and is now somewhat weaker than assumed. ... Inflation remains markedly above target.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "news",
+   "title": "Copper drifts lower in London but set to end week flat",
+   "url": "https://www.brecorder.com/news/40454239",
+   "publisher": "Business Recorder (Reuters)",
+   "date": "2026-12-18",
+   "excerpt": "Benchmark three-month copper on the London Metal Exchange was down 0.28% at $11,965 a metric ton by 0345 GMT. ... That puts it on track to end the week only 0.3% up from last week. ... The main gauge of China's appetite for imported copper, the Yangshan premium remained elevated, at $420 a ton. ... The most-traded copper contract on the Shanghai Futures Exchange rose 1.4% to 91,000 yuan ($13,571.56) a ton.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Commodity Currencies and Empirical Exchange Rate Puzzles",
+   "url": "https://www.imf.org/en/publications/wp/issues/2016/12/30/commodity-currencies-and-empirical-exchange-rate-puzzles-15638",
+   "publisher": "International Monetary Fund",
+   "date": "2002-02-01",
+   "excerpt": "For Australia, Canada and New Zealand, \"primary commodities constitute a significant share of their exports\". For Australia and New Zealand, the world price of their commodity exports \"has a strong and stable influence on their floating real exchange rates.\" \"After controlling for commodity price shocks, a Purchasing Power Parity (PPP) puzzle remains in the residual.\"",
+   "authors": "Yu-chin Chen; Kenneth Rogoff",
+   "venue": "IMF Working Paper",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Commodity currencies and the real exchange rate",
+   "url": "https://ideas.repec.org/a/eee/deveco/v75y2004i1p239-268.html",
+   "publisher": "Elsevier",
+   "date": "2004-10-01",
+   "excerpt": "\"we construct new monthly indices of national commodity export prices for 58 commodity-exporting countries over 1980-2002.\" \"Evidence of a longrun relationship between national real exchange rate and real commodity prices is found\" \"for about onethird of the commodity-exporting countries.\" \"The long-run real exchange rate of these 'commodity currencies' is not constant\"",
+   "authors": "Paul Cashin; Luis F. Céspedes; Ratna Sahay",
+   "venue": "Journal of Development Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Terms of Trade and Real Exchange Rates: The Canadian Evidence",
+   "url": "https://oar-rao.bank-banque-canada.ca/record/674/files/swp1993-03.pdf",
+   "publisher": "Bank of Canada",
+   "date": "1993-02-01",
+   "excerpt": "the real exchange rate is cointegrated with terms-of-trade variables ... causality runs from the terms of trade to the exchange rate ... much of the variation in the real exchange rate is attributable to movements in the terms of trade ... the influence of monetary factors is secondary ... a 1 per cent improvement in energy terms of trade results in a 0.233 per cent depreciation of the real exchange rate ... the depreciating effects of increases in the energy terms of trade run counter to the conventional view ... over the 1973M1 to 1992M2 sample period",
+   "authors": "Robert A. Amano; Simon van Norden",
+   "venue": "Bank of Canada Working Paper",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Not All Oil Price Shocks Are Alike: Disentangling Demand and Supply Shocks in the Crude Oil Market",
+   "url": "https://ideas.repec.org/a/aea/aecrev/v99y2009i3p1053-69.html",
+   "publisher": "IDEAS/RePEc",
+   "date": "2009-06-01",
+   "excerpt": "Shocks to the real price of oil may reflect oil supply shocks, shocks to the global demand for all industrial commodities, or demand shocks that are specific to the crude oil market. Each shock has different effects on the real price of oil and on US macroeconomic aggregates. Changes in the composition of shocks help explain why regressions of macroeconomic aggregates on oil prices tend to be unstable.",
+   "authors": "Lutz Kilian",
+   "venue": "American Economic Review",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Can oil prices forecast exchange rates? An empirical analysis of the relationship between commodity prices and exchange rates",
+   "url": "https://econpapers.repec.org/RePEc:eee:jimfin:v:54:y:2015:i:c:p:116-141",
+   "publisher": "Elsevier (RePEc listing)",
+   "date": "2015-03-01",
+   "excerpt": "We show the existence of a very short-term relationship at the daily frequency between changes in the price of a country's major commodity export and changes in its nominal exchange rate. The relationship appears to be robust and to hold when we use contemporaneous (realized) commodity price changes ... However, when we use lagged commodity price changes, the predictive ability is ephemeral, mostly appearing after instabilities have been appropriately taken into account.",
+   "authors": "Domenico Ferraro; Kenneth Rogoff; Barbara Rossi",
+   "venue": "Journal of International Money and Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Can Exchange Rates Forecast Commodity Prices?",
+   "url": "https://econpapers.repec.org/RePEc:oup:qjecon:v:125:y:2010:i:3:p:1145-1194.",
+   "publisher": "Oxford University Press",
+   "date": "2010-08-01",
+   "excerpt": "\"commodity currency\" exchange rates have surprisingly robust power in predicting global commodity prices ... the reverse relationship [forecasting exchange rates] is notably less robust.",
+   "authors": "Yu-chin Chen; Kenneth Rogoff; Barbara Rossi",
+   "venue": "Quarterly Journal of Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 16
+  }
+ ],
+ "words": 1302,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 80,
+ "queue_by": "omid",
+ "publish_at": "2027-05-24T08:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BRENT",
+    "name": "Brent crude oil",
+    "unit": "USD/bbl",
+    "source": "Brent crude oil · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      75.26
+     ],
+     [
+      "2026-06-25",
+      71.99
+     ],
+     [
+      "2026-06-28",
+      73.15
+     ],
+     [
+      "2026-06-29",
+      72.92
+     ],
+     [
+      "2026-06-30",
+      71.57
+     ],
+     [
+      "2026-07-01",
+      71.8
+     ],
+     [
+      "2026-07-05",
+      71.99
+     ],
+     [
+      "2026-07-06",
+      74.16
+     ],
+     [
+      "2026-07-07",
+      78.02
+     ],
+     [
+      "2026-07-08",
+      76.3
+     ],
+     [
+      "2026-07-09",
+      76.01
+     ],
+     [
+      "2026-07-12",
+      83.3
+     ],
+     [
+      "2026-07-13",
+      84.73
+     ],
+     [
+      "2026-07-14",
+      84.95
+     ],
+     [
+      "2026-07-15",
+      84.23
+     ],
+     [
+      "2026-07-16",
+      88.1
+     ],
+     [
+      "2026-07-19",
+      89.22
+     ],
+     [
+      "2026-07-20",
+      91.01
+     ],
+     [
+      "2026-07-21",
+      94.07
+     ],
+     [
+      "2026-07-22",
+      100.69
+     ],
+     [
+      "2026-07-23",
+      96.78
+     ],
+     [
+      "2026-07-26",
+      88.36
+     ],
+     [
+      "2026-07-27",
+      84.09
+     ],
+     [
+      "2026-07-28",
+      90.74
+     ],
+     [
+      "2026-07-29",
+      89.03
+     ],
+     [
+      "2026-07-30",
+      90.12
+     ],
+     [
+      "2026-08-02",
+      83.77
+     ],
+     [
+      "2026-08-03",
+      79.36
+     ],
+     [
+      "2026-08-04",
+      79.45
+     ],
+     [
+      "2026-08-05",
+      82.49
+     ],
+     [
+      "2026-08-06",
+      83.55
+     ],
+     [
+      "2026-08-09",
+      87.72
+     ],
+     [
+      "2026-08-10",
+      88.91
+     ],
+     [
+      "2026-08-11",
+      88.98
+     ],
+     [
+      "2026-08-12",
+      87.07
+     ],
+     [
+      "2026-08-13",
+      88.52
+     ],
+     [
+      "2026-08-16",
+      90.87
+     ],
+     [
+      "2026-08-17",
+      91.02
+     ],
+     [
+      "2026-08-18",
+      91.62
+     ],
+     [
+      "2026-08-19",
+      93.78
+     ],
+     [
+      "2026-08-20",
+      94.39
+     ],
+     [
+      "2026-08-23",
+      92.17
+     ],
+     [
+      "2026-08-24",
+      88.58
+     ],
+     [
+      "2026-08-25",
+      87.84
+     ],
+     [
+      "2026-08-26",
+      89.7
+     ],
+     [
+      "2026-08-27",
+      89.31
+     ],
+     [
+      "2026-08-30",
+      90.49
+     ],
+     [
+      "2026-08-31",
+      94.65
+     ],
+     [
+      "2026-09-01",
+      95.63
+     ],
+     [
+      "2026-09-02",
+      95.52
+     ],
+     [
+      "2026-09-03",
+      96.28
+     ],
+     [
+      "2026-09-07",
+      97.92
+     ],
+     [
+      "2026-09-08",
+      101.21
+     ],
+     [
+      "2026-09-09",
+      107.63
+     ],
+     [
+      "2026-09-10",
+      104.61
+     ],
+     [
+      "2026-09-13",
+      105.68
+     ],
+     [
+      "2026-09-14",
+      108.75
+     ],
+     [
+      "2026-09-15",
+      105.83
+     ],
+     [
+      "2026-09-16",
+      104.82
+     ],
+     [
+      "2026-09-17",
+      103.87
+     ],
+     [
+      "2026-09-20",
+      100.34
+     ],
+     [
+      "2026-09-21",
+      99.25
+     ],
+     [
+      "2026-09-22",
+      103.08
+     ],
+     [
+      "2026-09-23",
+      106.6
+     ],
+     [
+      "2026-09-24",
+      104.32
+     ],
+     [
+      "2026-09-27",
+      105.28
+     ],
+     [
+      "2026-09-28",
+      102.59
+     ],
+     [
+      "2026-09-29",
+      103.53
+     ],
+     [
+      "2026-09-30",
+      102.31
+     ],
+     [
+      "2026-10-01",
+      102.25
+     ],
+     [
+      "2026-10-04",
+      100.32
+     ],
+     [
+      "2026-10-05",
+      100.58
+     ],
+     [
+      "2026-10-06",
+      100.2
+     ],
+     [
+      "2026-10-07",
+      104.28
+     ],
+     [
+      "2026-10-08",
+      104.72
+     ],
+     [
+      "2026-10-11",
+      106.65
+     ],
+     [
+      "2026-10-12",
+      105.69
+     ],
+     [
+      "2026-10-13",
+      106.06
+     ],
+     [
+      "2026-10-14",
+      105.92
+     ],
+     [
+      "2026-10-15",
+      109.86
+     ],
+     [
+      "2026-10-18",
+      109.55
+     ],
+     [
+      "2026-10-19",
+      108.79
+     ],
+     [
+      "2026-10-20",
+      108.82
+     ],
+     [
+      "2026-10-21",
+      113.17
+     ],
+     [
+      "2026-10-22",
+      116.72
+     ],
+     [
+      "2026-10-25",
+      115.81
+     ],
+     [
+      "2026-10-26",
+      113.88
+     ],
+     [
+      "2026-10-27",
+      115.32
+     ],
+     [
+      "2026-10-28",
+      114.88
+     ],
+     [
+      "2026-10-29",
+      117.64
+     ],
+     [
+      "2026-11-02",
+      104.77
+     ],
+     [
+      "2026-11-03",
+      103.6
+     ],
+     [
+      "2026-11-04",
+      94.62
+     ],
+     [
+      "2026-11-05",
+      98.29
+     ],
+     [
+      "2026-11-06",
+      98.32
+     ],
+     [
+      "2026-11-09",
+      92.57
+     ],
+     [
+      "2026-11-10",
+      91.49
+     ],
+     [
+      "2026-11-11",
+      92.76
+     ],
+     [
+      "2026-11-12",
+      95.82
+     ],
+     [
+      "2026-11-13",
+      95.84
+     ],
+     [
+      "2026-11-16",
+      92.44
+     ],
+     [
+      "2026-11-17",
+      93.14
+     ],
+     [
+      "2026-11-18",
+      91.95
+     ],
+     [
+      "2026-11-19",
+      91.98
+     ],
+     [
+      "2026-11-20",
+      92.57
+     ],
+     [
+      "2026-11-23",
+      89.37
+     ],
+     [
+      "2026-11-24",
+      91.4
+     ],
+     [
+      "2026-11-25",
+      94.61
+     ],
+     [
+      "2026-11-27",
+      95.44
+     ],
+     [
+      "2026-11-30",
+      95.66
+     ],
+     [
+      "2026-12-01",
+      94.79
+     ],
+     [
+      "2026-12-02",
+      95.33
+     ],
+     [
+      "2026-12-03",
+      92.94
+     ],
+     [
+      "2026-12-04",
+      91.63
+     ],
+     [
+      "2026-12-07",
+      89.89
+     ],
+     [
+      "2026-12-08",
+      90.75
+     ],
+     [
+      "2026-12-09",
+      89.7
+     ],
+     [
+      "2026-12-10",
+      90.18
+     ],
+     [
+      "2026-12-11",
+      84.77
+     ],
+     [
+      "2026-12-14",
+      84.78
+     ],
+     [
+      "2026-12-15",
+      83.17
+     ],
+     [
+      "2026-12-16",
+      86.18
+     ],
+     [
+      "2026-12-17",
+      89.66
+     ],
+     [
+      "2026-12-18",
+      90.02
+     ],
+     [
+      "2026-12-21",
+      90.61
+     ],
+     [
+      "2026-12-22",
+      93.9
+     ]
+    ]
+   },
+   {
+    "id": "COPPER",
+    "name": "Copper",
+    "unit": "USD/lb",
+    "source": "Copper · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/HG%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      6.0705
+     ],
+     [
+      "2026-06-25",
+      6.1415
+     ],
+     [
+      "2026-06-28",
+      6.0975
+     ],
+     [
+      "2026-06-29",
+      6.1925
+     ],
+     [
+      "2026-06-30",
+      6.1235
+     ],
+     [
+      "2026-07-01",
+      6.1145
+     ],
+     [
+      "2026-07-05",
+      6.178
+     ],
+     [
+      "2026-07-06",
+      6.1715
+     ],
+     [
+      "2026-07-07",
+      6.0545
+     ],
+     [
+      "2026-07-08",
+      6.215
+     ],
+     [
+      "2026-07-09",
+      6.2335
+     ],
+     [
+      "2026-07-12",
+      6.233
+     ],
+     [
+      "2026-07-13",
+      6.33
+     ],
+     [
+      "2026-07-14",
+      6.2935
+     ],
+     [
+      "2026-07-15",
+      6.296
+     ],
+     [
+      "2026-07-16",
+      6.22
+     ],
+     [
+      "2026-07-19",
+      6.299
+     ],
+     [
+      "2026-07-20",
+      6.511
+     ],
+     [
+      "2026-07-21",
+      6.451
+     ],
+     [
+      "2026-07-22",
+      6.305
+     ],
+     [
+      "2026-07-23",
+      6.32
+     ],
+     [
+      "2026-07-26",
+      6.339
+     ],
+     [
+      "2026-07-27",
+      6.322
+     ],
+     [
+      "2026-07-28",
+      6.2735
+     ],
+     [
+      "2026-07-29",
+      6.4445
+     ],
+     [
+      "2026-07-30",
+      6.436
+     ],
+     [
+      "2026-08-02",
+      6.514
+     ],
+     [
+      "2026-08-03",
+      6.6185
+     ],
+     [
+      "2026-08-04",
+      6.703
+     ],
+     [
+      "2026-08-05",
+      6.687
+     ],
+     [
+      "2026-08-06",
+      6.5705
+     ],
+     [
+      "2026-08-09",
+      6.5945
+     ],
+     [
+      "2026-08-10",
+      6.612
+     ],
+     [
+      "2026-08-11",
+      6.597
+     ],
+     [
+      "2026-08-12",
+      6.5925
+     ],
+     [
+      "2026-08-13",
+      6.5995
+     ],
+     [
+      "2026-08-16",
+      6.604
+     ],
+     [
+      "2026-08-17",
+      6.4825
+     ],
+     [
+      "2026-08-18",
+      6.4875
+     ],
+     [
+      "2026-08-19",
+      6.46
+     ],
+     [
+      "2026-08-20",
+      6.5795
+     ],
+     [
+      "2026-08-23",
+      6.599
+     ],
+     [
+      "2026-08-24",
+      6.7095
+     ],
+     [
+      "2026-08-25",
+      6.5945
+     ],
+     [
+      "2026-08-26",
+      6.587
+     ],
+     [
+      "2026-08-27",
+      6.562
+     ],
+     [
+      "2026-08-30",
+      6.5935
+     ],
+     [
+      "2026-08-31",
+      6.5065
+     ],
+     [
+      "2026-09-01",
+      6.501
+     ],
+     [
+      "2026-09-02",
+      6.577
+     ],
+     [
+      "2026-09-03",
+      6.597
+     ],
+     [
+      "2026-09-07",
+      6.739
+     ],
+     [
+      "2026-09-08",
+      6.8035
+     ],
+     [
+      "2026-09-09",
+      6.467
+     ],
+     [
+      "2026-09-10",
+      6.4695
+     ],
+     [
+      "2026-09-13",
+      6.33
+     ],
+     [
+      "2026-09-14",
+      6.3685
+     ],
+     [
+      "2026-09-15",
+      6.4315
+     ],
+     [
+      "2026-09-16",
+      6.5865
+     ],
+     [
+      "2026-09-17",
+      6.615
+     ],
+     [
+      "2026-09-20",
+      6.6865
+     ],
+     [
+      "2026-09-21",
+      6.7595
+     ],
+     [
+      "2026-09-22",
+      6.678
+     ],
+     [
+      "2026-09-23",
+      6.7185
+     ],
+     [
+      "2026-09-24",
+      6.6955
+     ],
+     [
+      "2026-09-27",
+      6.566
+     ],
+     [
+      "2026-09-28",
+      6.5435
+     ],
+     [
+      "2026-09-29",
+      6.559
+     ],
+     [
+      "2026-09-30",
+      6.482
+     ],
+     [
+      "2026-10-01",
+      6.492
+     ],
+     [
+      "2026-10-04",
+      6.5855
+     ],
+     [
+      "2026-10-05",
+      6.5945
+     ],
+     [
+      "2026-10-06",
+      6.5965
+     ],
+     [
+      "2026-10-07",
+      6.519
+     ],
+     [
+      "2026-10-08",
+      6.6425
+     ],
+     [
+      "2026-10-11",
+      6.6985
+     ],
+     [
+      "2026-10-12",
+      6.678
+     ],
+     [
+      "2026-10-13",
+      6.6115
+     ],
+     [
+      "2026-10-14",
+      6.5115
+     ],
+     [
+      "2026-10-15",
+      6.531
+     ],
+     [
+      "2026-10-18",
+      6.538
+     ],
+     [
+      "2026-10-19",
+      6.5665
+     ],
+     [
+      "2026-10-20",
+      6.543
+     ],
+     [
+      "2026-10-21",
+      6.3625
+     ],
+     [
+      "2026-10-22",
+      6.476
+     ],
+     [
+      "2026-10-25",
+      6.508
+     ],
+     [
+      "2026-10-26",
+      6.622
+     ],
+     [
+      "2026-10-27",
+      6.6415
+     ],
+     [
+      "2026-10-28",
+      6.581
+     ],
+     [
+      "2026-10-29",
+      6.4585
+     ],
+     [
+      "2026-11-02",
+      6.5435
+     ],
+     [
+      "2026-11-03",
+      6.3785
+     ],
+     [
+      "2026-11-04",
+      6.403
+     ],
+     [
+      "2026-11-05",
+      6.249
+     ],
+     [
+      "2026-11-06",
+      6.218
+     ],
+     [
+      "2026-11-09",
+      6.3285
+     ],
+     [
+      "2026-11-10",
+      6.2195
+     ],
+     [
+      "2026-11-11",
+      6.2745
+     ],
+     [
+      "2026-11-12",
+      6.1825
+     ],
+     [
+      "2026-11-13",
+      6.0795
+     ],
+     [
+      "2026-11-16",
+      5.9975
+     ],
+     [
+      "2026-11-17",
+      5.976
+     ],
+     [
+      "2026-11-18",
+      5.6595
+     ],
+     [
+      "2026-11-19",
+      5.625
+     ],
+     [
+      "2026-11-20",
+      5.477
+     ],
+     [
+      "2026-11-23",
+      5.627
+     ],
+     [
+      "2026-11-24",
+      5.3625
+     ],
+     [
+      "2026-11-25",
+      5.3325
+     ],
+     [
+      "2026-11-27",
+      5.517
+     ],
+     [
+      "2026-11-30",
+      5.462
+     ],
+     [
+      "2026-12-01",
+      5.504
+     ],
+     [
+      "2026-12-02",
+      5.589
+     ],
+     [
+      "2026-12-03",
+      5.618
+     ],
+     [
+      "2026-12-04",
+      5.578
+     ],
+     [
+      "2026-12-07",
+      5.469
+     ],
+     [
+      "2026-12-08",
+      5.5025
+     ],
+     [
+      "2026-12-09",
+      5.5785
+     ],
+     [
+      "2026-12-10",
+      5.475
+     ],
+     [
+      "2026-12-11",
+      5.389
+     ],
+     [
+      "2026-12-14",
+      5.235
+     ],
+     [
+      "2026-12-15",
+      5.2435
+     ],
+     [
+      "2026-12-16",
+      5.2225
+     ],
+     [
+      "2026-12-17",
+      5.4115
+     ],
+     [
+      "2026-12-18",
+      5.383
+     ],
+     [
+      "2026-12-21",
+      5.416
+     ],
+     [
+      "2026-12-22",
+      5.3885
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -213,7 +213,8 @@ def block(text, nums, lg, tag="p", cls="", calcs=None):
 
 def ref_card(r, lg, art_date):
     kind = r.get("kind", "web")
-    who = ", ".join(r.get("authors") or [])
+    who = r.get("authors") or []
+    who = who if isinstance(who, str) else ", ".join(who)
     bits = [x for x in (who, r.get("publisher"), str(r.get("date") or "")[:10]) if x]
     meta = " · ".join(e(x) for x in bits)
     chk = (r.get("checked") or {}).get("at", "")[:10] or art_date

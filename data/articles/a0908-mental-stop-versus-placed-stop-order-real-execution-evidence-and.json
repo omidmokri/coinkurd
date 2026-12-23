@@ -1,0 +1,1561 @@
+{
+ "slug": "a0908-mental-stop-versus-placed-stop-order-real-execution-evidence-and",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T18:09:34+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "GBPUSD",
+  "BTC"
+ ],
+ "snapshot": [
+  {
+   "id": "GBPUSD",
+   "name": "GBP/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.2786,
+   "chg_1d": 0.0,
+   "chg_1w": -0.3,
+   "chg_1m": -2.2,
+   "chg_1y": -5.18,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    []
+   ],
+   [
+    [
+     5
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     6
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [],
+    [
+     5
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [],
+    [
+     3
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [],
+    [
+     6
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    6
+   ],
+   [],
+   [
+    3,
+    10
+   ],
+   [
+    5
+   ],
+   []
+  ],
+  "mistakes": [
+   [
+    6
+   ],
+   [
+    7
+   ],
+   [
+    9
+   ],
+   []
+  ],
+  "terms": [
+   [
+    5
+   ],
+   [
+    7
+   ],
+   [
+    6
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "10000 × 1 ÷ 100",
+      "result": "100",
+      "given": {
+       "hypothetical account (USD)": 10000,
+       "hypothetical risk per trade (%)": 1
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1.2800 - 1.2750",
+      "result": "0.0050",
+      "given": {
+       "hypothetical stop level": 1.275
+      }
+     },
+     {
+      "expr": "100 ÷ 0.0050",
+      "result": "20000",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "20000 × (1.2800 - 1.2714)",
+      "result": "172",
+      "given": {}
+     },
+     {
+      "expr": "172 ÷ 10000 × 100",
+      "result": "1.72",
+      "given": {
+       "hypothetical account (USD)": 10000
+      }
+     },
+     {
+      "expr": "(172 - 100) ÷ 100 × 100",
+      "result": "72",
+      "given": {}
+     }
+    ],
+    [],
+    [
+     {
+      "expr": "(40832 - 126199) ÷ 126199 × 100",
+      "result": "-67.64",
+      "given": {}
+     },
+     {
+      "expr": "(126199 ÷ 40832 - 1) × 100",
+      "result": "209.07",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "حد ضرر ذهنی در برابر سفارش ثبت‌شده: شواهد اجرای واقعی و ریسک انحراف از برنامه",
+   "dek": "درک کنید که چرا حد ضرری که فقط در ذهن معامله‌گر است، در لحظهٔ فشار بارها به تأخیر می‌افتد، شواهد آزمایشگاهی و میدانی دربارهٔ اثر سفارش حد ضرر ثبت‌شده چه می‌گویند و هزینهٔ انحراف از برنامه را چگونه با دادهٔ همین هفته کمّی کنید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: غافلگیری بانک انگلستان و افت 65 درصدی بیت‌کوین از سقف",
+     "t": [
+      "روز 18 دسامبر 2026 بازار احتمال 80 درصدی افزایش نرخ بانک انگلستان را قیمت‌گذاری کرده بود، اما کمیتهٔ سیاست پولی با رأی 5 به 4 نرخ را در 4.00 درصد نگه داشت. با انتشار تصمیم، GBP/USD از حدود 1.2800 تا نزدیک 1.2714 افت کرد و سپس روز را حدود 0.30 درصد بالاتر بست. نرخ مرجع 22 دسامبر این جفت‌ارز 1.2786 است.",
+      "در بازار رمزارز، بیت‌کوین از سقف 126,199 دلاری اکتبر 2025 تا کف 40,832 دلار در 5 دسامبر پایین آمد و بیش از 65 درصد از سقف فاصله گرفت. قیمت پایانی 22 دسامبر در بایننس 48033.77 بوده است.",
+      "هر دو رویداد یک پرسش عملی را پیش می‌کشند: معامله‌گری که حد ضررش را فقط در ذهن داشت، در آن چند دقیقه یا چند ماه واقعاً چه کرد؟"
+     ]
+    },
+    {
+     "h": "مفهوم: حد ضرر ذهنی، سفارش توقف و تعهد پیشینی",
+     "t": [
+      "سفارش توقف یا حد ضرر (Stop-Loss Order) دستوری است که با رسیدن قیمت به سطح مشخص، فعال می‌شود و به سفارش بازار (Market Order) تبدیل می‌شود. سفارش بازار اجرای معامله را تضمین می‌کند، اما قیمت اجرا را تضمین نمی‌کند.",
+      "حد ضرر ذهنی (Mental Stop) همان سطح خروج است، با این تفاوت که اجرای آن به تصمیم لحظه‌ای معامله‌گر وابسته است. از نظر رفتاری، تفاوت این دو، تفاوت میان «تعهد پیشینی» (Ex-ante Commitment) و «تصمیم در لحظه» است؛ لحظه‌ای که طبق نظریهٔ چشم‌انداز، تابع ارزش در ناحیهٔ زیان معمولاً محدب است و فرد در انتخاب میان زیان قطعی و ریسک، به ریسک‌پذیری متمایل می‌شود."
+     ]
+    },
+    {
+     "h": "تحقیقات تجربی: یادآور کافی نیست، تعهد خودکار کار می‌کند",
+     "t": [
+      "اودین با بررسی سوابق معاملاتی 10,000 حساب در یک کارگزاری تخفیفی نشان داد سرمایه‌گذاران به‌شدت ترجیح می‌دهند سهام سودده را بفروشند تا زیان‌ده را؛ رفتاری که با عملکرد بعدی پرتفوی توجیه نمی‌شود. این همان اثر تمایلی (Disposition Effect) است.",
+      "فیشباخر، هوفمن و شودر در یک آزمایش کنترل‌شده مستقیماً حد ضرر ذهنی و ثبت‌شده را مقایسه کردند: گروهی که امکان فروش خودکار با حد ضرر و حد سود داشت، اثر تمایلی را به‌طور معنادار کاهش داد، اما گروهی که فقط هنگام رسیدن قیمت به حد، «یادآور» برنامهٔ فروش را دریافت می‌کرد، چنین کاهشی نشان نداد. نتیجهٔ آن‌ها: امکان تعهد پیشینی به فروش خودکار در زیان، علت کاهش اثر تمایلی است.",
+      "کامینسکی و لو نشان دادند در فراوانی‌های نمونه‌گیری بلندتر، برخی سیاست‌های حد ضرر می‌توانند بازده مورد انتظار را افزایش و نوسان را به‌طور قابل‌توجهی کاهش دهند. در مقابل، اوسلر نشان داد سفارش‌های حد ضرر در سطوح خوشه‌ای، روندها را تشدید و گاهی موجی فعال می‌شوند و به آبشار قیمتی دامن می‌زنند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: از برنامهٔ مکتوب تا سفارش در سامانه",
+     "t": [
+      "سطح خروج را پیش از ورود و بر پایهٔ ساختار بازار تعیین و همان لحظه به‌صورت سفارش ثبت کنید؛ یافتهٔ فیشباخر و همکاران نشان می‌دهد ثبت، و نه صرفاً یادآوری، رفتار را تغییر می‌دهد.",
+      "اندازهٔ موقعیت را از فاصلهٔ حد ضرر استخراج کنید، نه برعکس؛ ریسک هر معامله باید درصد ثابتی از حساب باشد.",
+      "خطر لغزش را بپذیرید و بسنجید: سفارش توقف به سفارش بازار تبدیل می‌شود و در شکاف قیمتی یا نقدشوندگی کم، ممکن است بدتر از سطح تعیین‌شده اجرا شود.",
+      "از سطوح شلوغ و آشکار دوری کنید، زیرا تجمع حد ضررها در آن‌ها می‌تواند آبشار قیمتی بسازد."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: هزینهٔ انحراف از برنامه در روز تصمیم بانک انگلستان",
+     "t": [
+      "گام 1، ریسک مجاز: حساب فرضی 10,000 دلاری با ریسک 1 درصد در هر معامله، یعنی حداکثر زیان برنامه‌ریزی‌شده 100 دلار.",
+      "گام 2، اندازهٔ موقعیت: خرید فرضی GBP/USD در 1.2800 با حد ضرر فرضی 1.2750؛ فاصلهٔ 0.0050 است و اندازهٔ موقعیت 20,000 واحد پوند می‌شود.",
+      "گام 3، حد ضرر ذهنی با تأخیر: اگر معامله‌گر در لحظهٔ افت مردد بماند و در کف جلسه، 1.2714، خارج شود، زیان 172 دلار یعنی 1.72 درصد حساب است؛ 72 درصد بیش از زیان برنامه‌ریزی‌شده. (با سفارش ثبت‌شده هم ممکن است لغزش رخ دهد، اما سطح خروج از پیش قفل شده است.)",
+      "گام 4، دام تقویت رفتار: پوند همان روز حدود 0.30 درصد بالاتر بسته شد؛ معامله‌گری که اصلاً خارج نشد، این بار زیانی ندید. همین «پاداش» تصادفی است که حذف حد ضرر را در ذهن عادی می‌کند.",
+      "گام 5، روی دیگر سکه: در بیت‌کوین، افت از 126,199 به 40,832 دلار برابر -67.64 درصد بود و برای بازگشت به سقف، رشدی 209.07 درصدی لازم است. حد ضرری که در ذهن ماند و اجرا نشد، در چنین مسیری زیان را به چند برابر برنامه رساند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "سفارش ثبت‌شده هم بی‌خطر نیست: در رویداد ین ژانویهٔ 2019، در حدود 30 ثانیه دلار استرالیا 3 درصد در برابر دلار آمریکا افت کرد، نقدشوندگی فصلی کم بود و کارگزاری‌های خرد موقعیت‌ها را با سفارش‌های حد ضرر خودکار نقد کردند؛ شرایط ظرف چند دقیقه به حالت عادی بازگشت.",
+      "«هر بار که قاعده‌ات را می‌شکنی و سود می‌کنی، بازار وامی کوچک به تو داده است؛ سررسید این وام همیشه بدترین روز ممکن است.» — امید دباغچی مکری",
+      "جابه‌جا کردن حد ضرر ثبت‌شده به سمت دورتر، همان حد ضرر ذهنی است با ظاهری دیگر. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "سطح خروج را پیش از ورود نوشته و هم‌زمان در سامانه ثبت کرده‌ام.",
+    "اندازهٔ موقعیت را از فاصلهٔ حد ضرر و درصد ریسک ثابت محاسبه کرده‌ام.",
+    "زمان انتشار تصمیم‌های بانک مرکزی و ساعات کم‌نقدشوندگی را می‌دانم.",
+    "احتمال لغزش سفارش توقف را در محاسبهٔ زیان لحاظ کرده‌ام.",
+    "هر انحراف از برنامه را در دفتر معاملات ثبت و بازبینی می‌کنم."
+   ],
+   "mistakes": [
+    "تکیه بر یادآور یا هشدار قیمت به‌جای سفارش ثبت‌شده.",
+    "نگه‌داشتن موقعیت زیان‌ده به امید بازگشت و فروش زودهنگام موقعیت سودده.",
+    "گذاشتن حد ضرر روی سطوح آشکار و شلوغ.",
+    "نتیجه‌گیری از یک بار شکستن قاعده که اتفاقاً سودده بود."
+   ],
+   "terms": [
+    [
+     "Stop-Loss Order",
+     "سفارشی که با رسیدن قیمت به سطح تعیین‌شده به سفارش بازار تبدیل می‌شود."
+    ],
+    [
+     "Disposition Effect",
+     "تمایل به فروش زودهنگام سودها و نگه‌داشتن طولانی زیان‌ها."
+    ],
+    [
+     "Ex-ante Commitment",
+     "تعهد پیش از رویداد به یک اقدام مشخص، مانند فروش خودکار در زیان."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "GBP/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "GBP/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.2786 on 2026-12-22; change over 1 day: 0.0%; change over 1 week: -0.3%; change over 1 month: -2.2%; change over 1 year: -5.18%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Bailey's swing vote and the pound's wild Thursday",
+   "url": "https://www.babypips.com/news/headline-baileys-swing-vote-and-the-pounds-wild-thursday-2026-12-18",
+   "publisher": "BabyPips",
+   "date": "2026-12-18",
+   "excerpt": "Markets had priced in an 80% chance of a rate hike, but the Bank of England (BOE) had other plans. ... catching traders who had largely expected a 25 bps hike off guard. ... the Monetary Policy Committee voted 5 to 4 to keep its benchmark interest rate at 4.00% ... five voted to hold rates steady, while four wanted to raise them to 4.25%. ... once the announcement hit at noon London time, the pound took a hit across the board. ... GBP/USD tumbled from around 1.2800 to a session low near 1.2714 ... helped GBP/USD erase its losses and finish roughly 0.30% higher on the day.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin lost over 65% from its record high: What went wrong and what comes next",
+   "url": "https://www.fxstreet.com/cryptocurrencies/news/bitcoin-lost-over-65-from-its-record-high-what-went-wrong-and-what-comes-next-202612181322",
+   "publisher": "FXStreet",
+   "date": "2026-12-18",
+   "excerpt": "reached a new all-time high of $126,199 in October 2025 ... reaching a yearly low of $40,832 on December 5. ... as of December 18, trades around $44,700. ... Bitcoin had fallen over 65% from its October 2025 all-time high ... net flows for the year were $6.93 billion in outflows through mid-December.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "ref",
+   "title": "Types of Orders",
+   "url": "https://www.investor.gov/introduction-markets/how-markets-work/types-orders",
+   "publisher": "U.S. Securities and Exchange Commission (Investor.gov)",
+   "date": "2026-12-23",
+   "excerpt": "A market order is an order to buy or sell a security immediately. ... guarantees that the order will be executed, but does not guarantee the execution price ... the last-traded price is not necessarily the price at which a market order will be executed ... A limit order is an order to buy or sell a security at a specific price or better. ... A buy limit order can only be executed at the limit price or lower. ... A stop order, also referred to as a stop-loss order is an order to buy or sell a stock once the price of the stock reaches the specified price. ... a stop order becomes a market order",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "The Causal Effect of Stop-Loss and Take-Gain Orders on the Disposition Effect",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v30y2017i6p2110-2129..html",
+   "publisher": "Oxford University Press",
+   "date": "2017-06-01",
+   "excerpt": "We investigate whether automatic selling devices causally reduce investors' disposition effect (DE) in a laboratory experiment. ... Investors in the treatment group use stop-loss and take-gain options to automatically sell assets. In addition, we introduce a reminder condition that reminds investors about their selling plan if a limit is hit. Results show that the automatic selling device treatment significantly reduces the DEs, but the reminder treatment does not. Thus, the opportunity to ex ante commit to automatically selling at a loss causally reduces the disposition effect.",
+   "authors": "Urs Fischbacher, Gerson Hoffmann, Simeon Schudy",
+   "venue": "Review of Financial Studies 30(6), 2110-2129",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Are Investors Reluctant to Realize Their Losses?",
+   "url": "https://faculty.haas.berkeley.edu/odean/papers/disposition/disposition.html",
+   "publisher": "Wiley (Journal of Finance)",
+   "date": "1998-10-01",
+   "excerpt": "I test the disposition effect, the tendency of investors to hold losing investments too long and sell winning investments too soon, by analysing trading records for 10,000 accounts at a large discount brokerage house. These investors demonstrate a strong preference for realizing winners rather than losers. Their behavior does not appear to be motivated by a desire to rebalance portfolios, or to avoid the higher trading costs of low price stocks. Nor is it justified by subsequent portfolio performance. For taxable investments it is non-optimal and leads to lower after-tax returns. Tax-motivated selling is most evident in December.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "When do stop-loss rules stop losses?",
+   "url": "https://econpapers.repec.org/RePEc:eee:finmar:v:18:y:2014:i:c:p:234-254",
+   "publisher": "Elsevier",
+   "date": "2014",
+   "excerpt": "We propose a simple analytical framework to measure the value added or subtracted by stop-loss rules ... we provide an empirical analysis of stop-loss policies applied to a buy-and-hold strategy ... At longer sampling frequencies, certain stop-loss policies can increase expected return while substantially reducing volatility, consistent with their objectives in practical applications.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Stop-loss orders and price cascades in currency markets",
+   "url": "https://ideas.repec.org/p/fip/fednsr/150.html",
+   "publisher": "Federal Reserve Bank of New York; Journal of International Money and Finance",
+   "date": "2005-03-01",
+   "excerpt": "Exchange rate trends are unusually rapid when rates reach exchange rate levels at which stop-loss order have been documented to cluster. ... The response to stop-loss orders is larger than the response to take-profit orders ... The response to stop-loss orders lasts longer than the response to take-profit orders. ... Most results are statistically significant for hours, although not for days. ... Together, these results indicate that stop-loss orders propagate trends ... are sometimes triggered in waves, contributing to price cascades.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Statement on Monetary Policy – February 2019, Box B: The Recent Japanese Yen Flash Event",
+   "url": "https://www.rba.gov.au/publications/smp/2019/feb/box-b-the-recent-japanese-yen-flash-event.html",
+   "publisher": "Reserve Bank of Australia",
+   "date": "2019-02-08",
+   "excerpt": "over the span of about 30 seconds ... (to be around 7 per cent lower against the yen ... the yen appreciated by 3 per cent against the US dollar ... the Australian dollar depreciated by 3 per cent against the US dollar ... Market conditions then recovered within a few minutes. ... bid-ask spreads returned to normal levels within an hour. ... market liquidity was seasonably low at this time of the day and year ... Japanese banks, many of whom act as foreign exchange market-makers, were closed for a public holiday in Japan. ... Retail brokers will automatically liquidate these positions (via ‘stop loss’ orders)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Prospect Theory: An Analysis of Decision under Risk",
+   "url": "https://www.econometricsociety.org/publications/econometrica/1979/03/01/prospect-theory-analysis-decision-under-risk",
+   "publisher": "The Econometric Society",
+   "date": "1979-03-01",
+   "excerpt": "The value function is normally concave for gains, commonly convex for losses ... value is assigned to gains and losses rather than to final assets ... risk seeking in choices involving sure losses.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 959,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 908,
+ "queue_by": "editor",
+ "publish_at": "2027-05-23T04:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "GBPUSD",
+    "name": "GBP/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      1.3221
+     ],
+     [
+      "2026-07-01",
+      1.324
+     ],
+     [
+      "2026-07-02",
+      1.3306
+     ],
+     [
+      "2026-07-03",
+      1.3355
+     ],
+     [
+      "2026-07-06",
+      1.3345
+     ],
+     [
+      "2026-07-07",
+      1.3386
+     ],
+     [
+      "2026-07-08",
+      1.3348
+     ],
+     [
+      "2026-07-09",
+      1.3396
+     ],
+     [
+      "2026-07-10",
+      1.3423
+     ],
+     [
+      "2026-07-13",
+      1.3388
+     ],
+     [
+      "2026-07-14",
+      1.3384
+     ],
+     [
+      "2026-07-15",
+      1.3404
+     ],
+     [
+      "2026-07-16",
+      1.3511
+     ],
+     [
+      "2026-07-17",
+      1.3437
+     ],
+     [
+      "2026-07-20",
+      1.346
+     ],
+     [
+      "2026-07-21",
+      1.3401
+     ],
+     [
+      "2026-07-22",
+      1.3368
+     ],
+     [
+      "2026-07-23",
+      1.3352
+     ],
+     [
+      "2026-07-24",
+      1.3324
+     ],
+     [
+      "2026-07-27",
+      1.3317
+     ],
+     [
+      "2026-07-28",
+      1.3287
+     ],
+     [
+      "2026-07-29",
+      1.3289
+     ],
+     [
+      "2026-07-30",
+      1.3389
+     ],
+     [
+      "2026-07-31",
+      1.3421
+     ],
+     [
+      "2026-08-03",
+      1.347
+     ],
+     [
+      "2026-08-04",
+      1.3446
+     ],
+     [
+      "2026-08-05",
+      1.3479
+     ],
+     [
+      "2026-08-06",
+      1.3467
+     ],
+     [
+      "2026-08-07",
+      1.345
+     ],
+     [
+      "2026-08-10",
+      1.3504
+     ],
+     [
+      "2026-08-11",
+      1.35
+     ],
+     [
+      "2026-08-12",
+      1.3525
+     ],
+     [
+      "2026-08-13",
+      1.3492
+     ],
+     [
+      "2026-08-14",
+      1.3537
+     ],
+     [
+      "2026-08-17",
+      1.3559
+     ],
+     [
+      "2026-08-18",
+      1.3526
+     ],
+     [
+      "2026-08-19",
+      1.3556
+     ],
+     [
+      "2026-08-20",
+      1.3626
+     ],
+     [
+      "2026-08-21",
+      1.3656
+     ],
+     [
+      "2026-08-24",
+      1.3634
+     ],
+     [
+      "2026-08-25",
+      1.3632
+     ],
+     [
+      "2026-08-26",
+      1.363
+     ],
+     [
+      "2026-08-27",
+      1.3582
+     ],
+     [
+      "2026-08-28",
+      1.3583
+     ],
+     [
+      "2026-08-31",
+      1.3539
+     ],
+     [
+      "2026-09-01",
+      1.3531
+     ],
+     [
+      "2026-09-02",
+      1.3483
+     ],
+     [
+      "2026-09-03",
+      1.3497
+     ],
+     [
+      "2026-09-04",
+      1.353
+     ],
+     [
+      "2026-09-07",
+      1.3531
+     ],
+     [
+      "2026-09-08",
+      1.3546
+     ],
+     [
+      "2026-09-09",
+      1.3565
+     ],
+     [
+      "2026-09-10",
+      1.352
+     ],
+     [
+      "2026-09-11",
+      1.3508
+     ],
+     [
+      "2026-09-14",
+      1.3494
+     ],
+     [
+      "2026-09-15",
+      1.3483
+     ],
+     [
+      "2026-09-16",
+      1.3456
+     ],
+     [
+      "2026-09-17",
+      1.3376
+     ],
+     [
+      "2026-09-18",
+      1.3344
+     ],
+     [
+      "2026-09-21",
+      1.3395
+     ],
+     [
+      "2026-09-22",
+      1.3363
+     ],
+     [
+      "2026-09-23",
+      1.3276
+     ],
+     [
+      "2026-09-24",
+      1.322
+     ],
+     [
+      "2026-09-25",
+      1.3252
+     ],
+     [
+      "2026-09-28",
+      1.3263
+     ],
+     [
+      "2026-09-29",
+      1.3247
+     ],
+     [
+      "2026-09-30",
+      1.3286
+     ],
+     [
+      "2026-10-01",
+      1.3234
+     ],
+     [
+      "2026-10-02",
+      1.3201
+     ],
+     [
+      "2026-10-05",
+      1.3225
+     ],
+     [
+      "2026-10-06",
+      1.3276
+     ],
+     [
+      "2026-10-07",
+      1.3205
+     ],
+     [
+      "2026-10-08",
+      1.3207
+     ],
+     [
+      "2026-10-09",
+      1.322
+     ],
+     [
+      "2026-10-12",
+      1.3235
+     ],
+     [
+      "2026-10-13",
+      1.3247
+     ],
+     [
+      "2026-10-14",
+      1.3267
+     ],
+     [
+      "2026-10-15",
+      1.3247
+     ],
+     [
+      "2026-10-16",
+      1.3335
+     ],
+     [
+      "2026-10-19",
+      1.3331
+     ],
+     [
+      "2026-10-20",
+      1.3347
+     ],
+     [
+      "2026-10-21",
+      1.3402
+     ],
+     [
+      "2026-10-22",
+      1.3376
+     ],
+     [
+      "2026-10-23",
+      1.3368
+     ],
+     [
+      "2026-10-26",
+      1.3348
+     ],
+     [
+      "2026-10-27",
+      1.3328
+     ],
+     [
+      "2026-10-28",
+      1.3288
+     ],
+     [
+      "2026-10-29",
+      1.3317
+     ],
+     [
+      "2026-10-30",
+      1.3399
+     ],
+     [
+      "2026-11-02",
+      1.3419
+     ],
+     [
+      "2026-11-03",
+      1.3411
+     ],
+     [
+      "2026-11-04",
+      1.35
+     ],
+     [
+      "2026-11-05",
+      1.3459
+     ],
+     [
+      "2026-11-06",
+      1.3385
+     ],
+     [
+      "2026-11-09",
+      1.3416
+     ],
+     [
+      "2026-11-10",
+      1.3423
+     ],
+     [
+      "2026-11-11",
+      1.3307
+     ],
+     [
+      "2026-11-12",
+      1.3256
+     ],
+     [
+      "2026-11-13",
+      1.3227
+     ],
+     [
+      "2026-11-16",
+      1.3198
+     ],
+     [
+      "2026-11-17",
+      1.3191
+     ],
+     [
+      "2026-11-18",
+      1.3168
+     ],
+     [
+      "2026-11-19",
+      1.3151
+     ],
+     [
+      "2026-11-20",
+      1.3125
+     ],
+     [
+      "2026-11-23",
+      1.3074
+     ],
+     [
+      "2026-11-24",
+      1.3098
+     ],
+     [
+      "2026-11-25",
+      1.306
+     ],
+     [
+      "2026-11-26",
+      1.3104
+     ],
+     [
+      "2026-11-27",
+      1.3122
+     ],
+     [
+      "2026-11-30",
+      1.3048
+     ],
+     [
+      "2026-12-01",
+      1.3056
+     ],
+     [
+      "2026-12-02",
+      1.3019
+     ],
+     [
+      "2026-12-03",
+      1.2982
+     ],
+     [
+      "2026-12-04",
+      1.2949
+     ],
+     [
+      "2026-12-07",
+      1.2986
+     ],
+     [
+      "2026-12-08",
+      1.2991
+     ],
+     [
+      "2026-12-09",
+      1.3047
+     ],
+     [
+      "2026-12-10",
+      1.3013
+     ],
+     [
+      "2026-12-11",
+      1.2957
+     ],
+     [
+      "2026-12-14",
+      1.2873
+     ],
+     [
+      "2026-12-15",
+      1.2825
+     ],
+     [
+      "2026-12-16",
+      1.276
+     ],
+     [
+      "2026-12-17",
+      1.2774
+     ],
+     [
+      "2026-12-18",
+      1.2796
+     ],
+     [
+      "2026-12-21",
+      1.2786
+     ],
+     [
+      "2026-12-22",
+      1.2786
+     ]
+    ]
+   },
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1667 @@
+{
+ "slug": "a0678-tracking-error-of-index-etfs-and-premiums-or-discounts-to-nav-on",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T18:08:00+00:00",
+ "cat": "stocks",
+ "level": "intermediate",
+ "markets": [
+  "SPX",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3,
+     4,
+     2,
+     1
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     6
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     7,
+     13
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     8,
+     13
+    ],
+    [
+     7
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     13,
+     8
+    ],
+    [
+     7
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   [
+    [
+     7,
+     8
+    ],
+    [],
+    [
+     9,
+     11
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    12
+   ],
+   [
+    8,
+    13
+   ],
+   [
+    7
+   ],
+   [
+    7,
+    8
+   ]
+  ],
+  "mistakes": [
+   [
+    7,
+    9
+   ],
+   [
+    11
+   ],
+   [
+    13
+   ]
+  ],
+  "terms": [
+   [
+    12
+   ],
+   [
+    6
+   ],
+   [
+    11
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "(12 - 8 + 12 - 8 + 2) ÷ 5",
+      "result": "2",
+      "given": {
+       "hypothetical daily tracking differences (bp): day 1": 12,
+       "day 2": -8,
+       "day 3": 12,
+       "day 4": -8,
+       "day 5": 2
+      }
+     },
+     {
+      "expr": "10 × 10 + 10 × 10 + 10 × 10 + 10 × 10 + 0",
+      "result": "400",
+      "given": {}
+     },
+     {
+      "expr": "400 ÷ (5 - 1)",
+      "result": "100",
+      "given": {}
+     },
+     {
+      "expr": "10 × 10",
+      "result": "100",
+      "given": {
+       "square root of 100 (checked by squaring)": 10
+      }
+     }
+    ],
+    [
+     {
+      "expr": "(49.40 - 50.00) ÷ 50.00 × 100",
+      "result": "-1.2",
+      "given": {
+       "hypothetical NAV (USD)": 50.0,
+       "hypothetical closing price (USD)": 49.4
+      }
+     },
+     {
+      "expr": "1.2 × 100",
+      "result": "120",
+      "given": {}
+     },
+     {
+      "expr": "120 ÷ 31",
+      "result": "3.9",
+      "given": {}
+     },
+     {
+      "expr": "120 ÷ 15",
+      "result": "8",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100 × (1 + 0.1 ÷ 100)",
+      "result": "100.1",
+      "given": {
+       "hypothetical starting NAV": 100,
+       "hypothetical starting premium (%)": 0.1,
+       "hypothetical NAV after the shock": 97
+      }
+     },
+     {
+      "expr": "97 × (1 - 1.2 ÷ 100)",
+      "result": "95.836",
+      "given": {}
+     },
+     {
+      "expr": "(95.836 ÷ 100.1 - 1) × 100",
+      "result": "-4.26",
+      "given": {}
+     },
+     {
+      "expr": "-4.26 - (-3)",
+      "result": "-1.26",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "26 ÷ 17",
+      "result": "1.53",
+      "given": {}
+     },
+     {
+      "expr": "120 ÷ 100",
+      "result": "1.2",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "انحراف ردیابی ETFهای شاخصی و پرمیوم یا دیسکانت به NAV در روزهای پرتلاطم",
+   "dek": "بیاموزید که چرا قیمت ETF شاخصی در روزهای پرتلاطم از ارزش خالص دارایی (NAV) فاصله می‌گیرد، انحراف ردیابی را چگونه از اختلاف بازده‌های روزانه محاسبه کنید و چگونه تغییر پرمیوم می‌تواند بازده قیمتی صندوق را از بازده شاخص جدا کند.",
+   "sections": [
+    {
+     "h": "بستر موضوع: یک ماه پرنوسان و جریان ورودی بی‌سابقه به ETFها",
+     "t": [
+      "شاخص VIX در 10 دسامبر با جهش 26.5 درصدی حدود 26 بسته شد و در صدک 93.8 یک سال گذشته قرار گرفت؛ در همان هفته داو جونز 1,767 واحد افت کرد و دومین هفتهٔ بد سال 2026 را ثبت کرد. اکنون VIX با افت هفتگی -30.92 درصد روی 17.0 است و S&P 500 در 21 دسامبر روی 7349.16 بسته شد.",
+      "همزمان، طبق InvestmentNews حدود 2 تریلیون دلار در 2026 وارد ETFها و محصولات قابل‌معاملهٔ آمریکا شده که نزدیک 40 درصد بیش از 2025 است و صندوق‌های سهامی حدود 1.3 تریلیون دلار آن را جذب کرده‌اند. هر چه سهم سرمایهٔ شاخصی بزرگ‌تر شود، کیفیت ردیابی و فاصلهٔ قیمت از NAV برای سرمایه‌گذار مهم‌تر می‌شود."
+     ]
+    },
+    {
+     "h": "مفهوم: دو شکاف متفاوت، یکی در NAV و یکی در قیمت",
+     "t": [
+      "انحراف ردیابی (Tracking Error) به تعریف رایج، انحراف معیار اختلاف بازده پرتفوی و شاخص است؛ صندوق شاخصی انتظار می‌رود پیش از هزینه‌ها بازده شاخص را دقیقاً تکرار کند و انحراف ردیابی حداقلی داشته باشد. میانگین همین اختلاف را «تفاوت ردیابی» (Tracking Difference) می‌نامند که بیشتر هزینه‌ها و نشتی‌های ساختاری را نشان می‌دهد.",
+      "شکاف دوم میان قیمت معامله و NAV است. اگر NAV صندوقی 100.00 دلار و قیمت بازار 100.80 دلار باشد، پرمیوم 0.8 درصد است و قیمت 99.20 دلار به معنای دیسکانت 0.8 درصد است. انحراف ردیابی بر پایهٔ NAV کیفیت مدیریت پرتفوی را می‌سنجد؛ تجربهٔ واقعی سرمایه‌گذار اما بر پایهٔ قیمت است.",
+      "سازوکار خلق و بازخرید واحدها توسط مشارکت‌کنندگان مجاز قرار است این شکاف را ببندد؛ اما شلایفر و ویشنی یادآوری می‌کنند آربیتراژ واقعی سرمایه و ریسک می‌خواهد و در شرایط حدی، وقتی قیمت‌ها از ارزش بنیادی دور می‌شوند، ممکن است بی‌اثر شود."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: اندازه، ماندگاری و نقش نقدشوندگی",
+     "t": [
+      "انگل و سرکار (2006) انحراف معیار پرمیوم ETFهای داخلی آمریکا را به‌طور میانگین 15 واحد پایه و نیمه‌عمر آن را حدود 5.6 دقیقه یافتند؛ در 16 ETF بین‌المللی میانگین پرمیوم 34.8 واحد پایه بود و دوره‌ها تقریباً 3 ساعت و گاه چند روز طول می‌کشید.",
+      "پتاجیستو (2017) نشان داد انحراف‌ها معمولاً در باندی حدود 200 واحد پایه قرار دارند و در صندوق‌های دارای اوراق بین‌المللی یا کم‌نقد بزرگ‌ترند؛ پس از کنترل قیمت‌گذاری کهنه، باند میانگین هنوز حدود 100 واحد پایه است. راپاپورت و توزون میانگین قیمت‌گذاری نادرست را برای ETFهای سهامی 8 و برای ETFهای اوراق 31 واحد پایه گزارش کردند.",
+      "حداد، موریرا و مویر (2021) بحران اوراق در کووید-19 را بررسی کردند: ETFهای اوراق زیر NAV معامله شدند و بهترین توضیح، نیاز حاد به نقدینگی نزد سرمایه‌گذاران خاص اوراق مانند صندوق‌های مشترک بود. در مقابل، بن‌دیوید، فرانزونی و موسوی (2018) نشان دادند سهام با مالکیت بیشتر ETF نوسان بالاتری دارند؛ یعنی کانال آربیتراژ ETF خود می‌تواند نوسان را به دارایی پایه منتقل کند.",
+      "نمونهٔ اخیرتر: در 30 ژانویه 2026 صندوق نقره SLV برای مدتی با دیسکانت 19.33 درصد نسبت به NAV معامله شد، در حالی که دیسکانت GLD در همان زمان 2.84 درصد بود."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: پایش ETF در روز پرتلاطم",
+     "t": [
+      "بازده روزانهٔ NAV را با بازده شاخص مقایسه کنید و میانگین و انحراف معیار اختلاف را در پنجرهٔ غلتان بسازید.",
+      "پرمیوم یا دیسکانت پایانی را جداگانه ثبت کنید و آن را با باند معمول همان دسته (سهام داخلی، بین‌المللی، اوراق) مقایسه کنید.",
+      "بازده قیمتی را به دو جزء تجزیه کنید: بازده NAV و تغییر پرمیوم؛ جزء دوم در روزهای ترس می‌تواند بزرگ‌تر از هزینه‌های سالانه باشد.",
+      "اگر بازار دارایی پایه بسته یا کم‌نقد است، NAV کهنه است و دیسکانت ظاهری ممکن است کشف قیمت باشد، نه قیمت‌گذاری نادرست."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: انحراف ردیابی و اثر دیسکانت",
+     "t": [
+      "گام 1، تفاوت و انحراف ردیابی: فرض کنید اختلاف بازده روزانهٔ NAV یک ETF شاخصی و شاخص در پنج روز به ترتیب 12، -8، 12، -8 و 2 واحد پایه باشد (فرضی). میانگین 2 واحد پایه است؛ انحراف‌ها از میانگین 10 و -10 و 0 هستند، مجموع مربعات 400 و واریانس نمونه 100 می‌شود؛ انحراف ردیابی روزانه 10 واحد پایه است.",
+      "گام 2، دیسکانت روز پرتلاطم: فرض کنید NAV یک ETF اوراق 50.00 دلار و قیمت پایانی 49.40 دلار باشد (فرضی)؛ دیسکانت 1.2 درصد یا 120 واحد پایه است، یعنی 3.9 برابر میانگین 31 واحد پایه‌ای که راپاپورت و توزون برای ETFهای اوراق گزارش کردند و 8 برابر انحراف معیار 15 واحد پایه‌ای پرمیوم ETFهای داخلی سهام.",
+      "گام 3، جداشدن بازده قیمتی از NAV: صندوقی با NAV فرضی 100 و پرمیوم اولیهٔ 0.1 درصد قیمت 100.1 دارد. اگر در روز ترس NAV به 97 برسد (افت 3 درصد) و پرمیوم به دیسکانت 1.2 درصد تبدیل شود، قیمت 95.836 و بازده قیمتی -4.26 درصد می‌شود؛ یعنی 1.26 واحد درصد بیشتر از افت NAV، تنها به خاطر تغییر پرمیوم.",
+      "گام 4، مقایسه با نوسان بازار: VIX از حدود 26 در 10 دسامبر به 17.0 رسیده؛ نسبت 1.53. در هفتهٔ پرترس، همان دیسکانت 120 واحد پایه‌ای برابر 1.2 درصد است، در حالی که هزینهٔ سالانهٔ بسیاری از ETFهای شاخصی تنها کسری از یک درصد است؛ یک روز پرتلاطم می‌تواند بیش از هزینهٔ سالانه بر بازده سرمایه‌گذار اثر بگذارد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "سفارش بازار در لحظهٔ آشفتگی ممکن است با دیسکانت بزرگ اجرا شود؛ مقایسهٔ قیمت با NAV لحظه‌ای (iNAV) پیش از اجرا ضروری است.",
+      "«ارزش دفتری، ارزش بازار و ارزش ذاتی سه عکس از یک چهره‌اند در سه نور متفاوت؛ تحلیلگر کسی است که چهره را از پشت هر سه عکس بشناسد.» — امید دباغچی مکری",
+      "دیسکانت ETF اوراق در بحران همیشه «ارزانی» نیست؛ ممکن است NAV بر پایهٔ قیمت‌های کهنه باشد و ETF قیمت واقعی‌تر را نشان دهد. تصمیم بر پایهٔ فرض «بازگشت حتمی به NAV» ریسک محدودیت آربیتراژ را نادیده می‌گیرد.",
+      "اعداد اختلاف بازده، NAV و پرمیوم در مثال فرضی‌اند و فقط سازوکار محاسبه را نشان می‌دهند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "آیا انحراف ردیابی بر پایهٔ NAV و تفاوت ردیابی جداگانه محاسبه شده‌اند؟",
+    "آیا پرمیوم یا دیسکانت با باند معمول همان دستهٔ ETF مقایسه شده است؟",
+    "آیا بازده قیمتی به بازده NAV و تغییر پرمیوم تجزیه شده است؟",
+    "آیا ساعت معاملات بازار دارایی پایه و کهنگی احتمالی NAV بررسی شده است؟"
+   ],
+   "mistakes": [
+    "برابر دانستن انحراف ردیابی کم با تجربهٔ قیمتی بی‌دردسر در روزهای ترس.",
+    "تفسیر هر دیسکانت به‌عنوان فرصت آربیتراژ بدون در نظر گرفتن هزینه و سرمایهٔ لازم.",
+    "مقایسهٔ پرمیوم ETF اوراق با معیار ETFهای سهامی."
+   ],
+   "terms": [
+    [
+     "Tracking Error",
+     "انحراف معیار اختلاف بازده صندوق و شاخص مرجع."
+    ],
+    [
+     "NAV Premium/Discount",
+     "فاصلهٔ قیمت بازار ETF از ارزش خالص دارایی هر واحد، به درصد NAV."
+    ],
+    [
+     "Limits to Arbitrage",
+     "محدودیت‌های سرمایه و ریسک که مانع بسته شدن کامل شکاف قیمت و ارزش می‌شوند."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "VIX Today: What Wall Street's Fear Gauge Is Telling Investors This Morning",
+   "url": "https://247wallst.com/investing/2026/12/11/vix-today-what-wall-streets-fear-gauge-is-telling-investors-this-morning/",
+   "publisher": "24/7 Wall St.",
+   "date": "2026-12-11",
+   "excerpt": "closed at about 26 on December 10, up 26.5% from the prior session, as fears about AI funding hit tech stocks. ... The recent peak was almost 36 on November 20. ... The 5.5-point jump pushed the VIX into the 25 to 30 zone, which historically signals high fear. ... Thursday's close ranks in the 93.8 percentile of the past year, well above the 12-month average of about 18.5.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Dow Slides 1,767 Points as Hawkish Fed, Sticky 3.7% CPI and AI Funding Pause Trigger Second-Worst Week of 2026",
+   "url": "https://hdfcsky.com/news/dow-slides-1767-points-as-hawkish-fed-sticky-3-7percent-cpi-and-ai-funding-pause-trigger-second-worst-week-of-2026",
+   "publisher": "HDFC Sky",
+   "date": "2026-12-12",
+   "excerpt": "Dow Slides 1,767 Points as Hawkish Fed, Sticky 3.7% CPI and AI Funding Pause Trigger Second-Worst Week of 2026 ... renewed doubts over the financing of artificial-intelligence infrastructure combined to suppress risk appetite",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "ETF flows hit $2 trillion as investors pile into large caps and bonds",
+   "url": "https://www.investmentnews.com/equities/etf-flows-top-2-trillion-as-investors-pile-into-large-caps-and-bonds/269545",
+   "publisher": "InvestmentNews",
+   "date": "2026-12-17",
+   "excerpt": "Investors steered roughly $2 trillion into US-listed exchange-traded funds and products in 2026 ... The total is nearly 40% above 2025's level ... Equity funds took in about $1.3 trillion, roughly 70% of the total, up from $921.4 billion in 2025 ... Small-cap funds drew just $20.8 billion, about 30% below their five-year average ... For every $1 flowing into small caps, $41 went into large caps ... technology funds gathered about $91 billion, a record for the sector",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "web",
+   "title": "ETF Premium and Discount Explained: Why an ETF Can Trade Above or Below Its NAV",
+   "url": "https://journalarta.com/en/2026/12/12/etf-premium-discount-nav-explained-how-to-check/",
+   "publisher": "Journal Arta",
+   "date": "2026-12-12",
+   "excerpt": "Suppose an ETF closes at a NAV of $100.00 per share. Later in the afternoon, its market price rises to $100.80. ... The extra $40 works out to a premium of $0.80 ÷ $100.00 = 0.8%. If the market price had fallen to $99.20 instead, the same 50 shares would cost $4,960, a discount of 0.8%.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Inefficiencies in the Pricing of Exchange-Traded Funds",
+   "url": "https://rpc.cfainstitute.org/research/financial-analysts-journal/2017/inefficiencies-in-the-pricing-of-exchange-traded-funds",
+   "publisher": "CFA Institute",
+   "date": "2017-01-01",
+   "excerpt": "The deviations, typically within a band of about 200 bps, ... are larger in funds holding international or illiquid securities. ... The average pricing band remains economically significant at about 100 bps, ... Active trading strategies exploiting such inefficiencies produce substantial abnormal returns ... before transaction costs,",
+   "authors": "Antti Petajisto",
+   "venue": "Financial Analysts Journal 73(1): 24-54",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Premiums-Discounts and Exchange Traded Funds",
+   "url": "https://web-static.stern.nyu.edu/rengle/jod.2006.635418.pdf",
+   "publisher": "The Journal of Derivatives (author copy, NYU Stern)",
+   "date": "2006-06-01",
+   "excerpt": "The standard deviation of the premiums (discounts) is 15 basis points on average across all domestic ETFs. ... the average premium for the 16 products is 34.8 bps ... For international ETFs, premiums (discounts) are much larger and more persistent, frequently lasting several days. ... the half-life of a premium is about 5.6 minutes ... The international episodes last typically almost 3 hours",
+   "authors": "Robert Engle, Debojyoti Sarkar",
+   "venue": "The Journal of Derivatives 13(4): 27-45",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "When Selling Becomes Viral: Disruptions in Debt Markets in the COVID-19 Crisis and the Fed's Response",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:34:y:2021:i:11:p:5309-5351.",
+   "publisher": "Oxford University Press (RePEc record)",
+   "date": "2021-11-01",
+   "excerpt": "The best explanation is an acute liquidity need for specific bond investors, such as mutual funds",
+   "authors": "Valentin Haddad, Alan Moreira, Tyler Muir",
+   "venue": "Review of Financial Studies 34(11): 5309-5351",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Do ETFs Increase Volatility?",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:73:y:2018:i:6:p:2471-2535",
+   "publisher": "Journal of Finance",
+   "date": "2018-12-01",
+   "excerpt": "stocks with higher ETF ownership display significantly higher volatility. ... ETF ownership increases the negative autocorrelation in stock prices. ... stocks with high ETF ownership earn a significant risk premium of up to 56 basis points monthly",
+   "authors": "Itzhak Ben-David, Francesco Franzoni, Rabih Moussawi",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The Limits of Arbitrage",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v52y1997i1p35-55.html",
+   "publisher": "Wiley / American Finance Association",
+   "date": "1997-03-01",
+   "excerpt": "Textbook arbitrage in financial markets requires no capital and entails no risk. In reality, almost all arbitrage requires capital, and is typically risky. Moreover, professional arbitrage is conducted by a relatively small number of highly specialized investors using other people's capital. Such professional arbitrage has a number of interesting implications for security pricing, including the possibility that arbitrage becomes ineffective in extreme circumstances, when prices diverge far from fundamental values.",
+   "authors": "Andrei Shleifer, Robert W. Vishny",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "Tracking error — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tracking_error",
+   "publisher": "Wikipedia",
+   "excerpt": "The best measure is the standard deviation of the difference between the portfolio and index returns. ... Some portfolios, notably index funds, are expected to replicate, ... before trading and other costs, the returns of an index exactly ... Index funds are expected to have minimal tracking errors.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Arbitrage and Liquidity: Evidence from a Panel of Exchange Traded Funds (FEDS 2020-097)",
+   "url": "https://www.federalreserve.gov/econres/feds/files/2020097pap.pdf",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2020-11-24",
+   "excerpt": "Average mispricing displays a similar pattern with an average of 8 and 31 for equity and bond ETFs, respectively.",
+   "authors": "David E. Rappoport W., Tugkan Tuzun",
+   "venue": "Finance and Economics Discussion Series",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "web",
+   "title": "Gold and silver ETF prices are breaking from NAV during volatile markets",
+   "url": "https://www.etfcentral.com/news/gold-and-silver-etf-prices-are-breaking-from-nav-during-volatile-markets",
+   "publisher": "ETF Central",
+   "date": "2026-02-05",
+   "excerpt": "On December 12, 2025, SLV traded at a 4.1% discount to NAV. Just two weeks later, on December 26, it flipped to an 8.68% premium. ... The most extreme move occurred on January 30, 2026, when SLV briefly traded at a 19.33% discount to NAV ... a 2.84% discount",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  }
+ ],
+ "words": 1064,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 678,
+ "queue_by": "editor",
+ "publish_at": "2027-05-30T08:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

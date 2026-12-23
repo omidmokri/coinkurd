@@ -1,0 +1,1551 @@
+{
+ "slug": "a0184-quantifying-the-effect-of-passive-flows-on-market-anomalies",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T18:05:09+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "RUT"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "RUT",
+   "name": "Russell 2000",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 2695.66,
+   "chg_1d": 0.32,
+   "chg_1w": 2.87,
+   "chg_1m": 1.53,
+   "chg_1y": 7.49,
+   "source": "Russell 2000 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ERUT/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     4,
+     5,
+     1,
+     2
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     6,
+     9
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     6
+    ],
+    [
+     9
+    ],
+    [
+     5,
+     1,
+     2,
+     3
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     6
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3
+   ],
+   [
+    6
+   ],
+   [
+    8
+   ],
+   [
+    9
+   ],
+   [
+    4
+   ]
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [
+    6
+   ],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "1.3 × 100 × 10",
+      "result": "1300",
+      "given": {}
+     },
+     {
+      "expr": "(1300 - 921.4) ÷ 921.4 × 100",
+      "result": "41.09",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "20.8 × 41",
+      "result": "852.8",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1 × (100 - 58) ÷ 100",
+      "result": "0.42",
+      "given": {
+       "hypothetical in-sample premium (% per month)": 1
+      }
+     },
+     {
+      "expr": "0.42 - 0.15",
+      "result": "0.27",
+      "given": {
+       "hypothetical trading cost (% per month)": 0.15
+      }
+     }
+    ],
+    [
+     {
+      "expr": "56 ÷ 100",
+      "result": "0.56",
+      "given": {}
+     },
+     {
+      "expr": "0.56 × 12",
+      "result": "6.72",
+      "given": {}
+     },
+     {
+      "expr": "0.27 × 12",
+      "result": "3.24",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(140 - 100) ÷ 100 × 100",
+      "result": "40",
+      "given": {}
+     },
+     {
+      "expr": "8.48 - 7.49",
+      "result": "0.99",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "کمی‌سازی اثر جریان‌های غیرفعال بر آنومالی‌های بازار",
+   "dek": "آموزش کمی‌سازی اثر جریان‌های غیرفعال بر آنومالی‌های بازار سهام: از رکورد 2 تریلیون دلاری صندوق‌های قابل معامله در 2026 تا شواهد زوال آنومالی‌ها و صرف ریسک سهام پرمالکیت ETF، با محاسبهٔ گام‌به‌گام.",
+   "sections": [
+    {
+     "h": "بستر موضوع: سال رکورد صندوق‌های قابل معامله و بازآرایی شاخص‌ها",
+     "t": [
+      "سرمایه‌گذاران در 2026 حدود 2 تریلیون دلار به صندوق‌ها و محصولات قابل معاملهٔ آمریکایی (ETF) سپردند؛ تقریباً 40 درصد بیشتر از 2025. صندوق‌های سهامی حدود 1.3 تریلیون دلار جذب کردند، در برابر 921.4 میلیارد دلار سال قبل، و به ازای هر 1 دلار ورود به صندوق‌های شرکت‌های کوچک، 41 دلار به صندوق‌های شرکت‌های بزرگ رفت.",
+      "در همین ماه بازآرایی سالانهٔ شاخص Nasdaq-100 پیش از بازگشایی 21 دسامبر اجرا شد و راهبردنویسان JPMorgan برآورد کردند بازتنظیم فصلی صندوق‌های بازنشستگی حدود 140 میلیارد دلار خرید سهام ایجاد کند. در دادهٔ سایت، S&P 500 در یک سال 8.48 درصد و راسل 2000 در همین بازه 7.49 درصد بازده داده است."
+     ]
+    },
+    {
+     "h": "مفهوم: تقاضای بی‌کشش و آنومالی‌های مقطعی",
+     "t": [
+      "آنومالی (Anomaly) الگویی در بازده مقطعی سهام است که مدل‌های ریسک توضیحش نمی‌دهند، مانند اثر ارزش یا مومنتوم. بقای آن به دو نیرو بستگی دارد: خطای قیمت‌گذاری که آن را می‌سازد و سرمایهٔ آربیتراژی که آن را از بین می‌برد. جریان غیرفعال (Passive Flow) در هیچ‌کدام نقش آگاهانه ندارد؛ سبدی را به نسبت وزن شاخص می‌خرد، بی‌اعتنا به ارزش‌گذاری.",
+      "این ویژگی دو کانال اثر می‌سازد. کانال اطلاعاتی: وقتی بخش بیشتری از مالکیت در اختیار صندوق‌هایی است که اطلاعات بنیادی نمی‌خرند، انگیزهٔ تولید اطلاعات و کیفیت قیمت ممکن است کم شود. کانال تقاضای غیربنیادی: ورود و خروج پول به صندوق از طریق سازوکار ایجاد و بازخرید واحدها، به‌طور هم‌زمان روی همهٔ سهام سبد فشار می‌آورد.",
+      "«بازارها تصمیم‌های فردی را جمع می‌زنند و حاصلش را به همه تحمیل می‌کنند؛ هیچ‌کس به‌تنهایی قیمت نان را تعیین نمی‌کند، اما همه آن را می‌پردازند.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: زوال آنومالی‌ها و ردپای صندوق‌های قابل معامله",
+     "t": [
+      "McLean و Pontiff با بررسی 97 متغیر پیش‌بین از 79 مطالعه نشان دادند بازده سبدها خارج از نمونه 26 درصد و پس از انتشار 58 درصد کمتر است؛ یعنی حدود 32 درصد کاهش به معاملهٔ آگاه از انتشار نسبت داده می‌شود. همچنین همبستگی سبدهای پیش‌بین پس از انتشار با یکدیگر بالا می‌رود؛ نشانهٔ هم‌پوشانی معاملات.",
+      "Chordia، Subrahmanyam و Tong گزارش می‌کنند بازده راهبردی که بر آنومالی‌های شاخص بنا شده، پس از اعشاری‌شدن قیمت‌ها تقریباً نصف شده و دارایی صندوق‌های پوشش ریسک، فروش استقراضی و گردش معاملات عامل این کاهش بوده‌اند. Novy-Marx و Velikov نیز نشان می‌دهند بیشتر آنومالی‌هایی که گردش یک‌طرفهٔ ماهانه‌شان کمتر از 50 درصد است، پس از هزینهٔ معامله هنوز اسپرد خالص معنادار دارند.",
+      "دربارهٔ صندوق‌های قابل معامله، Ben-David، Franzoni و Moussawi در Journal of Finance نشان می‌دهند سهامی که مالکیت ETF بالاتری دارند نوسان بیشتر و خودهمبستگی منفی قوی‌تری دارند و تا 56 واحد پایه در ماه صرف ریسک کسب می‌کنند. Israeli، Lee و Sridharan هم افزایش مالکیت ETF را با هزینهٔ معاملهٔ بالاتر، کاهش ضریب واکنش به سود آتی، کاهش پوشش تحلیلگران و افزایش هم‌حرکتی بازده مرتبط می‌دانند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سه سنجه برای کمی‌سازی اثر جریان غیرفعال",
+     "t": [
+      "سنجهٔ اول، شدت عدم‌تقارن جریان: نسبت ورود پول به صندوق‌های بزرگ به صندوق‌های کوچک. هرچه این نسبت بالاتر باشد، فشار خرید بی‌کشش بیشتر بر سهام بزرگ متمرکز است و آنومالی‌هایی که در سهام کوچک کار می‌کنند، کمتر از این جریان آسیب یا سود می‌بینند.",
+      "سنجهٔ دوم، زوال پس از انتشار: صرف ناخالص هر آنومالی را با ضریب کاهش 58 درصدی پس از انتشار تعدیل کنید و سپس هزینهٔ معامله را کم کنید. سنجهٔ سوم، مالکیت ETF در هر سهم: در سهام با مالکیت بالا، بخشی از بازده اضافه ممکن است جبران ریسک نوسان غیربنیادی باشد، نه کشف یک آنومالی تازه."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: از جریان صندوق‌ها تا صرف خالص آنومالی",
+     "t": [
+      "گام 1، رشد جریان سهامی: ورود به صندوق‌های سهامی از 921.4 میلیارد دلار به 1.3 تریلیون، یعنی 1300 میلیارد دلار، رسید؛ رشدی 41.09 درصدی.",
+      "گام 2، عدم‌تقارن اندازه: اگر صندوق‌های شرکت‌های کوچک 20.8 میلیارد دلار جذب کرده باشند و نسبت 1 به 41 برقرار باشد، ورود ضمنی به صندوق‌های شرکت‌های بزرگ حدود 852.8 میلیارد دلار است.",
+      "گام 3، زوال آنومالی: برای یک آنومالی فرضی با صرف درون‌نمونه‌ای 1 درصد در ماه، صرف مورد انتظار پس از انتشار 0.42 درصد است. اگر هزینهٔ معاملهٔ فرضی 0.15 درصد در ماه باشد، صرف خالص به 0.27 درصد می‌رسد.",
+      "گام 4، مقایسه با صرف ETF: صرف 56 واحد پایه، یعنی 0.56 درصد در ماه، برای سهام با مالکیت ETF بالا، به‌صورت ساده سالانه حدود 6.72 درصد است؛ بزرگ‌تر از صرف خالص سالانهٔ 3.24 درصدی آنومالی فرضی ما. پس در سهام با مالکیت بالای ETF، تفکیک این دو منبع بازده ضروری است.",
+      "گام 5، فشار مقطعی: برآورد خرید بازتنظیمی از 100 به 140 میلیارد دلار رسید، یعنی 40 درصد افزایش در یک هفته. فاصلهٔ بازده یک‌سالهٔ S&P 500 و راسل 2000 هم 0.99 واحد درصد است؛ اختلافی که با نسبت 41 به 1 جریان‌ها بسیار کوچک‌تر از انتظار شهودی است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "رابطهٔ مالکیت ETF و ویژگی‌های سهم درون‌زاست: صندوق‌ها سهامی را نگه می‌دارند که از ابتدا نقدشونده‌ترند. نتیجه‌گیری علّی بدون رویدادهای برون‌زا، مانند ورود به شاخص یا بازآرایی آن، پرخطر است. همچنین نسخهٔ مورد استناد این مطلب از پژوهش Israeli و همکاران نسخهٔ کاری است و جزئیات برآوردها را باید در متن کامل بررسی کرد.",
+      "زوال آنومالی یکنواخت نیست؛ McLean و Pontiff نشان می‌دهند افت پس از انتشار برای پیش‌بین‌هایی با بازده درون‌نمونه‌ای بالاتر بیشتر است و در سهام کم‌نقد و با ریسک خاص بالا بازده باقی‌مانده بیشتر است. اجرای واقعی در این سهام پرهزینه‌تر است.",
+      "این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "نسبت جریان صندوق‌های بزرگ به کوچک را هر فصل ثبت کنید.",
+    "صرف هر آنومالی را با زوال پس از انتشار تعدیل کنید.",
+    "گردش ماهانهٔ راهبرد را با آستانهٔ 50 درصد بسنجید.",
+    "مالکیت ETF هر سهم را به‌عنوان متغیر کنترل وارد کنید.",
+    "تاریخ بازآرایی شاخص‌ها را در تقویم معاملاتی بگذارید."
+   ],
+   "mistakes": [
+    "اسناد هر بازده اضافه در سهام پرمالکیت ETF به آنومالی.",
+    "استفاده از صرف درون‌نمونه‌ای مقالات به‌عنوان انتظار آینده.",
+    "نادیده‌گرفتن هزینهٔ معامله در راهبردهای پرگردش.",
+    "نتیجه‌گیری علّی از همبستگی میان رشد صندوق‌ها و زوال آنومالی."
+   ],
+   "terms": [
+    [
+     "Passive Flow",
+     "جریان پولی که بدون تحلیل بنیادی و به نسبت وزن شاخص در سهام سرمایه‌گذاری می‌شود."
+    ],
+    [
+     "Post-publication Decay",
+     "کاهش بازده یک آنومالی پس از انتشار پژوهش دربارهٔ آن."
+    ],
+    [
+     "Return Synchronicity",
+     "میزان هم‌حرکتی بازده یک سهم با بازار و صنعت؛ بالا بودن آن نشانهٔ اطلاعات خاص کمتر در قیمت است."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Russell 2000 — Russell 2000 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ERUT/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Russell 2000 (pts), source Russell 2000 · Yahoo Finance: daily close 2695.66 on 2026-12-21; change over 1 day: 0.32%; change over 1 week: 2.87%; change over 1 month: 1.53%; change over 1 year: 7.49%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "ETF flows hit $2 trillion as investors pile into large caps and bonds",
+   "url": "https://www.investmentnews.com/equities/etf-flows-top-2-trillion-as-investors-pile-into-large-caps-and-bonds/269545",
+   "publisher": "InvestmentNews",
+   "date": "2026-12-17",
+   "excerpt": "Investors steered roughly $2 trillion into US-listed exchange-traded funds and products in 2026 ... The total is nearly 40% above 2025's level ... Equity funds took in about $1.3 trillion, roughly 70% of the total, up from $921.4 billion in 2025 ... Small-cap funds drew just $20.8 billion, about 30% below their five-year average ... For every $1 flowing into small caps, $41 went into large caps ... technology funds gathered about $91 billion, a record for the sector",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Nasdaq Announces Annual Reconstitution Of The Nasdaq-100 Index",
+   "url": "https://mondovisione.com/news/nasdaq-announces-annual-reconstitution-of-the-nasdaq100-index-20261212/",
+   "publisher": "Mondo Visione (Nasdaq press release)",
+   "date": "2026-12-12",
+   "excerpt": "which will become effective prior to market open on Monday, December 21, 2026. ... The following five companies will be added to the index: Anthropic, PBC (Nasdaq: ANT), General Motors Company (Nasdaq: GM), Hilton Worldwide Holdings Inc. (Nasdaq: HLT), Kimberly-Clark Corporation (Nasdaq: KMB) and Medline Inc. (Nasdaq: MDLN). ... As announced on December 3, Anthropic, PBC's inclusion is being implemented pursuant to the Fast Entry provisions outlined in the Nasdaq-100 Index® Methodology.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "JPMorgan strategists see $140 billion stock buying into year-end",
+   "url": "https://www.swissinfo.ch/eng/jpmorgan-strategists-see-%24140-billion-stock-buying-into-year-end/92558720",
+   "publisher": "swissinfo.ch (Reuters)",
+   "date": "2026-12-17",
+   "excerpt": "this bout of potential rebalancing will drive some $140 billion in stock purchases and bond selling ... a big jump from the $100 billion they projected only last week ... expected quarterly rebalancing by US defined benefit pension funds",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Does Academic Research Destroy Stock Return Predictability?",
+   "url": "https://Www.Gwern.net/doc/economics/2016-mclean.pdf",
+   "publisher": "",
+   "date": "2016",
+   "excerpt": "\"We study the out-of-sample and post-publication return predictability of 97 variables shown to predict\" \"cross-sectional stock returns.\" \"Portfolio returns are 26% lower out-of-sample and 58% lower post-publication.\" \"The out-of-sample decline is an upper bound estimate of data mining effects.\" \"We estimate a 32% (58%–26%) lower return from publication-informed trading.\" \"Post-publication declines are greater for predictors with higher in-sample returns, and returns are higher\" \"for portfolios concentrated in stocks with high idiosyncratic risk and low liquidity.\" \"Predictor portfolios exhibit post-publication increases in correlations with other published-predictor portfolios.\" \"Our findings suggest that investors learn about mispricing from academic publications.\" \"We conduct our analysis using 97 different predictors from 79 different academic studies.\"",
+   "authors": "R. David McLean, Jeffrey Pontiff",
+   "venue": "The Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Have capital market anomalies attenuated in the recent era of high liquidity and trading activity?",
+   "url": "https://econpapers.repec.org/RePEc:eee:jaecon:v:58:y:2014:i:1:p:41-58",
+   "publisher": "",
+   "date": "2014",
+   "excerpt": "\"We find that the majority of the anomalies have attenuated and the average returns\" ... \"from a portfolio strategy based on prominent anomalies have approximately halved after decimalization.\" \"We provide evidence that hedge fund assets under management, short interest and aggregate share turnover\" ... \"have led to the decline in anomaly-based trading strategy profits in recent years.\"",
+   "authors": "Tarun Chordia, Avanidhar Subrahmanyam, Qing Tong",
+   "venue": "Journal of Accounting and Economics 58(1)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "A Taxonomy of Anomalies and their Trading Costs",
+   "url": "https://www.nber.org/papers/w20721",
+   "publisher": "NBER",
+   "date": "2016",
+   "excerpt": "This paper studies the performance of a large number of anomalies after accounting for transaction costs, and the effectiveness of several transaction cost mitigation strategies. It finds that introducing a buy/hold spread, which allows investors to continue to hold stocks that they would not actively trade into, is the single most effective simple cost mitigation strategy. Most of the anomalies that we consider with one-sided monthly turnover lower than 50% continue to generate statistically significant net spreads, at least when designed to mitigate transaction costs. Few of the strategies with higher turnover do. In all cases transaction costs reduce the strategies’ profitability and its associated statistical significance, increasing concerns related to data snooping.",
+   "authors": "Robert Novy-Marx, Mihail Velikov",
+   "venue": "NBER Working Paper 20721",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Do ETFs Increase Volatility?",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:73:y:2018:i:6:p:2471-2535",
+   "publisher": "Journal of Finance (EconPapers/RePEc record)",
+   "date": "2018",
+   "excerpt": "stocks with higher ETF ownership display significantly higher volatility ... ETF ownership increases the negative autocorrelation in stock prices ... stocks with high ETF ownership earn a significant risk premium of up to 56 basis points monthly",
+   "authors": "Itzhak Ben-David, Francesco Franzoni, Rabih Moussawi",
+   "venue": "The Journal of Finance 73(6), 2471-2535",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Is There a Dark Side to Exchange Traded Funds (ETFs)? An Information Perspective",
+   "url": "https://ideas.repec.org/p/ecl/stabus/3322.html",
+   "publisher": "Stanford University Graduate School of Business (IDEAS/RePEc record)",
+   "date": "2015",
+   "excerpt": "higher trading costs (measured as bid-ask spreads and price impact of trades) ... decline in \"future earnings response coefficients\" ... a decline in the number of analysts covering the firm ... stock return synchronicity ... increased ETF ownership can lead to higher trading costs and lower benefits from information acquisition",
+   "authors": "Doron Israeli, Charles M. C. Lee, Suhas A. Sridharan",
+   "venue": "Stanford GSB Research Paper 3322",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  }
+ ],
+ "words": 1011,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 184,
+ "queue_by": "omid",
+ "publish_at": "2027-06-02T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "RUT",
+    "name": "Russell 2000",
+    "unit": "pts",
+    "source": "Russell 2000 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5ERUT/",
+    "pts": [
+     [
+      "2026-06-24",
+      2986.63
+     ],
+     [
+      "2026-06-25",
+      3007.86
+     ],
+     [
+      "2026-06-26",
+      3010.08
+     ],
+     [
+      "2026-06-29",
+      3010.42
+     ],
+     [
+      "2026-06-30",
+      3024.37
+     ],
+     [
+      "2026-07-01",
+      3012.59
+     ],
+     [
+      "2026-07-02",
+      2996.11
+     ],
+     [
+      "2026-07-06",
+      3009.54
+     ],
+     [
+      "2026-07-07",
+      2982.49
+     ],
+     [
+      "2026-07-08",
+      2956.39
+     ],
+     [
+      "2026-07-09",
+      2992.54
+     ],
+     [
+      "2026-07-10",
+      2977.81
+     ],
+     [
+      "2026-07-13",
+      2953.17
+     ],
+     [
+      "2026-07-14",
+      2964.76
+     ],
+     [
+      "2026-07-15",
+      2976.26
+     ],
+     [
+      "2026-07-16",
+      2974.57
+     ],
+     [
+      "2026-07-17",
+      2962.22
+     ],
+     [
+      "2026-07-20",
+      2942.43
+     ],
+     [
+      "2026-07-21",
+      2987.4
+     ],
+     [
+      "2026-07-22",
+      2959.94
+     ],
+     [
+      "2026-07-23",
+      2940.16
+     ],
+     [
+      "2026-07-24",
+      2930.0
+     ],
+     [
+      "2026-07-27",
+      2948.04
+     ],
+     [
+      "2026-07-28",
+      2953.8
+     ],
+     [
+      "2026-07-29",
+      2906.31
+     ],
+     [
+      "2026-07-30",
+      2946.1
+     ],
+     [
+      "2026-07-31",
+      2931.34
+     ],
+     [
+      "2026-08-03",
+      2981.91
+     ],
+     [
+      "2026-08-04",
+      3036.98
+     ],
+     [
+      "2026-08-05",
+      3019.19
+     ],
+     [
+      "2026-08-06",
+      3001.55
+     ],
+     [
+      "2026-08-07",
+      3034.49
+     ],
+     [
+      "2026-08-10",
+      3017.4
+     ],
+     [
+      "2026-08-11",
+      3027.12
+     ],
+     [
+      "2026-08-12",
+      3045.48
+     ],
+     [
+      "2026-08-13",
+      3052.85
+     ],
+     [
+      "2026-08-14",
+      3068.42
+     ],
+     [
+      "2026-08-17",
+      3057.54
+     ],
+     [
+      "2026-08-18",
+      3017.89
+     ],
+     [
+      "2026-08-19",
+      3032.94
+     ],
+     [
+      "2026-08-20",
+      2992.43
+     ],
+     [
+      "2026-08-21",
+      3017.87
+     ],
+     [
+      "2026-08-24",
+      2995.08
+     ],
+     [
+      "2026-08-25",
+      3010.02
+     ],
+     [
+      "2026-08-26",
+      3005.9
+     ],
+     [
+      "2026-08-27",
+      3014.34
+     ],
+     [
+      "2026-08-28",
+      2972.37
+     ],
+     [
+      "2026-08-31",
+      2956.45
+     ],
+     [
+      "2026-09-01",
+      2920.13
+     ],
+     [
+      "2026-09-02",
+      2953.17
+     ],
+     [
+      "2026-09-03",
+      2968.27
+     ],
+     [
+      "2026-09-04",
+      2975.65
+     ],
+     [
+      "2026-09-08",
+      2960.2
+     ],
+     [
+      "2026-09-09",
+      2921.24
+     ],
+     [
+      "2026-09-10",
+      2890.95
+     ],
+     [
+      "2026-09-11",
+      2903.94
+     ],
+     [
+      "2026-09-14",
+      2892.24
+     ],
+     [
+      "2026-09-15",
+      2870.29
+     ],
+     [
+      "2026-09-16",
+      2858.81
+     ],
+     [
+      "2026-09-17",
+      2874.63
+     ],
+     [
+      "2026-09-18",
+      2860.4
+     ],
+     [
+      "2026-09-21",
+      2875.36
+     ],
+     [
+      "2026-09-22",
+      2889.92
+     ],
+     [
+      "2026-09-23",
+      2838.66
+     ],
+     [
+      "2026-09-24",
+      2835.57
+     ],
+     [
+      "2026-09-25",
+      2837.55
+     ],
+     [
+      "2026-09-28",
+      2817.91
+     ],
+     [
+      "2026-09-29",
+      2807.92
+     ],
+     [
+      "2026-09-30",
+      2796.86
+     ],
+     [
+      "2026-10-01",
+      2806.63
+     ],
+     [
+      "2026-10-02",
+      2832.9
+     ],
+     [
+      "2026-10-05",
+      2847.14
+     ],
+     [
+      "2026-10-06",
+      2830.3
+     ],
+     [
+      "2026-10-07",
+      2793.2
+     ],
+     [
+      "2026-10-08",
+      2794.13
+     ],
+     [
+      "2026-10-09",
+      2806.98
+     ],
+     [
+      "2026-10-12",
+      2794.48
+     ],
+     [
+      "2026-10-13",
+      2783.37
+     ],
+     [
+      "2026-10-14",
+      2729.53
+     ],
+     [
+      "2026-10-15",
+      2767.27
+     ],
+     [
+      "2026-10-16",
+      2721.37
+     ],
+     [
+      "2026-10-19",
+      2728.3
+     ],
+     [
+      "2026-10-20",
+      2773.42
+     ],
+     [
+      "2026-10-21",
+      2781.02
+     ],
+     [
+      "2026-10-22",
+      2784.03
+     ],
+     [
+      "2026-10-23",
+      2775.9
+     ],
+     [
+      "2026-10-26",
+      2786.42
+     ],
+     [
+      "2026-10-27",
+      2818.87
+     ],
+     [
+      "2026-10-28",
+      2830.51
+     ],
+     [
+      "2026-10-29",
+      2859.22
+     ],
+     [
+      "2026-10-30",
+      2811.84
+     ],
+     [
+      "2026-11-02",
+      2805.88
+     ],
+     [
+      "2026-11-03",
+      2812.45
+     ],
+     [
+      "2026-11-04",
+      2856.95
+     ],
+     [
+      "2026-11-05",
+      2729.89
+     ],
+     [
+      "2026-11-06",
+      2754.11
+     ],
+     [
+      "2026-11-09",
+      2840.81
+     ],
+     [
+      "2026-11-10",
+      2821.38
+     ],
+     [
+      "2026-11-11",
+      2846.26
+     ],
+     [
+      "2026-11-12",
+      2799.06
+     ],
+     [
+      "2026-11-13",
+      2790.49
+     ],
+     [
+      "2026-11-16",
+      2742.94
+     ],
+     [
+      "2026-11-17",
+      2701.87
+     ],
+     [
+      "2026-11-18",
+      2714.31
+     ],
+     [
+      "2026-11-19",
+      2655.11
+     ],
+     [
+      "2026-11-20",
+      2581.79
+     ],
+     [
+      "2026-11-23",
+      2669.66
+     ],
+     [
+      "2026-11-24",
+      2684.94
+     ],
+     [
+      "2026-11-25",
+      2704.06
+     ],
+     [
+      "2026-11-27",
+      2750.3
+     ],
+     [
+      "2026-11-30",
+      2751.26
+     ],
+     [
+      "2026-12-01",
+      2766.06
+     ],
+     [
+      "2026-12-02",
+      2781.24
+     ],
+     [
+      "2026-12-03",
+      2778.7
+     ],
+     [
+      "2026-12-04",
+      2772.91
+     ],
+     [
+      "2026-12-07",
+      2725.26
+     ],
+     [
+      "2026-12-08",
+      2716.49
+     ],
+     [
+      "2026-12-09",
+      2734.86
+     ],
+     [
+      "2026-12-10",
+      2653.03
+     ],
+     [
+      "2026-12-11",
+      2646.16
+     ],
+     [
+      "2026-12-14",
+      2620.58
+     ],
+     [
+      "2026-12-15",
+      2585.55
+     ],
+     [
+      "2026-12-16",
+      2606.77
+     ],
+     [
+      "2026-12-17",
+      2667.86
+     ],
+     [
+      "2026-12-18",
+      2687.17
+     ],
+     [
+      "2026-12-21",
+      2695.66
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,2207 @@
+{
+ "slug": "a0086-filtering-false-breakouts-with-realized-volatility-regimes",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T18:04:35+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "USDJPY",
+  "GBPUSD",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-22",
+   "close": 161.684,
+   "chg_1d": 0.04,
+   "chg_1w": -0.22,
+   "chg_1m": 1.64,
+   "chg_1y": 3.41,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "GBPUSD",
+   "name": "GBP/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.2786,
+   "chg_1d": 0.0,
+   "chg_1w": -0.3,
+   "chg_1m": -2.2,
+   "chg_1y": -5.18,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     4,
+     2,
+     3
+    ],
+    [
+     5,
+     6,
+     7
+    ],
+    [
+     9,
+     8
+    ]
+   ],
+   [
+    [
+     10,
+     11
+    ],
+    [
+     15
+    ],
+    [
+     13,
+     15
+    ]
+   ],
+   [
+    [
+     13
+    ],
+    [
+     10
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [
+     15
+    ],
+    [
+     10
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     14
+    ],
+    []
+   ],
+   [
+    [
+     5
+    ],
+    [
+     15,
+     7
+    ],
+    [],
+    [
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     4,
+     7
+    ],
+    [
+     13,
+     15
+    ],
+    [
+     12
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [
+    15
+   ],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "161.40 - 160.916",
+      "result": "0.484",
+      "given": {}
+     },
+     {
+      "expr": "0.484 ÷ 161.40 × 100",
+      "result": "0.2999",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.2999 ÷ 1.6651",
+      "result": "0.1801",
+      "given": {
+       "جذر تقریبی 4 ln 2": 1.6651
+      }
+     }
+    ],
+    [
+     {
+      "expr": "0.1801 ÷ 0.55",
+      "result": "0.33",
+      "given": {
+       "نوسان روزانهٔ بلندمدت فرضی (درصد)": 0.55
+      }
+     }
+    ],
+    [
+     {
+      "expr": "162 × 0.55 ÷ 100 × 0.5",
+      "result": "0.4455",
+      "given": {
+       "ضریب فرضی آستانه": 0.5,
+       "نوسان روزانهٔ بلندمدت فرضی (درصد)": 0.55
+      }
+     },
+     {
+      "expr": "162 + 0.4455",
+      "result": "162.4455",
+      "given": {}
+     },
+     {
+      "expr": "162 × 0.1801 ÷ 100 × 0.5",
+      "result": "0.1459",
+      "given": {}
+     },
+     {
+      "expr": "0.4455 ÷ 0.1459",
+      "result": "3.05",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.4455 × 1.5",
+      "result": "0.6683",
+      "given": {
+       "ضریب فرضی نقدشوندگی تعطیلات": 1.5
+      }
+     },
+     {
+      "expr": "162 - 161.684",
+      "result": "0.316",
+      "given": {}
+     },
+     {
+      "expr": "0.316 ÷ 161.684 × 100",
+      "result": "0.195",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "10000 × 1 ÷ 100",
+      "result": "100",
+      "given": {
+       "حساب فرضی (دلار)": 10000,
+       "ریسک فرضی هر معامله (درصد)": 1
+      }
+     },
+     {
+      "expr": "162 × 0.55 ÷ 100 × 1.5",
+      "result": "1.3365",
+      "given": {
+       "نوسان روزانهٔ بلندمدت فرضی (درصد)": 0.55,
+       "ضریب فرضی حد ضرر": 1.5
+      }
+     },
+     {
+      "expr": "100 ÷ (1.3365 ÷ 162)",
+      "result": "12121.2",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "استراتژی‌های فیلتر کردن شکست‌های کاذب با استفاده از رژیم‌های نوسان",
+   "dek": "بیاموزید که چگونه با برآوردگر دامنه‌ای پارکینسون، رژیم نوسان تحقق‌یافته را از دادهٔ سقف و کف روزانه بسازید و آستانهٔ تأیید شکست را به‌جای نوسان فشردهٔ کوتاه‌مدت، به نوسان بلندمدت، نقدشوندگی تعطیلات و ریسک مداخله گره بزنید؛ با مثال USD/JPY نزدیک 162.",
+   "sections": [
+    {
+     "h": "بستر موضوع: ین نزدیک منطقهٔ مداخله و بازار کم‌عمق تعطیلات",
+     "t": [
+      "نرخ مرجع USD/JPY در 22 دسامبر روی 161.684 ثبت شد؛ تغییر یک‌هفته‌ای -0.22 درصد و تغییر یک‌ماهه 1.64 درصد است. الجزیره در 16 دسامبر گزارش داد ین به زیر 162 در برابر دلار رسیده، نزدیک کفی که در ژوئیه با عبور از 163 به مداخله انجامید. فشردگی فقط مخصوص ین نیست: تغییر یک‌هفته‌ای GBP/USD -0.3 درصد در برابر -2.2 درصد در یک ماه است و شاخص دلار در یک هفته فقط 0.23 درصد جابه‌جا شده، در حالی که رشد یک‌ماههٔ آن 2.18 درصد بوده است.",
+      "در 18 دسامبر بانک ژاپن نرخ سیاستی را 25 واحد پایه تا 1.50 درصد بالا برد، اما USD/JPY پس از لمس حدود 160.916 دوباره به حدود 161.40 برگشت. MUFG در 21 دسامبر نوشت نوسان ضمنی یک‌ماههٔ این جفت‌ارز نزدیک کف دامنهٔ تاریخی است و شاخص آسیب‌پذیری مداخلهٔ این بانک حدود 70 از 100 است؛ در آستانهٔ مداخله‌های آوریل و ژوئیهٔ 2026 این شاخص حدود 75 و 97 بود.",
+      "هم‌زمان فصل تعطیلات رسیده است: بازار سهام آمریکا در شب کریسمس ساعت 1 بعدازظهر بسته می‌شود و یادداشت 18 دسامبر Trade Ideas از اسپردهای پهن‌تر و لغزش قیمت بیشتر در بازار کم‌حجم می‌گوید. ترکیب نوسان فشرده، سطح رُند نزدیک و نقدشوندگی کم، همان محیطی است که شکست کاذب در آن زیاد دیده می‌شود."
+     ]
+    },
+    {
+     "h": "مفهوم: رژیم نوسان تحقق‌یافته و نسبت فشردگی",
+     "t": [
+      "شکست کاذب (False Breakout) عبوری از یک سطح است که پذیرش نمی‌گیرد و قیمت به داخل محدوده برمی‌گردد. فیلتر رژیم نوسان می‌گوید اندازهٔ «عبور معنادار» ثابت نیست و باید نسبت به نوسان جاری سنجیده شود.",
+      "نوسان تحقق‌یافته را می‌توان به‌جای بازده بسته‌شدن، از دامنهٔ سقف و کف برآورد کرد. در برآوردگر پارکینسون، واریانس برابر مجذور دامنهٔ لگاریتمی تقسیم بر 4 ln 2 است و کارایی آن 4.9 برابر برآوردگر ساده گزارش شده؛ یعنی با دادهٔ کمتر، تخمین دقیق‌تری می‌دهد.",
+      "نسبت فشردگی، نوسان کوتاه‌مدت تقسیم بر نوسان بلندمدت است. نسبت پایین یعنی رژیم فشرده؛ در این رژیم، آستانه‌ای که با نوسان کوتاه‌مدت ساخته شود بیش از حد کوچک می‌شود و هر نوسان معمولی را «شکست» می‌خواند."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: خوشه‌بندی نوسان، آبشار حد ضرر و خطر داده‌کاوی",
+     "t": [
+      "انگل، ایتو و لین (1990) در Econometrica نشان دادند شواهد عموماً علیه فرضیهٔ «موج گرما» است که نوسان را فقط به سابقهٔ همان بازار نسبت می‌دهد؛ نوسان ارز از بازاری به بازار دیگر در طول روز سرریز می‌کند. پیام عملی: رژیم نوسان پایدار است اما با جلسهٔ معاملاتی و خبر جابه‌جا می‌شود.",
+      "اوسلر (2005) دریافت روندهای نرخ ارز وقتی به سطوح تجمع سفارش‌های حد ضرر می‌رسند به‌طور غیرعادی سریع‌اند و واکنش به حد ضرر بزرگ‌تر و ماندگارتر از واکنش به حد سود است؛ اما بیشتر نتایج در افق ساعتی معنی‌دارند، نه روزانه. این یعنی بخش بزرگی از عبورهای درون‌روزی، آبشار سفارش است نه تغییر روند.",
+      "براک، لاکونیشوک و لبارون (1992) قاعدهٔ شکست محدودهٔ معاملاتی را روی شاخص داوجونز از 1897 تا 1986 آزمودند و نتایج را به سود قواعد تکنیکال یافتند؛ اما سالیوان، تیمرمن و وایت (1999) با آزمون Reality Check و گسترش 26 قاعده روی 100 سال داده نشان دادند که باید سوگیری داده‌کاوی را کامل تعدیل کرد.",
+      "موریرا و موئر (2017) نشان دادند سبدهایی که در نوسان بالا ریسک کمتری می‌گیرند آلفای بزرگ و نسبت شارپ بالاتری دارند، چون تغییر نوسان با تغییر متناسب بازده جبران نمی‌شود؛ پشتوانه‌ای برای اینکه اندازهٔ موقعیت شکست هم با رژیم نوسان تنظیم شود."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: فیلتر سه‌لایه برای شکست",
+     "t": [
+      "لایهٔ رژیم: نوسان کوتاه‌مدت پارکینسون و نوسان بلندمدت را برآورد و نسبت فشردگی را ثبت کنید.",
+      "لایهٔ آستانه: فاصلهٔ تأیید را با نوسان بلندمدت بسازید، نه کوتاه‌مدت؛ و تأیید را به بسته‌شدن روزانه موکول کنید، چون اثر آبشار حد ضرر بیشتر ساعتی است.",
+      "لایهٔ نقدشوندگی و رویداد: در روزهای کم‌حجم تعطیلات ضریب آستانه را بزرگ‌تر کنید و در منطقهٔ مداخلهٔ رسمی، ریسک برگشت ناگهانی را جدا ارزیابی کنید.",
+      "لایهٔ اندازه: فاصلهٔ حد ضرر را با نوسان بلندمدت تعیین کنید تا با تغییر رژیم، ریسک دلاری ثابت بماند.",
+      "«شکست واقعی یک سطح را عبور قیمت اعلام نمی‌کند، پذیرش بازار اعلام می‌کند؛ گذشتن یک لحظه است، ماندن آن سوی خط حقیقت.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: سطح 162 در USD/JPY",
+     "t": [
+      "گام 1، دامنهٔ روز تصمیم بانک ژاپن: از کف 160.916 تا 161.40 دامنه 0.484 ین است که 0.2999 درصد قیمت است (کف دامنه، چون سقف واقعی روز می‌تواند بالاتر بوده باشد).",
+      "گام 2، نوسان پارکینسون: جذر 4 ln 2 تقریباً 1.6651 است؛ نوسان روزانهٔ برآوردی 0.1801 درصد می‌شود که با گزارش MUFG از نوسان ضمنی نزدیک کف تاریخی هم‌خوان است.",
+      "گام 3، نسبت فشردگی: با نوسان روزانهٔ بلندمدت فرضی 0.55 درصد، نسبت فشردگی 0.33 است؛ رژیم به‌وضوح فشرده است.",
+      "گام 4، آستانهٔ تأیید: با ضریب فرضی 0.5، آستانهٔ مبتنی بر نوسان بلندمدت 0.4455 ین است و بسته‌شدن تأیید باید بالای 162.4455 باشد. اگر همین آستانه را با نوسان فشرده بسازیم فقط 0.1459 ین می‌شود؛ فیلتر بلندمدت 3.05 برابر سخت‌گیرتر است.",
+      "گام 5، تعدیل تعطیلات: با ضریب فرضی 1.5 برای روزهای کم‌حجم، آستانه به 0.6683 ین می‌رسد. فاصلهٔ نرخ فعلی 161.684 تا سطح 162 فقط 0.316 ین یا 0.195 درصد است؛ یعنی رسیدن به سطح آسان است و تأیید پذیرش، سخت.",
+      "گام 6، اندازهٔ موقعیت: با حساب فرضی 10000 دلار و ریسک 1 درصد، ریسک مجاز 100 دلار است. حد ضرر 1.5 برابر نوسان بلندمدت یعنی 1.3365 ین است و ارزش اسمی موقعیت در سطح 162 برابر 12121.2 دلار می‌شود."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "در منطقهٔ مداخله، حتی شکستی که همهٔ فیلترها را گذرانده می‌تواند با یک اقدام رسمی برگردد؛ در ژوئیه مداخلهٔ هماهنگ بیش از 15 تریلیون ین بود.",
+      "فشردگی نوسان، جهت بعدی را نمی‌گوید؛ فقط می‌گوید آستانهٔ ساخته‌شده از نوسان کوتاه‌مدت قابل اتکا نیست.",
+      "بهینه‌سازی ضرایب آستانه روی همان دادهٔ گذشته، بدون آزمون خارج از نمونه، همان سوگیری داده‌کاوی است.",
+      "این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "نوسان کوتاه‌مدت و بلندمدت را جدا برآورد کرده‌ام.",
+    "آستانهٔ تأیید را بر پایهٔ نوسان بلندمدت ساخته‌ام.",
+    "تأیید را به بسته‌شدن روزانه موکول کرده‌ام، نه به عبور درون‌روزی.",
+    "تقویم تعطیلات و نشست‌های بانک مرکزی را بررسی کرده‌ام.",
+    "ریسک دلاری هر معامله را پیش از ورود محاسبه کرده‌ام."
+   ],
+   "mistakes": [
+    "ساختن آستانه با نوسان رژیم فشرده و تأیید هر عبور کوچک.",
+    "نادیده‌گرفتن اسپرد و لغزش بازار کم‌حجم تعطیلات.",
+    "ثابت‌نگه‌داشتن اندازهٔ موقعیت هنگام جابه‌جایی رژیم نوسان.",
+    "اعتماد به بک‌تستی که ضرایبش روی همان داده بهینه شده است."
+   ],
+   "terms": [
+    [
+     "False Breakout",
+     "عبور قیمت از یک سطح که پذیرش نمی‌گیرد و به داخل محدوده برمی‌گردد."
+    ],
+    [
+     "Parkinson Estimator",
+     "برآوردگر نوسان بر پایهٔ دامنهٔ سقف و کف که کارایی آن چند برابر برآوردگر ساده است."
+    ],
+    [
+     "Volatility Compression Ratio",
+     "نسبت نوسان کوتاه‌مدت به نوسان بلندمدت برای تشخیص رژیم فشرده یا منبسط."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "USD/JPY — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "USD/JPY (JPY), source ECB reference rate · Frankfurter (close only): daily close 161.684 on 2026-12-22; change over 1 day: 0.04%; change over 1 week: -0.22%; change over 1 month: 1.64%; change over 1 year: 3.41%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "GBP/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "GBP/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.2786 on 2026-12-22; change over 1 day: 0.0%; change over 1 week: -0.3%; change over 1 month: -2.2%; change over 1 year: -5.18%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Japan's yen continues slide, nearing low that triggered intervention",
+   "url": "https://www.aljazeera.com/economy/2026/12/16/japans-yen-continues-slide-nearing-low-that-triggered-intervention",
+   "publisher": "Al Jazeera",
+   "date": "2026-12-16",
+   "excerpt": "the yen fell to below 162 per dollar on Wednesday ... the yen sank below 163 per dollar in July ... Japan and the US coordinated the purchase of more than 15 trillion yen (worth about $96bn)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Tokyo's rate hike barely moved yen or stocks",
+   "url": "https://nai500.com/blog/2026/12/tokyo-s-rate-hike-barely-moved-yen-or-stocks/",
+   "publisher": "nai500",
+   "date": "2026-12-18",
+   "excerpt": "The Bank of Japan lifted its policy rate by 25 basis points to 1.50%, the highest since 1995, after a 7-2 vote. USD/JPY had earlier touched about 160.916 before the yen pared gains to around 161.40 after the announcement. the 10-year JGB yield rose 3.41 basis points to 2.6939% as of 12:22 p.m. KST on Dec. 18.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Japanese Yen faces pressure against US Dollar as BoJ raises rates by 25 bps to 1.5%",
+   "url": "https://fxstreet.com/news/japanese-yen-faces-pressure-against-us-dollar-as-boj-raises-rates-by-25-bps-to-15-202612180300",
+   "publisher": "FXStreet",
+   "date": "2026-12-18",
+   "excerpt": "As expected, the BoJ has raised policy rates by 25 basis points (bps) 1.5%. … with the USD/JPY pair rebounding to near 161.30 from its intraday low of 161.00",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Japanese Yen: Dollar vulnerable to intervention-driven reversal – MUFG",
+   "url": "https://fxstreet.com/news/japanese-yen-dollar-vulnerable-to-intervention-driven-reversal-mufg-202612211153",
+   "publisher": "FXStreet (MUFG, Derek Halpenny and Abdul-Ahad Lockhart)",
+   "date": "2026-12-21",
+   "excerpt": "one-month USD/JPY implied volatility and relative downside option skew ... with 1-month USD/JPY near the bottom of its historical range ... The bank's intervention vulnerability index stands near 70 out of 100 ... Ahead of the April and July 2026 interventions, our vulnerability index stood at approximately 75 and 97, respectively. ... leveraged-fund JPY short positioning at the 87th and 99th percentiles of its rolling historical distribution ... compared with just the 38th percentile currently",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "How to Trade Thin Holiday Markets: Low Volume, Wide Spreads, and Fake Breakouts",
+   "url": "https://www.trade-ideas.com/2026/12/18/holiday-trading-low-volume-markets/",
+   "publisher": "Trade Ideas",
+   "date": "2026-12-18",
+   "excerpt": "\"Pre-market and after-hours trading is even thinner, with volume and liquidity dipping lower outside regular hours.\" \"Wider spreads: With fewer buyers and sellers, the gap between the bid and the ask can widen.\" \"More slippage: Market orders tend to fill farther from the price you saw, especially in smaller stocks.\" \"Size smaller: Wider spreads and bigger swings mean the same share count carries more risk.\"",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "Is the Stock Market Open on Christmas Eve 2026? NYSE and Nasdaq Holiday Hours",
+   "url": "https://coinpaper.com/40841/is-the-stock-market-open-on-christmas-eve-2026-nyse-and-nasdaq-holiday-hours",
+   "publisher": "Coinpaper",
+   "date": "2026-12-20",
+   "excerpt": "US stock markets close at 1 p.m. on Christmas Eve … Both the New York Stock Exchange (NYSE) and Nasdaq will close at 1 p.m. Eastern Time, three hours earlier than usual. … US equity markets will remain closed on Christmas Day, Friday, December 25. … Regular daytime trading will resume on Monday, December 28, following the three-day holiday weekend.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Stop-loss orders and price cascades in currency markets",
+   "url": "https://ideas.repec.org/p/fip/fednsr/150.html",
+   "publisher": "Federal Reserve Bank of New York; Journal of International Money and Finance",
+   "date": "2005-03-01",
+   "excerpt": "Exchange rate trends are unusually rapid when rates reach exchange rate levels at which stop-loss order have been documented to cluster. ... The response to stop-loss orders is larger than the response to take-profit orders ... The response to stop-loss orders lasts longer than the response to take-profit orders. ... Most results are statistically significant for hours, although not for days. ... Together, these results indicate that stop-loss orders propagate trends ... are sometimes triggered in waves, contributing to price cascades.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Simple Technical Trading Rules and the Stochastic Properties of Stock Returns",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:47:y:1992:i:5:p:1731-64",
+   "publisher": "Wiley / American Finance Association",
+   "date": "1992-12-01",
+   "excerpt": "This paper tests two of the simplest and most popular trading rules--moving average and trading range break--by utilizing the Dow Jones Index from 1897 to 1986. Standard statistical analysis is extended through the use of bootstrap techniques. Overall, their results provide strong support for the technical strategies. ... Buy signals consistently generate higher returns than sell signals, and further, the returns following buy signals are less volatile than returns following sell signals. Moreover, returns following sell signals are negative, which is not easily explained by any of the currently existing equilibrium models.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Data-Snooping, Technical Trading Rule Performance, and the Bootstrap",
+   "url": "https://doi.org/10.1111/0022-1082.00163",
+   "publisher": "Wiley / American Finance Association",
+   "excerpt": "In this paper we utilize White's Reality Check bootstrap methodology (White (1999)) to evaluate simple technical trading rules while quantifying the data-snooping bias and fully adjusting for its effect in the context of the full universe from which the trading rules were drawn. ... We consider the study of Brock, Lakonishok, and LeBaron (1992), expand their universe of 26 trading rules, apply the rules to 100 years of daily data on the Dow Jones Industrial Average, and determine the effects of data-snooping.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Meteor Showers or Heat Waves? Heteroskedastic Intra-Daily Volatility in the Foreign Exchange Market",
+   "url": "https://econometricsociety.org/publications/econometrica/browse/1990/05/01/meteor-showers-or-heat-waves-heteroskedastic-intra-daily",
+   "publisher": "The Econometric Society",
+   "date": "1990-05-01",
+   "excerpt": "The heat wave hypothesis is that the volatility has only country-specific autocorrelation ... the meteor shower is a phenomenon of intra-daily volatility spillovers from one market to the next ... the empirical evidence is generally against the null hypothesis of the heat wave.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Volatility-Managed Portfolios",
+   "url": "https://www.nber.org/papers/w22208",
+   "publisher": "Wiley / American Finance Association (NBER Working Paper 22208)",
+   "date": "2017-08-01",
+   "excerpt": "Managed portfolios that take less risk when volatility is high produce large alphas, substantially increase factor Sharpe ratios, and produce large utility gains for mean-variance investors ... Volatility timing increases Sharpe ratios because changes in factor volatilities are not offset by proportional changes in expected returns",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Properties of range-based volatility estimators",
+   "url": "https://www.phys.sinica.edu.tw/~socioecono/econophysics2010/pdfs/MolnarPaper.pdf",
+   "publisher": "Academia Sinica (Econophysics 2010 conference copy)",
+   "date": "2010-08-05",
+   "excerpt": "Simple volatility estimator has by definition efficiency 1, Parkinson volatility estimator has efficiency 4.9, Garman-Klass 7.4 and Meilijson 7.7. ... If we do not adjust range-based estimators for the presence of opening jumps, they will of course underestimate the true volatility. ... σ2P = (h− l)2 / 4 ln 2 ... σ2GK = 0.5 (h− l)2 − (2 ln 2− 1) c2",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 15
+  }
+ ],
+ "words": 1073,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 86,
+ "queue_by": "omid",
+ "publish_at": "2027-05-29T04:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "USDJPY",
+    "name": "USD/JPY",
+    "unit": "JPY",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      162.436
+     ],
+     [
+      "2026-07-01",
+      162.708
+     ],
+     [
+      "2026-07-02",
+      161.584
+     ],
+     [
+      "2026-07-03",
+      161.146
+     ],
+     [
+      "2026-07-06",
+      162.339
+     ],
+     [
+      "2026-07-07",
+      161.891
+     ],
+     [
+      "2026-07-08",
+      162.487
+     ],
+     [
+      "2026-07-09",
+      162.414
+     ],
+     [
+      "2026-07-10",
+      161.872
+     ],
+     [
+      "2026-07-13",
+      162.141
+     ],
+     [
+      "2026-07-14",
+      162.218
+     ],
+     [
+      "2026-07-15",
+      162.388
+     ],
+     [
+      "2026-07-16",
+      162.196
+     ],
+     [
+      "2026-07-17",
+      162.352
+     ],
+     [
+      "2026-07-20",
+      162.384
+     ],
+     [
+      "2026-07-21",
+      162.743
+     ],
+     [
+      "2026-07-22",
+      163.07
+     ],
+     [
+      "2026-07-23",
+      163.474
+     ],
+     [
+      "2026-07-24",
+      163.822
+     ],
+     [
+      "2026-07-27",
+      163.64
+     ],
+     [
+      "2026-07-28",
+      163.913
+     ],
+     [
+      "2026-07-29",
+      163.682
+     ],
+     [
+      "2026-07-30",
+      162.94
+     ],
+     [
+      "2026-07-31",
+      160.235
+     ],
+     [
+      "2026-08-03",
+      156.68
+     ],
+     [
+      "2026-08-04",
+      157.412
+     ],
+     [
+      "2026-08-05",
+      157.59
+     ],
+     [
+      "2026-08-06",
+      157.832
+     ],
+     [
+      "2026-08-07",
+      158.336
+     ],
+     [
+      "2026-08-10",
+      158.641
+     ],
+     [
+      "2026-08-11",
+      159.203
+     ],
+     [
+      "2026-08-12",
+      159.091
+     ],
+     [
+      "2026-08-13",
+      159.329
+     ],
+     [
+      "2026-08-14",
+      159.013
+     ],
+     [
+      "2026-08-17",
+      159.225
+     ],
+     [
+      "2026-08-18",
+      159.701
+     ],
+     [
+      "2026-08-19",
+      159.087
+     ],
+     [
+      "2026-08-20",
+      158.762
+     ],
+     [
+      "2026-08-21",
+      158.697
+     ],
+     [
+      "2026-08-24",
+      159.122
+     ],
+     [
+      "2026-08-25",
+      159.235
+     ],
+     [
+      "2026-08-26",
+      159.071
+     ],
+     [
+      "2026-08-27",
+      159.39
+     ],
+     [
+      "2026-08-28",
+      159.684
+     ],
+     [
+      "2026-08-31",
+      159.727
+     ],
+     [
+      "2026-09-01",
+      160.164
+     ],
+     [
+      "2026-09-02",
+      159.596
+     ],
+     [
+      "2026-09-03",
+      156.014
+     ],
+     [
+      "2026-09-04",
+      156.247
+     ],
+     [
+      "2026-09-07",
+      154.75
+     ],
+     [
+      "2026-09-08",
+      154.297
+     ],
+     [
+      "2026-09-09",
+      153.27
+     ],
+     [
+      "2026-09-10",
+      154.175
+     ],
+     [
+      "2026-09-11",
+      154.037
+     ],
+     [
+      "2026-09-14",
+      154.549
+     ],
+     [
+      "2026-09-15",
+      155.005
+     ],
+     [
+      "2026-09-16",
+      155.049
+     ],
+     [
+      "2026-09-17",
+      155.692
+     ],
+     [
+      "2026-09-18",
+      157.888
+     ],
+     [
+      "2026-09-21",
+      157.267
+     ],
+     [
+      "2026-09-22",
+      157.175
+     ],
+     [
+      "2026-09-23",
+      157.918
+     ],
+     [
+      "2026-09-24",
+      158.855
+     ],
+     [
+      "2026-09-25",
+      157.59
+     ],
+     [
+      "2026-09-28",
+      156.882
+     ],
+     [
+      "2026-09-29",
+      157.12
+     ],
+     [
+      "2026-09-30",
+      156.997
+     ],
+     [
+      "2026-10-01",
+      157.984
+     ],
+     [
+      "2026-10-02",
+      157.675
+     ],
+     [
+      "2026-10-05",
+      158.229
+     ],
+     [
+      "2026-10-06",
+      158.089
+     ],
+     [
+      "2026-10-07",
+      158.227
+     ],
+     [
+      "2026-10-08",
+      158.278
+     ],
+     [
+      "2026-10-09",
+      158.255
+     ],
+     [
+      "2026-10-12",
+      158.599
+     ],
+     [
+      "2026-10-13",
+      158.125
+     ],
+     [
+      "2026-10-14",
+      158.455
+     ],
+     [
+      "2026-10-15",
+      157.976
+     ],
+     [
+      "2026-10-16",
+      158.02
+     ],
+     [
+      "2026-10-19",
+      158.245
+     ],
+     [
+      "2026-10-20",
+      158.128
+     ],
+     [
+      "2026-10-21",
+      157.878
+     ],
+     [
+      "2026-10-22",
+      157.046
+     ],
+     [
+      "2026-10-23",
+      156.803
+     ],
+     [
+      "2026-10-26",
+      157.445
+     ],
+     [
+      "2026-10-27",
+      157.821
+     ],
+     [
+      "2026-10-28",
+      157.963
+     ],
+     [
+      "2026-10-29",
+      158.059
+     ],
+     [
+      "2026-10-30",
+      157.25
+     ],
+     [
+      "2026-11-02",
+      157.899
+     ],
+     [
+      "2026-11-03",
+      158.288
+     ],
+     [
+      "2026-11-04",
+      158.25
+     ],
+     [
+      "2026-11-05",
+      158.455
+     ],
+     [
+      "2026-11-06",
+      158.325
+     ],
+     [
+      "2026-11-09",
+      157.947
+     ],
+     [
+      "2026-11-10",
+      158.177
+     ],
+     [
+      "2026-11-11",
+      159.234
+     ],
+     [
+      "2026-11-12",
+      159.697
+     ],
+     [
+      "2026-11-13",
+      159.998
+     ],
+     [
+      "2026-11-16",
+      159.597
+     ],
+     [
+      "2026-11-17",
+      159.296
+     ],
+     [
+      "2026-11-18",
+      159.418
+     ],
+     [
+      "2026-11-19",
+      159.971
+     ],
+     [
+      "2026-11-20",
+      158.644
+     ],
+     [
+      "2026-11-23",
+      159.073
+     ],
+     [
+      "2026-11-24",
+      159.071
+     ],
+     [
+      "2026-11-25",
+      159.323
+     ],
+     [
+      "2026-11-26",
+      159.262
+     ],
+     [
+      "2026-11-27",
+      159.542
+     ],
+     [
+      "2026-11-30",
+      159.638
+     ],
+     [
+      "2026-12-01",
+      159.87
+     ],
+     [
+      "2026-12-02",
+      161.358
+     ],
+     [
+      "2026-12-03",
+      160.349
+     ],
+     [
+      "2026-12-04",
+      161.05
+     ],
+     [
+      "2026-12-07",
+      160.433
+     ],
+     [
+      "2026-12-08",
+      160.658
+     ],
+     [
+      "2026-12-09",
+      161.195
+     ],
+     [
+      "2026-12-10",
+      161.198
+     ],
+     [
+      "2026-12-11",
+      161.201
+     ],
+     [
+      "2026-12-14",
+      161.865
+     ],
+     [
+      "2026-12-15",
+      162.042
+     ],
+     [
+      "2026-12-16",
+      162.014
+     ],
+     [
+      "2026-12-17",
+      161.189
+     ],
+     [
+      "2026-12-18",
+      161.5
+     ],
+     [
+      "2026-12-21",
+      161.623
+     ],
+     [
+      "2026-12-22",
+      161.684
+     ]
+    ]
+   },
+   {
+    "id": "GBPUSD",
+    "name": "GBP/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      1.3221
+     ],
+     [
+      "2026-07-01",
+      1.324
+     ],
+     [
+      "2026-07-02",
+      1.3306
+     ],
+     [
+      "2026-07-03",
+      1.3355
+     ],
+     [
+      "2026-07-06",
+      1.3345
+     ],
+     [
+      "2026-07-07",
+      1.3386
+     ],
+     [
+      "2026-07-08",
+      1.3348
+     ],
+     [
+      "2026-07-09",
+      1.3396
+     ],
+     [
+      "2026-07-10",
+      1.3423
+     ],
+     [
+      "2026-07-13",
+      1.3388
+     ],
+     [
+      "2026-07-14",
+      1.3384
+     ],
+     [
+      "2026-07-15",
+      1.3404
+     ],
+     [
+      "2026-07-16",
+      1.3511
+     ],
+     [
+      "2026-07-17",
+      1.3437
+     ],
+     [
+      "2026-07-20",
+      1.346
+     ],
+     [
+      "2026-07-21",
+      1.3401
+     ],
+     [
+      "2026-07-22",
+      1.3368
+     ],
+     [
+      "2026-07-23",
+      1.3352
+     ],
+     [
+      "2026-07-24",
+      1.3324
+     ],
+     [
+      "2026-07-27",
+      1.3317
+     ],
+     [
+      "2026-07-28",
+      1.3287
+     ],
+     [
+      "2026-07-29",
+      1.3289
+     ],
+     [
+      "2026-07-30",
+      1.3389
+     ],
+     [
+      "2026-07-31",
+      1.3421
+     ],
+     [
+      "2026-08-03",
+      1.347
+     ],
+     [
+      "2026-08-04",
+      1.3446
+     ],
+     [
+      "2026-08-05",
+      1.3479
+     ],
+     [
+      "2026-08-06",
+      1.3467
+     ],
+     [
+      "2026-08-07",
+      1.345
+     ],
+     [
+      "2026-08-10",
+      1.3504
+     ],
+     [
+      "2026-08-11",
+      1.35
+     ],
+     [
+      "2026-08-12",
+      1.3525
+     ],
+     [
+      "2026-08-13",
+      1.3492
+     ],
+     [
+      "2026-08-14",
+      1.3537
+     ],
+     [
+      "2026-08-17",
+      1.3559
+     ],
+     [
+      "2026-08-18",
+      1.3526
+     ],
+     [
+      "2026-08-19",
+      1.3556
+     ],
+     [
+      "2026-08-20",
+      1.3626
+     ],
+     [
+      "2026-08-21",
+      1.3656
+     ],
+     [
+      "2026-08-24",
+      1.3634
+     ],
+     [
+      "2026-08-25",
+      1.3632
+     ],
+     [
+      "2026-08-26",
+      1.363
+     ],
+     [
+      "2026-08-27",
+      1.3582
+     ],
+     [
+      "2026-08-28",
+      1.3583
+     ],
+     [
+      "2026-08-31",
+      1.3539
+     ],
+     [
+      "2026-09-01",
+      1.3531
+     ],
+     [
+      "2026-09-02",
+      1.3483
+     ],
+     [
+      "2026-09-03",
+      1.3497
+     ],
+     [
+      "2026-09-04",
+      1.353
+     ],
+     [
+      "2026-09-07",
+      1.3531
+     ],
+     [
+      "2026-09-08",
+      1.3546
+     ],
+     [
+      "2026-09-09",
+      1.3565
+     ],
+     [
+      "2026-09-10",
+      1.352
+     ],
+     [
+      "2026-09-11",
+      1.3508
+     ],
+     [
+      "2026-09-14",
+      1.3494
+     ],
+     [
+      "2026-09-15",
+      1.3483
+     ],
+     [
+      "2026-09-16",
+      1.3456
+     ],
+     [
+      "2026-09-17",
+      1.3376
+     ],
+     [
+      "2026-09-18",
+      1.3344
+     ],
+     [
+      "2026-09-21",
+      1.3395
+     ],
+     [
+      "2026-09-22",
+      1.3363
+     ],
+     [
+      "2026-09-23",
+      1.3276
+     ],
+     [
+      "2026-09-24",
+      1.322
+     ],
+     [
+      "2026-09-25",
+      1.3252
+     ],
+     [
+      "2026-09-28",
+      1.3263
+     ],
+     [
+      "2026-09-29",
+      1.3247
+     ],
+     [
+      "2026-09-30",
+      1.3286
+     ],
+     [
+      "2026-10-01",
+      1.3234
+     ],
+     [
+      "2026-10-02",
+      1.3201
+     ],
+     [
+      "2026-10-05",
+      1.3225
+     ],
+     [
+      "2026-10-06",
+      1.3276
+     ],
+     [
+      "2026-10-07",
+      1.3205
+     ],
+     [
+      "2026-10-08",
+      1.3207
+     ],
+     [
+      "2026-10-09",
+      1.322
+     ],
+     [
+      "2026-10-12",
+      1.3235
+     ],
+     [
+      "2026-10-13",
+      1.3247
+     ],
+     [
+      "2026-10-14",
+      1.3267
+     ],
+     [
+      "2026-10-15",
+      1.3247
+     ],
+     [
+      "2026-10-16",
+      1.3335
+     ],
+     [
+      "2026-10-19",
+      1.3331
+     ],
+     [
+      "2026-10-20",
+      1.3347
+     ],
+     [
+      "2026-10-21",
+      1.3402
+     ],
+     [
+      "2026-10-22",
+      1.3376
+     ],
+     [
+      "2026-10-23",
+      1.3368
+     ],
+     [
+      "2026-10-26",
+      1.3348
+     ],
+     [
+      "2026-10-27",
+      1.3328
+     ],
+     [
+      "2026-10-28",
+      1.3288
+     ],
+     [
+      "2026-10-29",
+      1.3317
+     ],
+     [
+      "2026-10-30",
+      1.3399
+     ],
+     [
+      "2026-11-02",
+      1.3419
+     ],
+     [
+      "2026-11-03",
+      1.3411
+     ],
+     [
+      "2026-11-04",
+      1.35
+     ],
+     [
+      "2026-11-05",
+      1.3459
+     ],
+     [
+      "2026-11-06",
+      1.3385
+     ],
+     [
+      "2026-11-09",
+      1.3416
+     ],
+     [
+      "2026-11-10",
+      1.3423
+     ],
+     [
+      "2026-11-11",
+      1.3307
+     ],
+     [
+      "2026-11-12",
+      1.3256
+     ],
+     [
+      "2026-11-13",
+      1.3227
+     ],
+     [
+      "2026-11-16",
+      1.3198
+     ],
+     [
+      "2026-11-17",
+      1.3191
+     ],
+     [
+      "2026-11-18",
+      1.3168
+     ],
+     [
+      "2026-11-19",
+      1.3151
+     ],
+     [
+      "2026-11-20",
+      1.3125
+     ],
+     [
+      "2026-11-23",
+      1.3074
+     ],
+     [
+      "2026-11-24",
+      1.3098
+     ],
+     [
+      "2026-11-25",
+      1.306
+     ],
+     [
+      "2026-11-26",
+      1.3104
+     ],
+     [
+      "2026-11-27",
+      1.3122
+     ],
+     [
+      "2026-11-30",
+      1.3048
+     ],
+     [
+      "2026-12-01",
+      1.3056
+     ],
+     [
+      "2026-12-02",
+      1.3019
+     ],
+     [
+      "2026-12-03",
+      1.2982
+     ],
+     [
+      "2026-12-04",
+      1.2949
+     ],
+     [
+      "2026-12-07",
+      1.2986
+     ],
+     [
+      "2026-12-08",
+      1.2991
+     ],
+     [
+      "2026-12-09",
+      1.3047
+     ],
+     [
+      "2026-12-10",
+      1.3013
+     ],
+     [
+      "2026-12-11",
+      1.2957
+     ],
+     [
+      "2026-12-14",
+      1.2873
+     ],
+     [
+      "2026-12-15",
+      1.2825
+     ],
+     [
+      "2026-12-16",
+      1.276
+     ],
+     [
+      "2026-12-17",
+      1.2774
+     ],
+     [
+      "2026-12-18",
+      1.2796
+     ],
+     [
+      "2026-12-21",
+      1.2786
+     ],
+     [
+      "2026-12-22",
+      1.2786
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}

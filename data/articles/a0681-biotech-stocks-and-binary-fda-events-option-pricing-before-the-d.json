@@ -1,0 +1,1587 @@
+{
+ "slug": "a0681-biotech-stocks-and-binary-fda-events-option-pricing-before-the-d",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T18:08:02+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "NDX",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 27897.92,
+   "chg_1d": 0.26,
+   "chg_1w": 7.5,
+   "chg_1m": 5.21,
+   "chg_1y": 11.51,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    [],
+    [
+     5
+    ],
+    []
+   ],
+   [
+    [
+     4
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     8
+    ]
+   ],
+   [
+    [],
+    [
+     4
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     5
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [],
+    [
+     3
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [
+    5
+   ],
+   [],
+   [
+    7
+   ]
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   [
+    8
+   ]
+  ],
+  "terms": [
+   [],
+   [],
+   [
+    7
+   ],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "40 - 16",
+      "result": "24",
+      "given": {
+       "hypothetical share price (USD)": 40,
+       "hypothetical price if approved (USD)": 60,
+       "hypothetical price if rejected (USD)": 16
+      }
+     },
+     {
+      "expr": "60 - 16",
+      "result": "44",
+      "given": {
+       "hypothetical share price (USD)": 40,
+       "hypothetical price if approved (USD)": 60,
+       "hypothetical price if rejected (USD)": 16
+      }
+     },
+     {
+      "expr": "24 ÷ 44",
+      "result": "0.5455",
+      "given": {}
+     },
+     {
+      "expr": "0.5455 × 100",
+      "result": "54.55",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "60 - 40",
+      "result": "20",
+      "given": {
+       "hypothetical share price (USD)": 40,
+       "hypothetical price if approved (USD)": 60,
+       "hypothetical price if rejected (USD)": 16
+      }
+     },
+     {
+      "expr": "24 ÷ 44 × 20 + 20 ÷ 44 × 24",
+      "result": "21.82",
+      "given": {}
+     },
+     {
+      "expr": "21.82 ÷ 40 × 100",
+      "result": "54.55",
+      "given": {
+       "hypothetical share price (USD)": 40,
+       "hypothetical price if approved (USD)": 60,
+       "hypothetical price if rejected (USD)": 16
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1.5 × 1.5 × 10 ÷ 252",
+      "result": "0.0893",
+      "given": {
+       "hypothetical front IV": 1.5,
+       "front days to expiry": 10,
+       "hypothetical back IV": 0.9,
+       "back days to expiry": 40,
+       "trading days per year": 252
+      }
+     },
+     {
+      "expr": "0.9 × 0.9 × 40 ÷ 252",
+      "result": "0.1286",
+      "given": {
+       "hypothetical front IV": 1.5,
+       "front days to expiry": 10,
+       "hypothetical back IV": 0.9,
+       "back days to expiry": 40,
+       "trading days per year": 252
+      }
+     },
+     {
+      "expr": "(0.1286 - 0.0893) ÷ ((40 - 10) ÷ 252)",
+      "result": "0.33",
+      "given": {
+       "hypothetical front IV": 1.5,
+       "front days to expiry": 10,
+       "hypothetical back IV": 0.9,
+       "back days to expiry": 40,
+       "trading days per year": 252
+      }
+     },
+     {
+      "expr": "0.0893 - 0.33 × 10 ÷ 252",
+      "result": "0.0762",
+      "given": {
+       "hypothetical front IV": 1.5,
+       "front days to expiry": 10,
+       "hypothetical back IV": 0.9,
+       "back days to expiry": 40,
+       "trading days per year": 252
+      }
+     },
+     {
+      "expr": "0.0762 ÷ 0.0893 × 100",
+      "result": "85.3",
+      "given": {}
+     },
+     {
+      "expr": "1.5 × 100",
+      "result": "150",
+      "given": {
+       "hypothetical front IV": 1.5,
+       "front days to expiry": 10,
+       "hypothetical back IV": 0.9,
+       "back days to expiry": 40,
+       "trading days per year": 252
+      }
+     },
+     {
+      "expr": "0.9 × 100",
+      "result": "90",
+      "given": {
+       "hypothetical front IV": 1.5,
+       "front days to expiry": 10,
+       "hypothetical back IV": 0.9,
+       "back days to expiry": 40,
+       "trading days per year": 252
+      }
+     }
+    ],
+    [
+     {
+      "expr": "18 ÷ 40 × 100",
+      "result": "45",
+      "given": {
+       "hypothetical straddle price (USD)": 18,
+       "hypothetical share price (USD)": 40
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "سهام بیوتکنولوژی و رویدادهای دودویی FDA: قیمت‌گذاری اختیارها پیش از اعلام نتایج",
+   "dek": "آموزش کمی‌سازی ریسک رخداد دودویی FDA در سهام بیوتکنولوژی: استخراج احتمال ضمنی تأیید، جداسازی واریانس روز رخداد از ساختار زمانی نوسان ضمنی و خواندن پیام اختیارها پیش از اعلام.",
+   "sections": [
+    {
+     "h": "بستر موضوع: هفتهٔ پرتراکم تصمیم‌های FDA در پایان 2026",
+     "t": [
+      "هفتهٔ پایانی دسامبر چند تاریخ هدف تصمیم FDA (PDUFA) را در کنار هم قرار داده است: تصمیم دربارهٔ داروی فشار خون Lorundrostat از شرکت Mineralys، تصمیم دربارهٔ درمان سلولی Anito-cel گیلیاد در روز چهارشنبه و تاریخ هدف پایان همین هفته برای MR-107A-02 از Viatris. Anito-cel محور خرید 7.8 میلیارد دلاری Arcellx بوده و در فاز دوم 96 درصد از 117 بیمار به یک تزریق پاسخ دادند.",
+      "نمونهٔ روی دیگر سکه نیز همین هفته دیده شد: FDA پیش از موعد، تأیید داروی Relutrigine از Praxis را به دلیل نگرانی دربارهٔ طراحی و تحلیل کارآزمایی Embold رد کرد. در سطح بازار، سهام بیوتکنولوژی از رالی هفتهٔ گذشته عقب ماند، در حالی که QQQ 5.8 درصد و شاخص نزدک ۱۰۰ طبق دادهٔ سایت در یک هفته 7.5 درصد بالا رفت و روی 27897.92 بسته شد.",
+      "هم‌زمان شاخص VIX در 21 دسامبر روی 17.0 بسته شد و تغییر یک‌هفته‌ای آن −30.92 درصد بود. یعنی ترس کلی بازار فروکش کرده، اما برای یک سهم بیوتک کوچک، ریسک غالب نه ریسک بازار که ریسک رخداد دودویی است که فقط در یک روز آشکار می‌شود."
+     ]
+    },
+    {
+     "h": "مفهوم: رخداد دودویی، واریانس روز رخداد و احتمال ضمنی",
+     "t": [
+      "رخداد دودویی (Binary Event) رخدادی است که دو پیامد اصلی دارد، تأیید یا رد، و قیمت سهم پس از آن به یکی از دو سطح بسیار دور از هم می‌پرد. برخلاف نوسان روزانه که پیوسته است، این ریسک در یک نقطهٔ زمانی متمرکز است و توزیع بازده را دوقله‌ای می‌کند.",
+      "در بازار اختیار معامله، این ریسک به شکل نوسان ضمنی (Implied Volatility) بالاتر در سررسیدهایی ظاهر می‌شود که پس از تاریخ رخداد منقضی می‌شوند. با مقایسهٔ دو سررسید، یکی کوتاه و شامل رخداد و دیگری بلندتر، می‌توان واریانس روز رخداد را از واریانس پایهٔ روزانه جدا کرد؛ همان کاری که دوبینسکی و همکاران برای اعلام سود انجام دادند.",
+      "اگر قیمت سهم در دو حالت تأیید و رد قابل‌تخمین باشد، قیمت فعلی میانگین وزنی این دو است و از آن می‌توان احتمال ضمنی تأیید را استخراج کرد: احتمال برابر است با (قیمت فعلی منهای قیمت در حالت رد) تقسیم بر (قیمت در حالت تأیید منهای قیمت در حالت رد)."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: اختیارها پیش از اعلام نتایج چه می‌دانند",
+     "t": [
+      "بومان و پاتل (2022) در Journal of Business Finance & Accounting، در نخستین بررسی یک دورهٔ 21 ساله، نشان دادند اسپرد نوسان ضمنی و حجم معاملات اختیار پیش از اعلام‌های FDA به‌طور غیرعادی بالا می‌رود و می‌تواند بازده روز اعلام را پیش‌بینی کند؛ این اثر در شرکت‌های با عدم تقارن اطلاعاتی بیشتر و حاکمیت شرکتی ضعیف‌تر قوی‌تر است.",
+      "دوبینسکی، یوهانس، کک و زیگر (2019) نشان دادند عدم قطعیت پیش‌بینی‌شدهٔ قیمت در روز اعلام سود از نظر کمی بزرگ است، در طول زمان تغییر می‌کند و دربارهٔ نوسان آینده اطلاعات دارد. ادرینگتون و لی (1996) نیز نشان دادند نوسان ضمنی پیش از انتشار اطلاعات مهم اثر آن را در خود جای می‌دهد و پس از انتشار، با رفع عدم قطعیت، معمولاً کاهش می‌یابد.",
+      "گائو، شینگ و ژانگ (2018) دریافتند استرادل‌های در سطح پول که 3 روز پیش از اعلام سود خریده شوند بازده معنادار 3.34 درصد دارند، یعنی سرمایه‌گذاران بزرگی عدم قطعیت را دست‌کم می‌گیرند. در مقابل، گولک و ورنون (2009) در بررسی 24 جلسه از 31 جلسهٔ کمیتهٔ مشورتی FDA در 2006، اثر این جلسات بر قیمت سهام را ضعیف یا از نظر آماری بی‌معنا یافتند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: از ساختار زمانی نوسان تا احتمال ضمنی تأیید",
+     "t": [
+      "گام اول، تاریخ هدف PDUFA و تاریخ‌های جانبی مانند جلسهٔ کمیتهٔ مشورتی را مشخص کنید. گام دوم، نوسان ضمنی سررسید پیش از رخداد، سررسید شامل رخداد و سررسید بعدی را ثبت کنید. گام سوم، واریانس روز رخداد را با تفریق واریانس پایه جدا کنید. گام چهارم، حرکت ضمنی را با سناریوهای قیمتی تأیید و رد مقایسه کنید و احتمال ضمنی را به دست آورید.",
+      "گام پنجم، حجم و اسپرد نوسان ضمنی اختیارها را پیش از اعلام پایش کنید، چون شواهد نشان می‌دهد این سنجه‌ها می‌توانند حامل اطلاعات باشند؛ اما در شرکت‌های با حاکمیت ضعیف، همین پدیده ممکن است نشانهٔ معاملات آگاهانهٔ ناعادلانه باشد، نه دانش عمومی بازار."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: سهم فرضی بیوتک یک هفته پیش از PDUFA",
+     "t": [
+      "فرض کنید سهمی فرضی 40 دلار قیمت دارد؛ در صورت تأیید به 60 دلار و در صورت رد به 16 دلار برسد. احتمال ضمنی تأیید برابر 24 تقسیم بر 44 یعنی 0.5455 یا 54.55 درصد است.",
+      "حرکت مطلق مورد انتظار: احتمال تأیید ضرب در 20 دلار سود به‌علاوهٔ احتمال رد ضرب در 24 دلار زیان، حدود 21.82 دلار است، یعنی 54.55 درصد قیمت سهم. ارزش ذاتی یک استرادل در سطح پول 40 دلاری پس از رخداد نیز تقریباً همین 21.82 دلار است.",
+      "جداسازی واریانس رخداد: اگر نوسان ضمنی فرضی سررسید 10 روزهٔ شامل رخداد 150 درصد و سررسید 40 روزه 90 درصد باشد، واریانس کل اولی 0.0893 و دومی 0.1286 است. واریانس پایهٔ سالانه 0.33 و واریانس روز رخداد 0.0762 به دست می‌آید؛ یعنی حدود 85.3 درصد واریانس سررسید کوتاه از خود روز رخداد می‌آید.",
+      "مقایسه با بازار: اگر استرادل همین سهم فرضی 18 دلار معامله شود، بازار حرکتی معادل 45 درصد را قیمت‌گذاری کرده، کمتر از 54.55 درصدی که سناریوهای ما نشان می‌دهند. این شکاف یا خطای سناریوهای قیمتی ماست یا قیمت‌گذاری کمتر از واقع عدم قطعیت؛ همان پدیده‌ای که در استرادل‌های پیش از اعلام سود دیده شده است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "پس از اعلام، نوسان ضمنی معمولاً فرو می‌ریزد؛ خریدار اختیار ممکن است جهت را درست حدس بزند و باز هم زیان کند، چون حرکت کمتر از حرکت قیمت‌گذاری‌شده بوده است. فروشندهٔ اختیار نیز با زیان بالقوهٔ بسیار بزرگ در حالت پرش روبه‌روست.",
+      "«احتمال هفتاد درصد یعنی در سه دنیا از هر ده دنیای ممکن اشتباه می‌کنی؛ و هیچ‌کس به تو نمی‌گوید امروز در کدام دنیا بیدار شده‌ای.» — امید دباغچی مکری",
+      "تاریخ هدف FDA قطعی نیست؛ تصمیم می‌تواند زودتر بیاید، همان‌طور که در مورد Praxis رخ داد، یا با درخواست دادهٔ بیشتر به تعویق بیفتد. قیمت‌های تأیید و رد نیز تخمین‌اند، نه داده. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "تاریخ هدف PDUFA و احتمال اعلام زودهنگام را ثبت کنید.",
+    "نوسان ضمنی سررسیدهای پیش و پس از رخداد را مقایسه کنید.",
+    "واریانس روز رخداد را از واریانس پایه جدا کنید.",
+    "سناریوهای قیمتی تأیید و رد را صریح بنویسید و احتمال ضمنی را حساب کنید.",
+    "سقوط نوسان ضمنی پس از اعلام را در محاسبهٔ سود و زیان لحاظ کنید."
+   ],
+   "mistakes": [
+    "یکی‌گرفتن درست‌بودن جهت با سودآوری موقعیت اختیار.",
+    "استفاده از نوسان سالانه بدون جداسازی واریانس روز رخداد.",
+    "نادیده‌گرفتن احتمال تصمیم زودتر یا تعویق تاریخ FDA.",
+    "فرض اینکه هر جلسهٔ کمیتهٔ مشورتی قیمت را جابه‌جا می‌کند."
+   ],
+   "terms": [
+    [
+     "PDUFA Date",
+     "تاریخ هدفی که FDA برای اعلام تصمیم دربارهٔ درخواست تأیید دارو تعیین می‌کند."
+    ],
+    [
+     "Binary Event",
+     "رخدادی با دو پیامد اصلی که قیمت را به یکی از دو سطح دور از هم می‌برد."
+    ],
+    [
+     "Implied Volatility Crush",
+     "افت شدید نوسان ضمنی پس از رفع عدم قطعیت رخداد."
+    ],
+    [
+     "Straddle",
+     "خرید هم‌زمان اختیار خرید و فروش با قیمت اعمال و سررسید یکسان."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 27897.92 on 2026-12-21; change over 1 day: 0.26%; change over 1 week: 7.5%; change over 1 month: 5.21%; change over 1 year: 11.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Gilead’s $7.8B Cancer Bet, 3 FDA Deadlines And A New S&P 500 Entrant — Biotech Stocks To Watch This Week",
+   "url": "https://stocktwits.com/news-articles/markets/equity/gilead-cancer-bet-3-fda-deadlines-new-sp500-entrant-biotech-stocks-watch-this-week/cNdftTcRado",
+   "publisher": "Stocktwits",
+   "date": "2026-12-20",
+   "excerpt": "The FDA is due to decide whether to approve Lorundrostat ... An FDA decision on Wednesday could give Gilead Sciences (GILD) a rival ... Gilead is seeking approval for Anito-cel, the centerpiece of its $7.8 billion Arcellx acquisition ... 96% of the 117 patients responded to a single infusion of Anito-cel ... they could pocket an additional $5 a share on top of the $115 Gilead paid in cash ... The FDA has set a Dec.27 target date for MR-107A-02 ... the FDA had declined to approve the drug over concerns about the design and analysis of its Embold trial ... Biotech stocks lagged last week’s rally. ... the Invesco QQQ Trust (QQQ) jumped 5.8%.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "paper",
+   "title": "Informed options trading prior to FDA announcements",
+   "url": "https://ideas.repec.org/a/bla/jbfnac/v49y2022i7-8p1211-1236.html",
+   "publisher": "Wiley (IDEAS/RePEc)",
+   "date": "2022-07-01",
+   "excerpt": "pre‐announcement implied volatility spreads and options trading activity are abnormally elevated and can predict ... The effect is more pronounced in firms with higher levels of information asymmetry and lower‐quality corporate governance ... We provide the first examination of informed options trading prior to FDA announcements during a 21‐year period.",
+   "authors": "Marc J. M. Bohmann; Vinay Patel",
+   "venue": "Journal of Business Finance & Accounting",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "paper",
+   "title": "Option Pricing of Earnings Announcement Risks",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v32y2019i2p646-687..html",
+   "publisher": "Oxford University Press (RePEc record)",
+   "date": "2019-02-01",
+   "excerpt": "This paper uses option prices to learn about the equity price uncertainty surrounding information released on earnings announcement dates. To do this, we introduce reduced-form models and estimators to separate price uncertainty about earnings announcements from normal day-to-day volatility. Empirically, we find strong support for the importance of earnings announcements. We find that the anticipated price uncertainty is quantitatively large, varies across time, and is informative about the future return volatility.",
+   "authors": "Andrew Dubinsky; Michael Johannes; Andreas Kaeck; Norman J. Seeger",
+   "venue": "Review of Financial Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Anticipating Uncertainty: Straddles around Earnings Announcements",
+   "url": "https://ideas.repec.org/a/cup/jfinqa/v53y2018i06p2587-2617_00.html",
+   "publisher": "Cambridge University Press",
+   "date": "2018-12-01",
+   "excerpt": "Straddles on individual stocks generally earn negative and significant returns. … average at-the-money straddles from 3 days before an earnings announcement … yield a highly significant 3.34% return … investors underestimate the magnitude of uncertainty around earnings announcements",
+   "authors": "Chao Gao; Yuhang Xing; Xiaoyan Zhang",
+   "venue": "Journal of Financial and Quantitative Analysis",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "The Creation and Resolution of Market Uncertainty: The Impact of Information Releases on Implied Volatility",
+   "url": "https://econpapers.repec.org/RePEc:cup:jfinqa:v:31:y:1996:i:04:p:513-539_02",
+   "publisher": "Cambridge University Press",
+   "date": "1996-12-01",
+   "excerpt": "We model and examine the impact of information releases on market uncertainty ... the pre-release ISD will impound the anticipated impact of important releases on price volatility ... the ISD will normally decline post-release as this uncertainty is resolved ... The ISDs that we consider are from the T-Bond, Eurodollar, and Deutschemark options markets. ... Our evidence supports both hypotheses. ... the observed tendency for the ISD to fall on Fridays and rise on Mondays",
+   "authors": "Louis H. Ederington; Jae Ha Lee",
+   "venue": "Journal of Financial and Quantitative Analysis",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "What's the \"Interest\" in FDA Drug Advisory Committee Conflicts of Interest?",
+   "url": "https://www.nber.org/papers/w14932.pdf",
+   "publisher": "National Bureau of Economic Research",
+   "date": "2009-04-01",
+   "excerpt": "Food and Drug Administration (FDA) drug advisory committee members sometimes have financial interests tied to drug companies. ... advisory committee meetings lead to weak or statistically insignificant effects on stock prices ... We examined 24 out of the 31 drug advisory committee meetings held during 2006.",
+   "authors": "Joseph Golec; John Vernon",
+   "venue": "NBER Working Paper 14932",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  }
+ ],
+ "words": 1132,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 681,
+ "queue_by": "editor",
+ "publish_at": "2027-06-01T04:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "NDX",
+    "name": "Nasdaq 100",
+    "unit": "pts",
+    "source": "Nasdaq 100 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5ENDX/",
+    "pts": [
+     [
+      "2026-06-24",
+      29220.06
+     ],
+     [
+      "2026-06-25",
+      29440.32
+     ],
+     [
+      "2026-06-26",
+      29118.24
+     ],
+     [
+      "2026-06-29",
+      29774.75
+     ],
+     [
+      "2026-06-30",
+      30276.35
+     ],
+     [
+      "2026-07-01",
+      29809.13
+     ],
+     [
+      "2026-07-02",
+      29329.21
+     ],
+     [
+      "2026-07-06",
+      29697.87
+     ],
+     [
+      "2026-07-07",
+      29173.02
+     ],
+     [
+      "2026-07-08",
+      29252.56
+     ],
+     [
+      "2026-07-09",
+      29727.1
+     ],
+     [
+      "2026-07-10",
+      29825.11
+     ],
+     [
+      "2026-07-13",
+      29264.1
+     ],
+     [
+      "2026-07-14",
+      29586.29
+     ],
+     [
+      "2026-07-15",
+      29502.6
+     ],
+     [
+      "2026-07-16",
+      29025.77
+     ],
+     [
+      "2026-07-17",
+      28592.66
+     ],
+     [
+      "2026-07-20",
+      28604.23
+     ],
+     [
+      "2026-07-21",
+      29155.18
+     ],
+     [
+      "2026-07-22",
+      28998.1
+     ],
+     [
+      "2026-07-23",
+      28454.81
+     ],
+     [
+      "2026-07-24",
+      28128.34
+     ],
+     [
+      "2026-07-27",
+      28039.21
+     ],
+     [
+      "2026-07-28",
+      27763.13
+     ],
+     [
+      "2026-07-29",
+      27192.31
+     ],
+     [
+      "2026-07-30",
+      28106.35
+     ],
+     [
+      "2026-07-31",
+      28274.2
+     ],
+     [
+      "2026-08-03",
+      28776.8
+     ],
+     [
+      "2026-08-04",
+      29733.16
+     ],
+     [
+      "2026-08-05",
+      29487.79
+     ],
+     [
+      "2026-08-06",
+      29373.33
+     ],
+     [
+      "2026-08-07",
+      29722.3
+     ],
+     [
+      "2026-08-10",
+      29621.8
+     ],
+     [
+      "2026-08-11",
+      29525.48
+     ],
+     [
+      "2026-08-12",
+      29742.6
+     ],
+     [
+      "2026-08-13",
+      30084.5
+     ],
+     [
+      "2026-08-14",
+      30046.14
+     ],
+     [
+      "2026-08-17",
+      29995.38
+     ],
+     [
+      "2026-08-18",
+      29490.96
+     ],
+     [
+      "2026-08-19",
+      29426.02
+     ],
+     [
+      "2026-08-20",
+      29213.16
+     ],
+     [
+      "2026-08-21",
+      29308.86
+     ],
+     [
+      "2026-08-24",
+      29023.18
+     ],
+     [
+      "2026-08-25",
+      29209.23
+     ],
+     [
+      "2026-08-26",
+      29224.52
+     ],
+     [
+      "2026-08-27",
+      29641.56
+     ],
+     [
+      "2026-08-28",
+      29433.43
+     ],
+     [
+      "2026-08-31",
+      29456.97
+     ],
+     [
+      "2026-09-01",
+      29077.22
+     ],
+     [
+      "2026-09-02",
+      29143.33
+     ],
+     [
+      "2026-09-03",
+      29482.32
+     ],
+     [
+      "2026-09-04",
+      29544.15
+     ],
+     [
+      "2026-09-08",
+      29507.7
+     ],
+     [
+      "2026-09-09",
+      29421.55
+     ],
+     [
+      "2026-09-10",
+      29103.51
+     ],
+     [
+      "2026-09-11",
+      29368.44
+     ],
+     [
+      "2026-09-14",
+      29127.16
+     ],
+     [
+      "2026-09-15",
+      28937.84
+     ],
+     [
+      "2026-09-16",
+      28945.06
+     ],
+     [
+      "2026-09-17",
+      29446.98
+     ],
+     [
+      "2026-09-18",
+      29644.17
+     ],
+     [
+      "2026-09-21",
+      30482.35
+     ],
+     [
+      "2026-09-22",
+      30732.4
+     ],
+     [
+      "2026-09-23",
+      30470.29
+     ],
+     [
+      "2026-09-24",
+      30478.86
+     ],
+     [
+      "2026-09-25",
+      30608.13
+     ],
+     [
+      "2026-09-28",
+      30276.81
+     ],
+     [
+      "2026-09-29",
+      30339.33
+     ],
+     [
+      "2026-09-30",
+      30408.5
+     ],
+     [
+      "2026-10-01",
+      30501.56
+     ],
+     [
+      "2026-10-02",
+      30807.93
+     ],
+     [
+      "2026-10-05",
+      31076.44
+     ],
+     [
+      "2026-10-06",
+      31224.47
+     ],
+     [
+      "2026-10-07",
+      31160.08
+     ],
+     [
+      "2026-10-08",
+      30725.81
+     ],
+     [
+      "2026-10-09",
+      30883.15
+     ],
+     [
+      "2026-10-12",
+      30664.7
+     ],
+     [
+      "2026-10-13",
+      30569.48
+     ],
+     [
+      "2026-10-14",
+      29950.82
+     ],
+     [
+      "2026-10-15",
+      29935.6
+     ],
+     [
+      "2026-10-16",
+      29187.55
+     ],
+     [
+      "2026-10-19",
+      29529.35
+     ],
+     [
+      "2026-10-20",
+      29490.28
+     ],
+     [
+      "2026-10-21",
+      29822.52
+     ],
+     [
+      "2026-10-22",
+      28958.69
+     ],
+     [
+      "2026-10-23",
+      28957.53
+     ],
+     [
+      "2026-10-26",
+      29273.4
+     ],
+     [
+      "2026-10-27",
+      29651.44
+     ],
+     [
+      "2026-10-28",
+      29813.16
+     ],
+     [
+      "2026-10-29",
+      29402.51
+     ],
+     [
+      "2026-10-30",
+      28384.85
+     ],
+     [
+      "2026-11-02",
+      27989.82
+     ],
+     [
+      "2026-11-03",
+      28180.26
+     ],
+     [
+      "2026-11-04",
+      28437.17
+     ],
+     [
+      "2026-11-05",
+      26629.81
+     ],
+     [
+      "2026-11-06",
+      26989.99
+     ],
+     [
+      "2026-11-09",
+      27907.63
+     ],
+     [
+      "2026-11-10",
+      27740.79
+     ],
+     [
+      "2026-11-11",
+      28374.25
+     ],
+     [
+      "2026-11-12",
+      28289.19
+     ],
+     [
+      "2026-11-13",
+      27943.74
+     ],
+     [
+      "2026-11-16",
+      27197.15
+     ],
+     [
+      "2026-11-17",
+      27001.78
+     ],
+     [
+      "2026-11-18",
+      27116.26
+     ],
+     [
+      "2026-11-19",
+      26517.05
+     ],
+     [
+      "2026-11-20",
+      25028.98
+     ],
+     [
+      "2026-11-23",
+      26746.1
+     ],
+     [
+      "2026-11-24",
+      26214.17
+     ],
+     [
+      "2026-11-25",
+      26046.9
+     ],
+     [
+      "2026-11-27",
+      26726.39
+     ],
+     [
+      "2026-11-30",
+      27065.43
+     ],
+     [
+      "2026-12-01",
+      27523.77
+     ],
+     [
+      "2026-12-02",
+      27367.56
+     ],
+     [
+      "2026-12-03",
+      27610.99
+     ],
+     [
+      "2026-12-04",
+      26895.39
+     ],
+     [
+      "2026-12-07",
+      26454.18
+     ],
+     [
+      "2026-12-08",
+      26691.38
+     ],
+     [
+      "2026-12-09",
+      26852.44
+     ],
+     [
+      "2026-12-10",
+      25980.12
+     ],
+     [
+      "2026-12-11",
+      26312.85
+     ],
+     [
+      "2026-12-14",
+      25951.63
+     ],
+     [
+      "2026-12-15",
+      25728.48
+     ],
+     [
+      "2026-12-16",
+      26252.68
+     ],
+     [
+      "2026-12-17",
+      27406.29
+     ],
+     [
+      "2026-12-18",
+      27826.76
+     ],
+     [
+      "2026-12-21",
+      27897.92
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

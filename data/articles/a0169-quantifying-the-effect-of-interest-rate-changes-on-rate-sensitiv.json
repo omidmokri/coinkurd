@@ -1,0 +1,2217 @@
+{
+ "slug": "a0169-quantifying-the-effect-of-interest-rate-changes-on-rate-sensitiv",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T18:05:04+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "SPX",
+  "RUT"
+ ],
+ "snapshot": [
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "RUT",
+   "name": "Russell 2000",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 2695.66,
+   "chg_1d": 0.32,
+   "chg_1w": 2.87,
+   "chg_1m": 1.53,
+   "chg_1y": 7.49,
+   "source": "Russell 2000 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ERUT/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     12
+    ],
+    [
+     10,
+     11
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     12
+    ],
+    [
+     10,
+     11,
+     13
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     12
+    ],
+    [
+     11,
+     13
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     1
+    ],
+    [
+     4
+    ],
+    [
+     8,
+     5,
+     4
+    ],
+    [
+     6,
+     11
+    ],
+    [
+     13,
+     6
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     8,
+     7
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    9
+   ],
+   [
+    12
+   ],
+   [
+    11
+   ],
+   [
+    6
+   ],
+   [
+    7
+   ]
+  ],
+  "mistakes": [
+   [
+    9,
+    4
+   ],
+   [
+    12
+   ],
+   [
+    11,
+    13
+   ],
+   [
+    14
+   ]
+  ],
+  "terms": [
+   [
+    9
+   ],
+   [
+    12
+   ],
+   [
+    11
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "5.02 + 4",
+      "result": "9.02",
+      "given": {
+       "hypothetical equity risk premium (%)": 4
+      }
+     },
+     {
+      "expr": "9.02 - 6",
+      "result": "3.02",
+      "given": {
+       "hypothetical growth stock g (%)": 6
+      }
+     },
+     {
+      "expr": "100 ÷ 3.02",
+      "result": "33.1",
+      "given": {}
+     },
+     {
+      "expr": "9.02 - 2",
+      "result": "7.02",
+      "given": {
+       "hypothetical value stock g (%)": 2
+      }
+     },
+     {
+      "expr": "100 ÷ 7.02",
+      "result": "14.2",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.25 - 4.00",
+      "result": "0.25",
+      "given": {}
+     },
+     {
+      "expr": "3.02 + 0.25",
+      "result": "3.27",
+      "given": {}
+     },
+     {
+      "expr": "(3.02 ÷ 3.27 - 1) × 100",
+      "result": "-7.65",
+      "given": {}
+     },
+     {
+      "expr": "7.02 + 0.25",
+      "result": "7.27",
+      "given": {}
+     },
+     {
+      "expr": "(7.02 ÷ 7.27 - 1) × 100",
+      "result": "-3.44",
+      "given": {}
+     },
+     {
+      "expr": "7.65 ÷ 3.44",
+      "result": "2.22",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "3.16 ÷ 1 × 25",
+      "result": "79",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "21.8 ÷ 11.0",
+      "result": "1.98",
+      "given": {}
+     },
+     {
+      "expr": "4.90 - 0.18",
+      "result": "4.72",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 4.2 ÷ 100",
+      "result": "4200",
+      "given": {
+       "hypothetical portfolio (USD)": 100000
+      }
+     },
+     {
+      "expr": "100000 × 13 ÷ 100",
+      "result": "13000",
+      "given": {}
+     },
+     {
+      "expr": "13000 ÷ 4200",
+      "result": "3.10",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "کمی‌سازی اثر تغییرات نرخ بهره بر سهام حساس به نرخ",
+   "dek": "آموزش کمی‌سازی حساسیت سهام به نرخ بهره با سه ابزار: جزء غافلگیرکنندهٔ تصمیم پولی، دیرش سهام و شیب منحنی بازده؛ و کاربرد آن روی افزایش نرخ فدرال رزرو در دسامبر 2026 و ریزش سهام بانکی.",
+   "sections": [
+    {
+     "h": "بستر موضوع: افزایش نرخ پیش‌بینی‌شده و ریزش نابرابر بخش‌ها",
+     "t": [
+      "فدرال رزرو در 9 دسامبر 2026 با رأی یکپارچه دامنهٔ نرخ وجوه فدرال را به 4.00 تا 4.25 درصد رساند؛ تصمیمی که به تعبیر گزارش‌ها «مطابق انتظار» بود اما با پیش‌بینی‌های انقباضی همراه شد. در همان هفته (7 تا 11 دسامبر) شاخص S&P 500 با افت 3.16 درصدی روی 7066.17 بسته شد، بخش فناوری (XLK) 6.60 درصد افت کرد و راسل 2000 (RUT) 1.41 واحد درصد از S&P 500 عقب ماند.",
+      "فشار اصلی اما روی بانک‌ها بود: صندوق KBE دوازده جلسهٔ پیاپی منفی بسته شد و در این مدت 13 درصد افت کرد. بازده 10 ساله 4.90 درصد و فقط 0.18 واحد درصد بالاتر از بازده دوساله بود و شیب منحنی میان دوساله و 10 ساله کم‌شیب‌ترین سطح دو سال اخیر را نشان می‌داد. فاصلهٔ KBE از سقف 52 هفته‌ای 21.8 درصد بود، در حالی که این فاصله برای S&P 500 برابر 11.0 درصد گزارش شد.",
+      "دادهٔ سایت بازده 10 سالهٔ آمریکا را در 21 دسامبر 5.02 درصد نشان می‌دهد؛ S&P 500 همان روز روی 7349.16 و راسل 2000 روی 2695.66 بسته شد. پرسش این مقاله این است که سهمِ نرخ بهره از این حرکت‌ها را چگونه می‌توان عددی کرد."
+     ]
+    },
+    {
+     "h": "مفهوم: سه کانال انتقال نرخ به قیمت سهام",
+     "t": [
+      "کانال اول «غافلگیری» است: بازار فقط به بخش پیش‌بینی‌نشدهٔ تصمیم واکنش جدی نشان می‌دهد. Kuttner با دادهٔ قراردادهای آتی وجوه فدرال نشان داد واکنش نرخ اوراق به تغییرات پیش‌بینی‌شده تقریباً صفر و به تغییرات غیرمنتظره بزرگ و معنادار است.",
+      "کانال دوم «دیرش سهام» (Equity Duration) است: سهامی که بخش بزرگ جریان نقدی‌اش در آیندهٔ دور است، مانند اوراق بلندمدت به نرخ تنزیل حساس‌تر است. در مدل ساده رشد ثابت، قیمت برابر سود تقسیمی تقسیم بر (r منهای g) است و دیرش تقریباً برابر یک تقسیم بر (r منهای g) می‌شود؛ هرچه رشد مورد انتظار بیشتر باشد، دیرش بلندتر است.",
+      "کانال سوم «ترازنامه» است که برای بانک‌ها اهمیت دارد: حساسیت سهام بانک به عدم تطابق سررسید دارایی‌ها و بدهی‌ها و به شیب منحنی بازده بستگی دارد، نه فقط به سطح نرخ."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: اندازهٔ واکنش در هر کانال",
+     "t": [
+      "Bernanke و Kuttner برآورد کردند که کاهش غیرمنتظرهٔ فرضی 25 واحد پایه در نرخ هدف وجوه فدرال با حدود 1 درصد رشد شاخص‌های گستردهٔ سهام همراه است و بیشترِ این واکنش از تغییر انتظار بازده مازاد آینده می‌آید، نه از تغییر سود یا نرخ واقعی.",
+      "Dechow، Sloan و Soliman نشان دادند نوسان قیمت و بتای سهام هر دو با دیرش ضمنی سهام هم‌بستگی مثبت دارند و نسبت ارزش دفتری به بازار فقط سنجهٔ خامی از این دیرش است.",
+      "در بانک‌ها، Flannery و James نشان دادند هم‌حرکتی بازده سهام و تغییر نرخ با اندازهٔ شکاف سررسید دارایی‌ها و بدهی‌ها رابطهٔ مثبت دارد. English، Van den Heuvel و Zakrajšek دریافتند قیمت سهام بانک‌ها پس از افزایش غیرمنتظرهٔ سطح یا شیب منحنی بازده به‌طور معنادار کاهش می‌یابد. در مقابل، Drechsler، Savov و Schnabl نشان دادند سپرده‌ها بیش از 70 درصد بدهی بانک‌ها را تشکیل می‌دهند و یک شوک 100 واحد پایه‌ای فقط 4.2 درصد از ارزش خالص بانک‌ها می‌کاهد، چون هزینهٔ سپرده کند تعدیل می‌شود.",
+      "برای املاک، پژوهشی در Journal of Real Estate Research نشان داد شوک‌های پولی در رژیم‌های پرنوسان حدود دو برابر S&P 500 بر صندوق‌های سرمایه‌گذاری املاک (REIT) اثر دارند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: از تصمیم پولی تا بتای نرخ هر سهم",
+     "t": [
+      "تفکیک غافلگیری: تغییر نرخ اعلام‌شده را منهای تغییری کنید که بازار پیش از جلسه قیمت‌گذاری کرده بود؛ فقط باقی‌مانده را در ضریب واکنش ضرب کنید.",
+      "برآورد دیرش: برای هر سهم یا بخش، r و g را تخمین بزنید و با یک تقسیم بر (r منهای g) دیرش تقریبی بسازید؛ سهام رشدی و فناوری دیرش بلندتری از سهام ارزشی دارند.",
+      "بانک‌ها را جدا بسنجید: به‌جای سطح نرخ، تغییر شیب منحنی (10 ساله منهای دوساله) و اتکای بانک به سپرده را ملاک قرار دهید.",
+      "بتای نسبی: افت هر بخش را بر افت شاخص کل تقسیم کنید تا معلوم شود حساسیت آن در این دوره چند برابر بازار بوده است."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: دیرش، غافلگیری ضمنی و بتای نسبی بانک‌ها",
+     "t": [
+      "گام 1، نرخ تنزیل: با بازده 10 سالهٔ 5.02 درصد و صرف ریسک سهام فرضی 4 درصد، نرخ تنزیل r برابر 9.02 درصد است. برای سهم رشدی با رشد فرضی 6 درصد، r منهای g برابر 3.02 و دیرش تقریبی 33.1 سال است؛ برای سهم ارزشی با رشد فرضی 2 درصد، این تفاوت 7.02 و دیرش 14.2 سال می‌شود.",
+      "گام 2، شوک 25 واحد پایه‌ای: اگر کل افزایش 25 واحد پایه‌ای فدرال به نرخ تنزیل منتقل شود، قیمت سهم رشدی به نسبت 3.02 به 3.27 کاهش می‌یابد، یعنی 7.65 درصد افت؛ سهم ارزشی به نسبت 7.02 به 7.27 فقط 3.44 درصد افت می‌کند. سهم رشدی بیش از دو برابر حساس‌تر است.",
+      "گام 3، غافلگیری ضمنی: با ضریب Bernanke و Kuttner (حدود 1 درصد به ازای هر 25 واحد پایه)، افت 3.16 درصدی S&P 500 در هفتهٔ تصمیم معادل غافلگیری انقباضی حدود 79 واحد پایه است؛ در حالی که خود افزایش نرخ مطابق انتظار بود. پس بیشتر افت را باید به پیش‌بینی‌های انقباضی و عوامل غیرپولی نسبت داد، نه به خود تصمیم.",
+      "گام 4، بتای نسبی بانک‌ها: فاصلهٔ 21.8 درصدی KBE از سقف 52 هفته‌ای تقسیم بر فاصلهٔ 11.0 درصدی S&P 500 برابر 1.98 است. بازده دوساله در آن روز 4.72 درصد بود؛ یعنی شیب منحنی فقط 0.18 واحد درصد بود، و همین کم‌شیب‌شدن، نه سطح نرخ، کانال اصلی فشار بر بانک‌ها بوده است.",
+      "گام 5، مرز پایین زیان بانک: با برآورد Drechsler و همکاران، برای پرتفوی فرضی 100000 دلاری از سهام بانکی که ارزش آن هم‌پای ارزش خالص بانک‌ها حرکت کند، شوک 100 واحد پایه‌ای حدود 4200 دلار زیان می‌سازد؛ افت 13 درصدی واقعی KBE یعنی 13000 دلار، که سه برابر این برآورد است و نشان می‌دهد بازار ریسک اعتباری و سود آینده را هم قیمت‌گذاری کرده است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "مدل رشد ثابت به r منهای g بسیار حساس است؛ وقتی این تفاوت کوچک است، خطای کوچک در g دیرش و افت محاسبه‌شده را چند برابر می‌کند. اعداد گام 1 و 2 فرضی‌اند و فقط برای مقایسهٔ نسبی به کار می‌روند.",
+      "ضریب Bernanke و Kuttner میانگین تاریخی است و برای یک هفته با اخبار متعدد، غافلگیری ضمنی را بیش از واقع نشان می‌دهد. انتظار رشد سود بخش مالی برای 2027 نیز به 7.5 درصد از 17.7 درصد در 2026 کاهش یافته و بخشی از افت بانک‌ها به همین برمی‌گردد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "بخش غافلگیرکنندهٔ تصمیم را از بخش پیش‌بینی‌شده جدا کرده‌اید.",
+    "برای هر سهم یا بخش، دیرش تقریبی را با فرض‌های صریح r و g ساخته‌اید.",
+    "برای بانک‌ها شیب منحنی را به‌جای سطح نرخ ملاک گرفته‌اید.",
+    "بتای نسبی را از تقسیم افت بخش بر افت شاخص کل محاسبه کرده‌اید.",
+    "عوامل غیرنرخی مانند انتظار سود را از اثر نرخ جدا کرده‌اید."
+   ],
+   "mistakes": [
+    "نسبت‌دادن کل افت بازار به تصمیمی که مطابق انتظار بوده است.",
+    "یکسان فرض‌کردن حساسیت سهام رشدی و ارزشی به نرخ تنزیل.",
+    "بررسی سهام بانکی فقط با سطح نرخ و غفلت از شیب منحنی و سپرده‌ها.",
+    "استفاده از ضریب تاریخی واکنش بدون توجه به رژیم نوسان بازار."
+   ],
+   "terms": [
+    [
+     "Monetary Policy Surprise",
+     "بخش پیش‌بینی‌نشدهٔ تغییر نرخ سیاستی که بازار پیش از جلسه قیمت‌گذاری نکرده بود."
+    ],
+    [
+     "Equity Duration",
+     "دیرش سهام؛ میانگین وزنی زمان دریافت جریان‌های نقدی سهم و معیار حساسیت آن به نرخ تنزیل."
+    ],
+    [
+     "Yield Curve Slope",
+     "شیب منحنی بازده؛ تفاوت بازده اوراق بلندمدت و کوتاه‌مدت که حاشیهٔ سود بانک‌ها را شکل می‌دهد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Russell 2000 — Russell 2000 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ERUT/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Russell 2000 (pts), source Russell 2000 · Yahoo Finance: daily close 2695.66 on 2026-12-21; change over 1 day: 0.32%; change over 1 week: 2.87%; change over 1 month: 1.53%; change over 1 year: 7.49%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Federal Reserve rate decision: A 25 basis point rate hike and hawkish forecasts",
+   "url": "https://investinglive.com/central-banks/federal-reserve-rate-decision",
+   "publisher": "investingLive",
+   "date": "2026-12-09",
+   "excerpt": "The Fed hikes rates to 4.00-4.25%, as expected. ... Unanimous decision. ... USD/JPY traded at 161.25 before the announcement and quickly to 161.58 afterwards.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Stock Market This Week (December 7–11, 2026)",
+   "url": "https://tapeboard.com/blog/weekly-recap-2026-12-11",
+   "publisher": "Tapeboard",
+   "date": "2026-12-11",
+   "excerpt": "The S&P 500 (^GSPC) closed at 7066.17, down 3.16% on the week and +3.03% YTD. ... VIX (^VIX) closed at 23.25, up 7.29% on the week, reflecting elevated options-implied volatility as equities declined. ... Technology (XLK) dropped 6.60% on the week despite being +8.16% YTD. ... The Russell 2000 (^RUT) underperformed the S&P 500 (^GSPC) by 1.41 percentage points on the week",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Bank stocks sink into bear market territory after record 12-day slide as yield curve flattens",
+   "url": "https://stockanalysis.com/news/bank-stocks-bear-market-record-losing-streak/",
+   "publisher": "Stock Analysis",
+   "date": "2026-12-16",
+   "excerpt": "The State Street SPDR S&P Bank ETF (KBE) closed lower on Tuesday for a record 12th straight session. It lost 13% over that stretch, its worst 12 days since April 2025 ... A bear market is a decline of at least 20% from a recent high. ... The 10-year yield was 4.90% as of 1:50 p.m. ET, just 0.18 percentage points above the 2-year yield. ... Table, change from 52-week high: S&P 500 down 11.0%; KBE down 21.8%; KRE down 22.6%.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "US bank stocks endure worst rout in decades as pitfalls multiply (Reuters)",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-17/us-bank-stocks-endure-worst-rout-decades-pitfalls-multiply",
+   "publisher": "Kitco / Reuters",
+   "date": "2026-12-17",
+   "excerpt": "have fallen at least 20% from recent highs. ... So has the KBW Regional Banking index (.KRX), of midsize lenders ... fell for 12 straight sessions through Tuesday's close ... Earnings for S&P 500 financial companies are expected to rise 7.5% in 2027, down from 17.7% in 2026, ... The spread between 2- and 10-year Treasury yields is currently the flattest it has been in two years.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "What Explains the Stock Market's Reaction to Federal Reserve Policy?",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:60:y:2005:i:3:p:1221-1257",
+   "publisher": "Journal of Finance",
+   "date": "2005-06-01",
+   "excerpt": "a hypothetical unanticipated 25-basis-point cut in the federal funds rate target is associated with about a 1% increase in broad stock indexes ... effects on expected excess returns account for the largest part of the response of stock prices",
+   "authors": "Ben S. Bernanke; Kenneth N. Kuttner",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Monetary policy surprises and interest rates: Evidence from the Fed funds futures market",
+   "url": "https://ideas.repec.org/a/eee/moneco/v47y2001i3p523-544.html",
+   "publisher": "Elsevier",
+   "date": "2001-06-01",
+   "excerpt": "using data from the futures market for federal funds to separate changes in the target funds rate into anticipated and unanticipated components. Bond rates' response to anticipated changes is essentially zero, while their response to unanticipated movements is large and highly significant. Surprise policy actions have little effect on near-term expectations of future actions, which helps explain the failure of the expectations hypothesis on the short end of the yield curve.",
+   "authors": "Kenneth N. Kuttner",
+   "venue": "Journal of Monetary Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The Effect of Interest Rate Changes on the Common Stock Returns of Financial Institutions",
+   "url": "https://scilit.com/publications/b2105e36acad33940b128d9e4a01f37b",
+   "publisher": "Scilit record (The Journal of Finance)",
+   "date": "1984-09-01",
+   "excerpt": "This paper examines the relation between the interest rate sensitivity of common stock returns and the maturity composition of the firm's nominal contracts. Using a sample of actively traded commerical banks and stock savings and loan associations, common stock returns are found to be correlated with interest rate changes. The co‐movement of stock returns and interest rate changes is positively related to the size of the maturity difference between the firm's nominal assets and liabilities.",
+   "authors": "Mark J. Flannery; Christopher M. James",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Interest rate risk and bank equity valuations",
+   "url": "https://ideas.repec.org/a/eee/moneco/v98y2018icp80-97.html",
+   "publisher": "Elsevier (IDEAS/RePEc record)",
+   "date": "2018-01-01",
+   "excerpt": "Bank stock prices decline significantly following unanticipated increases in the level or slope of the yield curve. ... The reaction is larger for banks that rely heavily on core deposits",
+   "authors": "William B. English; Skander J. Van den Heuvel; Egon Zakrajšek",
+   "venue": "Journal of Monetary Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Implied Equity Duration: A New Measure of Equity Risk",
+   "url": "https://ideas.repec.org/a/spr/reaccs/v9y2004i2d10.1023_brast.0000028186.44328.3f.html",
+   "publisher": "Springer",
+   "date": "2004-06-01",
+   "excerpt": "We show that stock price volatility and stock beta are both positively correlated with equity duration. ... Additional analysis shows that the book-to-market ratio provides a crude measure of equity duration and that our more refined measure of equity duration subsumes the Fama and French (1993) book-to-market factor in stock returns.",
+   "authors": "Patricia M. Dechow; Richard G. Sloan; Mark T. Soliman",
+   "venue": "Review of Accounting Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Banking on Deposits: Maturity Transformation without Interest Rate Risk",
+   "url": "https://pages.stern.nyu.edu/~pschnabl/research/DSS_2021_JF_MT.pdf",
+   "publisher": "The Journal of Finance (authors' copy, NYU Stern)",
+   "date": "2021-06-01",
+   "excerpt": "Deposits make up over 70% of bank liabilities ... The average expense beta is 0.345 and the average income beta is 0.351 ... NIM changes have an annual standard deviation of just 0.15% ... aggregate bank NIM has never strayed outside a narrow band between 2.2% and 3.8% ... We use data from January 1984 to December 2017. ... a 100 bp shock to interest rates induces only a 4.2% drop in banks’ net worth",
+   "authors": "Itamar Drechsler; Alexi Savov; Philipp Schnabl",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "The Impact of Switching Regimes and Monetary Shocks: An Empirical Analysis of REITs",
+   "url": "https://stars.library.ucf.edu/facultybib2010/2228",
+   "publisher": "Journal of Real Estate Research",
+   "date": "2012-04-01",
+   "excerpt": "Furthermore, monetary shocks have about twice as much effect on REITs as they do on the S&P 500 Index ... during high-variance regimes.",
+   "authors": null,
+   "venue": "Journal of Real Estate Research",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  }
+ ],
+ "words": 1205,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 169,
+ "queue_by": "omid",
+ "publish_at": "2027-05-24T12:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "RUT",
+    "name": "Russell 2000",
+    "unit": "pts",
+    "source": "Russell 2000 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5ERUT/",
+    "pts": [
+     [
+      "2026-06-24",
+      2986.63
+     ],
+     [
+      "2026-06-25",
+      3007.86
+     ],
+     [
+      "2026-06-26",
+      3010.08
+     ],
+     [
+      "2026-06-29",
+      3010.42
+     ],
+     [
+      "2026-06-30",
+      3024.37
+     ],
+     [
+      "2026-07-01",
+      3012.59
+     ],
+     [
+      "2026-07-02",
+      2996.11
+     ],
+     [
+      "2026-07-06",
+      3009.54
+     ],
+     [
+      "2026-07-07",
+      2982.49
+     ],
+     [
+      "2026-07-08",
+      2956.39
+     ],
+     [
+      "2026-07-09",
+      2992.54
+     ],
+     [
+      "2026-07-10",
+      2977.81
+     ],
+     [
+      "2026-07-13",
+      2953.17
+     ],
+     [
+      "2026-07-14",
+      2964.76
+     ],
+     [
+      "2026-07-15",
+      2976.26
+     ],
+     [
+      "2026-07-16",
+      2974.57
+     ],
+     [
+      "2026-07-17",
+      2962.22
+     ],
+     [
+      "2026-07-20",
+      2942.43
+     ],
+     [
+      "2026-07-21",
+      2987.4
+     ],
+     [
+      "2026-07-22",
+      2959.94
+     ],
+     [
+      "2026-07-23",
+      2940.16
+     ],
+     [
+      "2026-07-24",
+      2930.0
+     ],
+     [
+      "2026-07-27",
+      2948.04
+     ],
+     [
+      "2026-07-28",
+      2953.8
+     ],
+     [
+      "2026-07-29",
+      2906.31
+     ],
+     [
+      "2026-07-30",
+      2946.1
+     ],
+     [
+      "2026-07-31",
+      2931.34
+     ],
+     [
+      "2026-08-03",
+      2981.91
+     ],
+     [
+      "2026-08-04",
+      3036.98
+     ],
+     [
+      "2026-08-05",
+      3019.19
+     ],
+     [
+      "2026-08-06",
+      3001.55
+     ],
+     [
+      "2026-08-07",
+      3034.49
+     ],
+     [
+      "2026-08-10",
+      3017.4
+     ],
+     [
+      "2026-08-11",
+      3027.12
+     ],
+     [
+      "2026-08-12",
+      3045.48
+     ],
+     [
+      "2026-08-13",
+      3052.85
+     ],
+     [
+      "2026-08-14",
+      3068.42
+     ],
+     [
+      "2026-08-17",
+      3057.54
+     ],
+     [
+      "2026-08-18",
+      3017.89
+     ],
+     [
+      "2026-08-19",
+      3032.94
+     ],
+     [
+      "2026-08-20",
+      2992.43
+     ],
+     [
+      "2026-08-21",
+      3017.87
+     ],
+     [
+      "2026-08-24",
+      2995.08
+     ],
+     [
+      "2026-08-25",
+      3010.02
+     ],
+     [
+      "2026-08-26",
+      3005.9
+     ],
+     [
+      "2026-08-27",
+      3014.34
+     ],
+     [
+      "2026-08-28",
+      2972.37
+     ],
+     [
+      "2026-08-31",
+      2956.45
+     ],
+     [
+      "2026-09-01",
+      2920.13
+     ],
+     [
+      "2026-09-02",
+      2953.17
+     ],
+     [
+      "2026-09-03",
+      2968.27
+     ],
+     [
+      "2026-09-04",
+      2975.65
+     ],
+     [
+      "2026-09-08",
+      2960.2
+     ],
+     [
+      "2026-09-09",
+      2921.24
+     ],
+     [
+      "2026-09-10",
+      2890.95
+     ],
+     [
+      "2026-09-11",
+      2903.94
+     ],
+     [
+      "2026-09-14",
+      2892.24
+     ],
+     [
+      "2026-09-15",
+      2870.29
+     ],
+     [
+      "2026-09-16",
+      2858.81
+     ],
+     [
+      "2026-09-17",
+      2874.63
+     ],
+     [
+      "2026-09-18",
+      2860.4
+     ],
+     [
+      "2026-09-21",
+      2875.36
+     ],
+     [
+      "2026-09-22",
+      2889.92
+     ],
+     [
+      "2026-09-23",
+      2838.66
+     ],
+     [
+      "2026-09-24",
+      2835.57
+     ],
+     [
+      "2026-09-25",
+      2837.55
+     ],
+     [
+      "2026-09-28",
+      2817.91
+     ],
+     [
+      "2026-09-29",
+      2807.92
+     ],
+     [
+      "2026-09-30",
+      2796.86
+     ],
+     [
+      "2026-10-01",
+      2806.63
+     ],
+     [
+      "2026-10-02",
+      2832.9
+     ],
+     [
+      "2026-10-05",
+      2847.14
+     ],
+     [
+      "2026-10-06",
+      2830.3
+     ],
+     [
+      "2026-10-07",
+      2793.2
+     ],
+     [
+      "2026-10-08",
+      2794.13
+     ],
+     [
+      "2026-10-09",
+      2806.98
+     ],
+     [
+      "2026-10-12",
+      2794.48
+     ],
+     [
+      "2026-10-13",
+      2783.37
+     ],
+     [
+      "2026-10-14",
+      2729.53
+     ],
+     [
+      "2026-10-15",
+      2767.27
+     ],
+     [
+      "2026-10-16",
+      2721.37
+     ],
+     [
+      "2026-10-19",
+      2728.3
+     ],
+     [
+      "2026-10-20",
+      2773.42
+     ],
+     [
+      "2026-10-21",
+      2781.02
+     ],
+     [
+      "2026-10-22",
+      2784.03
+     ],
+     [
+      "2026-10-23",
+      2775.9
+     ],
+     [
+      "2026-10-26",
+      2786.42
+     ],
+     [
+      "2026-10-27",
+      2818.87
+     ],
+     [
+      "2026-10-28",
+      2830.51
+     ],
+     [
+      "2026-10-29",
+      2859.22
+     ],
+     [
+      "2026-10-30",
+      2811.84
+     ],
+     [
+      "2026-11-02",
+      2805.88
+     ],
+     [
+      "2026-11-03",
+      2812.45
+     ],
+     [
+      "2026-11-04",
+      2856.95
+     ],
+     [
+      "2026-11-05",
+      2729.89
+     ],
+     [
+      "2026-11-06",
+      2754.11
+     ],
+     [
+      "2026-11-09",
+      2840.81
+     ],
+     [
+      "2026-11-10",
+      2821.38
+     ],
+     [
+      "2026-11-11",
+      2846.26
+     ],
+     [
+      "2026-11-12",
+      2799.06
+     ],
+     [
+      "2026-11-13",
+      2790.49
+     ],
+     [
+      "2026-11-16",
+      2742.94
+     ],
+     [
+      "2026-11-17",
+      2701.87
+     ],
+     [
+      "2026-11-18",
+      2714.31
+     ],
+     [
+      "2026-11-19",
+      2655.11
+     ],
+     [
+      "2026-11-20",
+      2581.79
+     ],
+     [
+      "2026-11-23",
+      2669.66
+     ],
+     [
+      "2026-11-24",
+      2684.94
+     ],
+     [
+      "2026-11-25",
+      2704.06
+     ],
+     [
+      "2026-11-27",
+      2750.3
+     ],
+     [
+      "2026-11-30",
+      2751.26
+     ],
+     [
+      "2026-12-01",
+      2766.06
+     ],
+     [
+      "2026-12-02",
+      2781.24
+     ],
+     [
+      "2026-12-03",
+      2778.7
+     ],
+     [
+      "2026-12-04",
+      2772.91
+     ],
+     [
+      "2026-12-07",
+      2725.26
+     ],
+     [
+      "2026-12-08",
+      2716.49
+     ],
+     [
+      "2026-12-09",
+      2734.86
+     ],
+     [
+      "2026-12-10",
+      2653.03
+     ],
+     [
+      "2026-12-11",
+      2646.16
+     ],
+     [
+      "2026-12-14",
+      2620.58
+     ],
+     [
+      "2026-12-15",
+      2585.55
+     ],
+     [
+      "2026-12-16",
+      2606.77
+     ],
+     [
+      "2026-12-17",
+      2667.86
+     ],
+     [
+      "2026-12-18",
+      2687.17
+     ],
+     [
+      "2026-12-21",
+      2695.66
+     ]
+    ]
+   }
+  ]
+ }
+}

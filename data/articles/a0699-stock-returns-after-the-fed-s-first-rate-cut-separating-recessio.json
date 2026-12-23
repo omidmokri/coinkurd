@@ -1,0 +1,1601 @@
+{
+ "slug": "a0699-stock-returns-after-the-fed-s-first-rate-cut-separating-recessio",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T18:08:08+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    []
+   ],
+   [
+    [
+     6
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     10,
+     11
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     11
+    ],
+    [
+     8
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     6
+    ],
+    [
+     6
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   [
+    [
+     6,
+     7
+    ],
+    [],
+    [
+     6
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    6
+   ],
+   [
+    11
+   ],
+   [
+    8
+   ],
+   [],
+   [
+    6,
+    7
+   ]
+  ],
+  "mistakes": [
+   [
+    6
+   ],
+   [
+    9
+   ],
+   [
+    8
+   ],
+   [
+    10
+   ]
+  ],
+  "terms": [
+   [],
+   [
+    11
+   ],
+   [
+    8
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "(1165.27 - 1347.56) ÷ 1347.56 × 100",
+      "result": "-13.53",
+      "given": {}
+     },
+     {
+      "expr": "(1206.51 - 1519.78) ÷ 1519.78 × 100",
+      "result": "-20.61",
+      "given": {}
+     },
+     {
+      "expr": "(-13.53 - 20.61) ÷ 2",
+      "result": "-17.07",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "17.6 - (-17.07)",
+      "result": "34.67",
+      "given": {}
+     },
+     {
+      "expr": "10.7 - 9.1",
+      "result": "1.6",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.4 × -17.07 + 0.6 × 17.6",
+      "result": "3.73",
+      "given": {
+       "احتمال فرضی رکود": 0.4,
+       "احتمال فرضی نبود رکود": 0.6,
+       "احتمال فرضی رکود (درصد)": 40
+      }
+     },
+     {
+      "expr": "0.2 × -17.07 + 0.8 × 17.6",
+      "result": "10.67",
+      "given": {
+       "احتمال فرضی رکود (سناریوی دوم)": 0.2,
+       "احتمال فرضی نبود رکود (سناریوی دوم)": 0.8,
+       "احتمال فرضی رکود در سناریوی دوم (درصد)": 20
+      }
+     }
+    ],
+    [
+     {
+      "expr": "4.6 - 4.1",
+      "result": "0.5",
+      "given": {}
+     },
+     {
+      "expr": "(4 + 4.25) ÷ 2",
+      "result": "4.125",
+      "given": {
+       "کران بالای دامنه": 4.25
+      }
+     },
+     {
+      "expr": "4.6 - 4.125",
+      "result": "0.475",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "بازده سهام پس از نخستین کاهش نرخ فدرال رزرو: تفکیک چرخه‌های همراه با رکود و بدون رکود",
+   "dek": "بیاموزید که چرا میانگین سادهٔ بازده سهام پس از نخستین کاهش نرخ بهره گمراه‌کننده است و چگونه با تفکیک چرخه‌های رکودی و غیررکودی، سناریوهای وزن‌دار و شواهد پژوهشی می‌توان تصویر دقیق‌تری ساخت.",
+   "sections": [
+    {
+     "h": "بستر موضوع: بازار در چرخهٔ افزایش، ذهن‌ها در انتظار کاهش",
+     "t": [
+      "فدرال رزرو در 9 دسامبر 2026 با رأی 12 به 0 دامنهٔ نرخ وجوه فدرال را 1/4 واحد درصد افزایش داد و به 4 تا 4-1/4 درصد رساند و در بیانیه تأکید کرد تورم همچنان بالاست. این افزایش پس از افزایش 25 واحد پایه‌ای 16 سپتامبر 2026 آمد که نخستین افزایش نرخ در حدود سه سال بود.",
+      "میانهٔ پیش‌بینی اعضای کمیته برای نرخ وجوه فدرال در پایان 2027 برابر 4.6 درصد و در پایان 2028 برابر 4.1 درصد است و هم‌زمان بازار پیش‌بینی کالشی احتمال افزایش 25 واحد پایه‌ای در نشست ژانویه را 70 درصد قیمت‌گذاری کرده است.",
+      "طبق دادهٔ سایت، بازده اوراق ده‌سالهٔ آمریکا در 21 دسامبر 5.02 درصد و S&P 500 در 7349.16 بود. بنابراین پرسش «بازار پس از نخستین کاهش نرخ چه می‌کند؟» امروز پرسشی دربارهٔ آینده‌ای نسبتاً دور است و درست به همین دلیل باید پیش از رسیدن آن روز، چارچوب تحلیلش را ساخت."
+     ]
+    },
+    {
+     "h": "مفهوم: کاهش نرخ به‌عنوان پیام، نه فقط پول ارزان",
+     "t": [
+      "نخستین کاهش یک چرخه دو پیام هم‌زمان دارد: نرخ تنزیل پایین‌تر برای جریان‌های نقدی آینده، و اعتراف بانک مرکزی به ضعیف‌شدن اقتصاد. اثر خالص بر قیمت سهام بستگی دارد به این‌که کدام پیام غالب شود.",
+      "برنانکی و کاتنر نشان دادند بخش بزرگ واکنش قیمت سهام به سیاست پولی از تغییر بازده مازاد مورد انتظار (صرف ریسک) می‌آید، نه فقط از تغییر نرخ بهرهٔ واقعی.",
+      "بوید، هو و جاگاناتان همین منطق را در خبرهای اشتغال نشان دادند: خبر افزایش بیکاری در دوران رونق برای سهام خوب و در دوران رکود بد است، چون در رونق اطلاعات نرخ بهره و در رکود اطلاعات سود آتی شرکت‌ها غالب است. کاهش نرخ نیز در دو رژیم معنای متفاوت دارد.",
+      "«بهترین آمادگی برای رکود در اوج رونق ساخته می‌شود، درست وقتی که هیچ‌کس حوصله‌ی شنیدنش را ندارد.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی و تاریخی: دو توزیع کاملاً متفاوت",
+     "t": [
+      "بر پایهٔ بررسی هشت نخستین کاهش از دههٔ 1980، میانگین بازده دوازده‌ماههٔ S&P 500 برابر 9.1 درصد بوده که از میانگین پایهٔ 10.7 درصد کمتر است. اما در 1989، 1995، 1998 و 2024 که رکودی در پی نیامد، میانگین حدود 17.6 درصد بود و کاهش‌هایی که رکود به دنبال داشتند بازده منفی داشتند.",
+      "در چرخهٔ 2001 رکود در ماه مارس آغاز شد و شاخص در سال بعد 13.5 درصد افت کرد؛ پس از کاهش 18 سپتامبر 2007 نیز رکود از دسامبر 2007 شروع شد و شاخص 20.6 درصد پایین آمد.",
+      "نورترن تراست با تعریف و نمونهٔ متفاوت به نتیجهٔ ملایم‌تری رسیده است: در چرخه‌های بدون رکود میانگین بازده یک سال پس از نخستین کاهش 20.6 درصد و در همهٔ موارد مثبت بود، اما در رکود بازده‌ها کم‌رمق بود و تنها در سه مورد از شش سناریوی رکودی مثبت شد.",
+      "پرز-کیروس و تیمرمن نشان دادند ریسک شرکت‌های کوچک بیشترین عدم‌تقارن را میان رکود و رونق دارد و گیلکریست و زاکرایشک نشان دادند جزء «صرف مازاد اوراق» در اسپرد اعتباری قدرت پیش‌بینی قابل‌توجهی برای فعالیت اقتصادی دارد؛ پس متغیرهای اعتباری بهترین ابزار تفکیک دو رژیم پیش از وقوع‌اند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: تحلیل شرطی به جای میانگین ساده",
+     "t": [
+      "نمونه را بر اساس وقوع رکود در دوازده ماه پس از نخستین کاهش به دو گروه تقسیم کنید و برای هر گروه میانگین، میانه و بیشترین افت درون‌دوره‌ای را جدا گزارش کنید.",
+      "احتمال رکود را از متغیرهای پیش‌نگر مانند اسپرد اعتباری و صرف مازاد اوراق برآورد کنید، نه از خود تصمیم بانک مرکزی.",
+      "بخش پیش‌بینی‌نشدهٔ تصمیم را جدا کنید؛ طبق برنانکی و کاتنر، کاهش غیرمنتظرهٔ 25 واحد پایه‌ای با حدود 1 درصد افزایش در شاخص‌های سهام همراه است، اما کاهشی که کاملاً قیمت‌گذاری شده، اثر روزانهٔ کمی دارد.",
+      "به مسیر درون سال هم توجه کنید: حتی چرخه‌های خوب هم افت‌های بزرگ داشته‌اند؛ پس از کاهش سپتامبر 2024 بازده 18.0 درصد بود اما افت درون‌سالی 11.3 درصد رخ داد."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: سناریوی وزن‌دار برای کاهش آینده",
+     "t": [
+      "گام 1، بازده دو چرخهٔ رکودی از سطوح شاخص: در 2001 از 1347.56 به 1165.27 یعنی منفی 13.53 درصد، و در 2007 از 1519.78 به 1206.51 یعنی منفی 20.61 درصد. میانگین این دو برابر منفی 17.07 درصد است.",
+      "گام 2، فاصلهٔ دو رژیم: میانگین 17.6 درصدی چرخه‌های بدون رکود منهای منفی 17.07 درصد، اختلافی برابر 34.67 واحد درصد می‌دهد؛ در مقابل، میانگین کل هشت چرخه فقط 1.6 واحد درصد با میانگین پایه فاصله دارد.",
+      "گام 3، امید ریاضی با احتمال فرضی رکود 40 درصد: 0.4 ضرب در منفی 17.07 به‌علاوهٔ 0.6 ضرب در 17.6 برابر 3.73 درصد می‌شود. اگر احتمال فرضی رکود به 20 درصد برسد، عدد به 10.67 درصد می‌رسد؛ یعنی کل نتیجه به برآورد احتمال رکود وابسته است، نه به خود کاهش نرخ.",
+      "گام 4، فاصلهٔ زمانی تا کاهش: میانهٔ پیش‌بینی کمیته از 4.6 درصد در 2027 به 4.1 درصد در 2028 می‌رسد، یعنی 0.5 واحد درصد کاهش در مسیر پیش‌بینی‌شده؛ با نقطهٔ میانی دامنهٔ فعلی 4.125 درصد، مسیر میانه پیش از کاهش 0.475 واحد درصد افزایش دیگر را نشان می‌دهد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "تعداد چرخه‌ها کم است (هشت مورد در یک بررسی و شش سناریوی رکودی در بررسی دیگر)؛ نتیجه‌ها به تعریف نمونه حساس‌اند و دو منبع معتبر می‌توانند جهت متفاوتی برای میانگین دورهٔ رکود نشان دهند.",
+      "تشخیص رکود معمولاً با تأخیر اعلام می‌شود؛ تفکیک گذشته‌نگر نمونه‌ها کار ساده‌ای است اما در لحظهٔ تصمیم، رژیم هنوز معلوم نیست.",
+      "میانگین دوازده‌ماهه افت‌های درون‌دوره‌ای را پنهان می‌کند؛ افت حدود 25 درصدی در چرخه‌ای که در پایان 9.8 درصد مثبت شد نمونهٔ روشن آن است.",
+      "این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "نمونه را به چرخه‌های همراه با رکود و بدون رکود تفکیک کرده‌ام.",
+    "احتمال رکود را با متغیرهای اعتباری پیش‌نگر برآورد کرده‌ام.",
+    "بخش غیرمنتظرهٔ تصمیم نرخ را از بخش پیش‌بینی‌شده جدا کرده‌ام.",
+    "بیشترین افت درون‌دوره‌ای را کنار بازده پایان دوره گزارش کرده‌ام.",
+    "نتیجهٔ دو یا چند منبع تاریخی را با هم مقایسه کرده‌ام."
+   ],
+   "mistakes": [
+    "استفاده از میانگین سادهٔ همهٔ چرخه‌ها به‌عنوان انتظار پس از کاهش.",
+    "تفسیر کاهش نرخ فقط به‌عنوان پول ارزان و نادیده‌گرفتن پیام ضعف اقتصاد.",
+    "فرض این‌که واکنش روز اعلام همان مسیر دوازده ماه بعد است.",
+    "نادیده‌گرفتن حساسیت بیشتر شرکت‌های کوچک به شرایط اعتباری در رکود."
+   ],
+   "terms": [
+    [
+     "Easing Cycle",
+     "دوره‌ای که با نخستین کاهش نرخ سیاستی آغاز می‌شود و تا آخرین کاهش ادامه می‌یابد."
+    ],
+    [
+     "Excess Bond Premium",
+     "جزء اسپرد اعتباری که پس از کسر ریسک نکول مورد انتظار باقی می‌ماند و ظرفیت ریسک‌پذیری بخش مالی را نشان می‌دهد."
+    ],
+    [
+     "Monetary Policy Surprise",
+     "بخش پیش‌بینی‌نشدهٔ تصمیم نرخ بهره که اثر قیمتی اصلی را دارد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Federal Reserve issues FOMC statement",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2026-12-09",
+   "excerpt": "December 09, 2026 ... The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent ... Inflation remains elevated. ... approved the following statement for release by a 12-0 vote",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Summary of Economic Projections, December 9, 2026 (Table 1)",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+   "publisher": "Federal Open Market Committee",
+   "date": "2026-12-09",
+   "excerpt": "Unemployment rate | 4.1 | 4.2 | 4.2 | 4.2 | 4.2; Core PCE inflation | 3.3 | 2.7 | 2.3 | 2.0 |; Federal funds rate | 4.1 | 4.6 | 4.1 | 3.6 | 3.4 (columns: 2026 | 2027 | 2028 | 2029 | Longer run; median)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Fed Interest Rate Odds: January Hike Chances Surge to 70% After December Increase",
+   "url": "https://news.kalshi.com/p/fed-interest-rate-odds-january-hike-chances-surge-to-70-after-december-increase",
+   "publisher": "Kalshi News",
+   "date": "2026-12-09",
+   "excerpt": "Kalshi's market for the Fed's January meeting shows a 70% chance of a 25-basis-point rate hike, up from 56% on Dec. 8, 2026. ... Traders also see a 30% chance of rates remaining unchanged, down from 43%, ... a 3% chance of an increase of more than 25 basis points. ... Kalshi priced a 98% chance of a December increase",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "web",
+   "title": "Fed rate decisions since the 1980s: What happened to stocks next?",
+   "url": "https://keyt.com/stacker-personal-finance-investing/2026/12/03/fed-rate-decisions-since-the-1980s-what-happened-to-stocks-next/",
+   "publisher": "KEYT / Stacker",
+   "date": "2026-12-03",
+   "excerpt": "The average 12-month return after these eight cuts was 9.1%. ... In 1989, 1995, 1998 and 2024, the 12-month return averaged about 17.6%. ... A recession began that March, and the S&P 500 fell 13.5% over the following year (1,347.56 to 1,165.27). ... After the Sept. 18, 2007 cut, a recession began in December 2007, and the index fell by 20.6% over the next year ... from 1,519.78 to 1,206.51 ... The index still rose 9.8% over 12 months, but fell about 25% along the way. ... The September 2024 half-point cut was followed by an 18.0% gain, with an 11.3% drawdown inside the year. ... The average 12-month return after the eight first cuts was 9.1%, below the 10.7% baseline. ... Cuts with no recession in the following year averaged about 17.6%, while those followed by a recession were negative. ... the Fed raised rates 25 bps on Sept. 16, 2026 to 3.75%-4.00%. ... It was the first interest rate hike in about three years.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "web",
+   "title": "How Stocks Historically Performed During Fed Rate Cut Cycles",
+   "url": "https://ntam.northerntrust.com/united-states/all-investor/insights/point-of-view/2024/how-stocks-historically-performed-during-fed-rate-cut-cycles",
+   "publisher": "Northern Trust Asset Management",
+   "date": "2024",
+   "excerpt": "the S&P 500 Index returned an average 20.6% a year after the first rate cut of the cycle ... and performed positively in all cases ... Not surprisingly, returns were somewhat lackluster amid recession in both the 12 months prior to and following a rate cut. ... equities still performed positively a year after on average during recession, and in three of the six recession scenarios.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "What Explains the Stock Market's Reaction to Federal Reserve Policy?",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:60:y:2005:i:3:p:1221-1257",
+   "publisher": "Journal of Finance",
+   "date": "2005-06-01",
+   "excerpt": "a hypothetical unanticipated 25-basis-point cut in the federal funds rate target is associated with about a 1% increase in broad stock indexes ... effects on expected excess returns account for the largest part of the response of stock prices",
+   "authors": "Ben S. Bernanke; Kenneth N. Kuttner",
+   "venue": "The Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Stock Market's Reaction to Unemployment News: Why Bad News Is Usually Good for Stocks",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v60y2005i2p649-672.html",
+   "publisher": "American Finance Association / Wiley",
+   "date": "2005-04-01",
+   "excerpt": "We find that on average, an announcement of rising unemployment is good news for stocks during economic expansions and bad news during economic contractions. Unemployment news bundles three types of primitive information relevant for valuing stocks: information about future interest rates, the equity risk premium, and corporate earnings and dividends. The nature of the information bundle, and hence the relative importance of the three effects, changes over time depending on the state of the economy. For stocks as a group, information about interest rates dominates during expansions and information about future corporate dividends dominates during contractions.",
+   "authors": "John H. Boyd; Jian Hu; Ravi Jagannathan",
+   "venue": "The Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Firm Size and Cyclical Variations in Stock Returns",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:55:y:2000:i:3:p:1229-1262",
+   "publisher": "American Finance Association (EconPapers record)",
+   "date": "2000-06-01",
+   "excerpt": "Recent imperfect capital market theories predict the presence of asymmetries in the variation of small and large firms' risk over the economic cycle. Small firms with little collateral should be more strongly affected by tighter credit market conditions in a recession state than large, better collateralized ones. This paper adopts a flexible econometric model to analyze these mplications empirically. Consistent with theory, small firms display the highest degree of asymmetry in their risk across recession and expansion states, which translates into a higher sensitivity of their expected stock returns with respect to variables that measure credit market conditions.",
+   "authors": "Gabriel Perez-Quiros; Allan Timmermann",
+   "venue": "The Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Credit Spreads and Business Cycle Fluctuations",
+   "url": "https://ideas.repec.org/a/aea/aecrev/v102y2012i4p1692-1720.html",
+   "publisher": "American Economic Association (RePEc record)",
+   "date": "2012-06-01",
+   "excerpt": "Using micro-level data, we construct a credit spread index with considerable predictive power for future economic activity. We decompose the credit spread into a component that captures firm-specific information on expected defaults and a residual component--the excess bond premium. Shocks to the excess bond premium that are orthogonal to the current state of the economy lead to declines in economic activity and asset prices. An increase in the excess bond premium appears to reflect a reduction in the risk-bearing capacity of the financial sector, which induces a contraction in the supply of credit and a deterioration in macroeconomic conditions.",
+   "authors": "Simon Gilchrist; Egon Zakrajšek",
+   "venue": "American Economic Review",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1044,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 699,
+ "queue_by": "editor",
+ "publish_at": "2027-06-07T04:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   }
+  ]
+ }
+}

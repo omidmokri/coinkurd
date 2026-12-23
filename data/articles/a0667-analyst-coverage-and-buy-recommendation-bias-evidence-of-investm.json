@@ -1,0 +1,1554 @@
+{
+ "slug": "a0667-analyst-coverage-and-buy-recommendation-bias-evidence-of-investm",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T18:07:56+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "NDX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 27897.92,
+   "chg_1d": 0.26,
+   "chg_1w": 7.5,
+   "chg_1m": 5.21,
+   "chg_1y": 11.51,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     1,
+     2,
+     4
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     8,
+     10
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     5
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     9
+    ],
+    []
+   ],
+   [
+    [
+     3,
+     7
+    ],
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     6,
+     8
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [],
+   [
+    7
+   ],
+   [
+    8
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "59.6 ÷ 4.7",
+      "result": "12.68",
+      "given": {}
+     },
+     {
+      "expr": "74 ÷ 2",
+      "result": "37",
+      "given": {}
+     },
+     {
+      "expr": "42 ÷ 17",
+      "result": "2.47",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "13599 × 59.6 ÷ 100",
+      "result": "8105",
+      "given": {}
+     },
+     {
+      "expr": "13599 × 4.7 ÷ 100",
+      "result": "639",
+      "given": {}
+     },
+     {
+      "expr": "59.6 - 56.0",
+      "result": "3.6",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "75 - 59.6",
+      "result": "15.4",
+      "given": {
+       "hypothetical broker A buy share (%)": 75
+      }
+     },
+     {
+      "expr": "59.6 - 40",
+      "result": "19.6",
+      "given": {
+       "hypothetical broker B buy share (%)": 40
+      }
+     }
+    ],
+    [
+     {
+      "expr": "50 ÷ 100",
+      "result": "0.50",
+      "given": {}
+     },
+     {
+      "expr": "0.50 × 12",
+      "result": "6",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "پوشش تحلیلگران و سوگیری توصیه‌های خرید: شواهد تضاد منافع بانک‌های سرمایه‌گذاری",
+   "dek": "درک کنید که چرا توزیع توصیه‌های تحلیلگران سمت فروش به‌طور ساختاری به سمت «خرید» کج است، پژوهش‌های تجربی دربارهٔ تضاد منافع بانک‌های سرمایه‌گذاری چه می‌گویند و چگونه می‌توان یک توصیه را نسبت به توزیع توصیه‌های همان کارگزار و رابطهٔ تأمین مالی او با شرکت سنجید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: نزدیک به 60 درصد توصیه‌ها روی سهام S&P 500 «خرید» است",
+     "t": [
+      "بنا بر گزارش 21 دسامبر 2026 فکت‌ست، روی سهام شاخص S&P 500 در مجموع 13,599 توصیه ثبت شده است: 59.6 درصد «خرید»، 35.7 درصد «نگه‌داری» و تنها 4.7 درصد «فروش». سهم خرید بالاتر از میانگین پنج‌سالهٔ 56.0 درصد است و پس از اوج 60.0 درصدی پایان سپتامبر 2026 فقط اندکی پایین آمده؛ فکت‌ست می‌گوید این سهم هنوز نزدیک بالاترین سطح خود دست‌کم از 2010 است.",
+      "این خوش‌بینی در بازاری رخ می‌دهد که S&P 500 در دادهٔ سایت روز 21 دسامبر روی 7349.16 بسته شد و بازده یک‌ساله‌اش 8.48 درصد است، و نزدک 100 روی 27897.92 با بازده یک‌سالهٔ 11.51 درصد. هم‌زمان، تحلیلگران برای سال 2027 رشد سود 16.4 درصدی و رشد درآمد 9.9 درصدی را برای شرکت‌های S&P 500 برآورد می‌کنند."
+     ]
+    },
+    {
+     "h": "مفهوم: تضاد منافع، پوشش وابسته و تورم رتبه‌ها",
+     "t": [
+      "تحلیلگر سمت فروش (Sell-Side Analyst) در کارگزاری یا بانکی کار می‌کند که درآمدش فقط از فروش پژوهش نیست؛ پذیره‌نویسی عرضهٔ اولیه، انتشار اوراق و مشاوره در ادغام نیز از همان شرکت‌هایی می‌آید که تحلیلگر آن‌ها را رتبه‌بندی می‌کند. وقتی بانک پذیره‌نویس سهمی است، تحلیلگرِ همان بانک «وابسته» (Affiliated) شمرده می‌شود و انگیزه دارد رابطه با مشتری بانکداری سرمایه‌گذاری را با توصیهٔ منفی به خطر نیندازد.",
+      "پیامد این انگیزه «تورم رتبه‌ها» است: وقتی بیشتر توصیه‌ها خرید باشند، برچسب خرید اطلاعات کمی حمل می‌کند و اطلاعات واقعی در توصیه‌های کمیاب، یعنی فروش‌ها و تغییر رتبه‌ها، متمرکز می‌شود. خوش‌بینی فقط در رتبه نیست؛ پیش‌بینی سود نیز به اخبار مثبت واکنش افراطی و به اخبار منفی واکنش ناکافی نشان می‌دهد."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: از نسبت 35 به 1 تا قاعدهٔ 2711",
+     "t": [
+      "Michaely و Womack در Review of Financial Studies (1999) نشان دادند سهامی که تحلیلگرانِ بانک پذیره‌نویس توصیهٔ خرید می‌کنند، بازدهی ضعیف‌تری از توصیه‌های خرید کارگزاران غیروابسته دارند؛ یعنی تحلیلگر بانک دربارهٔ شرکتی که خود به بورس آورده سوگیری دارد و بازار این سوگیری را کامل تشخیص نمی‌دهد.",
+      "Barber، Lehavy، McNichols و Trueman (2006) با بررسی توزیع رتبه‌ها گزارش کردند در یک مقطع شمار توصیه‌های خرید بیش از 35 برابر توصیه‌های فروش بود (74 درصد خرید در برابر 2 درصد فروش). کارگزاران «بدبین» که کمترین سهم خرید را داشتند، به‌طور میانگین ماهانه 50 واحد پایه بهتر از کارگزاران با بیشترین سهم خرید عمل کردند، و کاهش رتبهٔ کارگزاران «خوش‌بین» ماهانه 46 واحد پایه بهتر از کاهش رتبهٔ کارگزاران بدبین بود.",
+      "قاعدهٔ 2711 انجمن ملی معامله‌گران اوراق بهادار (NASD) که در 2002 پیشنهاد شد، هر گزارش پژوهشی را ملزم کرد درصد توصیه‌های خرید، نگه‌داری و فروش کارگزار را منتشر کند. در نیمهٔ دوم 2002 سهم خرید از 60 به 45 درصد افتاد و سهم فروش از 5 به 14 درصد رسید، و تا پایان ژوئن 2003 نسبت خرید به فروش به 42 درصد در برابر 17 درصد رسید.",
+      "Kadan، Madureira، Wang و Zach (2009) نشان دادند پس از توافق جهانی پژوهش تحلیلگران (Global Analyst Research Settlement) بسیاری از کارگزاران از نظام پنج‌سطحی به سه‌سطحی رفتند و توصیه‌های خوش‌بینانه کمیاب‌تر و آگاهی‌بخش‌تر شدند، اما آگاهی‌بخشی کل توصیه‌ها کاهش یافت و تحلیلگران وابسته همچنان در صدور توصیهٔ بدبینانه تردید دارند. مطالعه‌ای در Financial Analysts Journal (1998) نیز گزارش می‌کند میانگین پیش‌بینی اجماعی رشد سود 12 ماهه 17.7 درصد و بیش از دو برابر رشد واقعی بوده است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سنجیدن یک توصیه در برابر توزیع صادرکننده",
+     "t": [
+      "نسبی‌سازی رتبه: سهم خرید کارگزار صادرکننده را با سهم خرید کل بازار مقایسه کنید. توصیهٔ خرید از کارگزاری که سهم خریدش زیر میانگین است، طبق یافتهٔ Barber و همکاران، محتوای اطلاعاتی بیشتری دارد.",
+      "بررسی وابستگی: بخش افشای گزارش را بخوانید؛ اگر بانک در پذیره‌نویسی یا تأمین مالی شرکت نقش داشته، توصیهٔ خرید را با احتیاط بیشتری وزن دهید.",
+      "تمرکز بر تغییر، نه سطح: کاهش رتبه از کارگزار خوش‌بین و افزایش رتبه از کارگزار بدبین بیشترین اطلاعات را دارد؛ خودِ برچسب خرید در توزیعی که 59.6 درصدش خرید است، کم‌اطلاع است.",
+      "اصلاح خوش‌بینی پیش‌بینی سود: به اخبار مثبت در بازنگری‌های سود وزن کمتر و به اخبار منفی وزن بیشتری بدهید، چون واکنش تحلیلگران نامتقارن است.",
+      "«وقتی تحلیلی فقط با نمودارهای دست‌چین قانع‌کننده است، تحلیل نیست، تبلیغ است؛ صداقت آماری یعنی نشان دادن جاهایی که نظریه‌ات جواب نداد.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: نسبت خرید به فروش و وزن‌دهی نسبی",
+     "t": [
+      "گام 1، نسبت خرید به فروش امروز: 59.6 تقسیم بر 4.7 برابر 12.68 است. این نسبت از 37 در آن مقطع اوج (74 بر 2) بسیار پایین‌تر، اما از 2.47 در ژوئن 2003 (42 بر 17) بسیار بالاتر است.",
+      "گام 2، شمار مطلق: از 13,599 توصیه حدود 8105 خرید و 639 فروش است؛ فاصلهٔ سهم خرید با میانگین پنج‌ساله 3.6 واحد درصد است.",
+      "گام 3، وزن نسبی فرضی: کارگزار فرضی A سهم خرید 75 درصد و کارگزار فرضی B سهم خرید 40 درصد دارد. فاصلهٔ A از میانگین بازار 15.4 واحد درصد بالاتر و فاصلهٔ B 19.6 واحد درصد پایین‌تر است؛ در چارچوب بالا، توصیهٔ خرید B کمیاب‌تر و آگاهی‌بخش‌تر است.",
+      "گام 4، بزرگی تاریخی اثر: تفاوت 50 واحد پایه در ماه، یعنی 0.50 درصد، در 12 ماه به‌طور ساده حدود 6 درصد می‌شود. این عدد مربوط به نمونهٔ تاریخی پژوهش است و برای امروز پیش‌بینی نیست."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "یافته‌های Barber و همکاران و Michaely و Womack مربوط به دوره‌های تاریخی پیش و پس از قاعدهٔ 2711 است؛ پس از مقررات تازه آگاهی‌بخشی توصیه‌ها تغییر کرده و نتایج قدیمی را نباید مستقیم به امروز تعمیم داد.",
+      "سهم بالای خرید به‌تنهایی نشانهٔ حباب یا قیمت‌گذاری نادرست نیست؛ ممکن است بازتاب انتخاب پوشش باشد، چون تحلیلگران ترجیح می‌دهند شرکت‌هایی را پوشش دهند که دربارهٔ آن‌ها خوش‌بین‌اند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "سهم خرید، نگه‌داری و فروش کارگزار صادرکننده را از بخش افشای گزارش استخراج کرده‌اید؟",
+    "سهم خرید کارگزار را با توزیع کل بازار مقایسه کرده‌اید؟",
+    "نقش بانک در پذیره‌نویسی یا تأمین مالی شرکت را بررسی کرده‌اید؟",
+    "به‌جای سطح رتبه، جهت و منبع تغییر رتبه را ثبت کرده‌اید؟",
+    "بازنگری‌های مثبت سود را با احتیاط بیشتری از بازنگری‌های منفی وزن داده‌اید؟"
+   ],
+   "mistakes": [
+    "برابر دانستن «خرید» از هر کارگزار، بدون توجه به اینکه چه سهمی از توصیه‌های آن کارگزار خرید است.",
+    "نادیده گرفتن بخش افشای تضاد منافع در انتهای گزارش پژوهشی.",
+    "استفاده از میانگین قیمت هدف تحلیلگران به‌عنوان پیش‌بینی بی‌طرفانهٔ قیمت.",
+    "تعمیم مستقیم نتایج دههٔ 1990 به بازار امروز بدون در نظر گرفتن تغییر مقررات."
+   ],
+   "terms": [
+    [
+     "Sell-Side Analyst",
+     "تحلیلگری که در کارگزاری یا بانک سرمایه‌گذاری کار می‌کند و گزارش و توصیهٔ پژوهشی برای مشتریان منتشر می‌کند."
+    ],
+    [
+     "Affiliated Analyst",
+     "تحلیلگری که بانک کارفرمایش در پذیره‌نویسی یا تأمین مالی شرکت تحت پوشش نقش داشته است."
+    ],
+    [
+     "Ratings Distribution",
+     "سهم توصیه‌های خرید، نگه‌داری و فروش یک کارگزار که از زمان قاعدهٔ 2711 باید در گزارش‌ها افشا شود."
+    ],
+    [
+     "Global Analyst Research Settlement",
+     "توافق نهادهای ناظر آمریکا با بانک‌های بزرگ برای جدا کردن پژوهش از بانکداری سرمایه‌گذاری و کاهش تضاد منافع."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 27897.92 on 2026-12-21; change over 1 day: 0.26%; change over 1 week: 7.5%; change over 1 month: 5.21%; change over 1 year: 11.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Where are analysts most optimistic and pessimistic on ratings for S&P 500 companies heading into 2027?",
+   "url": "https://insight.factset.com/where-are-analysts-most-optimistic-and-pessimistic-on-ratings-for-sp-500-companies-heading-into-2027",
+   "publisher": "FactSet Insight",
+   "date": "2026-12-21",
+   "excerpt": "Overall, there are 13,599 ratings on stocks in the S&P 500. ... Of these ratings, 59.6% are Buy ratings, 35.7% are Hold ratings, and 4.7% are Sell ratings. ... The percentage of Buy ratings is above its 5-year (month-end) average of 56.0%, ... while the percentage of Hold ratings is below its 5-year (month-end) average of 38.6% ... the percentage of Sell ratings is also below its 5-year (month-end) average of 5.4%. ... After peaking at 60.0% at the end of September 2026, ... the percentage of Buy ratings on S&P 500 companies has decreased slightly to 59.6%. ... Despite the recent decline, the percentage of Buy ratings is still near its highest levels going back to at least 2010.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "S&P 500 CY 2027 Earnings Preview: Analysts Expect Earnings Growth of 16.4%",
+   "url": "https://insight.factset.com/sp-500-cy-2027-earnings-preview-analysts-expect-earnings-growth-of-16.4",
+   "publisher": "FactSet Insight",
+   "date": "2026-12-18",
+   "excerpt": "The estimated (year-over-year) earnings growth rate for CY 2027 is 16.4% ... the estimated (year-over-year) revenue growth rate for CY 2027 is 9.9% ... the estimated earnings growth rate for the S&P 500 for CY 2027 would fall to 9.5% from 16.4% ... the “Magnificent 7” companies are expected to report earnings growth of 14.0% for CY 2027 ... the other 493 S&P 500 companies are expected to report earnings growth of 17.3% for CY 2027",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "paper",
+   "title": "Conflict of Interest and the Credibility of Underwriter Analyst Recommendations",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v12y1999i4p653-86.html",
+   "publisher": "Oxford University Press",
+   "date": "1999",
+   "excerpt": "Brokerage analysts frequently comment on and sometimes recommend companies that their firms have recently taken public. ... stocks that underwriter analysts recommend perform more poorly than 'buy' recommendations by unaffiliated brokers.",
+   "authors": "Roni Michaely, Kent L. Womack",
+   "venue": "The Review of Financial Studies, 12(4), 653-686",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Buys, holds, and sells: The distribution of investment banks' stock ratings and the implications for the profitability of analysts' recommendations",
+   "url": "https://www.gsb.stanford.edu/faculty-research/publications/buys-holds-sells-distribution-investment-banks-stock-ratings",
+   "publisher": "Stanford Graduate School of Business",
+   "date": "2006",
+   "excerpt": "We document that the percentage of buys decreased steadily starting in mid-2000 ... likely due, at least partly, to the implementation of NASD Rule 2711 ... requiring the public dissemination of ratings distributions. ... Upgrades to buy (downgrades to hold or sell) issued by brokers with the smallest percentage of buy recommendations ... significantly outperformed (underperformed) those of brokers with the greatest percentage of buys.",
+   "authors": "Brad M. Barber, Reuven Lehavy, Maureen McNichols, Brett Trueman",
+   "venue": "Journal of Accounting and Economics, 41(1-2), 87-117",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "web",
+   "title": "Stock buy recommendations from brokers who seldom give such advice fare better",
+   "url": "https://news.umich.edu/stock-buy-recommendations-from-brokers-who-seldom-give-such-advice-fare-better",
+   "publisher": "University of Michigan News",
+   "date": "2004-10-05",
+   "excerpt": "“Pessimistic” brokers—those who issue the smallest percentage of buy recommendations—outperform ... those brokers who issue the greatest percentage of buy ratings ... by an average of 50 basis points per month. ... downgrades to hold or sell issued by optimistic brokers outperform those of pessimistic brokers ... by an average of 46 basis points per month. ... at one point exceeding the number of sell ratings by a ratio of more than 35 to 1 ... (74 percent buys vs. 2 percent sells). ... by the end of June 2003, buys exceeded sells by less than a 3-to-1 ratio ... (or 42 percent vs. 17 percent). ... The National Association of Securities Dealers (NASD) proposed Rule 2711 in early 2002 ... requires all analyst-research reports to display the percentage of the issuing brokerage firm's recommendations ... that are buys, holds and sells. ... The reduction in the percentage of buy recommendations was most pronounced during the last half of 2002 ... the percentage of buy recommendations decreased from 60 percent to 45 percent ... the percentage of sells rose from 5 percent to 14 percent.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Conflicts of Interest and Stock Recommendations: The Effects of the Global Settlement and Related Regulations",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:22:y:2009:i:10:p:4189-4217",
+   "publisher": "Oxford University Press",
+   "date": "2009",
+   "excerpt": "We study the effect of the Global Analyst Research Settlement and related regulations on sell-side research. These regulations attempted to mitigate the interdependence between research and investment banking. We document that following the regulations many brokerage houses have migrated from the traditional five-tier rating system to a three-tier system. Optimistic recommendations have become less frequent and more informative, whereas neutral and pessimistic recommendations have become more frequent and less informative. Importantly, the overall informativeness of recommendations has declined. The likelihood of issuing optimistic recommendations no longer depends on affiliation with the covered firm, although affiliated analysts are still reluctant to issue pessimistic recommendations.",
+   "authors": "Ohad Kadan, Leonardo Madureira, Rong Wang, Tzachi Zach",
+   "venue": "The Review of Financial Studies, 22(10), 4189-4217",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Inefficiency in Analysts' Earnings Forecasts: Systematic Misreaction or Systematic Optimism?",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:54:y:1999:i:5:p:1777-1797",
+   "publisher": "American Finance Association",
+   "date": "1999",
+   "excerpt": "The evidence indicates that analysts underreact to negative information, but overreact to positive information. These results are consistent with systematic optimism in response to information.",
+   "authors": "John C. Easterwood, Stacey R. Nutt",
+   "venue": "Journal of Finance, 54(5), 1777-1797",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Why So Much Error in Analysts' Earnings Forecasts?",
+   "url": "https://econpapers.repec.org/RePEc:taf:ufajxx:v:54:y:1998:i:6:p:35-42",
+   "publisher": "Taylor & Francis",
+   "date": "1998",
+   "excerpt": "Wall Street analysts tend to be too optimistic about the earnings prospects of companies they follow. The average consensus 12-month EPS growth forecast is 17.7 percent, which is more than twice the actual growth rate. In aggregate, forecasts are 11.2 percent above actual earnings at the start of a year ... and are revised downward continuously in the course of the year.",
+   "authors": null,
+   "venue": "Financial Analysts Journal, 54(6), 35-42",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  }
+ ],
+ "words": 1099,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 667,
+ "queue_by": "editor",
+ "publish_at": "2027-05-21T00:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "NDX",
+    "name": "Nasdaq 100",
+    "unit": "pts",
+    "source": "Nasdaq 100 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5ENDX/",
+    "pts": [
+     [
+      "2026-06-24",
+      29220.06
+     ],
+     [
+      "2026-06-25",
+      29440.32
+     ],
+     [
+      "2026-06-26",
+      29118.24
+     ],
+     [
+      "2026-06-29",
+      29774.75
+     ],
+     [
+      "2026-06-30",
+      30276.35
+     ],
+     [
+      "2026-07-01",
+      29809.13
+     ],
+     [
+      "2026-07-02",
+      29329.21
+     ],
+     [
+      "2026-07-06",
+      29697.87
+     ],
+     [
+      "2026-07-07",
+      29173.02
+     ],
+     [
+      "2026-07-08",
+      29252.56
+     ],
+     [
+      "2026-07-09",
+      29727.1
+     ],
+     [
+      "2026-07-10",
+      29825.11
+     ],
+     [
+      "2026-07-13",
+      29264.1
+     ],
+     [
+      "2026-07-14",
+      29586.29
+     ],
+     [
+      "2026-07-15",
+      29502.6
+     ],
+     [
+      "2026-07-16",
+      29025.77
+     ],
+     [
+      "2026-07-17",
+      28592.66
+     ],
+     [
+      "2026-07-20",
+      28604.23
+     ],
+     [
+      "2026-07-21",
+      29155.18
+     ],
+     [
+      "2026-07-22",
+      28998.1
+     ],
+     [
+      "2026-07-23",
+      28454.81
+     ],
+     [
+      "2026-07-24",
+      28128.34
+     ],
+     [
+      "2026-07-27",
+      28039.21
+     ],
+     [
+      "2026-07-28",
+      27763.13
+     ],
+     [
+      "2026-07-29",
+      27192.31
+     ],
+     [
+      "2026-07-30",
+      28106.35
+     ],
+     [
+      "2026-07-31",
+      28274.2
+     ],
+     [
+      "2026-08-03",
+      28776.8
+     ],
+     [
+      "2026-08-04",
+      29733.16
+     ],
+     [
+      "2026-08-05",
+      29487.79
+     ],
+     [
+      "2026-08-06",
+      29373.33
+     ],
+     [
+      "2026-08-07",
+      29722.3
+     ],
+     [
+      "2026-08-10",
+      29621.8
+     ],
+     [
+      "2026-08-11",
+      29525.48
+     ],
+     [
+      "2026-08-12",
+      29742.6
+     ],
+     [
+      "2026-08-13",
+      30084.5
+     ],
+     [
+      "2026-08-14",
+      30046.14
+     ],
+     [
+      "2026-08-17",
+      29995.38
+     ],
+     [
+      "2026-08-18",
+      29490.96
+     ],
+     [
+      "2026-08-19",
+      29426.02
+     ],
+     [
+      "2026-08-20",
+      29213.16
+     ],
+     [
+      "2026-08-21",
+      29308.86
+     ],
+     [
+      "2026-08-24",
+      29023.18
+     ],
+     [
+      "2026-08-25",
+      29209.23
+     ],
+     [
+      "2026-08-26",
+      29224.52
+     ],
+     [
+      "2026-08-27",
+      29641.56
+     ],
+     [
+      "2026-08-28",
+      29433.43
+     ],
+     [
+      "2026-08-31",
+      29456.97
+     ],
+     [
+      "2026-09-01",
+      29077.22
+     ],
+     [
+      "2026-09-02",
+      29143.33
+     ],
+     [
+      "2026-09-03",
+      29482.32
+     ],
+     [
+      "2026-09-04",
+      29544.15
+     ],
+     [
+      "2026-09-08",
+      29507.7
+     ],
+     [
+      "2026-09-09",
+      29421.55
+     ],
+     [
+      "2026-09-10",
+      29103.51
+     ],
+     [
+      "2026-09-11",
+      29368.44
+     ],
+     [
+      "2026-09-14",
+      29127.16
+     ],
+     [
+      "2026-09-15",
+      28937.84
+     ],
+     [
+      "2026-09-16",
+      28945.06
+     ],
+     [
+      "2026-09-17",
+      29446.98
+     ],
+     [
+      "2026-09-18",
+      29644.17
+     ],
+     [
+      "2026-09-21",
+      30482.35
+     ],
+     [
+      "2026-09-22",
+      30732.4
+     ],
+     [
+      "2026-09-23",
+      30470.29
+     ],
+     [
+      "2026-09-24",
+      30478.86
+     ],
+     [
+      "2026-09-25",
+      30608.13
+     ],
+     [
+      "2026-09-28",
+      30276.81
+     ],
+     [
+      "2026-09-29",
+      30339.33
+     ],
+     [
+      "2026-09-30",
+      30408.5
+     ],
+     [
+      "2026-10-01",
+      30501.56
+     ],
+     [
+      "2026-10-02",
+      30807.93
+     ],
+     [
+      "2026-10-05",
+      31076.44
+     ],
+     [
+      "2026-10-06",
+      31224.47
+     ],
+     [
+      "2026-10-07",
+      31160.08
+     ],
+     [
+      "2026-10-08",
+      30725.81
+     ],
+     [
+      "2026-10-09",
+      30883.15
+     ],
+     [
+      "2026-10-12",
+      30664.7
+     ],
+     [
+      "2026-10-13",
+      30569.48
+     ],
+     [
+      "2026-10-14",
+      29950.82
+     ],
+     [
+      "2026-10-15",
+      29935.6
+     ],
+     [
+      "2026-10-16",
+      29187.55
+     ],
+     [
+      "2026-10-19",
+      29529.35
+     ],
+     [
+      "2026-10-20",
+      29490.28
+     ],
+     [
+      "2026-10-21",
+      29822.52
+     ],
+     [
+      "2026-10-22",
+      28958.69
+     ],
+     [
+      "2026-10-23",
+      28957.53
+     ],
+     [
+      "2026-10-26",
+      29273.4
+     ],
+     [
+      "2026-10-27",
+      29651.44
+     ],
+     [
+      "2026-10-28",
+      29813.16
+     ],
+     [
+      "2026-10-29",
+      29402.51
+     ],
+     [
+      "2026-10-30",
+      28384.85
+     ],
+     [
+      "2026-11-02",
+      27989.82
+     ],
+     [
+      "2026-11-03",
+      28180.26
+     ],
+     [
+      "2026-11-04",
+      28437.17
+     ],
+     [
+      "2026-11-05",
+      26629.81
+     ],
+     [
+      "2026-11-06",
+      26989.99
+     ],
+     [
+      "2026-11-09",
+      27907.63
+     ],
+     [
+      "2026-11-10",
+      27740.79
+     ],
+     [
+      "2026-11-11",
+      28374.25
+     ],
+     [
+      "2026-11-12",
+      28289.19
+     ],
+     [
+      "2026-11-13",
+      27943.74
+     ],
+     [
+      "2026-11-16",
+      27197.15
+     ],
+     [
+      "2026-11-17",
+      27001.78
+     ],
+     [
+      "2026-11-18",
+      27116.26
+     ],
+     [
+      "2026-11-19",
+      26517.05
+     ],
+     [
+      "2026-11-20",
+      25028.98
+     ],
+     [
+      "2026-11-23",
+      26746.1
+     ],
+     [
+      "2026-11-24",
+      26214.17
+     ],
+     [
+      "2026-11-25",
+      26046.9
+     ],
+     [
+      "2026-11-27",
+      26726.39
+     ],
+     [
+      "2026-11-30",
+      27065.43
+     ],
+     [
+      "2026-12-01",
+      27523.77
+     ],
+     [
+      "2026-12-02",
+      27367.56
+     ],
+     [
+      "2026-12-03",
+      27610.99
+     ],
+     [
+      "2026-12-04",
+      26895.39
+     ],
+     [
+      "2026-12-07",
+      26454.18
+     ],
+     [
+      "2026-12-08",
+      26691.38
+     ],
+     [
+      "2026-12-09",
+      26852.44
+     ],
+     [
+      "2026-12-10",
+      25980.12
+     ],
+     [
+      "2026-12-11",
+      26312.85
+     ],
+     [
+      "2026-12-14",
+      25951.63
+     ],
+     [
+      "2026-12-15",
+      25728.48
+     ],
+     [
+      "2026-12-16",
+      26252.68
+     ],
+     [
+      "2026-12-17",
+      27406.29
+     ],
+     [
+      "2026-12-18",
+      27826.76
+     ],
+     [
+      "2026-12-21",
+      27897.92
+     ]
+    ]
+   }
+  ]
+ }
+}
