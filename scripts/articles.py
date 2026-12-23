@@ -1133,7 +1133,7 @@ def one(outdir, ctx, today, past, q=None):
         raise RuntimeError(f"too few checked sources ({kinds}); no article today rather than a weak one")
     by_id = {s["id"]: s for s in sources}
     print("writing…")
-    a = write(p, sources, ctx, today, words="1,000 to 1,500" if q else "1,400 to 2,000")
+    a = write(p, sources, ctx, today, words="1,300 to 1,700" if q else "1,400 to 2,000")
     print("verifying…")
     report = verify(a, by_id)
     print("  verification:", report)
@@ -1144,6 +1144,12 @@ def one(outdir, ctx, today, past, q=None):
     words = sum(len(text_of(b).split()) for _, b in blocks_of(a))
     if words < 700 or len(a["sections"]) < 3:
         raise RuntimeError(f"too little survived verification ({words} words); not published")
+    if q:
+        # the owner's rules (2026-12-23): 4 to 7 minutes of reading, and his six sections in his order
+        kinds = [x.get("kind") for x in a["sections"]]
+        need = ["context", "concept", "evidence", "practice", "example", "risks"]
+        if [k for k in kinds if k in need] != need or words < 760:
+            raise RuntimeError(f"not the owner's shape after verification ({words} words, sections {kinds}); not published")
     refs = renumber(a, by_id)
     if len(refs) < 5:
         raise RuntimeError("fewer than five sources are cited after verification; not published")

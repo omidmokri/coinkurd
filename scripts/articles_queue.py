@@ -221,6 +221,9 @@ Answer as JSON: {{"titles": ["...", "..."]}}"""
 
 
 # ------------------------------------------------------------------------------------------------ --write
+CAPACITY = re.compile(r"no model answered|daily quota|quota|429|503|no Gemini key|every key|time is up|timed? ?out", re.I)
+
+
 def write(shard, count, outdir, seconds):
     import articles as A
     i, k = (int(x) for x in shard.split("/"))
@@ -242,21 +245,32 @@ def write(shard, count, outdir, seconds):
     os.makedirs(outdir, exist_ok=True)
     past = A.recent_articles(ADIR)
     made, failed = [], {}
+    busy = 0
     for it in mine:
         if len(made) >= count or time.time() > A.DEADLINE - 240:
             break
-        try:
-            made.append(A.one(outdir, ctx, today, past, q=it))
-        except Exception as ex:  # noqa: BLE001
-            msg = str(ex)
-            print(f"::warning::queue #{it['n']} not made: {msg}")
-            if "time is up" in msg:
+        for attempt in range(2):
+            try:
+                made.append(A.one(outdir, ctx, today, past, q=it))
+                busy = 0
                 break
-            if re.search(r"quota|no Gemini key|every key|429", msg, re.I) and not made:
-                # the keys are spent: not the title's fault
+            except Exception as ex:  # noqa: BLE001
+                msg = str(ex)
+                print(f"::warning::queue #{it['n']} not made: {msg}")
+                if CAPACITY.search(msg):
+                    # Google was busy or out of quota: not the title's fault, so it is not counted against it
+                    busy += 1
+                    if attempt == 0 and "daily quota" not in msg and "time is up" not in msg:
+                        time.sleep(75)
+                        continue
+                else:
+                    failed[str(it["n"])] = msg[:200]
+                break
+        if busy >= 2:
+            if re.search(r"daily quota|quota", msg, re.I):
                 failed["__spent"] = True
-                break
-            failed[str(it["n"])] = msg[:200]
+            print(f"writer {shard}: Google has no capacity left for now; stopping")
+            break
     dump(os.path.join(outdir, "_fails.json"), failed)
     print(f"writer {shard}: {len(made)} written, {len(failed)} failed; Gemini calls {A._used['calls']}")
 
@@ -279,16 +293,21 @@ def schedule(now=None):
     disk = articles_on_disk(ADIR)
     q = load_queue()
     pos = {x["n"]: j for j, x in enumerate(order(q["items"]))}
-    slots = [AS.parse(a.get("publish_at")) for _, a in disk.values()]
-    last = max([s for s in slots if s] or [None]) if any(slots) else None
+    # articles already shown keep their time; every article not shown yet (no slot, or a slot still ahead) is lined
+    # up again in the queue's order from the next free slot, so a removed or late article never leaves a gap
+    shown = [AS.parse(a.get("publish_at")) for _, a in disk.values()]
+    shown = [s for s in shown if s and s <= now]
+    last = max(shown) if shown else None
     nxt = next_grid(now + dt.timedelta(minutes=10))
     if last and last + dt.timedelta(hours=SLOT_HOURS) > nxt:
         nxt = last + dt.timedelta(hours=SLOT_HOURS)
-    waiting = sorted(((n, f, a) for n, (f, a) in disk.items() if not AS.parse(a.get("publish_at"))),
+    waiting = sorted(((n, f, a) for n, (f, a) in disk.items()
+                      if not AS.parse(a.get("publish_at")) or AS.parse(a.get("publish_at")) > now),
                      key=lambda x: pos.get(x[0], 10**6))
     for n, f, a in waiting:
-        a["publish_at"] = iso(nxt)
-        dump(f, a)
+        if a.get("publish_at") != iso(nxt):
+            a["publish_at"] = iso(nxt)
+            dump(f, a)
         nxt += dt.timedelta(hours=SLOT_HOURS)
     if waiting:
         print(f"scheduled {len(waiting)} articles; the last at {iso(nxt - dt.timedelta(hours=SLOT_HOURS))}")
