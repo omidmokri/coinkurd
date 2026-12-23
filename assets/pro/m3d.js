@@ -862,7 +862,7 @@
       if (!L.w || L.dirtyW) { L.w = L.el.offsetWidth; L.hgt = L.el.offsetHeight; L.dirtyW = false; }
       var cls = L.el.className.split(' ')[1], a = ANC[cls] || [-0.5, -0.5];
       if (L.el.classList.contains('dn')) a = [-0.5, 0];
-      var x = Math.round(L.sx + a[0] * L.w), y = Math.round(L.sy + a[1] * L.hgt), r = [x - 2, y - 1, x + L.w + 2, y + L.hgt + 1];
+      var x = Math.round(L.sx + a[0] * L.w); if (L.sx >= 0 && L.sx <= W && L.w < W - 8) x = clamp(x, 4, W - L.w - 4); var y = Math.round(L.sy + a[1] * L.hgt), r = [x - 2, y - 1, x + L.w + 2, y + L.hgt + 1];
       var hit = r[2] < 0 || r[0] > W || r[3] < 0 || r[1] > H || placed.some(function (q) { return r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]; });
       if (hit) { L.el.style.display = 'none'; L.on = false; return; }
       placed.push(r); L.el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
@@ -967,8 +967,28 @@
     /* a tall, narrow screen (a phone held upright) needs the camera further back to fit the same width */
     var asp = V.cam.aspect || 1.6, fit = name === 'ride' ? 1 : Math.pow(Math.max(1, 1.55 / asp), 0.62);
     if (fit > 1) pr[0] = pr[1].clone().add(pr[0].clone().sub(pr[1]).multiplyScalar(Math.min(fit, 2.6)));
+    if (V.mode === 'one' && name !== 'ride' && name !== 'tape') fitPose(pr);
     if (instant) { V.cam.position.copy(pr[0]); V.tgt.copy(pr[1]); V.cam.lookAt(V.tgt); V.tw = null; V.dirty = true; return; }
     V.tw = { p0: V.cam.position.clone(), t0: V.tgt.clone(), p1: pr[0], t1: pr[1], s: performance.now(), dur: 700 };
+  }
+  /* move the camera along its line of sight until the whole scene fits the screen, below the toolbars and above the legend */
+  function fitPose(pr) {
+    var E = V.ext, cam = V.cam.clone(), dir = pr[0].clone().sub(pr[1]), base = dir.length(), v = new THREE.Vector3();
+    var wx = E.x1 - E.x0, xa = E.x0 - wx * 0.09, xb = E.x1 + wx * 0.13, ys = [E.floor != null ? Math.min(E.floor, E.y0) : E.y0, E.y1], top = MOBILE ? 0.6 : 0.68, bot = -0.86, side = 0.94;
+    var over = function (k) {
+      cam.position.copy(pr[1]).add(dir.clone().setLength(base * k)); cam.lookAt(pr[1]); cam.updateMatrixWorld(true); cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
+      var m = 0;
+      for (var a = 0; a < 2; a++) for (var b = 0; b < 2; b++) for (var c = 0; c < 2; c++) {
+        v.set(a ? xb : xa, ys[b], c ? E.z1 : E.z0).project(cam);
+        if (v.z > 1) return 9;
+        m = Math.max(m, Math.abs(v.x) / side, v.y > 0 ? v.y / top : v.y / bot);
+      }
+      return m;
+    };
+    var lo = 0.55, hi = 3.2, k = 1;
+    if (over(1) > 1) { lo = 1; for (var i = 0; i < 18; i++) { k = (lo + hi) / 2; if (over(k) > 1) lo = k; else hi = k; } k = hi; }
+    else if (over(1) < 0.8) { hi = 1; for (var j = 0; j < 18; j++) { k = (lo + hi) / 2; if (over(k) > 0.92) lo = k; else hi = k; } k = hi; }
+    pr[0] = pr[1].clone().add(dir.setLength(base * k));
   }
   function ridePose() {
     var j = Math.floor(V.play.j) - 1, v3 = function (x, y, z) { return new THREE.Vector3(x, y, z); };
@@ -1031,6 +1051,8 @@
     if (V.settle && now - V.settle > 260 && !V.drag && !V.tw) { V.settle = 0; lodCheck(); }
     if (!V.dirty) return;
     V.dirty = false;
+    /* the haze keeps the far end soft at any zoom, never the near part */
+    if (V.scene.fog && V.mode === 'one') { var fd = V.cam.position.distanceTo(V.tgt); V.scene.fog.near = Math.max(60, fd * 1.3); V.scene.fog.far = Math.max(220, fd * 3.4); }
     V.renderer.render(V.scene, V.cam);
     placeLabels();
   }
@@ -1297,7 +1319,7 @@
     });
   }
   function enterMany() {
-    var my = ++V.gen; V.mode = 'many'; hideTip(); playOff();
+    var my = ++V.gen; V.mode = 'many'; if (V.scene && V.scene.fog) { V.scene.fog.near = 160; V.scene.fog.far = 420; } hideTip(); playOff();
     var go = function () { if (!V || V.gen !== my) return; loading(false); V.play.j = V.W.N; buildMany(); goCam(V.cam_ === 'ride' ? 'ride' : 'turned', false); paintUi(); };
     paintUi();
     if (V.W && V.W.n === C.nmk) { shapeMany(V.W, V.M ? V.M.pair : null, C.sort); return go(); }
