@@ -611,7 +611,7 @@
 (function () { try { if (localStorage.getItem('ek_motion') === 'off') document.documentElement.classList.add('ek-still'); } catch (e) { } })();
 /* offline mode: a bar when the connection drops, with the time of the last prices received, and the saved pages
    refreshed when it returns (assets/offline.js). Author: Omid Dabbaghchi Mokri. */
-(function () { try { if (document.querySelector('script[data-ek-off]')) return; var s = document.createElement('script'); s.src = '/assets/offline.js?v=3'; s.async = true; s.setAttribute('data-ek-off', '1'); (document.head || document.documentElement).appendChild(s); } catch (e) { } })();
+(function () { try { if (document.querySelector('script[data-ek-off]')) return; var s = document.createElement('script'); s.src = '/assets/offline.js?v=4'; s.async = true; s.setAttribute('data-ek-off', '1'); (document.head || document.documentElement).appendChild(s); } catch (e) { } })();
 /* Rest on phones (owner 2026-12-22: «برنامه اندرویدی خیلی سنگینه و کلی هنگ داره باید سبکترش کرد»). Omid Dabbaghchi Mokri.
    The decorative loops (the breathing light round the frames and its clouds, the homepage coin and its galaxy, small
    pulses and floating badges) ran for as long as a page stayed open. On a phone that kept the processor busy most of the

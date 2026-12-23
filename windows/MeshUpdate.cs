@@ -18,7 +18,7 @@ namespace Entekhab
 {
     public sealed class MeshUpdate
     {
-        public const string PUB = "";              // the site's update key (public half); empty = off
+        public const string PUB = "f684999af0ee6fadcb5fd1fdd5a365b80ba52825a03437c5fd0eaef1e2a5ed2d1e1f0e6cf055c64da448efb3c16acec0446039e1861c1568a7e3a73d4e66b24b";              // the site's update key (public half); empty = off
         const string Base = "https://entekhab.net/offline/mesh/";
         const int MaxFiles = 300, Chunk = 60000;
         const long MaxFile = 3L << 20, MaxTotal = 12L << 20;

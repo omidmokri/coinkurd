@@ -141,7 +141,7 @@
      (scripts/mesh_bundle.py makes it). When that copy is newer than what this browser last saved, its files go into the
      same offline store the service worker reads (sw.js). They are checked twice: the app checked the signature and
      every file, and this page checks the signature and every file again before saving. */
-  var MESH_PUB = '', CACHE = { p: 'ek-v1-pages', d: 'ek-v1-data', s: 'ek-v1-static' }, meshBusy = false, meshWait = {};
+  var MESH_PUB = 'f684999af0ee6fadcb5fd1fdd5a365b80ba52825a03437c5fd0eaef1e2a5ed2d1e1f0e6cf055c64da448efb3c16acec0446039e1861c1568a7e3a73d4e66b24b', CACHE = { p: 'ek-v1-pages', d: 'ek-v1-data', s: 'ek-v1-static' }, meshBusy = false, meshWait = {};
   function hex(b) { var s = ''; b = new Uint8Array(b); for (var i = 0; i < b.length; i++) { s += ('0' + b[i].toString(16)).slice(-2); } return s; }
   function unb64(s) { var r = atob(s), u = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) { u[i] = r.charCodeAt(i); } return u; }
   function meshMeta() { return caches.open('ek-v1-meta').then(function (c) { return c.match('/__ek/meta'); }).then(function (r) { return r ? r.json() : {}; }).catch(function () { return {}; }); }

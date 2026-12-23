@@ -46,7 +46,7 @@ import java.util.zip.GZIPInputStream;
 final class MeshUpdate {
 
     /** The site's update key (public half; the private half is only in the site's publishing job). Empty = off. */
-    static final String PUB = "";
+    static final String PUB = "f684999af0ee6fadcb5fd1fdd5a365b80ba52825a03437c5fd0eaef1e2a5ed2d1e1f0e6cf055c64da448efb3c16acec0446039e1861c1568a7e3a73d4e66b24b";
     static final String BASE = "https://entekhab.net/offline/mesh/";
     static final int MAX_FILES = 300, CHUNK = 60000;
     static final long MAX_FILE = 3L << 20, MAX_TOTAL = 12L << 20;
