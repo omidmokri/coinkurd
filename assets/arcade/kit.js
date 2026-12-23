@@ -131,6 +131,24 @@ export function scatter(scene, geo, mats, list, o = {}) {
 /* hides instanced cells farther than their limit */
 export function cull(list, p) { for (const m of list) { const b = m.boundingSphere; if (b) { const d = Math.max(0, b.center.distanceTo(p) - b.radius), u = m.userData; m.visible = d < u.max * E.Q.far && d >= (u.min || 0) * E.Q.far; } } }
 export const rockTex = () => bake('vec2 w=vec2(fb(u*5.,5.,4),fb(u*5.+2.5,5.,4));float a=rdg(u*6.+w*1.6,1024.,6),st=fb(vec2(u.x*3.+w.x*1.2,u.y*26.+w.y*5.),1024.,4);vec4 c=vor(u*7.+w*1.4,1024.,1.),c2=vor(u*19.+w*2.,1024.,1.);float cr=smoothstep(.0,.05,c.y-c.x),cf=smoothstep(.0,.07,c2.y-c2.x);float f=fb(u*48.,48.,3);float fc=h1(c.zw+.5)*.16+h1(c2.zw+1.5)*.08;float h=clamp(a*.40+st*.28+f*.16+fc+cr*.05-.05,0.,1.);col=vec4(vec3(.31,.29,.27)*(.42+1.2*h)*mix(.72,1.,cr)*mix(.86,1.,cf),h*mix(.8,1.,cr));', 512, { normal: 6 });
+/* join meshes of a pack into one draw call: colour, metal, roughness, glow and a kind number ride on the vertices.
+   pal = {material: [colour, metal, roughness, glow, kind]} */
+export function fuse(list, pal) {
+  const P = [], N = [], U = [], K = [], M = [], I = []; [].concat(list).forEach(g => {
+    const p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv, c = g.attributes.color, ix = g.index.array, gr = g.groups.length ? g.groups : [{ start: 0, count: ix.length, materialIndex: 0 }];
+    gr.forEach(r => { const q = pal[g.userData.mats[r.materialIndex]] || ['#888', 0, .8, 0, 0], k = col(q[0]), m = new Map(); for (let i = r.start; i < r.start + r.count; i++) { const v = ix[i]; let j = m.get(v); if (j == null) { j = P.length / 3; m.set(v, j); P.push(p.getX(v), p.getY(v), p.getZ(v)); N.push(n.getX(v), n.getY(v), n.getZ(v)); U.push(u ? u.getX(v) : 0, u ? u.getY(v) : 0); const a = c ? c.getX(v) : 1; K.push(k.r * a, k.g * a, k.b * a); M.push(q[1], q[2], q[3], q[4] || 0); } I.push(j); } });
+  });
+  const g = new T.BufferGeometry(); [['position', P, 3], ['normal', N, 3], ['uv', U, 2], ['color', K, 3], ['aM', M, 4]].forEach(([k, a, s]) => g.setAttribute(k, new T.Float32BufferAttribute(a, s))); g.setIndex(I); g.computeBoundingSphere(); return g;
+}
+let wearT = null;
+/* the material that reads them; o = {glow, cap (snow on top), wear, u, fp, col, em} */
+export function partMat(o = {}) {
+  wearT = wearT || bake('vec2 w=vec2(fb(u*5.,5.,4),fb(u*5.+3.,5.,4))-.5;float a=fb(u*7.+w,7.,6),b=fb(u*40.,40.,3),s=1.-smoothstep(.0,.05,abs(fb(u*9.+w*2.,9.,5)-.5));col=vec4(a,b,s,a*.5+b*.5);', 512, { normal: 0 }).map;
+  return hook(new T.MeshStandardMaterial({ vertexColors: true }), { u: Object.assign({ tW: { value: wearT }, uGl: { value: o.glow == null ? 1 : o.glow }, uCp: { value: o.cap || 0 } }, o.u || {}), vp: 'attribute vec4 aM;varying vec4 vM;varying vec3 vOP,vWP,vWN;', v: 'vM=aM;vOP=position;',
+    w: 'vec4 wpq=vec4(transformed,1.);vec3 wnq=objectNormal;\n#ifdef USE_INSTANCING\nwpq=instanceMatrix*wpq;wnq=mat3(instanceMatrix)*wnq;\n#endif\nvWP=(modelMatrix*wpq).xyz;vWN=normalize(mat3(modelMatrix)*wnq);',
+    fp: 'varying vec4 vM;varying vec3 vOP,vWP,vWN;uniform sampler2D tW;uniform float uGl,uCp,uTime;float gC;' + (o.fp || ''),
+    col: `vec3 aN=abs(vWN);vec2 wu=aN.y>.6?vWP.xz:aN.x>aN.z?vWP.zy:vWP.xy;vec4 wr=texture2D(tW,(${o.local ? 'vOP.zy+vOP.x' : 'wu'})*${(o.wear || .35).toFixed(3)});diffuseColor.rgb*=(.72+.5*wr.r)*(1.-.35*wr.b*(1.-vM.z));gC=uCp*smoothstep(.55,.8,vWN.y+(wr.a-.5)*.7);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.86,.95),gC);` + (o.col || ''), rough: 'roughnessFactor=mix(clamp(vM.y+(wr.g-.5)*.28,.05,1.),.92,gC);', metal: 'metalnessFactor=vM.x*(1.-gC);', em: (o.em || 'float gw=vM.z;') + 'totalEmissiveRadiance+=vColor.rgb*gw*uGl;' });
+}
 /* a mountain that stands alone: unit radius and height, ridged, for far horizons */
 export function peakGeo(seed, n = 64) {
   const a = noise2(seed), P = [], N = [], I = [], w = n + 1, h = new Float32Array(w * w), at = (x, z) => { const r = Math.hypot(x, z), k = Math.max(0, 1 - Math.pow(r, .82)), rg = 1 - Math.abs(fbm(a, x * 2.3 + 9, z * 2.3 - 4, 5) * 1.9), wx = .16 * fbm(a, x * 1.4, z * 1.4 + 20, 3); return k * (.62 + .42 * rg) + wx * k * (1 - k) * 1.6 - .02; };
