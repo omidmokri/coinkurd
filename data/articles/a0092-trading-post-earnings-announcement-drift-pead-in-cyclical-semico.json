@@ -1,0 +1,1594 @@
+{
+ "slug": "a0092-trading-post-earnings-announcement-drift-pead-in-cyclical-semico",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T09:23:09+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "NVDA",
+  "NDX"
+ ],
+ "snapshot": [
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-21",
+   "close": 141.44,
+   "chg_1d": 0.16,
+   "chg_1w": 14.42,
+   "chg_1m": -3.11,
+   "chg_1y": -18.78,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 27897.92,
+   "chg_1d": 0.26,
+   "chg_1w": 7.5,
+   "chg_1m": 5.21,
+   "chg_1y": 11.51,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     7,
+     9
+    ],
+    [
+     9
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     7,
+     8
+    ],
+    [
+     12
+    ],
+    [
+     10,
+     11
+    ]
+   ],
+   [
+    [
+     9,
+     12
+    ],
+    [],
+    [
+     6
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     3,
+     12
+    ],
+    [
+     4
+    ],
+    [
+     6,
+     12
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     4,
+     7
+    ],
+    [
+     6,
+     5
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    9
+   ],
+   [
+    12
+   ],
+   [],
+   [
+    6
+   ],
+   [
+    7
+   ],
+   []
+  ],
+  "mistakes": [
+   [],
+   [
+    9
+   ],
+   [
+    5
+   ],
+   [
+    11
+   ]
+  ],
+  "terms": [
+   [
+    9
+   ],
+   [
+    7
+   ],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "(39.93 - 38.44) ÷ 38.44 × 100",
+      "result": "3.88",
+      "given": {}
+     },
+     {
+      "expr": "(63.61 - 62.16) ÷ 62.16 × 100",
+      "result": "2.33",
+      "given": {}
+     },
+     {
+      "expr": "(43.50 - 42.25) ÷ 42.25 × 100",
+      "result": "2.96",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(790 - 860) ÷ 860 × 100",
+      "result": "-8.14",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.69 ÷ 1.94",
+      "result": "2.42",
+      "given": {}
+     },
+     {
+      "expr": "4.69 ÷ 3.62",
+      "result": "1.30",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 0.5 ÷ 100",
+      "result": "500",
+      "given": {
+       "hypothetical account (USD)": 100000,
+       "hypothetical risk per trade (%)": 0.5
+      }
+     },
+     {
+      "expr": "500 ÷ 4.69 × 100",
+      "result": "10660.98",
+      "given": {}
+     },
+     {
+      "expr": "10660.98 ÷ 100000 × 100",
+      "result": "10.66",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "معامله‌گری رانش قیمتی پس از اعلام سود (PEAD) در موج‌های فروش چرخه‌ای سهام نیمه‌هادی",
+   "dek": "درک کنید که رانش قیمتی پس از اعلام سود در صنعت چرخه‌ای نیمه‌هادی چگونه با موج‌های فروش بخشی تداخل می‌کند، و چگونه با دادهٔ گزارش فصلی Micron در دسامبر 2026 غافلگیری سود، هم‌جهتی غافلگیری درآمد و اندازهٔ پوزیشن را گام‌به‌گام کمی کنید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: گزارش رکوردی Micron و موج فروش سهام حافظه",
+     "t": [
+      "شرکت Micron روز 17 دسامبر 2026 نتایج فصل اول سال مالی 2027 را منتشر کرد: سود تعدیل‌شدهٔ هر سهم 39.93 دلار در برابر انتظار 38.44 دلار، و درآمد 63.61 میلیارد دلار در برابر انتظار 62.16 میلیارد دلار؛ درآمد نسبت به 13.64 میلیارد دلار سال قبل 366 درصد رشد داشت. راهنمای سود فصل بعد 43.50 دلار در برابر انتظار 42.25 دلار بود. با این حال سهم که در جلسهٔ عادی 7.6 درصد بالا رفته بود، در معاملات پس از بازار 4.3 درصد افت کرد.",
+      "بر پایهٔ گزارش investingLive، افت پس از بازار به حدود 8 درصد و قیمت حدود 790 دلار رسید، در حالی که سهم جلسه را کمی زیر 860 دلار بسته بود. صبح روز بعد Micron، SanDisk و SK hynix پیش از بازگشایی بیش از 5 درصد و Intel، Marvell و AMD بین 2 تا 3 درصد عقب نشستند؛ به تعبیر Finviz، راهنمای فصل بعد با وجود بالاتر بودن از برآورد تحلیلگران، به انتظارات بالاتر بخشی از بازار نرسید.",
+      "این واکنش در دل یک چرخهٔ فروش بخشی رخ داد. روز 10 دسامبر شاخص نیمه‌هادی فیلادلفیا (SOX) با افت 4.69 درصدی تندترین ریزش تک‌جلسه‌ای را میان شاخص‌های بخشی ثبت کرد و Nvidia در همان روز 5.46 درصد افت کرد؛ HDFC Sky نیمه‌هادی‌ها را «چرخه‌ای‌ترین بخش زنجیرهٔ تأمین هوش مصنوعی» نامید. یک هفته بعد تصویر برگشت: Nvidia تا 21 دسامبر در یک هفته 14.42 درصد و Nasdaq 100 حدود 7.5 درصد بالا رفت، اما تغییر یک‌ماههٔ Nvidia همچنان -3.11 درصد بود."
+     ]
+    },
+    {
+     "h": "مفهوم: غافلگیری استانداردشده و رانش در جهت آن",
+     "t": [
+      "رانش قیمتی پس از اعلام سود (Post-Earnings-Announcement Drift یا PEAD) تمایل بازده غیرعادی تجمعی سهم به حرکت در جهت غافلگیری سود، برای چند هفته پس از اعلام است. این پدیده را نخستین بار Ball و Brown در 1968 ثبت کردند. سنجهٔ کلاسیک آن غافلگیری استانداردشدهٔ سود (SUE) است: تفاوت سود واقعی و سود مورد انتظار، تقسیم بر انحراف معیار سود.",
+      "«سود مورد انتظار» را می‌توان با مدل سری زمانی یا با میانگین برآورد تحلیلگران تعریف کرد. Livnat و Mendenhall نشان دادند رانش وقتی غافلگیری بر پایهٔ برآورد تحلیلگران (I/B/E/S) تعریف شود به‌طور معناداری بزرگ‌تر است. در صنعتی چرخه‌ای مانند حافظه که سود با چرخهٔ عرضه و قیمت تراشه چند برابر می‌شود، مدل سری زمانی تقریباً همیشه غافلگیری بزرگ و گمراه‌کننده نشان می‌دهد؛ پس مرجع منطقی، اجماع تحلیلگران است.",
+      "نکتهٔ ظریف این است که واکنش روز اعلام و رانش بعدی دو پدیدهٔ جدا هستند. واکنش اولیه به فاصلهٔ نتیجه با «انتظار واقعی بازار» حساس است که ممکن است از اجماع رسمی بالاتر باشد؛ همان چیزی که در مورد Micron رخ داد. رانش اما فرضیهٔ کم‌واکنشی تدریجی به اطلاعات سود را می‌آزماید."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: از Bernard و Thomas تا حواس‌پرتی سرمایه‌گذار",
+     "t": [
+      "Bernard و Thomas نشان دادند که تفاوت بازده دهک بالا و پایین SUE در 41 فصل از 48 فصل دورهٔ 1974 تا 1985 مثبت بوده و آن را به ناتوانی سرمایه‌گذاران در درک کامل پیامد سود فعلی برای سود آینده نسبت دادند. در کار بعدی آن‌ها، حدود 25 تا 30 درصد رانش در پنجره‌های سه‌روزهٔ اطراف اعلام‌های بعدی رخ داد و پرتفوی صفر‌سرمایه حدود 8 تا 9 درصد بازده غیرعادی در یک فصل ساخت.",
+      "Livnat دریافت رانش وقتی غافلگیری درآمد هم‌جهت غافلگیری سود باشد قوی‌تر است: میانگین بازده فصلی پرتفوی پوشش‌یافته بر پایهٔ سود حدود 1.94 درصد و بر پایهٔ سود و فروش 2.21 درصد بود؛ در نمونهٔ مبتنی بر برآورد تحلیلگران این ارقام به 2.20 و 3.62 درصد رسید.",
+      "دو یافتهٔ دیگر به بستر چرخه‌ای مربوط است. Hirshleifer، Lim و Teoh نشان دادند وقتی شرکت‌های بیشتری در یک روز سود اعلام می‌کنند، واکنش فوری ضعیف‌تر و رانش بعدی قوی‌تر است؛ یعنی شلوغی خبری توجه را پراکنده می‌کند. Chordia و Shivakumar نیز نشان دادند مومنتوم قیمت را جزء سیستماتیک مومنتوم سود توضیح می‌دهد و بازده پرتفوی مبتنی بر سود با فعالیت کلان آینده مرتبط است؛ پس در صنعت چرخه‌ای، بخشی از رانش همان ریسک چرخهٔ اقتصادی است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: چهار فیلتر برای PEAD در سهام چرخه‌ای",
+     "t": [
+      "فیلتر غافلگیری: غافلگیری سود را نسبت به اجماع تحلیلگران بسنجید و هم‌جهتی آن را با غافلگیری درآمد و راهنمای فصل بعد بررسی کنید؛ غافلگیری دوگانه وزن بیشتری دارد.",
+      "فیلتر واکنش: علامت بازده پنجرهٔ اعلام را با علامت غافلگیری مقایسه کنید. واکنش منفی به غافلگیری مثبت یعنی انتظار پنهان بازار بالاتر از اجماع بوده و سیگنال رانش مخدوش است.",
+      "فیلتر موج بخشی: حرکت سهم را با شاخص SOX مقایسه کنید. در روزی که خود بخش چند درصد جابه‌جا می‌شود، بخش اختصاصی حرکت سهم کوچک است و نباید آن را رانش خواند.",
+      "فیلتر افق و اندازه: افق را تا اعلام بعدی تعریف کنید، چون بخشی از رانش در پنجرهٔ اعلام بعدی رخ می‌دهد، و اندازهٔ پوزیشن را با نوسان یک‌روزهٔ بخش تنظیم کنید، نه با بازده مورد انتظار رانش."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: غافلگیری Micron و اندازهٔ پوزیشن",
+     "t": [
+      "گام 1، غافلگیری‌ها: غافلگیری سود هر سهم برابر 3.88 درصد، غافلگیری درآمد 2.33 درصد و غافلگیری راهنمای سود فصل بعد 2.96 درصد است. هر سه مثبت و هم‌جهت‌اند، یعنی از نظر معیار Livnat یک غافلگیری دوگانه است.",
+      "گام 2، واکنش: با قیمت تقریبی بستهٔ کمی زیر 860 دلار و قیمت پس از بازار حدود 790 دلار، بازده پنجرهٔ اعلام حدود -8.14 درصد است. علامت واکنش مخالف علامت غافلگیری است؛ طبق فیلتر دوم، این نمونه سیگنال تمیز رانش نیست و باید منتظر ماند تا معلوم شود بازار بر کدام انتظار قیمت‌گذاری کرده است.",
+      "گام 3، مقیاس موج بخشی: افت یک‌روزهٔ 4.69 درصدی SOX در 10 دسامبر برابر 2.42 برابر میانگین بازده فصلی 1.94 درصدی پرتفوی رانش مبتنی بر سود است و حتی از بازده فصلی 3.62 درصدی نمونهٔ غافلگیری دوگانه، 1.30 برابر بزرگ‌تر است. یعنی یک روز موج فروش بخشی می‌تواند بیش از کل مزیت آماری یک فصل را پاک کند.",
+      "گام 4، اندازهٔ پوزیشن: برای حساب فرضی 100000 دلاری با ریسک فرضی 0.5 درصد در هر معامله، حداکثر زیان مجاز 500 دلار است. اگر فاصلهٔ حد ضرر برابر یک روز موج فروش بخش (4.69 درصد) فرض شود، اندازهٔ پوزیشن 10660.98 دلار، یعنی 10.66 درصد حساب، می‌شود."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "شواهد کلاسیک رانش میانگین صدها سهم در دوره‌های تاریخی است، نه وعدهٔ بازده برای یک سهم. در سهمی که در یک جلسه حدود 8 درصد جابه‌جا می‌شود، خطای تصادفی یک رویداد به‌راحتی از میانگین آماری فصل بزرگ‌تر است، و انتشار گستردهٔ این ناهنجاری و آربیتراژ ممکن است اندازهٔ آن را نسبت به نمونه‌های قدیمی کم کرده باشد.",
+      "در بخش نیمه‌هادی، شوک‌های مشترک مانند توقف تأمین مالی مراکز داده (Nscale) همهٔ سهم‌ها را با هم حرکت می‌دهند؛ پس چند پوزیشن رانش در یک بخش در عمل یک شرط بر چرخهٔ بخش است. اجماع رسمی هم ممکن است از انتظار واقعی بازار عقب باشد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "غافلگیری سود را نسبت به اجماع تحلیلگران محاسبه کنید، نه نسبت به سود فصل مشابه سال قبل.",
+    "هم‌جهتی غافلگیری سود، درآمد و راهنمای فصل بعد را ثبت کنید.",
+    "علامت بازده پنجرهٔ اعلام را با علامت غافلگیری مقایسه کنید.",
+    "حرکت سهم را در کنار حرکت شاخص SOX در همان روز بسنجید.",
+    "تاریخ اعلام بعدی را به‌عنوان افق بررسی ثبت کنید.",
+    "اندازهٔ پوزیشن را با نوسان یک‌روزهٔ بخش تنظیم کنید."
+   ],
+   "mistakes": [
+    "خواندن هر رشد پس از گزارش به‌عنوان رانش، در حالی که کل بخش در حال برگشت است.",
+    "استفاده از مدل سری زمانی برای سود شرکتی که سودش با چرخهٔ حافظه چند برابر می‌شود.",
+    "نادیده گرفتن واکنش منفی به غافلگیری مثبت و فرض ادامهٔ خودکار رانش.",
+    "باز کردن چند پوزیشن رانش در سهام یک بخش و فرض تنوع‌بخشی."
+   ],
+   "terms": [
+    [
+     "PEAD",
+     "تمایل بازده غیرعادی تجمعی سهم به حرکت در جهت غافلگیری سود برای چند هفته پس از اعلام."
+    ],
+    [
+     "SUE",
+     "تفاوت سود واقعی و مورد انتظار، استانداردشده با انحراف معیار سود."
+    ],
+    [
+     "Investor Distraction",
+     "فرضیه‌ای که می‌گوید اخبار نامرتبط هم‌زمان، واکنش بازار به خبر مرتبط را کند می‌کند."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 141.44 on 2026-12-21; change over 1 day: 0.16%; change over 1 week: 14.42%; change over 1 month: -3.11%; change over 1 year: -18.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 27897.92 on 2026-12-21; change over 1 day: 0.26%; change over 1 week: 7.5%; change over 1 month: 5.21%; change over 1 year: 11.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Micron revenue grows 366% to $63.6B and guides to $68B, shares fall after hours",
+   "url": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/",
+   "publisher": "Stock Analysis",
+   "date": "2026-12-17",
+   "excerpt": "Thursday, December 17, 2026; quarter ended December 3, 2026 (fiscal Q1 FY2027). Revenue: $63.61B actual vs. $62.16B expected (S&P Global Market Intelligence). Revenue rose 366% from $13.64B a year earlier. Adjusted EPS of $39.93 vs. $38.44 expected, a beat of $1.49. Guidance (fiscal Q2): Revenue $68.0B, plus or minus $1.5B, vs. $67.38B expected; Adjusted EPS: $43.50, plus or minus $1.00, vs. $42.25 expected. Micron shares fell 4.3% in after-hours trading, after closing 7.6% higher in the regular session.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Micron beat forecasts, so why did its shares fall 8%? Five clues from the call",
+   "url": "https://investinglive.com/stocks/micron-beat-forecasts-so-why-did-its-shares-fall-8-five-clues-from-the-call/",
+   "publisher": "investingLive",
+   "date": "2026-12-18",
+   "excerpt": "Micron shares fell about 8% to around $790 after hours, after rising more than 7% in Thursday's session ... the stock had closed just under $860 ... More than 80% of this fiscal year's volume is already committed under contract, and so is about half of next year's.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "US semiconductor shares decline as Micron revenue outlook overshadows first-quarter earnings beat",
+   "url": "https://finviz.com/news/435149/us-semiconductor-shares-decline-as-micron-revenue-outlook-overshadows-first-quarter-earnings-beat",
+   "publisher": "Finviz",
+   "date": "2026-12-18",
+   "excerpt": "For fiscal Q2, Micron expects revenue of approximately $68 billion and earnings per share of $43.15 ... above analyst estimates ... but the guidance fell short of some higher market expectations. Micron, SanDisk, and SK hynix declined more than 5% ahead of the market opening. Intel, Marvell, and AMD recorded declines of between 2% and 3%.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Dow Slides 1,767 Points as Hawkish Fed, Sticky 3.7% CPI and AI Funding Pause Trigger Second-Worst Week of 2026",
+   "url": "https://hdfcsky.com/news/dow-slides-1767-points-as-hawkish-fed-sticky-3-7percent-cpi-and-ai-funding-pause-trigger-second-worst-week-of-2026",
+   "publisher": "HDFC Sky",
+   "date": "2026-12-12",
+   "excerpt": "The Philadelphia Semiconductor Index (SOX) opened the week at 9,089.87 and closed at 8,794.94 on Thursday, 10 December ... a loss of 433.20 points, or 4.69% ... the sharpest single-session decline among major sector benchmarks ... Advanced Micro Devices lost 6.94%, and Nvidia declined 5.46% ... Semiconductors are the most cyclical segment of the AI supply chain ... leaving the index with a 24.2% year-to-date advance by Thursday's close ... the Nscale financing pause refocused investors on the capital-intensive nature of data-centre build-outs",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Post–earnings-announcement drift",
+   "url": "https://en.wikipedia.org/wiki/Post-earnings-announcement_drift",
+   "publisher": "Wikipedia",
+   "date": "2026-07-25",
+   "excerpt": "the tendency for a stock's cumulative abnormal returns to drift in the direction of an earnings surprise ... PEAD was first documented by Ball and Brown in their seminal 1968 study ... SUE: The difference between actual earnings and expected earnings ... normalized by the standard deviation of earnings ... positive in 41 of the 48 quarters from 1974 to 1985 ... approximately 25-30% of the post-earnings announcement drift occurs during the three-day windows ... generated abnormal returns of approximately 8-9% over a quarter ... tend to drift upwards for at least 60 days following their earnings announcement",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Post-Earnings-Announcement Drift: Delayed Price Response or Risk Premium?",
+   "url": "https://econpapers.repec.org/RePEc:bla:joares:v:27:y:1989:i::p:1-36",
+   "publisher": "Journal of Accounting Research",
+   "date": "1989-01-01",
+   "excerpt": "POST-EARNINGS-ANNOUNCEMENT DRIFT - DELAYED PRICE RESPONSE OR RISK PREMIUM. Keywords: Post-Earnings-Announcement drift; Risk premium; Delayed market reaction; Incomplete risk adjustment.",
+   "authors": "Victor L. Bernard; Jacob K. Thomas",
+   "venue": "Journal of Accounting Research 27, 1-36 (doi:10.2307/2491062)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Comparing the Post–Earnings Announcement Drift for Surprises Calculated from Analyst and Time Series Forecasts",
+   "url": "https://ideas.repec.org/a/bla/joares/v44y2006i1p177-205.html",
+   "publisher": "Journal of Accounting Research",
+   "date": "2006-03-01",
+   "excerpt": "Post–earnings announcement drift is the tendency for a stock's cumulative abnormal returns to drift in the direction of an earnings surprise for several weeks following an earnings announcement. We show that the drift is significantly larger when defining the earnings surprise using analysts' forecasts and actual earnings from I/B/E/S than when using a time series model based on Compustat earnings data.",
+   "authors": "Joshua Livnat; Richard R. Mendenhall",
+   "venue": "Journal of Accounting Research 44(1), 177-205",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Driven to Distraction: Extraneous Events and Underreaction to Earnings News",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v64y2009i5p2289-2325.html",
+   "publisher": "Journal of Finance",
+   "date": "2009-10-01",
+   "excerpt": "The investor distraction hypothesis holds that extraneous news inhibits market reactions to relevant news. ... when more other firms announce earnings on the same day, a firm's immediate price and volume reaction to its earnings surprise is weaker, and post-announcement drift is stronger.",
+   "authors": "David Hirshleifer; Sonya Seongyeon Lim; Siew Hong Teoh",
+   "venue": "Journal of Finance 64(5), 2289-2325",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Earnings and price momentum",
+   "url": "https://dro.deakin.edu.au/articles/journal_contribution/Earnings_and_price_momentum/21028549",
+   "publisher": "Journal of Financial Economics",
+   "date": "2006-06-01",
+   "excerpt": "This paper examines whether earnings momentum and price momentum are related. ... we find that price momentum is captured by the systematic component of earnings momentum. ... returns to the earnings-based zero-investment portfolio are significantly related to future macroeconomic activity.",
+   "authors": "Tarun Chordia; Lakshmanan Shivakumar",
+   "venue": "Journal of Financial Economics 80(3), 627-656",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "web",
+   "title": "Post-Earnings-Announcement Drift: The Role of Revenue Surprises and Earnings Persistence (working paper)",
+   "url": "https://archive.nyu.edu/bitstream/2451/27572/2/SSRN-id416302.pdf",
+   "publisher": "NYU Stern",
+   "date": "2003-06-12",
+   "excerpt": "the earnings drift is stronger when the revenue surprise is in the same direction as the earnings surprise ... Table 4: average quarterly hedge returns of about 1.94% for the earnings-based portfolio and about 2.21% for the earnings-and-sales portfolio; in the analyst-forecast sample, 2.20% and 3.62%.",
+   "authors": "Joshua Livnat",
+   "venue": null,
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 1271,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 92,
+ "queue_by": "omid",
+ "publish_at": "2027-01-02T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "NVDA",
+    "name": "Nvidia",
+    "unit": "USD",
+    "source": "Nvidia · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/NVDA/",
+    "pts": [
+     [
+      "2026-06-24",
+      199.0
+     ],
+     [
+      "2026-06-25",
+      195.74
+     ],
+     [
+      "2026-06-26",
+      192.53
+     ],
+     [
+      "2026-06-29",
+      194.97
+     ],
+     [
+      "2026-06-30",
+      200.09
+     ],
+     [
+      "2026-07-01",
+      197.58
+     ],
+     [
+      "2026-07-02",
+      194.83
+     ],
+     [
+      "2026-07-06",
+      195.55
+     ],
+     [
+      "2026-07-07",
+      196.93
+     ],
+     [
+      "2026-07-08",
+      204.12
+     ],
+     [
+      "2026-07-09",
+      202.78
+     ],
+     [
+      "2026-07-10",
+      210.96
+     ],
+     [
+      "2026-07-13",
+      203.53
+     ],
+     [
+      "2026-07-14",
+      211.8
+     ],
+     [
+      "2026-07-15",
+      212.5
+     ],
+     [
+      "2026-07-16",
+      207.4
+     ],
+     [
+      "2026-07-17",
+      202.81
+     ],
+     [
+      "2026-07-20",
+      203.28
+     ],
+     [
+      "2026-07-21",
+      207.29
+     ],
+     [
+      "2026-07-22",
+      212.06
+     ],
+     [
+      "2026-07-23",
+      208.76
+     ],
+     [
+      "2026-07-24",
+      206.84
+     ],
+     [
+      "2026-07-27",
+      196.51
+     ],
+     [
+      "2026-07-28",
+      197.01
+     ],
+     [
+      "2026-07-29",
+      190.01
+     ],
+     [
+      "2026-07-30",
+      195.04
+     ],
+     [
+      "2026-07-31",
+      200.75
+     ],
+     [
+      "2026-08-03",
+      206.64
+     ],
+     [
+      "2026-08-04",
+      211.94
+     ],
+     [
+      "2026-08-05",
+      219.22
+     ],
+     [
+      "2026-08-06",
+      218.99
+     ],
+     [
+      "2026-08-07",
+      223.96
+     ],
+     [
+      "2026-08-10",
+      217.55
+     ],
+     [
+      "2026-08-11",
+      217.5
+     ],
+     [
+      "2026-08-12",
+      224.09
+     ],
+     [
+      "2026-08-13",
+      225.3
+     ],
+     [
+      "2026-08-14",
+      225.16
+     ],
+     [
+      "2026-08-17",
+      225.01
+     ],
+     [
+      "2026-08-18",
+      219.74
+     ],
+     [
+      "2026-08-19",
+      217.56
+     ],
+     [
+      "2026-08-20",
+      216.85
+     ],
+     [
+      "2026-08-21",
+      214.72
+     ],
+     [
+      "2026-08-24",
+      208.48
+     ],
+     [
+      "2026-08-25",
+      213.05
+     ],
+     [
+      "2026-08-26",
+      209.66
+     ],
+     [
+      "2026-08-27",
+      227.98
+     ],
+     [
+      "2026-08-28",
+      217.55
+     ],
+     [
+      "2026-08-31",
+      220.78
+     ],
+     [
+      "2026-09-01",
+      217.44
+     ],
+     [
+      "2026-09-02",
+      224.41
+     ],
+     [
+      "2026-09-03",
+      228.45
+     ],
+     [
+      "2026-09-04",
+      230.36
+     ],
+     [
+      "2026-09-08",
+      225.73
+     ],
+     [
+      "2026-09-09",
+      223.67
+     ],
+     [
+      "2026-09-10",
+      218.36
+     ],
+     [
+      "2026-09-11",
+      218.29
+     ],
+     [
+      "2026-09-14",
+      210.96
+     ],
+     [
+      "2026-09-15",
+      212.17
+     ],
+     [
+      "2026-09-16",
+      213.9
+     ],
+     [
+      "2026-09-17",
+      219.34
+     ],
+     [
+      "2026-09-18",
+      222.27
+     ],
+     [
+      "2026-09-21",
+      227.38
+     ],
+     [
+      "2026-09-22",
+      228.87
+     ],
+     [
+      "2026-09-23",
+      225.51
+     ],
+     [
+      "2026-09-24",
+      224.58
+     ],
+     [
+      "2026-09-25",
+      225.07
+     ],
+     [
+      "2026-09-28",
+      228.86
+     ],
+     [
+      "2026-09-29",
+      227.21
+     ],
+     [
+      "2026-09-30",
+      228.38
+     ],
+     [
+      "2026-10-01",
+      230.86
+     ],
+     [
+      "2026-10-02",
+      233.95
+     ],
+     [
+      "2026-10-05",
+      238.9
+     ],
+     [
+      "2026-10-06",
+      239.24
+     ],
+     [
+      "2026-10-07",
+      237.47
+     ],
+     [
+      "2026-10-08",
+      230.48
+     ],
+     [
+      "2026-10-09",
+      229.28
+     ],
+     [
+      "2026-10-12",
+      226.32
+     ],
+     [
+      "2026-10-13",
+      228.52
+     ],
+     [
+      "2026-10-14",
+      221.3
+     ],
+     [
+      "2026-10-15",
+      217.23
+     ],
+     [
+      "2026-10-16",
+      214.13
+     ],
+     [
+      "2026-10-19",
+      217.09
+     ],
+     [
+      "2026-10-20",
+      216.47
+     ],
+     [
+      "2026-10-21",
+      221.97
+     ],
+     [
+      "2026-10-22",
+      212.21
+     ],
+     [
+      "2026-10-23",
+      210.96
+     ],
+     [
+      "2026-10-26",
+      216.0
+     ],
+     [
+      "2026-10-27",
+      217.94
+     ],
+     [
+      "2026-10-28",
+      215.38
+     ],
+     [
+      "2026-10-29",
+      213.66
+     ],
+     [
+      "2026-10-30",
+      204.64
+     ],
+     [
+      "2026-11-02",
+      202.06
+     ],
+     [
+      "2026-11-03",
+      206.69
+     ],
+     [
+      "2026-11-04",
+      200.13
+     ],
+     [
+      "2026-11-05",
+      181.6
+     ],
+     [
+      "2026-11-06",
+      186.64
+     ],
+     [
+      "2026-11-09",
+      178.67
+     ],
+     [
+      "2026-11-10",
+      168.89
+     ],
+     [
+      "2026-11-11",
+      173.73
+     ],
+     [
+      "2026-11-12",
+      166.19
+     ],
+     [
+      "2026-11-13",
+      162.85
+     ],
+     [
+      "2026-11-16",
+      156.14
+     ],
+     [
+      "2026-11-17",
+      155.46
+     ],
+     [
+      "2026-11-18",
+      150.96
+     ],
+     [
+      "2026-11-19",
+      145.98
+     ],
+     [
+      "2026-11-20",
+      125.53
+     ],
+     [
+      "2026-11-23",
+      165.05
+     ],
+     [
+      "2026-11-24",
+      155.38
+     ],
+     [
+      "2026-11-25",
+      149.3
+     ],
+     [
+      "2026-11-27",
+      150.49
+     ],
+     [
+      "2026-11-30",
+      152.55
+     ],
+     [
+      "2026-12-01",
+      156.67
+     ],
+     [
+      "2026-12-02",
+      151.72
+     ],
+     [
+      "2026-12-03",
+      150.57
+     ],
+     [
+      "2026-12-04",
+      138.81
+     ],
+     [
+      "2026-12-07",
+      130.87
+     ],
+     [
+      "2026-12-08",
+      129.86
+     ],
+     [
+      "2026-12-09",
+      132.82
+     ],
+     [
+      "2026-12-10",
+      125.57
+     ],
+     [
+      "2026-12-11",
+      127.53
+     ],
+     [
+      "2026-12-14",
+      123.62
+     ],
+     [
+      "2026-12-15",
+      119.22
+     ],
+     [
+      "2026-12-16",
+      123.28
+     ],
+     [
+      "2026-12-17",
+      137.77
+     ],
+     [
+      "2026-12-18",
+      141.22
+     ],
+     [
+      "2026-12-21",
+      141.44
+     ]
+    ]
+   },
+   {
+    "id": "NDX",
+    "name": "Nasdaq 100",
+    "unit": "pts",
+    "source": "Nasdaq 100 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5ENDX/",
+    "pts": [
+     [
+      "2026-06-24",
+      29220.06
+     ],
+     [
+      "2026-06-25",
+      29440.32
+     ],
+     [
+      "2026-06-26",
+      29118.24
+     ],
+     [
+      "2026-06-29",
+      29774.75
+     ],
+     [
+      "2026-06-30",
+      30276.35
+     ],
+     [
+      "2026-07-01",
+      29809.13
+     ],
+     [
+      "2026-07-02",
+      29329.21
+     ],
+     [
+      "2026-07-06",
+      29697.87
+     ],
+     [
+      "2026-07-07",
+      29173.02
+     ],
+     [
+      "2026-07-08",
+      29252.56
+     ],
+     [
+      "2026-07-09",
+      29727.1
+     ],
+     [
+      "2026-07-10",
+      29825.11
+     ],
+     [
+      "2026-07-13",
+      29264.1
+     ],
+     [
+      "2026-07-14",
+      29586.29
+     ],
+     [
+      "2026-07-15",
+      29502.6
+     ],
+     [
+      "2026-07-16",
+      29025.77
+     ],
+     [
+      "2026-07-17",
+      28592.66
+     ],
+     [
+      "2026-07-20",
+      28604.23
+     ],
+     [
+      "2026-07-21",
+      29155.18
+     ],
+     [
+      "2026-07-22",
+      28998.1
+     ],
+     [
+      "2026-07-23",
+      28454.81
+     ],
+     [
+      "2026-07-24",
+      28128.34
+     ],
+     [
+      "2026-07-27",
+      28039.21
+     ],
+     [
+      "2026-07-28",
+      27763.13
+     ],
+     [
+      "2026-07-29",
+      27192.31
+     ],
+     [
+      "2026-07-30",
+      28106.35
+     ],
+     [
+      "2026-07-31",
+      28274.2
+     ],
+     [
+      "2026-08-03",
+      28776.8
+     ],
+     [
+      "2026-08-04",
+      29733.16
+     ],
+     [
+      "2026-08-05",
+      29487.79
+     ],
+     [
+      "2026-08-06",
+      29373.33
+     ],
+     [
+      "2026-08-07",
+      29722.3
+     ],
+     [
+      "2026-08-10",
+      29621.8
+     ],
+     [
+      "2026-08-11",
+      29525.48
+     ],
+     [
+      "2026-08-12",
+      29742.6
+     ],
+     [
+      "2026-08-13",
+      30084.5
+     ],
+     [
+      "2026-08-14",
+      30046.14
+     ],
+     [
+      "2026-08-17",
+      29995.38
+     ],
+     [
+      "2026-08-18",
+      29490.96
+     ],
+     [
+      "2026-08-19",
+      29426.02
+     ],
+     [
+      "2026-08-20",
+      29213.16
+     ],
+     [
+      "2026-08-21",
+      29308.86
+     ],
+     [
+      "2026-08-24",
+      29023.18
+     ],
+     [
+      "2026-08-25",
+      29209.23
+     ],
+     [
+      "2026-08-26",
+      29224.52
+     ],
+     [
+      "2026-08-27",
+      29641.56
+     ],
+     [
+      "2026-08-28",
+      29433.43
+     ],
+     [
+      "2026-08-31",
+      29456.97
+     ],
+     [
+      "2026-09-01",
+      29077.22
+     ],
+     [
+      "2026-09-02",
+      29143.33
+     ],
+     [
+      "2026-09-03",
+      29482.32
+     ],
+     [
+      "2026-09-04",
+      29544.15
+     ],
+     [
+      "2026-09-08",
+      29507.7
+     ],
+     [
+      "2026-09-09",
+      29421.55
+     ],
+     [
+      "2026-09-10",
+      29103.51
+     ],
+     [
+      "2026-09-11",
+      29368.44
+     ],
+     [
+      "2026-09-14",
+      29127.16
+     ],
+     [
+      "2026-09-15",
+      28937.84
+     ],
+     [
+      "2026-09-16",
+      28945.06
+     ],
+     [
+      "2026-09-17",
+      29446.98
+     ],
+     [
+      "2026-09-18",
+      29644.17
+     ],
+     [
+      "2026-09-21",
+      30482.35
+     ],
+     [
+      "2026-09-22",
+      30732.4
+     ],
+     [
+      "2026-09-23",
+      30470.29
+     ],
+     [
+      "2026-09-24",
+      30478.86
+     ],
+     [
+      "2026-09-25",
+      30608.13
+     ],
+     [
+      "2026-09-28",
+      30276.81
+     ],
+     [
+      "2026-09-29",
+      30339.33
+     ],
+     [
+      "2026-09-30",
+      30408.5
+     ],
+     [
+      "2026-10-01",
+      30501.56
+     ],
+     [
+      "2026-10-02",
+      30807.93
+     ],
+     [
+      "2026-10-05",
+      31076.44
+     ],
+     [
+      "2026-10-06",
+      31224.47
+     ],
+     [
+      "2026-10-07",
+      31160.08
+     ],
+     [
+      "2026-10-08",
+      30725.81
+     ],
+     [
+      "2026-10-09",
+      30883.15
+     ],
+     [
+      "2026-10-12",
+      30664.7
+     ],
+     [
+      "2026-10-13",
+      30569.48
+     ],
+     [
+      "2026-10-14",
+      29950.82
+     ],
+     [
+      "2026-10-15",
+      29935.6
+     ],
+     [
+      "2026-10-16",
+      29187.55
+     ],
+     [
+      "2026-10-19",
+      29529.35
+     ],
+     [
+      "2026-10-20",
+      29490.28
+     ],
+     [
+      "2026-10-21",
+      29822.52
+     ],
+     [
+      "2026-10-22",
+      28958.69
+     ],
+     [
+      "2026-10-23",
+      28957.53
+     ],
+     [
+      "2026-10-26",
+      29273.4
+     ],
+     [
+      "2026-10-27",
+      29651.44
+     ],
+     [
+      "2026-10-28",
+      29813.16
+     ],
+     [
+      "2026-10-29",
+      29402.51
+     ],
+     [
+      "2026-10-30",
+      28384.85
+     ],
+     [
+      "2026-11-02",
+      27989.82
+     ],
+     [
+      "2026-11-03",
+      28180.26
+     ],
+     [
+      "2026-11-04",
+      28437.17
+     ],
+     [
+      "2026-11-05",
+      26629.81
+     ],
+     [
+      "2026-11-06",
+      26989.99
+     ],
+     [
+      "2026-11-09",
+      27907.63
+     ],
+     [
+      "2026-11-10",
+      27740.79
+     ],
+     [
+      "2026-11-11",
+      28374.25
+     ],
+     [
+      "2026-11-12",
+      28289.19
+     ],
+     [
+      "2026-11-13",
+      27943.74
+     ],
+     [
+      "2026-11-16",
+      27197.15
+     ],
+     [
+      "2026-11-17",
+      27001.78
+     ],
+     [
+      "2026-11-18",
+      27116.26
+     ],
+     [
+      "2026-11-19",
+      26517.05
+     ],
+     [
+      "2026-11-20",
+      25028.98
+     ],
+     [
+      "2026-11-23",
+      26746.1
+     ],
+     [
+      "2026-11-24",
+      26214.17
+     ],
+     [
+      "2026-11-25",
+      26046.9
+     ],
+     [
+      "2026-11-27",
+      26726.39
+     ],
+     [
+      "2026-11-30",
+      27065.43
+     ],
+     [
+      "2026-12-01",
+      27523.77
+     ],
+     [
+      "2026-12-02",
+      27367.56
+     ],
+     [
+      "2026-12-03",
+      27610.99
+     ],
+     [
+      "2026-12-04",
+      26895.39
+     ],
+     [
+      "2026-12-07",
+      26454.18
+     ],
+     [
+      "2026-12-08",
+      26691.38
+     ],
+     [
+      "2026-12-09",
+      26852.44
+     ],
+     [
+      "2026-12-10",
+      25980.12
+     ],
+     [
+      "2026-12-11",
+      26312.85
+     ],
+     [
+      "2026-12-14",
+      25951.63
+     ],
+     [
+      "2026-12-15",
+      25728.48
+     ],
+     [
+      "2026-12-16",
+      26252.68
+     ],
+     [
+      "2026-12-17",
+      27406.29
+     ],
+     [
+      "2026-12-18",
+      27826.76
+     ],
+     [
+      "2026-12-21",
+      27897.92
+     ]
+    ]
+   }
+  ]
+ }
+}
