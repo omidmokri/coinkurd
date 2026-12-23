@@ -1,0 +1,1592 @@
+{
+ "slug": "a0854-order-types-limit-market-stop-and-stop-limit-and-non-execution-r",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:47:12+00:00",
+ "cat": "risk",
+ "level": "intermediate",
+ "markets": [
+  "BTC",
+  "SPX"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   [
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     4
+    ],
+    [
+     7
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "warn"
+   ],
+   [
+    "warn",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ],
+   [
+    8
+   ]
+  ],
+  "mistakes": [
+   [
+    4
+   ],
+   [
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    4
+   ]
+  ],
+  "terms": [
+   [
+    4
+   ],
+   [
+    4
+   ],
+   [
+    4
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "48033.77 × (100 - 2) ÷ 100",
+      "result": "47073.09",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "48033.77 × (100 - 3) ÷ 100",
+      "result": "46592.76",
+      "given": {}
+     },
+     {
+      "expr": "0.1 × (48033.77 - 46592.76)",
+      "result": "144.10",
+      "given": {
+       "حجم فرضی پوزیشن (BTC)": 0.1
+      }
+     },
+     {
+      "expr": "46592.76 × (100 - 0.5) ÷ 100",
+      "result": "46359.80",
+      "given": {
+       "فاصلهٔ فرضی حد از قیمت توقف (درصد)": 0.5
+      }
+     }
+    ],
+    [
+     {
+      "expr": "48033.77 × (100 - 6.63) ÷ 100",
+      "result": "44849.13",
+      "given": {}
+     },
+     {
+      "expr": "46592.76 - 44849.13",
+      "result": "1743.63",
+      "given": {}
+     },
+     {
+      "expr": "0.1 × (48033.77 - 44849.13)",
+      "result": "318.46",
+      "given": {
+       "حجم فرضی پوزیشن (BTC)": 0.1
+      }
+     },
+     {
+      "expr": "318.46 ÷ 144.10",
+      "result": "2.21",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "7349.16 × 0.6 ÷ 100",
+      "result": "44.09",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "انواع سفارش: محدود، بازار، توقف و توقف-محدود و ریسک عدم اجرا",
+   "dek": "درک کنید که هر نوع سفارش چه چیزی را تضمین می‌کند و چه چیزی را نه؛ با محاسبهٔ گام‌به‌گام لغزش و ریسک عدم اجرا روی قیمت 22 دسامبر 2026 بیت‌کوین.",
+   "sections": [
+    {
+     "h": "بستر موضوع: بازار کم‌عمق تعطیلات و جهش 6.63 درصدی بیت‌کوین در یک روز",
+     "t": [
+      "بیت‌کوین در 22 دسامبر 2026 روی 48033.77 دلار بسته شد؛ با رشد 6.63 درصدی در یک روز، در حالی که تغییر یک‌ماههٔ آن -21.6 درصد است. در چنین نوسانی، نوع سفارش تعیین می‌کند معامله‌گر با چه قیمتی، یا اصلاً اجرا می‌شود یا نه.",
+      "گزارشی در 18 دسامبر دربارهٔ بازارهای تعطیلات یادآوری کرد که با کم شدن خریدار و فروشنده، فاصلهٔ قیمت خرید و فروش (Bid-Ask Spread) پهن‌تر می‌شود و سفارش‌های بازار دورتر از قیمتی که دیده شده پر می‌شوند. پیش‌تر نیز یادداشتی از گلدمن ساکس عمق بهترین سطح دفتر سفارش در آتی E-mini شاخص S&P 500 را 1.5 میلیون دلار برآورد کرده بود، در برابر میانگین بلندمدت 13 تا 18 میلیون دلار.",
+      "در بازار کریپتو هم از ابتدای فصل چهارم 9.97 میلیارد دلار پوزیشن خرید تسویهٔ اجباری شده است؛ تسویه در عمل یعنی سفارش بازار اجباری در بدترین لحظه."
+     ]
+    },
+    {
+     "h": "مفهوم: مبادلهٔ قطعیت اجرا با قطعیت قیمت",
+     "t": [
+      "سفارش بازار (Market Order) خرید یا فروش فوری است: اجرا را تضمین می‌کند اما قیمت اجرا را نه، و آخرین قیمت معامله‌شده لزوماً قیمت اجرای آن نیست. سفارش محدود (Limit Order) فقط در قیمت تعیین‌شده یا بهتر اجرا می‌شود؛ قیمت را کنترل می‌کند اما اجرا را تضمین نمی‌کند.",
+      "سفارش توقف (Stop Order) تا رسیدن قیمت به سطح توقف غیرفعال است و پس از آن به سفارش بازار تبدیل می‌شود؛ به همین دلیل قیمت اجرای آن می‌تواند به‌طور قابل‌توجهی با قیمت توقف فاصله داشته باشد. سفارش توقف-محدود (Stop-Limit) ویژگی هر دو را دارد: پس از فعال شدن، سفارش محدود ثبت می‌شود و اگر قیمت از حد تعیین‌شده دور شود، ممکن است اصلاً اجرا نشود.",
+      "ریسک عدم اجرا (Non-execution Risk) دقیقاً همان هزینه‌ای است که برای کنترل قیمت پرداخت می‌شود: سفارش محدود ورود در فرصت را از دست می‌دهد و توقف-محدود ممکن است در لحظهٔ لازم شما را از پوزیشن خارج نکند."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: هزینهٔ پنهان هر نوع سفارش",
+     "t": [
+      "هاندا و شوارتز (1996) در Journal of Finance دو ریسک سفارش محدود را صورت‌بندی کردند؛ نخست اینکه یک رویداد اطلاعاتی نامطلوب می‌تواند اجرای ناخواسته را فعال کند، یعنی سفارش شما دقیقاً وقتی پر می‌شود که نباید. آن‌ها نشان دادند کمبود سفارش محدود به نوسان‌های کوتاه‌مدت تشدیدشده منجر می‌شود که پاداش معامله‌گر سفارش محدود است، و در آزمون‌هایشان معامله با سفارش محدود بر سفارش بازار برتری داشت.",
+      "اوسلر (2005) نشان داد در بازار ارز، روندها هنگام رسیدن نرخ به سطوحی که سفارش‌های توقف زیان در آن متمرکزند به‌طور غیرعادی سریع می‌شوند و این سفارش‌ها گاهی موجی فعال شده و به آبشار قیمتی کمک می‌کنند.",
+      "کامینسکی و لو (2014) نشان دادند ارزش قواعد توقف زیان به فرایند بازده بستگی دارد و در بسامدهای طولانی‌تر برخی سیاست‌ها می‌توانند بازده مورد انتظار را افزایش و نوسان را کاهش دهند. فیشباخر و همکاران (2017) نیز در آزمایش نشان دادند امکان تعهد پیشینی به فروش خودکار، اثر تمایلی (Disposition Effect) را کاهش می‌دهد."
+     ]
+    },
+    {
+     "h": "چارچوب کاربردی: انتخاب سفارش بر پایهٔ هدف و شرایط بازار",
+     "t": [
+      "اگر هدف خروج قطعی است (مدیریت ریسک)، توقف بازار مناسب‌تر است و باید لغزش را در حجم پوزیشن لحاظ کرد.",
+      "اگر هدف کنترل قیمت است (ورود صبورانه)، سفارش محدود مناسب است و باید پذیرفت که ممکن است حرکت از دست برود.",
+      "توقف-محدود را فقط وقتی به کار ببرید که عدم اجرا از اجرای بد قابل‌تحمل‌تر باشد و فاصلهٔ حد را با پهنای نوسان اخیر تنظیم کنید.",
+      "در ساعات کم‌حجم و تعطیلات حجم را کوچک‌تر کنید؛ همان تعداد واحد در اسپرد پهن‌تر ریسک بیشتری دارد.",
+      "سطوح توقف را روی اعداد گرد و سطوح آشکار نگذارید، جایی که تمرکز سفارش‌ها آبشار می‌سازد."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: سه سفارش روی بیت‌کوین 48033.77 دلاری",
+     "t": [
+      "سفارش خرید محدود فرضی 2 درصد زیر قیمت بسته شدن در 47073.09 دلار ثبت می‌شود. اگر قیمت به این سطح نرسد، سفارش اجرا نمی‌شود؛ این همان ریسک عدم اجراست.",
+      "برای پوزیشن فرضی 0.1 بیت‌کوین، توقف فروش فرضی 3 درصد پایین‌تر در 46592.76 دلار گذاشته می‌شود. زیان برنامه‌ریزی‌شده 144.10 دلار است. نسخهٔ توقف-محدود با حد فرضی 0.5 درصد زیر توقف، کف قیمت اجرا را 46359.80 دلار می‌گذارد.",
+      "سناریوی فرضی گپ: فرض کنید قیمت به اندازهٔ حرکت دیروز، یعنی 6.63 درصد، یکباره پایین بپرد و به 44849.13 دلار برسد. توقف بازار نزدیک این سطح پر می‌شود؛ لغزش 1743.63 دلار به ازای هر بیت‌کوین است و زیان واقعی 318.46 دلار، یعنی حدود 2.21 برابر زیان برنامه‌ریزی‌شده.",
+      "در همان سناریو، توقف-محدود چون قیمت زیر 46359.80 است اجرا نمی‌شود و پوزیشن با زیان باز 318.46 دلار باقی می‌ماند که می‌تواند بزرگ‌تر شود. در بازار سهام هم یادداشت گلدمن نشان داد سفارش‌های نه‌چندان بزرگ آتی را 0.4 تا 0.6 درصد جابه‌جا کرده‌اند؛ 0.6 درصد از S&P 500 در سطح 7349.16 حدود 44.09 واحد است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "حد ضرر تضمین قیمت نیست: سفارش توقف پس از فعال شدن سفارش بازار است و قیمت اجرا می‌تواند به‌طور قابل‌توجهی از قیمت توقف فاصله بگیرد. حجم را با فرض لغزش محاسبه کنید، نه با قیمت توقف.",
+      "توقف متحرک (Trailing Stop) با نوسان‌های کوتاه‌مدت فعال می‌شود؛ فاصلهٔ کم آن در بازار پرنوسان یعنی خروج‌های مکرر و بی‌دلیل.",
+      "سفارش محدود رایگان نیست: اجرای آن معمولاً پس از خبر نامطلوب رخ می‌دهد، همان چیزی که هاندا و شوارتز ریسک اجرای ناخواسته نامیدند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "پیش از ثبت، مشخص کنید اولویت اجرای قطعی است یا کنترل قیمت.",
+    "برای هر توقف، سناریوی گپ را حساب کنید و زیان واقعی را با زیان برنامه‌ریزی‌شده بسنجید.",
+    "فاصلهٔ حد در توقف-محدود را با پهنای نوسان اخیر تنظیم کنید.",
+    "در ساعات کم‌حجم و تعطیلات اسپرد را ببینید و حجم را کم کنید.",
+    "محل توقف را از سطوح گرد و آشکار دور نگه دارید."
+   ],
+   "mistakes": [
+    "فرض اینکه قیمت توقف همان قیمت اجراست.",
+    "استفاده از توقف-محدود برای خروج اضطراری و ماندن در پوزیشن بازنده.",
+    "سفارش بازار بزرگ در دفتر سفارش کم‌عمق.",
+    "توقف متحرک بسیار نزدیک در بازار پرنوسان."
+   ],
+   "terms": [
+    [
+     "Slippage",
+     "فاصلهٔ قیمت اجرا از قیمت مورد انتظار یا قیمت توقف."
+    ],
+    [
+     "Non-execution Risk",
+     "ریسک اینکه سفارش محدود یا توقف-محدود اصلاً پر نشود."
+    ],
+    [
+     "Stop-Limit Order",
+     "سفارشی که پس از رسیدن به قیمت توقف، به‌جای سفارش بازار یک سفارش محدود ثبت می‌کند."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "ref",
+   "title": "Types of Orders",
+   "url": "https://www.investor.gov/introduction-markets/how-markets-work/types-orders",
+   "publisher": "U.S. Securities and Exchange Commission (Investor.gov)",
+   "excerpt": "A market order is an order to buy or sell a security immediately. ... guarantees that the order will be executed, but does not guarantee the execution price ... the last-traded price is not necessarily the price at which a market order will be executed ... A limit order is an order to buy or sell a security at a specific price or better. ... A buy limit order can only be executed at the limit price or lower. ... A stop order, also referred to as a stop-loss order is an order to buy or sell a stock once the price of the stock reaches the specified price. ... a stop order becomes a market order",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "ref",
+   "title": "Stop, Stop-Limit, and Trailing Stop Orders – Investor Bulletin",
+   "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-15",
+   "publisher": "U.S. Securities and Exchange Commission (Investor.gov)",
+   "date": "2026-08-18",
+   "excerpt": "combines the features of a stop order and a limit order ... The execution price an investor receives for this market order can deviate significantly from the stop price ... a stop-limit order may not be executed if the stock's price moves away from the specified limit price ... a stop or stop limit order in which the stop price is not a specific price ... short-term market fluctuations in a stock's price can activate a trailing stop order",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "How to Trade Thin Holiday Markets: Low Volume, Wide Spreads, and Fake Breakouts",
+   "url": "https://www.trade-ideas.com/2026/12/18/holiday-trading-low-volume-markets/",
+   "publisher": "Trade Ideas",
+   "date": "2026-12-18",
+   "excerpt": "\"Pre-market and after-hours trading is even thinner, with volume and liquidity dipping lower outside regular hours.\" \"Wider spreads: With fewer buyers and sellers, the gap between the bid and the ask can widen.\" \"More slippage: Market orders tend to fill farther from the price you saw, especially in smaller stocks.\" \"Size smaller: Wider spreads and bigger swings mean the same share count carries more risk.\"",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "ZeroHedge flags E-mini order book wipeout as liquidity hits record low",
+   "url": "https://cryptobriefing.com/e-mini-futures-liquidity-record-low/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-11-27",
+   "excerpt": "A Goldman Sachs note dated November 20, 2026, put top-of-book liquidity in S&P 500 E-mini futures at $1.5 million ... Long-term averages for this measure typically sit between $13 million and $18 million. Goldman marks $7 million as the line where liquidity counts as stressed. ... modestly sized orders have been pushing the futures contracts by 0.4% to 0.6%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Limit Order Trading",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:51:y:1996:i:5:p:1835-61",
+   "publisher": "American Finance Association (Wiley)",
+   "date": "1996-12-01",
+   "excerpt": "The authors analyze the rationale for limit order trading. ... Use of limit orders involves two risks: (1) an adverse information event can trigger an undesirable execution, ... a paucity of limit orders can result in accentuated short-term price fluctuations that compensate a limit order trader. ... The authors' empirical tests suggest that trading via limit orders dominates trading via market orders ... placing a network of buy and sell limit orders as a pure trading strategy is profitable.",
+   "authors": "Puneet Handa; Robert A. Schwartz",
+   "venue": "The Journal of Finance 51(5)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Stop-loss orders and price cascades in currency markets",
+   "url": "https://ideas.repec.org/p/fip/fednsr/150.html",
+   "publisher": "Federal Reserve Bank of New York; Journal of International Money and Finance",
+   "date": "2005-03-01",
+   "excerpt": "Exchange rate trends are unusually rapid when rates reach exchange rate levels at which stop-loss order have been documented to cluster. ... The response to stop-loss orders is larger than the response to take-profit orders ... The response to stop-loss orders lasts longer than the response to take-profit orders. ... Most results are statistically significant for hours, although not for days. ... Together, these results indicate that stop-loss orders propagate trends ... are sometimes triggered in waves, contributing to price cascades.",
+   "authors": "Carol L. Osler",
+   "venue": "Journal of International Money and Finance 24(2)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "When do stop-loss rules stop losses?",
+   "url": "https://econpapers.repec.org/RePEc:eee:finmar:v:18:y:2014:i:c:p:234-254",
+   "publisher": "Elsevier",
+   "date": "2014",
+   "excerpt": "We propose a simple analytical framework to measure the value added or subtracted by stop-loss rules ... we provide an empirical analysis of stop-loss policies applied to a buy-and-hold strategy ... At longer sampling frequencies, certain stop-loss policies can increase expected return while substantially reducing volatility, consistent with their objectives in practical applications.",
+   "authors": "Kathryn M. Kaminski; Andrew W. Lo",
+   "venue": "Journal of Financial Markets 18",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The Causal Effect of Stop-Loss and Take-Gain Orders on the Disposition Effect",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v30y2017i6p2110-2129..html",
+   "publisher": "Oxford University Press",
+   "date": "2017-06-01",
+   "excerpt": "We investigate whether automatic selling devices causally reduce investors' disposition effect (DE) in a laboratory experiment. ... Investors in the treatment group use stop-loss and take-gain options to automatically sell assets. In addition, we introduce a reminder condition that reminds investors about their selling plan if a limit is hit. Results show that the automatic selling device treatment significantly reduces the DEs, but the reminder treatment does not. Thus, the opportunity to ex ante commit to automatically selling at a loss causally reduces the disposition effect.",
+   "authors": "Urs Fischbacher; Gerson Hoffmann; Simeon Schudy",
+   "venue": "The Review of Financial Studies 30(6)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin leverage rebounds despite historic liquidations",
+   "url": "https://cointribune.com/en/bitcoin-leverage-rebounds-despite-historic-liquidations",
+   "publisher": "Cointribune",
+   "date": "2026-12-11",
+   "excerpt": "Nearly 10 billion dollars of long positions on bitcoin have been liquidated since October ... The fourth quarter of 2026 shows the second highest amount of long liquidations in Bitcoin history. Despite this historic purge, open interest increased by 9% after the last crash. ... have reached $9.97 billion since the start of the fourth quarter. This amount is more than triple the $3.09 billion recorded between July and September.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 987,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 854,
+ "queue_by": "editor",
+ "publish_at": "2027-02-15T08:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   }
+  ]
+ }
+}

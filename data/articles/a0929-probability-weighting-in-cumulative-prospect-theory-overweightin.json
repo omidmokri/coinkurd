@@ -1,0 +1,1026 @@
+{
+ "slug": "a0929-probability-weighting-in-cumulative-prospect-theory-overweightin",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:47:18+00:00",
+ "cat": "psychology",
+ "level": "advanced",
+ "markets": [
+  "BTC"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     8
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     7
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     4
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     2
+    ],
+    [
+     5
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     7
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    7
+   ],
+   [
+    7
+   ],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "100 ÷ 2",
+      "result": "50",
+      "given": {}
+     },
+     {
+      "expr": "1 ÷ 100 × 100",
+      "result": "1",
+      "given": {}
+     },
+     {
+      "expr": "(1 - 2) ÷ 2 × 100",
+      "result": "-50",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "78 ÷ 100 × 100",
+      "result": "78",
+      "given": {}
+     },
+     {
+      "expr": "(78 - 78) ÷ 78 × 100",
+      "result": "0",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(80000 ÷ 46716 - 1) × 100",
+      "result": "71.25",
+      "given": {}
+     },
+     {
+      "expr": "66000 - 46716",
+      "result": "19284",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "118 ÷ 97",
+      "result": "1.22",
+      "given": {}
+     },
+     {
+      "expr": "(1.22 - 1) × 100",
+      "result": "22",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "7 ÷ 3225 × 100",
+      "result": "0.22",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "expr": "2 + 99 - 100",
+      "result": "1",
+      "given": {}
+     }
+    ],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "وزن‌دهی احتمال در نظریه چشم‌انداز تجمعی: بیش‌وزن‌دهی رویدادهای نادر",
+   "dek": "درک کنید که چرا ذهن انسان رویدادهای کم‌احتمال را بیش از وزن واقعی‌شان قیمت‌گذاری می‌کند و چگونه هزینهٔ این سوگیری را در قراردادهای بازار پیش‌بینی و اختیارهای دوردست بیت‌کوین گام‌به‌گام بسنجید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: قراردادهای 2 سنتی و اختیارهای دوردست کریسمس",
+     "t": [
+      "در بازار پیش‌بینی کلشی (Kalshi)، برای جلسهٔ 27 ژانویهٔ فدرال رزرو، گزینهٔ «افزایش بیش از 25 واحد پایه» احتمال 1 درصد را نشان می‌دهد، اما قیمت خرید «بله» آن 2 سنت است؛ در مقابل، گزینهٔ پرطرفدار «افزایش 25 واحد پایه» با احتمال 78 درصد و قیمت 78 سنت معامله می‌شود.",
+      "در بازار اختیار معامله، به گزارش کوین‌بیس مارکتس، 41 درصد موقعیت‌های باز اختیار بیت‌کوین در 25 دسامبر سررسید می‌شوند و یکی از سه خوشهٔ اصلی موقعیت‌ها روی قیمت اعمال 80,000 دلار است، در حالی که بیت‌کوین هنگام انتشار گزارش حدود 46,716 دلار بود. بیت‌کوین در 22 دسامبر روی 48033.77 دلار بسته شد و در یک سال -45.8 درصد تغییر کرده است.",
+      "در سمت مقابل، برای همان سررسید کریسمس، نوسان ضمنی اختیارهای حدود 20 درصد زیر قیمت جاری 118 درصد بود، در برابر 97 درصد نزدیک قیمت جاری؛ یعنی بازار برای بیمه در برابر سقوط‌های نادر هم بهای بیشتری می‌پردازد."
+     ]
+    },
+    {
+     "h": "مفهوم: وزن تصمیم به جای احتمال",
+     "t": [
+      "در نظریهٔ انتظار مطلوبیت، هر پیامد با احتمال عینی خود وزن می‌گیرد. نظریهٔ چشم‌انداز (Prospect Theory) کانمن و تورسکی ارزش را به سود و زیان نسبت به نقطهٔ مرجع، نه ثروت نهایی، نسبت می‌دهد و تابع ارزش را برای سودها مقعر و برای زیان‌ها معمولاً محدب می‌داند.",
+      "تابع وزن‌دهی احتمال (Probability Weighting Function)، w(p)، احتمال عینی را به «وزن تصمیم» تبدیل می‌کند. به تعبیر پرلک، برآوردهای تجربی نشان می‌دهند این تابع نسبت به قطر برگشتی است: برای احتمال‌های کوچک، وزن تصمیم از خود احتمال بزرگ‌تر است (بیش‌وزن‌دهی) و برای احتمال‌های متوسط و بزرگ کوچک‌تر.",
+      "نوآوری نسخهٔ تجمعی (Cumulative Prospect Theory، 1992) این است که وزن‌ها نه به تک‌تک پیامدها، بلکه به رتبهٔ آن‌ها در توزیع تعلق می‌گیرند؛ بنابراین بیش‌وزن‌دهی دقیقاً روی دنباله‌های توزیع، یعنی سودهای بسیار بزرگ و زیان‌های بسیار شدید، متمرکز می‌شود."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: الگوی چهارگانه و قیمت‌گذاری چولگی",
+     "t": [
+      "تورسکی و کانمن (Journal of Risk and Uncertainty، 1992) میانهٔ توان تابع ارزش را برای سود و زیان 0.88 و میانهٔ ضریب زیان‌گریزی را 2.25 برآورد کردند و «الگوی چهارگانهٔ ریسک» را تأیید کردند: ریسک‌گریزی در سودها و ریسک‌پذیری در زیان‌های با احتمال بالا، و برعکس، ریسک‌پذیری در سودها و ریسک‌گریزی در زیان‌های با احتمال پایین.",
+      "بخش دوم این الگو همان بیش‌وزن‌دهی رویدادهای نادر است: خرید بلیت بخت‌آزمایی و قراردادهای دوردست (ریسک‌پذیری در سود کم‌احتمال) و خرید بیمه و اختیار فروش دوردست (ریسک‌گریزی در زیان کم‌احتمال) هر دو از یک سازوکار می‌آیند.",
+      "باربریس و هوانگ (NBER 2007؛ American Economic Review، 2008) پیامد قیمت‌گذاری مؤلفهٔ وزن‌دهی احتمال را بررسی کردند و نشان دادند، برخلاف مدل استاندارد انتظار مطلوبیت، چولگی خودِ یک دارایی قیمت‌گذاری می‌شود: دارایی با چولگی مثبت می‌تواند «بیش‌قیمت» باشد و بازده مازاد میانگین منفی داشته باشد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: تشخیص بیش‌وزن‌دهی در قیمت‌ها",
+     "t": [
+      "قیمت قرارداد دودویی را با احتمال برآوردی خود مقایسه کنید؛ نسبت قیمت به احتمال در گزینه‌های کم‌احتمال نشان‌دهندهٔ هزینهٔ «خرید رؤیا» است.",
+      "برای اختیارهای دوردست، درصد حرکت لازم تا قیمت اعمال را با زمان باقی‌مانده تا سررسید و نوسان ضمنی مقایسه کنید.",
+      "بسامد تاریخی رویداد را از داده بسازید، نه از حافظه؛ رویدادهای نادری که اخیراً رخ داده‌اند در ذهن پررنگ‌ترند.",
+      "در سبد خود، سهم دارایی‌های با چولگی مثبت شدید را جداگانه بسنجید؛ طبق باربریس و هوانگ همین دارایی‌ها مستعد بازده میانگین منفی‌اند."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: هزینهٔ بیش‌وزن‌دهی در قرارداد 2 سنتی و اختیار 80 هزار دلاری",
+     "t": [
+      "گام 1: قرارداد «بله» برای افزایش بیش از 25 واحد پایه 2 سنت قیمت دارد و در صورت وقوع 100 سنت می‌پردازد؛ نسبت پرداخت به قیمت 50 است. اگر احتمال نمایش‌داده‌شدهٔ 1 درصد را مبنا بگیریم، ارزش انتظاری هر قرارداد 1 سنت است و بازده انتظاری خرید آن -50 درصد می‌شود.",
+      "گام 2: برای گزینهٔ پرطرفدار، قیمت 78 سنت و احتمال 78 درصد است؛ ارزش انتظاری 78 سنت و بازده انتظاری صفر. اختلاف این دو گزینه، تصویر کوچکی از بیش‌وزن‌دهی رویداد نادر در یک بازار واقعی است.",
+      "گام 3: بیت‌کوین برای رسیدن از 46,716 به قیمت اعمال 80,000 دلار باید 71.25 درصد رشد کند؛ این حرکت در حدود دو هفته تا سررسید 25 دسامبر باید رخ دهد. فاصلهٔ قیمت تا سطح 66,000 دلاری درد حداکثر نیز 19,284 دلار است.",
+      "گام 4: نوسان ضمنی اختیارهای 20 درصد زیر قیمت (118 درصد) 1.22 برابر نوسان ضمنی نزدیک قیمت (97 درصد) است؛ یعنی بیمهٔ سقوط کم‌احتمال حدود 22 درصد گران‌تر از معیار میانی قیمت‌گذاری شده است.",
+      "گام 5: شاخص ترس و طمع در کل تاریخچه‌اش تنها حدود 7 بار از 3,225 قرائت روزانه به 6 یا کمتر رسیده است؛ بسامد 0.22 درصد. چنین رویدادی نادر است، اما وقتی رخ می‌دهد، در حافظهٔ معامله‌گر بسیار پررنگ‌تر از وزن آماری‌اش می‌نشیند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "احتمال نمایش‌داده‌شده در بازار پیش‌بینی خود برآوردی بازاری است و با احتمال عینی یکسان نیست؛ مجموع قیمت «بله» و «خیر» در این مثال (2 و 99 سنت) 1 سنت بیش از پرداخت 100 سنتی است و این مازاد نیز بخشی از هزینهٔ معامله است. محاسبهٔ بازده انتظاری بدون این هزینه‌ها گمراه‌کننده است.",
+      "گران بودن بیمهٔ دنباله به معنای بی‌فایده بودن آن نیست؛ زیان‌گریزی با ضریب میانهٔ 2.25 نشان می‌دهد برای بسیاری از افراد هزینهٔ روانی زیان بزرگ واقعی است. هدف، آگاهی از قیمت این ترجیح است، نه حذف کامل آن.",
+      "این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "قیمت هر قرارداد کم‌احتمال را با احتمال برآوردی مستقل خودم مقایسه کرده‌ام.",
+    "درصد حرکت لازم تا قیمت اعمال را پیش از خرید اختیار دوردست محاسبه کرده‌ام.",
+    "بسامد تاریخی رویداد را از داده استخراج کرده‌ام، نه از حافظه.",
+    "هزینهٔ اختلاف قیمت خرید و فروش را در بازده انتظاری لحاظ کرده‌ام.",
+    "سهم دارایی‌های با چولگی مثبت شدید در سبد را جداگانه سنجیده‌ام."
+   ],
+   "mistakes": [
+    "برابر دانستن قیمت قرارداد دودویی با احتمال عینی رویداد.",
+    "جذب شدن به نسبت پرداخت بزرگ بدون محاسبهٔ ارزش انتظاری.",
+    "بیش‌برآورد احتمال رویدادی که اخیراً رخ داده است.",
+    "خرید پیاپی اختیارهای دوردست به امید جبران زیان‌های قبلی."
+   ],
+   "terms": [
+    [
+     "Probability Weighting Function",
+     "تابعی که احتمال عینی را به وزن تصمیم تبدیل می‌کند و احتمال‌های کوچک را بیش از اندازه وزن می‌دهد."
+    ],
+    [
+     "Cumulative Prospect Theory",
+     "نسخهٔ 1992 نظریهٔ چشم‌انداز که وزن‌ها را بر اساس رتبهٔ پیامد در توزیع تعیین می‌کند."
+    ],
+    [
+     "Fourfold Pattern",
+     "الگوی ریسک‌گریزی و ریسک‌پذیری متفاوت در سود و زیان با احتمال بالا و پایین."
+    ],
+    [
+     "Skewness Pricing",
+     "قیمت‌گذاری چولگی خودِ دارایی؛ دارایی با چولگی مثبت می‌تواند بیش‌قیمت باشد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Coinbase Markets says 41% of Bitcoin options open interest expires December 25",
+   "url": "https://cryptobriefing.com/coinbase-bitcoin-options-december-25-expiry/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-11",
+   "excerpt": "41% of open interest on the exchange’s Bitcoin options sits in contracts that expire on December 25. ... Coinbase Markets also flagged three strikes where positioning clusters: $45,000, $60,000 and $80,000. ... Bitcoin was trading at approximately $46,716 when the December 11 update was posted. ... The max-pain reference level was cited at $66,000. ... At roughly $46,716, Bitcoin is about $19,000 below the $66,000 reference level.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "web",
+   "title": "Fed decision in January 2027 — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "Kalshi",
+   "date": "2026-12-15",
+   "excerpt": "Fed decision, Jan 27 meeting: Hike 25bps 78% (Yes 78¢, No 23¢); Fed maintains rate 21% (Yes 21¢, No 80¢); Hike >25bps 1% (Yes 2¢, No 99¢).",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Crypto fear index sinks to 6 as Bitcoin rally fades",
+   "url": "https://cryptobriefing.com/crypto-fear-index-drops-to-6-bitcoin/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-14",
+   "excerpt": "fell to a reading of 6 on December 4, 2026, down from 13 the day before. ... only about 7 of its 3,225 daily readings have landed at 6 or lower. ... The index has sat in extreme fear territory, defined as readings from 0 to 24, for more than 20 to 22 consecutive days.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin's $8.6 billion Christmas options expiry carries a downside premium",
+   "url": "https://cryptoslate.com/bitcoins-8-6-billion-christmas-options-expiry-carries-a-downside-premium/",
+   "publisher": "CryptoSlate",
+   "date": "2026-12-06",
+   "excerpt": "The 02:31 UTC Andra Markets' options snapshot showed 113,342 BTC of open calls and 83,796 BTC of open puts. The dashboard put the total across expiries at $19.7 billion. For the Christmas expiry, the dashboard showed implied volatility of 118% about 20% below the prevailing Bitcoin price ... Implied volatility near the prevailing price was 97%. Puts carried 32 percentage points more implied volatility at comparable distances from Bitcoin's price. Deribit's Bitcoin index stood at $43,671 in the same update.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Prospect Theory: An Analysis of Decision under Risk",
+   "url": "https://www.econometricsociety.org/publications/econometrica/1979/03/01/prospect-theory-analysis-decision-under-risk",
+   "publisher": "The Econometric Society",
+   "date": "1979-03-01",
+   "excerpt": "The value function is normally concave for gains, commonly convex for losses ... value is assigned to gains and losses rather than to final assets ... risk seeking in choices involving sure losses.",
+   "authors": "Daniel Kahneman, Amos Tversky",
+   "venue": "Econometrica 47(2), 263-291",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Advances in Prospect Theory: Cumulative Representation of Uncertainty",
+   "url": "https://psych.fullerton.edu/mbirnbaum/psych466/articles/Tversky_Kahneman_JRU_92.pdf",
+   "publisher": "Kluwer Academic Publishers",
+   "date": "1992-10-01",
+   "excerpt": "The median exponent of the value function was 0.88 for both gains and losses, in accord with diminishing sensitivity. The median λ was 2.25, indicating pronounced loss aversion ... confirm a distinctive fourfold pattern of risk: risk aversion for gains and risk seeking for losses of high probability; risk seeking for gains and risk aversion for losses of low probability.",
+   "authors": "Amos Tversky, Daniel Kahneman",
+   "venue": "Journal of Risk and Uncertainty 5(4), 297-323",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "The Probability Weighting Function",
+   "url": "https://econpapers.repec.org/RePEc:ecm:emetrp:v:66:y:1998:i:3:p:497-528",
+   "publisher": "Econometric Society (EconPapers record)",
+   "date": "1998-05-01",
+   "excerpt": "A probability weighting function w(p) is a prominent feature of several nonexpected utility theories, including prospect theory and rank-dependent models. Empirical estimates indicate that w(p) is regressive with respect to the diagonal (w(p) > p for small p",
+   "authors": "Drazen Prelec",
+   "venue": "Econometrica 66(3), 497-528",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Stocks as Lotteries: The Implications of Probability Weighting for Security Prices",
+   "url": "https://nber.org/papers/w12936",
+   "publisher": "NBER",
+   "date": "2007-03-01",
+   "excerpt": "We study the asset pricing implications of Tversky and Kahneman's (1992) cumulative prospect theory, with particular focus on its probability weighting component. Our main result, derived from a novel equilibrium with non-unique global optima, is that, in contrast to the prediction of a standard expected utility model, a security's own skewness can be priced: a positively skewed security can be \"overpriced,\" and can earn a negative average excess return.",
+   "authors": "Nicholas Barberis, Ming Huang",
+   "venue": "NBER Working Paper 12936; American Economic Review 98(5), 2066-2100 (2008)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  }
+ ],
+ "words": 1013,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 929,
+ "queue_by": "editor",
+ "publish_at": "2027-02-06T04:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1573 @@
+{
+ "slug": "a0982-the-weekend-gap-in-cme-bitcoin-futures-fill-statistics-and-their",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:47:26+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "ETH"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 1546.79,
+   "chg_1d": 3.99,
+   "chg_1w": 11.99,
+   "chg_1m": -10.3,
+   "chg_1y": -48.6,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     11,
+     1,
+     2
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   [
+    [
+     7,
+     4
+    ],
+    [
+     3
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     3
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3
+    ],
+    [
+     1
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     10
+    ],
+    [
+     4
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   [
+    7
+   ]
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   [
+    4
+   ]
+  ],
+  "terms": [
+   [
+    4
+   ],
+   [
+    5
+   ],
+   [
+    8
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "60515 - 60490.65",
+      "result": "24.35",
+      "given": {}
+     },
+     {
+      "expr": "24.35 ÷ 60490.65 × 100",
+      "result": "0.0403",
+      "given": {}
+     },
+     {
+      "expr": "24.35 ÷ 60490.65 × 100 × 365 ÷ 23",
+      "result": "0.64",
+      "given": {
+       "days per year": 365
+      }
+     },
+     {
+      "expr": "4.03 - 0.64",
+      "result": "3.39",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "10000 × 5",
+      "result": "50000",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2.33 ÷ 3.10 × 100",
+      "result": "75.16",
+      "given": {}
+     },
+     {
+      "expr": "1.91 ÷ 2.66 × 100",
+      "result": "71.80",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "48033.77 - 46000",
+      "result": "2033.77",
+      "given": {
+       "hypothetical Friday CME close (USD)": 46000
+      }
+     },
+     {
+      "expr": "2033.77 ÷ 46000 × 100",
+      "result": "4.42",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2.66 × 10 × × 0.5",
+      "result": "8.41",
+      "given": {
+       "square-root exponent": 0.5
+      }
+     },
+     {
+      "expr": "4.42 ÷ 8.41",
+      "result": "0.53",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "گپ آتی‌های CME بیت‌کوین در آخر هفته: آمار پرشدن و منطق آن",
+   "dek": "درک کنید که گپ آخر هفتهٔ آتی‌های CME بیت‌کوین از کجا می‌آمد، آمار مشهور «پرشدن» آن چقدر قابل اتکاست و چرا پس از معاملات شبانه‌روزی CME این مفهوم باید با ابزارهای کمی دیگری جایگزین شود.",
+   "sections": [
+    {
+     "h": "بستر موضوع: دسامبر پرنوسان و بازاری که دیگر تعطیل نمی‌شود",
+     "t": [
+      "بیت‌کوین دسامبر پرتلاطمی را گذراند: قرارداد دائمی BTC/USDT بایننس از 58,900 دلار در 2 دسامبر به 45,474 دلار در 4 دسامبر رسید، یعنی افت 22.8 درصدی، و در 5 دسامبر تا 40,797 دلار هم پایین رفت. طبق داده‌های سایت، بیت‌کوین در 22 دسامبر روی 48,033.77 دلار بسته شد؛ رشد یک‌روزه 6.63 درصد و تغییر یک‌ماهه -21.6 درصد. اتریوم هم روی 1,546.79 دلار بسته شد.",
+      "در چنین ماهی، معامله‌گران سال‌ها به «گپ CME» نگاه می‌کردند: فاصلهٔ قیمت بستهٔ جمعه و بازگشایی دوشنبهٔ آتی‌های CME. اما CME از 29 مه 2026 معاملات آتی و اختیار رمزارزها را شبانه‌روزی کرد و اکنون بیت‌کوین، اتر، سولانا و شش قرارداد دیگر را بی‌وقفه معامله می‌کند. پرسش امروز این است که آمار تاریخی پرشدن گپ چه می‌گفت و چه درسی برای بازار بدون گپ دارد."
+     ]
+    },
+    {
+     "h": "مفهوم: گپ چیست و چرا به‌وجود می‌آمد",
+     "t": [
+      "قرارداد آتی بیت‌کوین CME روی 5 بیت‌کوین است و به‌صورت نقدی بر پایهٔ نرخ مرجع CME CF (BRR) تسویه می‌شود. تا پیش از معاملات شبانه‌روزی، این قرارداد تقریباً 9 سال هر آخر هفته تعطیل بود، در حالی که بازار نقد بیت‌کوین بی‌وقفه معامله می‌شد.",
+      "پس هر حرکت قیمت نقد در آخر هفته، دوشنبه به‌صورت یک جهش در نمودار آتی ظاهر می‌شد. گپ بنابراین «پدیدهٔ بازار» نبود؛ اثر ساعت معاملاتی بود. گزارش CME نشان می‌دهد نوسان آخر هفته به‌طور پایدار حدود 75 درصد نوسان روزهای کاری بوده است؛ یعنی آخر هفته کم‌تحرک‌تر بود، ولی صفر نبود.",
+      "بخشی از اختلاف قیمت آتی و نقد، بیسیس یا هزینهٔ نگهداری است، نه گپ. پیش از سنجش گپ، بیسیس قرارداد را جدا کنید."
+     ]
+    },
+    {
+     "h": "شواهد: آمار پرشدن و آنچه پژوهش دربارهٔ کشف قیمت می‌گوید",
+     "t": [
+      "گزارش‌های رسانه‌ای نرخ تاریخی پرشدن گپ را بین 70 درصد تا بیش از 90 درصد ذکر کرده‌اند و گفته‌اند قیمت اغلب ظرف چند روز یا چند هفته به ناحیهٔ گپ برمی‌گشت. این ارقام از مطالعهٔ داوری‌شده نیامده‌اند، تعریف یکسانی از «پرشدن» ندارند و افق زمانی را مشخص نمی‌کنند.",
+      "کاپار و اولمو (2019) با معیار سهم اطلاعاتی هاسبروک و مؤلفهٔ عامل مشترک گونزالو-گرنجر نشان دادند بازار آتی بیت‌کوین بر فرایند کشف قیمت مسلط است و انحراف از رابطهٔ تعادلی قیمت آتی و نقد، بازده قیمت نقد را پیش‌بینی می‌کند، نه بازده آتی را. یعنی وقتی آتی بسته بود، منبع اصلی کشف قیمت هم غایب بود.",
+      "پژوهش دربارهٔ ورود صندوق BITO نشان داد تغییر ساختار سرمایه‌گذاران کارایی قیمت آتی را فقط در سه روز نخست کاهش داد و سپس به سطح عادی بازگشت؛ و مطالعهٔ بازار آتی دائمی بیت‌مکس نشان داد لیکوئید شدن اجباری روزانه برای موقعیت‌های خرید 3.51 درصد و برای فروش 1.89 درصد کل موقعیت‌های باز است، با اهرم متوسط 60 برابر."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: از «گپ پر می‌شود» تا آزمون قابل سنجش",
+     "t": [
+      "تعریف دقیق: گپ را فاصلهٔ بستهٔ جمعه تا بازگشایی دوشنبه، پس از کسر بیسیس قرارداد، تعریف کنید و «پرشدن» را لمس آن سطح در یک افق زمانی مشخص بدانید.",
+      "خط مبنا بسازید: احتمال لمس یک سطح در فاصلهٔ کوتاه در یک گام تصادفی، حتی بدون هیچ «نیروی جاذبه‌ای»، بالاست. آمار پرشدن فقط وقتی معنا دارد که از این خط مبنا بیشتر باشد.",
+      "اندازهٔ گپ را با نوسان مقایسه کنید: گپ کوچک‌تر از حرکت معمول چندروزه تقریباً همیشه لمس می‌شود و اطلاعات کمی دارد.",
+      "پس از 29 مه 2026، به‌جای گپ، به ابزارهایی مثل بیسیس، نرخ تأمین مالی و تمرکز سررسید اختیار معامله‌ها توجه کنید."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: بیسیس، اندازهٔ گپ و خط مبنای نوسان",
+     "t": [
+      "گام 1، جدا کردن بیسیس: در 1 دسامبر قرارداد دسامبر CME روی 60,515 دلار و نرخ مرجع نقد روی 60,490.65 دلار بود؛ اختلاف 24.35 دلار یعنی حدود 0.0403 درصد. با 23 روز تا سررسید و فرض 365 روز در سال، بازده سالانهٔ ساده حدود 0.64 درصد است که 3.39 واحد درصد پایین‌تر از نرخ 4.03 درصدی SOFR است.",
+      "گام 2، اندازهٔ دلاری گپ تاریخی: CME گپ 10,000 دلاری را در یکی از آخر هفته‌های 2025 گزارش کرده است؛ با اندازهٔ قرارداد 5 بیت‌کوین، این گپ برای هر قرارداد معادل 50,000 دلار تغییر ارزش بود.",
+      "گام 3، نسبت نوسان: 2.33 ÷ 3.10 یعنی حدود 75.16 درصد، و با معیار حرکت معمول 1.91 ÷ 2.66 یعنی حدود 71.80 درصد؛ هر دو تأیید می‌کنند آخر هفته آرام‌تر است اما گپ را از بین نمی‌برد.",
+      "گام 4، گپ فرضی امروز: اگر بازار هنوز تعطیل بود و قیمت بستهٔ جمعه 46,000 دلار بود (فرضی)، بازگشایی در 48,033.77 دلار گپی 2,033.77 دلاری یعنی حدود 4.42 درصد می‌ساخت.",
+      "گام 5، خط مبنا: با حرکت معمول روزانهٔ 2.66 درصد، مقیاس حرکت در 10 روز کاری تقریباً 2.66 × جذر 10 یعنی 8.41 درصد است؛ گپ 4.42 درصدی فقط حدود 0.53 این مقیاس است. پس لمس دوبارهٔ آن در دو هفته حتی در یک گام تصادفی محتمل است و نرخ پرشدن بالا لزوماً نشان‌دهندهٔ قدرت پیش‌بینی نیست."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "آمار پرشدن بدون افق زمانی و بدون مقایسه با خط مبنای تصادفی گمراه‌کننده است؛ گپی که ماه‌ها بعد پر شود، برای مدیریت ریسک یک موقعیت اهرمی بی‌فایده است.",
+      "اهرم بالا در بازار آتی بیت‌کوین، حرکت به سمت هر سطح «مورد انتظار» را به ریسک لیکوئید شدن تبدیل می‌کند؛ طبق پژوهش بیت‌مکس، رساندن احتمال روزانهٔ فراخوان وجه تضمین به 1 درصد برای موقعیت خرید به وجه تضمین 33 درصد نیاز دارد.",
+      "پس از معاملات شبانه‌روزی CME، گپ‌های جدید آخر هفته شکل نمی‌گیرند و قیاس با داده‌های قدیمی باید با احتیاط انجام شود. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "بیسیس قرارداد را پیش از اندازه‌گیری گپ جدا کرده‌اید.",
+    "«پرشدن» را با یک افق زمانی مشخص تعریف کرده‌اید.",
+    "اندازهٔ گپ را با نوسان چندروزه مقایسه کرده‌اید.",
+    "تاریخ آغاز معاملات شبانه‌روزی را در داده‌های تاریخی خود لحاظ کرده‌اید.",
+    "اندازهٔ موقعیت را بر پایهٔ ارزش اسمی قرارداد 5 بیت‌کوینی سنجیده‌اید."
+   ],
+   "mistakes": [
+    "تلقی آمار پرشدن به‌عنوان قانون قطعی بازار.",
+    "اشتباه گرفتن بیسیس آتی با گپ آخر هفته.",
+    "استفاده از نمودار قرارداد پیوسته بدون توجه به جابه‌جایی سررسیدها.",
+    "جستجوی گپ‌های جدید در داده‌های پس از 29 مه 2026."
+   ],
+   "terms": [
+    [
+     "CME Gap",
+     "فاصلهٔ قیمت بستهٔ جمعه و بازگشایی دوشنبهٔ آتی‌های بیت‌کوین CME در دورهٔ تعطیلی آخر هفته."
+    ],
+    [
+     "Basis",
+     "اختلاف قیمت آتی و نرخ مرجع نقد که عمدتاً هزینهٔ نگهداری و تقاضای اهرم را منعکس می‌کند."
+    ],
+    [
+     "Price Discovery",
+     "فرایندی که در آن اطلاعات جدید ابتدا در قیمت یک بازار ظاهر می‌شود؛ در بیت‌کوین، بازار آتی سهم مسلط دارد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Ethereum — Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Ethereum (USDT), source Binance ETHUSDT daily candles: daily close 1546.79 on 2026-12-22; change over 1 day: 3.99%; change over 1 week: 11.99%; change over 1 month: -10.3%; change over 1 year: -48.6%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "web",
+   "title": "Aligning Cryptocurrency Derivatives with Spot Markets: Measuring the 24/7 Trading Opportunity",
+   "url": "https://www.cmegroup.com/articles/2026/aligning-cryptocurrency-derivatives-with-spot-markets-measuring-the-247-trading-opportunity.html",
+   "publisher": "CME Group",
+   "date": "2026-04-20",
+   "excerpt": "Starting on May 29, 2026, pending regulatory review ... a $10,000 gap emerged in Bitcoin futures by the time trading resumed ... weekend volatility has consistently remained at approximately 75% of weekday levels ... which stands at 3.10% for weekdays and 2.33% for weekends ... a typical weekday move of 2.66% compared to 1.91% on weekends ... spot bitcoin daily volatility reached 7.83% ... This figure significantly exceeded the 2.14% recorded earlier that day while regulated markets were open.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin's First CME Gap-Free Monday Puts a Popular Trading Signal to the Test",
+   "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-first-cme-gap-free-174649486.html",
+   "publisher": "Yahoo Finance",
+   "date": "2026-05-31",
+   "excerpt": "moved its regulated cryptocurrency futures and options to around-the-clock trading on May 29. ... CME now runs Bitcoin, Ether (ETH), Solana (SOL), and six other contracts continuously. ... For nearly nine years, CME Bitcoin futures closed every weekend ... Historical fill rates ranged from 70% to more than 90%. ... Price often returned to fill it within days or weeks.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin futures premium sits below dollar funding benchmark",
+   "url": "https://alpha-maven.com/news/crypto/bitcoin-futures-premium-sits-below-dollar-funding-benchmark-wwwtokenpostcom",
+   "publisher": "AlphaMaven (via TokenPost)",
+   "date": "2026-12-02",
+   "excerpt": "CME December Bitcoin futures settled at $60,515 per Bitcoin on Dec. 1 … while the spot reference stood at $60,490.65 at 4 p.m. ET. … a $24.35 premium over the spot reference of $60,490.65 … implying a 0.64% simple annualized gross carry over the 23 days to the Dec. 24 expiration. … The implied annualized carry falls below the 4.03% Nov. 30 Secured Overnight Financing Rate (SOFR)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Coinbase Markets says 41% of Bitcoin options open interest expires December 25",
+   "url": "https://cryptobriefing.com/coinbase-bitcoin-options-december-25-expiry/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-11",
+   "excerpt": "41% of open interest on the exchange’s Bitcoin options sits in contracts that expire on December 25. ... Coinbase Markets also flagged three strikes where positioning clusters: $45,000, $60,000 and $80,000. ... Bitcoin was trading at approximately $46,716 when the December 11 update was posted. ... The max-pain reference level was cited at $66,000. ... At roughly $46,716, Bitcoin is about $19,000 below the $66,000 reference level.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "What are Bitcoin Futures? (Introduction to Bitcoin course)",
+   "url": "https://www.cmegroup.com/education/courses/introduction-to-bitcoin/what-are-bitcoin-futures",
+   "publisher": "CME Group",
+   "excerpt": "Bitcoin Futures contract size is 5 Bitcoins … is a USD cash-settled contract based on the CME CF Bitcoin Reference Rate (BRR)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "An analysis of price discovery between Bitcoin futures and spot markets",
+   "url": "https://econpapers.repec.org/RePEc:eee:ecolet:v:174:y:2019:i:c:p:62-64",
+   "publisher": "Elsevier",
+   "date": "2019-01-01",
+   "excerpt": "compute Hasbrouck's information share and Gonzalo and Granger's common factor component … Both measures coincide in suggesting that the Bitcoin futures market dominates the price discovery process. … deviations from the equilibrium condition equating the futures and spot log-price have predictive ability for the return on the Bitcoin spot price but not on the futures price.",
+   "authors": "Burcu Kapar, Jose Olmo",
+   "venue": "Economics Letters 174",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Market impact of the bitcoin ETF introduction on bitcoin futures",
+   "url": "https://ideas.repec.org/a/eee/finana/v97y2025ics1057521924007427.html",
+   "publisher": "Elsevier",
+   "date": "2025",
+   "excerpt": "\"We find that the BITO introduction significantly changes the investor structure in bitcoin futures\" \"with ETF asset managers being the major long-side participants against the short-side hedge funds.\" \"Furthermore, market participants become more concentrated and the market liquidity improves\" \"The change in investor structure hurts futures' price efficiency during the first three days of BITO introduction\" \", but it then returns to the normal level.\" \"The BITO introduction does not appear to affect long-run market efficiency and volatility of bitcoin futures.\"",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Liquidation, Leverage and Optimal Margin in Bitcoin Futures Markets",
+   "url": "https://arxiv.org/abs/2102.04591",
+   "publisher": "arXiv",
+   "date": "2021-02-09",
+   "excerpt": "Using the generalized extreme value theory to characterize tail distributions, we address liquidation, leverage, and optimal margins for bitcoin long and short futures positions. The empirical analysis of perpetual bitcoin futures on BitMEX shows that (1) daily forced liquidations to out- standing futures are substantial at 3.51%, and 1.89% for long and short; (2) investors got forced liquidation do trade aggressively with average leverage of 60X; and (3) exchanges should elevate current 1% margin requirement to 33% (3X leverage) for long and 20% (5X leverage) for short to reduce the daily margin call probability to 1%. Our results further suggest normality assumption on return significantly underestimates optimal margins.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "news",
+   "title": "Crypto Funding Rates Explained: What Bitcoin's December Crash Showed Futures Traders",
+   "url": "https://tradebrains.in/crypto/crypto-funding-rates-explained-what-bitcoins-december-crash-showed-futures-traders-12911667",
+   "publisher": "Trade Brains",
+   "date": "2026-12-15",
+   "excerpt": "Bitcoin lost almost a quarter of its value in two days in early December 2026. On Binance's BTC/USDT perpetual futures contract, the price closed at $58,900 on 2 December and at $45,474 on 4 December (UTC), a fall of 22.8%. It touched $40,797 on 5 December, and on the morning of 15 December it traded near $44,200.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1022,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 982,
+ "queue_by": "editor",
+ "publish_at": "2027-02-08T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "ETH",
+    "name": "Ethereum",
+    "unit": "USDT",
+    "source": "Binance ETHUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/ETH_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      2252.8
+     ],
+     [
+      "2026-08-20",
+      2326.82
+     ],
+     [
+      "2026-08-21",
+      2516.3
+     ],
+     [
+      "2026-08-22",
+      2422.6
+     ],
+     [
+      "2026-08-23",
+      2463.41
+     ],
+     [
+      "2026-08-24",
+      2482.31
+     ],
+     [
+      "2026-08-25",
+      2442.64
+     ],
+     [
+      "2026-08-26",
+      2506.78
+     ],
+     [
+      "2026-08-27",
+      2510.94
+     ],
+     [
+      "2026-08-28",
+      2442.8
+     ],
+     [
+      "2026-08-29",
+      2457.67
+     ],
+     [
+      "2026-08-30",
+      2416.88
+     ],
+     [
+      "2026-08-31",
+      2467.65
+     ],
+     [
+      "2026-09-01",
+      2418.57
+     ],
+     [
+      "2026-09-02",
+      2391.92
+     ],
+     [
+      "2026-09-03",
+      2507.51
+     ],
+     [
+      "2026-09-04",
+      2455.85
+     ],
+     [
+      "2026-09-05",
+      2480.34
+     ],
+     [
+      "2026-09-06",
+      2514.48
+     ],
+     [
+      "2026-09-07",
+      2490.16
+     ],
+     [
+      "2026-09-08",
+      2485.06
+     ],
+     [
+      "2026-09-09",
+      2468.13
+     ],
+     [
+      "2026-09-10",
+      2438.27
+     ],
+     [
+      "2026-09-11",
+      2516.43
+     ],
+     [
+      "2026-09-12",
+      2525.93
+     ],
+     [
+      "2026-09-13",
+      2477.1
+     ],
+     [
+      "2026-09-14",
+      2515.75
+     ],
+     [
+      "2026-09-15",
+      2398.26
+     ],
+     [
+      "2026-09-16",
+      2418.26
+     ],
+     [
+      "2026-09-17",
+      2447.28
+     ],
+     [
+      "2026-09-18",
+      2612.14
+     ],
+     [
+      "2026-09-19",
+      2632.69
+     ],
+     [
+      "2026-09-20",
+      2645.21
+     ],
+     [
+      "2026-09-21",
+      2776.19
+     ],
+     [
+      "2026-09-22",
+      2753.63
+     ],
+     [
+      "2026-09-23",
+      2684.71
+     ],
+     [
+      "2026-09-24",
+      2688.05
+     ],
+     [
+      "2026-09-25",
+      2691.61
+     ],
+     [
+      "2026-09-26",
+      2696.33
+     ],
+     [
+      "2026-09-27",
+      2688.65
+     ],
+     [
+      "2026-09-28",
+      2688.71
+     ],
+     [
+      "2026-09-29",
+      2677.98
+     ],
+     [
+      "2026-09-30",
+      2686.01
+     ],
+     [
+      "2026-10-01",
+      2706.42
+     ],
+     [
+      "2026-10-02",
+      2668.59
+     ],
+     [
+      "2026-10-03",
+      2687.23
+     ],
+     [
+      "2026-10-04",
+      2726.94
+     ],
+     [
+      "2026-10-05",
+      2709.98
+     ],
+     [
+      "2026-10-06",
+      2697.49
+     ],
+     [
+      "2026-10-07",
+      2574.14
+     ],
+     [
+      "2026-10-08",
+      2474.8
+     ],
+     [
+      "2026-10-09",
+      2487.7
+     ],
+     [
+      "2026-10-10",
+      2506.52
+     ],
+     [
+      "2026-10-11",
+      2536.94
+     ],
+     [
+      "2026-10-12",
+      2447.17
+     ],
+     [
+      "2026-10-13",
+      2497.95
+     ],
+     [
+      "2026-10-14",
+      2421.6
+     ],
+     [
+      "2026-10-15",
+      2442.08
+     ],
+     [
+      "2026-10-16",
+      2423.54
+     ],
+     [
+      "2026-10-17",
+      2402.82
+     ],
+     [
+      "2026-10-18",
+      2410.31
+     ],
+     [
+      "2026-10-19",
+      2408.01
+     ],
+     [
+      "2026-10-20",
+      2449.2
+     ],
+     [
+      "2026-10-21",
+      2473.76
+     ],
+     [
+      "2026-10-22",
+      2389.14
+     ],
+     [
+      "2026-10-23",
+      2387.6
+     ],
+     [
+      "2026-10-24",
+      2358.82
+     ],
+     [
+      "2026-10-25",
+      2329.87
+     ],
+     [
+      "2026-10-26",
+      2324.55
+     ],
+     [
+      "2026-10-27",
+      2350.36
+     ],
+     [
+      "2026-10-28",
+      2359.68
+     ],
+     [
+      "2026-10-29",
+      2253.13
+     ],
+     [
+      "2026-10-30",
+      2245.54
+     ],
+     [
+      "2026-10-31",
+      2255.66
+     ],
+     [
+      "2026-11-01",
+      2275.31
+     ],
+     [
+      "2026-11-02",
+      2253.29
+     ],
+     [
+      "2026-11-03",
+      2274.77
+     ],
+     [
+      "2026-11-04",
+      2424.61
+     ],
+     [
+      "2026-11-05",
+      2238.01
+     ],
+     [
+      "2026-11-06",
+      2238.67
+     ],
+     [
+      "2026-11-07",
+      2240.24
+     ],
+     [
+      "2026-11-08",
+      2127.46
+     ],
+     [
+      "2026-11-09",
+      2135.24
+     ],
+     [
+      "2026-11-10",
+      2053.21
+     ],
+     [
+      "2026-11-11",
+      2056.36
+     ],
+     [
+      "2026-11-12",
+      2019.74
+     ],
+     [
+      "2026-11-13",
+      1929.88
+     ],
+     [
+      "2026-11-14",
+      1769.2
+     ],
+     [
+      "2026-11-15",
+      1835.35
+     ],
+     [
+      "2026-11-16",
+      1820.67
+     ],
+     [
+      "2026-11-17",
+      1824.88
+     ],
+     [
+      "2026-11-18",
+      1777.19
+     ],
+     [
+      "2026-11-19",
+      1757.32
+     ],
+     [
+      "2026-11-20",
+      1623.09
+     ],
+     [
+      "2026-11-21",
+      1685.63
+     ],
+     [
+      "2026-11-22",
+      1724.33
+     ],
+     [
+      "2026-11-23",
+      1710.65
+     ],
+     [
+      "2026-11-24",
+      1680.11
+     ],
+     [
+      "2026-11-25",
+      1692.65
+     ],
+     [
+      "2026-11-26",
+      1689.85
+     ],
+     [
+      "2026-11-27",
+      1662.48
+     ],
+     [
+      "2026-11-28",
+      1647.4
+     ],
+     [
+      "2026-11-29",
+      1656.21
+     ],
+     [
+      "2026-11-30",
+      1665.49
+     ],
+     [
+      "2026-12-01",
+      1663.52
+     ],
+     [
+      "2026-12-02",
+      1647.16
+     ],
+     [
+      "2026-12-03",
+      1614.46
+     ],
+     [
+      "2026-12-04",
+      1414.43
+     ],
+     [
+      "2026-12-05",
+      1329.78
+     ],
+     [
+      "2026-12-06",
+      1431.96
+     ],
+     [
+      "2026-12-07",
+      1442.96
+     ],
+     [
+      "2026-12-08",
+      1429.18
+     ],
+     [
+      "2026-12-09",
+      1510.15
+     ],
+     [
+      "2026-12-10",
+      1449.36
+     ],
+     [
+      "2026-12-11",
+      1449.66
+     ],
+     [
+      "2026-12-12",
+      1458.35
+     ],
+     [
+      "2026-12-13",
+      1469.86
+     ],
+     [
+      "2026-12-14",
+      1384.6
+     ],
+     [
+      "2026-12-15",
+      1381.24
+     ],
+     [
+      "2026-12-16",
+      1360.46
+     ],
+     [
+      "2026-12-17",
+      1437.69
+     ],
+     [
+      "2026-12-18",
+      1515.79
+     ],
+     [
+      "2026-12-19",
+      1564.01
+     ],
+     [
+      "2026-12-20",
+      1541.58
+     ],
+     [
+      "2026-12-21",
+      1487.46
+     ],
+     [
+      "2026-12-22",
+      1546.79
+     ]
+    ]
+   }
+  ]
+ }
+}

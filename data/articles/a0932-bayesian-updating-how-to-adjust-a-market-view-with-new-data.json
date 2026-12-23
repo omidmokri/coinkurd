@@ -1,0 +1,2161 @@
+{
+ "slug": "a0932-bayesian-updating-how-to-adjust-a-market-view-with-new-data",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:47:19+00:00",
+ "cat": "psychology",
+ "level": "advanced",
+ "markets": [
+  "GBPUSD",
+  "US10Y",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "GBPUSD",
+   "name": "GBP/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.2786,
+   "chg_1d": 0.0,
+   "chg_1w": -0.3,
+   "chg_1m": -2.2,
+   "chg_1y": -5.18,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     4,
+     1
+    ],
+    [
+     5
+    ],
+    [
+     6,
+     2,
+     3
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     13
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     12,
+     11
+    ]
+   ],
+   [
+    [
+     4,
+     5
+    ],
+    [
+     9
+    ],
+    [
+     6,
+     13
+    ],
+    [
+     11
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [],
+    [
+     9,
+     10
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [
+    6
+   ],
+   [
+    11
+   ],
+   []
+  ],
+  "mistakes": [
+   [
+    7
+   ],
+   [
+    12
+   ],
+   [
+    9
+   ],
+   [
+    13
+   ]
+  ],
+  "terms": [
+   [],
+   [],
+   [
+    9
+   ],
+   [
+    7
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "100 - 80",
+      "result": "20",
+      "given": {}
+     },
+     {
+      "expr": "80 ÷ 20",
+      "result": "4",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.30 ÷ 0.70",
+      "result": "0.4286",
+      "given": {
+       "hypothetical P(signal | hike)": 0.3,
+       "hypothetical P(signal | hold)": 0.7
+      }
+     },
+     {
+      "expr": "4 × 0.4286",
+      "result": "1.71",
+      "given": {}
+     },
+     {
+      "expr": "80 × 0.30 ÷ (80 × 0.30 + 20 × 0.70) × 100",
+      "result": "63.16",
+      "given": {}
+     },
+     {
+      "expr": "100 - 63.16",
+      "result": "36.84",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "90000 - (-6000)",
+      "result": "96000",
+      "given": {}
+     },
+     {
+      "expr": "210000 - 50000",
+      "result": "160000",
+      "given": {}
+     },
+     {
+      "expr": "160000 ÷ 4",
+      "result": "40000",
+      "given": {
+       "hypothetical: prior SD = one quarter of the forecast range": 4
+      }
+     },
+     {
+      "expr": "40000 × 40000 ÷ (40000 × 40000 + 57000 × 57000)",
+      "result": "0.33",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.33 × 96000",
+      "result": "31680",
+      "given": {}
+     },
+     {
+      "expr": "90000 - 31680",
+      "result": "58320",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "105.14 - 104.86",
+      "result": "0.28",
+      "given": {}
+     },
+     {
+      "expr": "0.28 ÷ 105.14 × 100",
+      "result": "0.27",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "به‌روزرسانی بیزی: چگونه با داده جدید نظر بازار را تعدیل کنیم",
+   "dek": "درک کنید که به‌روزرسانی بیزی (Bayesian Updating) چگونه باور پیشین را با وزن درست با دادهٔ تازه ترکیب می‌کند، چرا ذهن معامله‌گر از این قاعده منحرف می‌شود و چگونه می‌توان آن را روی غافلگیری بانک انگلستان و گزارش اشتغال نوامبر 2026 گام‌به‌گام محاسبه کرد.",
+   "sections": [
+    {
+     "h": "بستر موضوع: باور 80 درصدی که غلط درآمد",
+     "t": [
+      "پیش از نشست 18 دسامبر، بازار احتمال افزایش نرخ بانک انگلستان را 80 درصد قیمت‌گذاری کرده بود؛ اما کمیته با رأی 5 به 4 نرخ را در 4.00 درصد نگه داشت و پوند/دلار از حدود 1.2800 تا نزدیک 1.2714 افت کرد. نرخ مرجع این جفت‌ارز در 22 دسامبر 1.2786 ثبت شد.",
+      "دو هفته پیش‌تر، گزارش اشتغال نوامبر آمریکا کاهش 6000 شغل را نشان داد، در حالی که نظرسنجی رویترز حدود 90000 شغل جدید را انتظار داشت و دامنهٔ برآوردها از 50000 تا 210000 بود. شاخص دلار از 105.14 به 104.86 رسید و بازده اوراق 10 ساله به 5.04 درصد افت کرد.",
+      "هم‌زمان، ارقام سپتامبر و اکتبر روی‌هم 78000 شغل کاهش بازنگری شدند. بازده 10 ساله در 21 دسامبر 5.02 درصد و شاخص دلار 106.16 بود. پرسش این مقاله ساده است: با چنین داده‌هایی باور خود را چقدر باید تغییر دهیم؟"
+     ]
+    },
+    {
+     "h": "مفهوم: احتمال پیشین، درست‌نمایی و احتمال پسین",
+     "t": [
+      "قاعدهٔ بیز می‌گوید احتمال پسین (Posterior) متناسب است با حاصل‌ضرب احتمال پیشین (Prior) در درست‌نمایی (Likelihood) شاهد جدید. در قالب نسبت شانس، شکل کاربردی آن چنین است: شانس پسین برابر شانس پیشین ضرب در نسبت درست‌نمایی؛ نسبت درست‌نمایی یعنی احتمال دیدن شاهد اگر فرضیه درست باشد، تقسیم بر احتمال دیدن آن اگر نادرست باشد.",
+      "برای متغیرهای پیوسته مانند رشد اشتغال، اگر باور پیشین و خطای داده هر دو نرمال فرض شوند، میانگین پسین میانگینی وزنی از پیش‌بینی و دادهٔ منتشرشده است. وزن داده برابر واریانس پیشین تقسیم بر مجموع واریانس پیشین و واریانس خطای داده است؛ هر چه داده پرنویزتر باشد، وزن کمتری می‌گیرد.",
+      "نویز داده‌های اقتصادی کوچک نیست: آروبا نشان داد بازنگری‌های متغیرهای کلان میانگین صفر ندارند، نسبت به خود متغیرها بزرگ‌اند و با اطلاعات زمان انتشار اولیه پیش‌بینی‌پذیرند؛ پس اعلام اولیه را نباید «حقیقت قطعی» دانست."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: چرا ذهن از قاعدهٔ بیز منحرف می‌شود",
+     "t": [
+      "تورسکی و کانمن (1974) سه میان‌بُر ذهنی را توصیف کردند: نمایندگی، دسترس‌پذیری و لنگر انداختن و تعدیل. این میان‌بُرها اقتصادی‌اند، اما به خطاهای نظام‌مند و پیش‌بینی‌پذیر می‌انجامند؛ از جمله نادیده گرفتن احتمال پایه و وزن دادن بیش از حد به شاهد چشمگیر.",
+      "بارباریس، شلایفر و ویشنی (1998) با الگویی مبتنی بر شواهد روان‌شناختی، هم واکنش کمتر از حد قیمت‌ها به یک خبر منفرد و هم واکنش بیش از حد به رشته‌ای از خبرهای هم‌جهت را توضیح دادند؛ دو انحراف مخالف از به‌روزرسانی بیزی.",
+      "پوژه، سووانیه و ورنیه (2017) نشان دادند معامله‌گرانی که شواهد ناسازگار با فرضیهٔ محبوبشان را نادیده می‌گیرند، نوسان و حجم مازاد و مومنتوم می‌سازند؛ باورها به علامت سیگنال‌های قبلی و باور پیشین وابسته به‌روز می‌شوند. لرد، راس و لپر (1979) نیز دیدند هر دو گروه موافق و مخالف، شواهد هم‌سو با باور خود را معتبرتر ارزیابی کردند و دیدگاه‌ها قطبی‌تر شد.",
+      "در سطح تحلیلگران حرفه‌ای هم انحراف نامتقارن است: آن‌ها به اطلاعات منفی کمتر از حد و به اطلاعات مثبت بیش از حد واکنش نشان می‌دهند که با خوش‌بینی نظام‌مند سازگار است. راهکار تجربی لرد، لپر و پرستون (1984) «در نظر گرفتن حالت مخالف» بود که اثر اصلاحی بیشتری از توصیه به بی‌طرفی داشت."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: پنج گام به‌روزرسانی منضبط",
+     "t": [
+      "۱) باور پیشین را عددی بنویسید و منبع آن را مشخص کنید؛ قیمت‌گذاری بازار یا اجماع پیش‌بینی‌ها نقطهٔ شروع قابل دفاعی است.",
+      "۲) پیش از انتشار داده، احتمال هر نتیجه را تحت هر فرضیه بنویسید تا نسبت درست‌نمایی پس از خبر با ذهنیت تازه دست‌کاری نشود.",
+      "۳) نویز داده را از سابقهٔ بازنگری‌ها برآورد کنید و وزن داده را با آن تعیین کنید.",
+      "۴) برای هر سیگنال جدید، حالت مخالف را صریحاً بسنجید: اگر باور من غلط بود، این داده چه شکلی داشت؟",
+      "۵) پس از چند سیگنال هم‌جهت، کل زنجیره را دوباره محاسبه کنید تا از برون‌یابی بیش از حد پرهیز شود."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: بانک انگلستان و گزارش اشتغال",
+     "t": [
+      "۱) شانس پیشین افزایش نرخ: احتمال 80 درصد در برابر 20 درصد احتمال توقف، یعنی شانس 4 به 1.",
+      "۲) فرض کنید پیش از نشست سیگنالی فرضی (مثلاً لحن ملایم یک عضو کمیته) دیده شود که اگر قرار به افزایش باشد با احتمال 0.30 و اگر قرار به توقف باشد با احتمال 0.70 رخ می‌دهد. نسبت درست‌نمایی 0.4286 و شانس پسین 1.71 است؛ یعنی احتمال پسین افزایش 63.16 درصد و احتمال توقف 36.84 درصد.",
+      "۳) گزارش اشتغال: غافلگیری برابر 96000 شغل است. دامنهٔ برآوردها 160000 شغل پهنا داشت؛ اگر انحراف معیار باور پیشین را فرضی یک‌چهارم این پهنا یعنی 40000 شغل بگیریم و انحراف معیار خطای داده را برابر بازنگری 57000 شغلی سپتامبر، وزن داده در میانگین پسین 0.33 می‌شود.",
+      "۴) میانگین پسین 58320 شغل می‌شود: به‌روزرسانی بیزی برآورد رشد زیربنایی اشتغال را 31680 شغل پایین می‌آورد، اما آن را به منفی 6000 نمی‌رساند؛ چون دادهٔ اولیه پرنویز است و پیش‌بینی 90000 شغلی هم اطلاعات دارد.",
+      "۵) مقایسه با واکنش بازار: افت شاخص دلار 0.28 واحد یا 0.27 درصد بود. این عدد به‌تنهایی نشان نمی‌دهد بازار درست یا نادرست واکنش داده است؛ نشان می‌دهد چارچوب بیزی معیاری می‌دهد که واکنش را با آن بسنجیم."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "خروجی بیزی به ورودی‌ها حساس است: درست‌نمایی‌های فرضی گام ۲ یا انحراف معیار فرضی گام ۳ اگر کمی تغییر کنند، احتمال پسین جابه‌جا می‌شود. باید چند سناریو محاسبه کرد و از دقت کاذب ارقام اعشاری پرهیز کرد.",
+      "خطر دیگر، تبدیل قاعدهٔ بیز به پوششی برای سوگیری تأییدی است: کسی که درست‌نمایی‌ها را پس از دیدن داده تعیین می‌کند، عملاً همان نتیجهٔ دلخواه را بازتولید می‌کند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "باور پیشین را عددی و با منبع مشخص نوشته‌ام.",
+    "درست‌نمایی‌ها را پیش از انتشار داده ثبت کرده‌ام.",
+    "نویز داده را از سابقهٔ بازنگری‌ها برآورد کرده‌ام.",
+    "حالت مخالف باور خود را صریحاً سنجیده‌ام.",
+    "نتیجه را با چند سناریوی ورودی آزموده‌ام."
+   ],
+   "mistakes": [
+    "نادیده گرفتن احتمال پایه و تکیهٔ کامل بر آخرین داده.",
+    "واکنش کمتر از حد به خبر منفی و بیش از حد به خبر مثبت.",
+    "تعیین درست‌نمایی پس از دیدن نتیجه.",
+    "قطعی دانستن اعلام اولیهٔ داده‌هایی که بعداً بازنگری می‌شوند."
+   ],
+   "terms": [
+    [
+     "Prior / Posterior",
+     "احتمال پیشین باور پیش از دیدن شاهد است و احتمال پسین باور پس از ترکیب آن با شاهد جدید."
+    ],
+    [
+     "Likelihood Ratio",
+     "نسبت احتمال دیدن یک شاهد تحت فرضیه به احتمال دیدن آن تحت فرضیهٔ رقیب؛ ضریبی که شانس پیشین را تغییر می‌دهد."
+    ],
+    [
+     "Confirmatory Bias",
+     "سوگیری تأییدی؛ نادیده گرفتن شواهدی که با فرضیهٔ محبوب ناسازگارند."
+    ],
+    [
+     "Base-Rate Neglect",
+     "نادیده گرفتن احتمال پایه به سود شاهد تازه و چشمگیر؛ از پیامدهای میان‌بُر نمایندگی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "GBP/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "GBP/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.2786 on 2026-12-22; change over 1 day: 0.0%; change over 1 week: -0.3%; change over 1 month: -2.2%; change over 1 year: -5.18%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bailey's swing vote and the pound's wild Thursday",
+   "url": "https://www.babypips.com/news/headline-baileys-swing-vote-and-the-pounds-wild-thursday-2026-12-18",
+   "publisher": "BabyPips",
+   "date": "2026-12-18",
+   "excerpt": "Markets had priced in an 80% chance of a rate hike, but the Bank of England (BOE) had other plans. ... catching traders who had largely expected a 25 bps hike off guard. ... the Monetary Policy Committee voted 5 to 4 to keep its benchmark interest rate at 4.00% ... five voted to hold rates steady, while four wanted to raise them to 4.25%. ... once the announcement hit at noon London time, the pound took a hit across the board. ... GBP/USD tumbled from around 1.2800 to a session low near 1.2714 ... helped GBP/USD erase its losses and finish roughly 0.30% higher on the day.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "US jobs report: November 2026 payrolls fall 6,000",
+   "url": "https://www.babypips.com/news/headline-us-jobs-report-november-2026-payrolls-fall-6000-fed",
+   "publisher": "BabyPips",
+   "date": "2026-12-04",
+   "excerpt": "Payrolls -6,000 in November; a Reuters poll of economists looked for about +90,000, with estimates from +50,000 to +210,000. Revisions -78,000 combined for September and October. Unemployment rate 4.0%, down from 4.1%, versus a 4.2% forecast. Average hourly earnings +0.2% on the month, +3.0% over 12 months; the forecast was +0.3%. At about 9:10 AM ET: dollar index 104.86 from 105.14, down about 0.3%; EUR/USD up about 0.3% to 1.0832; USD/JPY down about 0.3% to 160.58; 10-year Treasury yield 5.04%, down almost 4 basis points; gold up about 2.5% to $3,729.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "The Employment Situation — November 2026",
+   "url": "https://www.bls.gov/news.release/empsit.nr0.htm",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "date": "2026-12-04",
+   "excerpt": "November 2026: total nonfarm payroll employment essentially unchanged (-6,000); unemployment rate 4.0 percent. ... The change in total nonfarm payroll employment for September was revised down by 57,000, from +60,000 to +3,000, and the change for October was revised down by 21,000, from +165,000 to +144,000. With these revisions, employment in September and October combined is 78,000 lower than previously reported. Monthly revisions result from additional reports received from businesses and government agencies since the last published estimates and from the recalculation of seasonal factors.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Judgment under Uncertainty: Heuristics and Biases",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/17835457/",
+   "publisher": "Science (PubMed record, DOI 10.1126/science.185.4157.1124)",
+   "date": "1974-09-27",
+   "excerpt": "The abstract describes three heuristics employed in judgments under uncertainty: representativeness, availability of instances or scenarios, and adjustment from an anchor. \"These heuristics are highly economical and usually effective, but they lead to systematic and predictable errors.\"",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "A Model of Investor Sentiment",
+   "url": "https://shleifer.scholars.harvard.edu/publications/model-investor-sentiment",
+   "publisher": "Journal of Financial Economics (Elsevier)",
+   "date": "1998",
+   "excerpt": "Abstract: \"underreaction of stock prices to news such as earnings announcements\" ... \"overreaction of stock prices to a series of good or bad news\" ... a model of investor sentiment \"based on psychological evidence\".",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "A Mind Is a Terrible Thing to Change: Confirmatory Bias in Financial Markets",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v30y2017i6p2066-2109..html",
+   "publisher": "Oxford University Press",
+   "date": "2017-06-01",
+   "excerpt": "We propose a model in which some traders may ignore new evidence inconsistent with their favorite hypothesis regarding the state of the world. The confirmatory bias provides a unified rationale for several existing stylized facts, including excess volatility, excess volume, and momentum. It also delivers novel predictions for which we find empirical support using data on analysts’ earnings forecasts: traders update beliefs depending on the sign of past signals and previous beliefs, and, at the stock level, differences of opinion are larger when past signals have different signs.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Biased Assimilation and Attitude Polarization: The Effects of Prior Theories on Subsequently Considered Evidence",
+   "url": "https://www.researchgate.net/profile/Lee_Ross/publication/232555483_Biased_Assimilation_and_Attitude_Polarization_The_Effects_of_Prior_Theories_on_Subsequently_Considered_Evidence/links/0fcfd5101570b5afbd000000.pdf",
+   "publisher": "American Psychological Association",
+   "date": "1979-11-01",
+   "excerpt": "two purported studies, one seemingly confirming and one seemingly disconfirming their existing beliefs … both proponents and opponents of capital punishment rated those results and procedures that confirmed their own beliefs … The net effect of such evaluations and opinion shifts was the postulated increase in attitude polarization.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Considering the opposite: A corrective strategy for social judgment",
+   "url": "https://www.causeweb.org/cause/node/7638",
+   "publisher": "American Psychological Association",
+   "date": "1984-12-01",
+   "excerpt": "It is proposed that several biases in social judgment result from a failure--first noted by Francis Bacon-- to consider possibilities at odds with beliefs and perceptions of the moment. … Subjects were induced to consider the opposite in two ways: through explicit instructions to do so and through stimulus materials that made opposite possibilities more salient. In both experiments the induction of a consider-the-opposite strategy had greater corrective effect than more demand-laden alternative instructions to be as fair and unbiased as possible.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Inefficiency in Analysts' Earnings Forecasts: Systematic Misreaction or Systematic Optimism?",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:54:y:1999:i:5:p:1777-1797",
+   "publisher": "American Finance Association",
+   "date": "1999",
+   "excerpt": "The evidence indicates that analysts underreact to negative information, but overreact to positive information. These results are consistent with systematic optimism in response to information.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Data Revisions Are Not Well Behaved",
+   "url": "https://doi.org/10.1111/j.1538-4616.2008.00115.x",
+   "publisher": "Wiley",
+   "excerpt": "We document the empirical properties of revisions to major macroeconomic variables in the United States. Our findings suggest that they do not satisfy simple desirable statistical properties. In particular, we find that these revisions do not have a zero mean, which indicates that the initial announcements by statistical agencies are biased. We also find that the revisions are quite large compared to the original variables and they are predictable using the information set at the time of the initial announcement, which means that the initial announcements of statistical agencies are not rational forecasts.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  }
+ ],
+ "words": 1035,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 932,
+ "queue_by": "editor",
+ "publish_at": "2027-02-13T04:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "GBPUSD",
+    "name": "GBP/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      1.3221
+     ],
+     [
+      "2026-07-01",
+      1.324
+     ],
+     [
+      "2026-07-02",
+      1.3306
+     ],
+     [
+      "2026-07-03",
+      1.3355
+     ],
+     [
+      "2026-07-06",
+      1.3345
+     ],
+     [
+      "2026-07-07",
+      1.3386
+     ],
+     [
+      "2026-07-08",
+      1.3348
+     ],
+     [
+      "2026-07-09",
+      1.3396
+     ],
+     [
+      "2026-07-10",
+      1.3423
+     ],
+     [
+      "2026-07-13",
+      1.3388
+     ],
+     [
+      "2026-07-14",
+      1.3384
+     ],
+     [
+      "2026-07-15",
+      1.3404
+     ],
+     [
+      "2026-07-16",
+      1.3511
+     ],
+     [
+      "2026-07-17",
+      1.3437
+     ],
+     [
+      "2026-07-20",
+      1.346
+     ],
+     [
+      "2026-07-21",
+      1.3401
+     ],
+     [
+      "2026-07-22",
+      1.3368
+     ],
+     [
+      "2026-07-23",
+      1.3352
+     ],
+     [
+      "2026-07-24",
+      1.3324
+     ],
+     [
+      "2026-07-27",
+      1.3317
+     ],
+     [
+      "2026-07-28",
+      1.3287
+     ],
+     [
+      "2026-07-29",
+      1.3289
+     ],
+     [
+      "2026-07-30",
+      1.3389
+     ],
+     [
+      "2026-07-31",
+      1.3421
+     ],
+     [
+      "2026-08-03",
+      1.347
+     ],
+     [
+      "2026-08-04",
+      1.3446
+     ],
+     [
+      "2026-08-05",
+      1.3479
+     ],
+     [
+      "2026-08-06",
+      1.3467
+     ],
+     [
+      "2026-08-07",
+      1.345
+     ],
+     [
+      "2026-08-10",
+      1.3504
+     ],
+     [
+      "2026-08-11",
+      1.35
+     ],
+     [
+      "2026-08-12",
+      1.3525
+     ],
+     [
+      "2026-08-13",
+      1.3492
+     ],
+     [
+      "2026-08-14",
+      1.3537
+     ],
+     [
+      "2026-08-17",
+      1.3559
+     ],
+     [
+      "2026-08-18",
+      1.3526
+     ],
+     [
+      "2026-08-19",
+      1.3556
+     ],
+     [
+      "2026-08-20",
+      1.3626
+     ],
+     [
+      "2026-08-21",
+      1.3656
+     ],
+     [
+      "2026-08-24",
+      1.3634
+     ],
+     [
+      "2026-08-25",
+      1.3632
+     ],
+     [
+      "2026-08-26",
+      1.363
+     ],
+     [
+      "2026-08-27",
+      1.3582
+     ],
+     [
+      "2026-08-28",
+      1.3583
+     ],
+     [
+      "2026-08-31",
+      1.3539
+     ],
+     [
+      "2026-09-01",
+      1.3531
+     ],
+     [
+      "2026-09-02",
+      1.3483
+     ],
+     [
+      "2026-09-03",
+      1.3497
+     ],
+     [
+      "2026-09-04",
+      1.353
+     ],
+     [
+      "2026-09-07",
+      1.3531
+     ],
+     [
+      "2026-09-08",
+      1.3546
+     ],
+     [
+      "2026-09-09",
+      1.3565
+     ],
+     [
+      "2026-09-10",
+      1.352
+     ],
+     [
+      "2026-09-11",
+      1.3508
+     ],
+     [
+      "2026-09-14",
+      1.3494
+     ],
+     [
+      "2026-09-15",
+      1.3483
+     ],
+     [
+      "2026-09-16",
+      1.3456
+     ],
+     [
+      "2026-09-17",
+      1.3376
+     ],
+     [
+      "2026-09-18",
+      1.3344
+     ],
+     [
+      "2026-09-21",
+      1.3395
+     ],
+     [
+      "2026-09-22",
+      1.3363
+     ],
+     [
+      "2026-09-23",
+      1.3276
+     ],
+     [
+      "2026-09-24",
+      1.322
+     ],
+     [
+      "2026-09-25",
+      1.3252
+     ],
+     [
+      "2026-09-28",
+      1.3263
+     ],
+     [
+      "2026-09-29",
+      1.3247
+     ],
+     [
+      "2026-09-30",
+      1.3286
+     ],
+     [
+      "2026-10-01",
+      1.3234
+     ],
+     [
+      "2026-10-02",
+      1.3201
+     ],
+     [
+      "2026-10-05",
+      1.3225
+     ],
+     [
+      "2026-10-06",
+      1.3276
+     ],
+     [
+      "2026-10-07",
+      1.3205
+     ],
+     [
+      "2026-10-08",
+      1.3207
+     ],
+     [
+      "2026-10-09",
+      1.322
+     ],
+     [
+      "2026-10-12",
+      1.3235
+     ],
+     [
+      "2026-10-13",
+      1.3247
+     ],
+     [
+      "2026-10-14",
+      1.3267
+     ],
+     [
+      "2026-10-15",
+      1.3247
+     ],
+     [
+      "2026-10-16",
+      1.3335
+     ],
+     [
+      "2026-10-19",
+      1.3331
+     ],
+     [
+      "2026-10-20",
+      1.3347
+     ],
+     [
+      "2026-10-21",
+      1.3402
+     ],
+     [
+      "2026-10-22",
+      1.3376
+     ],
+     [
+      "2026-10-23",
+      1.3368
+     ],
+     [
+      "2026-10-26",
+      1.3348
+     ],
+     [
+      "2026-10-27",
+      1.3328
+     ],
+     [
+      "2026-10-28",
+      1.3288
+     ],
+     [
+      "2026-10-29",
+      1.3317
+     ],
+     [
+      "2026-10-30",
+      1.3399
+     ],
+     [
+      "2026-11-02",
+      1.3419
+     ],
+     [
+      "2026-11-03",
+      1.3411
+     ],
+     [
+      "2026-11-04",
+      1.35
+     ],
+     [
+      "2026-11-05",
+      1.3459
+     ],
+     [
+      "2026-11-06",
+      1.3385
+     ],
+     [
+      "2026-11-09",
+      1.3416
+     ],
+     [
+      "2026-11-10",
+      1.3423
+     ],
+     [
+      "2026-11-11",
+      1.3307
+     ],
+     [
+      "2026-11-12",
+      1.3256
+     ],
+     [
+      "2026-11-13",
+      1.3227
+     ],
+     [
+      "2026-11-16",
+      1.3198
+     ],
+     [
+      "2026-11-17",
+      1.3191
+     ],
+     [
+      "2026-11-18",
+      1.3168
+     ],
+     [
+      "2026-11-19",
+      1.3151
+     ],
+     [
+      "2026-11-20",
+      1.3125
+     ],
+     [
+      "2026-11-23",
+      1.3074
+     ],
+     [
+      "2026-11-24",
+      1.3098
+     ],
+     [
+      "2026-11-25",
+      1.306
+     ],
+     [
+      "2026-11-26",
+      1.3104
+     ],
+     [
+      "2026-11-27",
+      1.3122
+     ],
+     [
+      "2026-11-30",
+      1.3048
+     ],
+     [
+      "2026-12-01",
+      1.3056
+     ],
+     [
+      "2026-12-02",
+      1.3019
+     ],
+     [
+      "2026-12-03",
+      1.2982
+     ],
+     [
+      "2026-12-04",
+      1.2949
+     ],
+     [
+      "2026-12-07",
+      1.2986
+     ],
+     [
+      "2026-12-08",
+      1.2991
+     ],
+     [
+      "2026-12-09",
+      1.3047
+     ],
+     [
+      "2026-12-10",
+      1.3013
+     ],
+     [
+      "2026-12-11",
+      1.2957
+     ],
+     [
+      "2026-12-14",
+      1.2873
+     ],
+     [
+      "2026-12-15",
+      1.2825
+     ],
+     [
+      "2026-12-16",
+      1.276
+     ],
+     [
+      "2026-12-17",
+      1.2774
+     ],
+     [
+      "2026-12-18",
+      1.2796
+     ],
+     [
+      "2026-12-21",
+      1.2786
+     ],
+     [
+      "2026-12-22",
+      1.2786
+     ]
+    ]
+   },
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}

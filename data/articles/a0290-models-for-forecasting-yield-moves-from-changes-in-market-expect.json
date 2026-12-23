@@ -1,0 +1,1673 @@
+{
+ "slug": "a0290-models-for-forecasting-yield-moves-from-changes-in-market-expect",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:46:07+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3,
+     5,
+     7
+    ],
+    [
+     4,
+     10,
+     3
+    ],
+    [
+     6,
+     8,
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     9,
+     15
+    ],
+    [
+     9
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14,
+     15
+    ]
+   ],
+   [
+    [
+     12,
+     5
+    ],
+    [
+     14,
+     3
+    ],
+    [
+     9,
+     15
+    ],
+    [
+     3,
+     13
+    ]
+   ],
+   [
+    [
+     5,
+     12
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     4,
+     8
+    ],
+    [
+     14
+    ],
+    [
+     3,
+     8,
+     1
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     14
+    ],
+    [
+     13,
+     11
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    12
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    9
+   ],
+   [
+    15
+   ]
+  ],
+  "mistakes": [
+   [
+    12
+   ],
+   [
+    13
+   ],
+   [
+    14
+   ],
+   [
+    9
+   ]
+  ],
+  "terms": [
+   [
+    9
+   ],
+   [
+    12
+   ],
+   [
+    13
+   ],
+   [
+    12
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "25 × 96.3 ÷ 100",
+      "result": "24.075",
+      "given": {}
+     },
+     {
+      "expr": "25 - 24.075",
+      "result": "0.925",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.64 - 4.14",
+      "result": "0.50",
+      "given": {}
+     },
+     {
+      "expr": "4.6 - 4.1",
+      "result": "0.5",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(4.14 + 4.64 + 4.6 + 4.1) ÷ 4",
+      "result": "4.37",
+      "given": {}
+     },
+     {
+      "expr": "4.86 - 4.37",
+      "result": "0.49",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.8 × 25",
+      "result": "20",
+      "given": {
+       "hypothetical sensitivity": 0.8,
+       "hypothetical repricing (bp)": 25
+      }
+     }
+    ],
+    [
+     {
+      "expr": "4.86 - 4.74",
+      "result": "0.12",
+      "given": {}
+     },
+     {
+      "expr": "5.02 - 4.88",
+      "result": "0.14",
+      "given": {}
+     },
+     {
+      "expr": "5.02 - 4.86",
+      "result": "0.16",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1.15 ÷ 4.17 × 100",
+      "result": "27.6",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "مدل‌های پیش‌بینی حرکت بازده بر اساس تغییرات انتظارات بازار",
+   "dek": "بیاموزید که چگونه حرکت بازده اوراق خزانه را به دو جزء تغییر مسیر مورد انتظار نرخ سیاستی و صرف دوره تجزیه کنید و با شگفتی سیاستی، مسیر قیمت‌گذاری‌شده در آتی‌ها و پیش‌بینی‌های فدرال رزرو، یک مدل سادهٔ پیش‌بینی بسازید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: افزایش نرخ کاملاً پیش‌بینی‌شده و بازده‌هایی که پایین آمدند",
+     "t": [
+      "فدرال رزرو در 9 دسامبر دامنهٔ نرخ وجوه فدرال را 25 واحد پایه بالا برد و به 4.00 تا 4.25 درصد رساند. پیش از جلسه، CME FedWatch احتمال افزایش یک‌چهارم واحدی را حدود 96.3 درصد نشان می‌داد. با این حال، در هفتهٔ جلسه بازده ده‌ساله 13 واحد پایه افت کرد و به 4.88 درصد رسید و بازده دوساله 5 واحد پایه پایین آمد و به 4.74 درصد رسید. پیش از گزارش اشتغال نوامبر نیز آتی‌ها 27 واحد پایه افزایش برای دسامبر و 84 واحد پایه برای یک سال آینده را قیمت می‌کردند.",
+      "پیش‌بینی‌های اقتصادی فدرال رزرو میانهٔ نرخ وجوه را برای پایان 2026، 2027، 2028 و بلندمدت به‌ترتیب 4.1، 4.6، 4.1 و 3.4 درصد نشان می‌دهد و هشت نفر از 18 سیاست‌گذار احتمال افزایش سوم را هم مطرح کرده‌اند. قراردادهای آتی نیز میانگین نرخ را تا ژوئن 2027 حدود 4.64 درصد در برابر 4.14 درصد کنونی قیمت‌گذاری می‌کنند.",
+      "بازده ده‌ساله و دوساله در 18 دسامبر به‌ترتیب 4.98 و 4.81 درصد بودند و در 21 دسامبر بازده دوساله به 4.86 درصد و بازده ده‌ساله به 5.02 درصد رسیده و شاخص دلار در 106.16 است. پرسش این مقاله همین است: کدام بخش از این حرکت‌ها از تغییر انتظارات می‌آید و چگونه می‌توان آن را مدل کرد؟"
+     ]
+    },
+    {
+     "h": "مفهوم: بازده برابر مسیر مورد انتظار به‌علاوهٔ صرف دوره",
+     "t": [
+      "در چارچوب فرضیهٔ انتظارات، بازده یک اوراق با سررسید n تقریباً میانگین نرخ‌های کوتاه‌مدت مورد انتظار در طول عمر آن است، به‌علاوهٔ صرف دوره (Term Premium)؛ جبرانی که سرمایه‌گذار برای پذیرش ریسک نگهداری اوراق بلندمدت می‌خواهد. پس هر مدل پیش‌بینی حرکت بازده باید دو چیز را جدا پیش‌بینی کند: تغییر مسیر مورد انتظار نرخ و تغییر صرف دوره.",
+      "برای نمونه، بازده ده‌ساله در 2 دسامبر سال گذشته 4.17 درصد بود که 3.02 درصد آن مسیر نرخ مورد انتظار و 1.15 واحد درصد آن صرف دوره برآورد شد. مدل‌های مختلف فدرال رزرو همین مفهوم را در تاریخ‌های مختلف حدود 0.6، 0.9 و 1.3 واحد درصد برآورد کرده‌اند؛ یعنی صرف دوره متغیری مدل‌وابسته است، نه عددی مشاهده‌پذیر.",
+      "نکتهٔ کلیدی: آنچه بازده را جابه‌جا می‌کند خود تصمیم نیست، بلکه بخش پیش‌بینی‌نشدهٔ آن و تغییر انتظار از مسیر آینده است."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: شگفتی، عامل مسیر و برتری آتی‌ها",
+     "t": [
+      "Kuttner با دادهٔ آتی‌های وجوه فدرال، تغییر نرخ هدف را به جزء پیش‌بینی‌شده و پیش‌بینی‌نشده تفکیک کرد: پاسخ بازده اوراق به تغییرات پیش‌بینی‌شده عملاً صفر و به تغییرات پیش‌بینی‌نشده بزرگ و بسیار معنادار است. او نشان داد این موضوع شکست فرضیهٔ انتظارات در بخش کوتاه منحنی را هم توضیح می‌دهد.",
+      "Gürkaynak، Sack و Swanson نشان دادند یک عامل برای توضیح اثر سیاست پولی کافی نیست و دو عامل لازم است: عامل نرخ هدف فعلی و عامل مسیر آیندهٔ سیاست. اثر بیانیه‌ها، که عمدتاً از کانال عامل مسیر عمل می‌کنند، بر بازده‌های بلندمدت خزانه بسیار بیشتر از اثر خود تصمیم است.",
+      "همین پژوهشگران در مقایسهٔ ابزارهای بازار برای پیش‌بینی سیاست پولی دریافتند آتی‌های وجوه فدرال تا افق شش ماه بر همهٔ ابزارهای دیگر برتری دارند و در افق‌های بلندتر قدرت پیش‌بینی بسیاری از ابزارها مشابه است. Adrian، Crump و Moench نیز با رگرسیون‌های خطی، قیمت‌گذاری ساختار زمانی را مدل کردند و آزمون‌ها مدلی با پنج مؤلفهٔ اصلی بازده را ترجیح دادند؛ چارچوبی که برآورد صرف دوره را ممکن می‌کند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: یک مدل سه‌مرحله‌ای پیش‌بینی",
+     "t": [
+      "مرحلهٔ اول، شگفتی: تغییر واقعی نرخ منهای تغییر مورد انتظار را از احتمال‌های ضمنی آتی‌ها یا بازارهای پیش‌بینی حساب کنید. فقط این بخش باید در پیش‌بینی واکنش روز تصمیم وارد شود.",
+      "مرحلهٔ دوم، تغییر مسیر: اختلاف نرخ ضمنی آتی‌ها برای افق شش ماه با نرخ فعلی را پیش و پس از هر رویداد ثبت کنید و تغییر آن را متغیر توضیحی بازده دوساله بگیرید؛ چون برتری آتی‌ها تا همین افق مستند است.",
+      "مرحلهٔ سوم، باقیمانده: بازده را منهای میانگین مسیر مورد انتظار کنید؛ آنچه می‌ماند صرف دوره به‌علاوهٔ خطای مدل است و برای پیش‌بینی آن باید به مدل‌های ساختار زمانی رجوع کرد.",
+      "رویدادهای داده‌ای را جدا وزن دهید؛ برای نمونه، انتشار خرده‌فروشی معمولاً بازده دوساله و ده‌ساله را هر کدام حدود 3 واحد پایه جابه‌جا می‌کند، در حالی که بیانیهٔ فدرال رزرو می‌تواند اثری چندبرابر داشته باشد."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: تجزیهٔ حرکت بازده دوساله",
+     "t": [
+      "گام 1، شگفتی تصمیم دسامبر: با احتمال 96.3 درصد برای افزایش 25 واحد پایه، تغییر مورد انتظار 24.075 واحد پایه و شگفتی فقط 0.925 واحد پایه بود. طبق یافتهٔ Kuttner، چنین شگفتی ناچیزی نباید بازده را محسوس جابه‌جا کند؛ پس افت هفتگی بازده‌ها باید از کانال مسیر یا صرف دوره آمده باشد.",
+      "گام 2، مسیر قیمت‌گذاری‌شده: اختلاف نرخ ضمنی ژوئن 2027 یعنی 4.64 درصد با نرخ کنونی 4.14 درصد، 0.50 واحد درصد یا دو افزایش یک‌چهارم واحدی است. میانهٔ پیش‌بینی فدرال برای 2027 نسبت به 2026 نیز 0.5 واحد درصد بالاتر است؛ بنابراین بازار و فدرال رزرو دربارهٔ مسیر سال آینده هم‌نظرند.",
+      "گام 3، بازده منصفانهٔ انتظاری: میانگین ساده چهار نقطهٔ مسیر، یعنی 4.14، 4.64، 4.6 و 4.1 درصد، برابر 4.37 درصد است. بازده دوسالهٔ 4.86 درصدی 0.49 واحد درصد بالاتر از این میانگین است؛ این فاصله صرف دوره به‌علاوهٔ خطای تقریب مسیر است، نه سود تضمین‌شده.",
+      "گام 4، قاعدهٔ پیش‌بینی: اگر ضریب حساسیت بازده دوساله به تغییر مسیر شش‌ماهه به‌طور فرضی 0.8 باشد و بازار یک افزایش 25 واحد پایه‌ای دیگر را قیمت کند، مدل افزایش حدود 20 واحد پایه‌ای بازده دوساله را پیش‌بینی می‌کند. این ضریب باید از رگرسیون روی رویدادهای گذشته برآورد شود.",
+      "گام 5، کنترل با داده: از 11 تا 21 دسامبر بازده دوساله از 4.74 به 4.86 درصد، یعنی 0.12 واحد درصد، و ده‌ساله از 4.88 به 5.02 درصد، یعنی 0.14 واحد درصد، بالا رفت. شیب ده‌ساله منهای دوساله اکنون 0.16 واحد درصد است؛ حرکت تقریباً موازی نشان می‌دهد هم مسیر و هم صرف دوره در آن سهم داشته‌اند.",
+      "گام 6، وزن صرف دوره: در تجزیهٔ 2 دسامبر سال گذشته، صرف دوره 1.15 واحد درصد از 4.17 درصد بازده ده‌ساله، یعنی حدود 27.6 درصد آن، بود. هرچه این سهم بزرگ‌تر باشد، مدلی که فقط بر انتظار نرخ تکیه دارد خطای بیشتری در سررسیدهای بلند خواهد داشت."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "صرف دوره مدل‌وابسته است و سه مدل فدرال رزرو آن را بین حدود 0.6 تا 1.3 واحد درصد برآورد کرده‌اند؛ پیش‌بینی مبتنی بر یک مدل را بدون مقایسه با مدل‌های دیگر قطعی ندانید.",
+      "قدرت پیش‌بینی آتی‌ها پس از افق شش ماه کاهش می‌یابد؛ استفاده از قیمت‌گذاری سال‌های دور برای پیش‌بینی بازده کوتاه‌مدت، دقت کاذب ایجاد می‌کند.",
+      "بیانیه و پیش‌بینی‌های فدرال رزرو می‌توانند مسیر را بی‌آنکه نرخ تغییر کند جابه‌جا کنند؛ همان‌طور که در جلسهٔ دسامبر بازده ده‌ساله با وجود افزایش نرخ حدود 5.5 واحد پایه پایین آمد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "شگفتی را از احتمال‌های ضمنی پیش از رویداد حساب کرده‌اید، نه از خود تصمیم.",
+    "مسیر ضمنی آتی‌ها را پیش و پس از هر رویداد ثبت کرده‌اید.",
+    "مسیر بازار را با میانهٔ پیش‌بینی‌های فدرال رزرو مقایسه کرده‌اید.",
+    "باقیماندهٔ بازده از مسیر را با برآوردهای صرف دوره سنجیده‌اید.",
+    "ضریب حساسیت را از رگرسیون روی رویدادهای گذشته برآورد کرده‌اید، نه با حدس."
+   ],
+   "mistakes": [
+    "نسبت دادن حرکت بازده به تصمیمی که بازار پیش‌تر کاملاً قیمت کرده بود.",
+    "نادیده گرفتن عامل مسیر و اثر بیانیه بر بازده‌های بلندمدت.",
+    "استفاده از قیمت آتی‌های دوردست با همان اعتماد افق شش‌ماهه.",
+    "برخورد با صرف دوره به‌عنوان عددی ثابت و مشاهده‌پذیر."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "صرف دوره؛ بخشی از بازده بلندمدت که فراتر از میانگین نرخ‌های کوتاه‌مدت مورد انتظار است."
+    ],
+    [
+     "Policy Surprise",
+     "شگفتی سیاستی؛ بخش پیش‌بینی‌نشدهٔ تغییر نرخ که از قیمت آتی‌ها پیش از تصمیم استخراج می‌شود."
+    ],
+    [
+     "Path Factor",
+     "عامل مسیر؛ مؤلفه‌ای از واکنش بازار که تغییر انتظار از سیاست آینده را می‌سنجد."
+    ],
+    [
+     "Expectations Hypothesis",
+     "فرضیهٔ انتظارات؛ این ایده که بازده بلندمدت میانگین نرخ‌های کوتاه‌مدت مورد انتظار است."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Treasury Rate Regime After the Fed's Hike: Yields Fall on the Week as Futures Price Two More Increases",
+   "url": "https://leprivatebanker.com/2026/12/11/treasury-rate-regime-after-the-feds-hike-yields-fall-on-the-week-as-futures-price-two-more-increases/",
+   "publisher": "The Private Banker",
+   "date": "2026-12-11",
+   "excerpt": "The Federal Reserve raised its policy rate by a quarter point, to 4.00–4.25%, on Wednesday ... the 10-year yield fell 13 basis points to 4.88%, the 2-year fell 5 basis points to 4.74% ... stands at 87.6, the 75th percentile of the past year, from 90.8 and the 78th percentile a week ago ... retail sales on Dec. 16 typically move the 2-year and 10-year yields by about 3 basis points each ... Those contracts imply an average rate of 4.64% by June 2027, against 4.14% now",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Summary of Economic Projections, December 9, 2026 (Table 1)",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+   "publisher": "Federal Open Market Committee",
+   "date": "2026-12-09",
+   "excerpt": "Unemployment rate | 4.1 | 4.2 | 4.2 | 4.2 | 4.2; Core PCE inflation | 3.3 | 2.7 | 2.3 | 2.0 |; Federal funds rate | 4.1 | 4.6 | 4.1 | 3.6 | 3.4 (columns: 2026 | 2027 | 2028 | 2029 | Longer run; median)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Kalshi Traders Price Near-Certain Fed Rate Hike for December 9, Even After Jobs Miss",
+   "url": "https://defirate.com/news/kalshi-traders-fed-rate-hike-december/",
+   "publisher": "DeFi Rate",
+   "date": "2026-12-07",
+   "excerpt": "Kalshi and Polymarket traders are treating a quarter-point Fed rate increase on Wednesday as close to settled. The \"Hike 25bps\" outcome showed 97% on Kalshi Monday, with Yes shares at 98 cents. Kalshi's separate Fed rate odds page puts a hike of any size at 99% and a cut of any size at 2%. It showed \"above 4.00%\" at 98%, which would require a hike from the current 3.75%-4.00% range. CME FedWatch put a quarter-point move at about 96.3% on Monday, per CNBC. CME FedWatch showed roughly 69% odds of two quarter-point hikes by the January 27 meeting. [Kalshi table: Hike 25 bps 97%; Fed maintains rate 3%; Hike more than 25 bps 2%]",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Treasury Yields Snapshot: December 18, 2026",
+   "url": "https://www.advisorperspectives.com/dshort/updates/2026/12/18/treasury-yields-snapshot-december-18-2026",
+   "publisher": "Advisor Perspectives",
+   "date": "2026-12-18",
+   "excerpt": "The yield on the 10-year note finished December 18, 2026 at 4.98% while the 2-year note ended at 4.81%. ... The last time the spread was negative was on September 5, 2024. ... finally settled in positive territory at the end of that year where it has been ever since.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "US payrolls fall by 6,000 in November, weakening the case for rapid Fed hikes",
+   "url": "https://www.marketpulse.com/markets/us-payrolls-fall-by-6000-in-november-weakening-the-case-for-rapid-fed-hikes/",
+   "publisher": "MarketPulse",
+   "date": "2026-12-04",
+   "excerpt": "Before the release, fed funds futures priced in 27 basis points of tightening in December and 84 basis points over the coming year. A 25-basis-point hike in December remains likely, but the report weakens the case for larger or rapid follow-up hikes in 2027.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "web",
+   "title": "Market Yield on U.S. Treasury Securities at 2-Year Constant Maturity (DGS2)",
+   "url": "https://fred.stlouisfed.org/series/DGS2",
+   "publisher": "Federal Reserve Bank of St. Louis (FRED)",
+   "date": "2026-12-21",
+   "excerpt": "DGS2, 2-year Treasury constant maturity yield: 2026-12-21: 4.86 Percent, Not Seasonally Adjusted, Daily",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "web",
+   "title": "Term premium explained (December 2026)",
+   "url": "https://news.ifyouspent.com/en/news/term-premium-explained-december-2026",
+   "publisher": "ifyouspent.com",
+   "date": "2026-12-02",
+   "excerpt": "on December 2, 2025, the same page shows a 10-year yield of 4.17%, split into 3.02% of expected rates and a term premium of 1.15 percentage points. ... is a five-factor, no-arbitrage model of Treasury yields. ... It is a three-factor model fitted to Treasury yields since 1990 ... is a three-factor model re-estimated daily. ... So three Fed-system models put the same concept at roughly 0.6, 0.9 and 1.3 percentage points, on different dates. ... 10-year Treasury yields rose by more than 100 basis points from early July to the end of October 2023 ... a variety of models attributed a significant portion of that year's increase in longer-term yields to higher term premiums. ... the $1.725 trillion in purchases made between December 2008 and March 2010 ... reduced the 10-year term premium by between 38 and 82 basis points. ... would lose roughly 4% of its price if its yield rose by 0.5 percentage point",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "news",
+   "title": "No Surprise on Rate Hike, Plenty on What’s Ahead",
+   "url": "https://www.cboe.com/insights/posts/no-surprise-on-rate-hike-plenty-on-whats-ahead/",
+   "publisher": "Cboe Global Markets",
+   "date": "2026-12-09",
+   "excerpt": "There were no surprises on the Federal Reserve’s decision to raise interest rates by a quarter point today … which had policymakers penciling in two quarter-point hikes next year, compared with none at September’s meeting … eight of the 18 policymakers think a third hike might be needed … Treasury yields fell despite potential rate hikes ahead.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "news",
+   "title": "Hawkish Hike, Weaker Dollar: Inside the Fed Day Reversal",
+   "url": "https://www.babypips.com/news/headline-hawkish-hike-weaker-dollar-inside-fed-day-reversal-2026-12-10",
+   "publisher": "BabyPips",
+   "date": "2026-12-10",
+   "excerpt": "raised interest rates by 25 basis points to a 4.00% to 4.25% range during their December 2026 meeting ... voted unanimously in favor of the hike ... initially spiked on the hike announcement but wound up erasing these gains and more ... ultimately closing about 0.14% lower. ... fell 5.5 basis points to about 4.96%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Monetary policy surprises and interest rates: Evidence from the Fed funds futures market",
+   "url": "https://ideas.repec.org/a/eee/moneco/v47y2001i3p523-544.html",
+   "publisher": "Elsevier",
+   "date": "2001-06-01",
+   "excerpt": "using data from the futures market for federal funds to separate changes in the target funds rate into anticipated and unanticipated components. Bond rates' response to anticipated changes is essentially zero, while their response to unanticipated movements is large and highly significant. Surprise policy actions have little effect on near-term expectations of future actions, which helps explain the failure of the expectations hypothesis on the short end of the yield curve.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Do Actions Speak Louder Than Words? The Response of Asset Prices to Monetary Policy Actions and Statements",
+   "url": "https://ijcb.org/journal/ijcb05q2a2.htm",
+   "publisher": "International Journal of Central Banking",
+   "date": "2005-05-01",
+   "excerpt": "We test whether these effects are adequately captured by a single factor ... we find that two factors are required ... a \"current federal funds rate target\" factor and a \"future path of policy\" factor ... both monetary policy actions and statements have important but differing effects on asset prices, with statements having a much greater impact on longer-term Treasury yields.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Market-Based Measures of Monetary Policy Expectations",
+   "url": "https://econpapers.repec.org/RePEc:bes:jnlbes:v:25:y:2007:p:201-212",
+   "publisher": "American Statistical Association",
+   "date": "2007-04-01",
+   "excerpt": "federal funds futures dominate all the other securities in forecasting monetary policy at horizons out to six months. For longer horizons, the predictive power of many of the instruments we consider is very similar.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Pricing the term structure with linear regressions",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:110:y:2013:i:1:p:110-138",
+   "publisher": "Elsevier",
+   "date": "2013-10-01",
+   "excerpt": "We show how to price the time series and cross section of the term structure of interest rates. ... Specification tests favor a model with five principal components of yields.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 15
+  }
+ ],
+ "words": 1250,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 290,
+ "queue_by": "omid",
+ "publish_at": "2027-02-14T00:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}

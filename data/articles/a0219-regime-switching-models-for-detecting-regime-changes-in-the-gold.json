@@ -1,0 +1,1639 @@
+{
+ "slug": "a0219-regime-switching-models-for-detecting-regime-changes-in-the-gold",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:46:00+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "GOLD",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-22",
+   "close": 3607.3,
+   "chg_1d": -0.79,
+   "chg_1w": -3.5,
+   "chg_1m": 2.61,
+   "chg_1y": -17.78,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     9
+    ],
+    [
+     6
+    ],
+    [
+     6
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9,
+     11
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     8
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3
+    ],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "li",
+    "li",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    6
+   ],
+   [
+    6
+   ],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "-17.78 ÷ 7.85",
+      "result": "-2.26",
+      "given": {}
+     },
+     {
+      "expr": "2.61 ÷ 2.18",
+      "result": "1.20",
+      "given": {}
+     },
+     {
+      "expr": "-3.5 ÷ 0.23",
+      "result": "-15.22",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "-16 ÷ 6",
+      "result": "-2.67",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1 ÷ (1 - 0.95)",
+      "result": "20",
+      "given": {
+       "hypothetical stay probability, regime 1 (weekly)": 0.95,
+       "hypothetical stay probability, regime 2 (weekly)": 0.9
+      }
+     },
+     {
+      "expr": "1 ÷ (1 - 0.90)",
+      "result": "10",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.80 × 0.95 + (1 - 0.80) × (1 - 0.90)",
+      "result": "0.78",
+      "given": {
+       "hypothetical stay probability, regime 1 (weekly)": 0.95,
+       "hypothetical stay probability, regime 2 (weekly)": 0.9,
+       "hypothetical last week's filtered probability, regime 1": 0.8
+      }
+     },
+     {
+      "expr": "1 - 0.78",
+      "result": "0.22",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.78 × 0.15",
+      "result": "0.117",
+      "given": {
+       "hypothetical likelihood, regime 1": 0.15,
+       "hypothetical likelihood, regime 2": 0.6
+      }
+     },
+     {
+      "expr": "0.117 + 0.22 × 0.60",
+      "result": "0.249",
+      "given": {}
+     },
+     {
+      "expr": "0.117 ÷ 0.249",
+      "result": "0.4699",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.4699",
+      "result": "0.47",
+      "given": {}
+     },
+     {
+      "expr": "1 - 0.47",
+      "result": "0.53",
+      "given": {}
+     },
+     {
+      "expr": "0.47 × -2.26 + 0.53 × 1.20",
+      "result": "-0.43",
+      "given": {}
+     },
+     {
+      "expr": "100000 × 0.43",
+      "result": "43000",
+      "given": {
+       "hypothetical gold position (USD)": 100000
+      }
+     },
+     {
+      "expr": "100000 × 2.26",
+      "result": "226000",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     {
+      "expr": "0.78 - 0.4699",
+      "result": "0.3101",
+      "given": {}
+     }
+    ],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "مدل‌های رژیم‌سوئیچینگ برای تشخیص تغییر رژیم در همبستگی طلا و دلار",
+   "dek": "بیاموزید که مدل مارکوف‌سوئیچینگ همیلتون چگونه رابطهٔ طلا و شاخص دلار را به رژیم‌های پنهان تقسیم می‌کند، و احتمال فیلترشدهٔ هر رژیم و ضریب پوشش وابسته به آن را چگونه با دادهٔ دسامبر 2026 گام‌به‌گام به‌روز کنید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: دلاری که بالا رفت و طلایی که دنبالش به کف نرفت",
+     "t": [
+      "شاخص دلار آمریکا (DXY) در 14 دسامبر تا 105.84 بالا رفت که نزدیک بالاترین سطح از مارس 2025 است. به نوشتهٔ کیتکو، از آن زمان شاخص دلار حدود 6 درصد رشد کرده و طلا حدود 16 درصد افت کرده است؛ اما این بار طلا همراه با صعود دلار به کف تازه نرسید.",
+      "دادهٔ ثبت‌شده در سایت همین دوگانگی را نشان می‌دهد: قیمت پایانی طلا در 22 دسامبر 3607.3 دلار بوده و تغییر یک‌ساله‌اش -17.78 درصد بوده، درحالی‌که شاخص دلار با 106.16 واحد در 21 دسامبر طی یک سال 7.85 درصد بالا رفته است. در افق یک‌ماهه اما هر دو مثبت‌اند: طلا 2.61 درصد و دلار 2.18 درصد.",
+      "گزارش‌های همین ماه بازده واقعی بالاتر و دلار قوی‌تر را عامل فشار بر طلا می‌دانند؛ در 8 دسامبر بازده واقعی ده‌ساله نزدیک 2.87 درصد و رشد 5.5 درصدی شاخص دلار تا 104.8 گزارش شده بود. پرسش اصلی این است که آیا رابطهٔ منفی کلاسیک طلا و دلار شکسته، یا بازار فقط وارد رژیم دیگری شده است."
+     ]
+    },
+    {
+     "h": "مفهوم: رژیم پنهان، ماتریس انتقال و احتمال فیلترشده",
+     "t": [
+      "مدل رژیم‌سوئیچینگ مارکوف (Markov Regime-Switching) که همیلتون معرفی کرد، فرض می‌کند پارامترهای یک سری زمانی با جابه‌جایی‌های گسسته و گاه‌به‌گاهِ یک متغیر وضعیتِ مشاهده‌نشده تغییر می‌کنند. الگوریتم فیلتر احتمال هر رژیم را از داده استنتاج می‌کند و پارامترها همزمان با روش حداکثر درست‌نمایی برآورد می‌شوند.",
+      "برای جفت طلا–دلار، متغیر وضعیت را دو مقداری تعریف می‌کنیم: رژیم «پوشش کلاسیک» که در آن صعود طلا با تضعیف دلار همراه است، و رژیم «جداشدگی» که در آن هر دو با هم بالا یا پایین می‌روند. میانگین بازده، واریانس و همبستگی در هر رژیم جداگانه برآورد می‌شود.",
+      "ماتریس انتقال: احتمال ماندن در رژیم i را p_ii می‌نامیم؛ طول عمر مورد انتظار آن رژیم برابر 1 تقسیم بر (1 منهای p_ii) است. هرچه p_ii به یک نزدیک‌تر باشد، رژیم پایدارتر است.",
+      "احتمال فیلترشده: در هر دوره، احتمال دورهٔ قبل ابتدا با ماتریس انتقال «پیش‌بینی» و سپس با درست‌نمایی مشاهدهٔ تازه طبق قاعدهٔ بیز «به‌روز» می‌شود.",
+      "تفاوت با همبستگی شرطی پویا (DCC): مدل انگل همبستگی را پیوسته و هموار تغییر می‌دهد، درحالی‌که مدل رژیمی شکست‌های ناگهانی را بهتر بازنمایی می‌کند. این دو رقیب نیستند و می‌توان DCC را درون هر رژیم برآورد کرد."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: رژیم‌ها پیامد اقتصادی دارند",
+     "t": [
+      "همیلتون در کاربرد تجربی خود نشان داد گذار دوره‌ای از رشد مثبت به رشد منفی ویژگی تکرارشوندهٔ چرخهٔ تجاری آمریکاست و رکود معمول با افت دائمی 3 درصدی سطح تولید ناخالص ملی همراه است؛ یعنی رژیم برآوردشده صرفاً برچسب آماری نیست.",
+      "انگ و بکرت نشان دادند همبستگی بازده سهام بین‌المللی در بازارهای نزولی پرنوسان افزایش می‌یابد. به گفتهٔ آن‌ها هزینهٔ نادیده گرفتن رژیم‌ها برای سبد تمام‌سهام کوچک است، اما وقتی دارایی بدون ریسک شرطی در سبد باشد بزرگ می‌شود؛ وضعیتی شبیه سرمایه‌گذاری که میان طلا و دلار نقد جابه‌جا می‌شود.",
+      "همین نویسندگان در نرخ بهره دریافتند مدل‌های رژیمی خارج از نمونه بهتر از مدل‌های تک‌رژیمی پیش‌بینی می‌کنند و افزودن اطلاعات بین‌المللی، طبقه‌بندی رژیم را بهبود می‌دهد.",
+      "ربوردو با تابع کاپولا برای مجموعهٔ گسترده‌ای از ارزها وابستگی میانگین مثبت و معنادار میان طلا و کاهش ارزش دلار، و وابستگی دنباله‌ای متقارن یافت؛ پس رژیم «پوشش کلاسیک» پشتوانهٔ تجربی دارد. در مقابل، باور و لوسی نشان دادند خاصیت پناهگاه امن طلا در برابر سهام کوتاه‌عمر است؛ شاهدی بر زمان‌متغیر بودن رابطه‌های طلا."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: از برآورد رژیم تا ضریب پوشش وزنی",
+     "t": [
+      "انتخاب بسامد: بازده هفتگی معمولاً میان نویز روزانه و کندی داده‌های ماهانه تعادل برقرار می‌کند. در مثال پایین می‌بینید که نسبت حرکت طلا به دلار در افق‌های مختلف چقدر متفاوت است و بسامد نامناسب می‌تواند رژیم کاذب بسازد.",
+      "مشخص‌سازی: مدل دومتغیرهٔ بازده طلا و DXY با میانگین، واریانس و همبستگی وابسته به رژیم. با دو رژیم شروع کنید و رژیم سوم را فقط وقتی بیفزایید که معیار اطلاعاتی بهبود جدی نشان دهد.",
+      "احتمال انتقال متغیر با زمان: هم‌راستا با یافتهٔ انگ و بکرت دربارهٔ اطلاعات بین‌المللی، احتمال انتقال را می‌توان تابع بازده واقعی یا تفاوت نرخ بهره کرد.",
+      "قاعدهٔ تصمیم: به‌جای برچسب قطعی، ضریب پوشش را میانگین وزنی ضرایب دو رژیم با وزن احتمال فیلترشده بگیرید تا تصمیم با میزان اطمینان مدل متناسب شود.",
+      "اعتبارسنجی: پایداری رژیم‌ها را با پنجره‌های غلتان و خارج از نمونه بسنجید؛ رژیمی که هر چند هفته عوض می‌شود به احتمال زیاد نویز است، نه ساختار."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: به‌روزرسانی احتمال رژیم طلا–دلار",
+     "t": [
+      "گام 1: نسبت حرکت طلا به حرکت دلار در افق یک‌ساله -2.26، در افق یک‌ماهه 1.20 و در افق یک‌هفته -15.22 است. عدد آخر به‌دلیل حرکت ناچیز 0.23 درصدی دلار عملاً بی‌معناست و نشان می‌دهد چرا افق کوتاه رژیم کاذب می‌سازد.",
+      "گام 2: از ارقام کیتکو، نسبت افت طلا به رشد دلار از مارس 2025 حدود -2.67 است که به ضریب یک‌سالهٔ سایت نزدیک است؛ پس رژیم کلاسیک در افق بلند غالب بوده و نشانهٔ جداشدگی فقط در افق یک‌ماهه دیده می‌شود.",
+      "گام 3: با احتمال‌های ماندن فرضی هفتگی 0.95 برای رژیم کلاسیک و 0.90 برای رژیم جداشدگی، طول عمر مورد انتظار آن‌ها به‌ترتیب 20 و 10 هفته است.",
+      "گام 4 (پیش‌بینی): اگر احتمال فیلترشدهٔ رژیم کلاسیک در هفتهٔ قبل 0.80 (فرضی) بوده باشد، احتمال پیشین این هفته 0.78 و احتمال رژیم جداشدگی 0.22 می‌شود.",
+      "گام 5 (به‌روزرسانی بیزی): فرض کنید درست‌نمایی مشاهدهٔ «صعود همزمان طلا و دلار» در رژیم کلاسیک 0.15 و در رژیم جداشدگی 0.60 باشد (هر دو فرضی). صورت کسر 0.117، مخرج 0.249 و احتمال فیلترشدهٔ تازهٔ رژیم کلاسیک 0.4699 است؛ یعنی یک مشاهده احتمال را از 0.78 به زیر نیم رساند.",
+      "گام 6 (ضریب وزنی): با گرد کردن احتمال به 0.47، ضریب ترکیبی طلا نسبت به دلار -0.43 می‌شود. برای موقعیت فرضی 100000 دلاری طلا، اندازهٔ پوشش با دلار در ضریب ترکیبی 43000 دلار است، درحالی‌که با فرض رژیم کلاسیک خالص 226000 دلار می‌شد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "بیش‌برازش: افزودن رژیم سوم و چهارم درست‌نمایی درون‌نمونه را تقریباً همیشه بالا می‌برد؛ معیار انتخاب باید عملکرد خارج از نمونه باشد، همان معیاری که انگ و بکرت در نرخ بهره به کار بردند.",
+      "سوگیری نگاه به آینده: احتمال هموارشده (smoothed) از داده‌های بعدی استفاده می‌کند؛ در بک‌تست فقط احتمال فیلترشده مجاز است.",
+      "حساسیت به فرض‌ها: در مثال بالا، سقوط احتمال از 0.78 به 0.4699 یعنی 0.3101 واحد، کاملاً به دو درست‌نمایی فرضی وابسته بود؛ پیش از هر تصمیم، نتیجه را با چند مقدار دیگر بیازمایید.",
+      "ضریب پوشش برآوردی ثابت نیست و تغییر ناگهانی آن هزینهٔ معامله می‌سازد؛ تغییر اندازهٔ پوشش را تدریجی و با آستانهٔ احتمال انجام دهید. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "بسامد داده (هفتگی یا ماهانه) را پیش از برآورد ثابت کرده‌ام.",
+    "تعداد رژیم‌ها را با آزمون خارج از نمونه، نه درست‌نمایی درون‌نمونه، انتخاب کرده‌ام.",
+    "طول عمر مورد انتظار هر رژیم را از ماتریس انتقال حساب کرده‌ام.",
+    "در بک‌تست فقط از احتمال فیلترشده استفاده کرده‌ام.",
+    "ضریب پوشش را وزنی و متناسب با احتمال رژیم تعیین کرده‌ام."
+   ],
+   "mistakes": [
+    "برچسب زدن رژیم جدید از روی یک هفته حرکت ناچیز دلار.",
+    "استفاده از ضریب پوشش رژیم کلاسیک در دوره‌ای که مدل به آن کمتر از نیم احتمال می‌دهد.",
+    "یکی گرفتن همبستگی کوتاه‌مدت با رابطهٔ علّی میان دلار و طلا.",
+    "نادیده گرفتن متغیرهایی مانند بازده واقعی که احتمال انتقال را جابه‌جا می‌کنند."
+   ],
+   "terms": [
+    [
+     "Markov Regime-Switching",
+     "مدلی که پارامترهای سری زمانی را به وضعیت پنهانی وابسته می‌کند که طبق زنجیرهٔ مارکوف تغییر می‌کند."
+    ],
+    [
+     "Filtered Probability",
+     "احتمال هر رژیم با استفاده از اطلاعات تا همان لحظه، بدون داده‌های آینده."
+    ],
+    [
+     "Dynamic Conditional Correlation",
+     "خانواده‌ای از مدل‌های GARCH چندمتغیره که همبستگی را پیوسته و زمان‌متغیر برآورد می‌کند."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3607.3 on 2026-12-22; change over 1 day: -0.79%; change over 1 week: -3.5%; change over 1 month: 2.61%; change over 1 year: -17.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Gold shows strength as the dollar hits a 21-month high",
+   "url": "https://www.kitco.com/opinion/2026-12-14/gold-shows-strength-dollar-hits-21-month-high",
+   "publisher": "Kitco (commentary)",
+   "date": "2026-12-14",
+   "excerpt": "This morning, it moved up to 105.84. ... [the USD Index is] close to its highest level since March 2025. ... Since then, the USD Index has gained about 6 percent, and gold has declined by about 16 percent. ... Now the dollar is higher than it was then, and so is gold. ... the dollar's rally has been one of the main reasons for gold's decline ... this time, gold didn't follow it to new lows.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Fair Value — Tuesday, December 8, 2026",
+   "url": "https://buttondown.com/fairvalue/archive/fair-value-tuesday-december-8-2026/",
+   "publisher": "Fair Value",
+   "date": "2026-12-08",
+   "excerpt": "The 10-year Treasury yield sits at 5.01% ... Gold at $3,807 is holding near highs despite rising real yields ... Gold fell 15.5% over the same period to $3,807 ... pressured by a 5.5% rise in the dollar index to 104.8, ten-year real yields near 2.87% ... Central banks bought 321 tonnes in Q3, up 42% year-over-year ... for gold to recover, real yields must fall or central bank buying must accelerate.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Higher real yields and a stronger US dollar keep weighing on gold as Fed rate hike bets increase",
+   "url": "https://investinglive.com/commodities/higher-real-yields-and-a-stronger-us-dollar-keep-weighing-on-gold-as-fed-rate-hike-bets-increase/",
+   "publisher": "investingLive",
+   "date": "2026-12-02",
+   "excerpt": "Higher real yields and a stronger US dollar keep weighing on gold as Fed rate hike bets increase … to new highs … without more rate hikes than those projected in September",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "A New Approach to the Economic Analysis of Nonstationary Time Series and the Business Cycle",
+   "url": "https://ideas.repec.org/a/ecm/emetrp/v57y1989i2p357-84.html",
+   "publisher": "Econometric Society",
+   "date": "1989-03-01",
+   "excerpt": "This paper models occasional, discrete shifts in the growth rate of a nonstationary series. Algorithms for inferring these unobserved shifts are presented, a byproduct of which permits estimation of parameters by maximum likelihood. An empirical application of this technique suggests that the periodic shift from a positive growth rate to a negative growth rate is a recurrent feature of the U.S. business cycle and indeed could be used as an objective criterion for defining and measuring economic recessions. The estimated parameter values suggest that a typical economic recession is associated with a 3 percent permanent drop in the level of GNP.",
+   "authors": "James D. Hamilton",
+   "venue": "Econometrica 57(2)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "International Asset Allocation With Regime Shifts",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:15:y:2002:i:4:p:1137-1187",
+   "publisher": "EconPapers/RePEc",
+   "date": "2002-10-01",
+   "excerpt": "Correlations between international equity market returns tend to increase in highly volatile bear markets, which has led some to doubt the benefits of international diversification. This article solves the dynamic portfolio choice problem of a U.S. investor faced with a time-varying investment opportunity set modeled using a regime-switching process which may be characterized by correlations and volatilities that increase in bad times. International diversification is still valuable with regime changes and currency hedging imparts further benefit. The costs of ignoring the regimes are small for all-equity portfolios but increase when a conditionally risk-free asset can be held.",
+   "authors": "Andrew Ang, Geert Bekaert",
+   "venue": "Review of Financial Studies 15(4)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Regime Switches in Interest Rates",
+   "url": "https://ideas.repec.org/a/bes/jnlbes/v20y2002i2p163-82.html",
+   "publisher": "American Statistical Association",
+   "date": "2002-04-01",
+   "excerpt": "We examine the econometric performance of regime-switching models for interest rate data from the United States, Germany, and the United Kingdom. Regime-switching models forecast better out-of-sample than single-regime models, including an affine multifactor model, but do not always match moments very well. Regime-switching models incorporating international short-rate and term spread information forecast better, match sample moments better, and classify regimes better than univariate regime-switching models. Finally, the regimes in interest rates correspond reasonably well with business cycles, at least in the United States.",
+   "authors": "Andrew Ang, Geert Bekaert",
+   "venue": "Journal of Business & Economic Statistics 20(2)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Is gold a safe haven or a hedge for the US dollar? Implications for risk management",
+   "url": "https://ideas.repec.org/a/eee/jbfina/v37y2013i8p2665-2676.html",
+   "publisher": "Elsevier",
+   "date": "2013-08-01",
+   "excerpt": "We assess the role of gold as a safe haven or hedge against the US dollar (USD) using copulas to characterize average and extreme market dependence between gold and the USD. For a wide set of currencies, our empirical evidence revealed (1) positive and significant average dependence between gold and USD depreciation, consistent with the fact that gold can act as hedge against USD rate movements and (2) symmetric tail dependence between gold and USD exchange rates, indicating that gold can act as an effective safe haven against extreme USD rate movements.",
+   "authors": "Juan C. Reboredo",
+   "venue": "Journal of Banking & Finance 37(8)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Dynamic Conditional Correlation: A Simple Class of Multivariate Generalized Autoregressive Conditional Heteroskedasticity Models",
+   "url": "https://ideas.repec.org/a/bes/jnlbes/v20y2002i3p339-50.html",
+   "publisher": "American Statistical Association",
+   "date": "2002-07-01",
+   "excerpt": "A new class of multivariate models called dynamic conditional correlation models is proposed. These have the flexibility of univariate GARCH models coupled with parsimonious parametric models for the correlations. They are not linear but can often be estimated very simply with univariate or two-step methods.",
+   "authors": "Robert Engle",
+   "venue": "Journal of Business & Economic Statistics 20(3)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Is Gold a Hedge or a Safe Haven? An Analysis of Stocks, Bonds and Gold",
+   "url": "https://doi.org/10.1111/j.1540-6288.2010.00244.x",
+   "publisher": "Wiley",
+   "date": "2010-05-01",
+   "excerpt": "constant and time-varying relationships between gold returns and stock and bond returns ... gold is a hedge against stocks on average and a safe haven in extreme stock market conditions ... the safe haven property is short-lived.",
+   "authors": "Dirk G. Baur, Brian M. Lucey",
+   "venue": "Financial Review 45(2)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1216,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 219,
+ "queue_by": "omid",
+ "publish_at": "2027-02-06T20:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "GOLD",
+    "name": "Gold (ounce)",
+    "unit": "USD/oz",
+    "source": "COMEX gold futures · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/GC%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      4047.6
+     ],
+     [
+      "2026-06-25",
+      4096.3
+     ],
+     [
+      "2026-06-28",
+      4038.9
+     ],
+     [
+      "2026-06-29",
+      4038.5
+     ],
+     [
+      "2026-06-30",
+      4082.4
+     ],
+     [
+      "2026-07-01",
+      4125.7
+     ],
+     [
+      "2026-07-05",
+      4167.5
+     ],
+     [
+      "2026-07-06",
+      4157.4
+     ],
+     [
+      "2026-07-07",
+      4082.4
+     ],
+     [
+      "2026-07-08",
+      4140.8
+     ],
+     [
+      "2026-07-09",
+      4113.7
+     ],
+     [
+      "2026-07-12",
+      4005.7
+     ],
+     [
+      "2026-07-13",
+      4069.7
+     ],
+     [
+      "2026-07-14",
+      4051.8
+     ],
+     [
+      "2026-07-15",
+      3992.1
+     ],
+     [
+      "2026-07-16",
+      4018.8
+     ],
+     [
+      "2026-07-19",
+      4015.9
+     ],
+     [
+      "2026-07-20",
+      4076.4
+     ],
+     [
+      "2026-07-21",
+      4151.9
+     ],
+     [
+      "2026-07-22",
+      4050.2
+     ],
+     [
+      "2026-07-23",
+      4070.8
+     ],
+     [
+      "2026-07-26",
+      4077.0
+     ],
+     [
+      "2026-07-27",
+      4038.7
+     ],
+     [
+      "2026-07-28",
+      4036.3
+     ],
+     [
+      "2026-07-29",
+      4100.1
+     ],
+     [
+      "2026-07-30",
+      4107.0
+     ],
+     [
+      "2026-08-02",
+      4090.5
+     ],
+     [
+      "2026-08-03",
+      4152.6
+     ],
+     [
+      "2026-08-04",
+      4305.2
+     ],
+     [
+      "2026-08-05",
+      4299.6
+     ],
+     [
+      "2026-08-06",
+      4399.7
+     ],
+     [
+      "2026-08-09",
+      4419.7
+     ],
+     [
+      "2026-08-10",
+      4441.1
+     ],
+     [
+      "2026-08-11",
+      4467.5
+     ],
+     [
+      "2026-08-12",
+      4420.4
+     ],
+     [
+      "2026-08-13",
+      4437.3
+     ],
+     [
+      "2026-08-16",
+      4473.7
+     ],
+     [
+      "2026-08-17",
+      4420.6
+     ],
+     [
+      "2026-08-18",
+      4545.3
+     ],
+     [
+      "2026-08-19",
+      4571.4
+     ],
+     [
+      "2026-08-20",
+      4680.6
+     ],
+     [
+      "2026-08-23",
+      4697.8
+     ],
+     [
+      "2026-08-24",
+      4694.5
+     ],
+     [
+      "2026-08-25",
+      4653.3
+     ],
+     [
+      "2026-08-26",
+      4664.0
+     ],
+     [
+      "2026-08-27",
+      4529.9
+     ],
+     [
+      "2026-08-30",
+      4481.5
+     ],
+     [
+      "2026-08-31",
+      4396.4
+     ],
+     [
+      "2026-09-01",
+      4414.6
+     ],
+     [
+      "2026-09-02",
+      4539.9
+     ],
+     [
+      "2026-09-03",
+      4476.6
+     ],
+     [
+      "2026-09-07",
+      4439.0
+     ],
+     [
+      "2026-09-08",
+      4460.7
+     ],
+     [
+      "2026-09-09",
+      4407.3
+     ],
+     [
+      "2026-09-10",
+      4408.9
+     ],
+     [
+      "2026-09-13",
+      4351.9
+     ],
+     [
+      "2026-09-14",
+      4332.8
+     ],
+     [
+      "2026-09-15",
+      4387.5
+     ],
+     [
+      "2026-09-16",
+      4399.7
+     ],
+     [
+      "2026-09-17",
+      4424.9
+     ],
+     [
+      "2026-09-20",
+      4383.9
+     ],
+     [
+      "2026-09-21",
+      4376.4
+     ],
+     [
+      "2026-09-22",
+      4318.4
+     ],
+     [
+      "2026-09-23",
+      4298.0
+     ],
+     [
+      "2026-09-24",
+      4321.2
+     ],
+     [
+      "2026-09-27",
+      4168.4
+     ],
+     [
+      "2026-09-28",
+      4179.7
+     ],
+     [
+      "2026-09-29",
+      4186.7
+     ],
+     [
+      "2026-09-30",
+      4202.3
+     ],
+     [
+      "2026-10-01",
+      4162.3
+     ],
+     [
+      "2026-10-04",
+      4156.8
+     ],
+     [
+      "2026-10-05",
+      4187.1
+     ],
+     [
+      "2026-10-06",
+      4140.7
+     ],
+     [
+      "2026-10-07",
+      4157.0
+     ],
+     [
+      "2026-10-08",
+      4216.3
+     ],
+     [
+      "2026-10-11",
+      4190.6
+     ],
+     [
+      "2026-10-12",
+      4177.3
+     ],
+     [
+      "2026-10-13",
+      4107.9
+     ],
+     [
+      "2026-10-14",
+      4170.1
+     ],
+     [
+      "2026-10-15",
+      4181.1
+     ],
+     [
+      "2026-10-18",
+      4160.1
+     ],
+     [
+      "2026-10-19",
+      4142.6
+     ],
+     [
+      "2026-10-20",
+      4150.0
+     ],
+     [
+      "2026-10-21",
+      4060.4
+     ],
+     [
+      "2026-10-22",
+      4007.9
+     ],
+     [
+      "2026-10-25",
+      4038.4
+     ],
+     [
+      "2026-10-26",
+      4074.6
+     ],
+     [
+      "2026-10-27",
+      4051.6
+     ],
+     [
+      "2026-10-28",
+      4031.4
+     ],
+     [
+      "2026-10-29",
+      3898.9
+     ],
+     [
+      "2026-11-02",
+      3969.6
+     ],
+     [
+      "2026-11-03",
+      3940.4
+     ],
+     [
+      "2026-11-04",
+      4073.0
+     ],
+     [
+      "2026-11-05",
+      4113.5
+     ],
+     [
+      "2026-11-06",
+      4074.9
+     ],
+     [
+      "2026-11-09",
+      4114.5
+     ],
+     [
+      "2026-11-10",
+      4030.2
+     ],
+     [
+      "2026-11-11",
+      4000.5
+     ],
+     [
+      "2026-11-12",
+      3885.3
+     ],
+     [
+      "2026-11-13",
+      3886.3
+     ],
+     [
+      "2026-11-16",
+      3853.0
+     ],
+     [
+      "2026-11-17",
+      3864.2
+     ],
+     [
+      "2026-11-18",
+      3741.9
+     ],
+     [
+      "2026-11-19",
+      3685.5
+     ],
+     [
+      "2026-11-20",
+      3515.4
+     ],
+     [
+      "2026-11-23",
+      3651.4
+     ],
+     [
+      "2026-11-24",
+      3561.9
+     ],
+     [
+      "2026-11-25",
+      3535.8
+     ],
+     [
+      "2026-11-27",
+      3639.6
+     ],
+     [
+      "2026-11-30",
+      3665.8
+     ],
+     [
+      "2026-12-01",
+      3627.7
+     ],
+     [
+      "2026-12-02",
+      3679.5
+     ],
+     [
+      "2026-12-03",
+      3770.9
+     ],
+     [
+      "2026-12-04",
+      3783.3
+     ],
+     [
+      "2026-12-07",
+      3784.8
+     ],
+     [
+      "2026-12-08",
+      3797.1
+     ],
+     [
+      "2026-12-09",
+      3801.8
+     ],
+     [
+      "2026-12-10",
+      3745.8
+     ],
+     [
+      "2026-12-11",
+      3743.7
+     ],
+     [
+      "2026-12-14",
+      3689.6
+     ],
+     [
+      "2026-12-15",
+      3738.1
+     ],
+     [
+      "2026-12-16",
+      3638.8
+     ],
+     [
+      "2026-12-17",
+      3734.6
+     ],
+     [
+      "2026-12-18",
+      3677.9
+     ],
+     [
+      "2026-12-21",
+      3635.9
+     ],
+     [
+      "2026-12-22",
+      3607.3
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}

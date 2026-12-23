@@ -1,0 +1,1576 @@
+{
+ "slug": "a0985-bitcoin-implied-volatility-term-structure-and-signs-of-stress-in",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:47:27+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     4,
+     5,
+     1
+    ],
+    [
+     7,
+     2
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     3,
+     6
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     6
+    ],
+    [
+     6
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     11,
+     7
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "tip",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "warn",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    6
+   ],
+   [
+    6
+   ],
+   [],
+   [
+    4,
+    7
+   ],
+   [
+    3
+   ]
+  ],
+  "mistakes": [
+   [
+    8
+   ],
+   [],
+   [
+    6
+   ],
+   [
+    11
+   ]
+  ],
+  "terms": [
+   [
+    3
+   ],
+   [],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "68 - 47",
+      "result": "21",
+      "given": {}
+     },
+     {
+      "expr": "68 ÷ 47",
+      "result": "1.447",
+      "given": {}
+     },
+     {
+      "expr": "55.45 ÷ 38",
+      "result": "1.459",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "61.12 ÷ 74.84",
+      "result": "0.817",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "74.84 ÷ 100 × (74.84 ÷ 100)",
+      "result": "0.5601",
+      "given": {}
+     },
+     {
+      "expr": "61.12 ÷ 100 × (61.12 ÷ 100)",
+      "result": "0.3736",
+      "given": {}
+     },
+     {
+      "expr": "(0.5601 × 30 - 0.3736 × 7) ÷ (30 - 7)",
+      "result": "0.6169",
+      "given": {}
+     },
+     {
+      "expr": "0.785 × 0.785",
+      "result": "0.6162",
+      "given": {
+       "مقدار آزمایشی ریشهٔ دوم": 0.785
+      }
+     },
+     {
+      "expr": "0.785 × 100",
+      "result": "78.5",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "ساختار زمانی نوسان ضمنی بیت‌کوین و نشانه‌های تنش در بازار اختیار",
+   "dek": "درک کنید که شیب و وارونگی منحنی نوسان ضمنی بیت‌کوین چه می‌گوید؛ از وارونگی نوامبر 2026 تا محاسبهٔ واریانس آتی 7 تا 30 روزه پیش از سررسید کریسمس.",
+   "sections": [
+    {
+     "h": "بستر موضوع: از منحنی وارونهٔ نوامبر تا آرامش نسبی پیش از سررسید کریسمس",
+     "t": [
+      "در 27 نوامبر 2026 منحنی نوسان ضمنی دریبیت وارونه شده بود: نوسان ضمنی نزدیک‌ترین سررسید حدود 68 درصد، سررسید اوایل دسامبر حدود 53 درصد و سررسیدهای میانهٔ 2027 بین 47 و 48 درصد. شاخص DVOL به 55.45 رسیده بود، در حالی که در اکتبر 38 بود و دامنهٔ چندماههٔ آن 34 تا 43.",
+      "در 6 دسامبر، با شاخص بیت‌کوین دریبیت در 43671 دلار، نوسان ضمنی سررسید کریسمس نزدیک قیمت جاری 97 درصد ثبت شد. اما تا 15 دسامبر نوسان ضمنی 3 روزه در یک هفته 11.7 واحد افت کرد و بیت‌کوین در 22 دسامبر روی 48033.77 دلار بسته شد.",
+      "هم‌زمان 41 درصد بهرهٔ باز اختیارهای بیت‌کوین در کوین‌بیس در 25 دسامبر سررسید می‌شود. بنابراین شکل ساختار زمانی این هفته به‌طور مستقیم به رویداد سررسید گره خورده است. برای مقایسه، شاخص VIX بازار سهام در 21 دسامبر روی 17.0 بسته شد."
+     ]
+    },
+    {
+     "h": "مفهوم: ساختار زمانی نوسان ضمنی و معنای وارونگی",
+     "t": [
+      "ساختار زمانی نوسان ضمنی (Implied Volatility Term Structure) نوسان ضمنی اختیارهای هم‌قیمت (ATM) را بر حسب سررسید نشان می‌دهد. در حالت عادی منحنی صعودی است (کانتانگو)، چون عدم قطعیت بلندمدت بیشتر جمع می‌شود. وارونگی (Backwardation) یعنی بازار برای چند روز آینده نوسان سالانهٔ بیشتری از ماه‌های بعد قیمت‌گذاری می‌کند؛ این همان چیزی است که گزارش نوامبر با جملهٔ «اختیارهای کوتاه‌مدت از اختیارهای منتهی به 2027 گران‌ترند» توصیف کرد.",
+      "نوسان ضمنی سالانه است، اما واریانس در زمان جمع‌پذیر است. پس از دو سررسید T1 و T2 می‌توان «واریانس آتی» (Forward Variance) بازهٔ میان آن‌ها را استخراج کرد: (σ2² × T2 − σ1² × T1) / (T2 − T1). این عدد نشان می‌دهد بازار چه نوسانی را برای بازهٔ میانی، جدا از چند روز نخست، انتظار دارد.",
+      "چولگی (Skew) بعد دوم سطح نوسان است. در گزارش 6 دسامبر، اختیارهای فروش در فاصلهٔ برابر از قیمت 32 واحد درصد نوسان ضمنی بیشتری از اختیارهای خرید داشتند؛ وارونگی ساختار زمانی همراه با چولگی منفی تند، ترکیب کلاسیک تنش است."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: شیب منحنی قیمت ریسک است، نه فقط پیش‌بینی",
+     "t": [
+      "جانسون (2017) در JFQA نشان داد شکل ساختار زمانی VIX دربارهٔ «قیمت ریسک واریانس» اطلاعات دارد، نه تغییرات مورد انتظار خود VIX؛ یعنی فرضیهٔ انتظارات رد می‌شود. مؤلفهٔ اصلی دوم، SLOPE، تقریباً همهٔ این اطلاعات را خلاصه می‌کند و بازده اضافی سواپ واریانس، آتی VIX و استرادل‌ها را پیش‌بینی می‌کند.",
+      "بولرسلو، تاچن و ژو (2009) نشان دادند تفاوت واریانس ضمنی و تحقق‌یافته، یعنی صرف ریسک واریانس، بخش غیرقابل‌چشم‌پوشی از تغییرات بازده بازار سهام پس از 1990 را توضیح می‌دهد. پژوهشی روی بازار اوراق خزانه نیز گزارش کرد شیب ساختار زمانی واریانس ضمنی با فعالیت اقتصادی پیوند قوی دارد.",
+      "بیتس (1996) نشان داد مدل نوسان تصادفی بدون پرش نمی‌تواند لبخند نوسان و کشیدگی اضافی ضمنی را توضیح دهد، مگر با پارامترهای نامحتمل. برای بیت‌کوین که پرش‌های بزرگ دارد، بخشی از قیمت گران سررسید نزدیک، قیمت ریسک پرش است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: چهار نشانهٔ تنش در بازار اختیار",
+     "t": [
+      "نسبت نوسان ضمنی کوتاه‌مدت به 30 روزه را دنبال کنید؛ نسبت بالاتر از یک یعنی وارونگی و تقاضای فوری برای پوشش.",
+      "جهش DVOL نسبت به دامنهٔ چندماهه را بسنجید؛ در نوامبر 55.45 در برابر دامنهٔ 34 تا 43.",
+      "چولگی اختیار فروش را کنار ساختار زمانی ببینید؛ وارونگی بدون چولگی منفی معمولاً به رویداد خاص (مثل سررسید یا خبر) مربوط است.",
+      "تقویم سررسیدها را بررسی کنید؛ تمرکز بهرهٔ باز در یک تاریخ می‌تواند همان سررسید را گران کند بدون آنکه تنش کلی باشد."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: شیب و واریانس آتی 7 تا 30 روزه",
+     "t": [
+      "وارونگی 27 نوامبر: اختلاف نزدیک‌ترین سررسید با میانهٔ 2027 حدود 21 واحد درصد و نسبت آن‌ها 1.447 بود. DVOL نیز از 38 به 55.45 رسید، یعنی 1.459 برابر.",
+      "خوانش 23 دسامبر: نوسان ضمنی ATM هفت‌روزه 61.12 درصد و شاخص 30 روزهٔ BSIV برابر 74.84 است. نسبت کوتاه به 30 روزه 0.817 است؛ یعنی منحنی در سر کوتاه دیگر وارونه نیست.",
+      "واریانس آتی روز 7 تا 30: مجذور 74.84 درصد برابر 0.5601 و مجذور 61.12 درصد برابر 0.3736 است. واریانس آتی 0.6169 و ریشهٔ دوم آن حدود 0.785، یعنی نوسان سالانهٔ آتی حدود 78.5 درصد برای این بازه است که از هر دو عدد بالاتر است.",
+      "تفسیر: هفت روز نخست، که سررسید بزرگ 25 دسامبر را هم در بر می‌گیرد، آرام‌تر قیمت‌گذاری شده است؛ اما بازار برای بازهٔ پس از آن تا حدود یک ماه، نوسان بیشتری انتظار دارد. یعنی تنش از سر کوتاه منحنی به بخش میانی منتقل شده است. چولگی 25 دلتای هفت‌روزه نیز -6.88 است که با فروش‌های گران‌تر از خریدها سازگار است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "مقایسهٔ نامتجانس: عدد هفت‌روزه نوسان ATM و عدد 30 روزه یک شاخص است و روش‌شناسی آن‌ها یکی نیست؛ واریانس آتی محاسبه‌شده تقریبی است و باید با سطح کامل نوسان یک منبع واحد بازسازی شود.",
+      "وارونگی پیش‌بینی جهت قیمت نیست. طبق یافتهٔ جانسون، شیب منحنی بیشتر قیمت ریسک واریانس را نشان می‌دهد تا تغییر مورد انتظار نوسان؛ نوسان ضمنی 3 روزه می‌تواند مثل 15 دسامبر در یک هفته 11.7 واحد سقوط کند.",
+      "اختیارهای کوتاه‌مدت پیرامون سررسیدهای متمرکز رفتار غیرعادی دارند؛ فروش نوسان در منحنی وارونه ریسک پرش نامحدود دارد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "نوسان ضمنی چند سررسید را از یک منبع واحد بگیرید.",
+    "نسبت کوتاه‌مدت به 30 روزه را برای تشخیص وارونگی حساب کنید.",
+    "واریانس آتی بین سررسیدها را استخراج کنید، نه فقط اختلاف ساده.",
+    "چولگی و تقویم سررسیدها را کنار شیب منحنی بسنجید.",
+    "سطح DVOL را با دامنهٔ چندماههٔ آن مقایسه کنید."
+   ],
+   "mistakes": [
+    "خواندن وارونگی به‌عنوان سیگنال جهت قیمت.",
+    "میانگین گرفتن ساده از نوسان سالانه به‌جای جمع واریانس‌ها.",
+    "مقایسهٔ اعداد دو منبع با روش‌شناسی متفاوت بدون احتیاط.",
+    "نادیده گرفتن ریسک پرش در فروش اختیارهای کوتاه‌مدت."
+   ],
+   "terms": [
+    [
+     "Term Structure Inversion",
+     "وضعیتی که نوسان ضمنی سررسیدهای نزدیک از سررسیدهای دور بیشتر است."
+    ],
+    [
+     "Forward Variance",
+     "واریانس ضمنی بازهٔ میان دو سررسید که از تفاضل واریانس‌های کل به دست می‌آید."
+    ],
+    [
+     "Variance Risk Premium",
+     "تفاوت واریانس ضمنی و تحقق‌یافته؛ پاداشی که فروشندگان بیمهٔ نوسان دریافت می‌کنند."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "$7 billion Bitcoin options expiry shows bearish shift ahead of Fed decision",
+   "url": "https://coincentral.com/7-billion-bitcoin-options-expiry-shows-bearish-shift-ahead-of-fed-decision/",
+   "publisher": "CoinCentral",
+   "date": "2026-11-27",
+   "excerpt": "Deribit's volatility curve has inverted, so short-dated options now cost more than options running into 2027. ... That was true in October, when Deribit data showed front-month implied volatility near 36% against about 39% ... Implied volatility sits near 68% for the nearest expiry, about 53% for early December, and 47% to 48% for mid-2027. ... Deribit's DVOL index, which tracks expected 30-day swings, rose to 55.45, up from 38 in October ... above its multi-month range of 34 to 43. ... Bitcoin was trading near $62,000.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin's $8.6 billion Christmas options expiry carries a downside premium",
+   "url": "https://cryptoslate.com/bitcoins-8-6-billion-christmas-options-expiry-carries-a-downside-premium/",
+   "publisher": "CryptoSlate",
+   "date": "2026-12-06",
+   "excerpt": "The 02:31 UTC Andra Markets' options snapshot showed 113,342 BTC of open calls and 83,796 BTC of open puts. The dashboard put the total across expiries at $19.7 billion. For the Christmas expiry, the dashboard showed implied volatility of 118% about 20% below the prevailing Bitcoin price ... Implied volatility near the prevailing price was 97%. Puts carried 32 percentage points more implied volatility at comparable distances from Bitcoin's price. Deribit's Bitcoin index stood at $43,671 in the same update.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin three-day implied volatility drops 11.7 points in one week, Coinbase Markets says",
+   "url": "https://cryptobriefing.com/bitcoin-three-day-implied-volatility-drops",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-15",
+   "excerpt": "The asset's three-day implied volatility fell 11.7 points over the course of a week, Coinbase Markets reported. ... The three-day tenor reflects expectations for the next few days, while longer tenors cover weeks or months.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "web",
+   "title": "Block Scholes market ticker (BTC and ETH implied volatility)",
+   "url": "https://www.blockscholes.com/research/no-signs-of-impending-santa-rally",
+   "publisher": "Block Scholes",
+   "date": "2026-12-23",
+   "excerpt": "Ticker reading as shown on the page, dated 23 Dec 2026: BTC ATM 7-day IV 61.12% ... BTC 25-delta 7-day skew -6.88 ... BSIV 30-day 74.84 ... ETH ATM 7-day IV 66.33%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Coinbase Markets says 41% of Bitcoin options open interest expires December 25",
+   "url": "https://cryptobriefing.com/coinbase-bitcoin-options-december-25-expiry/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-11",
+   "excerpt": "41% of open interest on the exchange’s Bitcoin options sits in contracts that expire on December 25. ... Coinbase Markets also flagged three strikes where positioning clusters: $45,000, $60,000 and $80,000. ... Bitcoin was trading at approximately $46,716 when the December 11 update was posted. ... The max-pain reference level was cited at $66,000. ... At roughly $46,716, Bitcoin is about $19,000 below the $66,000 reference level.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Risk Premia and the VIX Term Structure",
+   "url": "https://econpapers.repec.org/RePEc:cup:jfinqa:v:52:y:2017:i:06:p:2461-2490_00",
+   "publisher": "Cambridge University Press",
+   "date": "2017-12-01",
+   "excerpt": "The shape of the Chicago Board Options Exchange Volatility Index (VIX) term structure conveys information about the price of variance risk rather than expected changes in the VIX, a rejection of the expectations hypothesis. The second principal component, SLOPE, summarizes nearly all this information, predicting the excess returns of synthetic Standard & Poor's (S&P) 500 variance swaps, VIX futures, and S&P 500 straddles for all maturities and to the exclusion of the rest of the term structure. SLOPE's predictability is incremental to other proxies for the conditional variance risk premia, economically significant, and inconsistent with standard asset pricing models.",
+   "authors": "Travis L. Johnson",
+   "venue": "Journal of Financial and Quantitative Analysis 52(6)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Expected Stock Returns and Variance Risk Premia",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:22:y:2009:i:11:p:4463-4492",
+   "publisher": "Oxford University Press",
+   "date": "2009-11-01",
+   "excerpt": "we show that the difference between implied and realized variation, or the variance risk premium, is able to explain a nontrivial fraction of the time-series variation in post-1990 aggregate stock market returns, with high (low) premia predicting high (low) future returns. ... The magnitude of the predictability is particularly strong at the intermediate quarterly return horizon, where it dominates that afforded by other popular predictor variables, such as the P/E ratio, the default spread, and the consumption--wealth ratio.",
+   "authors": "Tim Bollerslev; George Tauchen; Hao Zhou",
+   "venue": "The Review of Financial Studies 22(11)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Bond Variance Risk Premiums",
+   "url": "https://econpapers.repec.org/RePEc:oup:revfin:v:21:y:2017:i:3:p:987-1022.",
+   "publisher": "Oxford University Press",
+   "date": "2017",
+   "excerpt": "This paper studies variance risk premiums in the Treasury market. ... Using a large options panel data set on Treasury futures with different tenors, we report the following findings: First, the term structure of implied variances is downward sloping across maturities and increases in tenors. Moreover, the slope of the term structure is strongly linked to economic activity. Second, returns to the Treasury variance swap are negative and economically large. Shorting a variance swap produces an annualized Sharpe ratio of almost two and the associated returns cannot be explained by standard risk factors.",
+   "authors": null,
+   "venue": "Review of Finance 21(3)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Jumps and Stochastic Volatility: Exchange Rate Processes Implicit in Deutsche Mark Options",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v9y1996i1p69-107.html",
+   "publisher": "The Review of Financial Studies",
+   "date": "1996",
+   "excerpt": "The parameters implicit in deutsche mark (DM) options of the model and various submodels are estimated over the period 1984 to 1991 via nonlinear generalized least squares … The stochastic volatility submodel cannot explain the \"volatility smile\" evidence of implicit excess kurtosis, … except under parameters implausible given the time series properties of implicit volatilities.",
+   "authors": "David S. Bates",
+   "venue": "The Review of Financial Studies 9(1)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 964,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 985,
+ "queue_by": "editor",
+ "publish_at": "2027-02-15T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1578 @@
+{
+ "slug": "a0723-lng-arbitrage-between-europe-s-ttf-and-asia-s-jkm-shipping-cost",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:46:54+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "NATGAS",
+  "BRENT"
+ ],
+ "snapshot": [
+  {
+   "id": "NATGAS",
+   "name": "Natural gas",
+   "group": "commodity",
+   "unit": "USD/MMBtu",
+   "date": "2026-12-22",
+   "close": 3.579,
+   "chg_1d": 2.29,
+   "chg_1w": -7.09,
+   "chg_1m": 4.93,
+   "chg_1y": -10.17,
+   "source": "Natural gas · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NG%3DF/"
+  },
+  {
+   "id": "BRENT",
+   "name": "Brent crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-22",
+   "close": 93.9,
+   "chg_1d": 3.63,
+   "chg_1w": 12.9,
+   "chg_1m": 1.44,
+   "chg_1y": 55.28,
+   "source": "Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     4
+    ],
+    [
+     4,
+     3,
+     2
+    ],
+    [
+     3,
+     1,
+     6
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     4
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10,
+     4,
+     5
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     3
+    ],
+    [
+     3,
+     9
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     4
+    ],
+    [
+     7
+    ],
+    [
+     3
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     4,
+     5,
+     10
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [
+    4
+   ],
+   [],
+   [
+    4,
+    5
+   ],
+   [
+    3
+   ]
+  ],
+  "mistakes": [
+   [],
+   [
+    3
+   ],
+   [],
+   [
+    9
+   ]
+  ],
+  "terms": [
+   [],
+   [
+    4
+   ],
+   [
+    4
+   ],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "27 - 25.175",
+      "result": "1.825",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "11500 × 30 ÷ 3500000",
+      "result": "0.099",
+      "given": {
+       "hypothetical cargo (MMBtu)": 3500000,
+       "hypothetical round trip to Europe (days)": 30,
+       "hypothetical round trip to Asia (days)": 70
+      }
+     },
+     {
+      "expr": "40750 × 70 ÷ 3500000",
+      "result": "0.815",
+      "given": {
+       "hypothetical cargo (MMBtu)": 3500000,
+       "hypothetical round trip to Asia (days)": 70
+      }
+     },
+     {
+      "expr": "0.815 - 0.099",
+      "result": "0.716",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1.825 - 0.716",
+      "result": "1.109",
+      "given": {}
+     },
+     {
+      "expr": "1.109 × 3500000",
+      "result": "3881500",
+      "given": {
+       "hypothetical cargo (MMBtu)": 3500000
+      }
+     },
+     {
+      "expr": "3500000 ÷ 10000",
+      "result": "350",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "22.5 - 0.099 - 0.5 - 2.5 - 3.6",
+      "result": "15.80",
+      "given": {
+       "hypothetical regasification (USD/MMBtu)": 0.5,
+       "hypothetical liquefaction fee (USD/MMBtu)": 2.5
+      }
+     }
+    ],
+    [
+     {
+      "expr": "23.7 - 22.5",
+      "result": "1.2",
+      "given": {}
+     },
+     {
+      "expr": "1.2 ÷ 23.7 × 100",
+      "result": "5.06",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "آربیتراژ LNG بین TTF اروپا و JKM آسیا: هزینه حمل و جهت محموله‌ها",
+   "dek": "آموزش کمی‌سازی تصمیم یک صادرکنندهٔ گاز طبیعی مایع (LNG) میان بازار اروپا و شمال شرق آسیا: از اسپرد قیمت مقصدها و نرخ اجارهٔ کشتی تا حاشیهٔ خالص هر محموله، با داده‌های بازار گاز در دسامبر 2026.",
+   "sections": [
+    {
+     "h": "بستر موضوع: کرایهٔ ارزان کشتی، انبار کم اروپا و تردد کمتر در هرمز",
+     "t": [
+      "در اوایل دسامبر، میانگین قیمت محموله‌های تحویل ژانویه به شمال شرق آسیا 27 دلار در هر میلیون بی‌تی‌یو (MMBtu) برآورد شد و معیار LNG شمال غرب اروپا برای همان ماه 25.175 دلار بود. هم‌زمان نرخ اجارهٔ روزانهٔ کشتی LNG در حوضهٔ اطلس به 11500 دلار، پایین‌ترین سطح فصلی ثبت‌شده، و در حوضهٔ آرام به 40750 دلار رسید.",
+      "ذخایر گاز اتحادیهٔ اروپا در 1 دسامبر 64.49 درصد پر بود، در برابر 67.84 درصد یک هفته قبل. در هفتهٔ منتهی به 18 دسامبر، TTF از 23.7 به 22.5 دلار رسید و گزارش هفتگی از کاهش تعداد کشتی‌های عبوری از تنگهٔ هرمز خبر داد؛ برنت نیز در یک هفته 12.9 درصد بالا رفت و در 22 دسامبر روی 93.9 دلار بسته شد.",
+      "در آن سوی اطلس، هنری هاب در همان هفته از 4.0 به 3.6 دلار افت کرد و آتی گاز آمریکا در 22 دسامبر روی 3.579 دلار بسته شد. موجودی انبارهای آمریکا با 3756 میلیارد فوت مکعب، 219 میلیارد فوت مکعب بالاتر از میانگین پنج‌ساله است."
+     ]
+    },
+    {
+     "h": "مفهوم: آربیتراژ مقصد و نقش هزینهٔ حمل",
+     "t": [
+      "آربیتراژ LNG یعنی انتخاب مقصدی که بیشترین «ارزش بازگشتی» (Netback) را می‌دهد: قیمت مقصد منهای هزینهٔ حمل، تبخیر محموله در مسیر (Boil-off)، عوارض کانال و تبدیل دوبارهٔ مایع به گاز (Regasification). محموله‌ای با مقصد انعطاف‌پذیر به سمتی می‌رود که این عدد بزرگ‌تر باشد.",
+      "بنابراین اسپرد JKM و TTF به‌تنهایی معیار تصمیم نیست؛ معیار، اختلاف اسپرد با اختلاف هزینهٔ حمل دو مسیر است. وقتی نرخ اجارهٔ کشتی بالا می‌رود یا مسیر طولانی‌تر می‌شود، آستانهٔ اسپرد لازم برای ارسال به آسیا هم بالا می‌رود.",
+      "برای درک اندازهٔ محموله، هر قرارداد آتی هنری هاب معادل 10000 میلیون بی‌تی‌یو گاز است؛ یک محمولهٔ کامل LNG معادل صدها قرارداد است و تفاوت چند ده سنتی در هزینهٔ حمل، میلیون‌ها دلار ارزش دارد."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: محدودیت آربیتراژ و نقش موجودی",
+     "t": [
+      "ریتز (2014) نشان داد قیمت گاز در جهان با وجود تجارت LNG اختلاف زیادی دارد و الگویی که قدرت بازار را در نظر بگیرد، می‌تواند قیمت‌ها و جریان‌های تجاری مشاهده‌شده را توضیح دهد؛ او برآوردهایی از قدرت بازار قطر در فروش کوتاه‌مدت به ژاپن و بریتانیا ارائه کرد. پس اسپرد پایدار لزوماً نشانهٔ فرصت بدون ریسک نیست.",
+      "شلایفر و ویشنی (1997) توضیح دادند آربیتراژ واقعی سرمایه می‌خواهد، ریسک دارد و ممکن است در شرایط حدی، وقتی قیمت‌ها بیشترین فاصله را از ارزش بنیادی دارند، ناکارآمد شود. در LNG، کمبود کشتی و ظرفیت پایانه همان قیود سرمایه‌ای است که اسپرد را باز نگه می‌دارد.",
+      "گورتون، هایاشی و رووِنهورست (2013) با داده‌های 31 کالا نشان دادند بازده رفاهی (Convenience Yield) تابعی نزولی و غیرخطی از موجودی است. این یافته توضیح می‌دهد چرا انبار کم اروپا و انبار پر آمریکا، با وجود حمل ارزان، شکاف بزرگی میان TTF و هنری هاب نگه داشته است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: چهار گام تصمیم مقصد",
+     "t": [
+      "۱) اسپرد مقصدها را با سررسید یکسان بسازید؛ مقایسهٔ ماه تحویل متفاوت، به‌ویژه هنگام جابه‌جایی قرارداد به ماه بعد، اسپرد کاذب می‌سازد.",
+      "۲) هزینهٔ حمل هر مسیر را از نرخ اجارهٔ روزانه ضرب در روزهای سفر رفت‌وبرگشت، تقسیم بر حجم محموله به دلار در هر میلیون بی‌تی‌یو تبدیل کنید.",
+      "۳) ارزش بازگشتی هر مقصد را حساب کنید و آن را با هزینهٔ خوراک گاز در مبدأ مقایسه کنید تا حاشیهٔ صادرات معلوم شود.",
+      "۴) ریسک مسیر را جدا بسنجید: اختلال در تنگه‌ها یا کانال‌ها هم هزینه و هم زمان سفر را تغییر می‌دهد و ممکن است اسپرد را در چند روز وارونه کند."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: یک محمولهٔ فرضی از خلیج مکزیک",
+     "t": [
+      "۱) اسپرد مقصد در اوایل دسامبر: آسیا منهای شمال غرب اروپا برابر 1.825 دلار در هر میلیون بی‌تی‌یو است.",
+      "۲) هزینهٔ حمل با فرض‌های ساده‌کننده: محمولهٔ فرضی 3500000 میلیون بی‌تی‌یو، سفر رفت‌وبرگشت فرضی 30 روزه به اروپا با نرخ اطلس و 70 روزه به آسیا با نرخ آرام. هزینهٔ اجاره برای اروپا 0.099 و برای آسیا 0.815 دلار در هر میلیون بی‌تی‌یو است؛ اختلاف 0.716 دلار.",
+      "۳) مزیت خالص آسیا پیش از تبخیر و عوارض کانال 1.109 دلار است، یعنی حدود 3881500 دلار برای کل محموله؛ محموله‌ای معادل 350 قرارداد آتی هنری هاب.",
+      "۴) حاشیهٔ صادرات آمریکا با TTF هفتهٔ 18 دسامبر: 22.5 منهای حمل 0.099، هزینهٔ فرضی تبدیل به گاز 0.5 و کارمزد فرضی مایع‌سازی 2.5 و هنری هاب 3.6، حاشیه‌ای 15.80 دلاری می‌دهد. پس پرسش اصلی «صادر کردن یا نکردن» نیست، بلکه «کدام مقصد» است.",
+      "۵) حساسیت: TTF در یک هفته 1.2 دلار یا 5.06 درصد افت کرد؛ افتی به این اندازه از کل مزیت خالص آسیا در گام ۳ بزرگ‌تر است. اسپرد مقصد در چند روز می‌تواند وارونه شود."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "ارقام سفر و حجم محموله در این مثال فرضی‌اند؛ مسیر واقعی، عوارض کانال، سرعت کشتی و تبخیر محموله می‌تواند هزینهٔ حمل آسیا را چند برابر کند. همچنین بسیاری از محموله‌ها در قراردادهای بلندمدت با مقصد ثابت فروخته می‌شوند و آزادی انتخاب مقصد ندارند.",
+      "موجودی کم اروپا در زمستان می‌تواند با یک موج سرما TTF را به‌سرعت بالا ببرد و موجودی بالای آمریکا هنری هاب را پایین نگه دارد؛ هر دو، اسپرد را از کنترل تحلیلگر خارج می‌کنند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "اسپرد مقصدها را با ماه تحویل یکسان ساخته‌ام.",
+    "هزینهٔ حمل را از نرخ روزانه، روزهای سفر و حجم محموله به دلار در هر میلیون بی‌تی‌یو تبدیل کرده‌ام.",
+    "تبخیر محموله، عوارض کانال و هزینهٔ تبدیل دوباره به گاز را در نظر گرفته‌ام.",
+    "سطح ذخایر اروپا و آمریکا را بررسی کرده‌ام.",
+    "ریسک اختلال در تنگه‌ها و کانال‌ها را سنجیده‌ام."
+   ],
+   "mistakes": [
+    "تصمیم بر پایهٔ اسپرد خام بدون کسر اختلاف هزینهٔ حمل.",
+    "مقایسهٔ قیمت‌ها با ماه‌های تحویل متفاوت هنگام جابه‌جایی قرارداد.",
+    "فرض آزادی مقصد برای محموله‌های قرارداد بلندمدت.",
+    "بی‌ریسک دانستن اسپرد پایدار میان دو بازار."
+   ],
+   "terms": [
+    [
+     "Netback",
+     "ارزش بازگشتی؛ قیمت مقصد منهای هزینه‌های حمل و تحویل تا نقطهٔ مبدأ."
+    ],
+    [
+     "TTF / JKM",
+     "معیارهای قیمت گاز اروپا (هاب هلند) و LNG شمال شرق آسیا."
+    ],
+    [
+     "Charter Rate",
+     "نرخ اجارهٔ روزانهٔ کشتی حمل LNG در حوضه‌های اطلس و آرام."
+    ],
+    [
+     "Limits to Arbitrage",
+     "قیودی مانند سرمایه، ریسک و ظرفیت فیزیکی که مانع بسته شدن کامل اختلاف قیمت می‌شوند."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Natural gas — Natural gas · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NG%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Natural gas (USD/MMBtu), source Natural gas · Yahoo Finance: daily close 3.579 on 2026-12-22; change over 1 day: 2.29%; change over 1 week: -7.09%; change over 1 month: 4.93%; change over 1 year: -10.17%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Brent crude oil — Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Brent crude oil (USD/bbl), source Brent crude oil · Yahoo Finance: daily close 93.9 on 2026-12-22; change over 1 day: 3.63%; change over 1 week: 12.9%; change over 1 month: 1.44%; change over 1 year: 55.28%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Natural gas prices weekly update – JKM, TTF and Henry Hub (21 December 2026)",
+   "url": "https://globallnghub.com/natural-gas-prices-weekly-update-jkm-ttf-and-henry-hub-21-december-2026/",
+   "publisher": "Global LNG Hub",
+   "date": "2026-12-21",
+   "excerpt": "fell to USD 22.5/MBtu on 18 December ... from USD 23.7/MBtu the previous weekend (11 December) ... It rose to USD 22.6/MBtu on 15 December ... fell again to USD 21.3/MBtu on 16 December ... TTF rebounded to USD 21.9/MBtu on 17 December ... It continued to decline on 16 December due to the rollover to February delivery ... a decrease in the number of vessels transiting the Strait of Hormuz ... fell to USD 3.6/MBtu on 18 December ... from USD 4.0/MBtu the previous weekend (11 December)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "$27/MMBtu: Asia spot LNG prices slip as supply rises; EU storage at decade low",
+   "url": "https://pgjonline.com/news/2026/december/27mmbtu-asia-spot-lng-prices-slip-as-supply-rises-eu-storage-at-decade-low",
+   "publisher": "Pipeline & Gas Journal",
+   "date": "2026-12-04",
+   "excerpt": "The average price for January delivery into Northeast Asia was estimated at $27 per MMBtu ... In Europe, prices at the Dutch TTF hub were around €79.27/MWh on Dec. 4. ... Atlantic LNG freight rates fell to a record low for this time of year at $11,500 per day ... while Pacific rates dropped to $40,750 per day ... EU gas storage was 64.49% full on Dec. 1, down from 67.84% a week earlier ... S&P Global assessed its Northwest Europe LNG benchmark for January delivery at $25.175/MMBtu on Dec. 3.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Natural Gas Market Indicators – December 17, 2026",
+   "url": "https://aga.org/research-policy/resource-library/natural-gas-market-indicators-december-17-2026/",
+   "publisher": "American Gas Association",
+   "date": "2026-12-17",
+   "excerpt": "reaching an 11-month high of $3.97/MMBtu on December 10 before easing to $3.90/MMBtu on December 16. On December 10, the strip settled $0.90/MMBtu below the prompt month, its largest discount since January 28, 2026. ... Henry Hub spot prices will average $3.03/MMBtu for the 2026-2027 winter ... Net withdrawals from lower 48 underground storage totaled 55 Bcf for the week ending December 11 ... leaving inventories 6.2% above average and 4.2% above year-ago levels.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Natural Gas Storage Hits a 10-Year Mid-December High as January Futures Drop 7.44%",
+   "url": "https://energynewsbeat.co/enb-publisher-picks/natural-gas-storage-hits-a-10-year-mid-december-high-as-january-futures-drop-7-44/",
+   "publisher": "Energy News Beat",
+   "date": "2026-12-18",
+   "excerpt": "Stocks fell by 55 Bcf during the week ... 153 Bcf higher than last year at this time and 219 Bcf above the five-year average of 3,537 Bcf. At 3,756 Bcf, total working gas is above the five-year historical range. ... January 2027 futures settled Thursday, December 17, at $3.607/MMBtu ... lost 29.00 cents per million British thermal units, or 7.44% ... from the $3.897 settle on December 16 ... the lowest settlement since December 8, 2026",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Natural Gas futures product overview",
+   "url": "https://www.cmegroup.com/education/courses/introduction-to-natural-gas/nat-gas-product-overview.html",
+   "publisher": "CME Group",
+   "date": "2026-12-23",
+   "excerpt": "Each Henry Hub futures contract represents 10,000 million British thermal units of deliverable natural gas. ... minimum tick price of $.001 per MMBtu ... Heating demand drives natural gas price higher during unusually cold winters.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Price discrimination and limits to arbitrage: An analysis of global LNG markets",
+   "url": "https://econpapers.repec.org/RePEc:eee:eneeco:v:45:y:2014:i:c:p:324-332",
+   "publisher": "Elsevier",
+   "date": "2014",
+   "excerpt": "Gas prices around the world vary widely despite being connected by international trade of liquefied natural gas (LNG). ... We show that a model which incorporates market power can rationalize observed prices and trade flows. ... We also present some rough estimates of market power in short-term sales by Qatar (to Japan and the UK),",
+   "authors": "Robert Ritz",
+   "venue": "Energy Economics, vol. 45, pp. 324-332 (DOI 10.1016/j.eneco.2014.07.013)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Limits of Arbitrage",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v52y1997i1p35-55.html",
+   "publisher": "Wiley / American Finance Association",
+   "excerpt": "Textbook arbitrage in financial markets requires no capital and entails no risk. In reality, almost all arbitrage requires capital, and is typically risky. Moreover, professional arbitrage is conducted by a relatively small number of highly specialized investors using other people's capital. Such professional arbitrage has a number of interesting implications for security pricing, including the possibility that arbitrage becomes ineffective in extreme circumstances, when prices diverge far from fundamental values.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The Fundamentals of Commodity Futures Returns",
+   "url": "https://econpapers.repec.org/RePEc:oup:revfin:v:17:y:2013:i:1:p:35-105",
+   "publisher": "Oxford University Press",
+   "date": "2013-01-01",
+   "excerpt": "Commodity futures risk premiums vary across commodities and over time depending on the level of physical inventories. The convenience yield is a decreasing, nonlinear function of inventories. Price measures, such as the futures basis, prior futures returns, prior spot returns, and spot price volatilities reflect the state of inventories and are informative about commodity futures risk premiums. We verify these theoretical predictions using a comprehensive data set on 31 commodity futures and physical inventories between 1971 and 2010. We find no evidence that the positions of participants in futures markets predict risk premiums on commodity futures.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  }
+ ],
+ "words": 983,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 723,
+ "queue_by": "editor",
+ "publish_at": "2027-02-12T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "NATGAS",
+    "name": "Natural gas",
+    "unit": "USD/MMBtu",
+    "source": "Natural gas · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/NG%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      3.343
+     ],
+     [
+      "2026-06-25",
+      3.231
+     ],
+     [
+      "2026-06-28",
+      3.181
+     ],
+     [
+      "2026-06-29",
+      3.275
+     ],
+     [
+      "2026-06-30",
+      3.22
+     ],
+     [
+      "2026-07-01",
+      3.196
+     ],
+     [
+      "2026-07-05",
+      3.245
+     ],
+     [
+      "2026-07-06",
+      3.265
+     ],
+     [
+      "2026-07-07",
+      3.212
+     ],
+     [
+      "2026-07-08",
+      3.012
+     ],
+     [
+      "2026-07-09",
+      2.94
+     ],
+     [
+      "2026-07-12",
+      2.897
+     ],
+     [
+      "2026-07-13",
+      2.904
+     ],
+     [
+      "2026-07-14",
+      2.924
+     ],
+     [
+      "2026-07-15",
+      2.858
+     ],
+     [
+      "2026-07-16",
+      2.911
+     ],
+     [
+      "2026-07-19",
+      2.86
+     ],
+     [
+      "2026-07-20",
+      2.865
+     ],
+     [
+      "2026-07-21",
+      2.925
+     ],
+     [
+      "2026-07-22",
+      2.916
+     ],
+     [
+      "2026-07-23",
+      2.871
+     ],
+     [
+      "2026-07-26",
+      2.767
+     ],
+     [
+      "2026-07-27",
+      2.662
+     ],
+     [
+      "2026-07-28",
+      2.725
+     ],
+     [
+      "2026-07-29",
+      2.758
+     ],
+     [
+      "2026-07-30",
+      2.747
+     ],
+     [
+      "2026-08-02",
+      2.781
+     ],
+     [
+      "2026-08-03",
+      2.682
+     ],
+     [
+      "2026-08-04",
+      2.688
+     ],
+     [
+      "2026-08-05",
+      2.64
+     ],
+     [
+      "2026-08-06",
+      2.662
+     ],
+     [
+      "2026-08-09",
+      2.794
+     ],
+     [
+      "2026-08-10",
+      2.767
+     ],
+     [
+      "2026-08-11",
+      2.804
+     ],
+     [
+      "2026-08-12",
+      2.727
+     ],
+     [
+      "2026-08-13",
+      2.733
+     ],
+     [
+      "2026-08-16",
+      2.69
+     ],
+     [
+      "2026-08-17",
+      2.776
+     ],
+     [
+      "2026-08-18",
+      2.814
+     ],
+     [
+      "2026-08-19",
+      2.733
+     ],
+     [
+      "2026-08-20",
+      2.773
+     ],
+     [
+      "2026-08-23",
+      2.782
+     ],
+     [
+      "2026-08-24",
+      2.77
+     ],
+     [
+      "2026-08-25",
+      2.842
+     ],
+     [
+      "2026-08-26",
+      2.907
+     ],
+     [
+      "2026-08-27",
+      2.888
+     ],
+     [
+      "2026-08-30",
+      2.935
+     ],
+     [
+      "2026-08-31",
+      2.904
+     ],
+     [
+      "2026-09-01",
+      2.956
+     ],
+     [
+      "2026-09-02",
+      2.913
+     ],
+     [
+      "2026-09-03",
+      2.975
+     ],
+     [
+      "2026-09-07",
+      2.916
+     ],
+     [
+      "2026-09-08",
+      2.822
+     ],
+     [
+      "2026-09-09",
+      2.834
+     ],
+     [
+      "2026-09-10",
+      2.831
+     ],
+     [
+      "2026-09-13",
+      2.896
+     ],
+     [
+      "2026-09-14",
+      2.919
+     ],
+     [
+      "2026-09-15",
+      2.891
+     ],
+     [
+      "2026-09-16",
+      2.901
+     ],
+     [
+      "2026-09-17",
+      2.912
+     ],
+     [
+      "2026-09-20",
+      2.836
+     ],
+     [
+      "2026-09-21",
+      2.965
+     ],
+     [
+      "2026-09-22",
+      3.023
+     ],
+     [
+      "2026-09-23",
+      3.297
+     ],
+     [
+      "2026-09-24",
+      3.196
+     ],
+     [
+      "2026-09-27",
+      3.0
+     ],
+     [
+      "2026-09-28",
+      3.011
+     ],
+     [
+      "2026-09-29",
+      3.026
+     ],
+     [
+      "2026-09-30",
+      2.967
+     ],
+     [
+      "2026-10-01",
+      3.035
+     ],
+     [
+      "2026-10-04",
+      3.066
+     ],
+     [
+      "2026-10-05",
+      3.114
+     ],
+     [
+      "2026-10-06",
+      3.203
+     ],
+     [
+      "2026-10-07",
+      3.168
+     ],
+     [
+      "2026-10-08",
+      3.22
+     ],
+     [
+      "2026-10-11",
+      3.167
+     ],
+     [
+      "2026-10-12",
+      3.283
+     ],
+     [
+      "2026-10-13",
+      3.198
+     ],
+     [
+      "2026-10-14",
+      3.236
+     ],
+     [
+      "2026-10-15",
+      3.116
+     ],
+     [
+      "2026-10-18",
+      3.058
+     ],
+     [
+      "2026-10-19",
+      2.963
+     ],
+     [
+      "2026-10-20",
+      2.79
+     ],
+     [
+      "2026-10-21",
+      2.796
+     ],
+     [
+      "2026-10-22",
+      2.64
+     ],
+     [
+      "2026-10-25",
+      2.602
+     ],
+     [
+      "2026-10-26",
+      2.697
+     ],
+     [
+      "2026-10-27",
+      2.817
+     ],
+     [
+      "2026-10-28",
+      2.952
+     ],
+     [
+      "2026-10-29",
+      2.898
+     ],
+     [
+      "2026-11-02",
+      2.856
+     ],
+     [
+      "2026-11-03",
+      2.895
+     ],
+     [
+      "2026-11-04",
+      2.959
+     ],
+     [
+      "2026-11-05",
+      2.947
+     ],
+     [
+      "2026-11-06",
+      2.998
+     ],
+     [
+      "2026-11-09",
+      3.218
+     ],
+     [
+      "2026-11-10",
+      3.296
+     ],
+     [
+      "2026-11-11",
+      3.215
+     ],
+     [
+      "2026-11-12",
+      3.34
+     ],
+     [
+      "2026-11-13",
+      3.23
+     ],
+     [
+      "2026-11-16",
+      3.122
+     ],
+     [
+      "2026-11-17",
+      3.208
+     ],
+     [
+      "2026-11-18",
+      3.372
+     ],
+     [
+      "2026-11-19",
+      3.268
+     ],
+     [
+      "2026-11-20",
+      3.411
+     ],
+     [
+      "2026-11-23",
+      3.184
+     ],
+     [
+      "2026-11-24",
+      3.323
+     ],
+     [
+      "2026-11-25",
+      3.269
+     ],
+     [
+      "2026-11-27",
+      3.491
+     ],
+     [
+      "2026-11-30",
+      3.383
+     ],
+     [
+      "2026-12-01",
+      3.485
+     ],
+     [
+      "2026-12-02",
+      3.552
+     ],
+     [
+      "2026-12-03",
+      3.659
+     ],
+     [
+      "2026-12-04",
+      3.584
+     ],
+     [
+      "2026-12-07",
+      3.477
+     ],
+     [
+      "2026-12-08",
+      3.607
+     ],
+     [
+      "2026-12-09",
+      3.648
+     ],
+     [
+      "2026-12-10",
+      3.974
+     ],
+     [
+      "2026-12-11",
+      3.971
+     ],
+     [
+      "2026-12-14",
+      3.939
+     ],
+     [
+      "2026-12-15",
+      3.852
+     ],
+     [
+      "2026-12-16",
+      3.897
+     ],
+     [
+      "2026-12-17",
+      3.607
+     ],
+     [
+      "2026-12-18",
+      3.571
+     ],
+     [
+      "2026-12-21",
+      3.499
+     ],
+     [
+      "2026-12-22",
+      3.579
+     ]
+    ]
+   },
+   {
+    "id": "BRENT",
+    "name": "Brent crude oil",
+    "unit": "USD/bbl",
+    "source": "Brent crude oil · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      75.26
+     ],
+     [
+      "2026-06-25",
+      71.99
+     ],
+     [
+      "2026-06-28",
+      73.15
+     ],
+     [
+      "2026-06-29",
+      72.92
+     ],
+     [
+      "2026-06-30",
+      71.57
+     ],
+     [
+      "2026-07-01",
+      71.8
+     ],
+     [
+      "2026-07-05",
+      71.99
+     ],
+     [
+      "2026-07-06",
+      74.16
+     ],
+     [
+      "2026-07-07",
+      78.02
+     ],
+     [
+      "2026-07-08",
+      76.3
+     ],
+     [
+      "2026-07-09",
+      76.01
+     ],
+     [
+      "2026-07-12",
+      83.3
+     ],
+     [
+      "2026-07-13",
+      84.73
+     ],
+     [
+      "2026-07-14",
+      84.95
+     ],
+     [
+      "2026-07-15",
+      84.23
+     ],
+     [
+      "2026-07-16",
+      88.1
+     ],
+     [
+      "2026-07-19",
+      89.22
+     ],
+     [
+      "2026-07-20",
+      91.01
+     ],
+     [
+      "2026-07-21",
+      94.07
+     ],
+     [
+      "2026-07-22",
+      100.69
+     ],
+     [
+      "2026-07-23",
+      96.78
+     ],
+     [
+      "2026-07-26",
+      88.36
+     ],
+     [
+      "2026-07-27",
+      84.09
+     ],
+     [
+      "2026-07-28",
+      90.74
+     ],
+     [
+      "2026-07-29",
+      89.03
+     ],
+     [
+      "2026-07-30",
+      90.12
+     ],
+     [
+      "2026-08-02",
+      83.77
+     ],
+     [
+      "2026-08-03",
+      79.36
+     ],
+     [
+      "2026-08-04",
+      79.45
+     ],
+     [
+      "2026-08-05",
+      82.49
+     ],
+     [
+      "2026-08-06",
+      83.55
+     ],
+     [
+      "2026-08-09",
+      87.72
+     ],
+     [
+      "2026-08-10",
+      88.91
+     ],
+     [
+      "2026-08-11",
+      88.98
+     ],
+     [
+      "2026-08-12",
+      87.07
+     ],
+     [
+      "2026-08-13",
+      88.52
+     ],
+     [
+      "2026-08-16",
+      90.87
+     ],
+     [
+      "2026-08-17",
+      91.02
+     ],
+     [
+      "2026-08-18",
+      91.62
+     ],
+     [
+      "2026-08-19",
+      93.78
+     ],
+     [
+      "2026-08-20",
+      94.39
+     ],
+     [
+      "2026-08-23",
+      92.17
+     ],
+     [
+      "2026-08-24",
+      88.58
+     ],
+     [
+      "2026-08-25",
+      87.84
+     ],
+     [
+      "2026-08-26",
+      89.7
+     ],
+     [
+      "2026-08-27",
+      89.31
+     ],
+     [
+      "2026-08-30",
+      90.49
+     ],
+     [
+      "2026-08-31",
+      94.65
+     ],
+     [
+      "2026-09-01",
+      95.63
+     ],
+     [
+      "2026-09-02",
+      95.52
+     ],
+     [
+      "2026-09-03",
+      96.28
+     ],
+     [
+      "2026-09-07",
+      97.92
+     ],
+     [
+      "2026-09-08",
+      101.21
+     ],
+     [
+      "2026-09-09",
+      107.63
+     ],
+     [
+      "2026-09-10",
+      104.61
+     ],
+     [
+      "2026-09-13",
+      105.68
+     ],
+     [
+      "2026-09-14",
+      108.75
+     ],
+     [
+      "2026-09-15",
+      105.83
+     ],
+     [
+      "2026-09-16",
+      104.82
+     ],
+     [
+      "2026-09-17",
+      103.87
+     ],
+     [
+      "2026-09-20",
+      100.34
+     ],
+     [
+      "2026-09-21",
+      99.25
+     ],
+     [
+      "2026-09-22",
+      103.08
+     ],
+     [
+      "2026-09-23",
+      106.6
+     ],
+     [
+      "2026-09-24",
+      104.32
+     ],
+     [
+      "2026-09-27",
+      105.28
+     ],
+     [
+      "2026-09-28",
+      102.59
+     ],
+     [
+      "2026-09-29",
+      103.53
+     ],
+     [
+      "2026-09-30",
+      102.31
+     ],
+     [
+      "2026-10-01",
+      102.25
+     ],
+     [
+      "2026-10-04",
+      100.32
+     ],
+     [
+      "2026-10-05",
+      100.58
+     ],
+     [
+      "2026-10-06",
+      100.2
+     ],
+     [
+      "2026-10-07",
+      104.28
+     ],
+     [
+      "2026-10-08",
+      104.72
+     ],
+     [
+      "2026-10-11",
+      106.65
+     ],
+     [
+      "2026-10-12",
+      105.69
+     ],
+     [
+      "2026-10-13",
+      106.06
+     ],
+     [
+      "2026-10-14",
+      105.92
+     ],
+     [
+      "2026-10-15",
+      109.86
+     ],
+     [
+      "2026-10-18",
+      109.55
+     ],
+     [
+      "2026-10-19",
+      108.79
+     ],
+     [
+      "2026-10-20",
+      108.82
+     ],
+     [
+      "2026-10-21",
+      113.17
+     ],
+     [
+      "2026-10-22",
+      116.72
+     ],
+     [
+      "2026-10-25",
+      115.81
+     ],
+     [
+      "2026-10-26",
+      113.88
+     ],
+     [
+      "2026-10-27",
+      115.32
+     ],
+     [
+      "2026-10-28",
+      114.88
+     ],
+     [
+      "2026-10-29",
+      117.64
+     ],
+     [
+      "2026-11-02",
+      104.77
+     ],
+     [
+      "2026-11-03",
+      103.6
+     ],
+     [
+      "2026-11-04",
+      94.62
+     ],
+     [
+      "2026-11-05",
+      98.29
+     ],
+     [
+      "2026-11-06",
+      98.32
+     ],
+     [
+      "2026-11-09",
+      92.57
+     ],
+     [
+      "2026-11-10",
+      91.49
+     ],
+     [
+      "2026-11-11",
+      92.76
+     ],
+     [
+      "2026-11-12",
+      95.82
+     ],
+     [
+      "2026-11-13",
+      95.84
+     ],
+     [
+      "2026-11-16",
+      92.44
+     ],
+     [
+      "2026-11-17",
+      93.14
+     ],
+     [
+      "2026-11-18",
+      91.95
+     ],
+     [
+      "2026-11-19",
+      91.98
+     ],
+     [
+      "2026-11-20",
+      92.57
+     ],
+     [
+      "2026-11-23",
+      89.37
+     ],
+     [
+      "2026-11-24",
+      91.4
+     ],
+     [
+      "2026-11-25",
+      94.61
+     ],
+     [
+      "2026-11-27",
+      95.44
+     ],
+     [
+      "2026-11-30",
+      95.66
+     ],
+     [
+      "2026-12-01",
+      94.79
+     ],
+     [
+      "2026-12-02",
+      95.33
+     ],
+     [
+      "2026-12-03",
+      92.94
+     ],
+     [
+      "2026-12-04",
+      91.63
+     ],
+     [
+      "2026-12-07",
+      89.89
+     ],
+     [
+      "2026-12-08",
+      90.75
+     ],
+     [
+      "2026-12-09",
+      89.7
+     ],
+     [
+      "2026-12-10",
+      90.18
+     ],
+     [
+      "2026-12-11",
+      84.77
+     ],
+     [
+      "2026-12-14",
+      84.78
+     ],
+     [
+      "2026-12-15",
+      83.17
+     ],
+     [
+      "2026-12-16",
+      86.18
+     ],
+     [
+      "2026-12-17",
+      89.66
+     ],
+     [
+      "2026-12-18",
+      90.02
+     ],
+     [
+      "2026-12-21",
+      90.61
+     ],
+     [
+      "2026-12-22",
+      93.9
+     ]
+    ]
+   }
+  ]
+ }
+}

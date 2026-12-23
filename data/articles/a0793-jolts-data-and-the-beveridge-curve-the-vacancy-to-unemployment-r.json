@@ -1,0 +1,1572 @@
+{
+ "slug": "a0793-jolts-data-and-the-beveridge-curve-the-vacancy-to-unemployment-r",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:47:03+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     5,
+     6,
+     7
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     5,
+     6
+    ],
+    [
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     9,
+     5,
+     8
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    4
+   ],
+   [
+    10
+   ],
+   [
+    9
+   ],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "170683 × 4.1 ÷ 100",
+      "result": "6998",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "7739 ÷ 6998",
+      "result": "1.11",
+      "given": {}
+     },
+     {
+      "expr": "6998 ÷ 7739",
+      "result": "0.90",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(7739 - 7170) ÷ 7170 × 100",
+      "result": "7.9",
+      "given": {}
+     },
+     {
+      "expr": "5.4 ÷ 7.7",
+      "result": "0.70",
+      "given": {}
+     },
+     {
+      "expr": "2.1 ÷ 1.0",
+      "result": "2.1",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1 × 2",
+      "result": "2",
+      "given": {}
+     },
+     {
+      "expr": "1 × 3",
+      "result": "3",
+      "given": {}
+     },
+     {
+      "expr": "4.0 + 2",
+      "result": "6.0",
+      "given": {}
+     },
+     {
+      "expr": "4.0 + 3",
+      "result": "7.0",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "داده‌های JOLTS و منحنی بوریج: نسبت فرصت شغلی به بیکار و فرود نرم",
+   "dek": "درک کنید که گزارش JOLTS و نسبت فرصت شغلی به بیکار (V/U) چگونه جایگاه اقتصاد آمریکا را روی منحنی بوریج نشان می‌دهد و چرا شیب همین منحنی تعیین می‌کند که سرد شدن بازار کار با «فرود نرم» همراه باشد یا با جهش بیکاری.",
+   "sections": [
+    {
+     "h": "بستر موضوع: فرصت‌های شغلی بالا، اشتغال‌زایی صفر",
+     "t": [
+      "اداره آمار کار آمریکا (BLS) در گزارش JOLTS که 1 دسامبر 2026 منتشر شد، تعداد و نرخ فرصت‌های شغلی (Job Openings) در اکتبر را 7.7 میلیون و 4.6 درصد اعلام کرد. در جدول A این گزارش، سطح فرصت‌ها از 7,170 هزار در اکتبر 2025 و 7,525 هزار در سپتامبر به 7,739 هزار رسیده است.",
+      "در همان حال، گزارش اشتغال نوامبر تغییر تقریباً صفر (منفی 6,000 نفر) در اشتغال غیرکشاورزی و نرخ بیکاری 4.0 درصد را نشان داد؛ در حالی که پیش‌بینی اجماعی حدود 90,000 شغل جدید بود و نرخ بیکاری از 4.1 درصد اکتبر پایین آمد. Fortune این وضعیت را «رشد بدون اشتغال» توصیف کرده و آستانهٔ سربه‌سر اشتغال‌زایی را حدود 20,000 در ماه دانسته است، چون مهاجرت خالص منفی شده است.",
+      "بازار اوراق به این تصویر دوگانه حساس است: طبق داده‌های سایت، بازده اوراق 10 ساله آمریکا در 21 دسامبر 5.02 درصد و شاخص دلار 106.16 واحد بود. ترکیب «فرصت شغلی زیاد و بیکاری پایین» دقیقاً همان چیزی است که منحنی بوریج برای تفسیرش ساخته شده است."
+     ]
+    },
+    {
+     "h": "مفهوم: منحنی بوریج و نسبت V/U",
+     "t": [
+      "منحنی بوریج (Beveridge Curve) رابطهٔ نزولی میان نرخ فرصت شغلی (Vacancy Rate) و نرخ بیکاری است. بلانشار و دایموند (1989) نشان دادند شوک‌های فعالیت کل، بیکاری و فرصت شغلی را در جهت مخالف حرکت می‌دهند و حرکت «روی» یک منحنی نزولی می‌سازند، در حالی که شوک‌های بازتخصیص (Reallocation) منحنی را جابه‌جا می‌کنند.",
+      "نسبت فرصت شغلی به بیکار (V/U) فشردگی بازار کار (Labor Market Tightness) را می‌سنجد: هرچه بالاتر باشد، کارفرمایان برای جذب نیرو رقابت بیشتری دارند و فشار دستمزدی بیشتر است. داده‌های جریان JOLTS (استخدام، استعفا و اخراج) مکمل این نسبت‌اند و نشان می‌دهند تعادل از کدام کانال در حال تغییر است.",
+      "نکتهٔ کلیدی، شکل منحنی است. فیگورا و والر (2022) توضیح می‌دهند منحنی محدب است و «منحنی شیب‌دارتر یعنی نرخ بیکاری به ازای کاهش معین فرصت‌های شغلی کمتر تغییر می‌کند». پس فرود نرم به این بستگی دارد که اقتصاد روی کدام بخش منحنی ایستاده است."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: از بلانشار-دایموند تا بحث فرود نرم 2022",
+     "t": [
+      "بلانشار و دایموند (1989، Brookings Papers on Economic Activity) نتیجه گرفتند در کوتاه‌مدت شوک‌های فعالیت کل غالب‌اند و شوک‌های بازتخصیص و نیروی کار سهم کمی در نوسان نرخ بیکاری یا فرصت شغلی دارند. نیمی از جابه‌جایی منحنی در دوره پس از جنگ نیز به یک «روند قطعی توضیح‌داده‌نشده» نسبت داده شد.",
+      "الزبی، مایکلز و راتنر (2015، Journal of Economic Literature) در مرور جامع خود نشان می‌دهند معماهای مهمی باقی است: نقش واقعی فرصت‌های شغلی در فرایند استخدام، دامنه و پایداری چرخه‌ای پویایی بیکاری-فرصت شغلی، و منشأ جابه‌جایی افقی منحنی. این یعنی V/U ابزاری مفید اما ناقص است.",
+      "فیگورا و والر (یادداشت FEDS فدرال رزرو، 2022) در اوج فشردگی بازار کار نوشتند نسبت V/U «از نظر تاریخی بالا» است و کاهش نرخ فرصت شغلی از سطح 7 درصد، تحت اغلب فرض‌ها به «افزایش نرخ بیکاری حدود 1 واحد درصد یا کمتر» منجر می‌شود؛ اما همان کاهش، اگر از نرخ فرصت شغلی پایین‌تری شروع شود، اثری «2 تا 3 برابر» حالت شروع از 7 درصد دارد. آن‌ها هشدار دادند کاهش بزرگ فرصت‌ها بدون رکود «بی‌سابقه» است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: چهار پرسش برای خواندن گزارش JOLTS",
+     "t": [
+      "جایگاه روی منحنی: نرخ فرصت شغلی امروز با سطح شروع سناریوهای فیگورا و والر مقایسه شود؛ هرچه نزدیک‌تر به بخش مسطح منحنی باشیم، هزینهٔ بیکاری هر کاهش فرصت بیشتر است.",
+      "کانال تعدیل: اگر سرد شدن از مسیر کاهش استعفاها و استخدام‌ها رخ دهد، با فرود نرم سازگارتر است؛ افزایش اخراج‌ها نشانهٔ ورود به بخش پرهزینهٔ منحنی است. فیگورا و والر افزایش بزرگ جدایی‌ها (Separations) را «آشکارا ناسازگار با فرود نرم» دانسته‌اند.",
+      "حرکت یا جابه‌جایی: افزایش هم‌زمان فرصت و بیکاری نشانهٔ جابه‌جایی منحنی (ناهماهنگی مهارت یا بازتخصیص) است، نه تغییر تقاضای کل؛ تفسیر سیاستی این دو کاملاً متفاوت است.",
+      "تجدیدنظرها و عرضهٔ نیروی کار: با منفی شدن مهاجرت خالص، نرخ بیکاری پایین می‌تواند حاصل کوچک شدن نیروی کار باشد نه قدرت تقاضا؛ مخرج نسبت V/U را همیشه همراه با نیروی کار بخوانید."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: محاسبهٔ V/U اکتبر 2026",
+     "t": [
+      "گام 1، تعداد بیکاران: نیروی کار غیرنظامی اکتبر در جدول خلاصهٔ BLS برابر 170,683 هزار نفر و نرخ بیکاری اکتبر 4.1 درصد بود. حاصل‌ضرب این دو حدود 6,998 هزار بیکار است؛ عددی تقریبی، چون نرخ بیکاری گردشده منتشر می‌شود.",
+      "گام 2، نسبت V/U: تقسیم 7,739 هزار فرصت شغلی بر 6,998 هزار بیکار، نسبت 1.11 را می‌دهد؛ یعنی به ازای هر بیکار حدود 1.11 فرصت شغلی وجود دارد، یا به بیان معکوس حدود 0.90 بیکار برای هر فرصت.",
+      "گام 3، روند سالانه: فرصت‌های شغلی نسبت به 7,170 هزار در اکتبر 2025 حدود 7.9 درصد افزایش یافته است. هم‌زمان نسبت استخدام به فرصت (5.4 بر 7.7 میلیون) حدود 0.70 و نسبت نرخ استعفا به نرخ اخراج (2.1 بر 1.0) برابر 2.1 است؛ یعنی تعدیل هنوز از کانال استعفاها می‌گذرد نه موج اخراج.",
+      "گام 4، حساسیت بیکاری: نرخ فرصت شغلی امروز 4.6 درصد است، یعنی بسیار پایین‌تر از سطح 7 درصد سال 2022؛ فیگورا و والر برای شروع از چنین سطح پایین‌تری اثری 2 تا 3 برابر برآورد کردند. اگر کاهشی که در 2022 حدود 1 واحد درصد بیکاری می‌افزود، امروز تکرار شود، اثر آن 2 تا 3 واحد درصد خواهد بود؛ با نرخ 4.0 درصد فعلی، این یک سناریوی شرطی 6.0 تا 7.0 درصد است، نه پیش‌بینی. برای مقایسه، میانهٔ پیش‌بینی فدرال رزرو برای بیکاری 2027 برابر 4.2 درصد است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "سناریوهای فیگورا و والر برای شرایط 2022 ساخته شده‌اند و خود نویسندگان کاهش بزرگ فرصت‌ها بدون رکود را بی‌سابقه دانسته‌اند؛ اعمال مکانیکی ضرایب آن‌ها به امروز، دقت کاذب می‌سازد.",
+      "دادهٔ JOLTS با یک ماه تأخیر بیشتر از گزارش اشتغال منتشر می‌شود و تجدیدنظر می‌خورد؛ در گزارش نوامبر، اشتغال سپتامبر و اکتبر روی هم به‌طور محسوسی پایین‌تر از برآورد قبلی اصلاح شد.",
+      "تصمیم معاملاتی بر پایهٔ یک عدد ماهانهٔ V/U، بدون در نظر گرفتن عرضهٔ نیروی کار، جابه‌جایی منحنی و واکنش بازار اوراق، خطای رایج تحلیل کلان است. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخ و سطح فرصت‌های شغلی را از جدول A گزارش JOLTS خوانده‌ام، نه از تیتر خبر.",
+    "تعداد بیکاران را از همان ماه گزارش JOLTS گرفته‌ام تا نسبت V/U هم‌زمان باشد.",
+    "کانال تعدیل را با مقایسهٔ استعفا، استخدام و اخراج بررسی کرده‌ام.",
+    "تغییر نیروی کار و مهاجرت خالص را در تفسیر نرخ بیکاری لحاظ کرده‌ام.",
+    "تجدیدنظرهای ماه‌های قبل را پیش از نتیجه‌گیری بررسی کرده‌ام."
+   ],
+   "mistakes": [
+    "مقایسهٔ فرصت‌های شغلی یک ماه با بیکاری ماه دیگر در محاسبهٔ V/U.",
+    "یکی دانستن حرکت روی منحنی بوریج با جابه‌جایی کل منحنی.",
+    "برداشت کاهش نرخ بیکاری به‌عنوان قدرت بازار کار، وقتی نیروی کار کوچک شده است.",
+    "تعمیم ضرایب یک مطالعه به همهٔ چرخه‌ها بدون توجه به محل شروع روی منحنی."
+   ],
+   "terms": [
+    [
+     "JOLTS",
+     "نظرسنجی فرصت‌های شغلی و جابه‌جایی نیروی کار BLS که فرصت‌های شغلی، استخدام، استعفا و اخراج را گزارش می‌کند."
+    ],
+    [
+     "Beveridge Curve",
+     "رابطهٔ نزولی میان نرخ فرصت شغلی و نرخ بیکاری که حرکت روی آن ناشی از شوک فعالیت کل و جابه‌جایی آن ناشی از بازتخصیص است."
+    ],
+    [
+     "V/U Ratio",
+     "نسبت فرصت‌های شغلی به تعداد بیکاران؛ معیار فشردگی بازار کار و فشار دستمزدی."
+    ],
+    [
+     "Soft Landing",
+     "کاهش تورم و سرد شدن تقاضای نیروی کار بدون افزایش بزرگ بیکاری و بدون رکود."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Job Openings and Labor Turnover — October 2026 (news release archive, December 1, 2026)",
+   "url": "https://www.bls.gov/news.release/archives/jolts_12012026.htm",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "date": "2026-12-01",
+   "excerpt": "The number and rate of job openings were little changed at 7.7 million and 4.6 percent, respectively, in October. … Table A, job openings, Total (Oct. 2025 | Sept. 2026 | Oct. 2026, thousands): Total | 7,170 | 7,525 | 7,739; rates 4.3 | 4.5 | 4.6",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Job Openings and Labor Turnover Summary — October 2026",
+   "url": "https://www.bls.gov/news.release/jolts.nr0.htm",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "date": "2026-12-01",
+   "excerpt": "The number and rate of job openings were little changed at 7.7 million and 4.6 percent, respectively, in October. … The number of hires in October changed little at 5.4 million, while the rate was unchanged at 3.4 percent. … In October, the number and rate of total separations were little changed at 5.2 million and 3.3 percent, respectively. … The number and rate of quits were little changed over the month at 3.3 million and 2.1 percent, respectively. … In October, the number of layoffs and discharges changed little at 1.6 million, … while the rate was unchanged at 1.0 percent.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "The Employment Situation — November 2026",
+   "url": "https://www.bls.gov/news.Release/empsit.htm",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "date": "2026-12-04",
+   "excerpt": "Total nonfarm payroll employment was essentially unchanged in November (-6,000), … the unemployment rate changed little at 4.0 percent … In November, the labor force participation rate changed little at 61.8 percent … the employment-population ratio was unchanged at 59.3 percent … Over the past 12 months, average hourly earnings have increased by 3.0 percent. … Summary table A: Civilian labor force | 171,541 | 170,262 | 170,683 | 170,505 | -178 (Nov. 2025, Sept. 2026, Oct. 2026, Nov. 2026, change)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "US jobs report: November 2026 payrolls fall 6,000",
+   "url": "https://www.babypips.com/news/headline-us-jobs-report-november-2026-payrolls-fall-6000-fed",
+   "publisher": "BabyPips",
+   "date": "2026-12-04",
+   "excerpt": "Payrolls -6,000 in November; a Reuters poll of economists looked for about +90,000, with estimates from +50,000 to +210,000. Revisions -78,000 combined for September and October. Unemployment rate 4.0%, down from 4.1%, versus a 4.2% forecast. Average hourly earnings +0.2% on the month, +3.0% over 12 months; the forecast was +0.3%. At about 9:10 AM ET: dollar index 104.86 from 105.14, down about 0.3%; EUR/USD up about 0.3% to 1.0832; USD/JPY down about 0.3% to 160.58; 10-year Treasury yield 5.04%, down almost 4 basis points; gold up about 2.5% to $3,729.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "The US economy is in a jobless expansion as net immigration turns negative",
+   "url": "https://fortune.com/2026/12/19/us-economy-jobs-trend-pace-negative-payrolls-gdp-growth-net-immigration-loss-labor-force-unemployment-rate/",
+   "publisher": "Fortune",
+   "date": "2026-12-19",
+   "excerpt": "the number of people leaving the country topped the number coming in by 28,344. … U.S. net immigration will be negative—200,000 per year over the next two years … push the breakeven pace of employment gains over the next three years to -12,000. … near the breakeven pace, which they put at 20,000 a month … the unemployment rate edged down to 4% from 4.1% in October as the labor force contracted. … The declines in the labor force underline that the economy is mired in a jobless expansion.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Summary of Economic Projections, December 9, 2026 (Table 1)",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+   "publisher": "Federal Open Market Committee",
+   "date": "2026-12-09",
+   "excerpt": "Unemployment rate | 4.1 | 4.2 | 4.2 | 4.2 | 4.2; Core PCE inflation | 3.3 | 2.7 | 2.3 | 2.0 |; Federal funds rate | 4.1 | 4.6 | 4.1 | 3.6 | 3.4 (columns: 2026 | 2027 | 2028 | 2029 | Longer run; median)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "What does the Beveridge curve tell us about the likelihood of a soft landing?",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/what-does-the-beveridge-curve-tell-us-about-the-likelihood-of-a-soft-landing-20220729.htm",
+   "publisher": "Board of Governors of the Federal Reserve System (FEDS Notes)",
+   "date": "2022-07-29",
+   "excerpt": "the V-U ratio is historically high … A steeper curve implies that the unemployment rate will change less for a given reduction in vacancies. … an increase in the unemployment rate of about 1 percentage point or less … 2 to 3 times as large as when the vacancy rate starts at 7 percent … it would be unprecedented for vacancies to decline by a large amount without the economy falling into recession. … would clearly not be consistent with a soft landing.",
+   "authors": "Andrew Figura; Chris Waller",
+   "venue": null,
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The Beveridge Curve",
+   "url": "https://www.brookings.edu/wp-content/uploads/1989/01/1989a_bpea_blanchard_diamond_hall_yellen.pdf",
+   "publisher": "Brookings Institution",
+   "date": "1989",
+   "excerpt": "aggregate activity shocks drive unemployment and vacancies in opposite directions … counterclockwise movements around a downward-sloping locus in the Beveridge space … Reallocation shocks lead instead to movements along an upward-sloping locus. … The other half is due to an unexplained deterministic trend … we find that aggregate activity shocks dominate … reallocation and labor force shocks contribute little to the fluctuations in the unemployment or the vacancy rate",
+   "authors": "Olivier Jean Blanchard; Peter Diamond",
+   "venue": "Brookings Papers on Economic Activity, 20(1), 1-76",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The Beveridge Curve: A Survey",
+   "url": "https://ideas.repec.org/a/aea/jeclit/v53y2015i3p571-630.html",
+   "publisher": "American Economic Association",
+   "date": "2015",
+   "excerpt": "Important progress has been made in economists' understanding of the Beveridge curve, from its measurement to its expression in canonical labor market models. Yet enduring puzzles remain. Chief among these are the empirical role of vacancies in the recruitment process; the amplitude, comovement, and persistence of cyclical unemployment-vacancy dynamics; and the sources of lateral shifts in the Beveridge curve.",
+   "authors": "Michael W. L. Elsby; Ryan Michaels; David Ratner",
+   "venue": "Journal of Economic Literature, 53(3), 571-630",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1163,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 793,
+ "queue_by": "editor",
+ "publish_at": "2027-02-10T12:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1627 @@
+{
+ "slug": "a0287-trading-strategies-based-on-yield-curve-deviations-from-equilibr",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:46:07+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     5,
+     12
+    ],
+    [
+     1,
+     2,
+     4
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     6,
+     8
+    ],
+    [],
+    [
+     9
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9,
+     10,
+     11
+    ]
+   ],
+   [
+    [
+     6,
+     8
+    ],
+    [],
+    [
+     6
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     1,
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3
+    ],
+    [
+     3
+    ],
+    []
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [],
+   [
+    6
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "4.98 - 4.81",
+      "result": "0.17",
+      "given": {}
+     },
+     {
+      "expr": "5.02 - 4.86",
+      "result": "0.16",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(4.14 + 4.64) ÷ 2",
+      "result": "4.39",
+      "given": {}
+     },
+     {
+      "expr": "4.86 - 4.39",
+      "result": "0.47",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "30 - 2",
+      "result": "28",
+      "given": {}
+     },
+     {
+      "expr": "4.74 + (5.31 - 4.74) × (5 - 2) ÷ 28",
+      "result": "4.8011",
+      "given": {}
+     },
+     {
+      "expr": "4.76 - 4.8011",
+      "result": "-0.0411",
+      "given": {}
+     },
+     {
+      "expr": "0.0411 × 100",
+      "result": "4.11",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.74 + 5.31 - 2 × 4.76",
+      "result": "0.53",
+      "given": {}
+     },
+     {
+      "expr": "(0.53 - 0.30) ÷ 0.12",
+      "result": "1.92",
+      "given": {
+       "hypothetical historical mean of the fly (pp)": 0.3,
+       "hypothetical historical std of the fly (pp)": 0.12
+      }
+     }
+    ],
+    [
+     {
+      "expr": "10 × 460",
+      "result": "4600",
+      "given": {
+       "hypothetical DV01 of 2y note per 1M USD": 190,
+       "hypothetical DV01 of 5y note per 1M USD": 460,
+       "hypothetical DV01 of 30y bond per 1M USD": 1700
+      }
+     },
+     {
+      "expr": "4600 ÷ 2",
+      "result": "2300",
+      "given": {}
+     },
+     {
+      "expr": "2300 ÷ 190",
+      "result": "12.11",
+      "given": {}
+     },
+     {
+      "expr": "2300 ÷ 1700",
+      "result": "1.35",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "استراتژی‌های معاملاتی مبتنی بر انحراف منحنی بازده از مدل‌های تعادلی",
+   "dek": "راهنمای نظری و عملی برای سنجش فاصلهٔ منحنی بازده خزانه‌داری آمریکا از مدل‌های عاملی و نظریهٔ انتظارات، ساخت باترفلای خنثی نسبت به DV01 و شناخت محدودیت‌های این چارچوب با داده‌های دسامبر 2026.",
+   "sections": [
+    {
+     "h": "بستر موضوع: منحنی تقریباً تخت پس از افزایش نرخ فدرال",
+     "t": [
+      "فدرال رزرو نرخ سیاستی را یک‌چهارم واحد درصد به بازهٔ 4.00 تا 4.25 درصد رساند و قراردادهای آتی پس از آن میانگین نرخ 4.64 درصد را تا ژوئن 2027 در برابر 4.14 درصد کنونی قیمت‌گذاری می‌کردند. شاخص دلار هم با 106.16 واحد در 21 دسامبر، طی یک سال 7.85 درصد بالا رفته است.",
+      "در 18 دسامبر بازده ده‌ساله 4.98 و دوساله 4.81 درصد بسته شد. طبق دادهٔ سایت، بازده ده‌ساله در 21 دسامبر 5.02 درصد و بازده دوساله در همان روز 4.86 درصد بود؛ اختلاف دو سر منحنی فقط چند صدم واحد درصد است.",
+      "شکل میانهٔ منحنی هم نامعمول است: در 30 نوامبر بازده دوساله 4.74، پنج‌ساله 4.76 و سی‌ساله 5.31 درصد بود؛ یعنی بخش کوتاه تا میانی تقریباً تخت و بخش بلند شیب‌دار است. چنین شکلی پرسش اصلی این مقاله را پیش می‌کشد: کدام نقطه از منحنی نسبت به یک مدل تعادلی «گران» یا «ارزان» است؟"
+     ]
+    },
+    {
+     "h": "مفهوم: مدل تعادلی، پسماند و ارزش نسبی",
+     "t": [
+      "«مدل تعادلی» در این‌جا به هر چارچوبی گفته می‌شود که بازده هر سررسید را از چند متغیر مشترک بازسازی می‌کند: مدل‌های عاملی سطح، شیب و انحنا، مدل‌های بدون آربیتراژ با صرف ریسک، یا نظریهٔ انتظارات که بازده را میانگین نرخ‌های کوتاه‌مدت آینده به‌علاوهٔ صرف مدت (Term Premium) می‌داند.",
+      "پسماند (Residual): تفاوت بازده مشاهده‌شده با بازده مدل. پسماند منفی یعنی بازده واقعی کمتر و قیمت اوراق بالاتر از مدل است (گران)، و پسماند مثبت یعنی ارزان.",
+      "فرض بازگشت: استراتژی ارزش نسبی فرض می‌کند پسماندهای بزرگ به سمت صفر بازمی‌گردند، اما فقط اگر مدل درست مشخص شده باشد و رژیم بازار تغییر نکرده باشد.",
+      "باترفلای (Butterfly): ترکیبی از دو بال (سررسید کوتاه و بلند) در برابر بدنه (سررسید میانی) که با وزن‌دهی بر پایهٔ DV01 به حرکت موازی منحنی و تا حد زیادی به تغییر شیب بی‌حساس می‌شود و عمدتاً روی انحنا قضاوت می‌کند."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: سه عامل، صرف مدت و رژیم‌ها",
+     "t": [
+      "لیترمن و شاینکمن به روایت بلیس نشان دادند سه عامل بیشتر حرکت نرخ‌ها را توضیح می‌دهند و عامل نخست به‌طور میانگین 89.5 درصد تغییرات را پوشش می‌دهد؛ فرض حرکت موازی همهٔ سررسیدها در دیرش مکالی درست نیست و عامل سوم «انحنا» یا «کوهان» است.",
+      "آدریان، کرامپ و موئنچ با رگرسیون‌های خطی، سری زمانی و مقطع منحنی را همزمان قیمت‌گذاری کردند و آزمون‌های تصریح مدلی با پنج مؤلفهٔ اصلی بازده را ترجیح داد؛ یعنی سه عامل برای توضیح جزئیات قیمت‌گذاری همیشه کافی نیست و بخشی از «انحراف» می‌تواند عامل جاافتاده باشد.",
+      "کیم و رایت با مدل سه‌عاملی بدون آربیتراژ بخش بزرگی از افت بازده‌های بلندمدت پس از میانهٔ 2004 را به کاهش صرف مدت نسبت دادند و حدود دو سوم آن را به صرف مدت واقعی؛ پس انحراف از مسیر انتظارات می‌تواند بازتاب صرف ریسک باشد، نه خطای قیمت.",
+      "دای، سینگلتون و یانگ نشان دادند ریسک‌های تغییر رژیم قیمت‌گذاری‌شده در توضیح بازده مازاد مورد انتظار نقش اساسی دارند و «کوهان» معروف عمدتاً پدیدهٔ رژیم کم‌نوسان است؛ انگ و بکرت نیز دریافتند مدل‌های رژیمی خارج از نمونه بهتر پیش‌بینی می‌کنند. همچنین استرلا و هاردوولیس نشان دادند شیب مثبت منحنی با افزایش آتی فعالیت واقعی همراه است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: چهار لایه از مدل تا اجرا",
+     "t": [
+      "مدل پایه را انتخاب کنید: برای ارزش نسبی سریع، مدل عاملی سطح–شیب–انحنا؛ برای جداکردن انتظارات از صرف ریسک، مدل بدون آربیتراژ.",
+      "پسماند هر سررسید را به‌صورت نمرهٔ استاندارد (z) نسبت به تاریخچهٔ همان پسماند بیان کنید تا انحراف «بزرگ» تعریف عددی داشته باشد.",
+      "وزن‌دهی بر پایهٔ DV01 انجام دهید تا موقعیت به حرکت موازی خنثی باشد؛ در غیر این صورت تصمیم دربارهٔ انحنا به شرط پنهان روی سطح نرخ تبدیل می‌شود.",
+      "پیش از ورود، رژیم را بسنجید: در نزدیکی تصمیم‌های بانک مرکزی، همان سناریویی که دای، سینگلتون و یانگ توصیف کرده‌اند، رفتار انحنا می‌تواند تغییر کند و پسماند بزرگ‌تر شود، نه کوچک‌تر."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: پسماند پنج‌ساله و باترفلای 2–5–30",
+     "t": [
+      "گام 1 (شیب): اختلاف ده‌ساله و دوساله در 18 دسامبر 0.17 و در 21 دسامبر 0.16 واحد درصد است؛ منحنی در این بخش تقریباً تخت است.",
+      "گام 2 (نظریهٔ انتظارات): میانگین ساده‌شدهٔ نرخ کنونی 4.14 و نرخ قیمت‌گذاری‌شده برای ژوئن 2027 یعنی 4.64 برابر 4.39 درصد است. بازده دوسالهٔ 4.86 درصد حدود 0.47 واحد درصد بالاتر از این مسیر است؛ این فاصله ترکیبی از صرف مدت و انتظار افزایش بیشتر پس از ژوئن است، نه لزوماً «ارزانی».",
+      "گام 3 (مدل خطی ساده): با درون‌یابی خطی میان دوساله 4.74 و سی‌ساله 5.31 درصد، فاصلهٔ سررسید 28 سال و بازده مدل برای پنج‌ساله 4.8011 درصد است. پسماند پنج‌ساله -0.0411 یعنی حدود 4.11 واحد پایه «گران‌تر» از خط مدل.",
+      "گام 4 (باترفلای): اسپرد بال منهای بدنه برابر 0.53 واحد درصد است. اگر میانگین تاریخی فرضی این اسپرد 0.30 و انحراف معیار فرضی آن 0.12 باشد، نمرهٔ z برابر 1.92 می‌شود.",
+      "گام 5 (وزن DV01): برای بدنهٔ فرضی 10 میلیون دلاری پنج‌ساله با DV01 فرضی 460 دلار به ازای هر میلیون، DV01 بدنه 4600 دلار است و هر بال 2300 دلار سهم می‌گیرد؛ ارزش اسمی بال دوساله 12.11 و بال سی‌ساله 1.35 میلیون دلار می‌شود."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "خطای مدل: پسماند 4.11 واحد پایه در گام 3 محصول یک خط مستقیم است؛ با مدل سه یا پنج‌عاملی ممکن است علامتش عوض شود. یافتهٔ آدریان و همکاران دربارهٔ ترجیح پنج مؤلفه همین هشدار را می‌دهد.",
+      "صرف مدت متغیر: فاصلهٔ 0.47 واحد درصدی گام 2 می‌تواند ماه‌ها باقی بماند یا بزرگ‌تر شود، چون صرف مدت خودش متغیر حالت است.",
+      "تغییر رژیم: نمرهٔ z بر فرض ثابت بودن میانگین و انحراف معیار تاریخی بنا شده است؛ در رژیم پرنوسان این فرض شکسته می‌شود.",
+      "هزینهٔ تأمین مالی، ریپو و تفاوت نقدشوندگی سررسیدها بازده باترفلای را کم می‌کند و اندازهٔ موقعیت باید با بدترین سناریو، نه میانگین، تنظیم شود. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "مدل پایه و دورهٔ برآورد را پیش از دیدن پسماندها ثابت کرده‌ام.",
+    "پسماند را به نمرهٔ z نسبت به تاریخچهٔ خودش تبدیل کرده‌ام.",
+    "وزن بال‌ها را با DV01 تعیین کرده‌ام، نه با ارزش اسمی برابر.",
+    "تقویم تصمیم‌های بانک مرکزی و انتشار داده‌ها را بررسی کرده‌ام.",
+    "نتیجه را با دست‌کم یک مدل دیگر مقایسه کرده‌ام."
+   ],
+   "mistakes": [
+    "یکی گرفتن صرف مدت با «ارزانی» اوراق.",
+    "وزن‌دهی برابر به ارزش اسمی بال‌ها و تبدیل ناخواستهٔ باترفلای به شرط شیب.",
+    "اعتماد به نمرهٔ z در دوره‌ای که رژیم نوسان تغییر کرده است.",
+    "نادیده گرفتن هزینهٔ ریپو و حمل در محاسبهٔ بازده مورد انتظار."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "بازده اضافی که دارندهٔ اوراق بلندمدت نسبت به غلتاندن اوراق کوتاه‌مدت مطالبه می‌کند."
+    ],
+    [
+     "DV01",
+     "تغییر ارزش دلاری یک موقعیت به ازای یک واحد پایه تغییر بازده."
+    ],
+    [
+     "Curvature Factor",
+     "عامل سوم منحنی بازده که حرکت سررسیدهای میانی را نسبت به دو سر منحنی توصیف می‌کند."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "web",
+   "title": "Market Yield on U.S. Treasury Securities at 2-Year Constant Maturity (DGS2)",
+   "url": "https://fred.stlouisfed.org/series/DGS2",
+   "publisher": "Federal Reserve Bank of St. Louis (FRED)",
+   "date": "2026-12-21",
+   "excerpt": "DGS2, 2-year Treasury constant maturity yield: 2026-12-21: 4.86 Percent, Not Seasonally Adjusted, Daily",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "U.S. 10-Year Treasury Yield Returns to 5% and Markets Price In Further Fed Hikes",
+   "url": "https://ctol.digital/news/us-treasury-yields-5-percent-fed-hikes-2027-refinancing-hurdle-rates/",
+   "publisher": "CTOL Digital Solutions",
+   "date": "2026-12-01",
+   "excerpt": "The 10-year yield was already trading at 5.007% shortly before the release of U.S. economic data at 10 a.m. Eastern time. It subsequently rose to 5.031%, while the two-year yield advanced from 4.802% to 4.832% ... On Monday, two-year Treasuries yielded 4.74%, five-year securities 4.76% and 30-year bonds 5.31%.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Treasury Yields Snapshot: December 18, 2026",
+   "url": "https://www.advisorperspectives.com/dshort/updates/2026/12/18/treasury-yields-snapshot-december-18-2026",
+   "publisher": "Advisor Perspectives",
+   "date": "2026-12-18",
+   "excerpt": "The yield on the 10-year note finished December 18, 2026 at 4.98% while the 2-year note ended at 4.81%. ... The last time the spread was negative was on September 5, 2024. ... finally settled in positive territory at the end of that year where it has been ever since.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Treasury Rate Regime After the Fed's Hike: Yields Fall on the Week as Futures Price Two More Increases",
+   "url": "https://leprivatebanker.com/2026/12/11/treasury-rate-regime-after-the-feds-hike-yields-fall-on-the-week-as-futures-price-two-more-increases/",
+   "publisher": "The Private Banker",
+   "date": "2026-12-11",
+   "excerpt": "The Federal Reserve raised its policy rate by a quarter point, to 4.00–4.25%, on Wednesday ... the 10-year yield fell 13 basis points to 4.88%, the 2-year fell 5 basis points to 4.74% ... stands at 87.6, the 75th percentile of the past year, from 90.8 and the 78th percentile a week ago ... retail sales on Dec. 16 typically move the 2-year and 10-year yields by about 3 basis points each ... Those contracts imply an average rate of 4.64% by June 2027, against 4.14% now",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Movements in the Term Structure of Interest Rates",
+   "url": "https://www.atlantafed.org/-/media/documents/research/publications/economic-review/1997/04/bliss.pdf",
+   "publisher": "Federal Reserve Bank of Atlanta",
+   "date": "1997",
+   "excerpt": "They [Litterman and Scheinkman] determined that three factors explain the majority of movements in interest rates for various maturities. ... the first one accounted for an average of 89.5 percent of the observed variation in yield changes ... hedging based on three factors will improve hedge performance relative to Macaulay duration. ... Macaulay duration is predicated on the assumption that interest rates for all maturities move up and down in parallel. Clearly, they do not do so. ... Factor 3 may be interpreted as a \"hump\" or \"curvature\" factor.",
+   "authors": "Robert R. Bliss",
+   "venue": "Federal Reserve Bank of Atlanta Economic Review, Q4 1997",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Pricing the term structure with linear regressions",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:110:y:2013:i:1:p:110-138",
+   "publisher": "Elsevier",
+   "date": "2013-10-01",
+   "excerpt": "We show how to price the time series and cross section of the term structure of interest rates. ... Specification tests favor a model with five principal components of yields.",
+   "authors": "Tobias Adrian, Richard K. Crump, Emanuel Moench",
+   "venue": "Journal of Financial Economics 110(1)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "An arbitrage-free three-factor term structure model and the recent behavior of long-term yields and distant-horizon forward rates",
+   "url": "https://econpapers.repec.org/RePEc:fip:fedgfe:2005-33",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2005-08-01",
+   "excerpt": "This paper reviews a simple three-factor arbitrage-free term structure model estimated by Federal Reserve Board staff and reports results obtained from fitting this model to U.S. Treasury yields since 1990. The model ascribes a large portion of the decline in long-term yields and distant-horizon forward rates since the middle of 2004 to a fall in term premiums. A variant of the model that incorporates inflation data indicates that about two-thirds of the decline in nominal term premiums owes to a fall in real term premiums, but estimated compensation for inflation risk has diminished as well.",
+   "authors": "Don H. Kim, Jonathan H. Wright",
+   "venue": "Finance and Economics Discussion Series 2005-33",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Regime Shifts in a Dynamic Term Structure Model of U.S. Treasury Bond Yields",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v20y2007i5p1669-1706.html",
+   "publisher": "Oxford University Press",
+   "date": "2007-09-01",
+   "excerpt": "This article develops and empirically implements an arbitrage-free, dynamic term structure model with 'priced' factor and regime-shift risks. ... regime shifts are governed by a discrete-time Markov process with state-dependent transition probabilities. ... we show a critical role of priced, state-dependent regime-shift risks in capturing the time variations in expected excess returns, and document notable differences in the behaviors of the factor risk component of the expected returns across high and low volatility regimes. ... with the well-known hump being largely a low-volatility regime phenomenon.",
+   "authors": "Qiang Dai, Kenneth J. Singleton, Wei Yang",
+   "venue": "Review of Financial Studies 20(5)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Regime Switches in Interest Rates",
+   "url": "https://ideas.repec.org/a/bes/jnlbes/v20y2002i2p163-82.html",
+   "publisher": "American Statistical Association",
+   "date": "2002-04-01",
+   "excerpt": "We examine the econometric performance of regime-switching models for interest rate data from the United States, Germany, and the United Kingdom. Regime-switching models forecast better out-of-sample than single-regime models, including an affine multifactor model, but do not always match moments very well. Regime-switching models incorporating international short-rate and term spread information forecast better, match sample moments better, and classify regimes better than univariate regime-switching models. Finally, the regimes in interest rates correspond reasonably well with business cycles, at least in the United States.",
+   "authors": "Andrew Ang, Geert Bekaert",
+   "venue": "Journal of Business & Economic Statistics 20(2)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The Term Structure as a Predictor of Real Economic Activity",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v46y1991i2p555-76.html",
+   "publisher": "American Finance Association (Wiley)",
+   "excerpt": "A positive slope of the yield curve is associated with a future increase in real economic activity:",
+   "authors": "Arturo Estrella, Gikas A. Hardouvelis",
+   "venue": "Journal of Finance 46(2)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 1079,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 287,
+ "queue_by": "omid",
+ "publish_at": "2027-02-07T00:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}

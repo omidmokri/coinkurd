@@ -1,0 +1,1074 @@
+{
+ "slug": "a0933-forecast-calibration-lessons-from-tetlock-s-superforecaster-rese",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:47:19+00:00",
+ "cat": "psychology",
+ "level": "intermediate",
+ "markets": [
+  "BTC"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     2,
+     3
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     7
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     9,
+     8
+    ],
+    [
+     10,
+     11
+    ]
+   ],
+   [
+    [],
+    [
+     7
+    ],
+    [],
+    [
+     2,
+     8
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     2,
+     3
+    ],
+    [],
+    [],
+    [
+     12,
+     1,
+     9
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     11
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [
+    7
+   ],
+   [],
+   [
+    2
+   ],
+   [
+    9
+   ]
+  ],
+  "mistakes": [
+   [
+    5
+   ],
+   [
+    10
+   ],
+   [],
+   [
+    11
+   ]
+  ],
+  "terms": [
+   [
+    7
+   ],
+   [
+    7
+   ],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "(97 ÷ 100 - 1) × (97 ÷ 100 - 1)",
+      "result": "0.0009",
+      "given": {}
+     },
+     {
+      "expr": "(96.3 ÷ 100 - 1) × (96.3 ÷ 100 - 1)",
+      "result": "0.001369",
+      "given": {}
+     },
+     {
+      "expr": "(0.5 - 1) × (0.5 - 1)",
+      "result": "0.25",
+      "given": {
+       "احتمال معیار بی‌اطلاع": 0.5
+      }
+     }
+    ],
+    [
+     {
+      "expr": "(3 × (80 ÷ 100 - 1) × (80 ÷ 100 - 1) + 2 × (80 ÷ 100 - 0) × (80 ÷ 100 - 0)) ÷ 5",
+      "result": "0.28",
+      "given": {
+       "تعداد فرضی گزاره‌ها": 5,
+       "تعداد فرضی گزاره‌های درست": 3,
+       "احتمال فرضی اعلام‌شده (درصد)": 80
+      }
+     },
+     {
+      "expr": "3 ÷ 5 × 100",
+      "result": "60",
+      "given": {}
+     },
+     {
+      "expr": "80 - 60",
+      "result": "20",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(3 × (60 ÷ 100 - 1) × (60 ÷ 100 - 1) + 2 × (60 ÷ 100 - 0) × (60 ÷ 100 - 0)) ÷ 5",
+      "result": "0.24",
+      "given": {}
+     },
+     {
+      "expr": "0.28 - 0.24",
+      "result": "0.04",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "48033.77 - 46716",
+      "result": "1317.77",
+      "given": {}
+     },
+     {
+      "expr": "(60 ÷ 100 - 1) × (60 ÷ 100 - 1)",
+      "result": "0.16",
+      "given": {
+       "احتمال فرضی اعلام‌شده (درصد)": 60
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "کالیبراسیون پیش‌بینی: آموزش ابرپیش‌بین‌ها از پژوهش Tetlock برای معامله‌گران",
+   "dek": "بیاموزید که چگونه با نمرهٔ بریر و دفترچهٔ پیش‌بینی، کالیبراسیون خود را بسنجید؛ با درس‌های پروژهٔ ابرپیش‌بین‌ها و محاسبه روی احتمال‌های بازار در دسامبر 2026.",
+   "sections": [
+    {
+     "h": "بستر موضوع: احتمال 97 درصدی کالشی و دوگانگی تحلیلگران بیت‌کوین",
+     "t": [
+      "در 7 دسامبر 2026، بازار پیش‌بینی کالشی احتمال افزایش 25 واحد پایه‌ای نرخ فدرال را 97 درصد نشان می‌داد و CME FedWatch حدود 96.3 درصد. دو روز بعد فدرال رزرو دقیقاً همین تصمیم را گرفت و نرخ را به 4 تا 4 و یک‌چهارم درصد رساند.",
+      "هم‌زمان، تحلیلگران دربارهٔ بیت‌کوین دو روایت متضاد داشتند: گروهی شرایط را برای رالی پایان سال آماده می‌دیدند و گروهی می‌گفتند «احتمالاً هنوز راه بیشتری در پیش است». سازمان همکاری و توسعهٔ اقتصادی هم پیش‌بینی رشد جهانی 2026 را از 2.9 به 3.2 درصد بازنگری کرد.",
+      "پرسش کاربردی برای معامله‌گر این است: کدام‌یک از این اعداد و جمله‌ها قابل اندازه‌گیری‌اند؟ جملهٔ «احتمالاً» را نمی‌توان نمره داد، اما احتمال 97 درصدی را می‌توان. کالیبراسیون (Calibration) از همین نقطه شروع می‌شود."
+     ]
+    },
+    {
+     "h": "مفهوم: کالیبراسیون، تفکیک و نمرهٔ بریر",
+     "t": [
+      "پیش‌بین کالیبره کسی است که از میان همهٔ رویدادهایی که به آن‌ها احتمال 70 درصد داده، تقریباً 70 درصد واقعاً رخ دهد. تفکیک (Resolution) یعنی توان جدا کردن رویدادهای محتمل از نامحتمل؛ پیش‌بینی همیشگیِ «نیم-نیم» برای رخدادی که نیمی از دفعات رخ می‌دهد کالیبره است اما هیچ تفکیکی ندارد.",
+      "نمرهٔ بریر (Brier Score) که گلن بریر در 1950 پیشنهاد کرد، میانگین مجذور خطای پیش‌بینی احتمالاتی است: برای هر پیش‌بینی، مجذور اختلاف احتمال داده‌شده و نتیجه (یک یا صفر). مقدار آن بین صفر و یک است و هر چه کمتر بهتر؛ مثلاً پیش‌بینی 70 درصد باران که باران ببارد نمرهٔ 0.09 می‌گیرد.",
+      "بریر یک قاعدهٔ امتیازدهی «کاملاً سره» (Strictly Proper) است: بهترین نمرهٔ انتظاری را کسی می‌گیرد که باور واقعی خود را گزارش کند، نه اینکه اغراق کند. این نمره به سه جزء افزایشی عدم قطعیت، اعتمادپذیری و تفکیک تجزیه می‌شود."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: ابرپیش‌بین‌ها و دام بیش‌اطمینانی",
+     "t": [
+      "ملرز و همکاران (2015) در Perspectives on Psychological Science گزارش دادند که پژوهش‌ها در طیف گسترده‌ای از وظایف نشان داده‌اند مردم پیش‌بینی‌های احتمالاتی ضعیفی دارند. استراتژی برنده در مسابقات پیش‌بینی ژئوپلیتیک، جدا کردن بهترین‌ها در هر سال و قرار دادن آن‌ها در تیم‌های نخبهٔ «ابرپیش‌بین» بود؛ این افراد برخلاف انتظار بازگشت به میانگین، 2 سال پیاپی روی صدها پرسش دقت بالا را حفظ کردند.",
+      "همان مطالعه چهار توضیح مکمل یافت: توانایی و سبک شناختی، مهارت‌های ویژهٔ کار، انگیزه و تعهد، و محیط غنی‌شده؛ و نتیجه گرفت ابرپیش‌بین‌ها «بخشی کشف و بخشی ساخته می‌شوند». ملرز و همکاران (2014) در Psychological Science نیز نشان دادند به کار گرفتن هم‌زمان آمار و روان‌شناسی 2 سال پیاپی بهترین پیش‌بینی‌ها را تولید کرد.",
+      "در بازار مالی، جهت خطا معمولاً بیش‌اطمینانی است. گرویس و اودین (2001) مدلی ارائه دادند که در آن معامله‌گر توانایی خود را از موفقیت‌ها و شکست‌ها یاد می‌گیرد و چون سهم بیش از حدی از موفقیت را به خود نسبت می‌دهد، بیش‌اطمینان می‌شود. باربر و اودین (2001) روی بیش از 35000 خانوار نشان دادند مردان 45 درصد بیشتر معامله می‌کنند و معامله بازده خالص آن‌ها را سالانه 2.65 واحد درصد کاهش می‌دهد."
+     ]
+    },
+    {
+     "h": "چارچوب کاربردی: دفترچهٔ پیش‌بینی معامله‌گر",
+     "t": [
+      "هر فرضیهٔ معاملاتی را به گزاره‌ای قابل‌داوری با تاریخ و آستانهٔ مشخص تبدیل کنید و یک عدد احتمال کنار آن بنویسید.",
+      "پس از سررسید، نتیجه را صفر یا یک ثبت و نمرهٔ بریر را حساب کنید؛ میانگین را با پیش‌بینی ساده (مثلاً همیشه نیم-نیم) مقایسه کنید.",
+      "پیش‌بینی‌ها را در سطل‌های احتمال گروه‌بندی کنید و نرخ تحقق هر سطل را با احتمال اعلام‌شده بسنجید؛ فاصلهٔ مثبت یعنی بیش‌اطمینانی.",
+      "احتمال‌های بازار (مثل کالشی) را نقطهٔ شروع بگیرید و فقط با دلیل مستند از آن فاصله بگیرید؛ این همان ترکیب آمار و قضاوت است.",
+      "پیش‌بینی را با داده‌های تازه به‌روز کنید، مثل بازنگری OECD، اما تغییرات را ثبت کنید تا قضاوت پس از رخداد جایگزین سابقه نشود."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: نمرهٔ بریر کالشی و یک دفترچهٔ فرضی",
+     "t": [
+      "کالشی به افزایش 25 واحد پایه‌ای احتمال 97 درصد داد و رخداد اتفاق افتاد؛ نمرهٔ بریر 0.0009 است. برای CME FedWatch با 96.3 درصد نمره 0.001369 و برای پیش‌بینی بی‌اطلاعِ نیم-نیم (احتمال 0.5) نمره 0.25 است.",
+      "دفترچهٔ فرضی: معامله‌گری به 5 گزاره هر کدام احتمال 80 درصد داده و 3 مورد درست درآمده است. نمرهٔ بریر او 0.28 است که حتی از نمرهٔ 0.25 پیش‌بینی نیم-نیم بدتر است. نرخ تحقق 60 درصد بوده، یعنی 20 واحد درصد بیش‌اطمینانی.",
+      "اگر همان معامله‌گر احتمال 60 درصد داده بود، نمره به 0.24 می‌رسید؛ بهبود 0.04 فقط با کالیبره کردن عدد، بدون هیچ تغییری در تحلیل.",
+      "روی بیت‌کوین: در 11 دسامبر قیمت حدود 46716 دلار بود. گزارهٔ فرضی «بسته شدن 22 دسامبر بالاتر از 46716 با احتمال 60 درصد» با بسته شدن 48033.77 درست درآمد؛ اختلاف 1317.77 دلار و نمرهٔ بریر 0.16 است. یک نتیجهٔ منفرد اما دربارهٔ مهارت تقریباً چیزی نمی‌گوید؛ ابرپیش‌بین‌ها روی صدها پرسش سنجیده شدند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "نمونهٔ کوچک فریب می‌دهد: با 5 پیش‌بینی نمی‌توان کالیبراسیون را از شانس جدا کرد. تا ده‌ها گزارهٔ ثبت‌شده نداشته‌اید، نمره را نشانهٔ مهارت ندانید.",
+      "نمرهٔ خوب در پیش‌بینی آسان (مثل رخدادی با احتمال 97 درصد) تفکیک کمی نشان می‌دهد. احتمال بازار برای نشست ژانویه، 78 درصد برای افزایش 25 واحد پایه‌ای، دشوارتر است و هنوز نتیجه ندارد.",
+      "کالیبراسیون خوب به معنای سودآوری نیست؛ بازده به اندازهٔ پوزیشن، هزینهٔ معامله و قیمتی که بازار از پیش در نظر گرفته بستگی دارد. افزایش دفعات معامله به‌دلیل اعتمادبه‌نفس، طبق یافتهٔ باربر و اودین، بازده خالص را می‌کاهد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "هر پیش‌بینی را با تاریخ، آستانه و عدد احتمال ثبت کنید.",
+    "پس از سررسید، نمرهٔ بریر را حساب و با معیار نیم-نیم مقایسه کنید.",
+    "نرخ تحقق هر سطل احتمال را با احتمال اعلام‌شده بسنجید.",
+    "احتمال بازار را نقطهٔ شروع قرار دهید.",
+    "تا نمونهٔ کافی جمع نشده، دربارهٔ مهارت خود نتیجه نگیرید."
+   ],
+   "mistakes": [
+    "استفاده از واژه‌های مبهم مثل «احتمالاً» به‌جای عدد.",
+    "اعلام احتمال‌های افراطی برای جلوه دادن قطعیت.",
+    "قضاوت دربارهٔ مهارت از روی یک نتیجه.",
+    "یکی دانستن پیش‌بینی درست با معاملهٔ سودآور."
+   ],
+   "terms": [
+    [
+     "Calibration",
+     "هم‌خوانی احتمال‌های اعلام‌شده با فراوانی واقعی رخدادها."
+    ],
+    [
+     "Brier Score",
+     "میانگین مجذور اختلاف احتمال پیش‌بینی و نتیجه؛ کمتر بهتر."
+    ],
+    [
+     "Superforecaster",
+     "پیش‌بین برتر مسابقات پیش‌بینی که دقت بالای خود را در سال‌های پیاپی حفظ کرد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Kalshi Traders Price Near-Certain Fed Rate Hike for December 9, Even After Jobs Miss",
+   "url": "https://defirate.com/news/kalshi-traders-fed-rate-hike-december/",
+   "publisher": "DeFi Rate",
+   "date": "2026-12-07",
+   "excerpt": "Kalshi and Polymarket traders are treating a quarter-point Fed rate increase on Wednesday as close to settled. The \"Hike 25bps\" outcome showed 97% on Kalshi Monday, with Yes shares at 98 cents. Kalshi's separate Fed rate odds page puts a hike of any size at 99% and a cut of any size at 2%. It showed \"above 4.00%\" at 98%, which would require a hike from the current 3.75%-4.00% range. CME FedWatch put a quarter-point move at about 96.3% on Monday, per CNBC. CME FedWatch showed roughly 69% odds of two quarter-point hikes by the January 27 meeting. [Kalshi table: Hike 25 bps 97%; Fed maintains rate 3%; Hike more than 25 bps 2%]",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Federal Reserve issues FOMC statement",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2026-12-09",
+   "excerpt": "December 09, 2026 ... The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent ... Inflation remains elevated. ... approved the following statement for release by a 12-0 vote",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "web",
+   "title": "Fed decision in January 2027 — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "Kalshi",
+   "date": "2026-12-15",
+   "excerpt": "Fed decision, Jan 27 meeting: Hike 25bps 78% (Yes 78¢, No 23¢); Fed maintains rate 21% (Yes 21¢, No 80¢); Hike >25bps 1% (Yes 2¢, No 99¢).",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Analysts split on bitcoin outlook as year-end rally hopes meet warnings of further losses",
+   "url": "https://theblock.co/news/markets/2026-12-08-analysts-split-on-bitcoin-outlook-as-year-end-rally-hopes-meet-warnings-of-further-losses-451245",
+   "publisher": "The Block",
+   "date": "2026-12-08",
+   "excerpt": "The conditions are in place for a solid year-end rally … whose firm's Top & Bottom Indicator fell below 0.1 for the first time in four years last week … previously in the same zone at major long-term lows in 2018, 2020, and 2022 … It is likely that we still have further to go … The last three bear market lows all came while holders sat at a loss … Bitcoin plunged 22.6% last week … Holders hit a net paper loss of $177 billion on Saturday … They put Saturday's low at $41,310, down 67% from the cycle high … futures open interest in bitcoin terms still rising despite the price decline, reaching a one-year high",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "OECD raises its 2026 global growth forecast from 2.9% to 3.2%",
+   "url": "https://stockanalysis.com/news/oecd-raises-global-growth-forecast-december-2026/",
+   "publisher": "Stock Analysis",
+   "date": "2026-12-04",
+   "excerpt": "OECD raises its 2026 global growth forecast from 2.9% to 3.2% ... The OECD now expects the global economy to grow 3.2% in 2026 and 3.3% in 2027. ... It sees growth of 3.3% in 2027, up from 3.0%, and the same rate in 2028. ... It warned that the buffers that absorbed this year's energy shock are wearing thin.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Brier score",
+   "url": "https://en.wikipedia.org/wiki/Brier_score",
+   "publisher": "Wikipedia",
+   "date": "2026-12-14",
+   "excerpt": "The Brier score is a strictly proper scoring rule that measures the accuracy of probabilistic predictions. ... In effect, it is the mean squared error of the forecast. ... If the forecast is 70% ( = 0.70) and it rains, then the Brier Score is (0.70−1)2 = 0.09. ... takes on a value between zero and one ... With a Brier score, lower is better (it is a loss function) with 0 being the best possible score. ... It was proposed by Glenn W. Brier in 1950. ... The Brier score can be decomposed into three additive components: uncertainty, reliability, and resolution.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Psychological Strategies for Winning a Geopolitical Forecasting Tournament",
+   "url": "https://www.psychologicalscience.org/journals/psychological-science/0956797614524255/",
+   "publisher": "Association for Psychological Science (SAGE)",
+   "date": "2014-05-01",
+   "excerpt": "Psychological Strategies for Winning a Geopolitical Forecasting Tournament ... Putting both statistics and psychology to work produced the best forecasts 2 years in a row.",
+   "authors": "Barbara Mellers; Lyle Ungar; Jonathan Baron; Jaime Ramos; Burcu Gurcay; Katrina Fincher; Sydney E. Scott; et al.",
+   "venue": "Psychological Science 25(5), doi:10.1177/0956797614524255",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Identifying and Cultivating Superforecasters as a Method of Improving Probabilistic Predictions",
+   "url": "https://www.psychologicalscience.org/journals/perspectives/1745691615577794/",
+   "publisher": "Association for Psychological Science (SAGE)",
+   "date": "2015-05-01",
+   "excerpt": "Across a wide range of tasks, research has shown that people make poor probabilistic predictions of future events. ... In this article, we describe the winning strategy: culling off top performers each year and assigning them into elite teams of superforecasters. Defying expectations of regression toward the mean 2 years in a row, superforecasters maintained high accuracy across hundreds of questions and a wide array of topics. We find support for four mutually reinforcing explanations of superforecaster performance: (a) cognitive abilities and styles, (b) task-specific skills, (c) motivation and commitment, and (d) enriched environments. These findings suggest that superforecasters are partly discovered and partly created",
+   "authors": "Barbara Mellers; Eric Stone; Terry Murray; Angela Minster; Nick Rohrbaugh; Michael Bishop; Eva Chen; et al.",
+   "venue": "Perspectives on Psychological Science 10(3), doi:10.1177/1745691615577794",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Learning to be Overconfident",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:14:y:2001:i:1:p:1-27",
+   "publisher": "Oxford University Press",
+   "date": "2001-01-01",
+   "excerpt": "A trader in our model initially does not know his own ability. [Abstract summary as read on the page: in a multiperiod market model traders learn their ability from successes and failures; because they take too much credit for successes they become overconfident; overconfidence is greatest early in a career and declines as experience gives a more accurate self-assessment.]",
+   "authors": "Simon Gervais; Terrance Odean",
+   "venue": "The Review of Financial Studies 14(1)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Boys will be Boys: Gender, Overconfidence, and Common Stock Investment",
+   "url": "https://econpapers.repec.org/RePEc:oup:qjecon:v:116:y:2001:i:1:p:261-292.",
+   "publisher": "Oxford University Press",
+   "date": "2001",
+   "excerpt": "Using account data for over 35,000 households from a large discount brokerage ... We document that men trade 45 percent more than women. Trading reduces men's net returns by 2.65 percentage points a year as opposed to 1.72 percentage points for women.",
+   "authors": "Brad M. Barber; Terrance Odean",
+   "venue": "The Quarterly Journal of Economics 116(1)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "news",
+   "title": "Coinbase Markets says 41% of Bitcoin options open interest expires December 25",
+   "url": "https://cryptobriefing.com/coinbase-bitcoin-options-december-25-expiry/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-11",
+   "excerpt": "41% of open interest on the exchange’s Bitcoin options sits in contracts that expire on December 25. ... Coinbase Markets also flagged three strikes where positioning clusters: $45,000, $60,000 and $80,000. ... Bitcoin was trading at approximately $46,716 when the December 11 update was posted. ... The max-pain reference level was cited at $66,000. ... At roughly $46,716, Bitcoin is about $19,000 below the $66,000 reference level.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 981,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 933,
+ "queue_by": "editor",
+ "publish_at": "2027-02-15T12:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   }
+  ]
+ }
+}

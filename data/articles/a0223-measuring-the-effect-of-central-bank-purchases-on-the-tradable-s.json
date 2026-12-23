@@ -1,0 +1,1602 @@
+{
+ "slug": "a0223-measuring-the-effect-of-central-bank-purchases-on-the-tradable-s",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:46:02+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "GOLD",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-22",
+   "close": 3607.3,
+   "chg_1d": -0.79,
+   "chg_1w": -3.5,
+   "chg_1m": 2.61,
+   "chg_1y": -17.78,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     12,
+     2
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   [
+    [],
+    [
+     9
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     1,
+     8
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3
+   ],
+   [],
+   [
+    8
+   ],
+   [
+    4
+   ],
+   [
+    12
+   ]
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "calcs": [
+   [
+    [
+     {
+      "expr": "-3.5 × -1",
+      "result": "3.5",
+      "given": {}
+     },
+     {
+      "expr": "-17.78 × -1",
+      "result": "17.78",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "321 ÷ 1369 × 100",
+      "result": "23.4",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "321 ÷ 1071 × 100",
+      "result": "30.0",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(321 + 211) ÷ 1369 × 100",
+      "result": "38.9",
+      "given": {}
+     },
+     {
+      "expr": "1369 - 321 - 211",
+      "result": "837",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "675 ÷ 9 × 12",
+      "result": "900",
+      "given": {}
+     },
+     {
+      "expr": "1071 × 4",
+      "result": "4284",
+      "given": {}
+     },
+     {
+      "expr": "900 ÷ 4284 × 100",
+      "result": "21.0",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "321 × 32150.75 × 3607.3 ÷ 1000000000",
+      "result": "37.23",
+      "given": {
+       "troy ounces per tonne (conversion)": 32150.75,
+       "USD in one billion": 1000000000
+      }
+     }
+    ],
+    [
+     {
+      "expr": "26 + 17",
+      "result": "43",
+      "given": {}
+     },
+     {
+      "expr": "43 ÷ 40 × 100",
+      "result": "107.5",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "-17.78 × -1",
+      "result": "17.78",
+      "given": {}
+     }
+    ],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "اندازه‌گیری اثر خریدهای بانک‌های مرکزی بر عرضه قابل معامله طلا",
+   "dek": "آموزش کمی‌سازی «نسبت جذب»: درک کنید که خرید بانک‌های مرکزی چه سهمی از عرضهٔ تازهٔ طلا را از چرخهٔ معامله بیرون می‌کشد و با داده‌های فصل سوم 2026 و خریدهای اکتبر و نوامبر، این سهم را گام‌به‌گام محاسبه کنید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: خرید رسمی پایدار در بازاری که قیمت در آن عقب نشسته است",
+     "t": [
+      "طلای آتی کامکس در 22 دسامبر روی 3607.3 دلار بسته شد؛ 3.5 درصد افت هفتگی و 17.78 درصد افت سالانه. در همان روزها اونس نقد طلا تا 3625.57 دلار پایین آمد، زیرا بازده 10 سالهٔ آمریکا به بالای 5 درصد رسید و معامله‌گران احتمال 85 درصدی برای افزایش 25 واحد پایه‌ای نرخ در ژانویه قیمت‌گذاری کردند. شاخص دلار نیز در 21 دسامبر روی 106.16 ایستاد.",
+      "با این حال خرید رسمی متوقف نشده است. بانک مرکزی چین در نوامبر 20 تن طلا افزود و دورهٔ انباشت خود را به 25 ماه پیاپی رساند، در حالی که صندوق‌های طلای چین در همین ماه 8.5 تن فروختند. بانک مرکزی کره نیز 350 کیلوگرم طلای تولید داخل خرید و ذخیرهٔ خود را از 104.4 به 104.75 تن رساند، در حالی که قیمت‌های جهانی نزدیک به 35 درصد افت کرده بود."
+     ]
+    },
+    {
+     "h": "مفهوم: عرضهٔ قابل معامله و نسبت جذب رسمی",
+     "t": [
+      "بیشتر طلای استخراج‌شده در تاریخ هنوز وجود دارد، اما همه‌اش «قابل معامله» نیست. آن بخشی که در خزانهٔ بانک‌های مرکزی یا در قالب جواهرات خانگی نگهداری می‌شود، در عمل از عرضهٔ شناور بیرون است. آنچه هر فصل به بازار می‌رسد جریان عرضه است: تولید معدن به‌علاوهٔ بازیافت و پوشش ریسک تولیدکنندگان.",
+      "نسبت جذب رسمی (Official Absorption Ratio) را می‌توان چنین تعریف کرد: خرید خالص بانک‌های مرکزی تقسیم بر کل عرضهٔ همان دوره. هرچه این نسبت بالاتر باشد، سهم کمتری از عرضهٔ تازه برای سرمایه‌گذاران، جواهرسازی و صنعت باقی می‌ماند. اهمیت آن در این است که خریدار رسمی، برخلاف صندوق‌ها، کمتر به قیمت واکنش نشان می‌دهد و طلای خریده‌شده را معمولاً برای مدت طولانی نگه می‌دارد.",
+      "سهم طلا در کل دارایی‌های ذخیرهٔ رسمی جهان طبق شورای جهانی طلا 27 درصد است و بانک‌های مرکزی اقتصادهای نوظهور همچنان کفی برای قیمت فراهم می‌کنند؛ انتظار می‌رود خریدها در 2027 هم بالاتر از میانگین بماند."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: نگهداری منفعل، تنوع‌بخشی فعال و نقش پناهگاه امن",
+     "t": [
+      "Aizenman و Inoue با بررسی رفتار بانک‌های مرکزی در دورهٔ 1979 تا 2010 نشان دادند که این بانک‌ها، جز چند تعدیل پله‌ای، ذخایر طلا را به‌صورت منفعل و مستقل از الگوی قیمت واقعی طلا نگه می‌دارند و فروش‌هایشان نیز هم‌زمان رخ می‌دهد. این یافته پایهٔ فرض ماست: طلایی که وارد ترازنامهٔ رسمی می‌شود، عملاً از عرضهٔ شناور حذف می‌شود.",
+      "Arslanalp، Eichengreen و Simpson-Bell در مطالعهٔ صندوق بین‌المللی پول نشان دادند که «تنوع‌بخشان فعال» به طلا که سهم آن را در ذخایر دست‌کم 5 واحد درصد بالا برده‌اند منحصراً اقتصادهای نوظهورند، و تحریم‌های مالی با افزایش سهم طلا در ذخایر بانک‌های مرکزی همراه بوده است. پس خرید رسمی بیش از آنکه پاسخ به قیمت باشد، پاسخ به ملاحظات راهبردی است.",
+      "Baur و Lucey نشان دادند طلا به‌طور میانگین پوششی در برابر سهام و در شرایط حدی بازار سهام پناهگاه امن است، اما این ویژگی کوتاه‌مدت است. ترکیب این یافته با نگهداری منفعل رسمی یعنی تقاضای سرمایه‌گذاری نوسانی است، اما تقاضای رسمی چسبنده."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: چهار سنجه برای اثر خرید رسمی",
+     "t": [
+      "نسبت جذب به کل عرضه: خرید خالص رسمی تقسیم بر مجموع تولید معدن و بازیافت در همان فصل.",
+      "نسبت جذب به تولید معدن: چون بازیافت به قیمت حساس است، این نسبت جزء پایدارتر عرضه را می‌سنجد.",
+      "جذب ترکیبی: خرید رسمی به‌علاوهٔ ورودی صندوق‌های طلا؛ آنچه می‌ماند سهم جواهرسازی، شمش و سکه و صنعت است.",
+      "تمرکز خریداران: اگر خرید دو کشور از خرید خالص کل جهان بیشتر باشد، یعنی فروش رسمی دیگران بخشی از جذب را خنثی کرده است و جریان به چند تصمیم سیاستی وابسته است."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: نسبت جذب در فصل سوم 2026",
+     "t": [
+      "گام 1، نسبت جذب به کل عرضه: خرید بانک‌های مرکزی در فصل سوم 321 تن و کل عرضه 1,369 تن بود؛ نسبت جذب 23.4 درصد است.",
+      "گام 2، نسبت جذب به تولید معدن: با تولید رکورد 1,071 تنی معادن در همان فصل، بانک‌های مرکزی معادل 30.0 درصد طلای تازه‌استخراج‌شده را جذب کردند.",
+      "گام 3، جذب ترکیبی: صندوق‌های طلا در همان فصل 211 تن افزودند؛ مجموع جذب رسمی و صندوق‌ها 38.9 درصد کل عرضه است و 837 تن برای سایر مصارف باقی می‌ماند. ذخایر صندوق‌ها به رکورد 4,256 تن رسید.",
+      "گام 4، تقریب سالانه: خرید رسمی 9 ماههٔ 675 تن، با فرض تداوم همان آهنگ، به حدود 900 تن در سال می‌رسد. تولید فصل سوم معدن اگر در 4 ضرب شود 4,284 تن است؛ پس جذب سالانهٔ تقریبی حدود 21.0 درصد تولید معدن خواهد بود.",
+      "گام 5، ارزش دلاری: با ضریب تبدیل فرضی 32,150.75 اونس در هر تن و قیمت 3607.3 دلار، ارزش 321 تن خرید فصل سوم به قیمت امروز حدود 37.23 میلیارد دلار است.",
+      "گام 6، تمرکز خریداران: در اکتبر خرید خالص جهانی 40 تن بود، اما چین 26 تن و لهستان 17 تن خریدند؛ مجموع این دو 43 تن، یعنی 107.5 درصد خرید خالص کل. فروش روسیه (9 تن)، ترکیه (2 تن) و قزاقستان (6 تن) بخشی از جذب را خنثی کرد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "ارقام خرید رسمی برآورد است و بخشی از خریدها گزارش نمی‌شود؛ رقم فصلی شورای جهانی طلا ممکن است بعداً بازنگری شود. تقریب سالانهٔ گام 4 فرض می‌کند آهنگ 9 ماهه ثابت بماند.",
+      "نسبت جذب بالا لزوماً به افزایش قیمت نمی‌انجامد: در 2026 با وجود خرید رسمی سنگین، طلا 17.78 درصد در سال افت کرده است، زیرا بازده بالاتر هزینهٔ فرصت نگهداری طلا را بالا برده است.",
+      "تکیه بر یک خریدار بزرگ ریسک تمرکز ایجاد می‌کند؛ توقف خرید چین یا لهستان می‌تواند نسبت جذب را به‌سرعت پایین آورد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "خرید خالص رسمی، تولید معدن و بازیافت را از یک گزارش و یک دوره استخراج کنید.",
+    "نسبت جذب را هم به کل عرضه و هم به تولید معدن محاسبه کنید.",
+    "ورودی صندوق‌های طلا را جداگانه بسنجید تا جذب ترکیبی به دست آید.",
+    "خریداران و فروشندگان رسمی بزرگ ماه را فهرست کنید و تمرکز خرید را بسنجید.",
+    "اثر نرخ بهره و دلار را جدا از جریان رسمی در نظر بگیرید."
+   ],
+   "mistakes": [
+    "یکی گرفتن ذخایر کل طلا با عرضهٔ قابل معامله.",
+    "مقایسهٔ دوره‌های ناهم‌زمان، مثلاً رقم 9 ماهه با داده‌های تا پایان اکتبر.",
+    "نادیده گرفتن فروش رسمی برخی کشورها و تکیه بر خرید ناخالص.",
+    "فرض اینکه خرید رسمی به تنهایی مسیر قیمت را تعیین می‌کند."
+   ],
+   "terms": [
+    [
+     "Official Absorption Ratio",
+     "خرید خالص بانک‌های مرکزی تقسیم بر کل عرضهٔ طلا در یک دوره."
+    ],
+    [
+     "Tradable (Free-Float) Supply",
+     "بخشی از طلا که در دسترس معامله است، نه در خزانهٔ رسمی یا مصرف نهایی."
+    ],
+    [
+     "Mine Production",
+     "طلای تازه‌استخراج‌شده در یک دوره؛ جزء کم‌کشش عرضه."
+    ],
+    [
+     "Recycling",
+     "طلای بازگشتی از جواهرات و مصارف قبلی؛ جزء حساس به قیمت عرضه."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3607.3 on 2026-12-22; change over 1 day: -0.79%; change over 1 week: -3.5%; change over 1 month: 2.61%; change over 1 year: -17.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "web",
+   "title": "Gold Demand Trends Q3 2026 — Executive summary",
+   "url": "https://www.gold.org/download/file/21338/Executive-summary.pdf",
+   "publisher": "World Gold Council",
+   "date": "2026-11-03",
+   "excerpt": "Total supply edged down 1% to 1,369t; recycling volumes fell 8% y/y to a three-year low of 314t. ... Gold mine production was up 3% y/y to 1,071t – a third quarter record. ... Central bank buying jumped to 321t in Q3, eclipsing recent typical quarterly buying levels ... lifting y-t-d demand to 675t (+6% y/y) ... Gold ETFs reversed course following the Q2 outflows, adding 211t in Q3.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "web",
+   "title": "Central bank gold buying marches on in October",
+   "url": "https://www.gold.org/goldhub/gold-focus/2026/12/central-bank-gold-buying-marches-october",
+   "publisher": "World Gold Council",
+   "date": "2026-12-03",
+   "excerpt": "Central banks' gold buying painted a robust picture this month, having bought 40t of gold in October. ... China and Poland lead with 26t and 17t respectively. Central Asian countries had a divergence with Uzbekistan buying 7t while Kazakhstan sold 6t. Bolivia, Turkey and Russia also sold in October, posting 1t, 2t and 9t net sales respectively. ... Poland tops the scoreboard when it comes to y-t-d gold purchases, buying 140t so far this year. The NBP was reported to have reached its 700t target in early November ... China has added 129t to its gold reserves y-t-d, second to Poland. China's official gold reserves now stand at 8% of total reserves, or around 2,435t ... Uzbekistan's gold now stands at 91% of total reserves, or about 454t. ... The Czech National Bank also bought 3t of gold this month ... Other central banks with net purchases this month include Georgia (3t), Malaysia (1t) and Jordan (1t). ... Russia has sold 72t of gold y-t-d, lowering its total gold holdings to 2,255t. ... The Central Bank of the Republic of Turkey sold 2t of gold in October, with its y-t-d sales standing at 83t.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "China gold market update: strong wholesale demand in November",
+   "url": "https://www.gold.org/goldhub/gold-focus/2026/12/china-gold-market-update-strong-wholesale-demand-november",
+   "publisher": "World Gold Council",
+   "date": "2026-12-14",
+   "excerpt": "Gold withdrawals from the Shanghai Gold Exchange (SGE) reached 144t in November, up 53% m/m and surging 71% y/y … China's net gold imports continued to rise in October, reaching 149t; 16% higher m/m and the strongest since June … a positive local gold price premium during most of the month drove imports up … Chinese gold ETFs shed 8.5t (RMB6.6bn, US$984mn) in November, snapping their four-month inflow streak … The PBoC reported a 20t gold addition in November, extending its gold accumulation streak to 25 consecutive months … The LBMA Gold Price PM in USD declined 6.6% while the SHAUPM in RMB fell 8.2%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "All that glitters: BOK, other central banks ramp up gold purchases despite price slump",
+   "url": "https://www.koreajoongangdaily.com/business/all-that-glitters-bok-other-central-banks-ramp-up-gold-purchases-despite-price-slumpnbsp/13025962",
+   "publisher": "Korea JoongAng Daily",
+   "date": "2026-12-16",
+   "excerpt": "Central banks around the world are aggressively buying gold even as international gold prices have fallen nearly 35 percent ... The BOK purchased 350 kilograms (772 pounds) of domestically produced gold through the Korea Exchange's gold market ... the central bank's gold holdings increased from 104.4 metric tons to 104.75 metric tons ... Net gold purchases by central banks and other official institutions totaled an estimated 321 metric tons ... It marked the largest quarterly purchase volume since the fourth quarter of 2024. ... Western countries, including the United States and European nations, froze approximately $300 billion ... Over the course of last year and this year, France sold 129 metric tons of gold stored in New York ... The Netherlands this year relocated 86 metric tons of gold previously stored in the United States and Canada to London.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "China, Poland central banks lead gold purchases as some nations offload reserves",
+   "url": "https://scmp.com/business/commodities/article/3378504/china-poland-central-banks-lead-purchases-gold-even-some-nations-offload-reserves",
+   "publisher": "South China Morning Post",
+   "date": "2026-12-18",
+   "excerpt": "Central banks in emerging markets continue to provide a price floor for the precious metal ... gold purchases expected to stay above average in 2027. ... That leaves ample room for further purchases, compared with gold's 27 per cent share in global official reserve assets, according to the World Gold Council.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Gold Demand Trends Q3 2026: Investment — Healthy ETF demand contrasts with weaker bar and coin buying",
+   "url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/investment",
+   "publisher": "World Gold Council",
+   "date": "2026-11-03",
+   "excerpt": "Investment demand (excl. OTC) reached 479t in Q3, 14% below the exceptionally strong level recorded in Q3’25 … Global gold ETFs attracted 211t of inflows, taking holdings to a record 4,256t … Bar and coin demand fell to 268t as retail investors awaited a clear price trend. … expectations that US interest rates would remain higher for longer … higher interest rates raised the opportunity cost of holding gold",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Central banks and gold puzzles",
+   "url": "https://econpapers.repec.org/RePEc:eee:jjieco:v:28:y:2013:i:c:p:69-90",
+   "publisher": "Elsevier (EconPapers record)",
+   "date": "2013",
+   "excerpt": "We study the curious patterns of gold holding and trading by central banks during 1979-2010. With the exception of several discrete step adjustments, central banks keep maintaining passive stocks of gold, independently of the patterns of the real price of gold. We also observe the synchronization of gold sales by central banks, as most reduced their positions in tandem ... gold retains the stature of a 'safe haven' asset at times of global turbulence.",
+   "authors": "Joshua Aizenman, Kenta Inoue",
+   "venue": "Journal of the Japanese and International Economies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Gold as International Reserves: A Barbarous Relic No More?",
+   "url": "https://www.imf.org/en/publications/wp/issues/2023/01/27/gold-as-international-reserves-a-barbarous-relic-no-more-528089",
+   "publisher": "International Monetary Fund",
+   "date": "2023-01-27",
+   "excerpt": "Central bank gold holdings moved slowly downward for the better part of four decades ... [14 'active diversifiers'] purchased gold and raised its share in total reserves by at least 5 percentage points over the last two decades. Active diversifiers into gold are exclusively emerging markets. ... safe haven in periods of economic, financial and geopolitical volatility ... [financial sanctions by the United States, United Kingdom, European Union and Japan] is associated with an increase in the share of central bank reserves held in the form of gold.",
+   "authors": "Serkan Arslanalp, Barry Eichengreen, Chima Simpson-Bell",
+   "venue": "IMF Working Paper",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Is Gold a Hedge or a Safe Haven? An Analysis of Stocks, Bonds and Gold",
+   "url": "https://doi.org/10.1111/j.1540-6288.2010.00244.x",
+   "publisher": "Wiley",
+   "date": "2010-05-01",
+   "excerpt": "constant and time-varying relationships between gold returns and stock and bond returns ... gold is a hedge against stocks on average and a safe haven in extreme stock market conditions ... the safe haven property is short-lived.",
+   "authors": "Dirk G. Baur, Brian M. Lucey",
+   "venue": "The Financial Review",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "news",
+   "title": "Gold slips to near three-week low as rate-hike bets lift yields",
+   "url": "https://www.khaleejtimes.com/business/gold-slips-to-near-three-week-low-as-rate-hike-bets-lift-yields",
+   "publisher": "Khaleej Times",
+   "date": "2026-12-21",
+   "excerpt": "Monday, 21 December 2026. Spot gold fell 0.9% to $3,625.57 per ounce by 1648 GMT ... spot silver fell 1.8% to $42.13 ... The benchmark 10-year US Treasury yield rose to a near two-week high above 5% ... Traders see an 85% chance of a 25-basis-point US rate hike in January",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 1061,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 223,
+ "queue_by": "omid",
+ "publish_at": "2027-02-16T04:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "GOLD",
+    "name": "Gold (ounce)",
+    "unit": "USD/oz",
+    "source": "COMEX gold futures · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/GC%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      4047.6
+     ],
+     [
+      "2026-06-25",
+      4096.3
+     ],
+     [
+      "2026-06-28",
+      4038.9
+     ],
+     [
+      "2026-06-29",
+      4038.5
+     ],
+     [
+      "2026-06-30",
+      4082.4
+     ],
+     [
+      "2026-07-01",
+      4125.7
+     ],
+     [
+      "2026-07-05",
+      4167.5
+     ],
+     [
+      "2026-07-06",
+      4157.4
+     ],
+     [
+      "2026-07-07",
+      4082.4
+     ],
+     [
+      "2026-07-08",
+      4140.8
+     ],
+     [
+      "2026-07-09",
+      4113.7
+     ],
+     [
+      "2026-07-12",
+      4005.7
+     ],
+     [
+      "2026-07-13",
+      4069.7
+     ],
+     [
+      "2026-07-14",
+      4051.8
+     ],
+     [
+      "2026-07-15",
+      3992.1
+     ],
+     [
+      "2026-07-16",
+      4018.8
+     ],
+     [
+      "2026-07-19",
+      4015.9
+     ],
+     [
+      "2026-07-20",
+      4076.4
+     ],
+     [
+      "2026-07-21",
+      4151.9
+     ],
+     [
+      "2026-07-22",
+      4050.2
+     ],
+     [
+      "2026-07-23",
+      4070.8
+     ],
+     [
+      "2026-07-26",
+      4077.0
+     ],
+     [
+      "2026-07-27",
+      4038.7
+     ],
+     [
+      "2026-07-28",
+      4036.3
+     ],
+     [
+      "2026-07-29",
+      4100.1
+     ],
+     [
+      "2026-07-30",
+      4107.0
+     ],
+     [
+      "2026-08-02",
+      4090.5
+     ],
+     [
+      "2026-08-03",
+      4152.6
+     ],
+     [
+      "2026-08-04",
+      4305.2
+     ],
+     [
+      "2026-08-05",
+      4299.6
+     ],
+     [
+      "2026-08-06",
+      4399.7
+     ],
+     [
+      "2026-08-09",
+      4419.7
+     ],
+     [
+      "2026-08-10",
+      4441.1
+     ],
+     [
+      "2026-08-11",
+      4467.5
+     ],
+     [
+      "2026-08-12",
+      4420.4
+     ],
+     [
+      "2026-08-13",
+      4437.3
+     ],
+     [
+      "2026-08-16",
+      4473.7
+     ],
+     [
+      "2026-08-17",
+      4420.6
+     ],
+     [
+      "2026-08-18",
+      4545.3
+     ],
+     [
+      "2026-08-19",
+      4571.4
+     ],
+     [
+      "2026-08-20",
+      4680.6
+     ],
+     [
+      "2026-08-23",
+      4697.8
+     ],
+     [
+      "2026-08-24",
+      4694.5
+     ],
+     [
+      "2026-08-25",
+      4653.3
+     ],
+     [
+      "2026-08-26",
+      4664.0
+     ],
+     [
+      "2026-08-27",
+      4529.9
+     ],
+     [
+      "2026-08-30",
+      4481.5
+     ],
+     [
+      "2026-08-31",
+      4396.4
+     ],
+     [
+      "2026-09-01",
+      4414.6
+     ],
+     [
+      "2026-09-02",
+      4539.9
+     ],
+     [
+      "2026-09-03",
+      4476.6
+     ],
+     [
+      "2026-09-07",
+      4439.0
+     ],
+     [
+      "2026-09-08",
+      4460.7
+     ],
+     [
+      "2026-09-09",
+      4407.3
+     ],
+     [
+      "2026-09-10",
+      4408.9
+     ],
+     [
+      "2026-09-13",
+      4351.9
+     ],
+     [
+      "2026-09-14",
+      4332.8
+     ],
+     [
+      "2026-09-15",
+      4387.5
+     ],
+     [
+      "2026-09-16",
+      4399.7
+     ],
+     [
+      "2026-09-17",
+      4424.9
+     ],
+     [
+      "2026-09-20",
+      4383.9
+     ],
+     [
+      "2026-09-21",
+      4376.4
+     ],
+     [
+      "2026-09-22",
+      4318.4
+     ],
+     [
+      "2026-09-23",
+      4298.0
+     ],
+     [
+      "2026-09-24",
+      4321.2
+     ],
+     [
+      "2026-09-27",
+      4168.4
+     ],
+     [
+      "2026-09-28",
+      4179.7
+     ],
+     [
+      "2026-09-29",
+      4186.7
+     ],
+     [
+      "2026-09-30",
+      4202.3
+     ],
+     [
+      "2026-10-01",
+      4162.3
+     ],
+     [
+      "2026-10-04",
+      4156.8
+     ],
+     [
+      "2026-10-05",
+      4187.1
+     ],
+     [
+      "2026-10-06",
+      4140.7
+     ],
+     [
+      "2026-10-07",
+      4157.0
+     ],
+     [
+      "2026-10-08",
+      4216.3
+     ],
+     [
+      "2026-10-11",
+      4190.6
+     ],
+     [
+      "2026-10-12",
+      4177.3
+     ],
+     [
+      "2026-10-13",
+      4107.9
+     ],
+     [
+      "2026-10-14",
+      4170.1
+     ],
+     [
+      "2026-10-15",
+      4181.1
+     ],
+     [
+      "2026-10-18",
+      4160.1
+     ],
+     [
+      "2026-10-19",
+      4142.6
+     ],
+     [
+      "2026-10-20",
+      4150.0
+     ],
+     [
+      "2026-10-21",
+      4060.4
+     ],
+     [
+      "2026-10-22",
+      4007.9
+     ],
+     [
+      "2026-10-25",
+      4038.4
+     ],
+     [
+      "2026-10-26",
+      4074.6
+     ],
+     [
+      "2026-10-27",
+      4051.6
+     ],
+     [
+      "2026-10-28",
+      4031.4
+     ],
+     [
+      "2026-10-29",
+      3898.9
+     ],
+     [
+      "2026-11-02",
+      3969.6
+     ],
+     [
+      "2026-11-03",
+      3940.4
+     ],
+     [
+      "2026-11-04",
+      4073.0
+     ],
+     [
+      "2026-11-05",
+      4113.5
+     ],
+     [
+      "2026-11-06",
+      4074.9
+     ],
+     [
+      "2026-11-09",
+      4114.5
+     ],
+     [
+      "2026-11-10",
+      4030.2
+     ],
+     [
+      "2026-11-11",
+      4000.5
+     ],
+     [
+      "2026-11-12",
+      3885.3
+     ],
+     [
+      "2026-11-13",
+      3886.3
+     ],
+     [
+      "2026-11-16",
+      3853.0
+     ],
+     [
+      "2026-11-17",
+      3864.2
+     ],
+     [
+      "2026-11-18",
+      3741.9
+     ],
+     [
+      "2026-11-19",
+      3685.5
+     ],
+     [
+      "2026-11-20",
+      3515.4
+     ],
+     [
+      "2026-11-23",
+      3651.4
+     ],
+     [
+      "2026-11-24",
+      3561.9
+     ],
+     [
+      "2026-11-25",
+      3535.8
+     ],
+     [
+      "2026-11-27",
+      3639.6
+     ],
+     [
+      "2026-11-30",
+      3665.8
+     ],
+     [
+      "2026-12-01",
+      3627.7
+     ],
+     [
+      "2026-12-02",
+      3679.5
+     ],
+     [
+      "2026-12-03",
+      3770.9
+     ],
+     [
+      "2026-12-04",
+      3783.3
+     ],
+     [
+      "2026-12-07",
+      3784.8
+     ],
+     [
+      "2026-12-08",
+      3797.1
+     ],
+     [
+      "2026-12-09",
+      3801.8
+     ],
+     [
+      "2026-12-10",
+      3745.8
+     ],
+     [
+      "2026-12-11",
+      3743.7
+     ],
+     [
+      "2026-12-14",
+      3689.6
+     ],
+     [
+      "2026-12-15",
+      3738.1
+     ],
+     [
+      "2026-12-16",
+      3638.8
+     ],
+     [
+      "2026-12-17",
+      3734.6
+     ],
+     [
+      "2026-12-18",
+      3677.9
+     ],
+     [
+      "2026-12-21",
+      3635.9
+     ],
+     [
+      "2026-12-22",
+      3607.3
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}

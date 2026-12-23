@@ -1,0 +1,1589 @@
+{
+ "slug": "a0291-quantifying-the-effect-of-quantitative-easing-and-balance-sheet",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:46:08+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     7,
+     5
+    ],
+    [
+     5,
+     1,
+     8,
+     2
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     9,
+     6
+    ],
+    [
+     10
+    ],
+    [
+     11,
+     12
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [],
+    [
+     6
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   [
+    [
+     3,
+     1,
+     4
+    ],
+    [
+     6
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     6
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3
+   ],
+   [
+    6
+   ],
+   [],
+   [
+    6
+   ],
+   [
+    7
+   ]
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   [
+    11
+   ]
+  ],
+  "terms": [
+   [],
+   [],
+   [],
+   [
+    5
+   ]
+  ],
+  "calcs": [
+   [
+    [
+     {
+      "expr": "4 + 1 ÷ 4",
+      "result": "4.25",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "5.02 - 0.9048",
+      "result": "4.12",
+      "given": {}
+     },
+     {
+      "expr": "1.5353 - 0.9048",
+      "result": "0.63",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "38 ÷ (1.725 × 10)",
+      "result": "2.20",
+      "given": {}
+     },
+     {
+      "expr": "82 ÷ (1.725 × 10)",
+      "result": "4.75",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2 × 82 ÷ (1.725 × 10)",
+      "result": "9.51",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4 ÷ 0.5",
+      "result": "8",
+      "given": {}
+     },
+     {
+      "expr": "8 × 9.51 ÷ 100",
+      "result": "0.76",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "10 + 12.4",
+      "result": "22.4",
+      "given": {}
+     },
+     {
+      "expr": "22.4 ÷ (6.7 × 1000) × 100",
+      "result": "0.33",
+      "given": {
+       "billion per trillion": 1000
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "کمی‌سازی اثر خریدهای کمی و فروش ترازنامه بر Term Premium",
+   "dek": "آموزش کمی‌سازی اثر ترازنامهٔ بانک مرکزی بر صرف دوره (Term Premium): بیاموزید که چگونه از برآوردهای پژوهشی خرید دارایی، «اثر به ازای هر 100 میلیارد دلار» بسازید و آن را روی ازسرگیری خرید اسناد خزانه توسط فدرال رزرو در دسامبر 2026 به کار ببرید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: فدرال رزرو نرخ را بالا برد اما ترازنامه را دوباره بزرگ می‌کند",
+     "t": [
+      "فدرال رزرو در 9 دسامبر 2026 دامنهٔ نرخ وجوه فدرال را یک‌چهارم واحد درصد بالا برد و به 4 تا 4.25 درصد رساند و تأکید کرد تورم همچنان بالاست. دو روز بعد، فدرال رزرو نیویورک خریدهای مدیریت ذخایر (Reserve Management Purchases) را پس از توقفی که از اواسط اوت آغاز شده بود از سر گرفت: حدود 10 میلیارد دلار خرید اسناد کوتاه‌مدت خزانه میان 14 دسامبر و 14 ژانویه، همراه با 12.4 میلیارد دلار خرید جایگزینی.",
+      "به گزارش همان منبع، کل دارایی‌های فدرال رزرو 6.7 تریلیون دلار است و می‌تواند به سبب این خریدها 100 تا 200 میلیارد دلار بزرگ‌تر شود. هم‌زمان بازده 10 سالهٔ آمریکا در 21 دسامبر روی 5.02 درصد ایستاد و در هفتهٔ منتهی به 18 دسامبر 10 واحد پایه در یک روز جهش کرد و به 4.98 درصد رسید. شاخص دلار نیز با رشد ماهانهٔ 2.18 درصدی روی 106.16 بسته شد؛ ترکیبی از نرخ بالاتر و دلار قوی که بستر ارزیابی هر تغییر ترازنامه است."
+     ]
+    },
+    {
+     "h": "مفهوم: صرف دوره و کانال «حذف دیرش»",
+     "t": [
+      "بازده یک اوراق بلندمدت را می‌توان به دو جزء تجزیه کرد: میانگین نرخ‌های کوتاه‌مدت مورد انتظار در طول عمر اوراق، و صرف دوره (Term Premium)؛ یعنی جبرانی که سرمایه‌گذار برای پذیرش ریسک نگهداری اوراق بلندمدت به‌جای تمدید پی‌درپی اوراق کوتاه‌مدت می‌خواهد. صرف دوره مستقیم مشاهده نمی‌شود و با مدل برآورد می‌شود.",
+      "منطق اصلی خرید دارایی (QE) «کانال حذف دیرش» (Duration Removal) است: وقتی بانک مرکزی اوراق بلندمدت می‌خرد، ریسک دیرش کمتری در دست بخش خصوصی می‌ماند و صرف لازم برای نگهداری آن پایین می‌آید. فروش یا سررسید شدن اوراق بدون جایگزینی (QT) همین ریسک را به بازار برمی‌گرداند. نکتهٔ کلیدی این است که خرید اسناد کوتاه‌مدت تقریباً دیرشی حذف نمی‌کند.",
+      "مدل‌های نظام فدرال رزرو یک مفهوم را متفاوت برآورد می‌کنند: سه مدل، صرف دوره را در تاریخ‌های مختلف حدود 0.6، 0.9 و 1.3 واحد درصد نشان داده‌اند. پس هر کمی‌سازی باید بگوید با کدام مدل انجام شده است."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: از برآورد رویدادی خرید دارایی تا محدودیت ترازنامهٔ واسطه‌ها",
+     "t": [
+      "Gagnon، Raskin، Remache و Sack در بررسی خریدهای گستردهٔ دارایی فدرال رزرو کاهش‌های «معنادار اقتصادی و ماندگار» در نرخ‌های بلندمدت یافتند که «عمدتاً بازتاب صرف ریسک کمتر، از جمله صرف دوره» بود و نه انتظار نرخ کوتاه‌مدت پایین‌تر. طبق جمع‌بندی منابع بعدی، 1.725 تریلیون دلار خرید میان دسامبر 2008 تا مارس 2010 صرف دورهٔ 10 ساله را بین 38 تا 82 واحد پایه پایین آورد.",
+      "Kim و Wright با مدل سه‌عاملی بدون آربیتراژ روی بازده‌های خزانه از 1990 نشان دادند بخش بزرگی از کاهش بازده‌های بلندمدت پس از میانهٔ 2004 به افت صرف دوره نسبت داده می‌شود و حدود دو سوم افت صرف دورهٔ اسمی از صرف دورهٔ واقعی آمده است.",
+      "Du، Hébert و Li نشان دادند پس از بحران مالی جهانی، دلالان اوراق خزانه از موقعیت خالص فروش به خالص خرید رفتند و عرضهٔ اوراق خزانه محرک محتمل این تغییر رژیم است. پیام برای QT: وقتی ترازنامهٔ بانک مرکزی کوچک می‌شود، ظرفیت ترازنامهٔ واسطه‌ها تعیین می‌کند صرف دوره چقدر بالا می‌رود. Copeland، Duffie و Yang نیز نشان دادند احتمال بحران نقدینگی در بازار تأمین مالی دلاری به سطح ذخایر بزرگ‌ترین واسطه‌ها وابسته است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: ضریب اثر به ازای هر 100 میلیارد دلار",
+     "t": [
+      "گام نخست: برآورد پژوهشی اثر کل یک برنامه را بر حجم آن تقسیم کنید تا ضریب اثر به ازای هر 100 میلیارد دلار به دست آید (یک کران پایین و یک کران بالا).",
+      "گام دوم: حجم برنامهٔ فعلی را در ضریب ضرب کنید، اما آن را بر حسب «دیرش معادل» تعدیل کنید؛ خرید اسناد کوتاه‌مدت اثر بسیار کمتری از خرید اوراق بلندمدت دارد.",
+      "گام سوم: تغییر برآوردی صرف دوره را با دیرش اوراق به تغییر قیمت ترجمه کنید.",
+      "گام چهارم: برآورد را با دو مدل صرف دوره مقایسه کنید؛ اگر دو مدل فاصلهٔ زیادی دارند، عدم قطعیت را صریح گزارش کنید."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: ازسرگیری خرید اسناد خزانه",
+     "t": [
+      "گام 1، تجزیهٔ بازده: صرف دورهٔ اوراق بدون کوپن 10 ساله در مدل Kim–Wright در 4 دسامبر 0.9048 درصد بود. با بازده 5.02 درصدی 21 دسامبر، جزء نرخ‌های مورد انتظار تقریباً 4.12 درصد است (با احتیاط، چون دو تاریخ یکسان نیست). صرف دورهٔ آتی لحظه‌ای 10 سال بعد در 11 دسامبر 1.5353 درصد بود، یعنی 0.63 واحد درصد بالاتر از صرف دورهٔ اوراق 10 ساله.",
+      "گام 2، ضریب اثر: 38 تا 82 واحد پایه کاهش برای 1.725 تریلیون دلار خرید، یعنی 2.20 تا 4.75 واحد پایه به ازای هر 100 میلیارد دلار.",
+      "گام 3، کران بالای خام: اگر رشد 100 تا 200 میلیارد دلاری ترازنامه همان اثر خرید اوراق بلندمدت را داشت، صرف دوره بین 2.20 تا 9.51 واحد پایه پایین می‌آمد. اما این خریدها اسناد کوتاه‌مدت است و دیرش ناچیزی از بازار حذف می‌کند؛ پس اثر واقعی بر صرف دوره بسیار کوچک‌تر از این کران است.",
+      "گام 4، ترجمه به قیمت: اگر اوراقی با افزایش 0.5 واحد درصدی بازده حدود 4 درصد قیمت از دست بدهد، دیرش تقریبی آن 8 است. در این صورت حتی کران بالای 9.51 واحد پایه تنها حدود 0.76 درصد تغییر قیمت ایجاد می‌کند.",
+      "گام 5، مقیاس: کل خرید یک‌ماههٔ اعلام‌شده، شامل جایگزینی، 22.4 میلیارد دلار است؛ یعنی حدود 0.33 درصد از دارایی‌های 6.7 تریلیون دلاری فدرال رزرو."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "ضریب اثر از برنامه‌ای در دورهٔ نرخ صفر و بازار پرتنش 2008 تا 2010 به دست آمده است؛ انتقال خطی آن به محیط نرخ بالای امروز و به QT یک فرض است، نه یک نتیجهٔ تجربی.",
+      "برآورد صرف دوره به مدل وابسته است؛ اختلاف چند دهم واحد درصدی میان مدل‌ها از کل اثر برآوردی این خریدها بزرگ‌تر است.",
+      "تغییر بازده در یک روز ممکن است از تورم، داده‌های اقتصادی یا عرضهٔ اوراق آمده باشد، نه از ترازنامه؛ نسبت دادن هر حرکت بازده به QE یا QT خطای رایج است. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "مدل صرف دوره و تاریخ مشاهده را صریح ذکر کنید.",
+    "ضریب اثر را از یک برآورد پژوهشی و به ازای 100 میلیارد دلار بسازید.",
+    "نوع دارایی خریداری‌شده (اسناد کوتاه‌مدت یا اوراق بلندمدت) را در محاسبه لحاظ کنید.",
+    "تغییر صرف دوره را با دیرش به تغییر قیمت ترجمه کنید.",
+    "اثر ترازنامه را از اثر تصمیم نرخ بهره جدا کنید."
+   ],
+   "mistakes": [
+    "یکی دانستن هر رشد ترازنامه با QE، بدون توجه به دیرش دارایی‌ها.",
+    "مقایسهٔ اعداد صرف دوره از مدل‌ها و تاریخ‌های مختلف بدون ذکر تفاوت.",
+    "فرض تقارن کامل اثر QE و QT.",
+    "نادیده گرفتن ظرفیت ترازنامهٔ دلالان در جذب عرضهٔ اوراق."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "جبران اضافی نگهداری اوراق بلندمدت نسبت به تمدید پی‌درپی اوراق کوتاه‌مدت."
+    ],
+    [
+     "Quantitative Tightening (QT)",
+     "کوچک‌کردن ترازنامهٔ بانک مرکزی با فروش یا عدم جایگزینی اوراق سررسیدشده."
+    ],
+    [
+     "Duration Removal Channel",
+     "کاهش صرف دوره از طریق خارج کردن ریسک دیرش از دست بخش خصوصی."
+    ],
+    [
+     "Reserve Management Purchases",
+     "خرید اسناد کوتاه‌مدت خزانه برای حفظ سطح کافی ذخایر بانکی، نه برای تحریک اقتصاد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "web",
+   "title": "Term Premium on a 10 Year Zero Coupon Bond (THREEFYTP10)",
+   "url": "https://fred.stlouisfed.org/graph/?g=1WDhC",
+   "publisher": "Federal Reserve Bank of St. Louis (FRED)",
+   "date": "2026-12-04",
+   "excerpt": "Term Premium on a 10 Year Zero Coupon Bond (THREEFYTP10). Percent, Not Seasonally Adjusted. Daily. 2026-12-04: 0.9048",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "web",
+   "title": "Instantaneous Forward Term Premium 10 Years Hence (THREEFFTP10)",
+   "url": "https://fred.stlouisfed.org/series/THREEFFTP10",
+   "publisher": "Federal Reserve Bank of St. Louis (FRED)",
+   "date": "2026-12-11",
+   "excerpt": "Instantaneous Forward Term Premium 10 Years Hence (THREEFFTP10). Percent, Not Seasonally Adjusted, Daily. 2026-12-11: 1.5353. Kim and Wright (2005) ... fitting a simple three-factor arbitrage-free term structure model to U.S. Treasury yields since 1990",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "New York Fed restarts reserve management purchases, ending four-month pause with $10 billion in Treasury bill buying",
+   "url": "https://political.org/2026/12/11/new-york-fed-restarts-reserve-management-purchases-ending-four-month-pause-with-10-billion-in-treasury-bill-buying/",
+   "publisher": "political.org",
+   "date": "2026-12-11",
+   "excerpt": "\"The Federal Reserve will buy about $10 billion in short-term Treasury securities between December 14 and January 14.\" \"The move means the Fed will again buy Treasury bills in large enough size to grow its overall balance sheet.\" \"It ends a pause that began in mid-August.\" \"The RMPs will be joined by $12.4 billion in reinvestment purchases\" \"Overall Fed holdings stand at $6.7 trillion and could grow by $100 billion to $200 billion due to RMPs.\" \"The program began in December 2025 at about $40 billion a month and held that pace through the period ending April 13.\"",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "web",
+   "title": "Term premium explained (December 2026)",
+   "url": "https://news.ifyouspent.com/en/news/term-premium-explained-december-2026",
+   "publisher": "ifyouspent.com",
+   "date": "2026-12-02",
+   "excerpt": "on December 2, 2025, the same page shows a 10-year yield of 4.17%, split into 3.02% of expected rates and a term premium of 1.15 percentage points. ... is a five-factor, no-arbitrage model of Treasury yields. ... It is a three-factor model fitted to Treasury yields since 1990 ... is a three-factor model re-estimated daily. ... So three Fed-system models put the same concept at roughly 0.6, 0.9 and 1.3 percentage points, on different dates. ... 10-year Treasury yields rose by more than 100 basis points from early July to the end of October 2023 ... a variety of models attributed a significant portion of that year's increase in longer-term yields to higher term premiums. ... the $1.725 trillion in purchases made between December 2008 and March 2010 ... reduced the 10-year term premium by between 38 and 82 basis points. ... would lose roughly 4% of its price if its yield rose by 0.5 percentage point",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Federal Reserve issues FOMC statement",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2026-12-09",
+   "excerpt": "December 09, 2026 ... The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent ... Inflation remains elevated. ... approved the following statement for release by a 12-0 vote",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "The Weekly Bond Spread: AI Rebound Hits Treasuries As Dollar Extends Win Streak To Eight Weeks",
+   "url": "https://stocktwits.com/news-articles/markets/equity/the-weekly-bond-spread-ai-rebound-hits-treasuries-as-dollar-extends-win-streak-to-eight-weeks/cNdIO9RRa5u",
+   "publisher": "Stocktwits",
+   "date": "2026-12-18",
+   "excerpt": "Benchmark 10-year yield jumped 10 basis points to close at 4.98% on Friday. ... up six basis points for the week ending December 18. ... The S&P 500 gained about 3.3%, the Nasdaq 100 rallied 5.8% and the Dow Jones Index rose about 1.2%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Financial Market Effects of the Federal Reserve's Large-Scale Asset Purchases",
+   "url": "https://www.ijcb.org/journal/v7n1/financial-market-effects-federal-reserves-large-scale-asset-purchases",
+   "publisher": "International Journal of Central Banking",
+   "date": "2011-03-01",
+   "excerpt": "The target federal funds rate has been \"effectively at its lower bound of zero\" since December 2008 ... The authors find \"economically meaningful and long-lasting reductions in longer-term interest rates\" on a range of securities, including securities not included in the purchase programs. The reductions \"primarily reflect lower risk premiums, including term premiums\" rather than \"lower expectations of future short-term interest rates.\"",
+   "authors": "Joseph Gagnon, Matthew Raskin, Julie Remache, Brian Sack",
+   "venue": "International Journal of Central Banking",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "An arbitrage-free three-factor term structure model and the recent behavior of long-term yields and distant-horizon forward rates",
+   "url": "https://econpapers.repec.org/RePEc:fip:fedgfe:2005-33",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2005-08-01",
+   "excerpt": "This paper reviews a simple three-factor arbitrage-free term structure model estimated by Federal Reserve Board staff and reports results obtained from fitting this model to U.S. Treasury yields since 1990. The model ascribes a large portion of the decline in long-term yields and distant-horizon forward rates since the middle of 2004 to a fall in term premiums. A variant of the model that incorporates inflation data indicates that about two-thirds of the decline in nominal term premiums owes to a fall in real term premiums, but estimated compensation for inflation risk has diminished as well.",
+   "authors": "Don H. Kim, Jonathan H. Wright",
+   "venue": "Finance and Economics Discussion Series",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Intermediary Balance Sheets and the Treasury Yield Curve",
+   "url": "https://ideas.repec.org/p/nbr/nberwo/30222.html",
+   "publisher": "NBER (IDEAS/RePEc); published in Journal of Financial Economics",
+   "date": "2023",
+   "excerpt": "We document a regime change in the Treasury market post-Global Financial Crisis (GFC): dealers switched from net short to net long Treasury bonds. We construct net-long and net-short curves that account for balance sheet and financing costs, and show that actual yields moved from the net short curve pre-GFC to the net long curve post-GFC. Our theory shows the regime shift caused negative swap spreads and co-movement among swap spreads, dealer positions, and covered-interest-parity violations. ... We highlight Treasury supply as a plausible driver of this regime shift.",
+   "authors": "Wenxin Du, Benjamin Hébert, Wenhao Li",
+   "venue": "Journal of Financial Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Reserves Were Not So Ample After All",
+   "url": "https://doi.org/10.1093/qje/qjae034",
+   "publisher": "Oxford University Press",
+   "date": "2025-02-01",
+   "excerpt": "We show that the likelihood of a liquidity crunch in wholesale U.S. dollar funding markets depends on levels of reserve balances at the financial institutions that are the most active intermediaries of these markets. Heightened risk of an imminent liquidity crunch is signaled by significant delays in intraday payments to these large financial institutions over the prior two weeks. Our study contributes to the broader dialogue surrounding the Federal Reserve’s ongoing quantitative tightening.",
+   "authors": "Adam Copeland, Darrell Duffie, Yilin (David) Yang",
+   "venue": "Quarterly Journal of Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 1108,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 291,
+ "queue_by": "omid",
+ "publish_at": "2027-02-16T08:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}

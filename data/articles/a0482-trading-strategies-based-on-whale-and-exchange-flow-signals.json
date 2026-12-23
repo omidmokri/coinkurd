@@ -1,0 +1,1547 @@
+{
+ "slug": "a0482-trading-strategies-based-on-whale-and-exchange-flow-signals",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:46:28+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "ETH"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 1546.79,
+   "chg_1d": 3.99,
+   "chg_1w": 11.99,
+   "chg_1m": -10.3,
+   "chg_1y": -48.6,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [],
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     5,
+     10
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     4,
+     3,
+     6
+    ]
+   ],
+   [
+    [
+     9,
+     8
+    ],
+    [
+     3
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [
+    6
+   ],
+   [
+    3
+   ],
+   [
+    3,
+    5
+   ],
+   []
+  ],
+  "mistakes": [
+   [
+    6
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    7
+   ]
+  ],
+  "terms": [
+   [
+    3
+   ],
+   [
+    6
+   ],
+   [
+    8
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "-5251 × 47288 ÷ 100 ÷ 100 ÷ 100",
+      "result": "-248.31",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "-1033 ÷ -5251 × 100",
+      "result": "19.67",
+      "given": {}
+     },
+     {
+      "expr": "-5251 ÷ 2000",
+      "result": "-2.63",
+      "given": {
+       "hypothetical standard deviation of daily netflow (BTC)": 2000,
+       "hypothetical mean daily netflow (BTC)": 0
+      }
+     },
+     {
+      "expr": "-1033 ÷ 2000",
+      "result": "-0.52",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "5 ÷ 9 × 100",
+      "result": "55.56",
+      "given": {}
+     },
+     {
+      "expr": "100 ÷ 9",
+      "result": "11.11",
+      "given": {}
+     },
+     {
+      "expr": "4 ÷ 9 × 100",
+      "result": "44.44",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "99000 × 47288 ÷ 100 ÷ 100 ÷ 100 ÷ 10 ÷ 10 ÷ 10",
+      "result": "4.68",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "استراتژی‌های معاملاتی مبتنی بر سیگنال‌های جریان نهنگ‌ها و صرافی‌ها",
+   "dek": "درک کنید که جریان خالص صرافی‌ها، انتقال‌های بزرگ نهنگ‌ها و جریان استیبل‌کوین‌ها چگونه به سیگنال آزمون‌پذیر تبدیل می‌شوند، پژوهش‌های داوری‌شده دربارهٔ اثر قیمتی آن‌ها چه می‌گویند و چرا خروج سنگین اخیر از Coinbase نمونهٔ خوبی از وابستگی سیگنال به یک روز و یک بازیگر است.",
+   "sections": [
+    {
+     "h": "بستر موضوع: خروج سنگین از Coinbase و ورود خالص به کل صرافی‌ها",
+     "t": [
+      "به گزارش CryptoQuant، میانگین هفت‌روزهٔ جریان خالص بیت‌کوین در Coinbase (واریز منهای برداشت) تا 8 دسامبر به -5251 بیت‌کوین در روز رسید، کمترین سطح از نوامبر 2022؛ تنها در 5 دسامبر جریان خالص -30.6 هزار بیت‌کوینی ثبت شد. هم‌زمان میانگین هفت‌روزهٔ Binance مثبت 2307 و میانگین کل صرافی‌ها مثبت 2990 بیت‌کوین بود؛ یعنی دو منبع داده، دو تصویر متضاد می‌دادند.",
+      "Glassnode نیز گزارش داد دارندگان بلندمدت میان 3 تا 5 دسامبر نزدیک 99000 بیت‌کوین به صرافی‌ها منتقل کردند و پس از آن صرافی‌ها حدود 28000 بیت‌کوین بیشتر از آنچه دریافت کردند، خارج کردند. در همین هفته‌ها صندوق‌های ETF بیت‌کوین پس از شش هفته خروج به ارزش حدود 7.78 میلیارد دلار، 570.9 میلیون دلار ورودی خالص هفتگی ثبت کردند.",
+      "بیت‌کوین در 22 دسامبر در 48033.77 دلار و اتریوم در 1546.79 دلار بسته شد؛ تغییر هفتگی به ترتیب 8.41 و 11.99 درصد و تغییر یک‌ساله -45.8 و -48.6 درصد بود. پرسش این است: چگونه می‌توان از این جریان‌ها قاعدهٔ معاملاتی آزمون‌پذیر ساخت، بی‌آنکه هر عدد درشت را سیگنال پنداشت؟"
+     ]
+    },
+    {
+     "h": "مفهوم: سه خانوادهٔ سیگنال درون‌زنجیره‌ای",
+     "t": [
+      "جریان خالص صرافی (Exchange Netflow) تفاضل واریز و برداشت دارایی از کیف‌پول‌های شناخته‌شدهٔ صرافی‌هاست. منطق رایج این است که واریز گسترده، عرضهٔ بالقوه برای فروش را افزایش می‌دهد و برداشت گسترده، دارایی را به نگهداری بلندمدت منتقل می‌کند. اهمیت این سیگنال از آن‌جاست که به برآورد Makarov و Schoar، از 2015 به بعد 75 درصد حجم واقعی بیت‌کوین به صرافی‌ها یا نهادهای شبه‌صرافی مرتبط بوده است.",
+      "سیگنال دوم «انتقال نهنگ» است: تراکنش‌های بسیار بزرگ که بر اساس مبدأ و مقصد، یعنی کیف‌پول شخصی یا صرافی، طبقه‌بندی می‌شوند. تمرکز مالکیت این سیگنال را معنادار می‌کند: هزار سرمایه‌گذار بزرگ حدود 3 میلیون بیت‌کوین را کنترل می‌کنند. سیگنال سوم، جریان استیبل‌کوین به صرافی‌هاست که قدرت خرید بالقوه را نشان می‌دهد."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: اندازه، انگیزه و منشأ جریان",
+     "t": [
+      "Ante و Fiedler (2021) در Finance Research Letters اثر 2132 تراکنش دست‌کم 500 بیت‌کوینی را بررسی کردند. نتیجه برای کل تراکنش‌ها قطعی نبود، اما پس از تفکیک بر اساس اندازه و انگیزهٔ احتمالی انتقال، با کمک نشانی‌های شناخته‌شدهٔ صرافی‌ها، اثرهای قیمتی معناداری بسته به نوع تراکنش پدیدار شد؛ یعنی بازار ماهیت انتقال را تشخیص می‌دهد و اطلاعات تازه را قیمت‌گذاری می‌کند.",
+      "Griffin و Shams (2020) در Journal of Finance با تحلیل الگوریتمی دادهٔ زنجیره نشان دادند خریدهای انجام‌شده با تتر در رونق 2017 پس از افت بازار زمان‌بندی می‌شد و به افزایش قابل‌توجه قیمت بیت‌کوین می‌انجامید؛ این جریان به یک نهاد منتسب بود و زیر قیمت‌های گرد تجمع داشت. درس روش‌شناختی آن: جریان بزرگ می‌تواند از یک بازیگر واحد با انگیزه‌ای خاص بیاید، نه از تقاضای گسترده.",
+      "Makarov و Schoar با ساختن پایگاهی که نشانی‌ها را به نهادهای واقعی پیوند می‌دهد نشان دادند حجم مرتبط با صرافی‌ها و میزهای معاملاتی حدود 80 درصد کل حجم است و سرمایه‌گذاران فردی تا پایان 2020 در مجموع 8.5 میلیون بیت‌کوین در اختیار داشتند؛ بنابراین کیفیت برچسب‌گذاری نشانی‌ها شرط لازم هر سیگنال جریان است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: از عدد خام تا قاعدهٔ آزمون‌پذیر",
+     "t": [
+      "نرمال‌سازی: جریان خالص را به امتیاز z نسبت به میانگین و انحراف معیار دورهٔ پیشین تبدیل کنید تا اندازهٔ «غیرعادی» تعریف‌شده باشد، نه احساسی.",
+      "تفکیک بر اساس انگیزه: مطابق شواهد Ante و Fiedler، انتقال به صرافی، از صرافی و میان کیف‌پول‌های شخصی را جداگانه بسنجید؛ میانگین‌گرفتن از همه، اثر را محو می‌کند.",
+      "حساسیت به داده‌های پرت: سیگنال را با و بدون بزرگ‌ترین روز محاسبه کنید؛ اگر با حذف یک روز ناپدید شود، احتمالاً جابه‌جایی داخلی یک صرافی یا یک بازیگر واحد است.",
+      "تأیید چندمنبعی: جریان یک صرافی را با جریان کل صرافی‌ها، جریان ETF و دادهٔ زیان تحقق‌یافتهٔ دارندگان کوتاه‌مدت مقایسه کنید؛ قاعده را فقط با نمونهٔ خارج از دوره و هزینهٔ معامله ارزیابی کنید."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: آزمون سیگنال Coinbase",
+     "t": [
+      "گام 1، اندازهٔ دلاری: میانگین جریان خالص روزانهٔ -5251 بیت‌کوین با قیمت بستهٔ 8 دسامبر، 47288 دلار، معادل حدود -248.31 میلیون دلار در روز، یعنی خروج خالص است.",
+      "گام 2، وابستگی به یک روز: 5 دسامبر حدود 83 درصد خروج خالص هفت‌روزه را می‌سازد و میانگین شش روز دیگر -1033 بیت‌کوین است، یعنی فقط 19.67 درصد میانگین هفت‌روزه. با انحراف معیار فرضی 2000 بیت‌کوین در روز و میانگین فرضی صفر، امتیاز z از -2.63 با احتساب آن روز به -0.52 بدون آن می‌رسد.",
+      "گام 3، نرخ پایه: در 9 دورهٔ پیشین با جریان خالص مشابه، بیت‌کوین 30 روز بعد در 5 مورد بالاتر بود، یعنی 55.56 درصد. هر مشاهده در این نمونهٔ کوچک 11.11 واحد درصد وزن دارد؛ کافی است یک نتیجه برعکس شود تا نرخ به 44.44 درصد برسد. چنین نمونه‌ای برای ادعای مزیت آماری کافی نیست.",
+      "گام 4، مقیاس انتقال نهنگ‌ها: 99000 بیت‌کوینی که دارندگان بلندمدت به صرافی‌ها منتقل کردند، با قیمت 47288 دلار حدود 4.68 میلیارد دلار ارزش داشت؛ با این حال جریان خالص بعدی منفی بود. این تضاد نشان می‌دهد واریز به صرافی الزاماً به فروش نمی‌انجامد و انگیزه باید جداگانه سنجیده شود."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "برچسب نشانی صرافی‌ها کامل نیست و صرافی‌ها کیف‌پول‌های داخلی خود را جابه‌جا می‌کنند؛ خود صرافی نیز ریسک دارد: از 80 صرافی بیت‌کوین تأسیس‌شده میان 2010 و 2015 نزدیک نیمی، 38 صرافی، بسته شدند و 25 صرافی دچار نفوذ امنیتی شدند. جریان ورودی به صرافی کم‌حجم، معنای متفاوتی با صرافی بزرگ دارد.",
+      "اعداد انحراف معیار و میانگین در امتیاز z فرضی‌اند و نرخ پایهٔ تاریخی بر نمونه‌ای بسیار کوچک استوار است. سیگنال‌های جریان باید با هزینهٔ معامله، لغزش و آزمون خارج از نمونه سنجیده شوند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "جریان خالص را به امتیاز z نسبت به دورهٔ پیشین تبدیل کنید.",
+    "انتقال‌ها را بر اساس مبدأ و مقصد، یعنی صرافی یا کیف‌پول شخصی، تفکیک کنید.",
+    "سیگنال را با و بدون بزرگ‌ترین روز دوباره محاسبه کنید.",
+    "جریان یک صرافی را با جریان کل صرافی‌ها و ETFها مقایسه کنید.",
+    "قاعده را با نمونهٔ خارج از دوره و پس از کسر هزینه‌ها بیازمایید."
+   ],
+   "mistakes": [
+    "سیگنال‌پنداشتن هر تراکنش بزرگ بدون شناخت انگیزهٔ آن.",
+    "تکیه بر داده‌های یک صرافی و نادیده‌گرفتن تصویر کل بازار.",
+    "تعمیم نرخ پایه‌ای که از چند مشاهدهٔ محدود به دست آمده است.",
+    "فرض اینکه جریان بزرگ همیشه نشانهٔ تقاضای گسترده است."
+   ],
+   "terms": [
+    [
+     "Exchange Netflow",
+     "واریز منهای برداشت دارایی از کیف‌پول‌های شناخته‌شدهٔ صرافی‌ها در یک بازهٔ زمانی."
+    ],
+    [
+     "Whale Transfer",
+     "تراکنش بسیار بزرگ روی زنجیره، مانند انتقال دست‌کم 500 بیت‌کوین در پژوهش Ante و Fiedler."
+    ],
+    [
+     "Address Attribution",
+     "پیوندزدن نشانی‌های زنجیره به نهادهای واقعی مانند صرافی‌ها، معدن‌کاران و سرمایه‌گذاران."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Ethereum — Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Ethereum (USDT), source Binance ETHUSDT daily candles: daily close 1546.79 on 2026-12-22; change over 1 day: 3.99%; change over 1 week: 11.99%; change over 1 month: -10.3%; change over 1 year: -48.6%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Coinbase Bitcoin Netflow Falls to Its Lowest 7-Day Average Since Nov 2022",
+   "url": "https://cryptoquant.com/insights/quicktake/6b19bc721ce50b24c6cf90f9-Coinbase-Bitcoin-Netflow-Falls-to-Its-Lowest-7-Day-Average-Since-Nov-2022-While-",
+   "publisher": "CryptoQuant",
+   "date": "2026-12-09",
+   "excerpt": "Coinbase Bitcoin netflow, deposits minus withdrawals, averaged -5,251 BTC per day over the seven days ending Dec 8, 2026. ... On Dec 5, Coinbase recorded -30.6K BTC in one day. ... BTC's data close on Dec 8 was $47,288 ... Dec 5 accounts for about 83% of the net seven-day outflow of roughly 36.8K BTC. The other six days averaged about -1,033 BTC per day. ... Binance's seven-day average netflow was +2,307 BTC per day, so deposits exceeded withdrawals. The all-exchange average was +2,990. ... There were 9 earlier episodes at or below this level. BTC was higher 30 days later in 5 of them.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin exchanges see net outflow of about 28,000 BTC since December 5 low, Glassnode says",
+   "url": "https://cryptobriefing.com/bitcoin-exchange-net-outflow-28000-btc",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-11",
+   "excerpt": "Long-term holders moved nearly 99,000 BTC onto exchanges between December 3 and December 5 ... exchanges have sent out about 28,000 more BTC than they took in",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin ETFs snap six-week outflow streak with $571 million weekly inflow, despite Friday losses",
+   "url": "https://theblock.co/news/markets/2026-12-12-bitcoin-etfs-snap-six-week-outflow-streak-with-571-million-weekly-inflow-despite-friday-losses-455042",
+   "publisher": "The Block",
+   "date": "2026-12-12",
+   "excerpt": "\"U.S. spot bitcoin ETFs logged $570.9 million in net inflows last week, snapping a six-week outflow streak\" \"The funds drew $213.9 million on Monday, $418.1 million on Tuesday and $177.1 million on Wednesday.\" \"They then lost $41.1 million on Thursday and $197.2 million on Friday.\" \"The six-week negative streak drained about $7.78 billion from the funds.\"",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Market reaction to large transfers on the Bitcoin blockchain - Do size and motive matter?",
+   "url": "https://ideas.repec.org/a/eee/finlet/v39y2021ics1544612320304438.html",
+   "publisher": "Elsevier",
+   "date": "2021",
+   "excerpt": "How does the market react to large Bitcoin transactions? We analyze effects of 2,132 transactions involving at least 500 Bitcoins. While results for all transactions are inconclusive, further analysis of transaction size and presumed transfer motives based on publicly known Bitcoin addresses of cryptocurrency exchanges reveals significant price effects depending on the type of transaction. The results indicate that the market recognizes the nature of the transfer and prices in new information.",
+   "authors": "Lennart Ante, Ingo Fiedler",
+   "venue": "Finance Research Letters 39; DOI 10.1016/j.frl.2020.101619",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Is Bitcoin Really Untethered?",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:75:y:2020:i:4:p:1913-1964",
+   "publisher": "Wiley / American Finance Association",
+   "date": "2020",
+   "excerpt": "This paper investigates whether Tether, a digital currency pegged to the U.S. dollar, influenced Bitcoin and other cryptocurrency prices during the 2017 boom. Using algorithms to analyze blockchain data, we find that purchases with Tether are timed following market downturns and result in sizable increases in Bitcoin prices. The flow is attributable to one entity, clusters below round prices, induces asymmetric autocorrelations in Bitcoin, and suggests insufficient Tether reserves before month‐ends. Rather than demand from cash investors, these patterns are most consistent with the supply‐based hypothesis of unbacked digital money inflating cryptocurrency prices.",
+   "authors": "John M. Griffin, Amin Shams",
+   "venue": "Journal of Finance 75(4), 1913-1964",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Blockchain Analysis of the Bitcoin Market",
+   "url": "https://mitsloan.mit.edu/sites/default/files/2022-06/Bitcoin-blockchain%20-%20AER.pdf",
+   "publisher": "MIT Sloan / NBER",
+   "date": "2022-04-18",
+   "excerpt": "Starting from 2015, 75% of the real bitcoin volume has been linked to exchanges or exchange-like entities ... volume related to exchanges and trading desks constitutes about 80% of the total volume ... the top 1000 investors control about 3 million BTC and the top 10,000 investors own ... individual investors collectively control 8.5 million bitcoins by the end of 2020",
+   "authors": "Igor Makarov, Antoinette Schoar",
+   "venue": "NBER Working Paper 29396 (2021); version of April 18, 2022",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Revisiting the Risks of Bitcoin Currency Exchange Closure",
+   "url": "https://janos.szurdi.com/content/academicpapers/toit18.pdf",
+   "publisher": "ACM",
+   "date": "2018",
+   "excerpt": "We examine the track record of 80 Bitcoin exchanges established between 2010 and 2015. We find that nearly half (38) have since closed, with customer account balances sometimes wiped out. Fraudsters are sometimes to blame, but not always. 25 exchanges suffered security breaches, 15 of which subsequently closed. ... We find that experiencing a breach is correlated with a 13-times greater odds that an exchange will close in that same quarter. We find that higher-volume exchanges are less likely to close (each doubling in trade volume corresponds to a 12 percent decrease in the odds of closure). ... Six exchanges have not reimbursed affected customers, while five have fully refunded customers ... five more have partially done so.",
+   "authors": "Tyler Moore, Nicolas Christin, Janos Szurdi",
+   "venue": "ACM Transactions on Internet Technology",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin Short-Term Holders Realize $14.48B in Net Losses Across Three Days",
+   "url": "https://cryptoquant.com/insights/quicktake/6b253e5ad432cc468b961905-Bitcoin-Short-Term-Holders-Realize-1448B-in-Net-Losses-Across-Three-Days-Surpass",
+   "publisher": "CryptoQuant",
+   "date": "2026-12-18",
+   "excerpt": "Bitcoin's short-term holders experienced three major waves of realized losses between December 5 and December 17, 2026 ... December 5: $5.21 billion — 42.5% higher. December 11: $4.76 billion — 30.2% higher. December 17: $4.50 billion — 23.0% higher. Combined net realized losses across these three days reached $14.48 billion. Meanwhile, the Short-Term Holder Realized Cap stands at $339.1 billion, compared with a Market Cap of $259.5 billion, indicating an aggregate unrealized loss of approximately $79.6 billion, or 23.5% of the cohort's cost basis.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  }
+ ],
+ "words": 1044,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 482,
+ "queue_by": "omid",
+ "publish_at": "2027-02-12T04:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "ETH",
+    "name": "Ethereum",
+    "unit": "USDT",
+    "source": "Binance ETHUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/ETH_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      2252.8
+     ],
+     [
+      "2026-08-20",
+      2326.82
+     ],
+     [
+      "2026-08-21",
+      2516.3
+     ],
+     [
+      "2026-08-22",
+      2422.6
+     ],
+     [
+      "2026-08-23",
+      2463.41
+     ],
+     [
+      "2026-08-24",
+      2482.31
+     ],
+     [
+      "2026-08-25",
+      2442.64
+     ],
+     [
+      "2026-08-26",
+      2506.78
+     ],
+     [
+      "2026-08-27",
+      2510.94
+     ],
+     [
+      "2026-08-28",
+      2442.8
+     ],
+     [
+      "2026-08-29",
+      2457.67
+     ],
+     [
+      "2026-08-30",
+      2416.88
+     ],
+     [
+      "2026-08-31",
+      2467.65
+     ],
+     [
+      "2026-09-01",
+      2418.57
+     ],
+     [
+      "2026-09-02",
+      2391.92
+     ],
+     [
+      "2026-09-03",
+      2507.51
+     ],
+     [
+      "2026-09-04",
+      2455.85
+     ],
+     [
+      "2026-09-05",
+      2480.34
+     ],
+     [
+      "2026-09-06",
+      2514.48
+     ],
+     [
+      "2026-09-07",
+      2490.16
+     ],
+     [
+      "2026-09-08",
+      2485.06
+     ],
+     [
+      "2026-09-09",
+      2468.13
+     ],
+     [
+      "2026-09-10",
+      2438.27
+     ],
+     [
+      "2026-09-11",
+      2516.43
+     ],
+     [
+      "2026-09-12",
+      2525.93
+     ],
+     [
+      "2026-09-13",
+      2477.1
+     ],
+     [
+      "2026-09-14",
+      2515.75
+     ],
+     [
+      "2026-09-15",
+      2398.26
+     ],
+     [
+      "2026-09-16",
+      2418.26
+     ],
+     [
+      "2026-09-17",
+      2447.28
+     ],
+     [
+      "2026-09-18",
+      2612.14
+     ],
+     [
+      "2026-09-19",
+      2632.69
+     ],
+     [
+      "2026-09-20",
+      2645.21
+     ],
+     [
+      "2026-09-21",
+      2776.19
+     ],
+     [
+      "2026-09-22",
+      2753.63
+     ],
+     [
+      "2026-09-23",
+      2684.71
+     ],
+     [
+      "2026-09-24",
+      2688.05
+     ],
+     [
+      "2026-09-25",
+      2691.61
+     ],
+     [
+      "2026-09-26",
+      2696.33
+     ],
+     [
+      "2026-09-27",
+      2688.65
+     ],
+     [
+      "2026-09-28",
+      2688.71
+     ],
+     [
+      "2026-09-29",
+      2677.98
+     ],
+     [
+      "2026-09-30",
+      2686.01
+     ],
+     [
+      "2026-10-01",
+      2706.42
+     ],
+     [
+      "2026-10-02",
+      2668.59
+     ],
+     [
+      "2026-10-03",
+      2687.23
+     ],
+     [
+      "2026-10-04",
+      2726.94
+     ],
+     [
+      "2026-10-05",
+      2709.98
+     ],
+     [
+      "2026-10-06",
+      2697.49
+     ],
+     [
+      "2026-10-07",
+      2574.14
+     ],
+     [
+      "2026-10-08",
+      2474.8
+     ],
+     [
+      "2026-10-09",
+      2487.7
+     ],
+     [
+      "2026-10-10",
+      2506.52
+     ],
+     [
+      "2026-10-11",
+      2536.94
+     ],
+     [
+      "2026-10-12",
+      2447.17
+     ],
+     [
+      "2026-10-13",
+      2497.95
+     ],
+     [
+      "2026-10-14",
+      2421.6
+     ],
+     [
+      "2026-10-15",
+      2442.08
+     ],
+     [
+      "2026-10-16",
+      2423.54
+     ],
+     [
+      "2026-10-17",
+      2402.82
+     ],
+     [
+      "2026-10-18",
+      2410.31
+     ],
+     [
+      "2026-10-19",
+      2408.01
+     ],
+     [
+      "2026-10-20",
+      2449.2
+     ],
+     [
+      "2026-10-21",
+      2473.76
+     ],
+     [
+      "2026-10-22",
+      2389.14
+     ],
+     [
+      "2026-10-23",
+      2387.6
+     ],
+     [
+      "2026-10-24",
+      2358.82
+     ],
+     [
+      "2026-10-25",
+      2329.87
+     ],
+     [
+      "2026-10-26",
+      2324.55
+     ],
+     [
+      "2026-10-27",
+      2350.36
+     ],
+     [
+      "2026-10-28",
+      2359.68
+     ],
+     [
+      "2026-10-29",
+      2253.13
+     ],
+     [
+      "2026-10-30",
+      2245.54
+     ],
+     [
+      "2026-10-31",
+      2255.66
+     ],
+     [
+      "2026-11-01",
+      2275.31
+     ],
+     [
+      "2026-11-02",
+      2253.29
+     ],
+     [
+      "2026-11-03",
+      2274.77
+     ],
+     [
+      "2026-11-04",
+      2424.61
+     ],
+     [
+      "2026-11-05",
+      2238.01
+     ],
+     [
+      "2026-11-06",
+      2238.67
+     ],
+     [
+      "2026-11-07",
+      2240.24
+     ],
+     [
+      "2026-11-08",
+      2127.46
+     ],
+     [
+      "2026-11-09",
+      2135.24
+     ],
+     [
+      "2026-11-10",
+      2053.21
+     ],
+     [
+      "2026-11-11",
+      2056.36
+     ],
+     [
+      "2026-11-12",
+      2019.74
+     ],
+     [
+      "2026-11-13",
+      1929.88
+     ],
+     [
+      "2026-11-14",
+      1769.2
+     ],
+     [
+      "2026-11-15",
+      1835.35
+     ],
+     [
+      "2026-11-16",
+      1820.67
+     ],
+     [
+      "2026-11-17",
+      1824.88
+     ],
+     [
+      "2026-11-18",
+      1777.19
+     ],
+     [
+      "2026-11-19",
+      1757.32
+     ],
+     [
+      "2026-11-20",
+      1623.09
+     ],
+     [
+      "2026-11-21",
+      1685.63
+     ],
+     [
+      "2026-11-22",
+      1724.33
+     ],
+     [
+      "2026-11-23",
+      1710.65
+     ],
+     [
+      "2026-11-24",
+      1680.11
+     ],
+     [
+      "2026-11-25",
+      1692.65
+     ],
+     [
+      "2026-11-26",
+      1689.85
+     ],
+     [
+      "2026-11-27",
+      1662.48
+     ],
+     [
+      "2026-11-28",
+      1647.4
+     ],
+     [
+      "2026-11-29",
+      1656.21
+     ],
+     [
+      "2026-11-30",
+      1665.49
+     ],
+     [
+      "2026-12-01",
+      1663.52
+     ],
+     [
+      "2026-12-02",
+      1647.16
+     ],
+     [
+      "2026-12-03",
+      1614.46
+     ],
+     [
+      "2026-12-04",
+      1414.43
+     ],
+     [
+      "2026-12-05",
+      1329.78
+     ],
+     [
+      "2026-12-06",
+      1431.96
+     ],
+     [
+      "2026-12-07",
+      1442.96
+     ],
+     [
+      "2026-12-08",
+      1429.18
+     ],
+     [
+      "2026-12-09",
+      1510.15
+     ],
+     [
+      "2026-12-10",
+      1449.36
+     ],
+     [
+      "2026-12-11",
+      1449.66
+     ],
+     [
+      "2026-12-12",
+      1458.35
+     ],
+     [
+      "2026-12-13",
+      1469.86
+     ],
+     [
+      "2026-12-14",
+      1384.6
+     ],
+     [
+      "2026-12-15",
+      1381.24
+     ],
+     [
+      "2026-12-16",
+      1360.46
+     ],
+     [
+      "2026-12-17",
+      1437.69
+     ],
+     [
+      "2026-12-18",
+      1515.79
+     ],
+     [
+      "2026-12-19",
+      1564.01
+     ],
+     [
+      "2026-12-20",
+      1541.58
+     ],
+     [
+      "2026-12-21",
+      1487.46
+     ],
+     [
+      "2026-12-22",
+      1546.79
+     ]
+    ]
+   }
+  ]
+ }
+}

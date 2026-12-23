@@ -1,0 +1,1635 @@
+{
+ "slug": "a0432-measuring-the-effect-of-price-anchors-on-the-evaluation-of-tradi",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:46:22+00:00",
+ "cat": "psychology",
+ "level": "intermediate",
+ "markets": [
+  "BTC",
+  "GOLD"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-22",
+   "close": 3607.3,
+   "chg_1d": -0.79,
+   "chg_1w": -3.5,
+   "chg_1m": 2.61,
+   "chg_1y": -17.78,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     4
+    ],
+    [
+     3
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     10
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     8
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1,
+     11
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     11
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [
+    8
+   ],
+   [
+    9
+   ],
+   [
+    11
+   ]
+  ],
+  "mistakes": [
+   [],
+   [],
+   [
+    12
+   ],
+   [
+    9
+   ]
+  ],
+  "terms": [
+   [
+    7
+   ],
+   [
+    8
+   ],
+   [
+    12
+   ],
+   [
+    11
+   ]
+  ],
+  "calcs": [
+   [
+    [
+     {
+      "expr": "-21.6 × -1",
+      "result": "21.6",
+      "given": {}
+     },
+     {
+      "expr": "-45.8 × -1",
+      "result": "45.8",
+      "given": {}
+     }
+    ],
+    [],
+    [
+     {
+      "expr": "-17.78 × -1",
+      "result": "17.78",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "-45.8 × -1",
+      "result": "45.8",
+      "given": {}
+     },
+     {
+      "expr": "48033.77 ÷ (1 + -45.8 ÷ 100)",
+      "result": "88623.19",
+      "given": {}
+     },
+     {
+      "expr": "48033.77 ÷ 88623.19",
+      "result": "0.542",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "-45.8 × -1",
+      "result": "45.8",
+      "given": {}
+     },
+     {
+      "expr": "(88623.19 ÷ 48033.77 - 1) × 100",
+      "result": "84.50",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "-21.6 × -1",
+      "result": "21.6",
+      "given": {}
+     },
+     {
+      "expr": "48033.77 ÷ (1 + -21.6 ÷ 100)",
+      "result": "61267.56",
+      "given": {}
+     },
+     {
+      "expr": "(61267.56 ÷ 48033.77 - 1) × 100",
+      "result": "27.55",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(50000 - 48033.77) ÷ 48033.77 × 100",
+      "result": "4.09",
+      "given": {
+       "round-number level (USD)": 50000
+      }
+     }
+    ],
+    [
+     {
+      "expr": "90000 - (0 - 6000)",
+      "result": "96000",
+      "given": {}
+     },
+     {
+      "expr": "50000 - (0 - 6000)",
+      "result": "56000",
+      "given": {}
+     },
+     {
+      "expr": "210000 - 50000",
+      "result": "160000",
+      "given": {}
+     },
+     {
+      "expr": "3.8 - 3.7",
+      "result": "0.1",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "اندازه‌گیری اثر لنگر قیمتی بر ارزیابی فرصت‌های معاملاتی",
+   "dek": "آموزش کمی‌سازی سوگیری لنگر (Anchoring): درک کنید که قیمت یک سال پیش، اعداد رُند و پیش‌بینی اجماع چگونه داوری شما را دربارهٔ «ارزان» یا «گران» بودن یک دارایی جابه‌جا می‌کنند و با دادهٔ بیت‌کوین و گزارش‌های اشتغال و تورم دسامبر 2026، فاصلهٔ لنگر تا واقعیت را بسنجید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: بیت‌کوینی که «ارزان» به نظر می‌رسد و ترسی که دو هفته ادامه یافت",
+     "t": [
+      "بیت‌کوین در 22 دسامبر روی 48033.77 دلار بسته شد؛ 8.41 درصد رشد هفتگی، اما 21.6 درصد افت ماهانه و 45.8 درصد افت سالانه. در 14 دسامبر قیمت حدود 46,824 دلار بود و بیش از 28 درصد زیر سطح یک ماه قبل قرار داشت.",
+      "شاخص ترس و طمع از 4 تا 17 دسامبر هر روز زیر 10 بود؛ طولانی‌ترین دورهٔ تک‌رقمی که پیش‌تر هشت روز، از 14 تا 21 ژوئن 2022، ثبت شده بود. در چنین فضایی، مقایسه با قیمت‌های گذشته وسوسه‌انگیز است: «نصف قیمت پارسال» به‌آسانی به «فرصت» ترجمه می‌شود. همین ترجمهٔ ذهنی موضوع این مقاله است.",
+      "طلا نیز وضعیت مشابهی دارد: قیمت آتی آن در 22 دسامبر 3607.3 دلار بود و نسبت به یک سال پیش 17.78 درصد پایین‌تر است."
+     ]
+    },
+    {
+     "h": "مفهوم: لنگر، تعدیل ناکافی و سه لنگر رایج بازار",
+     "t": [
+      "Tversky و Kahneman سه میان‌بُر ذهنی را در داوری تحت عدم قطعیت معرفی کردند که یکی از آن‌ها «تعدیل از یک لنگر» است؛ میان‌بُرهایی که معمولاً کارآمدند اما به خطاهای نظام‌مند و پیش‌بینی‌پذیر می‌انجامند. در لنگرسازی، ذهن از یک عدد مرجع شروع می‌کند و به اندازهٔ کافی از آن فاصله نمی‌گیرد.",
+      "در بازار سه لنگر رایج است: قیمت تاریخی (سقف 52 هفته یا قیمت یک سال پیش)، قیمت خرید شخصی (مبنای سود و زیان ذهنی) و اعداد رُند. لنگر چهارم در داده‌های کلان دیده می‌شود: پیش‌بینی اجماع که خود به رقم ماه قبل لنگر می‌اندازد. اثر لنگر قیمتی (Price Anchoring Effect) یعنی ارزیابی ما از بازده مورد انتظار یک فرصت به فاصلهٔ قیمت از این مرجع‌ها وابسته شود، نه به اطلاعات تازه."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: از سقف 52 هفته تا پیش‌بینی‌های اجماع",
+     "t": [
+      "George و Hwang نشان دادند فاصلهٔ قیمت فعلی تا سقف 52 هفته بخش بزرگی از سود استراتژی‌های مومنتوم را توضیح می‌دهد و قدرت پیش‌بینی آن از بازده گذشته بیشتر است؛ بازده‌هایی که با این سنجه پیش‌بینی می‌شوند در بلندمدت بازنمی‌گردند. تفسیر رفتاری: سرمایه‌گذاران نزدیک سقف، خبر خوب را دیر می‌پذیرند.",
+      "Li و Yu در سطح کل بازار دریافتند نزدیکی شاخص داو به سقف 52 هفته بازده آیندهٔ بازار را به‌طور مثبت و نزدیکی به سقف تاریخی آن را به‌طور منفی پیش‌بینی می‌کند و این نتیجه در کشورهای G7 هم برقرار است. پس دو لنگر متفاوت، دو اثر متضاد دارند.",
+      "Campbell و Sharpe نشان دادند پیش‌بینی‌های اجماع کارشناسان برای داده‌های ماهانه به‌طور نظام‌مند به سمت ارقام ماه‌های قبل سوگیری دارد و بازده اوراق فقط به جزء غیرقابل پیش‌بینی خطا واکنش نشان می‌دهد. Osler نیز نشان داد سفارش‌های برداشت سود در بازار ارز به‌شدت روی اعداد رُند و سفارش‌های حدضرر درست پس از آن‌ها خوشه می‌شوند.",
+      "Odean با بررسی سوابق 10,000 حساب نشان داد سرمایه‌گذاران زیان‌ها را بیش از حد نگه می‌دارند و سودها را زود می‌فروشند؛ قیمت خرید به لنگری برای تصمیم فروش تبدیل می‌شود."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سنجش فاصلهٔ لنگر از ارزیابی مستقل",
+     "t": [
+      "لنگر را صریح بنویسید: پیش از ارزیابی، هر عدد مرجعی را که ذهن‌تان به آن ارجاع می‌دهد (قیمت پارسال، عدد رُند، قیمت خرید) ثبت کنید.",
+      "بازده لازم تا لنگر را محاسبه کنید: افت درصدی و رشد لازم برای جبران آن قرینه نیستند؛ لنگری که با افت درصدی سنجیده شود، فاصلهٔ واقعی را کوچک‌تر نشان می‌دهد.",
+      "نسبت نزدیکی (Nearness Ratio) را بسازید: قیمت فعلی تقسیم بر لنگر؛ این همان متغیری است که George و Hwang برای سقف 52 هفته به کار بردند.",
+      "غافلگیری را نسبت به دامنه بسنجید، نه نسبت به اجماع: اگر داده بیرون از کل دامنهٔ پیش‌بینی‌ها بیفتد، لنگر اجماع اطلاعات کمی داشته است."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: بیت‌کوین و دو گزارش کلان",
+     "t": [
+      "گام 1، بازسازی لنگر یک‌ساله: با افت 45.8 درصدی، قیمت یک سال پیش حدود 88623.19 دلار بوده است. نسبت نزدیکی به این لنگر 0.542 است.",
+      "گام 2، عدم تقارن: برای بازگشت به همان لنگر، رشدی 84.50 درصدی لازم است، نه 45.8 درصد. ذهنی که «فقط به قیمت پارسال برگردد» را هدف می‌گیرد، در واقع بازدهی نزدیک به دو برابر افت را مفروض گرفته است.",
+      "گام 3، لنگر یک‌ماهه: با افت 21.6 درصدی، قیمت یک ماه پیش حدود 61267.56 دلار بوده و بازگشت به آن 27.55 درصد رشد می‌خواهد.",
+      "گام 4، عدد رُند: سطح فرضی 50,000 دلار تنها 4.09 درصد بالاتر از قیمت فعلی است. طبق یافتهٔ Osler، چنین سطوحی محل تجمع سفارش‌ها است؛ پس واکنش قیمت در آنجا بیش از آنکه بنیادی باشد، سازوکاری است.",
+      "گام 5، لنگر اجماع: در گزارش اشتغال نوامبر، اجماع حدود 90,000 شغل بود و دامنهٔ پیش‌بینی‌ها از 50,000 تا 210,000؛ رقم واقعی منفی 6,000 بود. غافلگیری نسبت به اجماع 96,000 شغل و نسبت به پایین‌ترین پیش‌بینی 56,000 شغل است؛ یعنی کل دامنهٔ 160,000 شغلی کارشناسان بالاتر از واقعیت قرار داشت. در تورم، رقم سالانهٔ 3.7 درصد تنها 0.1 واحد با پیش‌بینی 3.8 درصد فاصله داشت."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "نسبت نزدیکی در پژوهش George و Hwang برای سهام و سقف 52 هفته آزموده شده است؛ استفاده از قیمت یک سال پیش برای بیت‌کوین در این مقاله تنها نمایشی از سازوکار لنگر است و نتیجهٔ تجربی آن پژوهش را به بازار رمزارز تعمیم نمی‌دهد.",
+      "لنگر همیشه خطا نیست؛ اعداد رُند به سبب خوشه‌شدن واقعی سفارش‌ها اطلاعات سازوکاری دارند. خطا آن است که لنگر جای ارزیابی مستقل را بگیرد.",
+      "در دوره‌های ترس شدید، مقایسه با قیمت‌های گذشته احساس «ارزانی» ایجاد می‌کند، اما افت بیشتر هم ممکن است؛ هیچ لنگری کف قیمت نیست. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "پیش از ارزیابی هر فرصت، لنگرهای ذهنی خود را صریح یادداشت کنید.",
+    "رشد لازم برای بازگشت به لنگر را محاسبه کنید، نه فقط افت از آن.",
+    "نسبت نزدیکی قیمت به لنگر را بنویسید و آن را با منطق مستقل مقایسه کنید.",
+    "داده‌های کلان را نسبت به کل دامنهٔ پیش‌بینی‌ها بسنجید، نه فقط اجماع.",
+    "اعداد رُند نزدیک را به‌عنوان محل احتمالی تجمع سفارش‌ها علامت بزنید."
+   ],
+   "mistakes": [
+    "«ارزان» دانستن یک دارایی فقط چون از قیمت پارسال پایین‌تر است.",
+    "یکی گرفتن درصد افت با درصد رشد لازم برای جبران آن.",
+    "نگه‌داشتن موقعیت زیان‌ده به امید بازگشت به قیمت خرید.",
+    "اعتماد کامل به پیش‌بینی اجماع، در حالی که خود به رقم ماه قبل لنگر انداخته است."
+   ],
+   "terms": [
+    [
+     "Anchoring and Adjustment",
+     "شروع داوری از یک عدد مرجع و تعدیل ناکافی از آن."
+    ],
+    [
+     "Nearness Ratio",
+     "نسبت قیمت فعلی به یک قیمت مرجع، مانند سقف 52 هفته."
+    ],
+    [
+     "Disposition Effect",
+     "تمایل به فروش زودهنگام سودها و نگه‌داشتن طولانی زیان‌ها."
+    ],
+    [
+     "Round-Number Clustering",
+     "تجمع سفارش‌های برداشت سود و حدضرر روی اعداد رُند یا نزدیک آن‌ها."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3607.3 on 2026-12-22; change over 1 day: -0.79%; change over 1 week: -3.5%; change over 1 month: 2.61%; change over 1 year: -17.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Fear and Greed Index Stays Below 10 for 14 Days as Bitcoin Rebounds 4%",
+   "url": "https://financefeeds.com/fear-and-greed-index-stays-below-10-for-14-days-as-bitcoin-rebounds-4/",
+   "publisher": "FinanceFeeds",
+   "date": "2026-12-17",
+   "excerpt": "The index has recorded a reading below 10 every day from December 4 through December 17 ... identifies the previous longest single-digit streak as eight days, from June 14 through June 21, 2022. ... At approximately 12:20 UTC, Bitcoin traded at $45,702, up 4.0% over the preceding 24 hours. ... The funds recorded approximately $281.6 million in net outflows on Wednesday, December 16 ... Bitcoin ETF withdrawals have exceeded $1 billion over the latest five trading sessions ... Bitcoin closed June 21 near $20,723. ... By July 21, however, Bitcoin had recovered to approximately $23,165. ... On September 21, 2022, Bitcoin closed near $18,547",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin hovers near $47K as crypto markets fall despite Wall Street gains",
+   "url": "https://cointelegraph.com/markets/bitcoin-hovers-47k-crypto-markets-fall-despite-wall-street-gains",
+   "publisher": "Cointelegraph",
+   "date": "2026-12-14",
+   "excerpt": "was trading at $46,824 at 4:33 p.m. UTC on Monday, down 1.4% over the past 24 hours ... Bitcoin is still down more than 28% over the past month. ... More than $177 million in leveraged crypto positions were liquidated over the past 24 hours ... The Nasdaq rose nearly 0.7%, while the S&P 500 gained 0.3% as of 4:01 p.m. UTC",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "US jobs report: November 2026 payrolls fall 6,000",
+   "url": "https://www.babypips.com/news/headline-us-jobs-report-november-2026-payrolls-fall-6000-fed",
+   "publisher": "BabyPips",
+   "date": "2026-12-04",
+   "excerpt": "Payrolls -6,000 in November; a Reuters poll of economists looked for about +90,000, with estimates from +50,000 to +210,000. Revisions -78,000 combined for September and October. Unemployment rate 4.0%, down from 4.1%, versus a 4.2% forecast. Average hourly earnings +0.2% on the month, +3.0% over 12 months; the forecast was +0.3%. At about 9:10 AM ET: dollar index 104.86 from 105.14, down about 0.3%; EUR/USD up about 0.3% to 1.0832; USD/JPY down about 0.3% to 160.58; 10-year Treasury yield 5.04%, down almost 4 basis points; gold up about 2.5% to $3,729.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "US CPI November 2026 fell 0.1 percent, core rises",
+   "url": "https://www.babypips.com/news/headline-us-cpi-november-2026-fell-0-1-percent-core-rises",
+   "publisher": "BabyPips",
+   "date": "2026-12-10",
+   "excerpt": "fell 0.1% in November, below yesterday's expectations of a 0.1% rise … rose 3.7% against a 3.8% forecast … dipped from 104.90 to about 104.44 right after the release … near 105.29 by about 9:45 AM ET",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Judgment under Uncertainty: Heuristics and Biases",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/17835457/",
+   "publisher": "Science (PubMed record, DOI 10.1126/science.185.4157.1124)",
+   "date": "1974-09-27",
+   "excerpt": "The abstract describes three heuristics employed in judgments under uncertainty: representativeness, availability of instances or scenarios, and adjustment from an anchor. \"These heuristics are highly economical and usually effective, but they lead to systematic and predictable errors.\"",
+   "authors": "Amos Tversky, Daniel Kahneman",
+   "venue": "Science",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "The 52-Week High and Momentum Investing",
+   "url": "https://academicnewsletter.sufe.edu.cn/info/361244",
+   "publisher": "Journal of Finance (DOI 10.1111/j.1540-6261.2004.00695.x)",
+   "date": "2004-10-01",
+   "excerpt": "When coupled with a stock's current price, a readily available piece of information-the 52-week high price- explains a large portion of the profits from momentum investing. … Nearness to the 52-week high dominates and improves upon the forecasting power of past returns … Future returns forecast using the 52-week high do not reverse in the long run.",
+   "authors": "Thomas J. George, Chuan-Yang Hwang",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Anchoring Bias in Consensus Forecasts and Its Effect on Market Prices",
+   "url": "https://ideas.repec.org/a/cup/jfinqa/v44y2009i02p369-390_09.html",
+   "publisher": "Journal of Financial and Quantitative Analysis, Cambridge University Press",
+   "date": "2009-04-01",
+   "excerpt": "The authors test whether \"expert consensus forecasts of monthly economic releases are systematically biased\" toward the values of prior months' releases; the bias is broad-based and significant and in some cases produces sizable predictable forecast errors. Bond yields respond to the \"residual, or unpredictable, component of the forecast error,\" but not to the part caused by anchoring.",
+   "authors": "Sean D. Campbell, Steven A. Sharpe",
+   "venue": "Journal of Financial and Quantitative Analysis",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Investor attention, psychological anchors, and stock return predictability",
+   "url": "https://ideas.repec.org/a/eee/jfinec/v104y2012i2p401-419.html",
+   "publisher": "Journal of Financial Economics, Elsevier (DOI 10.1016/j.jfineco.2011.04.003)",
+   "date": "2012-05-01",
+   "excerpt": "Proxies for under- and overreaction to news: nearness to the Dow 52-week high and nearness to the Dow historical high. \"nearness to the 52-week high positively predicts future aggregate market returns\", while nearness to the historical high negatively predicts them; the results hold across G7 countries.",
+   "authors": "Jun Li, Jianfeng Yu",
+   "venue": "Journal of Financial Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Currency Orders and Exchange Rate Dynamics: An Explanation for the Predictive Success of Technical Analysis",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v58y2003i5p1791-1819.html",
+   "publisher": "American Finance Association / Wiley",
+   "date": "2003-10-01",
+   "excerpt": "Take‐profit orders cluster particularly strongly at round numbers ... Stop‐loss orders cluster strongly just beyond round numbers [Abstract, as summarized on the page: the paper uses the first available data on individual currency stop-loss and take-profit orders; the clustering may explain two technical analysis patterns: trends reversing at support and resistance levels, and faster price movement after rates break through those levels.]",
+   "authors": "Carol L. Osler",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Are Investors Reluctant to Realize Their Losses?",
+   "url": "https://faculty.haas.berkeley.edu/odean/papers/disposition/disposition.html",
+   "publisher": "Wiley (Journal of Finance)",
+   "date": "1998-10-01",
+   "excerpt": "I test the disposition effect, the tendency of investors to hold losing investments too long and sell winning investments too soon, by analysing trading records for 10,000 accounts at a large discount brokerage house. These investors demonstrate a strong preference for realizing winners rather than losers. Their behavior does not appear to be motivated by a desire to rebalance portfolios, or to avoid the higher trading costs of low price stocks. Nor is it justified by subsequent portfolio performance. For taxable investments it is non-optimal and leads to lower after-tax returns. Tax-motivated selling is most evident in December.",
+   "authors": "Terrance Odean",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 1034,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 432,
+ "queue_by": "omid",
+ "publish_at": "2027-02-16T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "GOLD",
+    "name": "Gold (ounce)",
+    "unit": "USD/oz",
+    "source": "COMEX gold futures · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/GC%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      4047.6
+     ],
+     [
+      "2026-06-25",
+      4096.3
+     ],
+     [
+      "2026-06-28",
+      4038.9
+     ],
+     [
+      "2026-06-29",
+      4038.5
+     ],
+     [
+      "2026-06-30",
+      4082.4
+     ],
+     [
+      "2026-07-01",
+      4125.7
+     ],
+     [
+      "2026-07-05",
+      4167.5
+     ],
+     [
+      "2026-07-06",
+      4157.4
+     ],
+     [
+      "2026-07-07",
+      4082.4
+     ],
+     [
+      "2026-07-08",
+      4140.8
+     ],
+     [
+      "2026-07-09",
+      4113.7
+     ],
+     [
+      "2026-07-12",
+      4005.7
+     ],
+     [
+      "2026-07-13",
+      4069.7
+     ],
+     [
+      "2026-07-14",
+      4051.8
+     ],
+     [
+      "2026-07-15",
+      3992.1
+     ],
+     [
+      "2026-07-16",
+      4018.8
+     ],
+     [
+      "2026-07-19",
+      4015.9
+     ],
+     [
+      "2026-07-20",
+      4076.4
+     ],
+     [
+      "2026-07-21",
+      4151.9
+     ],
+     [
+      "2026-07-22",
+      4050.2
+     ],
+     [
+      "2026-07-23",
+      4070.8
+     ],
+     [
+      "2026-07-26",
+      4077.0
+     ],
+     [
+      "2026-07-27",
+      4038.7
+     ],
+     [
+      "2026-07-28",
+      4036.3
+     ],
+     [
+      "2026-07-29",
+      4100.1
+     ],
+     [
+      "2026-07-30",
+      4107.0
+     ],
+     [
+      "2026-08-02",
+      4090.5
+     ],
+     [
+      "2026-08-03",
+      4152.6
+     ],
+     [
+      "2026-08-04",
+      4305.2
+     ],
+     [
+      "2026-08-05",
+      4299.6
+     ],
+     [
+      "2026-08-06",
+      4399.7
+     ],
+     [
+      "2026-08-09",
+      4419.7
+     ],
+     [
+      "2026-08-10",
+      4441.1
+     ],
+     [
+      "2026-08-11",
+      4467.5
+     ],
+     [
+      "2026-08-12",
+      4420.4
+     ],
+     [
+      "2026-08-13",
+      4437.3
+     ],
+     [
+      "2026-08-16",
+      4473.7
+     ],
+     [
+      "2026-08-17",
+      4420.6
+     ],
+     [
+      "2026-08-18",
+      4545.3
+     ],
+     [
+      "2026-08-19",
+      4571.4
+     ],
+     [
+      "2026-08-20",
+      4680.6
+     ],
+     [
+      "2026-08-23",
+      4697.8
+     ],
+     [
+      "2026-08-24",
+      4694.5
+     ],
+     [
+      "2026-08-25",
+      4653.3
+     ],
+     [
+      "2026-08-26",
+      4664.0
+     ],
+     [
+      "2026-08-27",
+      4529.9
+     ],
+     [
+      "2026-08-30",
+      4481.5
+     ],
+     [
+      "2026-08-31",
+      4396.4
+     ],
+     [
+      "2026-09-01",
+      4414.6
+     ],
+     [
+      "2026-09-02",
+      4539.9
+     ],
+     [
+      "2026-09-03",
+      4476.6
+     ],
+     [
+      "2026-09-07",
+      4439.0
+     ],
+     [
+      "2026-09-08",
+      4460.7
+     ],
+     [
+      "2026-09-09",
+      4407.3
+     ],
+     [
+      "2026-09-10",
+      4408.9
+     ],
+     [
+      "2026-09-13",
+      4351.9
+     ],
+     [
+      "2026-09-14",
+      4332.8
+     ],
+     [
+      "2026-09-15",
+      4387.5
+     ],
+     [
+      "2026-09-16",
+      4399.7
+     ],
+     [
+      "2026-09-17",
+      4424.9
+     ],
+     [
+      "2026-09-20",
+      4383.9
+     ],
+     [
+      "2026-09-21",
+      4376.4
+     ],
+     [
+      "2026-09-22",
+      4318.4
+     ],
+     [
+      "2026-09-23",
+      4298.0
+     ],
+     [
+      "2026-09-24",
+      4321.2
+     ],
+     [
+      "2026-09-27",
+      4168.4
+     ],
+     [
+      "2026-09-28",
+      4179.7
+     ],
+     [
+      "2026-09-29",
+      4186.7
+     ],
+     [
+      "2026-09-30",
+      4202.3
+     ],
+     [
+      "2026-10-01",
+      4162.3
+     ],
+     [
+      "2026-10-04",
+      4156.8
+     ],
+     [
+      "2026-10-05",
+      4187.1
+     ],
+     [
+      "2026-10-06",
+      4140.7
+     ],
+     [
+      "2026-10-07",
+      4157.0
+     ],
+     [
+      "2026-10-08",
+      4216.3
+     ],
+     [
+      "2026-10-11",
+      4190.6
+     ],
+     [
+      "2026-10-12",
+      4177.3
+     ],
+     [
+      "2026-10-13",
+      4107.9
+     ],
+     [
+      "2026-10-14",
+      4170.1
+     ],
+     [
+      "2026-10-15",
+      4181.1
+     ],
+     [
+      "2026-10-18",
+      4160.1
+     ],
+     [
+      "2026-10-19",
+      4142.6
+     ],
+     [
+      "2026-10-20",
+      4150.0
+     ],
+     [
+      "2026-10-21",
+      4060.4
+     ],
+     [
+      "2026-10-22",
+      4007.9
+     ],
+     [
+      "2026-10-25",
+      4038.4
+     ],
+     [
+      "2026-10-26",
+      4074.6
+     ],
+     [
+      "2026-10-27",
+      4051.6
+     ],
+     [
+      "2026-10-28",
+      4031.4
+     ],
+     [
+      "2026-10-29",
+      3898.9
+     ],
+     [
+      "2026-11-02",
+      3969.6
+     ],
+     [
+      "2026-11-03",
+      3940.4
+     ],
+     [
+      "2026-11-04",
+      4073.0
+     ],
+     [
+      "2026-11-05",
+      4113.5
+     ],
+     [
+      "2026-11-06",
+      4074.9
+     ],
+     [
+      "2026-11-09",
+      4114.5
+     ],
+     [
+      "2026-11-10",
+      4030.2
+     ],
+     [
+      "2026-11-11",
+      4000.5
+     ],
+     [
+      "2026-11-12",
+      3885.3
+     ],
+     [
+      "2026-11-13",
+      3886.3
+     ],
+     [
+      "2026-11-16",
+      3853.0
+     ],
+     [
+      "2026-11-17",
+      3864.2
+     ],
+     [
+      "2026-11-18",
+      3741.9
+     ],
+     [
+      "2026-11-19",
+      3685.5
+     ],
+     [
+      "2026-11-20",
+      3515.4
+     ],
+     [
+      "2026-11-23",
+      3651.4
+     ],
+     [
+      "2026-11-24",
+      3561.9
+     ],
+     [
+      "2026-11-25",
+      3535.8
+     ],
+     [
+      "2026-11-27",
+      3639.6
+     ],
+     [
+      "2026-11-30",
+      3665.8
+     ],
+     [
+      "2026-12-01",
+      3627.7
+     ],
+     [
+      "2026-12-02",
+      3679.5
+     ],
+     [
+      "2026-12-03",
+      3770.9
+     ],
+     [
+      "2026-12-04",
+      3783.3
+     ],
+     [
+      "2026-12-07",
+      3784.8
+     ],
+     [
+      "2026-12-08",
+      3797.1
+     ],
+     [
+      "2026-12-09",
+      3801.8
+     ],
+     [
+      "2026-12-10",
+      3745.8
+     ],
+     [
+      "2026-12-11",
+      3743.7
+     ],
+     [
+      "2026-12-14",
+      3689.6
+     ],
+     [
+      "2026-12-15",
+      3738.1
+     ],
+     [
+      "2026-12-16",
+      3638.8
+     ],
+     [
+      "2026-12-17",
+      3734.6
+     ],
+     [
+      "2026-12-18",
+      3677.9
+     ],
+     [
+      "2026-12-21",
+      3635.9
+     ],
+     [
+      "2026-12-22",
+      3607.3
+     ]
+    ]
+   }
+  ]
+ }
+}

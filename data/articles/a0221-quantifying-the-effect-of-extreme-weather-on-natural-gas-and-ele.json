@@ -1,0 +1,1041 @@
+{
+ "slug": "a0221-quantifying-the-effect-of-extreme-weather-on-natural-gas-and-ele",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T10:46:01+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "NATGAS"
+ ],
+ "snapshot": [
+  {
+   "id": "NATGAS",
+   "name": "Natural gas",
+   "group": "commodity",
+   "unit": "USD/MMBtu",
+   "date": "2026-12-22",
+   "close": 3.579,
+   "chg_1d": 2.29,
+   "chg_1w": -7.09,
+   "chg_1m": 4.93,
+   "chg_1y": -10.17,
+   "source": "Natural gas · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NG%3DF/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     6,
+     3
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     3,
+     8
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     3,
+     2
+    ],
+    [
+     3
+    ],
+    [
+     5,
+     3,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   [
+    [
+     4,
+     7
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3
+   ],
+   [
+    6
+   ],
+   [
+    6
+   ],
+   [
+    5
+   ],
+   [
+    4
+   ]
+  ],
+  "mistakes": [
+   [
+    7
+   ],
+   [
+    3
+   ],
+   [
+    7
+   ],
+   [
+    4
+   ]
+  ],
+  "terms": [
+   [
+    6
+   ],
+   [],
+   [
+    8
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "3756 - 3537",
+      "result": "219",
+      "given": {}
+     },
+     {
+      "expr": "219 ÷ 3537 × 100",
+      "result": "6.19",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "219 - 100",
+      "result": "119",
+      "given": {
+       "hypothetical extra withdrawal (Bcf)": 100
+      }
+     },
+     {
+      "expr": "119 ÷ 3537 × 100",
+      "result": "3.36",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "3.897 - 3.607",
+      "result": "0.29",
+      "given": {}
+     },
+     {
+      "expr": "0.29 × 10000",
+      "result": "2900",
+      "given": {}
+     },
+     {
+      "expr": "3.579 × 10000",
+      "result": "35790",
+      "given": {}
+     },
+     {
+      "expr": "35790 × 2.29 ÷ 100",
+      "result": "819.59",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(3.579 - 3.03) ÷ 3.03 × 100",
+      "result": "18.12",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "7.5 × 3.579",
+      "result": "26.84",
+      "given": {
+       "hypothetical heat rate (MMBtu/MWh)": 7.5
+      }
+     },
+     {
+      "expr": "1800 ÷ 3.579",
+      "result": "502.93",
+      "given": {}
+     },
+     {
+      "expr": "1800 - 26.84",
+      "result": "1773.16",
+      "given": {}
+     },
+     {
+      "expr": "348 ÷ 64",
+      "result": "5.44",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "کمی‌سازی اثر تغییرات آب‌وهوایی شدید بر قیمت گاز طبیعی و برق",
+   "dek": "آموزش کمی‌سازی انتقال شوک‌های آب‌وهوایی شدید به بازار گاز طبیعی و برق: بیاموزید که چرا ذخیره‌سازی، شوک سرما را در گاز تعدیل می‌کند اما در برق نه، و چگونه مازاد ذخایر، ارزش قرارداد، هزینهٔ سوخت نیروگاه و صرف کمیابی را با دادهٔ دسامبر امسال محاسبه کنید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: سرمای میانهٔ دسامبر و ذخایری که در بالاترین سطح ده‌ساله‌اند",
+     "t": [
+      "قیمت گاز طبیعی در 10 دسامبر به 3.97 دلار بر میلیون بی‌تی‌یو رسید که بالاترین سطح یازده‌ماهه بود و تا 16 دسامبر به 3.90 دلار برگشت. اما در 17 دسامبر قرارداد ژانویهٔ 2027 با افت 29.00 سنتی، یعنی 7.44 درصد، از 3.897 به 3.607 دلار رسید؛ پایین‌ترین تسویه از 8 دسامبر.",
+      "دلیل این چرخش، ذخایر بود: برداشت هفتگی 55 میلیارد فوت مکعب بود و کل ذخیرهٔ گاز کاری به 3,756 میلیارد فوت مکعب رسید؛ 219 میلیارد فوت مکعب بالاتر از میانگین پنج‌ساله و بالای دامنهٔ تاریخی پنج‌ساله. داده‌های سایت قیمت گاز را در 22 دسامبر 3.579 دلار با رشد یک‌روزهٔ 2.29 درصد و افت یک‌هفته‌ای -7.09 درصد نشان می‌دهد.",
+      "در بازار برق، امسال رویدادهای حدی شدیدتر دیده شد: در طوفان زمستانی، قیمت روز-پیش ERCOT از 1,800 دلار بر مگاوات‌ساعت گذشت و در موج گرمای تابستان، میانگین قیمت لحظه‌ای PJM در 1 تا 3 ژوئیه به 348 دلار رسید، در برابر میانگین 64 دلار از ابتدای سال."
+     ]
+    },
+    {
+     "h": "مفهوم: شوک آب‌وهوایی، ذخیره‌پذیری و چولگی قیمت",
+     "t": [
+      "شوک آب‌وهوایی شدید در درجهٔ اول یک شوک تقاضاست: سرمای غیرعادی تقاضای گرمایش را بالا می‌برد و به گفتهٔ بورس CME، در زمستان‌های سردتر از معمول قیمت گاز را افزایش می‌دهد. اما شدت انتقال این شوک به قیمت به یک متغیر کلیدی بستگی دارد: ذخیره‌پذیری کالا.",
+      "گاز طبیعی قابل ذخیره است؛ بنابراین مازاد ذخایر مانند ضربه‌گیر عمل می‌کند و نظریهٔ ذخیره‌سازی (Theory of Storage) تفاوت قیمت آتی و نقدی را به هزینهٔ نگهداری و بازده رفاهی ذخیره پیوند می‌دهد. برق را نمی‌توان به‌صرفه ذخیره کرد؛ پس هر جهش تقاضا باید هم‌زمان با تولید پاسخ داده شود و توزیع قیمت آن چولگی مثبت (Positive Skewness) شدید پیدا می‌کند.",
+      "پیوند دو بازار از نیروگاه گازی می‌گذرد: گاز بیش از 40 درصد بار شبکه را در دورهٔ اوج تأمین کرد. بنابراین شوک سرما هم‌زمان تقاضای گاز گرمایشی و تقاضای گاز نیروگاهی را بالا می‌برد."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: غافلگیری آب‌وهوایی، نوسان و صرف قیمت آتی",
+     "t": [
+      "Mu در Energy Economics (2007) نشان داد متغیر غافلگیری آب‌وهوایی (Weather Surprise) اثر معناداری بر نوسان شرطی قیمت گاز طبیعی دارد و این اثر هم در میانگین شرطی و هم در نوسان شرطی دیده می‌شود. همچنین نوسان در روز دوشنبه و روز انتشار گزارش ذخایر به‌طور چشمگیری بالاتر است؛ الگویی که افت 7.44 درصدی روز گزارش ذخایر در 17 دسامبر با آن سازگار است.",
+      "Bessembinder و Lemmon در Journal of Finance (2002) با این استدلال که برق قابل ذخیرهٔ اقتصادی نیست، نشان دادند صرف تعادلی قیمت آتی برق وقتی تقاضای مورد انتظار یا واریانس تقاضا بالاست افزایش می‌یابد، به دلیل چولگی مثبت توزیع قیمت نقدی، و این صرف در ماه‌های تابستان بیشترین مقدار را دارد.",
+      "Fama و French در Journal of Business (1987) شواهدی یافتند که پایهٔ قیمت (Basis) کالاها در واکنش به نرخ بهره و فصلی بودن بازده رفاهی تغییر می‌کند و برای 10 کالا از 21 کالا قدرت پیش‌بینی قیمت آتی را تأیید کردند. برای گاز، این یعنی شکل منحنی آتی در زمستان بازتاب ارزش ذخیره در برابر سرماست."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سه لایه برای سنجش اثر شوک آب‌وهوایی",
+     "t": [
+      "لایهٔ ذخیره: مازاد یا کسری ذخایر نسبت به میانگین پنج‌ساله را بسنجید؛ هرچه مازاد بزرگ‌تر، ظرفیت جذب شوک سرما بیشتر و واکنش قیمت کمتر است.",
+      "لایهٔ غافلگیری: نه خود دما، بلکه فاصلهٔ پیش‌بینی با واقعیت قیمت را حرکت می‌دهد؛ در رویدادهای اخیر ساعات اوج پیش‌بینی‌شده 5 تا 12 درصد با واقعیت فاصله داشت.",
+      "لایهٔ تبدیل به برق: هزینهٔ سوخت نیروگاه گازی را از ضرب نرخ حرارتی در قیمت گاز به دست آورید و قیمت برق را با آن مقایسه کنید؛ فاصلهٔ بزرگ نشانهٔ صرف کمیابی است نه هزینهٔ سوخت.",
+      "لایهٔ تقویم: روز انتشار گزارش ذخایر و دوشنبه‌ها را روزهای پرنوسان‌تر در نظر بگیرید و اندازهٔ موقعیت را با آن تنظیم کنید."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: از مازاد ذخایر تا صرف کمیابی برق",
+     "t": [
+      "گام 1، مازاد ذخایر: ذخیرهٔ 3,756 منهای میانگین پنج‌سالهٔ 3,537 برابر 219 میلیارد فوت مکعب است؛ یعنی 6.19 درصد بالاتر از میانگین، که با رقم 6.2 درصدی گزارش‌شده هم‌خوان است.",
+      "گام 2، سناریوی فرضی سرما: اگر یک موج سرمای فرضی 100 میلیارد فوت مکعب برداشت اضافه نسبت به معمول ایجاد کند، مازاد به 119 میلیارد فوت مکعب، یعنی 3.36 درصد بالای میانگین، کاهش می‌یابد؛ ضربه‌گیر کوچک‌تر می‌شود اما هنوز مثبت است.",
+      "گام 3، ارزش دلاری شوک برای هر قرارداد: هر قرارداد آتی هنری هاب 10,000 میلیون بی‌تی‌یو است. افت 0.29 دلاری روز 17 دسامبر معادل 2,900 دلار برای هر قرارداد بود. در قیمت 3.579 دلار، ارزش اسمی قرارداد 35,790 دلار است و رشد یک‌روزهٔ 2.29 درصد حدود 819.59 دلار برای هر قرارداد جابه‌جایی ایجاد می‌کند.",
+      "گام 4، صرف آب‌وهوایی در منحنی: پیش‌بینی میانگین قیمت نقدی هنری هاب برای زمستان 2026-2027 برابر 3.03 دلار است؛ قیمت آتی فعلی 3.579 دلار، 18.12 درصد بالاتر از این پیش‌بینی است. بخشی از این فاصله می‌تواند صرف ریسک سرمای شدید باشد.",
+      "گام 5، از گاز به برق: با نرخ حرارتی فرضی 7.5 میلیون بی‌تی‌یو بر مگاوات‌ساعت، هزینهٔ سوخت نیروگاه گازی 26.84 دلار بر مگاوات‌ساعت است. قیمت 1,800 دلاری ERCOT در طوفان، نرخ حرارتی ضمنی 502.93 را نشان می‌دهد و فاصلهٔ آن با هزینهٔ سوخت 1,773.16 دلار است؛ یعنی تقریباً تمام قیمت، صرف کمیابی بوده است. در موج گرمای PJM نیز میانگین لحظه‌ای 5.44 برابر میانگین سال بود."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "در برق، چولگی مثبت یعنی زیان موقعیت فروش در چند ساعت حدی می‌تواند سود ماه‌ها را از بین ببرد؛ قیمت ERCOT در طوفان امسال تنها بخشی از سقف 9,000 دلاری دوران طوفان Uri بود، اما همان هم چندصد برابر هزینهٔ سوخت شد.",
+      "مازاد ذخایر ضربه‌گیر است، نه بیمه؛ یک موج سرمای طولانی می‌تواند آن را در چند هفته مصرف کند. نرخ حرارتی و برداشت اضافهٔ این مثال فرضی‌اند و برای هر نیروگاه و هر منطقه متفاوت‌اند. همچنین تفاوت قیمت آتی و پیش‌بینی قیمت نقدی را نباید تماماً صرف ریسک دانست، چون پیش‌بینی‌ها خود خطا دارند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "مازاد یا کسری ذخایر گاز را نسبت به میانگین پنج‌ساله هر هفته به‌روز کنید.",
+    "به‌جای دمای مطلق، فاصلهٔ پیش‌بینی آب‌وهوا با واقعیت را دنبال کنید.",
+    "روز گزارش ذخایر و دوشنبه‌ها را در محاسبهٔ نوسان جدا کنید.",
+    "ارزش اسمی و جابه‌جایی دلاری هر قرارداد را پیش از ورود محاسبه کنید.",
+    "قیمت برق را با هزینهٔ سوخت نیروگاه گازی مقایسه کنید تا صرف کمیابی آشکار شود."
+   ],
+   "mistakes": [
+    "یکسان دانستن واکنش گاز و برق به یک شوک سرما با وجود تفاوت در ذخیره‌پذیری.",
+    "نادیده گرفتن مازاد ذخایر هنگام تفسیر پیش‌بینی هوای سرد.",
+    "فروش اختیار یا قرارداد برق در فصل اوج بدون درنظرگرفتن چولگی مثبت قیمت.",
+    "تعمیم میانگین قیمت سالانه به ساعات اوج تقاضا."
+   ],
+   "terms": [
+    [
+     "Weather Surprise",
+     "تفاوت وضعیت واقعی آب‌وهوا با پیش‌بینی قبلی؛ متغیری که بر میانگین و نوسان شرطی قیمت گاز اثر معنادار دارد."
+    ],
+    [
+     "Heat Rate",
+     "مقدار سوخت لازم برای تولید یک مگاوات‌ساعت برق؛ پل میان قیمت گاز و هزینهٔ تولید برق."
+    ],
+    [
+     "Theory of Storage",
+     "نظریه‌ای که تفاوت قیمت آتی و نقدی کالاهای ذخیره‌پذیر را با هزینهٔ نگهداری و بازده رفاهی ذخیره توضیح می‌دهد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Natural gas — Natural gas · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NG%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Natural gas (USD/MMBtu), source Natural gas · Yahoo Finance: daily close 3.579 on 2026-12-22; change over 1 day: 2.29%; change over 1 week: -7.09%; change over 1 month: 4.93%; change over 1 year: -10.17%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Natural Gas Market Indicators – December 17, 2026",
+   "url": "https://aga.org/research-policy/resource-library/natural-gas-market-indicators-december-17-2026/",
+   "publisher": "American Gas Association",
+   "date": "2026-12-17",
+   "excerpt": "reaching an 11-month high of $3.97/MMBtu on December 10 before easing to $3.90/MMBtu on December 16. On December 10, the strip settled $0.90/MMBtu below the prompt month, its largest discount since January 28, 2026. ... Henry Hub spot prices will average $3.03/MMBtu for the 2026-2027 winter ... Net withdrawals from lower 48 underground storage totaled 55 Bcf for the week ending December 11 ... leaving inventories 6.2% above average and 4.2% above year-ago levels.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Natural Gas Storage Hits a 10-Year Mid-December High as January Futures Drop 7.44%",
+   "url": "https://energynewsbeat.co/enb-publisher-picks/natural-gas-storage-hits-a-10-year-mid-december-high-as-january-futures-drop-7-44/",
+   "publisher": "Energy News Beat",
+   "date": "2026-12-18",
+   "excerpt": "Stocks fell by 55 Bcf during the week ... 153 Bcf higher than last year at this time and 219 Bcf above the five-year average of 3,537 Bcf. At 3,756 Bcf, total working gas is above the five-year historical range. ... January 2027 futures settled Thursday, December 17, at $3.607/MMBtu ... lost 29.00 cents per million British thermal units, or 7.44% ... from the $3.897 settle on December 16 ... the lowest settlement since December 8, 2026",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "web",
+   "title": "Power markets 2026: Weather, thinner margins, and load growth in review",
+   "url": "https://insight.factset.com/power-markets-2026-weather-thinner-margins-and-load-growth-in-review",
+   "publisher": "FactSet Insight",
+   "date": "2026-12-16",
+   "excerpt": "with forecast peak hours landing 5% to 12% above actuals ... Duke Energy Carolinas set a demand record of 22.2 GW, 30% above its forecast peak. ... ERCOT's day-ahead prices climbed past $1,800/MWh ... a fraction of the $9,000/MWh cap Uri hit ... Real-time prices stayed below day-ahead throughout, including $270/MWh in the hour of the expected peak. ... Gas covered more than 40% of load ... Real-time prices averaged $348/MWh from July 1 to 3, compared with $64/MWh year to date.",
+   "authors": "Nate Miller",
+   "venue": null,
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "ref",
+   "title": "Natural Gas futures product overview",
+   "url": "https://www.cmegroup.com/education/courses/introduction-to-natural-gas/nat-gas-product-overview.html",
+   "publisher": "CME Group",
+   "date": "2026-12-23",
+   "excerpt": "Each Henry Hub futures contract represents 10,000 million British thermal units of deliverable natural gas. ... minimum tick price of $.001 per MMBtu ... Heating demand drives natural gas price higher during unusually cold winters.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Weather, Storage, and Natural Gas Price Dynamics: Fundamentals and Volatility",
+   "url": "https://iaee.org/en/students/best_papers/Xiaoyi_Mu2.pdf",
+   "publisher": "Elsevier (published version); IAEE (paper text)",
+   "date": "2007",
+   "excerpt": "the weather surprise variable has a significant effect on the conditional volatility of natural gas prices ... volatility is considerably higher on Monday and the day when natural gas storage report is released ... a significant impact of the weather surprise on both the conditional mean and conditional volatility",
+   "authors": "Xiaoyi Mu",
+   "venue": "Energy Economics, vol. 29(1), pp. 46-63 (2007)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Equilibrium Pricing and Optimal Hedging in Electricity Forward Markets",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v57y2002i3p1347-1382.html",
+   "publisher": "Wiley / American Finance Association",
+   "date": "2002",
+   "excerpt": "since electricity cannot be economically stored ... the equilibrium forward premium increases when either expected demand or demand variance is high ... because of positive skewness in the spot power price distribution ... the premium in forward power prices is greatest during the summer months",
+   "authors": "Hendrik Bessembinder, Michael L. Lemmon",
+   "venue": "Journal of Finance, vol. 57(3), pp. 1347-1382 (doi:10.1111/1540-6261.00463)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Commodity Futures Prices: Some Evidence on Forecast Power, Premiums, and the Theory of Storage",
+   "url": "https://ideas.repec.org/a/ucp/jnlbus/v60y1987i1p55-73.html",
+   "publisher": "Journal of Business",
+   "date": "1987-01-01",
+   "excerpt": "We examine two models of commodity futures prices. The theory of storage explains the difference between contemporaneous futures and spot prices (the basis) ... We find evidence of variation in the basis in response to both interest rates and seasonals in convenience yields. ... We find evidence of forecast power for 10 of 21 commodities and time-varying expected premiums for five commodities.",
+   "authors": "Eugene F. Fama, Kenneth R. French",
+   "venue": "Journal of Business, vol. 60(1), pp. 55-73",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  }
+ ],
+ "words": 1134,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 221,
+ "queue_by": "omid",
+ "publish_at": "2027-02-11T12:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "NATGAS",
+    "name": "Natural gas",
+    "unit": "USD/MMBtu",
+    "source": "Natural gas · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/NG%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      3.343
+     ],
+     [
+      "2026-06-25",
+      3.231
+     ],
+     [
+      "2026-06-28",
+      3.181
+     ],
+     [
+      "2026-06-29",
+      3.275
+     ],
+     [
+      "2026-06-30",
+      3.22
+     ],
+     [
+      "2026-07-01",
+      3.196
+     ],
+     [
+      "2026-07-05",
+      3.245
+     ],
+     [
+      "2026-07-06",
+      3.265
+     ],
+     [
+      "2026-07-07",
+      3.212
+     ],
+     [
+      "2026-07-08",
+      3.012
+     ],
+     [
+      "2026-07-09",
+      2.94
+     ],
+     [
+      "2026-07-12",
+      2.897
+     ],
+     [
+      "2026-07-13",
+      2.904
+     ],
+     [
+      "2026-07-14",
+      2.924
+     ],
+     [
+      "2026-07-15",
+      2.858
+     ],
+     [
+      "2026-07-16",
+      2.911
+     ],
+     [
+      "2026-07-19",
+      2.86
+     ],
+     [
+      "2026-07-20",
+      2.865
+     ],
+     [
+      "2026-07-21",
+      2.925
+     ],
+     [
+      "2026-07-22",
+      2.916
+     ],
+     [
+      "2026-07-23",
+      2.871
+     ],
+     [
+      "2026-07-26",
+      2.767
+     ],
+     [
+      "2026-07-27",
+      2.662
+     ],
+     [
+      "2026-07-28",
+      2.725
+     ],
+     [
+      "2026-07-29",
+      2.758
+     ],
+     [
+      "2026-07-30",
+      2.747
+     ],
+     [
+      "2026-08-02",
+      2.781
+     ],
+     [
+      "2026-08-03",
+      2.682
+     ],
+     [
+      "2026-08-04",
+      2.688
+     ],
+     [
+      "2026-08-05",
+      2.64
+     ],
+     [
+      "2026-08-06",
+      2.662
+     ],
+     [
+      "2026-08-09",
+      2.794
+     ],
+     [
+      "2026-08-10",
+      2.767
+     ],
+     [
+      "2026-08-11",
+      2.804
+     ],
+     [
+      "2026-08-12",
+      2.727
+     ],
+     [
+      "2026-08-13",
+      2.733
+     ],
+     [
+      "2026-08-16",
+      2.69
+     ],
+     [
+      "2026-08-17",
+      2.776
+     ],
+     [
+      "2026-08-18",
+      2.814
+     ],
+     [
+      "2026-08-19",
+      2.733
+     ],
+     [
+      "2026-08-20",
+      2.773
+     ],
+     [
+      "2026-08-23",
+      2.782
+     ],
+     [
+      "2026-08-24",
+      2.77
+     ],
+     [
+      "2026-08-25",
+      2.842
+     ],
+     [
+      "2026-08-26",
+      2.907
+     ],
+     [
+      "2026-08-27",
+      2.888
+     ],
+     [
+      "2026-08-30",
+      2.935
+     ],
+     [
+      "2026-08-31",
+      2.904
+     ],
+     [
+      "2026-09-01",
+      2.956
+     ],
+     [
+      "2026-09-02",
+      2.913
+     ],
+     [
+      "2026-09-03",
+      2.975
+     ],
+     [
+      "2026-09-07",
+      2.916
+     ],
+     [
+      "2026-09-08",
+      2.822
+     ],
+     [
+      "2026-09-09",
+      2.834
+     ],
+     [
+      "2026-09-10",
+      2.831
+     ],
+     [
+      "2026-09-13",
+      2.896
+     ],
+     [
+      "2026-09-14",
+      2.919
+     ],
+     [
+      "2026-09-15",
+      2.891
+     ],
+     [
+      "2026-09-16",
+      2.901
+     ],
+     [
+      "2026-09-17",
+      2.912
+     ],
+     [
+      "2026-09-20",
+      2.836
+     ],
+     [
+      "2026-09-21",
+      2.965
+     ],
+     [
+      "2026-09-22",
+      3.023
+     ],
+     [
+      "2026-09-23",
+      3.297
+     ],
+     [
+      "2026-09-24",
+      3.196
+     ],
+     [
+      "2026-09-27",
+      3.0
+     ],
+     [
+      "2026-09-28",
+      3.011
+     ],
+     [
+      "2026-09-29",
+      3.026
+     ],
+     [
+      "2026-09-30",
+      2.967
+     ],
+     [
+      "2026-10-01",
+      3.035
+     ],
+     [
+      "2026-10-04",
+      3.066
+     ],
+     [
+      "2026-10-05",
+      3.114
+     ],
+     [
+      "2026-10-06",
+      3.203
+     ],
+     [
+      "2026-10-07",
+      3.168
+     ],
+     [
+      "2026-10-08",
+      3.22
+     ],
+     [
+      "2026-10-11",
+      3.167
+     ],
+     [
+      "2026-10-12",
+      3.283
+     ],
+     [
+      "2026-10-13",
+      3.198
+     ],
+     [
+      "2026-10-14",
+      3.236
+     ],
+     [
+      "2026-10-15",
+      3.116
+     ],
+     [
+      "2026-10-18",
+      3.058
+     ],
+     [
+      "2026-10-19",
+      2.963
+     ],
+     [
+      "2026-10-20",
+      2.79
+     ],
+     [
+      "2026-10-21",
+      2.796
+     ],
+     [
+      "2026-10-22",
+      2.64
+     ],
+     [
+      "2026-10-25",
+      2.602
+     ],
+     [
+      "2026-10-26",
+      2.697
+     ],
+     [
+      "2026-10-27",
+      2.817
+     ],
+     [
+      "2026-10-28",
+      2.952
+     ],
+     [
+      "2026-10-29",
+      2.898
+     ],
+     [
+      "2026-11-02",
+      2.856
+     ],
+     [
+      "2026-11-03",
+      2.895
+     ],
+     [
+      "2026-11-04",
+      2.959
+     ],
+     [
+      "2026-11-05",
+      2.947
+     ],
+     [
+      "2026-11-06",
+      2.998
+     ],
+     [
+      "2026-11-09",
+      3.218
+     ],
+     [
+      "2026-11-10",
+      3.296
+     ],
+     [
+      "2026-11-11",
+      3.215
+     ],
+     [
+      "2026-11-12",
+      3.34
+     ],
+     [
+      "2026-11-13",
+      3.23
+     ],
+     [
+      "2026-11-16",
+      3.122
+     ],
+     [
+      "2026-11-17",
+      3.208
+     ],
+     [
+      "2026-11-18",
+      3.372
+     ],
+     [
+      "2026-11-19",
+      3.268
+     ],
+     [
+      "2026-11-20",
+      3.411
+     ],
+     [
+      "2026-11-23",
+      3.184
+     ],
+     [
+      "2026-11-24",
+      3.323
+     ],
+     [
+      "2026-11-25",
+      3.269
+     ],
+     [
+      "2026-11-27",
+      3.491
+     ],
+     [
+      "2026-11-30",
+      3.383
+     ],
+     [
+      "2026-12-01",
+      3.485
+     ],
+     [
+      "2026-12-02",
+      3.552
+     ],
+     [
+      "2026-12-03",
+      3.659
+     ],
+     [
+      "2026-12-04",
+      3.584
+     ],
+     [
+      "2026-12-07",
+      3.477
+     ],
+     [
+      "2026-12-08",
+      3.607
+     ],
+     [
+      "2026-12-09",
+      3.648
+     ],
+     [
+      "2026-12-10",
+      3.974
+     ],
+     [
+      "2026-12-11",
+      3.971
+     ],
+     [
+      "2026-12-14",
+      3.939
+     ],
+     [
+      "2026-12-15",
+      3.852
+     ],
+     [
+      "2026-12-16",
+      3.897
+     ],
+     [
+      "2026-12-17",
+      3.607
+     ],
+     [
+      "2026-12-18",
+      3.571
+     ],
+     [
+      "2026-12-21",
+      3.499
+     ],
+     [
+      "2026-12-22",
+      3.579
+     ]
+    ]
+   }
+  ]
+ }
+}
