@@ -43,8 +43,8 @@ def filebase(car, cid, stamp):
     if not key or not secret:
         print("::warning::Filebase keys are not set (FILEBASE_KEY, FILEBASE_SECRET); Filebase skipped.")
         return None
-    s3 = boto3.client("s3", endpoint_url="https://s3.filebase.com", region_name="us-east-1",
-                      aws_access_key_id=key, aws_secret_access_key=secret,
+    s3 = boto3.client("s3", endpoint_url="https://s3.filebase.io", region_name="auto",
+                      aws_access_key_id=key.strip(), aws_secret_access_key=secret.strip(),
                       config=Config(signature_version="s3v4", retries={"max_attempts": 5}))
     # The free plan has one bucket: use the one there is, or make it.
     buckets = [b["Name"] for b in s3.list_buckets().get("Buckets", [])]
@@ -65,7 +65,7 @@ def filebase(car, cid, stamp):
         print("Filebase: removed old copy", k)
 
     # IPNS name: a fixed address (k51…) that always opens the newest copy; DNSLink points at it once.
-    tok = base64.b64encode(("%s:%s" % (key, secret)).encode()).decode()
+    tok = base64.b64encode(("%s:%s" % (key.strip(), secret.strip())).encode()).decode()
     hdr = {"Authorization": "Bearer " + tok, "Content-Type": "application/json"}
     st, _, b = http("PUT", "https://api.filebase.io/v1/names/" + IPNS_LABEL, hdr, json.dumps({"cid": cid}).encode())
     if st == 404:
@@ -155,14 +155,20 @@ def check():
             print("::warning::%s has a space or a line break at its start or end" % name)
     if key and secret:
         import boto3
-        try:
-            s3 = boto3.client("s3", endpoint_url="https://s3.filebase.com", region_name="us-east-1",
-                              aws_access_key_id=key.strip(), aws_secret_access_key=secret.strip())
-            b = [x["Name"] for x in s3.list_buckets().get("Buckets", [])]
-            print("Filebase S3: OK, buckets:", len(b))
-        except Exception as e:
+        from botocore.config import Config
+        s3ok = False
+        for ep, region in (("https://s3.filebase.io", "auto"), ("https://s3.filebase.com", "us-east-1")):
+            try:
+                s3 = boto3.client("s3", endpoint_url=ep, region_name=region, config=Config(signature_version="s3v4"),
+                                  aws_access_key_id=key.strip(), aws_secret_access_key=secret.strip())
+                b = [x["Name"] for x in s3.list_buckets().get("Buckets", [])]
+                print("Filebase S3 (%s): OK, buckets: %d" % (ep, len(b)))
+                s3ok = True
+            except Exception as e:
+                print("Filebase S3 (%s) refused:" % ep, type(e).__name__, str(e)[:200])
+        if not s3ok:
             ok = False
-            print("::error::Filebase S3 refused the key pair:", type(e).__name__, str(e)[:200])
+            print("::error::Filebase refused the key pair on both S3 endpoints")
         tok = base64.b64encode(("%s:%s" % (key.strip(), secret.strip())).encode()).decode()
         st, _, b = http("GET", "https://api.filebase.io/v1/names", {"Authorization": "Bearer " + tok})
         print("Filebase names API: HTTP", st)
