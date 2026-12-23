@@ -49,7 +49,15 @@
       .replace(/\s+/g, ' ').trim();
   }
 
-  var S = { data: {}, busy: {}, list: [], cats: [], q: '', c: -1, shown: PAGE, src: 'fa', au: '', l: null };
+  var S = { data: {}, busy: {}, list: [], cats: [], q: '', c: -1, s: -1, shown: PAGE, src: 'fa', au: '', l: null };
+  /* the seven parts of the collection, as in Omid's book of the quotes; the dropdown offers these (a fine category,
+     from the chip on a card, is added to it while it is the filter) */
+  var SEC = [[1, 150], [151, 300], [301, 450], [451, 600], [601, 750], [751, 900], [901, 1000]];
+  var SECN = {
+    fa: ['گزیدهٔ آغازین', 'روان معامله‌گر و رفتار جمعی', 'ریسک، احتمال و زمان', 'پول، اقتصاد کلان و چرخه‌ها', 'کریپتو و بلاکچین', 'فناوری و آیندهٔ مالی', 'فلسفهٔ ارزش، تحلیل و آموزش'],
+    ckb: ['هەڵبژاردەی سەرەتا', 'دەروونی مامەڵەکار و ڕەفتاری بەکۆمەڵ', 'ڕیسک، ئەگەر و کات', 'پارە، ئابووریی گشتی و خولەکان', 'کریپتۆ و بلۆکچەین', 'تەکنەلۆژیا و داهاتووی دارایی', 'فەلسەفەی بەها، شیکاری و فێرکاری'],
+    en: ['Opening selection', "The trader's mind and the crowd", 'Risk, probability and time', 'Money, macro and cycles', 'Crypto and blockchain', 'Technology and the future of finance', 'Value, analysis and teaching']
+  };
   function clean(j, want) {
     if (!j || typeof j !== 'object' || !Array.isArray(j.quotes)) return null;
     var seen = {}, out = [];
@@ -81,9 +89,10 @@
 
   var box = $('#qxL'), more = $('#qxM'), cnt = $('#qxN'), inp = $('#qxS'), sel = $('#qxC');
   function filtered() {
-    var q = fold(S.q), num = /^#?\d+$/.test(q) ? +q.replace('#', '') : 0, c = S.c >= 0 ? S.cats[S.c] : null;
+    var q = fold(S.q), num = /^#?\d+$/.test(q) ? +q.replace('#', '') : 0, c = S.c >= 0 ? S.cats[S.c] : null, r = S.s >= 0 ? SEC[S.s] : null;
     return S.list.filter(function (x) {
       if (c !== null && x.c !== c) return false;
+      if (r && (x.n < r[0] || x.n > r[1])) return false;
       if (!q) return true;
       return (num && x.n === num) || x.k.indexOf(q) >= 0;
     });
@@ -107,12 +116,17 @@
     if (rest > 0) more.textContent = T('more') + ' (' + dg(rest) + ' ' + T('left') + ')';
   }
   function fillCats() {
-    var by = {};
+    var by = {}, names = SECN[L()] || SECN.fa;
     S.list.forEach(function (x) { if (x.c) by[x.c] = (by[x.c] || 0) + 1; });
     S.cats = Object.keys(by).sort(function (a, b) { return by[b] - by[a] || a.localeCompare(b, S.src); });
-    sel.innerHTML = '<option value="-1">' + esc(T('all')) + ' (' + dg(S.list.length) + ')</option>' +
-      S.cats.map(function (c, i) { return '<option value="' + i + '">' + esc(c) + ' (' + dg(by[c]) + ')</option>'; }).join('');
-    sel.value = String(S.c);
+    var o = '<option value="a">' + esc(T('all')) + ' (' + dg(S.list.length) + ')</option>' +
+      SEC.map(function (r, i) {
+        var k = S.list.filter(function (x) { return x.n >= r[0] && x.n <= r[1]; }).length;
+        return k ? '<option value="s' + i + '">' + esc(names[i]) + ' (' + dg(k) + ')</option>' : '';
+      }).join('');
+    if (S.c >= 0 && S.cats[S.c]) o += '<option value="c' + S.c + '">' + esc(T('cL')) + ': ' + esc(S.cats[S.c]) + ' (' + dg(by[S.cats[S.c]]) + ')</option>';
+    sel.innerHTML = o;
+    sel.value = S.c >= 0 ? 'c' + S.c : S.s >= 0 ? 's' + S.s : 'a';
   }
   /* #q-<n>: show that quote (filters cleared if they hide it), scroll to it and mark it */
   function toHash(smooth) {
@@ -122,7 +136,7 @@
     if (!S.list.some(function (x) { return x.n === n; })) return;
     var f = filtered(), i = -1;
     f.forEach(function (x, k) { if (x.n === n) i = k; });
-    if (i < 0) { S.q = ''; S.c = -1; inp.value = ''; sel.value = '-1'; f = filtered(); f.forEach(function (x, k) { if (x.n === n) i = k; }); }
+    if (i < 0) { S.q = ''; S.c = -1; S.s = -1; inp.value = ''; fillCats(); f = filtered(); f.forEach(function (x, k) { if (x.n === n) i = k; }); }
     if (i >= S.shown) S.shown = Math.ceil((i + 1) / PAGE) * PAGE;
     draw();
     var el = document.getElementById('q-' + n);
@@ -146,7 +160,7 @@
     var l = L();
     inp.placeholder = T('ph'); inp.setAttribute('aria-label', T('sL')); sel.setAttribute('aria-label', T('cL'));
     if (S.l === l && S.list.length) { fillCats(); draw(); return; }
-    S.l = l; S.list = []; S.c = -1; S.shown = PAGE;
+    S.l = l; S.list = []; S.c = -1; S.s = -1; S.shown = PAGE;
     draw();
     load(l).then(function (d) {
       if (S.l !== l) return;
@@ -158,11 +172,16 @@
 
   var tm = 0;
   inp.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(function () { S.q = inp.value.slice(0, 120); S.shown = PAGE; draw(); }, 120); });
-  sel.addEventListener('change', function () { var v = parseInt(sel.value, 10); S.c = v >= 0 && v < S.cats.length ? v : -1; S.shown = PAGE; draw(); });
+  sel.addEventListener('change', function () {
+    var v = String(sel.value), n = parseInt(v.slice(1), 10);
+    S.s = v.charAt(0) === 's' && n >= 0 && n < SEC.length ? n : -1;
+    S.c = v.charAt(0) === 'c' && n >= 0 && n < S.cats.length ? n : -1;
+    S.shown = PAGE; fillCats(); draw();
+  });
   more.addEventListener('click', function () { S.shown += PAGE; draw(); });
   box.addEventListener('click', function (e) {
     var c = e.target.closest('.qx-c');
-    if (c) { var v = parseInt(c.getAttribute('data-ci'), 10); if (v >= 0 && v < S.cats.length) { S.c = v; sel.value = String(v); S.shown = PAGE; draw(); window.scrollTo({ top: sel.getBoundingClientRect().top + scrollY - 90 }); } return; }
+    if (c) { var v = parseInt(c.getAttribute('data-ci'), 10); if (v >= 0 && v < S.cats.length) { S.c = v; S.s = -1; fillCats(); S.shown = PAGE; draw(); window.scrollTo({ top: sel.getBoundingClientRect().top + scrollY - 90 }); } return; }
     var b = e.target.closest('.qx-s');
     if (!b) return;
     var n = parseInt(b.getAttribute('data-n'), 10), x = null;
