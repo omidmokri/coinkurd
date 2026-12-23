@@ -8,9 +8,8 @@
 # 60 minutes after a run ends, while titles are left and the keys have quota. Nothing is paid.
 name: Articles queue
 
+# 2026-12-23 07:34 UTC the owner asked for Claude, not Gemini, to write the 1000: no schedule; manual start only.
 on:
-  schedule:
-    - cron: "20 */6 * * *"      # backup only; the update.yml chain is the usual start
   workflow_dispatch:
     inputs:
       count:

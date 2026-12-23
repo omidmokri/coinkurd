@@ -750,6 +750,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           qd=$(TZ=America/Los_Angeles date +%F)
+          # the owner, 2026-12-23 07:34 UTC: "1000 مقاله رو خودت بنویس کاری به جمنای نداشته باش" - Claude writes the queue
+          # now; these Gemini writers stay off unless data/articles/queue/_gemini_on exists
+          if [ ! -f data/articles/queue/_gemini_on ]; then echo "the queue is written by Claude, not Gemini"; exit 0; fi
           left=$(python3 scripts/articles_queue.py --left 2>/dev/null || echo 0)
           if [ "$left" = "0" ]; then echo "the queue is finished (or not there)"; exit 0; fi
           if [ -f data/articles/queue/_spent.json ] && python3 -c "import json,sys;d=json.load(open('data/articles/queue/_spent.json'));sys.exit(0 if d.get('quota_day')=='$qd' else 1)"; then
