@@ -288,6 +288,11 @@ NAV = [
         ("/learn/articles/", "news", L("مقاله‌های بازار", "وتارەکانی بازاڕ", "Market articles"),
          L("هر روز یک مقالهٔ تازه دربارهٔ همهٔ بازارها، علمی و کاربردی، هر بند با منبعش", "هەموو ڕۆژێک وتارێکی نوێ دەربارەی هەموو بازاڕەکان، زانستی و کرداری، هەر بڕگەیەک بە سەرچاوەکەیەوە",
            "A new article every day on every market, rigorous and practical, every paragraph linked to its source")),
+        # Omid Dabbaghchi Mokri's own quotes on markets (data/quotes/<fa|ckb|en>.json), also the line of the day on /me/
+        ("/quotes/", "chat", L("جمله‌های بازار", "ڕستەکانی بازاڕ", "Market quotes"),
+         L("جمله‌های امید دباغچی مکری دربارهٔ ریسک، چرخه‌ها، ذهن معامله‌گر و آیندهٔ پول",
+           "ڕستەکانی ئومێد دەباغچی مکری دەربارەی مەترسی، خولەکان، مێشکی مامەڵەکار و داهاتووی پارە",
+           "Omid Dabbaghchi Mokri's lines on risk, cycles, the trader's mind and the future of money")),
         ("/learn/", "cap", L("مسیر یادگیری", "ڕێڕەوی فێربوون", "Learning path"),
          L("از مبتدی تا پیشرفته، همراه آزمون", "لە سەرەتاییەوە تا پێشکەوتوو، لەگەڵ تاقیکردنەوە", "Beginner to advanced, with quizzes")),
         ("/glossary/", "book", L("واژه‌نامه", "فەرهەنگ", "Glossary"),
@@ -706,7 +711,7 @@ def inject_doc(doc, lang="fa", credits_from_footer=True):
 
 STATIC = ["about", "battle", "chat", "developers", "dna", "indicators", "lab", "me", "safety", "status", "terminal", "tools", "unlocks",
           "privacy", "terms", "trade-bot", "market", "heatmap", "bubbles", "money-flow", "liquidity", "etf", "bitcoin", "calendar",
-          "world", "dex", "time"]   # /time/: scripts/build_time.py   # /dex/: scripts/build_dex.py   # /world/: scripts/build_world.py   # the market map: scripts/build_mm.py          # /app/ is built by scripts/build_apps.py
+          "world", "dex", "time", "quotes"]   # /time/: scripts/build_time.py   # /dex/: scripts/build_dex.py   # /world/: scripts/build_world.py   # the market map: scripts/build_mm.py          # /app/ is built by scripts/build_apps.py
 
 
 # the Observatory (/charts/ and one folder per chart): scripts/build_obs.py names its own folders

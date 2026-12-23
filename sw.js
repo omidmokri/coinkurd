@@ -14,7 +14,9 @@ const META = V + '-meta', META_KEY = '/__ek/meta';
    the glossary, the coins list and the data they show (prices, indicator state). Refreshed at most every 30 minutes,
    and never on a connection that asks to save data. */
 const WARM_PAGES = ['/', '/today/', '/me/', '/indicators/', '/encyclopedia/', '/glossary/', '/coins/', '/chat/'];
-const WARM_DATA = ['/data/quotes.json', '/data/ticker.json', '/data/indicators.json', '/data/kind.json', '/data/live.json', '/data/signals.json', '/data/fx/latest.json'];
+const WARM_DATA = ['/data/quotes.json', '/data/ticker.json', '/data/indicators.json', '/data/kind.json', '/data/live.json', '/data/signals.json', '/data/fx/latest.json',
+  /* Omid's quotes: the line of the day on /me/ and the list on /quotes/ (a language whose file is not there yet is skipped) */
+  '/data/quotes/fa.json', '/data/quotes/ckb.json', '/data/quotes/en.json'];
 async function meta(patch) {
   const c = await caches.open(META), r = await c.match(META_KEY);
   let m = {}; try { m = r ? await r.json() : {}; } catch (e) { m = {}; }

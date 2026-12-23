@@ -14,7 +14,8 @@ CORE = ['/', '/offline.html', '/assets/ui.css', '/assets/ui.js', '/assets/logo-h
 PAGES = ['/', '/today/', '/me/', '/indicators/', '/encyclopedia/', '/glossary/', '/coins/', '/chat/',
          '/krd/', '/krd/chat/', '/krd/me/', '/krd/kmr/', '/krd/kmr/chat/']
 DATA = ['/data/quotes.json', '/data/ticker.json', '/data/indicators.json', '/data/kind.json', '/data/live.json', '/data/signals.json',
-        '/data/fx/latest.json', '/data/chat/relays.json']
+        '/data/fx/latest.json', '/data/chat/relays.json',
+        '/data/quotes/fa.json', '/data/quotes/ckb.json', '/data/quotes/en.json']   # Omid's quotes (/me/, /quotes/); missing ones are skipped
 MAX_FILE, MAX_TOTAL, MAX_FILES = 3 << 20, 12 << 20, 300
 TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
          '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml'}

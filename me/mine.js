@@ -18,8 +18,7 @@
       fT: 'برای تو', fL: 'از روی آنچه خواندی، ذخیره کردی و دنبال می‌کنی چیده شده؛ با 👍 و 👎 بهش یاد بده.', fMore: 'بیشتر', fNone: 'خبر تازه‌ای برای چیدن نیست.',
       fWhy: { rel: function (t) { return 'مرتبط با «' + t + '» که خواندی'; }, c: function (x) { return 'چون ' + x + ' را دنبال می‌کنی'; }, g: function (x) { return 'چون به ' + x + ' سر می‌زنی'; }, e: function (x) { return 'دربارهٔ ' + x; }, fresh: 'تازه و داغ', new: 'چیزی تازه برای کشف' },
       fUp: 'بیشتر از این', fDown: 'کمتر از این', fSave: 'ذخیره', fUpOk: 'باشه، بیشتر از این نشانت می‌دهم.', fDownOk: 'باشه، کمترش می‌کنم.', fInt: 'علاقه‌هایت:', fMute: 'حذف از علاقه‌ها',
-      cat: { news: 'خبر', etf_institutional: 'ETF و نهادها', regulation: 'قانون‌گذاری', onchain: 'آنچین', community: 'جامعه', security: 'امنیت', education: 'آموزش', products: 'محصول', technical: 'تحلیل تکنیکال', signal: 'سیگنال' },
-      Q: ['بازار به تو بدهکار نیست؛ تو فقط به برنامه‌ات بدهکاری.', 'معاملهٔ خوب یعنی اجرای درست، نه لزوماً سود.', 'ضرر کوچک هزینهٔ کار است؛ ضرر بزرگ هزینهٔ لجبازی.', 'وقتی عصبانی هستی، بهترین معامله این است که معامله نکنی.', 'حد ضرر را قبل از ورود بنویس، نه بعد از ترس.', 'لازم نیست همهٔ حرکت‌ها را بگیری؛ فقط آن‌هایی که مال تو هستند.', 'صبر هم یک موقعیت است.', 'بعد از سه ضرر پشت سر هم، اول خودت را مرور کن، بعد چارت را.', 'حجم معامله باید بگذارد شب راحت بخوابی.', 'بازار هر روز فرصت می‌دهد؛ سرمایه را برای فردا نگه دار.', 'یک قانون که همیشه رعایتش کنی، از ده قانون که گاهی رعایت کنی بهتر است.', 'احساس ترس اطلاعات است، دستور نیست.', 'ژورنالت معلم شخصی توست؛ هر شب یک صفحه.', 'برنده‌ها را نگه دار، بازنده‌ها را زود رها کن.', 'امروز یک چیز تازه یاد بگیر، حتی کوچک.', 'تو نتیجهٔ صد معامله‌ای، نه یک معامله.', 'وقتی مطمئن نیستی، حجم را نصف کن.', 'رقیب اصلی‌ات در بازار، خودِ دیروزت است.', 'برنامه بدون اجرا آرزوست؛ اجرا بدون برنامه قمار.', 'استراحت بخشی از استراتژی است.', 'هیجانِ ورود را با آرامشِ خروج عوض نکن.']
+      cat: { news: 'خبر', etf_institutional: 'ETF و نهادها', regulation: 'قانون‌گذاری', onchain: 'آنچین', community: 'جامعه', security: 'امنیت', education: 'آموزش', products: 'محصول', technical: 'تحلیل تکنیکال', signal: 'سیگنال' }
     },
     ckb: {
       qT: 'ڕستەی ئەمڕۆ بۆ مێشکی مامەڵەکار', qNext: 'یەکێکی تر',
@@ -32,8 +31,7 @@
       fT: 'بۆ تۆ', fL: 'لەسەر ئەوەی خوێندووتەتەوە، پاشەکەوتت کردووە و دوای دەکەویت ڕیزکراوە؛ بە 👍 و 👎 فێری بکە.', fMore: 'زیاتر', fNone: 'هەواڵی نوێ نییە بۆ ڕیزکردن.',
       fWhy: { rel: function (t) { return 'پەیوەندیدار بە «' + t + '» کە خوێندتەوە'; }, c: function (x) { return 'چونکە دوای ' + x + ' دەکەویت'; }, g: function (x) { return 'چونکە سەردانی ' + x + ' دەکەیت'; }, e: function (x) { return 'دەربارەی ' + x; }, fresh: 'نوێ و گەرم', new: 'شتێکی نوێ بۆ دۆزینەوە' },
       fUp: 'زیاتر لەمە', fDown: 'کەمتر لەمە', fSave: 'پاشەکەوت', fUpOk: 'باشە، زیاتر لەمەت پیشان دەدەم.', fDownOk: 'باشە، کەمی دەکەمەوە.', fInt: 'ئارەزووەکانت:', fMute: 'لابردن لە ئارەزووەکان',
-      cat: { news: 'هەواڵ', etf_institutional: 'ETF و دامەزراوەکان', regulation: 'یاسادانان', onchain: 'ئانچەین', community: 'کۆمەڵگا', security: 'ئاسایش', education: 'فێرکاری', products: 'بەرهەم', technical: 'شیکاری تەکنیکی', signal: 'سیگناڵ' },
-      Q: ['بازاڕ قەرزداری تۆ نییە؛ تۆ تەنها قەرزداری پلانەکەتی.', 'مامەڵەی باش واتە جێبەجێکردنی دروست، نەک هەمیشە قازانج.', 'زیانی بچووک تێچووی کارە؛ زیانی گەورە تێچووی کەللەڕەقییە.', 'کاتێک تووڕەیت، باشترین مامەڵە ئەوەیە کە مامەڵە نەکەیت.', 'ستۆپ لۆس پێش چوونەژوورەوە بنووسە، نەک دوای ترس.', 'پێویست ناکات هەموو جووڵەکان بگریت؛ تەنها ئەوانەی هی تۆن.', 'ئارامگرتنیش پۆزیشنێکە.', 'دوای سێ زیانی یەک لە دوای یەک، یەکەم خۆت ببینەوە، پاشان چارتەکە.', 'قەبارەی مامەڵە دەبێت ڕێگە بدات شەو بە ئاسوودەیی بخەویت.', 'بازاڕ هەموو ڕۆژێک دەرفەت دەدات؛ سەرمایە بۆ سبەی ڕابگرە.', 'یەک یاسا کە هەمیشە پێڕەوی بکەیت، لە دە یاسا باشترە کە جار جار.', 'ترس زانیارییە، فەرمان نییە.', 'ژورناڵەکەت مامۆستای تایبەتی تۆیە؛ هەموو شەوێک یەک لاپەڕە.', 'براوەکان ڕابگرە، دۆڕاوەکان زوو بەرەڵا بکە.', 'ئەمڕۆ شتێکی نوێ فێربە، با بچووکیش بێت.', 'تۆ ئەنجامی سەد مامەڵەیت، نەک یەک.', 'کاتێک دڵنیا نیت، قەبارە نیو بکە.', 'ڕکابەری سەرەکیت لە بازاڕدا، خۆی دوێنێتە.', 'پلان بێ جێبەجێکردن ئارەزووە؛ جێبەجێکردن بێ پلان قومارە.', 'پشوودان بەشێکە لە ستراتیژی.', 'هەیەجانی چوونەژوورەوە بە ئارامیی دەرچوون مەگۆڕەوە.']
+      cat: { news: 'هەواڵ', etf_institutional: 'ETF و دامەزراوەکان', regulation: 'یاسادانان', onchain: 'ئانچەین', community: 'کۆمەڵگا', security: 'ئاسایش', education: 'فێرکاری', products: 'بەرهەم', technical: 'شیکاری تەکنیکی', signal: 'سیگناڵ' }
     },
     en: {
       qT: "Today's line for a trader's mind", qNext: 'Another one',
@@ -46,20 +44,62 @@
       fT: 'For you', fL: 'Ranked from what you read, saved and follow; teach it with 👍 and 👎.', fMore: 'More', fNone: 'No fresh posts to rank.',
       fWhy: { rel: function (t) { return 'Related to "' + t + '", which you read'; }, c: function (x) { return 'Because you follow ' + x; }, g: function (x) { return 'Because you read ' + x; }, e: function (x) { return 'About ' + x; }, fresh: 'Fresh and trending', new: 'Something new to discover' },
       fUp: 'More like this', fDown: 'Less like this', fSave: 'Save', fUpOk: "Got it, you'll see more like this.", fDownOk: "Got it, you'll see less.", fInt: 'Your interests:', fMute: 'Remove from interests',
-      cat: { news: 'News', etf_institutional: 'ETFs & institutions', regulation: 'Regulation', onchain: 'On-chain', community: 'Community', security: 'Security', education: 'Education', products: 'Products', technical: 'Technical analysis', signal: 'Signals' },
-      Q: ["The market owes you nothing; you only owe your plan.", 'A good trade is a well-executed one, not always a winning one.', 'A small loss is a cost of business; a big one is the cost of stubbornness.', 'When you are angry, the best trade is no trade.', 'Write the stop before you enter, not after you get scared.', "You don't need every move, only the ones that are yours.", 'Waiting is a position too.', 'After three losses in a row, review yourself before the chart.', 'Size your trade so you can sleep.', 'The market gives chances every day; keep capital for tomorrow.', 'One rule you always keep beats ten you sometimes keep.', 'Fear is information, not an order.', 'Your journal is your private teacher; one page a night.', 'Let winners run, cut losers early.', 'Learn one new thing today, however small.', 'You are the result of a hundred trades, not one.', "When you're unsure, halve the size.", 'Your real rival in the market is yesterday\'s you.', 'A plan without execution is a wish; execution without a plan is a gamble.', 'Rest is part of the strategy.', "Don't trade the calm of a good exit for the thrill of an entry."]
+      cat: { news: 'News', etf_institutional: 'ETFs & institutions', regulation: 'Regulation', onchain: 'On-chain', community: 'Community', security: 'Security', education: 'Education', products: 'Products', technical: 'Technical analysis', signal: 'Signals' }
     }
   };
   function t() { return D[L3()]; }
   function cl(s) { return String(s == null ? '' : s).replace(/[\u0000-\u001f]/g, ' '); }
   function e(s) { return esc(cl(s)); }
 
-  /* ---------------------------------------------------------------- the line of the day */
-  var qOff = 0;
-  function day() { return Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5); }
+  /* ---------------------------------------------------------------- the line of the day: Omid Dabbaghchi Mokri's own
+     quotes (/data/quotes/<fa|ckb|en>.json, the same list as /quotes/). Fetched once per language and kept in memory; a
+     language whose file is not there yet falls back to the Persian one. Every fetched value is read as a stranger's
+     writing: only short strings are kept, and they are escaped where they are drawn. */
+  var QA = { fa: 'امید دباغچی مکری', ckb: 'ئومێد دەباغچی مکری', en: 'Omid Dabbaghchi Mokri' };
+  /* if the file cannot be read at all (offline before it was ever cached): a few of the same quotes, in Persian */
+  var QF = { lang: 'fa', au: null, list: [
+    { n: 57, t: 'در بازار، دیر پذیرفتن اشتباه گران‌تر از خود اشتباه است.' },
+    { n: 150, t: 'آموزش تنها سرمایه‌گذاری‌ای است که بازار نمی‌تواند لیکوییدش کند.' },
+    { n: 163, t: 'رشد یعنی روزی برسد که ضرر دیگر تحقیرت نکند، فقط به تو اطلاعات بدهد.' },
+    { n: 173, t: 'انضباط یعنی وفاداری به قاعده‌ای که امروز حوصله‌اش را نداری.' },
+    { n: 233, t: 'بازار بدترین جا برای ثابت‌کردن خودت است و بهترین جا برای شناختن خودت.' }] };
+  var QD = {}, QP = {}, qOff = 0;
+  function qClean(j, want) {
+    if (!j || typeof j !== 'object' || !Array.isArray(j.quotes)) return null;
+    var seen = {}, list = j.quotes.slice(0, 5000).filter(function (q) {
+      if (!q || typeof q !== 'object' || typeof q.t !== 'string' || !q.t.trim() || q.t.length > 600) return false;
+      var n = q.n; if (typeof n !== 'number' || !isFinite(n) || n < 1 || n > 100000 || n % 1 || seen[n]) return false;
+      seen[n] = 1; return true;
+    }).map(function (q) { return { n: q.n, t: cl(q.t).replace(/\s+/g, ' ').trim() }; })
+      .sort(function (a, b) { return a.n - b.n; });
+    if (!list.length) return null;
+    var au = j.author && typeof j.author === 'object' && typeof j.author[want] === 'string' && j.author[want].length <= 80 ? cl(j.author[want]).trim() : null;
+    return { lang: j.lang === want ? want : 'fa', au: au, list: list };
+  }
+  function qGet(l) {
+    return fetch('/data/quotes/' + l + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  function qLoad(l) {
+    if (!QP[l]) QP[l] = qGet(l).then(function (j) {
+      var d = qClean(j, l);
+      if (d || l === 'fa') return d;
+      return qGet('fa').then(function (f) { var x = qClean(f, l); if (x) x.lang = 'fa'; return x; });
+    }).then(function (d) { QD[l] = d || QF; return QD[l]; });
+    return QP[l];
+  }
+  function day() { return Math.floor(Date.now() / 864e5); }   /* whole UTC days: the same quote as the Telegram bot (scripts/bot_quotes.py) */
   function renderQuote() {
-    var Q = t().Q, i = ((day() + qOff) % Q.length + Q.length) % Q.length;
-    $('#mnQ').innerHTML = '<span class="mn-qk" aria-hidden="true">❝</span><div><small>' + e(t().qT) + '</small><p>' + e(Q[i]) + '</p></div>' +
+    var l = L3(), d = QD[l], box = $('#mnQ');
+    if (!box) return;
+    if (!d) {
+      box.innerHTML = '<span class="mn-qk" aria-hidden="true">❝</span><div><small>' + e(t().qT) + '</small><p>…</p></div>';
+      qLoad(l).then(function () { if (L3() === l) renderQuote(); });
+      return;
+    }
+    var Q = d.list, i = ((day() + qOff) % Q.length + Q.length) % Q.length, q = Q[i], ql = d.lang === 'en' ? 'en' : d.lang === 'ckb' ? 'ckb' : 'fa';
+    box.innerHTML = '<span class="mn-qk" aria-hidden="true">❝</span><div><small>' + e(t().qT) + '</small>' +
+      '<p lang="' + ql + '" dir="' + (ql === 'en' ? 'ltr' : 'rtl') + '">' + e(q.t) + '</p>' +
+      '<small class="mn-qa"><a href="/quotes/#q-' + q.n + '">— ' + e(d.au || QA[l]) + '</a></small></div>' +
       '<button class="btn mn-qn" type="button" id="mnQn">↻ ' + e(t().qNext) + '</button>';
     $('#mnQn').onclick = function () { qOff++; renderQuote(); };
   }

@@ -399,6 +399,12 @@ S = {
                {"fa": "وضعیت اینترنت ایران، کیت آمادگی و قیمت‌های سبک.", "ckb": "دۆخی ئینتەرنێتی ئێران، کیتی ئامادەیی و نرخی سووک.",
                 "kmr": "Rewşa înterneta Îranê, kîta amadebûnê û bihayên sivik.", "ar": "حالة إنترنت إيران وحقيبة الاستعداد والأسعار الخفيفة.",
                 "en": "Iran's internet status, readiness kit and lite prices."}),
+    "quote": ("💬", {"fa": "سخن روز", "ckb": "وتەی ڕۆژ", "kmr": "Gotina rojê", "ar": "مقولة اليوم", "en": "Quote of the day"},
+              {"fa": "هر روز یک سخن از امید دباغچی مکری دربارهٔ بازار، ریسک و ذهن معامله‌گر؛ با «یکی دیگر» بقیه را بخوانید.",
+               "ckb": "هەموو ڕۆژێک وتەیەک لە ئومێد دەباغچی مکری دەربارەی بازاڕ، مەترسی و مێشکی مامەڵەکار؛ بە «یەکێکی تر» ئەوانی تر بخوێنەوە.",
+               "kmr": "Her roj gotinek ji Omid Dabbaghchi Mokri li ser bazar, rîsk û hişê bazirganan; bi «Yeke din» yên din bixwîne.",
+               "ar": "كل يوم مقولة من امید دباغچی مکری عن السوق والمخاطر وعقل المتداول؛ واقرأ غيرها بزر «واحدة أخرى».",
+               "en": "One quote a day from Omid Dabbaghchi Mokri on markets, risk and the trader's mind; tap “Another one” for more."}),
     "ref": ("🎁", {"fa": "دعوت دوستان و پاداش", "ckb": "بانگهێشت و خەڵات", "kmr": "Vexwendin û xelat", "ar": "دعوة الأصدقاء والمكافأة",
                   "en": "Invite & earn"},
             {"fa": "با لینک خودت دوستانت را دعوت کن و امتیاز بگیر.", "ckb": "بە بەستەرەکەت هاوڕێکانت بانگهێشت بکە و خاڵ وەربگرە.",
@@ -425,7 +431,7 @@ S = {
 }
 LAB_ITEMS = ["mc", "mem", "vol", "opt", "xex", "dev", "macro", "dna"]
 
-HOME_ITEMS = ["dl", "token", "scam", "pf", "center", "mkt", "g_analysis", "g_reality", "g_opps", "g_news", "g_more"]
+HOME_ITEMS = ["dl", "token", "scam", "pf", "center", "mkt", "g_analysis", "g_reality", "g_opps", "g_news", "quote", "g_more"]
 GROUPS = {
     "g_analysis": ["pro", "mmap", "obs", "world", "analysis", "coin", "tools", "cmp", "chain", "ind", "cycle", "deriv", "lab", "council", "brain", "flows", "battle", "studio"],
     "g_opps": ["opps", "movers", "dca", "follow", "score"],

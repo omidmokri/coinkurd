@@ -70,6 +70,7 @@ import bot_ialert as IA  # noqa: E402  (indicator alerts: RSI, SMA/EMA, EMA cros
 import bot_learn as LN  # noqa: E402
 import bot_academy as AK  # noqa: E402
 import bot_psych as PY_  # noqa: E402
+import bot_quotes as QT  # noqa: E402  (quote of the day: Omid's 1000 quotes, data/quotes/)
 import bot_menu as MN  # noqa: E402
 import bot_art as ART  # noqa: E402
 from bot_i18n import AR, KMR, LANG_NAMES, LANGS, pick, t  # noqa: E402
@@ -800,6 +801,9 @@ def _render(s, uid, key, page=0):
         x = user(s, uid) or {}
         x["await"] = "wiki"                     # the next plain message is the word to look up
         return ENC.ask(lang), kb_back(lang, more=D.SITE + "/encyclopedia/")
+    if key == "quote":                          # quote of the day (bot_quotes); the nav row is added by render()
+        text, rows = QT.screen(lang, home=False)
+        return text, {"inline_keyboard": rows}
     if key == "learn":
         text, rows = LN.menu(lang)
         return text, {"inline_keyboard": rows + [[btn(t("b_back", lang), "m:main")]]}
@@ -1728,6 +1732,9 @@ def handle_private(s, msg):
     if cmd in ("/rules", "/law"):
         text2, rows = LN.regulation(lang)
         return send(chat_id, text2, rows_kb(rows))
+    if cmd in ("/quote", "/quotes"):
+        text2, rows = QT.screen(lang)
+        return send(chat_id, text2, rows_kb(rows))
     if cmd in ("/academy", "/akademi", "/course"):
         text2, rows = LN.academy(lang)
         return send(chat_id, text2, rows_kb(rows))
@@ -2014,6 +2021,9 @@ def handle_callback(s, cb):
     if kind == "py":                                  # روان‌شناسی معامله: آموزش، چک‌این و ثبت هیجان
         text, rows = PY_.route(x, val, lang)
         return edit(chat_id, mid, text, rows_kb(rows))
+    if kind == "qt":                                  # سخن روز: «یکی دیگر» و بازگشت به سخن امروز
+        text, rows = QT.route(val, lang)
+        return edit(chat_id, mid, text, rows_kb(rows))
     if kind == "lr":
         x["await"] = "report"
         return send(chat_id, LN.L(LN.M["report_ask"], lang))
@@ -2204,19 +2214,19 @@ COMMANDS = {
 V2_COMMANDS = {
     "fa": [("check", "بررسی توکن با آدرس قرارداد"), ("center", "مرکز هشدارها"), ("pf", "پورتفولیو"),
            ("proxy", "پروکسی اضطراری"), ("outage", "حالت قطعی اینترنت"), ("learn", "آموزش و قوانین"), ("academy", "آکادمی کریپتو و مسیر یادگیری"),
-           ("dca", "خرید پله‌ای"), ("size", "محاسبهٔ حجم معامله"), ("usd", "قیمت دلاری (بیت‌استمپ)")],
+           ("dca", "خرید پله‌ای"), ("size", "محاسبهٔ حجم معامله"), ("usd", "قیمت دلاری (بیت‌استمپ)"), ("quote", "سخن روز")],
     "ckb": [("check", "پشکنینی تۆکن"), ("center", "ناوەندی ئاگادارییەکان"), ("pf", "پۆرتفۆلیۆ"),
             ("proxy", "پرۆکسی فریاکەوتن"), ("outage", "دۆخی پچڕانی ئینتەرنێت"), ("learn", "فێربوون و یاساکان"), ("academy", "ئەکادیمیای کریپتۆ"),
-            ("dca", "کڕینی پلەیی"), ("size", "قەبارەی مامەڵە"), ("usd", "نرخی دۆلاری (بیتستامپ)")],
+            ("dca", "کڕینی پلەیی"), ("size", "قەبارەی مامەڵە"), ("usd", "نرخی دۆلاری (بیتستامپ)"), ("quote", "وتەی ڕۆژ")],
     "en": [("check", "Token check by contract address"), ("center", "Alert centre"), ("pf", "Portfolio"),
            ("proxy", "Emergency proxies"), ("outage", "Internet-outage mode"), ("learn", "Lessons & local rules"), ("academy", "Crypto academy & learning path"),
-           ("dca", "DCA plans"), ("size", "Position size"), ("usd", "Dollar prices (Bitstamp)")],
+           ("dca", "DCA plans"), ("size", "Position size"), ("usd", "Dollar prices (Bitstamp)"), ("quote", "Quote of the day")],
     "kmr": [("check", "Kontrola tokenê"), ("center", "Navenda hişyariyan"), ("pf", "Portfolyo"),
             ("proxy", "Proxyên awarte"), ("outage", "Rewşa qutbûnê"), ("learn", "Perwerde û qanûn"), ("academy", "Akademiya kriptoyê"),
-            ("dca", "DCA"), ("size", "Mezinahiya bazirganiyê"), ("usd", "Bihayên dolarî (Bitstamp)")],
+            ("dca", "DCA"), ("size", "Mezinahiya bazirganiyê"), ("usd", "Bihayên dolarî (Bitstamp)"), ("quote", "Gotina rojê")],
     "ar": [("check", "فحص رمز بعنوان العقد"), ("center", "مركز التنبيهات"), ("pf", "المحفظة"),
            ("proxy", "بروكسي الطوارئ"), ("outage", "وضع انقطاع الإنترنت"), ("learn", "التعلم والقوانين"), ("academy", "أكاديمية الكريبتو"),
-           ("dca", "الشراء الدوري"), ("size", "حجم الصفقة"), ("usd", "الأسعار بالدولار (بيتستامب)")],
+           ("dca", "الشراء الدوري"), ("size", "حجم الصفقة"), ("usd", "الأسعار بالدولار (بيتستامب)"), ("quote", "مقولة اليوم")],
 }
 COMMANDS["kmr"] = [(c, KMR.get(d, d)) for c, d in COMMANDS["en"]]
 COMMANDS["ar"] = [(c, AR.get(d, d)) for c, d in COMMANDS["en"]]
