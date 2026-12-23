@@ -117,34 +117,49 @@ def pinata(car, cid, stamp):
         sys.exit("Pinata upload not started (HTTP %s): %s" % (st, b[:300].decode("utf-8", "replace")))
     if loc.startswith("/"):
         loc = "https://uploads.pinata.cloud" + loc
-    chunk = 48 * 1024 * 1024
-    off, last = 0, {}
+    chunk = 45 * 1024 * 1024  # Pinata: every chunk under 50 MB
+    off, last, final_failed = 0, {}, False
     with open(car, "rb") as f:
         while off < size:
             data = f.read(chunk)
+            is_last = off + len(data) >= size
             for attempt in range(5):
-                st, h, b = http("PATCH", loc, dict(auth, **{
-                    "Tus-Resumable": "1.0.0", "Upload-Offset": str(off),
-                    "Content-Type": "application/offset+octet-stream"}), data, timeout=600)
+                try:
+                    st, h, b = http("PATCH", loc, dict(auth, **{
+                        "Tus-Resumable": "1.0.0", "Upload-Offset": str(off),
+                        "Content-Type": "application/offset+octet-stream"}), data, timeout=900)
+                except OSError as e:  # timeout or dropped connection
+                    st, h, b = 0, {}, str(e).encode()
                 if st in (200, 204):
                     break
-                time.sleep(5 * (attempt + 1))
-            else:
+                print("Pinata: chunk at %d answered HTTP %s (try %d): %s"
+                      % (off, st, attempt + 1, b[:200].decode("utf-8", "replace")))
+                if is_last and attempt > 0 and st == 404:
+                    break  # the upload is already finished on Pinata's side; look it up below
+                # ask the server where it stands before sending again
+                hs, hh, _ = http("HEAD", loc, dict(auth, **{"Tus-Resumable": "1.0.0"}))
+                srv = hh.get("Upload-Offset") or hh.get("upload-offset")
+                if hs < 300 and srv and int(srv) >= off + len(data):
+                    st, h = 204, hh
+                    break
+                time.sleep(10 * (attempt + 1))
+            if st not in (200, 204):
+                if is_last:
+                    final_failed = True
+                    break
                 sys.exit("Pinata chunk at %d failed (HTTP %s): %s" % (off, st, b[:300].decode("utf-8", "replace")))
             off += len(data)
             last = h
     got = last.get("Upload-Cid") or last.get("upload-cid")
+    # The last chunk makes Pinata unpack the whole CAR, which can outlast the request: look the file up by name.
     for _ in range(60):
         if got:
             break
-        time.sleep(10)
-        st, h, _ = http("HEAD", loc, dict(auth, **{"Tus-Resumable": "1.0.0"}))
-        got = h.get("Upload-Cid") or h.get("upload-cid")
-    if not got:
-        # fall back to the file list
         st, _, b = http("GET", "https://api.pinata.cloud/v3/files/public?name=" + name, auth)
-        files = (json.loads(b or b"{}").get("data") or {}).get("files") or []
-        got = files[0]["cid"] if files else None
+        files = (json.loads(b or b"{}").get("data") or {}).get("files") or [] if st < 300 else []
+        got = files[0].get("cid") if files else None
+        if not got:
+            time.sleep(15)
     if got != cid:
         sys.exit("Pinata pinned %s, expected %s" % (got, cid))
     print("Pinata: pinned", cid, "as", name)

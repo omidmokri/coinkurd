@@ -155,7 +155,7 @@ jobs:
           python -I scripts/ipfs_publish.py site.car ${{ steps.car.outputs.cid }}
 
       - name: Save data/ipfs.json on main
-        if: env.PUBLISH == 'true' && steps.pub.outputs.pinned == 'true'
+        if: ${{ !cancelled() && env.PUBLISH == 'true' && steps.pub.outputs.pinned == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -171,7 +171,7 @@ jobs:
           exit 1
 
       - name: Keep the CAR as a GitHub Release too (last 2), so anyone can pin it again
-        if: env.PUBLISH == 'true'
+        if: ${{ !cancelled() && env.PUBLISH == 'true' && steps.car.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
