@@ -412,6 +412,8 @@ class Site:
         path, _, frag = href.partition("#")
         path, _, _q = path.partition("?")
         p = path if path.endswith("/") or path.endswith(".html") else path + "/"
+        if frag and (p == "/" or p in PREFIXES):
+            return href                       # a section of a full home page: the lite home has its own list instead
         if p in self.pages:
             return f"/{OUT}{p}" + ("#" + frag if frag else "")
         return href
@@ -486,7 +488,7 @@ class Site:
             body = f"<h1>{esc(re.sub(r'\s*[|—]\s*entekhab\.net\s*$', '', title))}</h1>" + body
         if p.text < 300 and desc and esc(desc) not in body:
             body = body.replace("</h1>", f"</h1><p>{esc(desc)}</p>", 1)
-        if p.text < 300:
+        if p.text < 300 or APPS.match(path):
             body += (f'<p class="n">{w("tool", ui_lang(lang))} <a href="{esc(path)}?full=1">{w("open", ui_lang(lang))}</a></p>')
         return self.frame(path, lang, dirn, title, desc, body, prefix, path)
 
@@ -578,13 +580,14 @@ class Site:
         except Exception:  # noqa: BLE001
             rows = [("fa", "فارسی", "Persian"), ("ckb", "کوردی", "Kurdish (Sorani)"), ("ar", "العربية", "Arabic"), ("en", "English", "English")]
         items = []
+        rows = sorted(rows, key=lambda r: r[0] != "fa")     # Persian, the site's own, first
         for r in rows:
             code, native, eng = r[0], r[1], r[2]
             pre = {"fa": "/", "ckb": "/krd/", "kmr": "/krd/kmr/"}.get(code, f"/{code}/")
             if pre not in self.pages:
                 continue
             items.append(f'<li><a href="/{OUT}{pre}" lang="{esc(code)}">{esc(native)}</a> <small>{esc(eng)}</small></li>')
-        body = f'<h1>{w("pick", "fa")} · {w("pick", "en")}</h1><ul class="c">{"".join(items)}</ul>'
+        body = f'<h1>{w("pick", "fa")}</h1><p dir="ltr" lang="en">{w("pick", "en")}</p><ul class="c">{"".join(items)}</ul>'
         return self.frame("/", "fa", "rtl", "زبان‌ها · Languages — entekhab.net", "", body, "", "/")
 
     # ------------------------------------------------------------ the full pages learn their twin
