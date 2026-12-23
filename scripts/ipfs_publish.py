@@ -8,7 +8,7 @@
 #   PINATA_JWT                      Pinata API key (JWT) with file write and delete rights
 # Free-plan limits (checked Dec 22, 2026 on filebase.com/docs/account/pricing and pinata.cloud):
 #   Filebase 5 GB storage, 10 GB traffic a month, 1 bucket, 1 IPNS name; Pinata 1 GB storage.
-#   So Filebase keeps the last 2 copies and Pinata only the newest (the copy is kept under 850 MB).
+#   Filebase keeps the last 2 copies; Pinata (no CAR uploads on its free plan) pins the CID once a week.
 import base64
 import datetime
 import json
@@ -91,80 +91,45 @@ def filebase(car, cid, stamp):
 
 
 # ---------------------------------------------------------------- Pinata
+PINATA_EVERY_DAYS = 7
+
+
 def pinata(car, cid, stamp):
+    """Pinata's free plan takes no CAR uploads (HTTP 403, Dec 23, 2026), so Pinata is asked to pin the CID and
+    fetches it over IPFS from Filebase. That transfer counts on Filebase's 10 GB a month, so it runs once a week."""
     jwt = os.environ.get("PINATA_JWT")
     if not jwt:
         print("::warning::Pinata key is not set (PINATA_JWT); Pinata skipped.")
         return None
     auth = {"Authorization": "Bearer " + jwt}
-    # Pinata's free 1 GB holds one copy, so the old one goes first (Filebase still holds the last two meanwhile).
     st, _, b = http("GET", "https://api.pinata.cloud/v3/files/public?limit=100", auth)
     if st >= 300:
         sys.exit("Pinata key refused (HTTP %s): %s" % (st, b[:300].decode("utf-8", "replace")))
-    for x in ((json.loads(b or b"{}").get("data") or {}).get("files") or []):
-        if (x.get("name") or "").startswith(PREFIX) and x.get("cid") != cid:
-            st, _, _ = http("DELETE", "https://api.pinata.cloud/v3/files/public/" + x["id"], auth)
-            print("Pinata: removed old copy", x.get("name"), "HTTP", st)
-    size = os.path.getsize(car)
-    name = PREFIX + stamp + ".car"
-    meta = {"filename": name, "name": name, "filetype": "application/vnd.ipld.car", "network": "public", "car": "true"}
-    meta_h = ",".join("%s %s" % (k, base64.b64encode(v.encode()).decode()) for k, v in meta.items())
-    # Resumable (tus) upload: Pinata wants it for anything over 100 MB; chunks of at most 50 MiB.
-    st, h, b = http("POST", "https://uploads.pinata.cloud/v3/files", dict(auth, **{
-        "Tus-Resumable": "1.0.0", "Upload-Length": str(size), "Upload-Metadata": meta_h, "Content-Length": "0"}))
-    loc = h.get("Location") or h.get("location")
-    if st not in (200, 201) or not loc:
-        sys.exit("Pinata upload not started (HTTP %s): %s" % (st, b[:300].decode("utf-8", "replace")))
-    if loc.startswith("/"):
-        loc = "https://uploads.pinata.cloud" + loc
-    chunk = 45 * 1024 * 1024  # Pinata: every chunk under 50 MB
-    off, last, final_failed = 0, {}, False
-    with open(car, "rb") as f:
-        while off < size:
-            data = f.read(chunk)
-            is_last = off + len(data) >= size
-            for attempt in range(5):
-                try:
-                    st, h, b = http("PATCH", loc, dict(auth, **{
-                        "Tus-Resumable": "1.0.0", "Upload-Offset": str(off),
-                        "Content-Type": "application/offset+octet-stream"}), data, timeout=900)
-                except OSError as e:  # timeout or dropped connection
-                    st, h, b = 0, {}, str(e).encode()
-                if st in (200, 204):
-                    break
-                print("Pinata: chunk at %d answered HTTP %s (try %d): %s"
-                      % (off, st, attempt + 1, b[:200].decode("utf-8", "replace")))
-                if is_last and attempt > 0 and st == 404:
-                    break  # the upload is already finished on Pinata's side; look it up below
-                # ask the server where it stands before sending again
-                hs, hh, _ = http("HEAD", loc, dict(auth, **{"Tus-Resumable": "1.0.0"}))
-                srv = hh.get("Upload-Offset") or hh.get("upload-offset")
-                if hs < 300 and srv and int(srv) >= off + len(data):
-                    st, h = 204, hh
-                    break
-                time.sleep(10 * (attempt + 1))
-            if st not in (200, 204):
-                if is_last:
-                    final_failed = True
-                    break
-                sys.exit("Pinata chunk at %d failed (HTTP %s): %s" % (off, st, b[:300].decode("utf-8", "replace")))
-            off += len(data)
-            last = h
-    got = last.get("Upload-Cid") or last.get("upload-cid")
-    # The last chunk makes Pinata unpack the whole CAR, which can outlast the request: look the file up by name.
-    for _ in range(60):
-        if got:
-            break
-        st, _, b = http("GET", "https://api.pinata.cloud/v3/files/public?name=" + name, auth)
-        files = (json.loads(b or b"{}").get("data") or {}).get("files") or [] if st < 300 else []
-        got = files[0].get("cid") if files else None
-        if not got:
-            time.sleep(15)
-    if got != cid:
-        sys.exit("Pinata pinned %s, expected %s" % (got, cid))
-    print("Pinata: pinned", cid, "as", name)
-
-    return {"name": name}
+    mine = [x for x in ((json.loads(b or b"{}").get("data") or {}).get("files") or [])
+            if (x.get("name") or "").startswith(PREFIX)]
+    if any(x.get("cid") == cid for x in mine):
+        print("Pinata: already holds", cid)
+        return {"cid": cid}
+    newest = max((x.get("created_at") or "" for x in mine), default="")
+    try:
+        age = (datetime.datetime.now(datetime.timezone.utc)
+               - datetime.datetime.fromisoformat(newest.replace("Z", "+00:00"))).days if newest else 999
+    except ValueError:
+        age = 999
+    if age < PINATA_EVERY_DAYS and not os.environ.get("PINATA_FORCE"):
+        print("Pinata: keeps last week's copy (%d days old); next copy goes in %d days" % (age, PINATA_EVERY_DAYS - age))
+        return {"cid": mine[0].get("cid") if mine else None, "age_days": age}
+    for x in mine:  # the free 1 GB holds one copy
+        st, _, _ = http("DELETE", "https://api.pinata.cloud/v3/files/public/" + x["id"], auth)
+        print("Pinata: removed old copy", x.get("name"), "HTTP", st)
+    name = PREFIX + stamp
+    st, _, b = http("POST", "https://api.pinata.cloud/v3/files/public/pin_by_cid",
+                    dict(auth, **{"Content-Type": "application/json"}),
+                    json.dumps({"cid": cid, "name": name}).encode())
+    if st >= 300:
+        sys.exit("Pinata did not take the pin request (HTTP %s): %s" % (st, b[:300].decode("utf-8", "replace")))
+    print("Pinata: pin request queued for", cid, "-", b[:200].decode("utf-8", "replace"))
+    return {"cid": cid, "queued": True}
 
 
 def check():
@@ -235,7 +200,7 @@ def main():
     except Exception as e:
         errors.append("Pinata: %s" % e)
 
-    pinned = [n for n, r in (("filebase", fb), ("pinata", pn)) if r]
+    pinned = [n for n, r in (("filebase", fb), ("pinata", pn)) if r and (n != "pinata" or r.get("cid") == cid)]
     if pinned:
         prev = {}
         try:
