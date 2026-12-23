@@ -65,7 +65,7 @@ const IRCAT = {
   GFHAMIYAN: ['ime_fund_hamiyan', 'fund', 10, 1, 'صندوق طلای همیان'], GFMIRAS: ['ime_fund_miras', 'fund', 10, 1, 'صندوق طلای میراث'],
   GFSAFRON: ['ime_fund_safron', 'fund', 10, 1, 'صندوق طلای سافرون'],
 };
-const FXP = ['EURUSD', 'USDJPY', 'GBPUSD', 'AUDUSD', 'USDCAD', 'USDCHF', 'NZDUSD', 'EURJPY', 'EURGBP', 'GBPJPY', 'EURCHF', 'AUDJPY', 'CADJPY', 'CHFJPY',
+const FXP = ['XAUUSD', 'XAGUSD', 'EURUSD', 'USDJPY', 'GBPUSD', 'AUDUSD', 'USDCAD', 'USDCHF', 'NZDUSD', 'EURJPY', 'EURGBP', 'GBPJPY', 'EURCHF', 'AUDJPY', 'CADJPY', 'CHFJPY',
   'EURAUD', 'EURCAD', 'AUDNZD', 'GBPAUD', 'GBPCAD', 'USDCNY', 'USDTRY', 'USDINR', 'USDBRL', 'USDMXN', 'USDZAR', 'USDSEK', 'USDNOK', 'USDPLN', 'USDKRW', 'USDRUB'];
 // the pairs the site keeps real candles for (coinkurd scripts/fx_ohlc.py and assets/pro/markets.js FXR, Omid Dabbaghchi Mokri)
 const FXR = new Set(['EURUSD', 'USDJPY', 'GBPUSD', 'AUDUSD', 'USDCAD', 'USDCHF', 'NZDUSD', 'EURJPY', 'EURGBP', 'GBPJPY', 'EURCHF', 'AUDJPY',

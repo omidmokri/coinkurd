@@ -353,8 +353,9 @@ async function flushWant(key) {
 // ---- the important markets are kept ready on every timeframe: every minute, each result of Omid's main indicators that a
 // newer candle has made old (or that is missing) is asked first, as a chart open on the site would ask it
 const envList = (v, d) => String(v || d).split(',').map(x => x.trim()).filter(Boolean);
-const WARM_SYMS = envList(process.env.WARM_SYMS, 'BTC,ETH,FX_XAUUSD,XAU_PERP,XAG_PERP,SOL,BNB,XRP,DOGE,BTC_PERP,ETH_PERP').filter(x => MK.SYM_RE.test(x));
+const WARM_SYMS = envList(process.env.WARM_SYMS, 'BTC,ETH,FX_XAUUSD,FX_XAGUSD,XAU_PERP,XAG_PERP,SOL,BNB,XRP,DOGE,BTC_PERP,ETH_PERP').filter(x => MK.SYM_RE.test(x));
 if (!WARM_SYMS.includes('FX_XAUUSD')) WARM_SYMS.splice(2, 0, 'FX_XAUUSD');          // spot gold is always kept warm (owner 2026-12-23)
+if (!WARM_SYMS.includes('FX_XAGUSD')) WARM_SYMS.splice(WARM_SYMS.indexOf('FX_XAUUSD') + 1, 0, 'FX_XAGUSD');   // and spot silver
 MK.spotStart(DATA);                                                                   // the live bid of gold and silver
 const WARM_FAST = new Set(envList(process.env.WARM_FAST, 'BTC,ETH,XAU_PERP'));          // also on 1 minute
 const WARM_MAX = +process.env.WARM_MAX || 80;          // after his list, the biggest markets, as far as the helpers keep up
@@ -439,8 +440,22 @@ function patchRunner(js) {
       'for (const id of u.ids) { jobs[u.prio ? \'unshift\' : \'push\']({ rid: ++rid, id, unit: u }); u.left++; }'],
   ];
   for (const [a, b] of P) { if (js.includes(a)) js = js.replace(a, b); else log('runner page changed: one server-mode change did not apply (' + a.slice(0, 30) + ')'); }
+  // spot gold and silver have quarter-hour candles here (markets.mjs M15): the page's own check ran FX_ pairs on days
+  // only, so their 15m, 1h and 4h never ran. Its check is kept for every other market (Omid Dabbaghchi Mokri, 2026-12-23)
+  if (/function\s+tfOk\s*\(/.test(js)) js = js.replace(/function\s+tfOk\s*\(/, 'function tfOk0(') + METAL_JS;
+  else if (/\b(const|let|var)\s+tfOk\s*=/.test(js)) js = js.replace(/\b(const|let|var)\s+tfOk\s*=/, '$1 tfOk0 =') + METAL_JS;
+  else log('runner page changed: spot gold and silver stay on days (its timeframe check was not found)');
   return js + WANT_JS + DIAG_JS;
 }
+const METAL_JS = `
+;var __M15 = ${JSON.stringify([...MK.M15])};
+;function tfOk(s, tf) {
+  const m = /^FX_([A-Z]{6})$/.exec(String(s || ''));
+  if (m && __M15.includes(m[1])) { const t = TFS[tf]; return !!t && (t[1] >= 86400 || (t[1] >= 900 && t[1] % 900 === 0)); }
+  return tfOk0(s, tf);
+}
+;window.__tfx = 1;
+`;
 const json = (route, status, o) => route.fulfill({ status, contentType: 'application/json; charset=utf-8', body: JSON.stringify(o) });
 async function routes(ctx) {
   const V = VAULT.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -609,7 +624,7 @@ const api = http.createServer(async (req, res) => {
     // the list of Omid's indicators (names, timeframes, styles) and the check of failing scripts are read only by
     // entekhab.net's own pages (the site's /market and the TV stream open entekhab.net): other callers get 403
     if ((p[1] === 'list' || p[1] === 'diag' || p[1] === 'why') && !ORIGINS.includes(req.headers.origin)) return send(res, req, 403, { error: 'forbidden' });
-    if (p[1] === 'health') return send(res, req, 200, { ok: true, cores: CORES, memMB: MEM_MB, helpers: HELPERS, markets: SYMS.length, tfs: TFS, preTfs: PRE_TFS, load: loadavg().map(x => +x.toFixed(2)), perMin10: perMin(10), perMin60: perMin(60), results: stat.runs, units: stat.units, cloudflareRowsToday: stat.rowsToday, picturesGB: +(scnBytes / 1073741824).toFixed(2), state: lastState }, { 'cache-control': 'no-store' });
+    if (p[1] === 'health') { let m15 = 0; try { m15 = page ? await page.evaluate(() => window.__tfx || 0) : 0; } catch { } return send(res, req, 200, { ok: true, metal15: m15, cores: CORES, memMB: MEM_MB, helpers: HELPERS, markets: SYMS.length, tfs: TFS, preTfs: PRE_TFS, load: loadavg().map(x => +x.toFixed(2)), perMin10: perMin(10), perMin60: perMin(60), results: stat.runs, units: stat.units, cloudflareRowsToday: stat.rowsToday, picturesGB: +(scnBytes / 1073741824).toFixed(2), state: lastState }, { 'cache-control': 'no-store' }); }
     if (p[1] === 'state' && p.length === 2) {
       let pg = null; try { pg = page ? await page.evaluate(() => window.__wstate ? window.__wstate() : null) : null; } catch { pg = 'error'; }
       const nd = [...NODATA].filter(([, t]) => t > Date.now());
