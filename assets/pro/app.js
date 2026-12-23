@@ -1043,6 +1043,16 @@
       /* older history arrived: keep the same items in view (bricks/columns are counted, not bars) */
       if (what === 'more' && r && x > 0) { var dx = this.xform() ? this.disp.length - n0 : x; if (dx > 0) ts.setVisibleLogicalRange({ from: r.from + dx, to: r.to + dx }); }
       else if (!had) { this.fit(); }
+      /* the same market reloaded (spot gold's live candles, a reconnect): the view stays where it was, moved along by the
+         new candles when it showed the newest one; the chart library would otherwise jump to the end of the indicators'
+         drawings ahead of the last candle (Eagle's cloud), leaving a phone's narrow chart empty (Omid Dabbaghchi Mokri, 2026-12-23) */
+      else if (what === 'reset' && this.disp.length) {
+        var nR = this.disp.length, keep = null;
+        if (!r || r.to >= n0 - 2 || r.from >= nR) { var wR = r ? r.to - r.from : 120, offR = r ? Math.max(2, r.to - (n0 - 1)) : 6; keep = { from: nR - 1 + offR - wR, to: nR - 1 + offR }; }
+        else keep = { from: r.from, to: r.to };
+        try { ts.setVisibleLogicalRange(keep); } catch (e) { }
+        requestAnimationFrame(function () { try { ts.setVisibleLogicalRange(keep); } catch (e) { } });   /* after the indicators' own redraw */
+      }
       if (this.pendingRange) { var pr = this.pendingRange; this.pendingRange = null; this.showRange(pr); }
       if (this.pendingGo) { var pg = this.pendingGo; this.pendingGo = null; goDate(this, pg); }
       this.msg(null); this.legend();
