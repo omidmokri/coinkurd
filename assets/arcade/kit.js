@@ -1,6 +1,6 @@
 /* entekhab.net · Bitcoin Arcade — the shared art kit: the two-sided coin, pick-ups, smoke and sparks, trails, foliage, rock.
    Author: Omid Dabbaghchi Mokri */
-import { T, E, GU, V, col, clamp, lerp, sstep, rng, TAU, hook, bake, pass, unpack, loadTex, S, num } from './core.js';
+import { T, E, GU, V, col, clamp, lerp, sstep, rng, noise2, fbm, TAU, hook, bake, pass, unpack, loadTex, S, num } from './core.js';
 
 /* ------------------------------------------------------------------ the coin (the site's own two faces, assets/coin-*.webp) */
 let coinP = null;
@@ -131,6 +131,13 @@ export function scatter(scene, geo, mats, list, o = {}) {
 /* hides instanced cells farther than their limit */
 export function cull(list, p) { for (const m of list) { const b = m.boundingSphere; if (b) { const d = Math.max(0, b.center.distanceTo(p) - b.radius), u = m.userData; m.visible = d < u.max * E.Q.far && d >= (u.min || 0) * E.Q.far; } } }
 export const rockTex = () => bake('vec2 w=vec2(fb(u*5.,5.,4),fb(u*5.+2.5,5.,4));float a=rdg(u*6.+w*1.6,1024.,6),st=fb(vec2(u.x*3.+w.x*1.2,u.y*26.+w.y*5.),1024.,4);vec4 c=vor(u*7.+w*1.4,1024.,1.),c2=vor(u*19.+w*2.,1024.,1.);float cr=smoothstep(.0,.05,c.y-c.x),cf=smoothstep(.0,.07,c2.y-c2.x);float f=fb(u*48.,48.,3);float fc=h1(c.zw+.5)*.16+h1(c2.zw+1.5)*.08;float h=clamp(a*.40+st*.28+f*.16+fc+cr*.05-.05,0.,1.);col=vec4(vec3(.31,.29,.27)*(.42+1.2*h)*mix(.72,1.,cr)*mix(.86,1.,cf),h*mix(.8,1.,cr));', 512, { normal: 6 });
+/* a mountain that stands alone: unit radius and height, ridged, for far horizons */
+export function peakGeo(seed, n = 64) {
+  const a = noise2(seed), P = [], N = [], I = [], w = n + 1, h = new Float32Array(w * w), at = (x, z) => { const r = Math.hypot(x, z), k = Math.max(0, 1 - Math.pow(r, .82)), rg = 1 - Math.abs(fbm(a, x * 2.3 + 9, z * 2.3 - 4, 5) * 1.9), wx = .16 * fbm(a, x * 1.4, z * 1.4 + 20, 3); return k * (.62 + .42 * rg) + wx * k * (1 - k) * 1.6 - .02; };
+  for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) h[j * w + i] = at(i / n * 2 - 1, j / n * 2 - 1); let m = 0; h.forEach(v => { m = Math.max(m, v); });
+  for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const g = (x, y) => h[clamp(y, 0, n) * w + clamp(x, 0, n)] / m, e = 4 / n, gx = (g(i + 1, j) - g(i - 1, j)) / e, gz = (g(i, j + 1) - g(i, j - 1)) / e, l = Math.hypot(gx, 1, gz); P.push(i / n * 2 - 1, g(i, j), j / n * 2 - 1); N.push(-gx / l, 1 / l, -gz / l); if (i < n && j < n) { const q = j * w + i; I.push(q, q + w, q + 1, q + 1, q + w, q + w + 1); } }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setIndex(I); return g;
+}
 /* triplanar stone with an optional white cap that follows the slope; cap = {value} */
 export function rockMat(tex, o = {}) {
   const m = new T.MeshStandardMaterial({ roughness: .95, vertexColors: o.vc !== false, color: o.color || '#fff' });

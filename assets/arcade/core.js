@@ -461,6 +461,15 @@ export const S = {
       while (st.next < c.currentTime + .22) {
         const w = Math.max(st.next, c.currentTime + .005), b = st.i % 16, bar = st.i / 16 | 0, ch = p.ch[bar % p.ch.length], I = this.inten, d = w - c.currentTime;
         if (b === 0) [0, 2, 4].forEach((k, j) => at(hz(ch + k, 1), sp * 17, w, { type: 'sawtooth', v: .028, a: sp * 5, lp: 420 + I * 900, pan: (j - 1) * .5, rev: .5 }));
+        if (p.style === 'daf') {      /* a frame drum in six-eight: dum, tek and the rings */
+          const k = st.i % 12, D = { 0: 1, 5: .45, 6: .8, 10: .4 }, Te = { 2: .5, 3: .9, 7: .4, 8: .5, 9: 1, 11: .6 };
+          if (D[k]) { at(118, .32, w, { v: .34 * D[k], to: 62, glide: .12 }); this.noise(.06, { bus, at: d, f: 420, v: .10 * D[k], q: .7 }); }
+          if (Te[k] && I > .2) this.noise(.05, { bus, at: d, f: 2100, v: .13 * Te[k], q: 1.1, rev: .15 });
+          if (I > .35) this.noise(.05, { bus, at: d, f: 7600, type: 'highpass', v: .016 + (k % 3 === 0 ? .02 : 0) });
+          if (I > .45 && k % 3 === 0) at(hz(ch + [0, 2, 1, 0, 3, 2, 1, 0][(st.i / 3 | 0) % 8], 1), sp * 3.4, w, { type: 'sawtooth', v: .035 + .03 * I, lp: 1500, q: 2, rev: .5 });
+          if (k % 6 === 0) at(hz(ch, -1), sp * 5, w, { type: 'triangle', v: .14, lp: 300 });
+          st.i++; st.next += sp * 1.28; continue;
+        }
         if (p.style !== 'calm' && (b % 4 === 0) && I > .25) { at(130, .22, w, { v: .32 * Math.min(1, I + .3), to: 42, glide: .1 }); }
         if (b % 8 === 4 && I > .45) this.noise(.17, { bus, at: d, f: 1900, v: .1, q: .6, rev: .2 });
         if (I > .35 && (b % 2 === (p.style === 'drive' ? 0 : 1))) this.noise(.04, { bus, at: d, f: 9000, type: 'highpass', v: .028 + .02 * (b % 4 === 2) });
