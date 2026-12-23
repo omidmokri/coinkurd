@@ -45,7 +45,7 @@ GAMES = [
             "Parkûra kesê yekem li ser blokên daliqandî. Bireve, li ser dîwaran here, bilez bibe û zincîrê heta bloka dawî bidomîne.",
             "باركور بمنظور الشخص الأول فوق كتل معلّقة. اركض، اعبر الجدران، انطلق وأكمل السلسلة حتى آخر كتلة.",
             "First-person parkour over floating blocks. Run, ride the walls, surge, and carry the chain to its last block.")},
-    {"id": "torch", "code": "NEWROZ TORCH",
+    {"id": "torch", "img": "torch-newroz", "code": "NEWROZ TORCH",
      "k": T("ماجراجویی و پرش", "سەرکێشی و بازدان", "Serpêhatî û pengav", "مغامرة وقفز", "Adventure and jumping"),
      "t": T("مشعل نوروز", "مەشخەڵی نەورۆز", "Meşaleya Newrozê", "شعلة نوروز", "Newroz Torch"),
      "d": T("شب نوروز است. آتش را از روی بام‌های روستای پلکانی به قله برسان، پیش از آن‌که توفان از دره بالا بیاید.",
@@ -86,7 +86,7 @@ def shell(g, i, wasm=False):
     t, d = g["t"]["fa"], g["d"]["fa"]
     url = f"{SITE}/games/{g['id']}/"
     ld = {"@context": "https://schema.org", "@type": "VideoGame", "name": g["t"]["en"], "alternateName": [g["t"][k] for k in ("fa", "ckb", "kmr", "ar")],
-          "description": g["d"]["en"], "url": url, "image": f"{SITE}/assets/arcade/posters/{g['id']}.webp", "inLanguage": ["fa", "ckb", "ku", "ar", "en"],
+          "description": g["d"]["en"], "url": url, "image": f"{SITE}/assets/arcade/posters/{g.get('img', g['id'])}.webp", "inLanguage": ["fa", "ckb", "ku", "ar", "en"],
           "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "isAccessibleForFree": True,
           "author": {"@type": "Person", "name": "Omid Dabbaghchi Mokri"}, "publisher": {"@type": "Organization", "name": "entekhab.net", "url": SITE + "/"},
           "isPartOf": {"@type": "CollectionPage", "name": "Bitcoin Arcade", "url": f"{SITE}/games/"}}
@@ -105,7 +105,7 @@ def shell(g, i, wasm=False):
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="entekhab.net"><meta property="og:url" content="{url}">
 <meta property="og:title" content="{e(t)} · {e(g['t']['en'])}"><meta property="og:description" content="{e(d)}">
-<meta property="og:image" content="{SITE}/assets/arcade/posters/{g['id']}-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="{SITE}/assets/arcade/posters/{g.get('img', g['id'])}-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050505"><meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">

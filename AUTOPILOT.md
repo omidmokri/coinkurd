@@ -331,6 +331,11 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-23 · Newroz Torch: Kurdish dress, halparke, tanbur, the sun of 21 rays and Shahmaran (owner's request in chat)
+- The torch bearer is remodelled in kewa u pantol, pshten, jamana, faqyane, dagger and klash. Five roofs hold a party: a
+  halparke line of men and women with a kerchief leader, and tanbur and daf players. Sun (always exactly 21 rays) and
+  Shahmaran hangings, red-yellow-green ribbons, a golden sun behind the summit pyre. Models `scripts/arcade/kurds.py` →
+  `assets/arcade/m-kurds.js`; cloth patterns, dance and drawings `games/torch/kurds.js`. Light twins (`*_l`) at a distance.
 ### 2026-12-23 · Bitcoin Arcade: seven 3D games on /games/ (owner's request in chat)
 - Halving Pass, Rolling Coin, The Chain, Newroz Torch, Sea of Liquidity, Node Guardian, Controlled Collapse. Three goals
   each, 21 bitcoins in one vault; they are game points kept in `localStorage.ek_arcade`, never money, and the pages say so.

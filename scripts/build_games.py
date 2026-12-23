@@ -150,7 +150,7 @@ def page():
                 f"<div class='ag-v'>{vault}<span class='ag-cnt'>{e(T['vault'][lg])}<b data-l='{lg}'>{'0'.translate(DIG[lg])}</b>{e(T['of'][lg])}</span></div>"
                 f"<div class='ag-act'><a class='ag-btn' data-l='{lg}' href='/games/{AR.GAMES[0]['id']}/'>{e(T['go'][lg])}</a><span>{e(T['pts'][lg])}</span></div></section>"
                 "<ul class='ag-grid'>" + "".join(
-                    f"<li><a class='ag-c' href='/games/{g['id']}/'><img src='{POST}{g['id']}-s.webp' srcset='{POST}{g['id']}-s.webp 800w, {POST}{g['id']}.webp 1600w' "
+                    f"<li><a class='ag-c' href='/games/{g['id']}/'><img src='{POST}{g.get('img', g['id'])}-s.webp' srcset='{POST}{g.get('img', g['id'])}-s.webp 800w, {POST}{g.get('img', g['id'])}.webp 1600w' "
                     f"sizes='(max-width:640px) 100vw, 550px' alt='{e(g['t'][lg])}' width='800' height='450' loading='lazy' decoding='async'>"
                     f"<span class='ag-n'>{str(i).translate(DIG[lg])}</span><div class='ag-t'><small>{e(g['k'][lg])}</small><h3>{e(g['t'][lg])}</h3><p>{e(g['d'][lg])}</p>"
                     f"<div class='ag-m'>{coins(g['id'])}<span class='b' data-g='{g['id']}' data-l='{lg}' hidden>{e(T['best'][lg])} <b dir='ltr'></b></span></div></div></a></li>"
@@ -175,12 +175,12 @@ def page():
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": T["title"]["en"], "description": T["desc"]["en"],
           "url": "https://entekhab.net/games/", "inLanguage": ["fa", "ckb", "en"], "isAccessibleForFree": True,
           "hasPart": [{"@type": "VideoGame", "name": g["t"]["en"], "alternateName": [g["t"]["fa"], g["t"]["ckb"], g["t"]["kmr"], g["t"]["ar"]], "description": g["d"]["en"],
-                       "url": f"https://entekhab.net/games/{g['id']}/", "image": f"https://entekhab.net{POST}{g['id']}.webp", "genre": g["k"]["en"],
+                       "url": f"https://entekhab.net/games/{g['id']}/", "image": f"https://entekhab.net{POST}{g.get('img', g['id'])}.webp", "genre": g["k"]["en"],
                        "author": {"@type": "Person", "name": "Omid Dabbaghchi Mokri"}, "gamePlatform": "Web browser", "isAccessibleForFree": True} for g in AR.GAMES] + [
                       {"@type": "VideoGame", "name": "The Trading Game", "url": "https://entekhab.net/games/trading-game/",
                        "author": {"@type": "Person", "name": "Michael Schwartz"}, "license": "https://opensource.org/licenses/MIT",
                        "isBasedOn": SRC_URL, "gamePlatform": "Web browser", "isAccessibleForFree": True}]}
-    og = "https://entekhab.net" + POST + "hub-og.jpg"
+    og = "https://entekhab.net" + POST + "hub2-og.jpg"
     extra = f"<meta property='og:image' content='{og}'><meta property='og:image:width' content='1200'><meta property='og:image:height' content='630'><meta name='twitter:card' content='summary_large_image'><style>{BR.RCSS}{CSS}</style><script type='application/ld+json'>{BP.sj(ld)}</script>"
     return BP.page("games/", T["title"]["fa"], T["desc"]["fa"], body, extra)
 
