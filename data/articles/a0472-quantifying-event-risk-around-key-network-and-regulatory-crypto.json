@@ -391,6 +391,174 @@
      "قیمت اعمالی که در آن بیشترین ارزش اختیارهای باز بی‌ارزش سررسید می‌شود؛ شاخصی توصیفی و نه پیش‌بینی‌کننده."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying Event Risk Around Key Network and Regulatory Events",
+   "dek": "Educational Guide to Quantifying Event Risk in the Crypto Market: Learn how to separate scheduled network and regulatory events from surprise shocks, extract event-day variance from implied volatility, and size positions ahead of the major December 25 options expiry and the 2027 regulatory calendar.",
+   "sections": [
+    {
+     "h": "Context: Major Options Expiry and Heavy Regulatory Calendar",
+     "t": [
+      "Bitcoin closed at $48,033.77 on December 22, registering a 6.63% daily gain, an 8.41% weekly gain, and a 45.8% annual decline. Ethereum also closed at $1,546.79, up 11.99% over the week. Bitcoin's 6.63% daily move serves as a reminder of the potential magnitude of a news-heavy day.",
+      "According to Coinbase Markets on December 11, 41% of open Bitcoin options interest on the exchange is concentrated in the December 25 expiry contracts, with positioning clustered at the $45,000, $60,000, and $80,000 strike prices. The price at the time of the report was approximately $46,716.",
+      "On the regulatory front, the comment period for the SEC's proposed crypto-asset custody rules closed on December 7, 2026, and FDIC rules for stablecoins under the GENIUS Act take effect on January 18, 2027, whereas the Senate had blocked a market structure bill on September 15 by a 49-50 vote."
+     ]
+    },
+    {
+     "h": "Concept: Scheduled Events, Surprise Events, and Event-Day Variance",
+     "t": [
+      "Event risk is the component of price uncertainty tied to a specific date. In crypto, there are two primary families: network events (hard forks, protocol upgrades, options expiries) whose dates are known in advance, and regulatory events, some of which are scheduled (deadlines and rule implementation dates) and others sudden (legal actions, statements, or application rejections).",
+      "The rationale of an event study is that in a rational market, the impact of an event is instantly reflected in prices; thus, it can be measured by examining prices around the event. For scheduled events, the options market prices in this uncertainty beforehand, allowing the specific event-day variance to be isolated from normal daily variance.",
+      "Total variance up to expiration can be viewed as the sum of two components: the normal variance of non-event days and a variance spike on the event day. The shorter the time to maturity, the greater the share of the event component in implied volatility."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Corporate Earnings to Crypto Regulatory News",
+     "t": [
+      "MacKinlay (MacKinlay, 1997) formulated the classic event study framework: the objective is to measure the impact of an economic event on value, measured by examining prices surrounding the event. Dubinsky, Johannes, Koc, and Zeiger (Dubinsky et al., 2019) used options prices to separate earnings announcement day uncertainty from normal volatility, demonstrating that this expected uncertainty is economically large, time-varying, and informative about future volatility.",
+      "Auer and Claessens (Auer & Claessens, 2018) at the Bank for International Settlements examined 151 regulatory news events and found that crypto valuations, trading volumes, and user bases react significantly to news of regulatory actions. The most negative impact stemmed from news concerning legal classification and bans, followed by anti-money laundering news; news regarding the establishment of dedicated crypto legal frameworks coincided with strong market gains. For instance, following the SEC decision in March 2017, the price of Bitcoin fell by 16%.",
+      "Network Event Example: Ethereum's Fusaka upgrade went live on mainnet on December 3, 2025, causing Ether's price to transiently jump from $2,700 to $3,200, while Bitcoin dropped by about 2% that same week."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Event Calendar, Variance Decomposition, and Risk Budget",
+     "t": [
+      "Build an event calendar: record hard forks, major options expiries, deadlines, and rule implementation dates with official sources, and separately tag sudden events.",
+      "For each scheduled event, compare the implied volatility of the maturity encompassing the event with the baseline volatility of normal days, and extract the event-day variance from the difference between the two variances.",
+      "Measure abnormal returns relative to a benchmark (e.g., Bitcoin for altcoins) in short windows around the event, rather than relying on raw price changes.",
+      "Adjust position sizing so that a one-standard-deviation move on the event day does not exceed a pre-determined risk budget."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Event Variance and Position Sizing",
+     "t": [
+      "1) Distance to options levels: From $46,716 on December 11 to the close of $48,033.77 on December 22, Bitcoin rose 2.82%. At the time of the report, the distance from the price to the $45,000 strike was only 3.67%, meaning positioning is clustered near the current price.",
+      "2) Total variance: Assume the annualized implied volatility of a 7-day option encompassing the event day is 65% and the baseline normal-day volatility is 50% (both assumed). The total 7-day variance is 81.03 and the normal 6-day variance is 41.10 (in percentage squared terms).",
+      "3) Event-day variance: The difference between the two figures is 39.93. The expected one-standard-deviation move on the event day is the square root of this number, which via two steps of Newton's method (from 6 to 6.33 and then 6.32) yields approximately 6.32%; verification: 6.32 squared is approximately 39.94. This figure is of the same order of magnitude as Bitcoin's actual 6.63% move on December 22.",
+      "4) Position size: For a hypothetical $10,000 account with a 1% risk budget—i.e., $100—if the event-day one-standard-deviation move is 6.32%, the maximum position size is approximately $1,582.28.",
+      "5) Network event scale: Ether's transient jump from $2,700 to $3,200 following Fusaka equated to 18.52%, roughly three times the stage 3 one-standard-deviation move. This implies that actual events can be significantly larger than the implied estimate, and the risk budget must accommodate multi-standard-deviation moves."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The most significant regulatory news items are often unscheduled; their impact is not priced in advance into implied volatility and may occur as price gaps outside your active trading hours. In BIS evidence, the 16% decline in Bitcoin following an SEC decision exemplifies this risk.",
+      "The \"Max Pain\" level, cited at approximately $66,000 for the December 25 expiry, was about $19,000 higher than the price at the time of the report; such levels are not price forecasts and should not form the basis of decision-making.",
+      "Implied volatilities of 65% and 50% in this hypothetical example are illustrative; prior to any calculation, read the actual implied volatility for each maturity from options market data and account for the low liquidity of the year-end holidays. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you recorded all upcoming network and regulatory events for the coming weeks with their dates and official sources?",
+    "Have you separated scheduled events from sudden events?",
+    "Have you extracted the event-day variance from the difference in maturity variances?",
+    "Have you tested position sizing against both one-standard-deviation and multi-standard-deviation event moves?",
+    "Have you measured abnormal returns against a market benchmark rather than using raw price changes?"
+   ],
+   "mistakes": [
+    "Generalizing the reaction of a single hard fork or regulatory news item to all similar events.",
+    "Using the options max pain level as a price target.",
+    "Ignoring gap risk during sudden news events and low-liquidity hours.",
+    "Assuming event-day volatility is identical to normal-day volatility."
+   ],
+   "terms": [
+    [
+     "Event Study",
+     "A methodology for measuring the impact of an event on asset value by examining prices and abnormal returns surrounding the event date."
+    ],
+    [
+     "Event Variance",
+     "The variance spike associated with the event day, derived from the difference between the total variance of the maturity and normal daily variance."
+    ],
+    [
+     "Max Pain",
+     "The strike price at which the maximum value of open options expires worthless; a descriptive rather than predictive indicator."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی مەترسیی ڕووداو لە دەوروبەری ڕووداوە سەرەکییەکانی تۆڕ و ڕێکخستنەکان",
+   "dek": "فێرکاریی کەمکردنەوەی مەترسیی ڕووداو لە بازاڕی دراوی دیجیتاڵیدا: فێربن چۆن ڕووداوە کاتدارەکانی تۆڕ و ڕێکخستنەکان لە ڕووداوە چاوەڕواننەکراوەکان جیا بکەنەوە، گۆڕانکاریی ڕۆژی ڕووداو لە نوسانی گریمانەیی دەربهێنن و قەبارەی پۆزیشن پێش وادەی کۆتاییهاتنی بژاردەکانی ٢٥ی دیسەمبەر و خشتەی ڕێکخستنەکانی ٢٠٢٧ هەڵبسەنگێنن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: وادەی کۆتاییهاتنی بژاردەکان و خشتەی پڕ لە ڕێکخستنەکان",
+     "t": [
+      "بیتکۆین لە ٢٢ی دیسەمبەر لە ٤٨٠٣٣.٧٧ دۆلار داخرا؛ ٦.٦٣٪ گەشە لە یەک ڕۆژدا، ٨.٤١٪ گەشە لە یەک هەفتەدا و ٤٥.٨٪ دابەزین لە یەک ساڵدا. ئەتێریۆمیش لە ١٥٤٦.٧٩ دۆلار داخرا و لە یەک هەفتەدا ١١.٩٩٪ بەرزبووەوە. جووڵەی ڕۆژانەی ٦.٦٣٪ی بیتکۆین خۆی بیرخەرەوەی ئەوەیە کە ڕۆژێکی پڕ لە هەواڵ دەتوانێت چ مەودایەکی هەبێت.",
+      "بەپێی ڕاپۆرتی Coinbase Markets لە ١١ی دیسەمبەر، ٤١٪ی پۆزیشنە کراوەکانی بژاردەی بیتکۆین لەم بۆرسەیەدا لە گرێبەستەکانی وادەی ٢٥ی دیسەمبەردا چڕ بوونەتەوە و کۆبوونەوەی پۆزیشنەکان لە نرخەکانی جێبەجێکردنی ٤٥,٠٠٠، ٦٠,٠٠٠ و ٨٠,٠٠٠ دۆلاردا دەبینرێت. نرخ لە کاتی ئەم ڕاپۆرتەدا نزیکەی ٤٦,٧١٦ دۆلار بوو.",
+      "لە بەرەی ڕێکخستنەکاندا، وادەی پێشکەشکردنی تێبینی لەسەر ڕێساکانی پێشنیارکراوی SEC بۆ پاراستنی داراییە دیجیتاڵییەکان لە ٧ی دیسەمبەری ٢٠٢٦ کۆتایی هات و ڕێساکانی FDIC بۆ ستەیبڵکۆینەکان لەژێر یاسای GENIUS لە ١٨ی ژانویەی ٢٠٢٧ جێبەجێ دەکرێت؛ لە کاتێکدا ئەنجومەنی پیران لە ١٥ی سێپتەمبەر بە دەنگی ٤٩ بەرامبەر ٥٠ پلانی پێکهاتەی بازاڕی ڕاگرتبوو."
+     ]
+    },
+    {
+     "h": "چەمک: ڕووداوی کاتدار، ڕووداوی چاوەڕواننەکراو و گۆڕانکاریی ڕۆژی ڕووداو",
+     "t": [
+      "مەترسیی ڕووداو (Event Risk) بەشێکە لە نادڵنیایی نرخ کە بە ڕێکەوتێکی دیاریکراو بەستراوەتەوە. لە دراوی دیجیتاڵیدا دوو خێزانی سەرەکیمان هەیە: ڕووداوەکانی تۆڕ (هاردفۆرک، نوێکردنەوەی پرۆتۆکۆڵ، وادەی کۆتاییهاتنی بژاردەکان) کە کاتەکەیان لەپێشەوە دیارە، و ڕووداوەکانی ڕێکخستن کە هەندێکیان کاتدارن (وادەکان و کاتی جێبەجێکردنی ڕێساکان) و هەندێکیان لەناکاون (کاری دادوەری، بەیاننامە یان ڕەتکردنەوەی داواکاری).",
+      "لۆژیکی لێکۆڵینەوەی ڕووداو (Event Study) ئەوەیە کە لە بازاڕێکی عەقڵانیدا، کاریگەریی ڕووداوێک دەستبەجێ لە نرخدا ڕەنگ دەداتەوە؛ کەواتە دەکرێت بە لێکۆڵینەوەی نرخەکان لە دەوروبەری ڕووداوەکەدا پێوانە بکرێت. بۆ ڕووداوە کاتدارەکان، بازاڕی بژاردەکان لەپێشەوە ئەم نادڵنیاییە نرخ بۆ دادەنێت و دەکرێت گۆڕانکاریی تایبەتی ڕۆژی ڕووداو لە گۆڕانکاریی ئاسایی ڕۆژانە جیا بکرێتەوە.",
+      "گۆڕانکاریی کۆی گشتی تا وادەی کۆتاییهاتن بە کۆی دوو بەش ببینە: گۆڕانکاریی ئاسایی ڕۆژانی بێ ڕووداو و بازدانێکی گۆڕانکاری لە ڕۆژی ڕووداودا. هەرچەند وادەی کۆتاییهاتن کورتتر بێت، پشکی بەشی ڕووداو لە نوسانی گریمانەیی زیاترە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: لە قازانجی کۆمپانیاکانەوە تا هەواڵی ڕێکخستنەکانی دراوی دیجیتاڵی",
+     "t": [
+      "ماککینلی (MacKinlay, 1997) چوارچێوەی کلاسیکی لێکۆڵینەوەی ڕووداوی داڕشت: ئامانج، پێوانەکردنی کاریگەریی ڕووداوێکی ئابوورییە لەسەر بەها و کاریگەرییەکە بە لێکۆڵینەوەی نرخەکانی دەوروبەری ڕووداوەکە پێوانە دەکرێت. دوبینسکی، یۆهانس، کەک و زیگەر (Dubinsky et al., 2019) بە نرخی بژاردە، نادڵنیایی ڕۆژی ڕاگەیاندنی قازانجیان لە نوسانی ئاسایی جیا کردەوە و نیشانیان دا ئەم نادڵنیاییە چاوەڕوانکراوە لە ڕووی چەندایەتییەوە گەورە، گۆڕاو لە کاتدا و خاوەن زانیارییە لەسەر نوسانی داهاتوو.",
+      "ئاوەر و کلاسنز (Auer & Claessens, 2018) لە بانکی نێودەوڵەتیی تسویە ١٥١ ڕووداوی هەواڵی ڕێکخستنیان لێکۆڵینەوە کرد و بۆیان دەرکەوت کە نرخاندن، قەبارەی مامەڵەکان و بنکەی بەکارهێنەرانی دراوە دیجیتاڵییەکان کاردانەوەی بەرچاویان بۆ هەواڵی ڕێکارە ڕێکخستنییەکان هەیە. زۆرترین کاریگەریی نەرێنی لە هەواڵەکانی پەیوەست بە پۆلێنکردنی یاسایی و قەدەغەکردن بوو و دوای ئەوە هەواڵەکانی بەرەنگاربوونەوەی سپیکردنەوەی پارە؛ هەواڵی دروستکردنی چوارچێوەی یاسایی تایبەت بۆ دراوی دیجیتاڵی لەگەڵ قازانجی بەهێزی بازاڕدا هاوکات بووە. بۆ نموونە، دوای بڕیاری SEC لە مارسی ٢٠١٧، نرخی بیتکۆین ١٦٪ دابەزی.",
+      "نموونەی ڕووداوی تۆڕ: نوێکردنەوەی Fusakaی ئەتێریۆم لە ٣ی دیسەمبەری ٢٠٢٥ لەسەر تۆڕی سەرەکی چالاک بوو و نرخی ئەتەر بە شێوەیەکی کاتی لە ٢,٧٠٠ بۆ ٣,٢٠٠ دۆلار بازیدا، لە کاتێکدا بیتکۆین لە هەمان هەفتەدا نزیکەی ٢٪ دابەزی."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خشتەی ڕووداو، جیاکردنەوەی گۆڕانکاری و بودجەی مەترسی",
+     "t": [
+      "خشتەی ڕووداو دروست بکەن: هاردفۆرکەکان، وادەی کۆتاییهاتنی بژاردە گەورەکان، وادەکان و کاتی جێبەجێکردنی ڕێساکان بە سەرچاوەی فەرمی تۆمار بکەن و ڕووداوە لەناکاوەکان بە جیا نیشانە بکەن.",
+      "بۆ هەر ڕووداوێکی کاتدار، نوسانی گریمانەیی ئەو وادەیەی کە ڕووداوەکە لەخۆ دەگرێت لەگەڵ نوسانی بنەڕەتی ڕۆژانی ئاسایی بەراورد بکەن و گۆڕانکاریی ڕۆژی ڕووداو لە جیاوازیی دوو گۆڕانکارییەکە دەربهێنن.",
+      "گەڕانەوەی نائاسایی بەراورد بە پێوەرێک (بۆ نموونە بیتکۆین بۆ ئاڵتکۆینەکان) لە پەنجەرە کورتەکانی دەوروبەری ڕووداوەکەدا بپێون، نەک بە گۆڕانی خاوی نرخ.",
+      "قەبارەی پۆزیشن بە جۆرێک ڕێک بخەن کە جووڵەی لادانێکی پێوانەیی ڕۆژی ڕووداو لە بودجەی مەترسیی پێشوەختە دیاریکراو زیاتر نەبێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: گۆڕانکاریی ڕووداو و قەبارەی پۆزیشن",
+     "t": [
+      "١) مەودای تا ئاستەکانی بژاردە: لە ٤٦,٧١٦ دۆلار لە ١١ی دیسەمبەر تا داخستنی ٤٨٠٣٣.٧٧ دۆلار لە ٢٢ی دیسەمبەر، بیتکۆین ٢.٨٢٪ بەرزبووەتەوە. لە کاتی ڕاپۆرتەکەدا، مەودای نرخ تا نرخی جێبەجێکردنی ٤٥,٠٠٠ دۆلار تەنها ٣.٦٧٪ بوو؛ واتە کۆبوونەوەی پۆزیشنەکان لە نزیکی نرخی ئێستادایە.",
+      "٢) گۆڕانکاریی کۆی گشتی: گریمانە بکەن نوسانی گریمانەیی ساڵانەی بژاردەی ٧ ڕۆژەی کە ڕۆژی ڕووداوەکە لەخۆ دەگرێت ٦٥٪ و نوسانی بنەڕەتی ڕۆژانی ئاسایی ٥٠٪ بێت (هەردووکیان گریمانەیین). گۆڕانکاریی کۆی ٧ ڕۆژ یەکسانە بە ٨١.٠٣ و گۆڕانکاریی ٦ ڕۆژی ئاسایی یەکسانە بە ٤١.١٠ (بەپێی سەدی بە توانای دوو).",
+      "٣) گۆڕانکاریی ڕۆژی ڕووداو: جیاوازیی دوو ژمارەکە ٣٩.٩٣یە. جووڵەی لادانێکی پێوانەیی چاوەڕوانکراوی ڕۆژی ڕووداو، ڕەگی دووەمی ئەم ژمارەیەیە کە بە دوو هەنگاوی ڕێگەی نیوتن (لە ٦ بۆ ٦.٣٣ و پاشان ٦.٣٢) نزیکەی ٦.٣٢٪ بەدەست دێت؛ پشکنین: ٦.٣٢ بە توانای دوو نزیکەی ٣٩.٩٤یە. ئەم ژمارەیە لەگەڵ جووڵەی ڕاستەقینەی ٦.٦٣٪ی بیتکۆین لە ٢٢ی دیسەمبەردا هاوئاستە.",
+      "٤) قەبارەی پۆزیشن: بۆ هەژماری گریمانەیی ١٠,٠٠٠ دۆلاری بە بودجەی مەترسیی ١٪ واتە ١٠٠ دۆلار، ئەگەر جووڵەی لادانێکی پێوانەیی ڕۆژی ڕووداو ٦.٣٢٪ بێت، ئەوپەڕی قەبارەی پۆزیشن نزیکەی ١٥٨٢.٢٨ دۆلارە.",
+      "٥) پێوانەی ڕووداوی تۆڕ: بازدانی کاتیی ئەتەر لە ٢,٧٠٠ بۆ ٣,٢٠٠ دۆلار دوای Fusaka یەکسان بوو بە ١٨.٥٢٪؛ نزیکەی سێ هێندەی جووڵەی لادانێکی پێوانەیی قۆناغی ٣. واتە ڕووداوی ڕاستەقینە دەتوانێت لە خەمڵاندنی گریمانەیی زۆر گەورەتر بێت و بودجەی مەترسی دەبێت بەرگەی جووڵە چەند لادانە پێوانەییەکان بگرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "گرنگترین هەواڵە ڕێکخستنییەکان زۆربەی کات کاتدار نین؛ کاریگەرییەکەیان لە نوسانی گریمانەییدا لەپێشەوە نرخ بۆ دانانرێت و ڕەنگە بە شێوەی کەلێنی نرخ لە دەرەوەی کاتژمێرە چالاکەکانی ئێوە ڕوو بدات. لە بەڵگەکانی BIS، دابەزینی ١٦٪ی بیتکۆین دوای بڕیارێکی SEC نموونەی هەمان مەترسییە.",
+      "ئاستی «ئەوپەڕی ئازار» (Max Pain) کە بۆ وادەی ٢٥ی دیسەمبەر نزیکەی ٦٦,٠٠٠ دۆلار ئاماژەی پێ کراوە، نزیکەی ١٩,٠٠٠ دۆلار بەرزتر بوو لە نرخی کاتی ڕاپۆرتەکە؛ ئەم جۆرە ئاستانە پێشبینیی نرخ نین و نابێت بنەمای بڕیار بن.",
+      "نوسانە گریمانەییەکانی ٦٥٪ و ٥٠٪ لەم نموونە گریمانەییەدا هەن؛ پێش هەر ژماردنێک، نوسانی گریمانەیی ڕاستەقینەی هەر وادەیەک لە داتاکانی بازاڕی بژاردە بخوێننەوە و کەمیی نەقدینەی پشووەکانی کۆتایی ساڵ لەبەرچاو بگرن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەموو ڕووداوەکانی تۆڕ و ڕێکخستنەکانی هەفتەکانی داهاتووتان بە کات و سەرچاوەی فەرمییەوە تۆمار کردووە؟",
+    "ڕووداوە کاتدارەکانتان لە ڕووداوە لەناکاوەکان جیا کردووەتەوە؟",
+    "گۆڕانکاریی ڕۆژی ڕووداوتان لە جیاوازیی گۆڕانکاریی وادەکان دەرهێناوە؟",
+    "قەبارەی پۆزیشنتان بە جووڵەی لادانێکی پێوانەیی و چەند لادانە پێوانەییی ڕووداو تاقی کردووەتەوە؟",
+    "گەڕانەوەی نائاساییتان بەراورد بە پێوەری بازاڕ پێوانە کردووە، نەک بە گۆڕانی خاوی نرخ؟"
+   ],
+   "mistakes": [
+    "گشتاندنی کاردانەوەی هاردفۆرکێک یان هەواڵێکی ڕێکخستن بۆ هەموو ڕووداوە هاوشێوەکان.",
+    "بنەما دانانی ئاستی ئەوپەڕی ئازاری بژاردە وەک ئامانجی نرخ.",
+    "پشتگوێخستنی مەترسیی کەلێنی نرخ لە هەواڵە لەناکاوەکان و کاتژمێرە کەم نەقدینەکاندا.",
+    "یەکسان دانانی نوسانی ڕۆژی ڕووداو لەگەڵ نوسانی ڕۆژانی ئاسایی."
+   ],
+   "terms": [
+    [
+     "Event Study",
+     "ڕێگەیەک بۆ پێوانەکردنی کاریگەریی ڕووداوێک لەسەر بەهای دارایی لە ڕێگەی لێکۆڵینەوەی نرخەکان و گەڕانەوە نائاساییەکانی دەوروبەری ڕێکەوتی ڕووداوەکە."
+    ],
+    [
+     "Event Variance",
+     "بازدانی گۆڕانکاریی پەیوەست بە ڕۆژی ڕووداو کە لە جیاوازیی گۆڕانکاریی کۆی وادە و گۆڕانکاریی ئاسایی ڕۆژانە بەدەست دێت."
+    ],
+    [
+     "Max Pain",
+     "نرخی جێبەجێکردن کە تێیدا زۆرترین بەهای بژاردە کراوە بێ بەهاکان کۆتاییان دێت؛ نیشاندەرێکی وەسفییە و نەک پێشبینیکەر."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1552,5 +1720,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:26:37+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:27:44+00:00"
+  }
  }
 }

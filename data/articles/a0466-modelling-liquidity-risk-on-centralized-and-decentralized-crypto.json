@@ -377,6 +377,174 @@
      "مارپیچ نقدینگی؛ تقویت متقابل افت نقدینگی بازار و افت نقدینگی تأمین مالی که به خشک شدن ناگهانی بازار می‌انجامد."
     ]
    ]
+  },
+  "en": {
+   "title": "Liquidity Risk Modeling in Centralized and Decentralized Exchanges",
+   "dek": "A tutorial on quantifying liquidity risk across two crypto market architectures: learn how to calculate price impact in a centralized exchange limit order book and a constant product decentralized exchange liquidity pool, and test it against the December 2026 stress scenario.",
+   "sections": [
+    {
+     "h": "A Volatile December and the Depth That Vanishes When Needed Most",
+     "t": [
+      "Bitcoin dropped approximately 22.6% in the first week of December 2026, registering a Saturday low of 41,310 USD, which is 67% below the cycle peak. Despite the price decline, open interest in perpetual futures reached a one-year high, and the options market for the December 11 expiry priced a range of roughly 38,000 to 50,000 USD.",
+      "Two weeks later, on December 22, Bitcoin closed at 48,033.77 USD with a one-day gain of 6.63%; Ethereum stood at 1,546.79 USD, and Solana at 60.41 USD, with all three remaining negative compared to a month prior (-21.6%, -10.3%, and -14.59%, respectively). Such volatility serves as a true test of exchange liquidity: the question is not how many orders reside in the book on a calm day, but how much of that liquidity remains on a shock day."
+     ]
+    },
+    {
+     "h": "Two Liquidity Architectures: Centralized Order Book and Automated Market Maker",
+     "t": [
+      "In a centralized exchange (CEX), liquidity aggregates in a limit order book, where market makers provide quotes via buy and sell orders surrounding the mid-price. A common metric is the 1% depth, representing the total volume of bids and asks within 1% of the mid-price; when this depth shrinks, an identical trade size generates a larger price movement. CEX liquidity risk comprises two layers: market risk (price slippage) and institutional risk (withdrawal halts or exchange insolvency).",
+      "In a decentralized exchange (DEX) utilizing a constant product automated market maker (AMM), two assets are held in a pool according to the relation x × y = k, with prices derived from the ratio of their balances. Price slippage here is computed via a deterministic formula and depends on the ratio of the trade size to the pool balance. DEX-specific risks include fixed network fees (gas), front-running, and rapid withdrawal by liquidity providers."
+     ]
+    },
+    {
+     "h": "Research Evidence on CEX and DEX Market Quality and the Liquidity Spiral",
+     "t": [
+      "Analyzing 95.8 million interactions on Uniswap, the largest decentralized exchange on Ethereum, Lehar and Parlour demonstrated the absence of long-lived arbitrage opportunities and identified the conditions under which an AMM outperforms a limit order book market.",
+      "Barbon and Ranaldo compared CEX and DEX market quality across two dimensions: transaction costs and deviations from the no-arbitrage condition. They found that fixed network fees penalize small trades and create persistent arbitrage deviations, whereas the DEX offers more competitive costs for larger trades; furthermore, innovations that increase liquidity provisioning flexibility have improved DEX market quality.",
+      "Brunnermeier and Pedersen showed that market liquidity, or the ease of trading, depends on the funding liquidity of traders; under certain conditions, margin requirements become destabilizing, causing the two types of liquidity to reinforce each other and form a \"liquidity spiral.\" This mechanism explains why liquidity suddenly dries up, mirroring how open interest in December reached a one-year high concurrently with the price crash."
+     ]
+    },
+    {
+     "h": "A Three-Layer Liquidity Risk Model for Comparing CEX and DEX",
+     "t": [
+      "Execution Cost Layer: For a CEX, estimate slippage using order book depth and the prevailing spread; for a DEX, calculate it using the pool formula, pool fee, and fixed network fee.",
+      "Stress Scenario Layer: Shrink the depth by a reduction factor of, for instance, 30%—matching the decline reported in 2% cumulative depth—and re-evaluate slippage.",
+      "Institutional and Technical Risk Layer: Record the probability of withdrawal halts in CEX, alongside smart contract risk or liquidity provider withdrawal in DEX, separately rather than aggregating them into a single slippage figure.",
+      "Align Trade Size with Architecture: As evidence shows, small trades suffer disproportionately from fixed network fees, whereas for larger trades, the DEX can be competitive."
+     ]
+    },
+    {
+     "h": "Real-Time Data Example: Slippage for a 100k USD Ethereum Buy Order in a Pool and an Order Book",
+     "t": [
+      "Step 1, Hypothetical AMM Pool: 1,000 Ethereum priced at 1,546.79 USD equals 1,546,790 Tether. A hypothetical buy order of 100,000 Tether brings the Tether balance to 1,646,790 and the Ethereum balance down to 939.28, yielding 60.72 Ethereum. The average execution price is 1,646.79 USD, the slippage relative to the mid-price is 6.47%, and the instantaneous pool price post-trade rises to 1,753.25 USD (13.35% higher) until arbitrageurs correct it.",
+      "Step 2, Hypothetical CEX Order Book: Assuming 2,000,000 USD in ask orders within 1% of the mid-price distributed uniformly, the same purchase moves the price by approximately 0.05%. With a 30% reduction in depth, depth falls to 1,400,000 USD and the price impact increases to 0.071%, or 1.43 times higher. Step 3, A hypothetical fixed network fee of 5 USD amounts to 0.5% for a 1,000 USD trade and merely 0.005% for a 100,000 USD trade.",
+      "Numerical Summary: In this hypothetical example, the 1,000-Ethereum pool is roughly 91 times more expensive for a 100,000 USD buy order than the stressed deep order book; however, the outcome is highly sensitive to pool size, and in a pool with concentrated liquidity or a larger balance, slippage drops dramatically. Real-world comparisons must always rely on live data from both markets simultaneously."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The visible depth in an order book during a market shock may pull back; when open interest is at a one-year high, a cascade of forced liquidations can consume the very liquidity you rely upon.",
+      "On a DEX, the instantaneous pool price following a large trade can temporarily disconnect from the broader market, and an order without a slippage limit may execute at the worst possible price; always set a maximum allowable slippage.",
+      "Centralized exchange institutional risk and decentralized exchange smart contract risk are unaccounted for in any slippage formula and must be managed independently. This content is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you calculated slippage for your actual trade size rather than a nominal volume?",
+    "Have you tested the depth reduction scenario under a market shock day?",
+    "On a DEX, have you determined the pool fee, network fee, and maximum allowable slippage?",
+    "Have you assessed CEX institutional risk and smart contract risk independently of slippage?",
+    "Have you examined the status of open interest and the probability of cascading liquidations?"
+   ],
+   "mistakes": [
+    "Relying on order book depth during calm hours to estimate order execution on a shock day.",
+    "Submitting a large order to a small AMM pool without calculating price slippage.",
+    "Ignoring fixed network fees on small-scale trades executed on a DEX.",
+    "Conflating price slippage risk with exchange insolvency or withdrawal halt risk."
+   ],
+   "terms": [
+    [
+     "Market Depth",
+     "Market Depth: The aggregate volume of buy and sell orders within a specified distance from the mid-price, indicating the order book's capacity to absorb trades."
+    ],
+    [
+     "Constant Product AMM",
+     "Constant Product Automated Market Maker: A liquidity pool that maintains a constant product of the balances of two assets and determines prices from their ratio."
+    ],
+    [
+     "Slippage",
+     "Price Slippage: The variance between the average execution price of an order and the pre-trade mid-price."
+    ],
+    [
+     "Liquidity Spiral",
+     "Liquidity Spiral: The mutual reinforcement of declining market liquidity and declining funding liquidity, leading to a sudden dry-up of market liquidity."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی مەترسیی نەقدینەیی لە بۆرسە ناوەندگەر و نا-ناوەندگەرەکاندا",
+   "dek": "فێرکاریی پێوانەکردنی مەترسیی نەقدینەیی لە دوو تەلارسازیی بازاڕی دراوی دیجیتاڵیدا: فێربن چۆن لاریی نرخ (Slippage) لە کتێبی فەرمانەکانی بۆرسەی ناوەندگەر و لە حەوزی لێکدانی نەگۆڕی بۆرسەی نا-ناوەندگەردا حیساب بکەن و لە سیناریۆی گوشاری دیسەمبەری 2026 تاقی بکەنەوە.",
+   "sections": [
+    {
+     "h": "دیسەمبەرێکی پڕگوشار و ئەو قووڵاییەی کە لە کاتی پێویستدا ون دەبێت",
+     "t": [
+      "بیتکۆین لە هەفتەی یەکەمی دیسەمبەری 2026 نزیکەی 22.6٪ دابەزی و نزمترین ئاستی ڕۆژی شەممە لە 41310 دۆلاردا تۆمار کرا، واتە 67٪ نزمتر لە لووتکەی سووڕەکە. سەرەڕای دابەزینی نرخ، پۆزیسیۆنە کراوەکانی داهاتوو (Futures) بەپێی بیتکۆین گەیشتە بەرزترین ئاستی ساڵێک و بازاڕی بژاردەکان (Options) بۆ بەرواری 11ی دیسەمبەر بازنەی نزیکەی 38000 تا 50000 دۆلاریان نرخاند.",
+      "دوو هەفتە دواتر، لە 22ی دیسەمبەردا، بیتکۆین لە 48033.77 دۆلار بە گەشەی ڕۆژانەی 6.63٪ داخرا؛ ئیتیریۆم لە 1546.79 دۆلار و سۆلانا لە 60.41 دۆلار بوون و هەرسێکیان بەراورد بە مانگێک پێشتر نەرێنی مانەوە (-21.6، -10.3 و -14.59٪). ئەم جۆرە نوسانە تاقیکردنەوەیەکی ڕاستەقینەی نەقدینەیی بۆرسەکانە: پرسیارەکە ئەوە نییە کە لە ڕۆژێکی ئارامدا چەند فەرمان لە کتێبەکەدا هەیە، بەڵکو ئەوەیە کە لە ڕۆژی شۆکدا چەند لەو نەقدینەیە دەمێنێتەوە."
+     ]
+    },
+    {
+     "h": "دوو تەلارسازیی نەقدینەیی: کتێبی فەرمانی ناوەندگەر و بازاڕسازی خۆکار",
+     "t": [
+      "لە بۆرسەی ناوەندگەر (CEX) نەقدینەیی لە کتێبی فەرمانی سنووردار (Limit Order Book) کۆ دەبێتەوە و بازاڕسازەکان بە فەرمانی کڕین و فرۆشتن لە دەوروبەری نرخی ناوەند دابینی دەکەن. پێوەرە باوەکەی قووڵایی 1٪ـە، واتە کۆی فەرمانەکانی کڕین و فرۆشتن لە مەودای 1٪ـی نرخی ناوەند؛ کاتێک ئەم قووڵاییە کەم دەبێتەوە، هەمان قەبارەی مامەڵە جووڵەیەکی گەورەتری نرخ دروست دەکات. مەترسیی نەقدینەیی CEX دوو چینە: مەترسیی بازاڕ (لاریی نرخ) و مەترسیی دامەزراوەیی (ڕاگرتنی کێشانەوە یان مایەپووچبوونی بۆرسەکە).",
+      "لە بۆرسەی نا-ناوەندگەر (DEX) بە بازاڕسازی خۆکار (AMM) لە جۆری لێکدانی نەگۆڕ، دوو دارایی لە حەوزێکدا بە پەیوەندیی x × y = k دەهێڵرێنەوە و نرخ لە ڕێژەی یەدەگەکانەوە بەدەست دێت. لاریی نرخ لێرەدا بە فۆرمولەیەکی دیاریکراو حیساب دەکرێت و بەندە بە ڕێژەی قەبارەی مامەڵەکە بە یەدەگی حەوزەکەوە. مەترسییە تایبەتەکانی DEX بریتین لە کرێی نەگۆڕی تۆڕ (Gas)، مامەڵەی پێشوەختە و دەرچوونی خێرای دابینکەرانی نەقدینەیی."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی لەسەر کوالێتیی بازاڕی CEX و DEX و گێژەلووکەی نەقدینەیی",
+     "t": [
+      "Lehar و Parlour بە کۆکردنەوەی 95.8 ملیۆن کارلێک لە یونی‌سواپ، گەورەترین بۆرسەی نا-ناوەندگەر لەسەر ئیتیریۆم، نیشانیان دا کە دەرفەتی ئاربیتراژی درێژخایەن بوونی نییە و ئەو بارودۆخانەیان دیاری کرد کە تێیدا AMM لە بازاڕی کتێبی فەرمانی سنووردار باشتر کار دەکات.",
+      "Barbon و Ranaldo کوالێتیی بازاڕی CEX و DEXـیان لە دوو ڕووی تێچووی مامەڵە و لادان لە مەرجی نەبوونی ئاربیتراژ بەراورد کرد: کرێی نەگۆڕی تۆڕ گوشار دەخاتە سەر مامەڵە بچووکەکان و لادانی ئاربیتراژیی بەردەوام دروست دەکات، لە کاتێکدا بۆ مامەڵە گەورەترەکان DEX تێچووی کێبڕکێکارانەتری هەیە؛ ئەو داهێنانانەی کە نەرمی و نیانیی دابینکردنی نەقدینەیی بەرز دەکەنەوە، کوالێتیی بازاڕی DEXـیان باشتر کردووە.",
+      "Brunnermeier و Pedersen نیشانیان دا کە نەقدینەیی بازاڕ، واتە ئاسانیی مامەڵەکردن، بەندە بە نەقدینەیی دابینکردنی دارایی مامەڵەکاران؛ لە هەندێک بارودۆخدا پارەی زامن (Margin) ناجێگیرکەرە و دوو جۆر نەقدینەیی یەکتر بەهێز دەکەن و «گێژەلووکەی نەقدینەیی» دروست دەکەن. ئەم میکانیزمە ڕوونی دەکاتەوە بۆچی نەقدینەیی لەناکاو وشک دەبێت؛ و لە دیسەمبەردا پۆزیسیۆنە کراوەکانی داهاتوو هاوکات لەگەڵ دابەزینی نرخ گەیشتە بەرزترین ئاستی ساڵێک."
+     ]
+    },
+    {
+     "h": "مۆدێلی سێ چینیی مەترسیی نەقدینەیی بۆ بەراوردکردنی CEX و DEX",
+     "t": [
+      "چینی تێچووی جێبەجێکردن: لە CEX لاریی نرخ لە قووڵایی کتێب و سپریدی بەرزی کتێبەکە مەزەندە بکەن؛ لە DEX لە فۆرمولەی حەوز، کرێی حەوز و کرێی نەگۆڕی تۆڕ حیسابی بکەن.",
+      "چینی سیناریۆی گوشار: قووڵاییەکە بە ڕێژەی کەمکردنەوەی بۆ نموونە 30٪، هەمان ئەو دابەزینەی لە قووڵایی کۆکراوەی 2٪ ڕاپۆرت کراوە، بچووک بکەنەوە و لاریی نرخەکە دووبارە بپێون.",
+      "چینی مەترسیی دامەزراوەیی و تەکنیکی: ئەگەری ڕاگرتنی کێشانەوە لە CEX و مەترسیی گرێبەستی زیرەک یان دەرچوونی دابینکەرانی نەقدینەیی لە DEX بە جیا، نەک لە چوارچێوەی ژمارەیەکی لاریی نرخ، تۆمار بکەن.",
+      "قەبارەی مامەڵەکە لەگەڵ تەلارسازییەکەدا بگونجێنن: بەپێی بەڵگەکان، مامەڵە بچووکەکان لە کرێی نەگۆڕی تۆڕ زیاتر زیان دەبینن و بۆ مامەڵە گەورەترەکان DEX دەتوانێت کێبڕکێکار بێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لاریی کڕینی 100 هەزار دۆلاری ئیتیریۆم لە حەوز و کتێبی فەرماندا",
+     "t": [
+      "هەنگاوی 1، حەوزی گریمانەیی AMM: 1000 ئیتیریۆم و بە نرخی 1546.79 دۆلار، 1546790 تێتەر. کڕینی گریمانەیی 100000 تێتەری، یەدەگی تێتەر دەگەیەنێتە 1646790 و یەدەگی ئیتیریۆم دەگەیەنێتە 939.28؛ کەواتە 60.72 ئیتیریۆم وەردەگیرێت. نرخی ناوەندی جێبەجێکردن 1646.79 دۆلار و لاریی نرخ بەراورد بە نرخی ناوەند 6.47٪ـە و نرخی لەحزەیی حەوزەکە دوای مامەڵەکە دەگاتە 1753.25 دۆلار، واتە 13.35٪ بەرزتر، تا ئاربیتراژگەرەکان بیگەڕێننەوە.",
+      "هەنگاوی 2، کتێبی فەرمانی گریمانەیی CEX: ئەگەر لە مەودای 1٪ـی نرخی ناوەند لە لای فرۆشتن 2000000 دۆلار فەرمان هەبێت و فەرمانەکان بە یەکسانی دابەش بووبن، هەمان کڕین نزیکەی 0.05٪ نرخەکە دەجووڵێنێت. بە دابەزینی 30٪ـی قووڵایی، قووڵاییەکە دەگاتە 1400000 دۆلار و کاریگەریی نرخییەکە دەگاتە 0.071٪، واتە 1.43 هێندە. هەنگاوی 3، کرێی نەگۆڕی گریمانەیی تۆڕی 5 دۆلاری بۆ مامەڵەی 1000 دۆلاری 0.5٪ و بۆ مامەڵەی 100000 دۆلاری تەنها 0.005٪ـە.",
+      "کۆتاییهێنان بە ژمارە: لەم نموونە گریمانەییەدا، حەوزی 1000 ئیتیریۆمی بۆ کڕینی 100000 دۆلاری نزیکەی 91 هێندە گرانترە لە کتێبی قووڵی پڕگوشار؛ بەڵام ئەنجامەکە بە توندی بە قەبارەی حەوزەکەوە بەندە و لە حەوزێکدا بە نەقدینەیی ناوەندگەر یان یەدەگی گەورەتر، لاریی نرخ بە شێوەیەکی بەرچاو کەم دەبێتەوە. بەراوردی ڕاستەقینە هەمیشە بە داتای هەمان لەحزە لە هەردوو بازاڕەکە ئەنجام بدرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "قووڵایی نیشاندراو لە کتێبی فەرماندا لە لەحزەی شۆکدا ڕەنگە پاشەکشە بکات؛ کاتێک پۆزیسیۆنە کراوەکانی داهاتوو لە بەرزترین ئاستی ساڵێکدایە، زنجیرەی یەکلاییکردنەوەی ناچاری (Liquidation) دەتوانێت هەمان ئەو نەقدینەییە بەکار بهێنێت کە تۆ حسابت لەسەر کردووە.",
+      "لە DEX، نرخی لەحزەیی حەوزەکە دوای مامەڵەیەکی گەورە دەتوانێت بە کاتی لە بازاڕ دوور بکەوێتەوە و فەرمانی بێ سنووری لاریی نرخ، بە خراپترین نرخی مومکین جێبەجێ بکرێت؛ هەمیشە ئەوپەڕی لاریی ڕێگەپێدراو دیاری بکەن.",
+      "مەترسیی دامەزراوەیی بۆرسەی ناوەندگەر و مەترسیی گرێبەستی زیرەک لە بۆرسەی نا-ناوەندگەردا لە هیچ فۆرمولەیەکی لاریی نرخدا نابینرێن و دەبێت بە جیا بەڕێوە ببرێن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "لاریی نرخەکەت بۆ قەبارەی ڕاستەقینەی مامەڵەکەت حیساب کردووە، نەک بۆ قەبارەی سیمبۆلی؟",
+    "سیناریۆی کەمبوونەوەی قووڵایی لە ڕۆژی شۆکدا تاقی کردووەتەوە؟",
+    "لە DEX، کرێی حەوز، کرێی تۆڕ و ئەوپەڕی لاریی ڕێگەپێدراوت دیاری کردووە؟",
+    "مەترسیی دامەزراوەیی بۆرسەی ناوەندگەر و مەترسیی گرێبەستی زیرەکت بە جیا لە لاریی نرخ هەڵسەنگاندووە؟",
+    "دۆخی پۆزیسیۆنە کراوەکانی داهاتوو و ئەگەری یەکلاییکردنەوەی زنجیرەییت لێک داوەتەوە؟"
+   ],
+   "mistakes": [
+    "پشت بەستن بە قووڵایی کتێب لە کاتژمێرە ئارامەکاندا بۆ مەزەندەکردنی جێبەجێکردنی فەرمان لە ڕۆژی شۆکدا.",
+    "ناردنی فەرمانی گەورە بۆ حەوزی بچووکی AMM بەبێ حیسابکردنی لاریی نرخ.",
+    "گوێنەدان بە کرێی نەگۆڕی تۆڕ لە مامەڵە بچووکەکاندا لەسەر DEX.",
+    "تێکەڵکردنی مەترسیی لاریی نرخ لەگەڵ مەترسیی مایەپووچبوون یان ڕاگرتنی کێشانەوەی بۆرسەکە."
+   ],
+   "terms": [
+    [
+     "Market Depth",
+     "قووڵایی بازاڕ؛ کۆی فەرمانەکانی کڕین و فرۆشتن لە مەودایەکی دیاریکراوی نرخی ناوەند کە توانای کتێبەکە بۆ هەڵمژینی مامەڵە نیشان دەدات."
+    ],
+    [
+     "Constant Product AMM",
+     "بازاڕسازی خۆکاری لێکدانی نەگۆڕ؛ حەوزێک کە لێکدانی یەدەگی دوو دارایی نەگۆڕ ڕادەگرێت و نرخ لە ڕێژەی ئەوانەوە دیاری دەکات."
+    ],
+    [
+     "Slippage",
+     "لاریی نرخ (Slippage)؛ مەودای نێوان نرخی ناوەندی جێبەجێکردنی فەرمان و نرخی ناوەند پێش مامەڵەکە."
+    ],
+    [
+     "Liquidity Spiral",
+     "گێژەلووکەی نەقدینەیی؛ بەهێزکردنی یەکترانەی دابەزینی نەقدینەیی بازاڕ و دابەزینی نەقدینەیی دابینکردنی دارایی کە دەبێتە هۆی وشکبوونی لەناکاوی بازاڕ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2051,5 +2219,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:20:30+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:20:33+00:00"
+  }
  }
 }

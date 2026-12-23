@@ -417,6 +417,176 @@
      "مبادلهٔ هم‌زمان ارز در زمان حال و قرارداد بازگرداندن آن در آینده؛ ابزار اصلی تأمین دلار مصنوعی."
     ]
    ]
+  },
+  "en": {
+   "title": "Cross-Currency Basis Swaps and USD Liquidity Pressure",
+   "dek": "Understand how the Cross-Currency Basis reflects the true cost of 'synthetic dollars,' why it becomes more negative as the dollar strengthens and the year-end approaches, and how to calculate it step-by-step using this week's interest rates and exchange rates.",
+   "sections": [
+    {
+     "h": "Context: Expensive Dollars on the Eve of Year-End",
+     "t": [
+      "On December 9, the Federal Reserve raised the target range for the federal funds rate by 25 basis points to 4 to 4.25 percent (range ceiling: 4 plus one-quarter, i.e., 4.25 percent). The European Central Bank raised the deposit rate from 2.50 to 2.75 percent on December 17, and the Bank of Japan increased its policy rate from 1.25 to 1.50 percent one day later, effective December 21.",
+      "Simultaneously, the dollar remained on track for its eighth consecutive week of gains, with the dollar index rising above 106.6. According to site data, this index closed at 106.16 on December 21, marking a 7.85 percent gain over the year; EUR/USD closed at 1.069 (a 9.14 percent annual decline and a decline in 13 of the last 14 weeks), and USD/JPY stands at 161.684, remaining above the 160 level maintained since the beginning of December.",
+      "As the dollar consistently appreciates, non-U.S. banks and investors holding dollar-denominated assets but liabilities in euros or yen turn to the currency swap market to secure dollars. The price of this 'swap-borrowed' dollar is exactly what the basis indicates; the end of the calendar year, when bank balance sheets are window-dressed for reporting, makes this price more sensitive."
+     ]
+    },
+    {
+     "h": "Concept: Covered Interest Parity and the Gap Called Basis",
+     "t": [
+      "Covered Interest Parity (CIP) states that the forward rate should exactly reflect the interest rate differential between two currencies: F/S equals (1 + USD rate × τ) divided by (1 + other currency rate × τ), where τ is the duration of the period in years. If this relationship holds, it makes no difference whether you borrow dollars directly or borrow euros and convert them to dollars via a swap.",
+      "The cross-currency basis swap is the gap between these two paths. In this article, we define it as follows: the direct USD rate minus the implied USD rate in the swap. A negative basis means the synthetic dollar is more expensive than the cash dollar; the more negative it is, the more intense the unhedged demand for dollars and the lower the balance sheet capacity of intermediaries for arbitrage.",
+      "The sign convention is not identical across data sources; some define the basis as the spread added to the non-dollar currency leg. Before comparing two sources, reconcile the sign definition and the maturity."
+     ]
+    },
+    {
+     "h": "Research Evidence: Arbitrage That Does Not Close and the Dollar Triangle",
+     "t": [
+      "Du, Tepper & Verdelhan (2018) in the Journal of Finance showed that deviations from CIP have created large, persistent, and systematic arbitrage opportunities in one of the world's largest markets, which cannot be explained for major currencies by credit risk or transaction costs. These deviations are particularly strong for contracts that sit on bank balance sheets at the end of the quarter; a sign of the causal effect of banking regulations on asset prices.",
+      "Avdjiev, Du, Koch & Shin (2019) documented a 'triangular relationship': a stronger dollar is associated with larger deviations from CIP and a reduction in cross-border dollar lending by banks. Their interpretation is that the dollar is a key thermometer of risk-taking capacity in global capital markets.",
+      "Putting these two findings together with today's data is clear: eight weeks of consecutive dollar growth and the approach of year-end are exactly the two conditions that research has associated with a more negative basis. This is a historical correlation, not a definitive prediction for the coming days."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Monitoring USD Liquidity Pressure in Four Steps",
+     "t": [
+      "Calculate the theoretical CIP forward using matching-maturity money market rates (SOFR, €STR, and TONA). Policy rates are only initial approximations and may differ from market rates by several dozen basis points.",
+      "Compare market swap points with theoretical points and derive the implied USD rate and then the basis in basis points from the difference.",
+      "Read the maturity structure: a jump in the one-week or one-month basis that crosses the year-end is usually a temporary balance sheet effect; a persistently negative one-year basis is a sign of structural demand for dollar hedging.",
+      "Interpret the basis alongside the dollar index and cross-border lending data; according to the triangular finding, the alignment of these three signals is stronger than any of them individually.",
+      "Basis arbitrage requires balance sheet and regulatory capital and is not executable for the retail trader; its utility for us is 'reading liquidity pressure.'"
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Three-Month EUR/USD Forward and Yen Hedging Cost",
+     "t": [
+      "Step 1, USD rate: The median of the Fed's target range is 4.125 percent. For a hypothetical 90-day period with a 360-day basis, the USD factor is 1.0103125, and with the European deposit rate (2.75 percent), the euro factor becomes 1.006875.",
+      "Step 2, Theoretical forward: With EUR/USD at 1.069, the three-month CIP forward is 1.07265, meaning about 36.5 pips of positive swap points, which merely reflects the higher USD rate.",
+      "Step 3, Basis: Assume the market forward is 6 pips (0.0006, hypothetical) higher than the theoretical value, i.e., 1.07325. The implied USD rate in the swap becomes 4.351 percent, and the basis equals negative 0.226 percent or negative 22.6 basis points; meaning the synthetic dollar ends up costing about 22.6 basis points more annually than the cash dollar.",
+      "Step 4, Japanese investor: The USD-JPY rate differential is 2.625 percentage points. With a hypothetical basis of negative 30 basis points, the annual cost of currency hedging becomes 2.925 percent. If this investor buys 10-year U.S. Treasuries with a yield of 5.02 percent and hedges currency risk with a short-term swap, the hedged yield is about 2.095 percent; only 0.595 percentage points higher than Japan's 1.50 percent policy rate.",
+      "Conclusion: The same gap we saw in Step 3 is directly subtracted from the hedged investor's return in Step 4. A more negative basis reduces the hedged return and makes foreign demand for dollar-denominated bonds more sensitive."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The policy rate is not the same as the matching-maturity money market rate; a few basis points of error in the input shifts the calculated basis by the same amount. For serious analysis, use matching-maturity OIS rates.",
+      "End-of-quarter and year-end jumps are, according to evidence, more related to balance sheet constraints and often revert after the reporting date passes; generalizing them to a long-term trend is a mistake.",
+      "The basis is a liquidity thermometer, not a predictor of the direction of EUR/USD or USD/JPY. Without out-of-sample testing, do not turn it into a trading rule. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have selected the rates for both currencies of the same type (OIS or interbank) and with the same maturity.",
+    "I have checked the basis sign convention in the data source.",
+    "I have determined whether the contract maturity crosses the end of the quarter or the end of the year.",
+    "I have read the basis simultaneously with the dollar index and cross-border lending data.",
+    "I have subtracted the hedging cost from the foreign asset yield, not just the interest rate differential."
+   ],
+   "mistakes": [
+    "Equating positive swap points with 'the dollar being expensive'; the main part of swap points is just the interest rate differential.",
+    "Using the policy rate instead of the matching-maturity market rate and drawing conclusions from a few basis points of difference.",
+    "Interpreting a one-week year-end jump as a structural liquidity crisis.",
+    "Forgetting the basis in the calculation of the hedged return of foreign bonds."
+   ],
+   "terms": [
+    [
+     "Cross-Currency Basis",
+     "The difference between the direct USD rate and the implied USD rate in a currency swap; a negative value means the synthetic dollar is more expensive."
+    ],
+    [
+     "Covered Interest Parity (CIP)",
+     "A parity that considers the forward to be solely a function of the spot rate and the interest rate differential; it has been persistently violated since 2008."
+    ],
+    [
+     "FX Swap",
+     "The simultaneous exchange of currency in the present and a contract to return it in the future; the primary tool for securing synthetic dollars."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "سواپی کراس-کەرنسی بێیسیس و پەستانی نقدینەی دۆلار",
+   "dek": "تێبگەن کە چۆن بێیسیس سوۆپی ارزی (Cross-Currency Basis) تێچووی ڕاستەقینەی «دۆلاری دەستکرد» دەردەخات، بۆچی هاوکات لەگەڵ بەهێزبوونی دۆلار و نزیکبوونەوەی کۆتایی ساڵ نەرێنی‌تر دەبێت، و چۆن ئەم هەفتەیە هەنگاو بە هەنگاو بە ڕێژەکانی سوود و نرخی ئاڵوگۆڕی دراو هەژماری بکەیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دۆلاری گران لە ئاستی کۆتایی ساڵدا",
+     "t": [
+      "فیدڕال ڕەزەو لە 9ی کانوونی یەکەمدا مەودای ئامانجی ڕێژەی سوودی فیدڕالی بە 25 خاڵی بنەڕەتی بەرزکردەوە و گەیاندیە 4 تا 4.25 درصد (سەقفی مەودا: 4 سەرجەم یەک لەسەر چوار، واتە 4.25 درصد). بانکی ناوەندی ئەوروپا لە 17ی کانوونی یەکەمدا ڕێژەی سوودی سپاردنی لە 2.50 بۆ 2.75 درصد بەرزکردەوە و بانکی ناوەندی ژاپۆن ڕۆژێک دواتر ڕێژەی سیاسەتی لە 1.25 بۆ 1.50 درصد بەرزکردەوە کە لە 21ی کانوونی یەکەمەوە جێبەجێ دەبێت.",
+      "هاوکات، دۆلار لە ڕێڕەوی هەشتەمین هەفتەی بەدوای یەکی گەشەدا جێگیر بوو و پێوەرەی دۆلار لە 106.6 تێپەڕی. بەپێی داتای ماڵپەڕەکە، ئەم پێوەرەیە لە 21ی کانوونی یەکەمدا لە 106.16 داخرا و لە ماوەی یەک ساڵدا 7.85 درصد گەشەی کردووە؛ یۆرۆ/دۆلار لە 1.069 داخرا (9.14 درصد دابەزینی ساڵانە و دابەزین لە 13 هەفتە لە کۆی 14 هەفتەی ڕابردوودا) و دۆلار/یەن لە 161.684 دا دەبینرێت، واتە سەروو ئاستی 160 کە لە یەکەمی کانوونی یەکەمەوە پارێزراوە.",
+      "کاتێک دۆلار بە بەردەوامی گران دەبێت، بانکەکان و سەرمایەگوزارە نا-ئەمریکییەکانی خاوەن سامان بە دۆلار کە قەزاکەیان بە یۆرۆ یان یەنە، بۆ دابینکردنی دۆلار پەنا دەبەنە بەر بازاڕی سوۆپی ارزی. نرخی ئەم دۆلاره «قەرزکراوە لە ڕێگەی سوۆپەوە» هەمان ئەو شتەیە کە بێیسیس پیشانی دەدات؛ و کۆتایی ساڵی زایینی، کاتێک باڵانسی بانکەکان بۆ ڕاپۆرتکردن ڕێک دەخرێت، ئەم نرخە هەستیارتر دەکات."
+     ]
+    },
+    {
+     "h": "چەمک: یەکسانی سوودی پەخشکراو و ئەو کەلێنەی پێی دەوترێت بێیسیس",
+     "t": [
+      "یەکسانی سوودی پەخشکراو (Covered Interest Parity یان CIP) دەڵێت نرخی فۆروارد دەبێت بە وردی جیاوازی ڕێژەی سوودی دوو دراو دەربخات: F/S یەکسانە بە (1 + ڕێژەی دۆلار × τ) دابەش بە (1 + ڕێژەی دراوی تر × τ) کە تێیدا τ ماوەی ماوە بە پێای ساڵ. ئەگەر ئەم پەیوەندییە هەبێت، جیاوازی ناکات کە دۆلار ڕاستەوخۆ قەرز بکەیت یان یۆرۆ قەرز بکەیت و لە ڕێگەی سوۆپەوە بیگۆڕیت بۆ دۆلار.",
+      "بێیسیس سوۆپی ارزی هەمان کەلێنی ئەم دوو ڕێگایەیە. لەم وتارەدا بەم شێوەیە پێناسەی دەکەین: نرخی ڕاستەوخۆی دۆلار کەمکردنەوەی نرخی ناراستەوخۆی دۆلار لە سوۆپدا. بێیسیس نەرێنی واتە دۆلاری دەستکرد گرانترە لە دۆلاری نەقد؛ چەندە نەرێنی‌تر، خواست بۆ دۆلاری بێپەخش توندتر و توانای باڵانسی نێوەندگیرەکان بۆ ئاربیتراژ کەمتر.",
+      "ڕێککەوتنی نیشانە لە سەرچاوەکانی داتادا یەکنە؛ هەندێک بێیسیس بە سپریدی زیادکراو بۆ سەر بنەمای دراوی نادۆلاری پێناسە دەکەن. پێش بەراوردکردنی دوو سەرچاوە، پێناسەی نیشانە و کاتی پێگەیشتن هاوتا بکەن."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: ئەو ئاربیتراژەی کە ناخرێتەوە و سێگۆشەی دۆلار",
+     "t": [
+      "دوو، تەپەر و ڤێردێلهان (Du, Tepper & Verdelhan, 2018) لە Journal of Finance پیشانیان دا کە لادان لە CIP هەلی گەورە، پایەدار و ڕێکوپێکی ئاربیتراژی لە یەکێک لە گەورەترین بازاڕەکانی جیهاندا دروستکردووە و بۆ دراوە سەرەکییەکان بە مەترسی قەرز یان تێچووی مامەڵە شیدەکرێتەوە. ئەم لادانانە بەتایبەت بۆ گرێبەستەکان بەهێزترن کە لە کۆتایی وەرزدا لەسەر باڵانسی بانکەکان دەنیشنەوە؛ نیشانەیەک لە کاریگەری هۆکاری ڕێساکانی بانکی لەسەر نرخی سامانەکان.",
+      "ئۆدجیێڤ، دوو، کۆخ و شین (Avdjiev, Du, Koch & Shin, 2019) «پەیوەندییەکی سێگۆشەیی»یان تۆمار کرد: دۆلاری بەهێزتر هاوکارە لەگەڵ لادانی گەورەتر لە CIP و کەمکردنەوەی قەرزدانی سنوربەزێنی دۆلاری بانکەکان. شیکردنەوەی ئەوان ئەوەیە کە دۆلار پلەبەندی سەرەکی توانای بەرگەگرتنی مەترسییە لە بازاڕەکانی سەرمایەی جیهانیدا.",
+      "تەنیشت یەک دانانی ئەم دوو دۆزینەوەیە لەگەڵ داتای ئەمڕۆدا ڕوونە: هەشت هەفتە گەشەی بەدوای یەکی دۆلار و نزیکبوونەوەی کۆتایی ساڵ، هەمان ئەو دوو مەرجەن کە توێژینەوەکان پەیوەندییان بە بێیسیسی نەرێنی‌ترەوە هەبووە. ئەمە هاوکێشەیەکی مێژووییە، نەک پێشبینییەکی یەکجاری بۆ ڕۆژانی داهاتوو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چاودێریکردنی پەستانی نقدینەی دۆلار لە چوار هەنگاودا",
+     "t": [
+      "فۆرواردی تیۆری CIP لەگەڵ ڕێژەکانی بازاڕی پارە لە هەمان کاتی پێگەیشتن هەژمار بکەن (SOFR، €STR و TONA). ڕێژەکانی سیاسەت تەنها نزیککردنەوەی سەرەتاییەن و دەکرێت چەند دە خاڵی بنەڕەتی لە نرخی بازاڕ دوور بن.",
+      "خاڵەکانی سوۆپی بازاڕ لەگەڵ خاڵە تیۆرییەکان بەراورد بکەن و لە جیاوازییەکە، نرخی ناڕاستەوخۆی دۆلار و دواتر بێیسیس بۆ یەکەی بنەڕەتی بەدەست بهێنن.",
+      "پێکهاتەی کاتی پێگەیشتن بخوێننەوە: هەڵفڕینی بێیسیسی هەفتەیی یان مانگانەی کە لە کۆتایی ساڵ دەڕپەڕێت بە شێوەیەکی گشتی کاریگەری باڵانس و کاتییە؛ نەرێنی ماوەی بێیسیسی ساڵانە نیشانەی خواستی پێکهاتەییە بۆ پەخشکردنی دۆلار.",
+      "بێیسیس لە تەنیشت پێوەرەی دۆلار و داتای قەرزدانی سنوربەزێن لێکبدەنەوە؛ بەپێی دۆزینەوەی سێگۆشەیی، یەکڕەهەندبوونی ئەم سێ نیشانەیە لە هەر یەکێکیان بەتەنیا بەهێزترە.",
+      "ئاربیتراژی بێیسیس پێویستی بە باڵانس و سەرمایەی ڕێسایی هەیە و بۆ مامەڵەکەری خشتە جێبەجێکراو نییە؛ بەکارهێنانی بۆ ئێمە «خوێندنەوەی پەستانی نقدینە»یە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: فۆرواردی سێ مانگەی یۆرۆ/دۆلار و تێچووی پەخشکردنی یەن",
+     "t": [
+      "هەنگاوی 1، نرخی دۆلار: ناوەڕاستی مەودای ئامانجی فیدڕال یەکسانە بە 4.125 درصد. بۆ ماوەی گریمانەیی 90 ڕۆژە لەسەر بنەمای 360 ڕۆژ، زەربی دۆلار 1.0103125 و لەگەڵ ڕێژەی سپاردنی ئەوروپا (2.75 درصد) زەربی یۆرۆ دەبێتە 1.006875.",
+      "هەنگاوی 2، فۆرواردی تیۆری: لەگەڵ یۆرۆ/دۆلاری 1.069، فۆرواردی سێ مانگەی CIP یەکسانە بە 1.07265، واتە نزیکەی 36.5 پیپ خاڵەکانی سوۆپی ئەرێنی کە تەنها نیشاردەرەوەی ڕێژەی بەرزی دۆلارە.",
+      "هەنگاوی 3، بێیسیس: خەمڵاندنی ئەوەی کە فۆرواردی بازاڕ 6 پیپ (0.0006، گریمانەیی) سەرووی بڕی تیۆری، واتە 1.07325 بێت. نرخی ناڕاستەوخۆی دۆلار لە سوۆپدا دەبێتە 4.351 درصد و بێیسیس یەکسانە بە نەرێنی 0.226 درصد یان نەرێنی 22.6 خاڵی بنەڕەتی؛ واتە دۆلاری دەستکرد ساڵانە نزیکەی 22.6 خاڵی بنەڕەتی گرانتر لە دۆلاری نەقد تەواو دەبێت.",
+      "هەنگاوی 4، سەرمایەگوزاری ژاپنی: جیاوازی ڕێژەی دۆلار و یەن 2.625 خاڵی سەدییە. لەگەڵ بێیسیسی گریمانەیی نەرێنی 30 خاڵی بنەڕەتی، تێچووی ساڵانەی پەخشی ارزی دەبێتە 2.925 درصد. ئەگەر ئەم سەرمایەگوزاره قەبالەی 10 ساڵەی ئەمریکا بە قازانجی 5.02 درصد بکڕێت و مەترسی ارزی بە سوۆپی کورتماوە بپۆشێت، قازانجی پوشراو نزیکەی 2.095 درصدە؛ تەنها 0.595 خاڵی سەدی بەرزتر لە ڕێژەی سیاسەتی 1.50 درصدی ژاپۆن.",
+      "ئەنجام: هەمان ئەو کەلێنەی کە لە هەنگاوی 3دا بینیمان، لە هەنگاوی 4دا ڕاستەوخۆ لە قازانجی سەرمایەگوزاری پوشەر کەم دەبێتەوە. نەرێنی‌تر بوونی بێیسیس، قازانجی پوشراو کەم دەکاتەوە و خواستی دەرەکی بۆ قەبالەی دۆلاری هەستیارتر دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەوینەوە",
+     "t": [
+      "ڕێژەی سیاسەت لەگەڵ ڕێژەی بازاڕی پارە لە هەمان کاتی پێگەیشتن یەک نییە؛ چەند خاڵی بنەڕەتی هەڵە لە داتای چوونەژووردا، بە هەمان ئەندازە بێیسیسی هەژمارکراو دەگوازێتەوە. بۆ شیکاری جدی لە ڕێژەکانی OIS لە هەمان کاتی پێگەیشتن کەڵک وەرگرن.",
+      "هەڵفڕینی کۆتایی وەرز و کۆتایی ساڵ بەپێی بەڵگەکان زیاتر پەیوەندییان بە سنورداربوونی باڵانسەوە هەیە و زۆربەی کات دوای تێپەڕبوونی ڕێکەوتی ڕاپۆرتکردن دەگەڕێنەوە؛ فراوانکردنیان بۆ ڕێڕەوی درێژخایەن هەڵەیە.",
+      "بێیسیس پلەبەندی نقدینەیە، نەک پێشبینیکەری ئاراستەی یۆرۆ/دۆلار یاخود دۆلار/یەن. بێ تاقیکردنەوەی دەرەکی لە نموونە، لەوێ یاسای مامەڵە دروست مەکە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی دوو دراوم لە یەک جۆر (OIS یان نێوانبانکی) و بە یەک کاتی پێگەیشتن هەڵبژاردووە.",
+    "گرێبەستی نیشانەی بێیسیس لە سەرچاوەی داتادا پشکنیوە.",
+    "دیاریکردووە ئایا کاتی پێگەیشتنی گرێبەست لە کۆتایی وەرز یاخود کۆتایی ساڵ دەپەڕێت.",
+    "بێیسیس هاوکات لەگەڵ پێوەرەی دۆلار و داتای قەرزدانی سنوربەزێن خوێندووەتەوە.",
+    "تێچووی پەخش لە قازانجی سامانی دەرەکی کەمکردووەتەوە، نەک تەنها جیاوازی ڕێژەی سوود."
+   ],
+   "mistakes": [
+    "یەک گرتنی خاڵەکانی سوۆپی ئەرێنی لەگەڵ «گرانبوونی دۆلار»؛ بەشی سەرەکی خاڵەکانی سوۆپ تەنها جیاوازی ڕێژەی سوودە.",
+    "بەکارهێنانی ڕێژەی سیاسەت لە جیاتی ڕێژەی بازاڕی هەمان کاتی پێگەیشتن و ئەنجامگیریکردن لە چەند خاڵی بنەڕەتی جیاوازی.",
+    "لێکدانەوەی هەڵفڕینی هەفتەیی کۆتایی ساڵ وەک قەیرانی پێکهاتەیی نقدینە.",
+    "لەبیرکردنی بێیسیس لە هەژمارکردنی قازانجی پوشراوی قەبالەی دەرەکی."
+   ],
+   "terms": [
+    [
+     "Cross-Currency Basis",
+     "جیاوازی ڕێژەی ڕاستەوخۆی دۆلار و نرخی ناڕاستەوخۆی دۆلار لە سوۆپی ارزی؛ بڕی نەرێنی واتە دۆلاری دەستکرد گرانترە."
+    ],
+    [
+     "Covered Interest Parity (CIP)",
+     "یەکسانییەک کە فۆرواردی تەنها تابعه بۆ نرخی نەقد و جیاوازی ڕێژەی سوود دەزانێت؛ دوای 2008 بە شێوەیەکی پایەدار پێشێل کراوە."
+    ],
+    [
+     "FX Swap",
+     "ئاڵوگۆڕی هاوکاتی دراو لە کاتی ئێستا و گرێبەستی گەڕاندنەوەی لە داهاتوودا؛ ئامرازی سەرەکی دابینکردنی دۆلاری دەستکرد."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2145,5 +2315,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:17:33+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:17:48+00:00"
+  }
  }
 }

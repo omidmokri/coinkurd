@@ -395,6 +395,174 @@
      "سهم هر بازار از واریانس نوآوری قیمت مشترک؛ سنجهٔ رایج کشف قیمت میان بازارهای مرتبط."
     ]
    ]
+  },
+  "en": {
+   "title": "Shanghai Gold Premium vs London: A Gauge of China's Physical Demand",
+   "dek": "Understand how the Shanghai gold premium is constructed, why arbitrage does not instantly close it, and how it should be read alongside Shanghai Gold Exchange withdrawals and fund flows; with a step-by-step calculation on December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: The 144-Ton SGE Withdrawal and the Positive Premium",
+     "t": [
+      "According to the World Gold Council, gold withdrawals from the Shanghai Gold Exchange (SGE) reached 144 tons in November 2026; 53 percent higher month-on-month and 71 percent higher year-on-year. China's net imports in October were 149 tons, and according to the same report, a positive domestic price premium drove imports higher on most days of the month.",
+      "Simultaneously, Chinese gold funds experienced 8.5 tons of outflows in November, and the People's Bank of China reported purchases of 20 tons; the twenty-fifth consecutive month of buying, totaling 149 tons from January to November. Physical withdrawals from the SGE marked the strongest November in five years.",
+      "Data from the gold futures price website shows $3607.3 on December 22: a 2.61 percent monthly change and a -17.78 percent annual change. The dollar index stands at 106.16 units, having risen 7.85 percent over the year. In such a market, the Shanghai premium is one of the few daily gauges that isolates physical demand from financial flows."
+     ]
+    },
+    {
+     "h": "Concept: What the Shanghai Premium Is and Why It Persists",
+     "t": [
+      "The Shanghai premium or discount is the price difference between the SGE benchmark, after conversion to USD per ounce, and the international London price. The World Gold Council compares the Shanghai afternoon benchmark with the LBMA morning price, emphasizing that domestic supply and demand determine the domestic price.",
+      "In a frictionless market, arbitrage would close this differential down to the cost of freight, insurance, and financing. However, gold arbitrage is physical and time-consuming: bullion must be transported and imported; thus, the premium can persist for several days, and this persistence turns it into a gauge of physical demand. A high premium typically leads to increased shipments to China in the following days, and a heavy discount can return gold to the global market.",
+      "Units matter: The Shanghai benchmark is quoted in CNY per gram and, for comparison, must be converted to USD using the contemporaneous exchange rate and 31.1034768 grams per troy ounce."
+     ]
+    },
+    {
+     "h": "Research Evidence: Price Discovery Between Shanghai, London, and New York",
+     "t": [
+      "Hauptfleisch, Putninš, and Lucey (2016), using long-term intraday data, showed that both the London and New York markets share in price discovery, but the role of New York futures contracts is on average larger; despite New York trading volumes being less than one-tenth of London's cash volume.",
+      "Jin, Li, Wang, and Yang (2018) showed within China that price discovery occurs predominantly in the Shanghai futures market: the futures market's informational share is 68.10 percent versus 31.90 percent for the SGE cash market, and 80.60 percent during the night session. Implication for the analyst: the SGE premium mostly reflects physical pressure rather than the locus of global price formation.",
+      "Meader in the LBMA publication set \"event\" thresholds at a premium of at least 1 percent or a discount of at least 0.2 percent; these thresholds are one standard deviation away from the historical mean and indicate that the premium distribution is asymmetric and skewed to the positive."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Four Layers of Reading the Premium",
+     "t": [
+      "First layer, magnitude: Construct the dollar and percentage premium from contemporaneous prices; comparing the Shanghai price with a different hour's London price confuses global price changes with the premium.",
+      "Second layer, threshold: Evaluate the premium against a standard deviation threshold (1 percent positive or 0.2 percent negative), rather than zero.",
+      "Third layer, flow confirmation: Read the premium alongside SGE withdrawals, imports, and fund flows. A positive premium accompanied by high withdrawals and fund outflows indicates physical demand, not financial.",
+      "Fourth layer, currency: Separate domestic CNY price changes from USD changes; part of the two markets' return differential stems from the CNY exchange rate."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: The December 18 Premium and November Flows",
+     "t": [
+      "1) Dollar premium: The Shanghai afternoon auction was $3703.83 per ounce and the contemporaneous global price was $3674.73; the premium was $29.10 or 0.79 percent. The morning auction of the same day had a premium of only 0.06 percent; meaning the premium shifts even within a single day.",
+      "2) Comparison with threshold: 0.79 percent is below the 1 percent event threshold. For a one-kilogram bar (1000 grams, or approximately 32.15 troy ounces), this premium equates to $935.59.",
+      "3) Withdrawal momentum: The 144-ton withdrawal with 53 percent month-on-month growth implies October was about 94.12 tons, and with 71 percent year-on-year growth, November 2025 was about 84.21 tons. October imports of 149 tons with 16 percent growth imply September was about 128.45 tons.",
+      "4) Data consistency test: Fund outflows of 8.5 tons valued at $984 million, with 32150.75 ounces per ton, yield an implied price of about $3600.68 per ounce, which aligns with the website's $3607.3 price. The ratio of 6.6 billion CNY to $984 million also indicates an implied exchange rate of 6.71 CNY per USD.",
+      "5) Currency effect: In November, the LBMA dollar price dropped 6.6 percent and the SHAUPM CNY price dropped 8.2 percent; the 1.6 percentage point difference is the combined effect of CNY strengthening and premium changes, and without separating the two, the entirety cannot be attributed to demand."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Asynchrony: The morning 0.06 percent and afternoon 0.79 percent premium on the same day show that a single observation can be misleading; use multi-day averages and contemporaneous prices.",
+      "Policy: Any potential change in import regulations or taxes can shift the premium without changing consumer demand. The premium also rises when global prices decline, via opportunistic buying; thus, the direction of causality is not always from demand to price.",
+      "Third-party data are not uniform in methodology (exchange rate, hours, London benchmark, or spot price), and their figures are not directly comparable. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have compared the Shanghai price and the international price from the exact same moment using the contemporaneous exchange rate.",
+    "I have converted CNY per gram to USD per ounce using the correct gram-to-ounce coefficient.",
+    "I have evaluated the premium against a one-standard-deviation threshold, not zero.",
+    "I have read SGE withdrawals, imports, and fund flows alongside the premium.",
+    "I have separated the CNY exchange rate effect from the premium effect."
+   ],
+   "mistakes": [
+    "Equating the Shanghai premium with the locus of global gold price discovery.",
+    "Drawing conclusions from a single auction's premium without averaging.",
+    "Combining data from sources that use different London benchmarks, hours, or exchange rates.",
+    "Ignoring the role of transportation costs, time, and domestic regulations in the persistence of the premium."
+   ],
+   "terms": [
+    [
+     "Shanghai Premium",
+     "The price difference between the Shanghai Gold Exchange benchmark—after conversion to USD per ounce—and the contemporaneous international price."
+    ],
+    [
+     "SGE Withdrawals",
+     "Gold withdrawn from Shanghai Gold Exchange vaults; a standard proxy for China's wholesale demand."
+    ],
+    [
+     "Information Share",
+     "Each market's share of the common price innovation variance; a common metric of price discovery among related markets."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پرمیومی زێڕی شانگهای بەرانبەر بە لەندەن: پێوانەی خواست لەسەر کڕینی فیزیکی چین",
+   "dek": "تێبگەن لەوەی کە پرمیومی زێڕی شانگهای چۆن دروست دەبێت، بۆچی ئاربیتراتژ دەستبەجێ نایبەستێتەوە و چۆن دەبێت لە تەنیشت کشاندنەوە لە بۆرسەی شانگهای و هاتن و چۆنی سندوقەکانەوە بخوێنرێتەوە؛ لەگەڵ ئەژمارکردنی هەنگاو بە هەنگاو لەسەر داتای مانگی کانونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کشاندنەوەی 144 تۆن لە بۆرسەی زێڕی شانگهای و پرمیومی ئەرێنی",
+     "t": [
+      "بەپێی ڕاپۆرتی ئەنجومەنی جیهانیی زێڕ، کشاندنەوەی زێڕ لە بۆرسەی زێڕی شانگهای (SGE) لە مانگی تشرینی دووەمی 2026 گەیشتە 144 تۆن؛ 53 لەسەد زیاتر لە مانگی پێشوو و 71 لەسەد زیاتر لە ساڵی پێشوو. هاوردەی خاوێنی چین لە مانگی تشرینی یەکەمدا 149 تۆن بوو و بە وتەی هەمان ڕاپۆرت، پرمیومی ئەرێنیی نرخی ناوخۆیی لە زۆربەی رۆژانی مانگەکەدا هاوردەی بەرزکردەوە.",
+      "هاوکات سندوقەکانی زێڕی چین لە مانگی تشرینی دووەمدا 8.5 تۆن دەرچوونیان هەبوو و بانکی ناوەندیی چین کڕینی 20 تۆنی ڕاگەیاند؛ بیست و پێنجەمین مانگی بەدوای یەکی کڕین و بە کۆی گشتی 149 تۆن لە مانگی کانونی دووەمەوە تاوەکو تشرینی دووەم. کشاندنەوەی فیزیکی لە SGE بەهێزترین تشرینی دووەمی پێنج ساڵی رابردوو بوو.",
+      "داتای ماڵپەڕی نرخی داهاتووی زێڕ لە 22ی کانونی یەکەمدا 3607.3 دۆلار نیشان دەدات: گۆڕانی مانگانە 2.61 لەسەد و گۆڕانی ساڵانە -17.78 لەسەد. پێوەرەی دۆلار 106.16 یەکە و لە ماوەی یەک ساڵدا 7.85 لەسەد گەشەی کردووە. لە چنین بازارێکدا، پرمیومی شانگهای یەکێکە لەو کەمترین پێوانە رۆژانانەی کە خواستی فیزیکی بە جیا لە هاتن و چۆنی دارایی نیشان دەدات."
+     ]
+    },
+    {
+     "h": "چەمک: پرمیومی شانگهای چییە و بۆچی لەناو ناچێت",
+     "t": [
+      "پرمیومی یان دیسکانتی شانگهای جیاوازیی نرخی پێوەری SGE، دوای گۆڕینی بۆ دۆلار لە هەر ئۆنسەیەکدا، لەگەڵ نرخی نێودەوڵەتیی لەندەنە. ئەنجومەنی جیهانیی زێڕ پێوەری پاشنیوەڕۆی شانگهای لەگەڵ نرخی بەیانیی LBMA بەراورد دەکات و جەخت لەسەر ئەوە دەکاتەوە کە نرخی ناوخۆیی لەلایەن خواست و خستنەڕووی ناوخۆییەوە دیاری دەکرێت.",
+      "لە بازارێکی بێ لێکخشاندا، ئاربیتراتژ ئەم جیاوازییەی تا ئاستی تێچووی گواستنەوە، بیمە و دابینکردنی دارایی دەبەستەوە. بەڵام ئاربیتراتژی زێڕ فیزیکییە و کاتی دەوێت: بۆرە زێڕ دەبێت بگوازرێتەوە و هاوردە بکرێت؛ کەواتە پرمیوم دەتوانێت بۆ چەند رۆژێک بمێنێتەوە و هەر ئەم بەردەوامییە، دەیکاتە پێوانەی خواستی فیزیکی. پرمیومی بەرز بە شێوەیەکی گشتی دەبێتە هۆی زیادبوونی بارەکان بۆ چین لە چەند رۆژی داهاتوودا و دیسکانتی قورس دەتوانێت زێڕ بگەرێنێتەوە بۆ بازاری جیهانی.",
+      "یەکەکان گرنگن: پێوەری شانگهای بە یوآن لە هەر گرامێکدا ڕادەگەیەنرێت و بۆ بەراوردکردن دەبێت بە نرخی ئاڵوگۆڕی هەمان سات بۆ سەر دۆلار و بە 31.1034768 گرام لە هەر ئۆنسەیەکی ترۆی بۆ سەر ئۆنسە بگۆڕدرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: دۆزینەوەی نرخ لە نێوان شانگهای، لەندەن و نیویۆرک",
+     "t": [
+      "هاپتفڵایش، پۆتنینیش و لوسی (2016) بە داتای ناوخۆیی رۆژی درێژخایەن نیشانیان دا کە هەردوو بازاری لەندەن و نیویۆرک لە دۆزینەوەی نرخدا پشکیان هەیە، بەڵام رۆڵی گرێبەستە داهاتووەکانی نیویۆرک بە تێکڕا گەورەترە؛ لەگەڵ ئەوەی قەبارەی مامەڵەکانی نیویۆرک لە یەک لە سەر دەیەی قەبارەی کاش لەندەن کەمترە.",
+      "جین، لی، وانگ و یانگ (2018) لە خودی چیندا نیشانیان دا کە دۆزینەوەی نرخ سەرەکی لە بازاری داهاتووی شانگهای ڕوو دەدات: پشکی زانیاریی بازاری داهاتوو 68.10 لەسەد لە بەرانبەر 31.90 لەسەدی بازاری نقدی SGE، و لە دانیشتنی شەوانەدا 80.60 لەسەد. ئەنجام بۆ شرۆڤەکار: پرمیومی SGE زیاتر ڕەنگدانەوەی گوشاری فیزیکییە تاوەکو شوێنی دروستبوونی نرخی جیهانی.",
+      "مایدر لە بڵاوکراوەی LBMA دا ئاستانەکانی «ڕووداو»ی دانا لەسەر پرمیومی لانیکەم 1 لەسەد یان دیسکانتی لانیکەم 0.2 لەسەد؛ ئەم ئاستانانە لادانێکی پێوانەیین لە تێکڕای مێژوویی و نیشان دەدەن کە دابەشبوونی پرمیوم نایەکسانە و بەرەو لای ئەرێنی لار بووەتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار توێژی خوێندنەوەی پرمیوم",
+     "t": [
+      "توێژی یەکەم، قەبارە: پرمیومی دۆلاری و ڕێژەیی لە نرخی هاوکات دروست بکەن؛ بەراوردکردنی نرخی شانگهای لەگەڵ نرخی لەندەنی کاتژمێرێکی تر، گۆڕانی نرخی جیهانی لەگەڵ پرمیوم هەڵە دەکات.",
+      "توێژی دووەم، ئاستانە: پرمیوم لەگەڵ ئاستانەی یەک لادانی پێوانەیی (1 لەسەدی ئەرێنی یان 0.2 لەسەدی نەرێنی) هەڵسەنگێنن، نەک لەگەڵ سفر.",
+      "توێژی سێیەم، پشتڕاستکردنەوە لەگەڵ هاتن و چوونەکان: پرمیوم لەگەڵ کشاندنەوەی SGE، هاوردە و هاتن و چۆنی سندوقەکان بەیەکەوە بخوێننەوە. پرمیومی ئەرێنی لەگەڵ کشاندنەوەی بەرز و دەرچوون لە سندوقەکان واتە خواست فیزیکییە، نەک دارایی.",
+      "توێژی چوارەم، بەاڵوگۆڕ: گۆڕانی نرخی یوآنی ناوخۆیی لە گۆڕانی دۆلاری جیا بکەنەوە؛ بەشێک لە جیاوازیی بەرهەمی دوو بازار لە نرخی یوآنەوە دێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پرمیومی 18ی کانونی یەکەم و هاتن و چۆنەکانی تشرینی دووەم",
+     "t": [
+      "1) پرمیومی دۆلاری: مۆزایکی پاشنیوەڕۆی شانگهای 3703.83 دۆلار لە هەر ئۆنسەیەکدا و نرخی جیهانیی هاوکات 3674.73 دۆلار بوو؛ پرمیوم 29.10 دۆلار یان 0.79 لەسەد. مۆزایکی بەیانیی هەمان ڕۆژ تەنها 0.06 لەسەد پرمیومی هەبوو؛ واتە پرمیوم لە ناو یەک ڕۆژیشدا دەگۆڕێت.",
+      "2) بەراوردکردن لەگەڵ ئاستانە: 0.79 لەسەد لە ژێر ئاستانەی 1 لەسەدی ڕووداوەکەیە. بۆ بۆرەزێڕێکی یەک کیلۆگرامی (1000 گرام، واتە نزیکەی 32.15 ئۆنسەی ترۆی)، ئەم پرمیومە بەرانبەرە بە 935.59 دۆلار.",
+      "3) خێرایی کشاندنەوە: کشاندنەوەی 144 تۆنی بە گەشەی 53 لەسەد مانگانە واتە تشرینی یەکەم نزیکەی 94.12 تۆن بووە و بە گەشەی 71 لەسەد ساڵانە، تشرینی دووەمی 2025 نزیکەی 84.21 تۆن. هاوردەی تشرینی یەکەم 149 تۆن بە گەشەی 16 لەسەد، واتە ئەیلوول نزیکەی 128.45 تۆن.",
+      "4) تاقیکردنەوەی گونجانی داتا: دەرچوونی 8.5 تۆنی سندوقەکان بە بەهای 984 ملیۆن دۆلار، لەگەڵ 32150.75 ئۆنسە لە هەر تۆنێکدا، نرخی لێکتێگەیشتووی نزیکەی 3600.68 دۆلار لە ئۆنسەیەکدا دەدات کە لەگەڵ نرخی 3607.3 دۆلاری ماڵپەڕەکەدا هاوخوێنە. ڕێژەی 6.6 ملیار یوآن بۆ 984 ملیۆن دۆلاریش نرخی لێکتێگەیشتووی 6.71 یوآن لە هەر دۆلارێکدا نیشان دەدات.",
+      "5) کاریگەریی ئاڵوگۆڕ: لە تشرینی دووەمدا نرخی دۆلاری LBMA 6.6 لەسەد و نرخی یوآنی SHAUPM 8.2 لەسەد دابەزی؛ جیاوازیی 1.6 یەکەی لەسەد کۆی کاریگەریی بەهێزبوونی یوآن و گۆڕانی پرمیومە و بێ جیاکردنەوەی ئەم دووانە ناتوانرێت هەمووی بدرێتە پاڵ خواست."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەوینەوە",
+     "t": [
+      "ناڕێکیی کات: پرمیومی 0.06 لەسەدی بەیانی و 0.79 لەسەدی پاشنیوەڕۆ لە یەک ڕۆژدا نیشان دەدات کە بینینێکی تاک دەتوانێت هەڵخەڵەتێنەر بێت؛ لە تێکڕای چەند رۆژە و نرخە هاوکاتەکان کەڵک وەرگرن.",
+      "سیاسەتگذاری: هەر گۆڕانێکی ئەگەری لە ڕێساکانی هاوردە یان باجدا دەتوانێت پرمیوم بێ گۆڕینی خواستی بەکاربردن بگۆڕێت. پرمیوم هەروەها بە دابەزینی نرخی جیهانی، لە ڕێڕەوی کڕینی هەلتەوەرەوە بەرز دەبێتەوە؛ کەواتە ئاراستەی هۆکاربوون هەمیشە لە خواستەوە بۆ نرخ نییە.",
+      "داتای لایەنی سێیەم لە ڕووی ڕێبازەوە (نرخی ئاڵوگۆڕ، کات، پێوەری لەندەن یان نرخی خێرا) یەک نین و ژمارەکانیان ڕاستەوخۆ بەراورد نەکراون. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی شانگهای و نرخی نێودەوڵەتیم لە یەک ساتدا و لەگەڵ نرخی ئاڵوگۆڕی هەمان ساتدا بەراورد کردووە.",
+    "گۆڕینی یوآن لە گرامدا بۆ دۆلار لە ئۆنسەدا بە لایەنی ڕاستی گرام لە ئۆنسە ئەنجام داوە.",
+    "پرمیوم لەگەڵ ئاستانەی یەک لادانی پێوانەییدا هەڵسەنگاندووە، نەک لەگەڵ سفر.",
+    "کشاندنەوەی SGE، هاوردە و هاتن و چۆنی سندوقەکانم لە تەنیشت پرمیومەوە خوێندووەتەوە.",
+    "کاریگەریی نرخی یوآن لە کاریگەریی پرمیوم جیا کردووەتەوە."
+   ],
+   "mistakes": [
+    "بە یەکسان دانانی پرمیومی شانگهای لەگەڵ شوێنی دۆزینەوەی نرخی جیهانیی زێڕ.",
+    "ئەنجامگیری لە پرمیومی مۆزایکی تاک بێ تێکڕاکردن.",
+    "تێکەڵکردنی داتای سەرچاوەکان کە پێوەری لەندەن، کات یان نرخی ئاڵوگۆڕی جیاوازیان هەیە.",
+    "پشتگوێخستنی رۆڵی تێچوو و کاتی گواستنەوە و ڕێساکانی ناوخۆیی لە بەردەوامیی پرمیومدا."
+   ],
+   "terms": [
+    [
+     "Shanghai Premium",
+     "جیاوازیی نرخی پێوەری بۆرسەی زێڕی شانگهای دوای گۆڕینی بۆ دۆلار لە ئۆنسەدا لەگەڵ نرخی نێودەوڵەتیی هاوکات."
+    ],
+    [
+     "SGE Withdrawals",
+     "زێڕی دەرچوو لە کۆگاکانی بۆرسەی زێڕی شانگهای؛ نوێنەری باوی خواستی بە کۆفرۆشی چین."
+    ],
+    [
+     "Information Share",
+     "پشکی هەر بازارێک لە گۆڕانی داهێنانی نرخی هاوبەش؛ پێوەری باوی دۆزینەوەی نرخ لە نێوان بازارە پەیوەندیدارەکاندا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1572,5 +1740,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:17:00+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:17:06+00:00"
+  }
  }
 }

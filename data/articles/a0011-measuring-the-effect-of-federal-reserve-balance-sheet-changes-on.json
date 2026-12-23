@@ -392,6 +392,168 @@
      "تغییر ترکیب دارایی سرمایه‌گذاران در پی خرید یا فروش اوراق توسط بانک مرکزی."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the impact of Federal Reserve balance sheet equilibrium changes on EUR/USD order flow",
+   "dek": "An educational guide to quantifying the chain of balance sheet, reserves, order flow, and exchange rates using the December 17 H.4.1 report, the Evans and Lyons price impact coefficient, and the Fed-ECB rate differential.",
+   "sections": [
+    {
+     "h": "Context: Fed rate hikes and a balance sheet that is still expanding",
+     "t": [
+      "On December 9, 2026, the Federal Reserve raised the target range for the federal funds rate by a quarter percentage point and emphasized in the same statement that the policy of 'maintaining ample reserves' in the banking system continues. The implementation note of the same day set the Interest on Reserve Balances (IORB) at 4.15% and the overnight reverse repo rate at 4.0%, allowing the trading desk to keep reserves at an ample level by purchasing Treasury bills (T-Bills) if necessary.",
+      "Across the ocean, the European Central Bank raised the deposit rate from 2.50% to 2.75% on December 17. According to the Anadolu report, the Dollar Index was on track for its eighth consecutive week of gains, and the euro reached levels last seen in March 2025. Data from the site also shows EUR/USD at 1.069 on December 22 with a year-on-year change of -9.14%, the Dollar Index at 106.16, and the U.S. 10-year Treasury yield at 5.02%."
+     ]
+    },
+    {
+     "h": "Concept: Two channels of balance sheet impact on currency order flow",
+     "t": [
+      "Changes in the Federal Reserve's balance sheet reach the EUR/USD currency pair through two channels. The first channel is 'signaling': the announcement of asset purchases or sales changes the expected path of rates, and the price shifts at the moment of the announcement. The second channel is 'flow': the actual purchase of securities changes bank reserves and the composition of investors' portfolios, and a portion of this portfolio adjustment appears in the foreign exchange market as net buying or selling of dollars.",
+      "Order flow is the difference between buyer-initiated and seller-initiated transaction volumes. Its importance lies in the fact that it converts dispersed information about dollar demand into price; therefore, to measure the impact of the balance sheet, the chain of 'balance sheet change → change in reserves and dollar liquidity → net order flow → rate change' must be quantified step-by-step, rather than directly comparing the size of the balance sheet to the exchange rate."
+     ]
+    },
+    {
+     "h": "Research evidence: Explanatory power of order flow and quantitative easing spillovers",
+     "t": [
+      "Evans and Lyons (2002, Journal of Political Economy) showed that order flow is the determinant of exchange rates because it transmits information. Their model for daily Mark/Dollar changes had an R-squared (R2) of over 60% and estimated that a net purchase of $1 billion raises the dollar price in terms of marks by 0.5%.",
+      "Neely (2015, Journal of Banking & Finance) concluded that the Federal Reserve's unconventional monetary policy, even at the zero lower bound, can lower international long-term yields and the value of the dollar; meaning the signaling channel is strong.",
+      "Fratzscher, Lo Duca, and Straub (ECB Working Paper 2013, published in the Economic Journal in 2018) examined the global spillovers of the Federal Reserve's unconventional policies: the first round of quantitative easing moved capital from emerging markets to U.S. equity and bond funds, and the second round did the opposite. More importantly, the effect of actual operations, such as the purchase of Treasury and mortgage-backed securities, on portfolio composition and asset prices was much larger than the effect of announcements; meaning the flow channel cannot be ignored."
+     ]
+    },
+    {
+     "h": "Analytical framework: The four-step measurement chain",
+     "t": [
+      "Composition stage: Separate the change in holdings in the weekly H.4.1 report into Treasuries and mortgage-backed securities; purchasing T-Bills to maintain reserves is not the same as quantitative easing.",
+      "Reserves pass-through stage: Calculate the share of the change in securities that has reached bank reserves, separate from the portion absorbed by the Treasury General Account (TGA) and reverse repos.",
+      "Rate differential stage: Always assess the impact of flow alongside the policy rate differential of the two central banks; in a rate-hike regime, the rate channel usually dominates the volume channel.",
+      "Price coefficient stage: Convert the rate change into 'equivalent flow' using the order flow price impact coefficient and reconcile it with balance sheet events in the same week."
+     ]
+    },
+    {
+     "h": "Example using today's data: From H.4.1 to EUR/USD equivalent flow",
+     "t": [
+      "Step 1, composition of annual change: In the December 17 report, Treasury securities increased by $408,412 million and mortgage-backed securities had a change of -$184,116 million compared to the previous year; the net is $224,296 million, which is exactly equal to the total change in securities held. This means balance sheet growth is the result of replacing mortgage-backed securities with Treasuries plus net purchases, not a new quantitative easing program.",
+      "Step 2, pass-through to reserves: Bank reserves have only increased by $36,669 million in the same period; meaning about 16.35% of the growth in securities has reached reserves. The Treasury account increased by $16,583 million and reverse repos by $1,175 million, which together absorbed $17,758 million or 7.92% of the growth in securities.",
+      "Step 3, policy rate differential: The interest on reserves in the U.S. is 4.15% and the ECB deposit rate is 2.75%; a differential of 1.40 percentage points in favor of the dollar. This differential explains why, despite balance sheet growth, the dollar has strengthened over the past year.",
+      "Step 4, weekly equivalent flow: The weekly change in EUR/USD is -0.4%. With the Evans and Lyons coefficient of 0.5% per $1 billion, this decline is equivalent to a net purchase of $0.8 billion. In the same week, reserves changed by $3,418 million; if we assume 10% of this change converts to net dollar flow in EUR/USD, only $0.3418 billion or 42.73% of the equivalent flow is explained.",
+      "Step 5, sensitivity to the coefficient: The 0.5% coefficient was derived from a market much smaller than today's. If today's coefficient is, for example, one-tenth of that, i.e., 0.05%, the same -0.4% change requires an equivalent flow of $8 billion, and the share of the reserves channel in the Step 4 scenario falls to 4.27%. Conclusion: In the current regime, the volume impact of the balance sheet on EUR/USD is small compared to the rate channel."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The order flow price impact coefficient is not constant and depends on market depth, time of trading, and volatility regime; the 0.5% figure is just a starting point, and the assumed 10% share in the example above is chosen solely to demonstrate the method.",
+      "The H.4.1 report is weekly and publishes the weekly average, while order flow is instantaneous; incorrect temporal matching can create spurious correlation. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you separated the change in securities into Treasuries, mortgage-backed securities, and T-Bills?",
+    "Have you calculated the pass-through share of securities change to bank reserves?",
+    "Have you placed the policy rate differential of the two central banks alongside the volume impact?",
+    "Have you tested the price impact coefficient with a conservative scenario as well?",
+    "Have you separated policy announcements from actual operations?"
+   ],
+   "mistakes": [
+    "Equating T-Bill purchases for reserve maintenance with quantitative easing.",
+    "Directly comparing the size of the balance sheet to the EUR/USD level without passing through reserves and order flow.",
+    "Using the historical price impact coefficient for today's market without adjustment.",
+    "Ignoring the Treasury account and reverse repos that absorb a portion of reserves."
+   ],
+   "terms": [
+    [
+     "Order Flow",
+     "The difference between buyer-initiated and seller-initiated transaction volumes that transmits demand information to price."
+    ],
+    [
+     "Reserve Balances",
+     "Banks' deposits at the Federal Reserve, which are published in the weekly H.4.1 report."
+    ],
+    [
+     "Portfolio Rebalancing Channel",
+     "Change in the composition of investors' assets following the purchase or sale of securities by the central bank."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی گۆڕانکارییەکانی هاوسەنگیی هاوسەنگنامەی فیدڕاڵ ڕەزڤ لەسەر ڕێڕەوی داواکارییەکانی EUR/USD",
+   "dek": "فێرکاریی کۆوانتۆمکردنی زنجیرەی هاوسەنگنامە، یەدەگەکان، ڕێڕەوی داواکاری و ڕێژەی ئاڵوگۆڕی دراو بە پشتبەستن بە ڕاپۆرتی H.4.1ی هەفتەی 17ی کانوونی یەکەم، ضریبی کاریگەریی نرخ لەلایەن Evans و Lyons و جیاوازیی نرخی فیدڕاڵ ڕەزڤ و بانکی ناوەندیی ئەورووپا.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: بەرزبوونەوەی نرخی فیدڕاڵ ڕەزڤ و هاوسەنگنامەیەک کە هێشتا گەورەتر دەبێتەوە",
+     "t": [
+      "فیدڕاڵ ڕەزڤ لە 9ی کانوونی یەکەمی 2026 مەودای ئامانجی نرخی سوودی فیدڕاڵی بە چارەکێکی یەکەی سەدی بەرز کردەوە و لە هەمان بەیاننامەدا جەختی لەسەر ئەوە کردەوە کە سیاسەتی «پاراستنی یەدەگی بەس» لە سیستمی بانکییدا بەردەوامە. یاداشتی جێبەجێکاریی هەمان ڕۆژ نرخی سوودی یەدەگەکان (IORB)ی بە 4.15 سەد و نرخی ڕیپۆی پێچەوانەی شەوانەی بە 4.0 سەد دیاری کرد و ڕێگەی بە مێزی بازاڕ دا کە ئەگەر پێویست بکات بە کڕینی قەبالەی خەزێنەی کورتخایەن (T-Bill) یەدەگەکان لە ئاستێکی بەسدا ڕابگرێت.",
+      "لە لایەکەی دیکەی زەریای ئارامدا، بانکی ناوەندیی ئەورووپا لە 17ی کانوونی یەکەم نرخی سپاردەی لە 2.50 بۆ 2.75 سەد بەرز کردەوە. پێوەرەی دۆلار بەپێی ڕاپۆرتی ئاناتۆلی لە مسیر هەشتەمین هەفتەی بەدوای یەکی بەرزبوونەوەدا بوو و یۆرۆ گەیشتە ئاستەکانی ئاداری 2025. داتاکانی ماڵپەڕەکەش EUR/USD لە 22ی کانوونی یەکەم لەسەر 1.069 بە گۆڕانکاری ساڵانەی -9.14 سەد، پێوەرەی دۆلار لەسەر 106.16 و قازانجی قەبالەی 10 ساڵەی ئەمەریکا لەسەر 5.02 سەد نیشان دەدەن."
+     ]
+    },
+    {
+     "h": "مفهوم: دوو کەناڵی کاریگەریی هاوسەنگنامە لەسەر ڕێڕەوی داواکاریی دراو",
+     "t": [
+      "گۆڕانکاریی هاوسەنگنامەی فیدڕاڵ ڕەزڤ لە ڕێگەی دوو کەناڵەوە دەگاتە جووتدراوی EUR/USD. کەناڵی یەکەم «نیشانە» (Signaling)یە: ڕاگەیاندنی کڕین یان فرۆشتنی دارایی، پێشبینیی ڕێڕەوی نرخ دەگۆڕێت و نرخ لە کاتی ڕاگەیاندنەکەدا جێگۆڕکێ دەکات. کەناڵی دووەم «ڕێڕەو» (Flow)یە: کڕینی ڕاستەقینەی قەبالەکان، یەدەگە بانکییەکان و تێکەڵەی پۆرتفۆیۆی وەبەرهێنەران دەگۆڕێت و بەشێک لەم ڕێکخستنەوەی پۆرتفۆیۆیە بە شێوەی کڕین و فرۆشتنی پەشۆکاوی دۆلار لە بازاڕی دراودا دەردەکەوێت.",
+      "ڕێڕەوی داواکاری (Order Flow) جیاوازیی قەبارەی معاملاتە دەستپێکراوەکانە لە لایەن کڕیار و فرۆشیارەوە. گرنگییەکەی لەوەدایە کە زانیارییە розпоلاکەکان سەبارەت بە داواکاریی دۆلار دەگۆڕێت بۆ نرخ؛ کەواتە بۆ پێوانەکردنی کاریگەریی هاوسەنگنامە، دەبێت زنجیرەی «گۆڕانکاریی هاوسەنگنامە ← گۆڕانکاریی یەدەگ و نەقدی دۆلاری ← ڕێڕەوی داواکاریی پەشۆکاو ← گۆڕانکاریی نرخ» قۆناغ بە قۆناغ کۆوانتۆم بکرێت، نەک ئەوەی قەبارەی هاوسەنگنامە بە ڕاستەوخۆ لەگەڵ نرخی دراو بەراورد بکرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: هێزی ڕوونکەرەوەی ڕێڕەوی داواکاری و لێشاوی تسهیلی کۆوانتۆم",
+     "t": [
+      "Evans و Lyons (2002، Journal of Political Economy) نیشانیان دا کە ڕێڕەوی داواکاری دیاریکەری نرخی دراوە، چونکە زانیاری دەگوازێتەوە. مۆدێلەکەیان بۆ گۆڕانکارییە ڕۆژانەکانی مارک/دۆلار ضریبی دیاریکردنی (R2) سەرووی 60 سەدی هەبوو و پێشبینیی کرد کڕینی پەشۆکاوی 1 ملیار دۆلار، نرخی دۆلار بەپێی مارک 0.5 سەد بەرز دەکاتەوە.",
+      "Neely (2015، Journal of Banking & Finance) ئەنجامگیری کرد کە سیاسەتی دراوی ناموعتادی فیدڕاڵ ڕەزڤ تەنانەت لە بنی سفری نرخی سودیشدا دەتوانێت قازانجی درێژخایەنی نێودەوڵەتی و بەهای دۆلار دابەزێنێت؛ واتە کەناڵی نیشانە بەهێزە.",
+      "Fratzscher، Lo Duca و Straub (نسخەی کاری بانکی ناوەندیی ئەورووپا 2013، بڵاوکراوە لە Economic Journal لە 2018) لێشاوی جیهانیی سیاسەتە ناموعتادەکانی فیدڕاڵ ڕەزڤیان لێکۆڵینەوە کرد: خولی یەکەمی تسهیلی کۆوانتۆم سەرمایەی لە بازاڕە تازەپێگەیشتووەکانەوە گواستەوە بۆ صندوقەکانی سەرمایە و قەبالەی ئەمەریکا و خولی دووەم لە ئاراستەی پێچەوانەدا. گرنگتر ئەوەی کە کاریگەریی ئۆپەراسیۆنە ڕاستەقینەکان، وەک کڕینی قەبالەی خەزانە و ڕەهن، لەسەر تێکەڵەی پۆرتفۆیۆ و نرخی داراییەکان زۆر لە کاریگەریی ڕاگەیاندنەکان گەورەتر بوو؛ واتە کەناڵی ڕێڕەو ناتوانرێت پشتگوێ بخرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: زنجیرەی چوار قۆناغی پێوانەکردن",
+     "t": [
+      "قۆناغی تێکەڵە: گۆڕانکاریی قەبالە هەڵگیراوەکان لە ڕاپۆرتی هەفتانەی H.4.1دا بۆ سەر خەزێنە و قەبالەی ڕەهن جیا بکەرەوە؛ کڕینی T-Bill بۆ پاراستنی یەدەگەکان لەگەڵ تسهیلی کۆوانتۆمدا یەک نین.",
+      "قۆناغی پەڕینەوە بۆ یەدەگەکان: پشکی گۆڕانکاریی قەبالەکان کە گەیشتووە بە یەدەگە بانکییەکان، جیا لەو بەشەی کە حسابی خەزانە (TGA) و ڕیپۆی پێچەوانە ڕایانکیێشاوە، هەژمار بکە.",
+      "قۆناغی جیاوازیی نرخ: کاریگەریی ڕێڕەو هەمیشە لە تەنیشت جیاوازیی نرخی سیاسەتی دوو بانکی ناوەندییەوە هەڵسەنگێنە؛ لە ڕێژیمی بەرزکردنەوەی نرخدا، کەناڵی نرخ بە شێوەیەکی گشتی زاڵە بەسەر کەناڵی قەبارەدا.",
+      "قۆناغی ضریبی نرخ: گۆڕانکاریی نرخ بە ضریبی کاریگەریی نرخی ڕێڕەوی داواکاری بگۆڕە بۆ «ڕێڕەوی هاوتەا» و لەگەڵ ڕووداوەکانی هاوسەنگنامەدا لە هەمان هەفتەدا رێکخستن بکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە H.4.1ەوە تا ڕێڕەوی هاوتای EUR/USD",
+     "t": [
+      "گامی 1، تێکەڵەی گۆڕانکاریی ساڵانە: لە ڕاپۆرتی 17ی کانوونی یەکەمدا، قەبالەی خەزَانە 408,412 ملیۆن دۆلار زیاد بوون و قەبالەی ڕەهن گۆڕانکاریی -184,116 ملیۆن دۆلاریان بەراورد بە ساڵی پێشوو هەبووە؛ پاکی ئەوە 224,296 ملیۆن دۆلارە کە بە وردی لەگەڵ گۆڕانکاریی کۆی قەبالە هەڵگیراوەکاندا یەکسانە. واتە گەشەی هاوسەنگنامە بەرهەمی جێگرەوەی قەبالەی ڕەهن بە خەزَانە جۆگە بە کڕینی پاکە، نەک بەرنامەیەکی نوێی تسهیلی کۆوانتۆم.",
+      "گامی 2، پەڕینەوە بۆ یەدەگەکان: یەدەگی بانکەکان لەم مەودایەدا تەنها 36,669 ملیۆن دۆلار بەرز بووەتەوە؛ واتە نزیکەی 16.35 سەد لە گەشەی قەبالەکان گەیشتووە بە یەدەگەکان. حسابی خەزَانە 16,583 و ڕیپۆی پێچەوانە 1,175 ملیۆن دۆلار زیادبوونیان هەبووە کە بە کۆی گشتی 17,758 ملیۆن دۆلار یان 7.92 سەد لە گەشەی قەبالەکانیان ڕایانکیێشاوە.",
+      "گامی 3، جیاوازیی نرخی سیاسەت: نرخی سوودی یەدەگەکان لە ئەمەریکا 4.15 سەد و نرخی سپاردەی بانکی ناوەندیی ئەورووپا 2.75 سەدە؛ جیاوازیی 1.40 یەکەی سەدی بە سوودی دۆلار. ئەم جیاوازییە روونکردنەوە دەدات کە بۆچی سەرەڕای گەشەی هاوسەنگنامە، دۆلار لە ساڵی ڕابردوودا بەهێزتر بووە.",
+      "گامی 4، ڕێڕەوی هاوتای هەفتانە: گۆڕانکاریی هەفتانەی EUR/USD یەکسانە بە -0.4 سەد. بە ضریبی Evans و Lyons واتە 0.5 سەد بۆ هەر 1 ملیار دۆلار، ئەم دابەزینە هاوتایە لەگەڵ کڕینی پاکی 0.8 ملیار دۆلار. لە هەمان هەفتەدا یەدەگەکان 3,418 ملیۆن دۆلار گۆڕانکارییان بەسەردا هاتووە؛ ئەگەر بە خەیاڵ 10 سەدی ئەم گۆڕانکارییە بگۆڕێت بۆ ڕێڕەوی پاکی دۆلار لە EUR/USD، تەنها 0.3418 ملیار دۆلار یان 42.73 سەدی ڕێڕەوی هاوتا روونکردنەوەی بۆ دەکرێت.",
+      "گامی 5، هەستیاری بە ضریب: ضریبی 0.5 سەد لە بازاڕێکی زۆر بچووکتر لە ئەمڕۆوە دەستکەوتووە. ئەگەر ضریبی ئەمڕۆ بە خەیاڵ یەک لە دەی ئەوە واتە 0.05 سەد بێت، هەمان گۆڕانکاریی -0.4 سەدی پێویستی بە ڕێڕەوی هاوتای 8 ملیار دۆلارە و پشکی کەناڵی یەدەگەکان لە سیناریۆی گامی 4 دا دەکەوێتە خوارەوە بۆ 4.27 سەد. ئەنجام: لە ڕێژیمی ئێستادا، کاریگەریی قەبارەیی هاوسەنگنامە لەسەر EUR/USD لە بەرامبەر کەناڵی نرخدا بچووکە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆیان لێ بپارێزرێت",
+     "t": [
+      "ضریبی کاریگەریی نرخی ڕێڕەوی داواکاری جێگیر نییە و پەیوەستە بە قوولایی بازاڕ، کاتی معاملە و ڕێژیمی نوسانەوە؛ ژمارەی 0.5 سەد تەنها خاڵی دەستپێکە و پشکی خەیاڵی 10 سەد لە نموونەی سەرەوەدا تەنها بۆ نیشاندانی ڕێباز هەڵبژێردراوە.",
+      "ڕاپۆرتی H.4.1 هەفتانەیە و تێکڕای هەفتە بڵاو دەکاتەوە، لە کاتێکدا ڕێڕەوی داواکاری لە ساتدایە؛ ڕێکخستنی کاتیی هەڵە دەتوانێت هاوکێشەی درۆ دروست بکات. ئەم بابەتە فێرکارییە، ئامۆژگاریی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانکاریی قەبالەکانت بۆ سەر خەزَانە، ڕەهن و T-Bill جیا کردووەتەوە؟",
+    "پشکی پەڕینەوەی گۆڕانکاریی قەبالەکان بۆ سەر یەدەگە بانکییەکانت هەژمار کردووە؟",
+    "جیاوازیی نرخی سیاسەتی دوو بانکی ناوەندیت خستووەتە تەنیشت کاریگەریی قەبارەییەوە؟",
+    "ضریبی کاریگەریی نرخیشت لەگەڵ سیناریۆیەکی پارێزکارانەدا تاقی کردووەتەوە؟",
+    "ڕاگەیاندنی سیاسەتت لە ئۆپەراسیۆنی ڕاستەقینە جیا کردووەتەوە؟"
+   ],
+   "mistakes": [
+    "یەکگرتنی کڕینی T-Bill بۆ پاراستنی یەدەگەکان لەگەڵ تسهیلی کۆوانتۆمدا.",
+    "بەراوردی ڕاستەوخۆی قەبارەی هاوسەنگنامە لەگەڵ ئاستی EUR/USD بێ پەڕینەوە لە یەدەگەکان و ڕێڕەوی داواکاری.",
+    "بەکارهێنانی بێ ڕێکخستنی ضریبی کاریگەریی نرخی مێژوویی بۆ بازاڕی ئەمڕۆ.",
+    "پشتگوێخستنی حسابی خەزَانە و ڕیپۆی پێچەوانە کە بەشێک لە یەدەگەکان ڕادەکێشن."
+   ],
+   "terms": [
+    [
+     "Order Flow",
+     "جیاوازیی قەبارەی معاملاتە دەستپێکراوەکان لە لایەن کڕیار و فرۆشیارەوە کە زانیاریی داواکاری دەگوازێتەوە بۆ نرخ."
+    ],
+    [
+     "Reserve Balances",
+     "سپاردەکانی بانکەکان لەلای فیدڕاڵ ڕەزڤ کە لە ڕاپۆرتی هەفتانەی H.4.1دا بڵاو دەبێتەوە."
+    ],
+    [
+     "Portfolio Rebalancing Channel",
+     "گۆڕانکاریی تێکەڵەی دارایی وەبەرهێنەران لە بەدواچوونی کڕین یان فرۆشتنی قەبالەکان لەلایەن بانکی ناوەندییەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2105,5 +2267,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:24:35+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:24:49+00:00"
+  }
  }
 }

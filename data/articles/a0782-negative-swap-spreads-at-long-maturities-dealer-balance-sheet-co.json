@@ -378,6 +378,178 @@
      "اصطکاک‌هایی مانند هزینهٔ تأمین مالی و سرمایه که مانع بسته شدن کامل شکاف‌های قیمتی می‌شوند."
     ]
    ]
+  },
+  "en": {
+   "title": "Negative Swap Spreads in Long Maturities: Dealer Balance Sheet Constraints and Bond Supply",
+   "dek": "Understand why the 30-year and 10-year interest rate swap fixed rates have been lower than the yields of corresponding Treasury bonds for years, why this \"apparent arbitrage\" does not close, and how the cost of dealer balance sheets and the volume of government bond supply can be quantified with a simple return on capital calculation.",
+   "sections": [
+    {
+     "h": "Context: Yields Near 5% and Strong Auction Demand",
+     "t": [
+      "The 10-year U.S. Treasury yield closed at 4.98% on December 18, 2026, and the 2-year yield at 4.81%; FRED data for December 21 shows the 10-year yield at 5.02%. The dollar index was also 106.16 on the same day, with a one-year yield of 7.85%.",
+      "In the December 8 auction, the Treasury sold $39 billion of 10-year notes at a yield of 4.977%, while the previous auction yield was 5.02%. The bid-to-cover ratio rose from 2.46 to 2.64, and indirect bidders, which include foreign buyers, absorbed 73.4% of the auction.",
+      "This combination, namely the heavy supply of long-term bonds and the question of who holds them on their balance sheet, is precisely the environment that keeps the swap spread in long maturities negative."
+     ]
+    },
+    {
+     "h": "Concept: Swap Spread and the Arbitrage That Does Not Close",
+     "t": [
+      "The swap spread is equal to the interest rate swap fixed rate minus the yield of government bonds with the same maturity. Since swaps have almost no credit risk and Treasury bonds are also considered risk-free, the traditional expectation is a positive or near-zero spread. Urban Jermann (Review of Financial Studies, 2020) notes that since October 2008, the 30-year swap fixed rate has mostly been below the Treasury yield, which, under standard assumptions, implies the existence of an arbitrage opportunity.",
+      "The theoretical arbitrage is as follows: buy the bond, pay the fixed rate in the swap and receive the floating rate, and finance the bond purchase in the repo market. This trade captures the \"negative swap spread\" as annual income, but the purchased bonds sit on the balance sheet and incur financing and capital costs.",
+      "In the reverse version of this logic, the negative spread can be considered \"balance sheet rent\": the market that absorbs the excess bonds demands a reward for doing so, and this reward appears in the form of a higher bond yield relative to the swap."
+     ]
+    },
+    {
+     "h": "Research Evidence: Bond Holding Frictions and Dealer Regime Shifts",
+     "t": [
+      "Jermann built a model for swap pricing in which bond holding frictions limit arbitrage and analytically showed that a negative spread should not be surprising. In his calibrated model, spreads are reasonably consistent with data without the need for large demand imbalances in the swap market.",
+      "Du, He, and Lee (Journal of Financial Economics, 2023) documented a regime shift after the global financial crisis: dealers moved from a net-selling position to a net-buying position of Treasury bonds, and yields shifted from a \"net-selling curve\" to a \"net-buying curve,\" which incorporates balance sheet and financing costs. According to them, this very regime shift has created the negative swap spread, and Treasury bond supply is its likely driver.",
+      "BIS researchers (December 2024 Quarterly Review) write that the negative spread compensates intermediaries for holding government bonds; when dealers absorb large volumes of bonds, they pay financing costs in the repo market. Downward pressure on the spread can come from increased bond supply in the cash market; an example is the 30-year JPY swap spread falling into deep negative territory in April 2024 after the Bank of Japan exited its ultra-loose policy."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Channels for Reading Long-Term Swap Spreads",
+     "t": [
+      "Supply Channel: Track the volume of long-term auctions, the primary dealers' share of each auction, and their bond inventories; a high dealer share means weak final demand and pressure on the balance sheet.",
+      "Regulatory Channel: Any change in the Supplementary Leverage Ratio (SLR) that makes holding bonds cheaper for banks can make the spread less negative; speculation about this change in 2025 affected the spreads.",
+      "Fund Leverage Channel: When dealer balance sheets are constrained, hedge funds take similar positions and are closed out at stop-losses when yields spike; in May 2025, the 30-year spread reached -94 and the 10-year spread reached -59 basis points, triggering stop-losses for several banks."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Arbitrage Return on Capital and Dealer Share in Auctions",
+     "t": [
+      "Step 1, Curve Slope: 4.98 minus 4.81 equals 0.17 percentage points. The primary dealers' share of the December 8 auction was $1,552,000,000 out of $39,000,052,500, which is 3.98%, and the bid-to-cover ratio is calculated at 2.64; therefore, this specific auction did not put direct pressure on dealer balance sheets.",
+      "Step 2, Arbitrage Income with a -59 basis point spread (May 2025 level, as an example): For a hypothetical $100 million position, the annual income is $590,000, assuming simply that the repo rate and the swap floating rate are equal.",
+      "Step 3, Balance Sheet Cost: If the leverage rule hypothetically requires capital equivalent to 5% of total assets, this position requires $5,000,000 in capital, and the return on capital is 11.8% per year. If the bank's cost of capital is hypothetically 12%, the trade remains below the threshold even with a -59 basis point spread; to reach this threshold, the spread must reach -60 basis points.",
+      "Step 4, 30-Year Maturity: With a -94 basis point spread, the income becomes $940,000 and the return on capital becomes 18.8%. This higher return also carries more risk: the 30-year position is much more sensitive to any change in the spread than the 10-year, and a spike in the spread can wipe out several years of income in a few days."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "A negative swap spread is not risk-free profit: the position must be held until maturity or until the spread closes, while repo costs, collateral requirements, and internal stop-losses may force it to close earlier. In May 2025, the spike in long-term yields put these very positions under pressure.",
+      "The spread in short maturities, such as the 2-year, has different technical reasons; BIS researchers attribute its turning negative mainly to the change in the reference rate from LIBOR to risk-free rates. Combining these two phenomena in one analysis leads to incorrect conclusions about bond supply.",
+      "The example numbers are to demonstrate the mechanism and do not report the current level of the swap spread; there is no forecast or recommendation for trading bonds or swaps in it. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the swap spread for each maturity separately and with a consistent definition.",
+    "Record the primary dealer share and the bid-to-cover ratio of each auction.",
+    "Track regulatory changes such as the SLR alongside the spreads.",
+    "Include the repo financing cost in the arbitrage income calculation.",
+    "Separate the technical factors of short maturities from the supply factors in long maturities."
+   ],
+   "mistakes": [
+    "Interpreting the negative spread as harvestable risk-free profit.",
+    "Ignoring the cost of capital and balance sheet in the arbitrage return calculation.",
+    "Drawing conclusions about bond demand from only one auction.",
+    "Equating the risk of a medium-term position with a very long-term position with a similar spread."
+   ],
+   "terms": [
+    [
+     "Swap Spread",
+     "Interest rate swap fixed rate minus the yield of a corresponding government bond."
+    ],
+    [
+     "Primary Dealers",
+     "Banks that are obligated to participate in Treasury auctions and absorb excess supply onto their balance sheets."
+    ],
+    [
+     "Supplementary Leverage Ratio (SLR)",
+     "The ratio of capital to total assets of large banks that increases the cost of holding low-risk bonds."
+    ],
+    [
+     "Limits to Arbitrage",
+     "Frictions such as financing and capital costs that prevent price gaps from closing completely."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئیسپردی سواپی نەرێنی لە ماوە درێژەکاندا: سنوورداربوونی هاوسەنگیی دێلەرەکان و خستنەڕووی قەرزەکان",
+   "dek": "تێبگە لەوەی بۆچی ڕێژەی جێگیری سواپی سوودی ٣٠ ساڵە و ١٠ ساڵە ساڵانێکە لە خوار بەرهەمی قەرزە گەنجینەییە هاوماوەکانەوەیە، بۆچی ئەم «ئاربیترادژە ڕواڵەتییە» ناخرێتەوە و چۆن تێچووی هاوسەنگیی دێلەرەکان و قەبارەی خستنەڕووی قەرزە دەوڵەتییەکان دەکرێت بە ژمێرکارییەکی سادەی بەرهەمی سەرمایە پێوانە بکرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرهەمی نزیک لە ٥ درصد و داواکاری بەهێز لە حاتدا",
+     "t": [
+      "بەرهەمی قەرزە ١٠ ساڵییە گەنجینەیییەکانی ئەمریکا لە ١٨ی کانوونی یەکەمی ٢٠٢٦ لەسەر ٤.٩٨ درصد و بەرهەمی ٢ ساڵییە لەسەر ٤.٨١ درصد داخرا؛ داتاکانی FRED بۆ ٢١ی کانوونی یەکەم بەرهەمی ١٠ ساڵیی بە ٥.٠٢ درصد نیشان دەدەن. پێوەرەی دۆلاریش لە هەمان ڕۆژدا ١٠٦.١٦ بوو و بەرهەمی ساڵانەکەی ٧.٨٥ درصد.",
+      "لە حاتی ٨ی کانوونی یەکەمدا، گەنجینە ٣٩ ملیار دۆلار قەرزی ١٠ ساڵیی بە بەرهەمی ٤.٩٧٧ درصد فرۆشت، لە کاتێکدا بەرهەمی حاتی پێشوو ٥.٠٢ درصد بوو. ڕێژەی پێشنیار بۆ قەبووڵکردن (Bid-to-Cover) لە ٢.٤٦ گەیشتە ٢.٦٤ و کڕیارە ناڕاستەوخۆکان، کە کڕیارە دەرەکییەکانیش دەگرێتەوە، ٧٣.٤ درصدی حاتەکەیان مژید.",
+      "ئەم تێکەڵەیە، واتە خستنەڕووی قورسی قەرزە درێژخایەنەکان و پرسیار لەبارەی ئەوەی کێ لە هاوسەنگییدا دەیپارێزێت، بەدیقەت ئەو زەمینەیەیە کە ئیسپردی سواپ لە ماوە درێژەکاندا بە نەرێنی دەهێڵێتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: ئیسپردی سواپ و ئەو ئاربیترادژەی کە ناخرێتەوە",
+     "t": [
+      "ئیسپردی سواپ (Swap Spread) بریتییە لە ڕێژەی جێگیری سواپی سوود کەمتر لە بەرهەمی قەرزە دەوڵەتییەکان بە هەمان ماوە. لەبەر ئەوەی سواپ مەترسیی متمانەی نزیکەی نییە و قەرزەکانی گەنجینەش بێمەترسی هەژمار دەکرێن، چاوەڕوانیی نەریتیی ئیسپردی ئەرێنی یان نزیک بە سفرە. ئۆربان جێرمان (Urban Jermann، Review of Financial Studies، ٢٠٢٠) بیر دەهێنێتەوە کە لە تشرینی یەکەمی ٢٠٠٨ـەوە ڕێژەی جێگیری سواپی ٣٠ ساڵە لە زۆربەی کاتەکاندا لە ژێر بەرهەمی گەنجینەدا بووە و ئەمەش، بە مەرجە پێوانەیییەکان، بە مانای بوونی دەرفەتی ئاربیترادژ دێت.",
+      "ئاربیترادژی تیۆری ئەوەیە: قەرزەکان بکڕە، لە سواپدا ڕێژەی جێگیر بدە و ڕێژەی گۆڕاو وەرگرە، و کڕینی قەرزەکان لە بازاڕی ریپۆوە دابین بکە. ئەم معاملەیە «ئیسپردی سواپی نەرێنی» بە شێوەی داهاتی ساڵانە دەمژێت، بەڵام قەرزە کڕراوەکان لەسەر هاوسەنگیی دەنیشن و تێچووی دابینکردن و سەرمایەی هەیە.",
+      "لە وەشانی پێچەوانەی ئەم لۆژیکەدا، ئیسپردی نەرێنی دەکرێت بە «کرێی هاوسەنگی» دابنرێت: بازاڕێک کە قەرزە زیادەکان دەمژێت، بۆ ئەم کارە پاداشت دەوێت و ئەم پاداشتە بە شێوەی بەرهەمی بەرزتری قەرزەکان بەراورد بە سواپ دەردەکەوێت."
+     ]
+    },
+    {
+     "h": "بەڵگە لێکۆڵینەوەییەکان: لێکخشانی ڕاگرتنی قەرزەکان و گۆڕانی ڕێژیمی دێلەرەکان",
+     "t": [
+      "جێرمان مۆدێلێکی بۆ نرخدانانی سواپ دروست کرد کە تێیدا لێکخشانەکانی ڕاگرتنی قەرزەکان، ئاربیترادژ سنووردار دەکات و بە شێوەی شیکاری نیشانی دا کە ئیسپردی نەرێنی نابێت سەرسوڕهێنەر بێت. لە مۆدێلە هاوسەنگکراوەکەی ئەودا، ئیسپردەکان بەبێ پێویستی بە ناهاوسەنگییەکی گەورەی داواکاری لە بازاڕی سواپدا لەگەڵ داتاکاندا هاوسەنگییەکی لۆژیکییان هەیە.",
+      "دۆ, هێبەر و لی (Journal of Financial Economics، ٢٠٢٣) گۆڕانێکی ڕێژیمیان لە دوای قەیرانی مالیی جیهانییەوە بەڵگەدار کرد: دێلەرەکان لە پێگەی خاڵسی فرۆشتنەوە بۆ پێگەی خاڵسی کڕینی قەرزە گەنجینەیییەکان ڕۆیشتن و بەرهەمەکان لە «چەماوەی خاڵسی فرۆشتن»ـەوە گواسترانەوە بۆ «چەماوەی خاڵسی کڕین» کە تێچووەکانی هاوسەنگی و دابینکردن دەگرێتەوە. بە وتەی ئەوان هەر ئەم گۆڕانە ڕێژیمییە ئیسپردی سواپی نەرێنی دروست کردووە و خستنەڕووی قەرزە گەنجینەیییەکان بزوێنەری ئەگەرییەتی.",
+      "لێکۆڵەرانی BIS (ڕاپۆرتی وەرزیی کانوونی یەکەمی ٢٠٢٤) دەنووسن کە ئیسپردی نەرێنی، ناوەندگیرەکان بۆ ڕاگرتنی قەرزە دەوڵەتییەکان قەرەبوو دەکاتەوە؛ کاتێک دێلەرەکان قەبارەیەکی گەورە قەرز دەمژن، لە بازاڕی ریپۆدا تێچووی دابینکردن دەدەن. پەستانی کەمبوونەوە لەسەر ئیسپرد دەکرێت لە خستنەڕووی زیاتری قەرزەکان لە بازاڕی نەقددا بێت؛ نموونەی ئەوە، نقوومبوونی ئیسپردی سواپی ٣٠ ساڵەی یەن بۆ سنووری زۆر نەرێنی لە نیسانی ٢٠٢٤دا دوای دەرچوونی بانکی ژاپۆن لە سیاسەتی زۆر فراوانخواز."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ کەناڵ بۆ خوێندنەوەی ئیسپردی سواپی درێژخایەن",
+     "t": [
+      "کەناڵی خستنەڕوو: قەبارەی حاتە درێژخایەنەکان، پشکی دێلەرە سەرەکییەکان لە هەر حاتێکدا و پاشەکەوتی قەرزەکان لەلای ئەوانەوە بەدواداچوون بکە؛ پشکی بەرزی دێلەرەکان واتە داواکاریی کۆتایی لاواز و پەستان لەسەر هاوسەنگی.",
+      "کەناڵی ڕێساکان: هەر گۆڕانکارییەک لە ڕێژەی لێڤەرێجی تەواوکاریی (SLR) کە ڕاگرتنی قەرزەکان بۆ بانکییەکان هەرزانتر بکات، دەکرێت ئیسپردەکە کەمتر نەرێنی بکات؛ خەملاندن لەبارەی هەر ئەم گۆڕانکارییە لە ٢٠٢٥دا کاری کردە سەر ئیسپردەکان.",
+      "کەناڵی لێڤەرێجی سندوقەکان: کاتێک هاوسەنگیی دێلەرەکان سنووردارە، سندوقەکانی داپۆشینی مەترسی پێگەی هاوشێوە دەگرن و لە کاتی بازدانی بەرهەمدا بە ستۆپ-لۆس دەبەسترێنەوە؛ لە ئایاری ٢٠٢٥دا ئیسپردی ٣٠ ساڵە تا -٩٤ و ئیسپردی ١٠ ساڵە تا -٥٩ خاڵی بنەما گەیشتن و ستۆپ-لۆسی چەند بانکی چالاک بوو."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: بەرهەمی سەرمایەی ئاربیترادژ و پشکی دێلەرەکان لە حاتدا",
+     "t": [
+      "هەنگاوی ١، لێژیی چەماوە: ٤.٩٨ کەمتر لە ٤.٨١ یەکسانە بە ٠.١٧ یەکەی درصد. پشکی دێلەرە سەرەکییەکان لە حاتی ٨ی کانوونی یەکەمدا، ١,٥٥٢,٠٠٠,٠٠٠ دۆلار لە ٣٩,٠٠٠,٠٥٢,٥٠٠ دۆلار، واتە ٣.٩٨ درصد بوو و ڕێژەی پێشنیار بۆ قەبووڵکردن ٢.٦٤ ژمێرە دەکرێت؛ کەواتە ئەم حاتە تایبەتە پەستانی ڕاستەوخۆی نەخستە سەر هاوسەنگیی دێلەرەکان.",
+      "هەنگاوی ٢، داهاتی ئاربیترادژ بە ئیسپردی -٥٩ خاڵی بنەما (ئاستی ئایاری ٢٠٢٥، وەک نموونە): بۆ پێگەی خەیاڵی ١٠٠ ملیۆن دۆلاری، داهاتی ساڵانە ٥٩٠,٠٠٠ دۆلارە، بەم مەرجە سادەیەی کە ڕێژەی ریپۆ و ڕێژەی گۆڕاوی سواپ یەکسانن.",
+      "هەنگاوی ٣، تێچووی هاوسەنگی: ئەگەر یاسای لێڤەرێج بە خەیاڵی سەرمایەیەک بەرامبەر بە ٥ درصدی کۆی دارایی داوا بکات، ئەم پێگەیە ٥,٠٠٠,٠٠٠ دۆلار سەرمایەی دەوێت و بەرهەمی سەرمایە ١١.٨ درصد لە ساڵێکدایە. ئەگەر تێچووی سەرمایەی بانک بە خەیاڵی ١٢ درصد بێت، معاملەکە تەنانەت بە ئیسپردی نەرێنی ٥٩ خاڵیشەوە لە ژێر ئاستەکەدا دەمێنێتەوە؛ بۆ گەیشتن بە ئەم ئاستە ئیسپرد دەبێت بگاتە -٦٠ خاڵی بنەما.",
+      "هەنگاوی ٤، ماوەی ٣٠ ساڵە: بە ئیسپردی -٩٤ خاڵی بنەما، داهاتەکە دەبێتە ٩٤٠,٠٠٠ دۆلار و بەرهەمی سەرمایە ١٨.٨ درصد. ئەم بەرهەمە بەرزترە، مەترسیی زیاتریشی هەیە: پێگەی ٣٠ ساڵە بۆ هەر گۆڕانکارییەکی ئیسپرد هەستیارییەکی زۆر زیاتری لە ١٠ ساڵە هەیە و بازدانی ئیسپرد دەکرێت کۆی داهاتی چەند ساڵێک لە چەند ڕۆژێکدا لەناو ببات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "ئیسپردی سواپی نەرێنی قازانجی بێمەترسی نییە: پێگە دەبێت تا ماوە یان داخستنی ئیسپرد ڕابگیرێت، لە کاتێکدا تێچووی ریپۆ، مەرجەکانی بارمتە و ستۆپ-لۆسە ناوخۆییەکان ڕەنگە زووتر بیبەستنەوە. لە ئایاری ٢٠٢٥دا بازدانی بەرهەمە درێژخایەنەکان هەر ئەم پێگانەی خستە ژێر پەستانەوە.",
+      "ئیسپرد لە ماوە کوردەکاندا، وەک ٢ ساڵە، هۆکاری تەکنیکیی جیاوازی هەیە؛ لێکۆڵەرانی BIS نەرێنبوونەکەی بە زۆری دەگەڕێننەوە بۆ گۆڕینی ڕێژەی بنەمایی لە لایبۆرەوە بۆ ڕێژە بێمەترسییەکان. تێکەڵکردنی ئەم دوو دیاردەیە لە شیکارییەکدا، دەبێتە هۆی دەرئەنجامگیریی هەڵە لەبارەی خستنەڕووی قەرزەکان.",
+      "ژمارەکانی نموونە بۆ نیشاندانی سازوکارەکەیە و ئاستی ئێستای ئیسپردی سواپ ڕпорт ناکات؛ هیچ پێشبینی یان ڕاسپاردەییەک بۆ معاملەکردنی قەرز یان سواپ تێیدا نییە. ئەم بابەتە پەروەردەیییە، ڕاسپاردەی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئیسپردی سواپ بۆ هەر ماوەیەک بە جیا و بە پێناسەی جێگیر بشژمێرە.",
+    "پشکی دێلەرە سەرەکییەکان و ڕێژەی پێشنیار بۆ قەبووڵکردن لە هەر حاتێکدا تۆمار بکە.",
+    "گۆڕانکارییە ڕێساییەکان وەک SLR لە تەنیشت ئیسپردەکانەوە بەدواداچوون بکە.",
+    "تێچووی دابینکردنی ریپۆ لە ژمێرکاریی داهاتی ئاربیترادژدا لە بەر چاو بگرە.",
+    "هۆکارە تەکنیکییەکانی ماوە کوردەکان لە هۆکارەکانی خستنەڕوو لە ماوە درێژەکاندا جیا بکەرەوە."
+   ],
+   "mistakes": [
+    "لێکدانەوەی ئیسپردی نەرێنی وەک قازانجی بێمەترسیی هەڵگیراو.",
+    "گوێپێنەدانی تێچووی سەرمایە و هاوسەنگی لە ژمێرکاریی بەرهەمی ئاربیترادژدا.",
+    "دەرئەنجامگیری لەبارەی داواکاریی قەرزەکان تەنها لە یەک حاتەوە.",
+    "یەکسانزانینی مەترسیی پێگەی مامناوەند و زۆر درێژخایەن بە ئیسپردی هاوشێوە."
+   ],
+   "terms": [
+    [
+     "Swap Spread",
+     "ڕێژەی جێگیری سواپی سوود کەمتر لە بەرهەمی قەرزە دەوڵەتییە هاوماوەکان."
+    ],
+    [
+     "Primary Dealers",
+     "بانکەکان کە ناچارن بە بەشداریکردن لە حاتی قەرزی گەنجینەدا و زیادەی خستنەڕوو لە هاوسەنگییدا دەمژن."
+    ],
+    [
+     "Supplementary Leverage Ratio (SLR)",
+     "ڕێژەی سەرمایە بۆ کۆی دارایی بانکە گەورەکان کە تێچووی ڕاگرتنی قەرزە کەممەترسییەکان بەرز دەکاتەوە."
+    ],
+    [
+     "Limits to Arbitrage",
+     "لێکخشانەکان وەک تێچووی دابینکردن و سەرمایە کە ڕێگرن لە داخستنی تەواوی کەلێنە نرخییەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1553,5 +1725,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:23:21+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:23:35+00:00"
+  }
  }
 }

@@ -420,6 +420,180 @@
      "ریسک‌گریزی پس از زیان تحقق‌یافته در برابر ریسک‌پذیری پس از زیان کاغذی."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the Pain-of-Loss Effect on Decision-Making After Large Drawdowns",
+   "dek": "Understand how the pain of loss following a major drawdown alters risk appetite and how it can be measured using Prospect Theory empirical parameters, the distinction between realized and paper losses, and this week's on-chain Bitcoin data.",
+   "sections": [
+    {
+     "h": "Context: Bitcoin's Longest Drawdown and the Wave of Realized Losses",
+     "t": [
+      "Bitcoin reached an all-time high of $126,199 in October 2025 and dropped to an annual low of $40,832 on December 5, 2026—a 67.64% drawdown from the peak. The closing price on December 22 was $48,033.77, meaning it was still 61.94% below the peak and 17.64% above the trough. According to CryptoBriefing, this is the longest recorded drawdown in duration, spanning over 400 days.",
+      "Holder behavior is also under pressure. According to CryptoQuant, short-term holders registered $14.48 billion in net realized losses over a three-day period between December 5 and 17—3.96 times the $3.66 billion loss of June 13, 2022. This same group still holds approximately $79.6 billion in unrealized losses, equivalent to 23.5% of their cost basis. Selling at a loss has continued for 45 consecutive days; the record is 58 days and the second rank is 49 days.",
+      "Ethereum is in a similar position: its one-year change is −48.6% compared to Bitcoin's −45.8%. The question of this article: How does the pain of such a loss change a trader's subsequent decision, and how can it be quantified?"
+     ]
+    },
+    {
+     "h": "Concept: Value Function, Reference Point, and Two Types of Losses",
+     "t": [
+      "In Prospect Theory, a decision-maker evaluates gains and losses relative to a reference point rather than on final wealth. Two principles shape the value function: diminishing sensitivity (each additional dollar of loss causes less pain than the preceding one) and loss aversion (the pain of a loss is greater than the pleasure of an equivalent gain).",
+      "Loss Aversion Coefficient (λ): The ratio of the slope of the value function in the loss domain to that in the gain domain. Tversky and Kahneman estimated its median at 2.25.",
+      "Break-even Effect: Following a loss, an option that offers a chance to return to the reference point becomes exceptionally attractive.",
+      "Realization Effect: Following a realized loss, an individual avoids risk; however, if that same loss remains paper, they accept greater risk."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Real-Money Experiments to the Separation of Paper Losses",
+     "t": [
+      "Tversky and Kahneman (1992), in their cumulative version of Prospect Theory, reported a median value function exponent for gains and losses of 0.88 and a median loss aversion coefficient of 2.25; meaning that to neutralize the pain of a loss, a gain more than twice that size is required.",
+      "Thaler and Johnson (1990) demonstrated through real-money experiments that decision-makers, contrary to normative theory recommendations which deem only incremental consequences important, are influenced by prior outcomes: the \"house money effect\" is observed after gains, and the \"break-even effect\" after losses.",
+      "Imas (2016) resolved an apparent contradiction in the literature: some studies found greater risk-taking after losses and others found less. The key distinction is the realization of the loss; risk aversion follows a realized loss, and increased risk-taking follows a paper loss. For today's market, this implies two groups with two behaviors: sellers who have realized the $14.48 billion loss and holders who carry $79.6 billion in paper losses."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Assessing the Pain of Loss Prior to the Next Decision",
+     "t": [
+      "State the reference point explicitly: purchase price, account peak, or all-time high; each generates a different level of pain.",
+      "Categorize the loss: realized or paper; and predict which bias is active.",
+      "Calculate the equivalent pain of the loss using the 2.25 coefficient to see what gain your mind demands for \"recompense.\"",
+      "Evaluate every trade whose primary appeal is \"returning to break-even\" separately using expected value.",
+      "Write position-sizing rules before a drawdown and execute them strictly after; decisions in the loss domain are driven more by the pain of loss from the reference point than by new information."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: An Account That Bought at the Peak",
+     "t": [
+      "Step 1: A hypothetical account bought $10,000 at Bitcoin's peak of $126,199. At a price of $48,033.77, its value is $3,806.19 with a paper loss of $6,193.81. To return to the reference point, a 162.73% growth is required.",
+      "Step 2 (Pain Equivalent): With a loss aversion coefficient of 2.25 and a linear approximation, the pain of this loss is equivalent to the pleasure of a gain of approximately $13,936.07; a figure that explains why \"a little profit\" does not soothe the pain.",
+      "Step 3 (Break-Even Effect): Assume a leveraged trade is offered to this account with a hypothetical 30% probability of fully recovering the $6,193.81 and a 70% probability of losing the entire remaining $3,806.19. The expected value is $1,858.14 minus $2,664.33, which equals −$806.19; negative, but attractive to a mind anchored on break-even.",
+      "Step 4 (Rational Threshold): This same trade has an expected value of zero only when the probability of success is 38.06%. If your realistic estimate is lower and you are still tempted, what drives the decision is the pain of loss, not analysis.",
+      "Step 5 (Group Assessment): The $79.6 billion in unrealized losses represents 23.5% of the cost basis; hence, the total cost basis for short-term holders is approximately $338.72 billion. This volume of paper losses, according to Imas's findings, constitutes the exact group most prone to compensatory risk-taking."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The 2.25 coefficient is the median of a laboratory sample and varies widely among individuals and situations; treat it as a benchmark for self-awareness rather than a universal constant.",
+      "Realizing a loss inherently induces risk aversion; if you flee from every new position after selling at a loss, this too is a bias, not caution.",
+      "The pattern of heavy realized losses is consistent with \"capitulation\" but, as CryptoQuant itself notes, does not independently confirm a bottom.",
+      "The account, probabilities, and leveraged trade are hypothetical examples, and none of the calculations constitute price forecasting. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Write down your reference point prior to any decision.",
+    "Categorize the current loss as realized or paper.",
+    "Calculate the growth required to return to the reference point.",
+    "Assess the expected value of each \"recovery\" trade individually.",
+    "Determine position-sizing rules prior to a drawdown."
+   ],
+   "mistakes": [
+    "Increasing leverage to reach break-even quickly.",
+    "Measuring success by the distance to the previous peak instead of the expected value of the current decision.",
+    "Interpreting the prolonged period of selling at a loss as definitive confirmation of a bottom.",
+    "Ignoring the behavioral difference following realized versus paper losses."
+   ],
+   "terms": [
+    [
+     "Loss Aversion",
+     "The pain of a loss is greater than the pleasure of an equivalent gain; median empirical coefficient of 2.25."
+    ],
+    [
+     "Break-even Effect",
+     "The exceptional appeal of options that offer a chance to return to the reference point after a loss."
+    ],
+    [
+     "Realization Effect",
+     "Risk aversion following a realized loss versus risk-seeking following a paper loss."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی ئازاری زیان لەسەر بڕیاردان پاش دابەزینە گەورەکان",
+   "dek": "تێبگەن لەوەی کە ئازاری زیان پاش دابەزینێکی گەورە چۆن ئارەزووی بەرگگرتنی مەترسی دەگۆڕێت و چۆن دەکرێت بە ڕێژە ئەزموونییەکانی تئۆریی دیدگە (Prospect Theory)، جیاکردنەوەی زیانی بەدیهاتوو لە زیانی کاغەزی و داتا زنجیرەیییەکانی هەفتەی ئێستای بێنکۆین پێوانە بکرێت.",
+   "sections": [
+    {
+     "h": "بەرەی بابەت: درێژترین دابەزینی بێنکۆین و شەپۆلی زیانە بەدیهاتووەکان",
+     "t": [
+      "بێنکۆین لە تشرینی یەکەمی 2025 گەیشتە بەرزترین ئاستی مێژوویی 126,199 دۆلار و لە 5ی کانوونی یەکەمی 2026دا دابەزی بۆ نزمترین ئاستی ساڵانەی 40,832 دۆلار؛ کە دابەزینێکە یەکسانە بە 67.64 لەسەد لە بەرزترین ئاستەوە. داخستنی 22ی کانوونی یەکەم 48,033.77 دۆلار بوو، واتە هێشتا 61.94 لەسەد لە ژێر بەرزترین ئاست و 17.64 لەسەد لە سەرووی نزمترین ئاستەوە بوو. بە پێی راپۆرتی کریپتۆبریڤینگ، ئەم دابەزینە لە ڕووی کاتەوە بە زیاتر لە 400 ڕۆژ درێژترین دابەزینی تۆمارکراوە.",
+      "سفت و محەمی خاوەن پشکەکانیش لە ژێر فشارداکن. بە پێی CryptoQuant، خاوەن کورتخایەنەکان لە ماوەی سێ ڕۆژدا لە نێوان 5 و 17ی کانوونی یەکەمدا 14.48 ملیار دۆلار زیانی پوختەی بەدیهاتوویان تۆمار کرد؛ 3.96 ئەوەندەی زیانی 3.66 ملیار دۆلاری 13ی حوزەیرانی 2022. هەمان گروپ هێشتا نزیکەی 79.6 ملیار دۆلار زیانی بەدینەهاتوو، کە بەرانبەرە بە 23.5%ی تێچوویان، لە دەستدایە. فرۆشتن بە زیان بۆ 45 ڕۆژی لەسەر یەک بەردەوام بووە؛ تۆمارەکە 58 ڕۆژە و پلەی دووەم 49 ڕۆژە.",
+      "ئەتەریۆمیش دۆخێکی هاوشێوەی هەیە: گۆڕانکاریی یەک ساڵەی ئەوە −48.6 لەسەد لە بەرانبەر −45.8 لەسەدی بێنکۆیندایە. پرسیاری ئەم وتارە: ئازاری چنین زیانێک چۆن بڕیاری دواتری مامەڵەکار دەگۆڕێت و چۆن دەکرێت بکرێتە ژمارە؟"
+     ]
+    },
+    {
+     "h": "چەمک: تئۆریی بەهای، خاڵی ئاراستە و دوو جۆر زیان",
+     "t": [
+      "لە تئۆریی دیدگەدا (Prospect Theory)، بڕیاربدەر قازانج و زیان بەراورد دەکات بە خاڵێکی ئاراستە، نەک لەسەر بنەمای سامانی کۆتایی. دوو بنەما پێکهاتەی بەهای دروست دەکەن: هەستیاری کەمبووەوە (هەر دۆلارێکی زیادەی زیان، ئازاری کەمتر لە دۆلارەکەی پێشوو هەیە) و زیان-گریزی (Loss Aversion؛ ئازاری زیانێک لە خۆشی قازانجێکی هاوشێوە زیاترە).",
+      "ڕێژەی زیان-گریزی (λ): ڕێژەی لێژیی تەوەری بەها لە ناوچەی زیان بۆ ناوچەی قازانج. تورڤسکی و کانمان ناوەڕاستەکەیان بە 2.25 خەمڵاند.",
+      "کاریگەریی سەرەبەسر (Break-even Effect): پاش زیان، ئەو بژاردەیەی کە هەلی گەڕانەوە بۆ خاڵی ئاراستە دەدات، بە شێوەیەکی تایبەت سەرنجڕاکێش دەبێت.",
+      "کاریگەریی بەدیهاتن (Realization Effect): پاش زیانی بەدیهاتوو، کەسەکە خۆی لە مەترسی دەدزێتەوە؛ بەڵام ئەگەر هەمان زیان بە کاغەزی بمێنێتەوە، مەترسی زیاتر قبوڵ دەکات."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: لە تاقیکردنەوە بە پارەی ڕاستەقینە تا جیاکردنەوەی زیانی کاغەزی",
+     "t": [
+      "تورڤسکی و کانمان (1992) لە وەشانی کۆکراوەی تئۆریی دیدگەدا، ناوەڕاستی نواندنی تەوەری بەهایان بۆ قازانج و زیان 0.88 و ناوەڕاستی ڕێژەی زیان-گریزییان 2.25 ڕاگەیاند؛ واتە بۆ بێلایەنکردنەوەی ئازاری زیانێک، قازانجێک زیاتر لە دوو ئەوەندەی پێویستە.",
+      "تالەر و جانسۆن (1990) بە تاقیکردنەوەکانی پارەی ڕاستەقینە نیشانیان دا کە بڕیاربدەران، پێچەوانەی ڕێنمایی تئۆریی پێوەرەیی کە تەنها دەرئەنجامە زیادبووەکان بە گرنگ دەزانێت، کاریگەرییان لەسەر دەبێت لە ئەنجامەکانی پێشوو: پاش قازانج «کاریگەریی پارەی یاری» و پاش زیان «کاریگەریی سەرەبەسر» دەبینرێت.",
+      "ایماس (2016) دژایەتییە ڕواڵەتییەکەی ئەدەبیاتی چارەسەر کرد: هەندێک لێکۆڵینەوە مەترسی‌پەژراندنی زیاتر پاش زیان و هەندێکی تریان کەمتر دۆزیبووەوە. جیاکەرەوەی سەرەکی بەدیهاتنی زیانە؛ پاش زیانی بەدیهاتوو خۆپاراستن لە مەترسی و پاش زیانی کاغەزی مەترسیپەژراندنی زیاتر. بۆ بازاڕی ئەمڕۆ ئەمە واتە دوو گروپ بە دوو هەڵسوکەوت: فرۆشیاران کە زیانی 14.48 ملیار دۆلاریان بەدیهێناوە و خاوەن پشکەکان کە 79.6 ملیار دۆلار زیانی کاغەزیان هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانەکردنی ئازاری زیان پێش بڕیاری دواتر",
+     "t": [
+      "خاڵی ئاراستە بە ئاشکرا بنووسن: نرخی کڕین، بەرزترین ئاستی هەژمار یان بەرزترین ئاستی مێژوویی؛ هەر یەکێکیان ئازاری جیاواز دروست دەکات.",
+      "زیان پۆلێن بکەن: بەدیهاتوو یان کاغەزی؛ و پێشبینی بکەن کام ئاراستە چالاکە.",
+      "هاوتای ئازاری زیان بە ڕێژەی 2.25 هەژمار بکەن بۆ ئەوەی ببینن مێشکەتان بۆ «قەرەبووکردنەوە» داوای چ قازانجێک دەکات.",
+      "هەر مامەڵەیەک کە سەرنجڕاکێشییە سەرەکییەکەی «گەڕانەوە بۆ سەرەبەسر» بێت، بە جیا بە بەهای چاوەڕوانکراو هەڵسەنگێنن.",
+      "ڕێساکانی قەبارەی پێگەی پێش دابەزین بنووسن و پاش دابەزین تەنها جێبەجێی بکەن؛ بڕیار لە ناوچەی زیان زیاتر کاریگەریی خاڵی ئاراستەی لەسەرە وەک لە زانیاری نوێ."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەژمارێک کە لە بەرزترین ئاستدا کڕیوویەتی",
+     "t": [
+      "هەنگاوی 1: هەژمارێکی گریمانەیی 10,000 دۆلاری لە بەرزترین ئاستی 126,199 دۆلاری بێنکۆین کڕیوە. بە نرخی 48,033.77 دۆلار، بەهاکەی 3,806.19 دۆلارە و زیانی کاغەزی 6,193.81 دۆلارە. بۆ گەڕانەوە بۆ خاڵی ئاراستە، گەشەیەکی 162.73 لەسەدی پێویستە.",
+      "هەنگاوی 2 (هاوتای ئازار): بە ڕێژەی زیان-گریزی 2.25 و نزیککردنەوەی هێڵی، ئازاری ئەم زیانە هاوتای خۆشی قازانجێکی نزیکەی 13,936.07 دۆلارییە؛ ژمارەیەک کە ڕوون دەکاتەوە بۆچی «قازانجی کەم» ئازارەکە هێور ناکاتەوە.",
+      "هەنگاوی 3 (کاریگەریی سەرەبەسر): دابنێ مامەڵەیەکی قەرزارەکی (هەرمی) پێشکەش بەم هەژمارە بکرێت بە ئەگەری گریمانەیی 30 لەسەد بۆ قەرەبووکردنەوەی تەواوی 6,193.81 دۆلار و ئەگەری 70 لەسەد بۆ لەدەستدانی کۆی 3,806.19 دۆلاری ماوە. بەهای چاوەڕوانکراو 1,858.14 کەمکردنەوەی 2,664.33، واتە −806.19 دۆلارە؛ نەرێنی، بەڵام بۆ مێشکێک کە لەسەر سەرەبەسر چەقیوە سەرنجڕاکێشە.",
+      "هەنگاوی 4 (ئاستی لۆژیکی): هەمان مامەڵە تەنها کاتێک بەهای چاوەڕوانکراوی سفری هەیە کە ئەگەری سەرکەوتن 38.06 لەسەد بێت. ئەگەر خەمڵاندنی ڕاستەقینەی ئێوە کەمترە و هێشتا سەرسام دەبن، ئەوەی بڕیارەکە دروست دەکات ئازاری زیانە، نەک شیکاری.",
+      "هەنگاوی 5 (پێوانەکردنی گروپی): زیانی بەدینەهاتووی 79.6 ملیار دۆلاری بەرانبەرە بە 23.5%ی تێچوو؛ کەواتە تێچووی کۆی خاوەن کورتخایەنەکان نزیکەی 338.72 ملیار دۆلارە. ئەم قەبارەیە لە زیانی کاغەزی، بە پێی دۆزینەوەی ایماس، هەمان ئەو گروپەیە کە زۆرترین ئارەزووی بۆ مەترسیپەژراندنی قەرەبووکەرەوە هەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان دوور کەوینەوە",
+     "t": [
+      "ڕێژەی 2.25 ناوەڕاستی نموونەیەکی تاقیکارییە و لە نێوان کەسەکان و دۆخەکاندا جیاوازی زۆری هەیە؛ ئەوە بە پێوەری خۆناسین بزانن، نەک جێگیرێکی جیهانی.",
+      "بەدیهاتنی زیان لە خۆیدا خۆپاراستن لە مەترسی دەهێنێت؛ ئەگەر پاش فرۆشتن بە زیان، لە هەر پێگەیەکی نوێ هەڵدێیت، ئەمەش ئاراستەیە، نەک وریاکاری.",
+      "شێوازی زیانە بەدیهاتووە قورسەکان لەگەڵ «تەسلیمبوون» دەگونجێت بەڵام بە گوتەی خودی CryptoQuant بە تەنها پێکئینانی نزمترین ئاست پشتڕاست ناکاتەوە.",
+      "هەژمار، ئەگەرەکان و مامەڵەی قەرزارەکی نموونەی گریمانەیین و هیچ یەکێک لە ژمێرکارییەکان پێشبینی نرخ نیین. ئەم بابەتە پەروەردەیییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "خاڵی ئاراستەی خۆتان پێش هەر بڕیارێک بنووسن.",
+    "زیانی ئێستا بە بەدیهاتوو یان کاغەزی پۆلێن بکەن.",
+    "گەشەی پێویست بۆ گەڕانەوە بۆ خاڵی ئاراستە هەژمار بکەن.",
+    "بەهای چاوەڕوانکراوی هەر مامەڵەیەکی «قەرەبووکەرەوە» بە جیا هەڵسەنگێنن.",
+    "ڕێساکانی قەبارەی پێگە پێش دابەزین دیاری بکەن."
+   ],
+   "mistakes": [
+    "زیادکردنی قەرزارەکی بۆ گەیشتنی خێرا بە سەرەبەسر.",
+    "پێوانەکردنی سەرکەوتن بە دووری تا بەرزترین ئاستی پێشوو لە جیاتی بەهای چاوەڕوانکراوی بڕیاری ئێستا.",
+    "لێکدانەوەی ماوەی درێژی فرۆشتن بە زیان وەک پشتڕاستکردنەوەی یەکجاری نزمترین ئاست.",
+    "گوێنەدان بە جیاوازی هەڵسوکەوت پاش زیانی بەدیهاتوو و کاغەزی."
+   ],
+   "terms": [
+    [
+     "Loss Aversion",
+     "قورستربوونی ئازاری زیان بەراورد بە خۆشی قازانجی هاوشێوە؛ ناوەڕاستی ڕێژەی ئەزموونی 2.25."
+    ],
+    [
+     "Break-even Effect",
+     "سەرنجڕاکێشی تایبەتی ئەو بژاردانەی کە پاش زیان هەلی گەڕانەوە بۆ خاڵی ئاراستە دەدەن."
+    ],
+    [
+     "Realization Effect",
+     "خۆپاراستن لە مەترسی پاش زیانی بەدیهاتوو لە بەرانبەر مەترسیپەژراندن پاش زیانی کاغەزی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1583,5 +1757,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:27:35+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:28:03+00:00"
+  }
  }
 }

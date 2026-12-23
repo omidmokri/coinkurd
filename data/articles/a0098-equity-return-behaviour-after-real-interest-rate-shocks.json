@@ -390,6 +390,172 @@
      "دیرش سهام؛ حساسیت لگاریتمی قیمت سهم به نرخ تنزیل، در مدل رشد ثابت برابر 1/(r−g)."
     ]
    ]
+  },
+  "en": {
+   "title": "Analysis of Stock Return Behavior Following Real Interest Rate Shocks",
+   "dek": "Understand why equities react to the unexpected component of real interest rate changes, how equity duration elevates the sensitivity of growth-oriented indices, and how this sensitivity can be quantified using today's inflation-indexed securities data and U.S. indices.",
+   "sections": [
+    {
+     "h": "Market Context: Federal Reserve Rate Hike and Real Yields Nearing 3 Percent",
+     "t": [
+      "The Federal Reserve raised interest rates by 25 basis points at its December meeting, bringing the target range to 4% to 4.25%. According to Reuters, the central bank signaled that it may raise rates two more times in 2027 and increased its neutral rate estimate from 3.2% to 3.4%; nevertheless, the S&P 500 moved only 0.01% on the day of the decision and closed at 7,257.45.",
+      "In the TIPS market, according to TIPSwatch, the 10-year real yield has risen 28 basis points since November 1, standing around 2.90% on December 7 against a nominal yield of 5.01%. The Federal Reserve Bank of St. Louis DFII10 series recorded a figure of 2.84% for December 18, representing a change of -0.06 percentage points compared to that reference point.",
+      "The 10-year nominal Treasury yield on the site's data for December 21 was 5.02%, and the S&P 500 closed at 7,349.16, which is 1.26% higher than the day of the Fed's decision. The Nasdaq 100 also gained 7.5% over the course of a week. This simultaneous moderation of real yields alongside index gains illustrates the exact mechanism that is quantified below."
+     ]
+    },
+    {
+     "h": "Concept: Real Rate, Equity Discount Rate, and Equity Duration",
+     "t": [
+      "The real interest rate is the nominal yield minus expected inflation and in practice is read from the yield on inflation-indexed bonds. The difference between nominal and real yields of the same maturity is termed breakeven inflation; using TIPSwatch figures, this difference is 2.11 percentage points.",
+      "In the constant-growth dividend discount model, price equals D/(r−g), where r is the real discount rate (the real risk-free rate plus the equity risk premium) and g is the real growth rate of earnings. The logarithmic derivative of price with respect to r is 1/(r−g); this figure is called \"equity duration,\" and the higher the expected growth, the longer the duration and the greater the sensitivity to real rate shocks.",
+      "A real rate shock refers to the unexpected component of rate changes; the anticipated portion is already priced in. For this reason, the fully anticipated Fed rate hike in December had virtually no effect on the index, whereas changes in the future rate path or the term risk premium can have a large impact."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Monetary Surprises, Risk Premia, and the Long-Term Real Rate",
+     "t": [
+      "Bernanke and Kuttner (Journal of Finance, 2005) showed that a hypothetical unexpected 25-basis-point cut in the federal funds rate is associated with approximately a 1% increase in broad equity indices. Their decomposition revealed that the largest share of stock price reactions stems from changes in expected excess returns—namely the risk premium—rather than from changes in future earnings or the real rate.",
+      "Hanson and Stein (Journal of Financial Economics, 2015) found that on FOMC decision announcement days, a 100-basis-point increase in the 2-year nominal yield is accompanied by a 42-basis-point increase in the forward 10-year real rate, and this reaction is driven primarily by changes in the term risk premium. Thus, short-term policy shocks transmit to equity discount rates across distant horizons.",
+      "Combining these two findings: the effect of monetary shocks on equities operates primarily through the discount rate and risk premium channels, with the long-term real rate serving as the transmission bridge. Therefore, for analyzing equities post-shock, TIPS yield changes serve as a more direct metric than nominal rate changes."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From Policy Surprise to Index Reaction",
+     "t": [
+      "Isolate the unexpected component: compare the rate change with market pricing prior to the decision; only the difference constitutes the real shock.",
+      "Translate the shock into the long-term real rate: using the empirical Hanson and Stein coefficient, every 25 basis points of surprise in the 2-year yield is associated on average with a 10.5-basis-point change in the forward 10-year real rate.",
+      "Estimate equity duration: using clear assumptions for the risk premium and real growth, calculate 1/(r−g) separately for the broad index and the growth-oriented index.",
+      "Assess the reaction using the exact formula rather than linear approximation: the ratio (r−g)/(r−g+Δr) minus one yields the theoretical price change while incorporating convexity."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Sensitivity of the S&P 500 and Nasdaq 100 to a 28-Basis-Point Shock",
+     "t": [
+      "Step 1, Discount Rate: A real yield of 2.84% plus an assumed risk premium of 4% yields a real discount rate of 6.84%. Assuming an illustrative real growth rate of 2% for the broad index, r−g equals 4.84%, and equity duration is 20.66 years.",
+      "Step 2, Shock: A 28-basis-point increase in the real rate (matching the change since November 1) results in a price change of -5.78% via linear approximation and -5.47% via the exact formula. The difference between these two figures represents the convexity effect.",
+      "Step 3, Growth-Oriented Index: Assuming an illustrative real growth rate of 3% for a basket resembling the Nasdaq 100, r−g equals 3.84%, duration is 26.04 years, and the exact reaction to the same shock is -6.80%; meaning it is 1.24 times more sensitive than the broad index.",
+      "Step 4, Comparison with Evidence: According to Bernanke and Kuttner, 25 basis points of surprise has an impact of about 1%, which equals 0.04% per basis point. The calculation in Step 2 yields 0.20% per basis point; the discrepancy indicates that federal funds rate changes transmit only partially to the long-term real rate, and the simple model shows merely the upper bound of sensitivity."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "The constant-growth model is highly sensitive to risk premium and growth assumptions; a small change in g shifts duration drastically. The results of the above steps represent sensitivity metrics rather than future price forecasts.",
+      "Real rate shocks are not always accompanied by the constancy of other factors: if real rate increases stem from improving growth prospects, expected earnings will also rise, mitigating the negative effect. Furthermore, ensure alignment across the historical data dates for TIPS, nominal rates, and indices.",
+      "Analyze equity reactions in terms of the unexpected component of the shock and the duration of each market segment. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you isolated the unexpected component of the policy decision from the priced-in component?",
+    "Have you used TIPS real yield changes as the baseline instead of nominal yields?",
+    "Have you stated your risk premium and real growth assumptions explicitly and verifiably?",
+    "Have you calculated the durations of the broad index and the growth-oriented index separately?",
+    "Have you used the exact price change formula alongside the linear approximation?"
+   ],
+   "mistakes": [
+    "Expecting an extreme reaction to a hike that the market had already fully priced in.",
+    "Treating nominal rate shocks as identical to real rate shocks while ignoring breakeven inflation.",
+    "Using linear duration approximation for large shocks and ignoring convexity.",
+    "Converting sensitivity analysis into index level forecasting."
+   ],
+   "terms": [
+    [
+     "Real Yield",
+     "Real yield; the yield on inflation-indexed bonds reflecting the expected post-inflation interest rate."
+    ],
+    [
+     "Breakeven Inflation",
+     "Breakeven inflation; the difference between nominal and real yields of matching maturities."
+    ],
+    [
+     "Equity Duration",
+     "Equity duration; the logarithmic sensitivity of a stock price to the discount rate, expressed as 1/(r−g) in the constant-growth model."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری گەڕانەوەی پشکەکان دوای شۆکەکانی ڕێژەی سوودی ڕاستەقینە",
+   "dek": "تێبگە کە بۆچی پشکەکان کاردانەوەیان بۆ بەشە چاوەڕواننەکراوەکەی گۆڕانی ڕێژەی سوودی ڕاستەقینە هەیە، چۆن ماوەی پشک (Equity Duration) هەستیاریی پێوەرە گەشەسەندووەکان بەرز دەکاتەوە و چۆن دەکرێت ئەم هەستیارییە بە داتای ئەمڕۆی قەواڵە بەستراوەکان بە هەڵاوسان و پێوەرەکانی ئەمریکا بە چەندێتی دیاری بکرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزبوونەوەی ڕێژەی فیدراڵی و گەڕانەوەی ڕاستەقینەی نزیک لە 3 لەسەد",
+     "t": [
+      "بانکی فیدراڵی لە کۆبوونەوەی کانوونی یەکەمدا ڕێژەی سوودی 25 خاڵی بنچینەیی بەرز کردەوە و مەودای ئامانجەکەی گەیاندە 4 بۆ 4.25 لەسەد. بەپێی ڕاپۆرتی ڕۆیتەرز، بانکی ناوەندی ئاماژەی بەوە کرد کە لە 2027 ڕەنگە دوو جاری دیکە ڕێژەکە بەرز بکاتەوە و مەزەندەی ڕێژەی بێلایەنی لە 3.2 بۆ 3.4 لەسەد بەرز کردەوە؛ لەگەڵ ئەوەشدا پێوەری S&P 500 لە ڕۆژی بڕیارەکەدا تەنیا 0.01 لەسەد گۆڕا و لە 7,257.45 خاڵدا داخرا.",
+      "لە بازاڕی قەواڵە بەستراوەکان بە هەڵاوسان (TIPS)، بەپێی نووسینی TIPSwatch، گەڕانەوەی ڕاستەقینەی 10 ساڵە لە یەکی تشرینی دووەمەوە 28 خاڵی بنچینەیی بەرز بووەتەوە و لە دەوروبەری 7ی کانوونی یەکەمدا لە 2.90 لەسەد بەرامبەر بە گەڕانەوەی ناوی 5.01 لەسەد بوو. زنجیرەی DFII10ی بانکی فیدراڵی سانت لویس بۆ 18ی کانوونی یەکەم ژمارەی 2.84 لەسەدی تۆمار کردووە، واتە 0.06- خاڵی بنچینەیی گۆڕان بەراورد بەو خاڵە.",
+      "گەڕانەوەی ناوی 10 ساڵەی خەزێنە لە داتای ماڵپەڕی ڕۆژی 21ی کانوونی یەکەم 5.02 لەسەد بوو و پێوەری S&P 500 لە 7349.16 خاڵدا داخرا؛ واتە 1.26 لەسەد بەرزتر لە ڕۆژی بڕیاری فیدراڵی. ناسداک 100یش لە یەک هەفتەدا 7.5 لەسەد گەشەی کردووە. ئەم هاوکاتییەی هێوربوونەوەی گەڕانەوەی ڕاستەقینە لەگەڵ گەشەی پێوەرەکان، هەمان ئەو میکانیزمەیە کە لە درێژەدا بە چەندێتی دیاری دەکرێت."
+     ]
+    },
+    {
+     "h": "چەمک: ڕێژەی ڕاستەقینە، ڕێژەی داشکاندنی پشک و ماوەی پشک",
+     "t": [
+      "ڕێژەی سوودی ڕاستەقینە (Real Interest Rate) بریتییە لە گەڕانەوەی ناوی کەمکردنەوەی هەڵاوسانی چاوەڕوانکراو و لە پراکتیکدا لە گەڕانەوەی قەواڵە بەستراوەکان بە هەڵاوسان دەخوێنرێتەوە. جیاوازی گەڕانەوەی ناوی و ڕاستەقینەی هاوماوە، هەڵاوسانی سەربەسەر (Breakeven Inflation) ناودەبرێت؛ بە ژمارەکانی TIPSwatch ئەم جیاوازییە 2.11 خاڵی بنچینەییە.",
+      "لە مۆدێلی داشکاندنی قازانجی دابەشکراو بە گەشەی جێگیر، نرخ یەکسانە بە D/(r−g) کە تێیدا r ڕێژەی داشکاندنی ڕاستەقینەیە (ڕێژەی ڕاستەقینەی بێ مەترسی لەگەڵ پاداشتی مەترسی پشک) و g گەشەی ڕاستەقینەی قازانجە. لێکچووی لۆگاریتمی نرخ بەرامبەر بە r یەکسانە بە 1/(r−g)؛ ئەم ژمارەیە بە «ماوەی پشک» ناودەبرێت و هەرچەند گەشەی چاوەڕوانکراو بەرزتر بێت، ماوەکە درێژتر و هەستیاری بە شۆکی ڕێژەی ڕاستەقینە زیاترە.",
+      "شۆکی ڕێژەی ڕاستەقینە واتە بەشە پێشبینینەکراوەکەی گۆڕانی ڕێژە؛ بەشە چاوەڕوانکراوەکە لە پێشترەوە لە نرخەکاندا ڕەچاو کراوە. هەر بۆیە بەرزبوونەوەی تەواو چاوەڕوانکراوی ڕێژەی فیدراڵی لە کانوونی یەکەمدا نزیکەی هیچ کاریگەرییەکی لەسەر پێوەرەکە نەبوو، لە کاتێکدا گۆڕان لە ڕێڕەوی ڕێژەکانی داهاتوو یان پاداشتی مەترسی ماوە دەتوانێت کاریگەرییەکی گەورەی هەبێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: سەرسوڕمانی دراویی، پاداشتی مەترسی و ڕێژەی ڕاستەقینەی درێژخایەن",
+     "t": [
+      "بێرنانکی و کاتنەر (Journal of Finance، 2005) نیشانیان دا کە کەمبوونەوەی چاوەڕواننەکراوی گریمانەیی 25 خاڵی بنچینەیی ڕێژەی فەندزی فیدراڵی لەگەڵ نزیکەی 1 لەسەد بەرزبوونەوە لە پێوەرە بەرفراوانەکانی پشکدا هاوڕێیە. شیکردنەوەکەیان نیشانی دا کە زۆرترین بەشی کاردانەوەی نرخی پشک لە گۆڕانی گەڕانەوەی زیادەی چاوەڕوانکراو، واتە پاداشتی مەترسی، دێت و نەک لە گۆڕانی قازانجەکانی داهاتوو یان ڕێژەی ڕاستەقینە.",
+      "هێنسن و ستەین (Journal of Financial Economics، 2015) بۆیان دەرکەوت کە لە ڕۆژانی ڕاگەیاندنی بڕیاری FOMC، بەرزبوونەوەی 100 خاڵی بنچینەیی گەڕانەوەی ناوی دوو ساڵە لەگەڵ بەرزبوونەوەی 42 خاڵی بنچینەیی ڕێژەی ڕاستەقینەی پێشین (Forward)ی دە ساڵە هاوڕێیە و ئەم کاردانەوەیە زیاتر لە گۆڕانی پاداشتی مەترسی ماوەوە سەرچاوە دەگرێت. کەواتە شۆکی کورتخایەنی سیاسەتی تا ئاسۆ دوورەکان بۆ ڕێژەی داشکاندنی پشک دەگوازرێتەوە.",
+      "کۆکردنەوەی ئەم دوو دۆزینەوەیە: کاریگەری شۆکی دراویی لەسەر پشک بەشێوەیەکی سەرەکی لە کەناڵی ڕێژەی داشکاندن و پاداشتی مەترسیدا تێدەپەڕێت، و ڕێژەی ڕاستەقینەی درێژخایەن پردی گواستنەوەی ئەم کاریگەرییەیە. بۆیە بۆ شیکردنەوەی پشک دوای شۆک، گۆڕانی گەڕانەوەی TIPS پێوەرێکی ڕاستەوخۆترە لە گۆڕانی ڕێژەی ناوی."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە سەرسوڕمانی سیاسەتییەوە تا کاردانەوەی پێوەر",
+     "t": [
+      "بەشە چاوەڕواننەکراوەکە جیا بکەرەوە: گۆڕانی ڕێژە لەگەڵ نرخاندنی بازاڕ پێش بڕیارەکە بەراورد بکە؛ تەنیا جیاوازییەکە، شۆکی ڕاستەقینەیە.",
+      "شۆکەکە بۆ ڕێژەی ڕاستەقینەی درێژخایەن وەربگێڕە: بە هاوکۆلکەی ئەزموونیی هێنسن و ستەین، هەر 25 خاڵی بنچینەیی سەرسوڕمان لە گەڕانەوەی دوو ساڵە بەشێوەیەکی مامناوەند لەگەڵ 10.5 خاڵی بنچینەیی گۆڕان لە ڕێژەی ڕاستەقینەی پێشینی دە ساڵە هاوڕێیە.",
+      "ماوەی پشک مەزەندە بکە: بە گریمانە ڕوونەکان بۆ پاداشتی مەترسی و گەشەی ڕاستەقینە، 1/(r−g) بۆ پێوەری بەرفراوان و پێوەری گەشەسەندووی جیاواز حیساب بکە.",
+      "کاردانەوەکە بە هاوکێشەی ورد، نەک نزیککردنەوەی هێڵی، بپێوە: ڕێژەی (r−g)/(r−g+Δr) کەمکردنەوەی یەک، گۆڕانی تیۆری نرخ دەدات و چەماوەیی (convexity)ش ڕەچاو دەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەستیاری S&P 500 و ناسداک 100 بە شۆکی 28 خاڵی بنچینەیی",
+     "t": [
+      "هەنگاوی 1، ڕێژەی داشکاندن: گەڕانەوەی ڕاستەقینەی 2.84 لەسەد لەگەڵ پاداشتی مەترسی گریمانەیی 4 لەسەد، ڕێژەی داشکاندنی ڕاستەقینەی 6.84 لەسەد دەدات. بە گەشەی ڕاستەقینەی گریمانەیی 2 لەسەد بۆ پێوەری بەرفراوان، r−g یەکسانە بە 4.84 و ماوەی پشک 20.66 ساڵە.",
+      "هەنگاوی 2، شۆک: بەرزبوونەوەی 28 خاڵی بنچینەیی ڕێژەی ڕاستەقینە (هەمان قەبارەی گۆڕان لە یەکی تشرینی دووەمەوە) بە نزیککردنەوەی هێڵی دەگاتە 5.78- لەسەد گۆڕانی نرخ و بە هاوکێشەی ورد دەگاتە 5.47- لەسەد. جیاوازی ئەم دوو ژمارەیە کاریگەری چەماوەییە.",
+      "هەنگاوی 3، پێوەری گەشەسەندووی: بە گەشەی ڕاستەقینەی گریمانەیی 3 لەسەد بۆ سەبەتەیەک هاوشێوەی ناسداک 100، r−g یەکسانە بە 3.84، ماوە 26.04 ساڵ و کاردانەوەی ورد بە هەمان شۆک 6.80- لەسەدە؛ واتە 1.24 جار هەستیارتر لە پێوەری بەرفراوان.",
+      "هەنگاوی 4، بەراورد بە بەڵگەکان: بەپێی بێرنانکی و کاتنەر، 25 خاڵی بنچینەیی سەرسوڕمان نزیکەی 1 لەسەد کاریگەری هەیە، واتە 0.04 لەسەد بەرامبەر بە هەر خاڵێکی بنچینەیی. حیسابکردنی هەنگاوی 2 بەرامبەر بە هەر خاڵێکی بنچینەیی 0.20 لەسەد دەدات؛ جیاوازییەکە نیشان دەدات کە گۆڕانی ڕێژەی فەندزی فیدراڵی تەنیا بەشێکی بۆ ڕێژەی ڕاستەقینەی درێژخایەن دەگوازرێتەوە و مۆدێلی سادە تەنیا سەقفی هەستیاری نیشان دەدات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مۆدێلی گەشەی جێگیر بە گریمانەکانی پاداشتی مەترسی و گەشە زۆر هەستیارە؛ گۆڕانێکی بچووک لە g ماوەکە بە توندی دەجوڵێنێت. ئەنجامی هەنگاوەکانی سەرەوە پێوانەی هەستیارین، نەک مەزەندەی نرخی داهاتوو.",
+      "شۆکی ڕێژەی ڕاستەقینە هەمیشە لەگەڵ جێگیری هۆکارەکانی دیکەدا نییە: ئەگەر بەرزبوونەوەی ڕێژەی ڕاستەقینە لە باشبوونی ئاسۆی گەشەوە بێت، قازانجە چاوەڕوانکراوەکانیش بەرز دەبنەوە و کاریگەرییە نەرێنییەکە هاوسەنگ دەبێت. هەروەها مێژووی داتاکانی TIPS، ڕێژەی ناوی و پێوەرەکان هاوتەریب بکە.",
+      "کاردانەوەی پشک بەپێی بەشە چاوەڕواننەکراوەکەی شۆک و ماوەی هەر بەشێکی بازاڕ شیکار بکە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەشە چاوەڕواننەکراوەکەی بڕیاری سیاسەتیت لە بەشە نرخاندنکراوەکە جیا کردووەتەوە؟",
+    "گۆڕانی گەڕانەوەی ڕاستەقینەی TIPSت لە جیاتی گەڕانەوەی ناوی کردووەتە بنەما؟",
+    "گریمانەکانی پاداشتی مەترسی و گەشەی ڕاستەقینەت بە ڕوونی و بە شێوەیەک کە شایەنی پێداچوونەوە بێت نووسیوە؟",
+    "ماوەی پێوەری بەرفراوان و پێوەری گەشەسەندووت بە جیا حیساب کردووە؟",
+    "لە هاوکێشەی وردی گۆڕانی نرخ لە تەنیشت نزیککردنەوەی هێڵی کەڵکت وەرگرتووە؟"
+   ],
+   "mistakes": [
+    "چاوەڕوانی کاردانەوەی توند بۆ بەرزبوونەوەیەک کە بازاڕ لە پێشترەوە بە تەواوی نرخاندبووی.",
+    "یەکگرتوو دانانی شۆکی ڕێژەی ناوی لەگەڵ شۆکی ڕێژەی ڕاستەقینە و پشتگوێخستنی هەڵاوسانی سەربەسەر.",
+    "کەڵک وەرگرتن لە نزیککردنەوەی هێڵی ماوە بۆ شۆکە گەورەکان و پشتگوێخستنی چەماوەیی.",
+    "گۆڕینی شیکاری هەستیاری بۆ پێشبینیکردنی ئاستی پێوەر."
+   ],
+   "terms": [
+    [
+     "Real Yield",
+     "گەڕانەوەی ڕاستەقینە؛ گەڕانەوەی قەواڵە بەستراوەکان بە هەڵاوسان کە ڕێژەی سوودی دوای هەڵاوسانی چاوەڕوانکراو نیشان دەدات."
+    ],
+    [
+     "Breakeven Inflation",
+     "هەڵاوسانی سەربەسەر؛ جیاوازی گەڕانەوەی ناوی و ڕاستەقینەی هاوماوە."
+    ],
+    [
+     "Equity Duration",
+     "ماوەی پشک؛ هەستیاریی لۆگاریتمی نرخی پشک بە ڕێژەی داشکاندن، لە مۆدێلی گەشەی جێگیردا یەکسانە بە 1/(r−g)."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2076,5 +2242,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:12:49+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:12:59+00:00"
+  }
  }
 }

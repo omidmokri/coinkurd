@@ -433,6 +433,182 @@
      "میانگین نسبت قدرمطلق بازده روزانه به حجم دلاری معاملات؛ سنجهٔ عدم نقدشوندگی."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling liquidity risk and execution costs for large trades",
+   "dek": "An educational guide on quantifying the execution cost of large orders using the Almgren-Chriss model, the power-law price impact function, and the Amihud measure, including a step-by-step calculation of the trade-off between price impact and timing risk based on end-of-December market data.",
+   "sections": [
+    {
+     "h": "Context: Thin year-end market and low implied volatility",
+     "t": [
+      "The final weeks of December are a critical period for executing large orders. A December 18 Trade Ideas report notes that as buyers and sellers thin out, the bid-ask spread widens, market orders are filled further from the observed price, and the same number of shares carries greater risk.",
+      "In the site data, the VIX index closed at 17.0 on December 21, with a weekly change of -30.92% and a monthly change of -52.63%. The S&P 500 was recorded at 7349.16 points, and Bitcoin on December 22 at $48033.77 with a daily change of 6.63%. Low implied volatility does not necessarily mean high order book depth; the cost of executing a large order must be modeled separately."
+     ]
+    },
+    {
+     "h": "Concept: Four components of execution cost and liquidity risk",
+     "t": [
+      "The execution cost of a large order consists of four components: half the spread, temporary impact (the \"immediate and transient cost of liquidity\"), permanent impact (the \"lasting effect of the trade on the equilibrium price\"), and timing risk, which is the price change during the order execution interval.",
+      "Almgren and Chriss defined order execution as a problem of minimizing a combination of \"volatility risk and transaction cost\" arising from temporary and permanent impact. Fast execution increases price impact, while slow execution increases timing risk; the set of optimal strategies forms an \"efficient frontier.\" They also introduced \"Liquidity-Adjusted Value at Risk\" (L-VaR), which adds the cost of liquidation to VaR.",
+      "To measure liquidity from daily data, the Amihud illiquidity measure (Amihud ILLIQ) is the average ratio of absolute daily returns to daily dollar trading volume: the larger the value, the more each dollar traded moves the price."
+     ]
+    },
+    {
+     "h": "Research evidence: Power-law price impact and the illiquidity premium",
+     "t": [
+      "Almgren, Thum, Hauptmann, and Li (2005) analyzed 29,509 orders from Citigroup trading desks between December 2001 and June 2003, filtered from 682,562 total orders. The estimated exponent for temporary impact was 0.600 with an error of 0.038, and the square-root model (exponent 1/2) was rejected at the 95% confidence level; they fixed the exponent at 3/5. The temporary impact coefficient was estimated at 0.142 and the permanent impact coefficient at 0.314.",
+      "The practical implication of this concave function is that the cost grows less than proportionally with order size, but increases rapidly as the participation rate in daily volume rises.",
+      "Amihud (2002) showed that expected illiquidity has a positive relationship with future excess returns, meaning a portion of the return is an \"illiquidity premium\"; however, unexpected illiquidity has a negative relationship with contemporaneous returns, and small-cap stocks are more affected. Thus, liquidity risk becomes costly precisely during times of market stress."
+     ]
+    },
+    {
+     "h": "Analytical framework: Modeling costs before order submission",
+     "t": [
+      "Estimate daily volatility; a common approximation is dividing annual volatility by the square root of the approximate number of trading days in a year.",
+      "Calculate the participation rate: order size divided by the product of daily volume and execution duration.",
+      "Estimate the temporary cost using the relationship: impact coefficient × daily volatility × (participation rate to the power of 3/5), and add half the spread to it.",
+      "Approximate timing risk by multiplying daily volatility by the square root of the number of execution days, and plot both on the Almgren-Chriss efficient frontier.",
+      "For risk reporting, calculate L-VaR: standard VaR plus the estimated cost of liquidating the position."
+     ]
+    },
+    {
+     "h": "Example using today's data: An order equal to one day's volume",
+     "t": [
+      "Step 1, daily volatility: With a VIX of 17.0, the approximate daily volatility is 1.0625%.",
+      "Step 2, one-day execution: Assume a hypothetical order equal to the total volume of one day is executed in one day (participation rate of 1). The temporary cost is 15.09 basis points (bp). For a hypothetical $10,000,000 position, this means approximately $15087.5.",
+      "Step 3, 32-day execution: The same order is executed over 32 days with a daily participation rate of 1/32. Since (1/32) to the power of 3/5 is exactly 1/8, the temporary cost reaches 1.89 basis points, or approximately $1886.",
+      "Step 4, the price of this saving: The 32-day timing risk is at most about 6.01% (the square root of 32 is approximately 5.657), meaning a standard deviation of about $601,100 on the hypothetical position; against a saving of $13,201.5 in price impact costs. Choosing between these two points is the same as choosing on the Almgren-Chriss efficient frontier.",
+      "Step 5, one-day L-VaR: With a 95% one-sided normal quantile of 1.65, VaR is 1.753%; adding the one-day liquidation cost of 0.151%, L-VaR reaches 1.904%."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Model risk: The coefficients of 0.142 and the 3/5 exponent were estimated from US stock orders from 2001 to 2003. Applying them directly to Bitcoin, the currency market, or holidays without re-estimation creates systematic error.",
+      "Liquidity instability risk: According to Amihud's evidence, an unexpected illiquidity shock occurs simultaneously with a decline in returns; meaning execution costs rise just when the need to exit is greatest. A -52.63% change in VIX in one month does not eliminate this risk.",
+      "Execution risk in a thin market: Wider spreads and greater slippage during off-market hours and low-volume days make any cost estimate optimistic. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before submitting an order, calculate its ratio to the daily trading volume.",
+    "Estimate temporary cost, permanent impact, and half-spread separately.",
+    "Compare at least two execution horizons with their respective costs and timing risks.",
+    "Re-estimate model coefficients using actual execution data from the same market.",
+    "On low-volume days and during off-market hours, consider a smaller order size."
+   ],
+   "mistakes": [
+    "Assuming cost linearity with order size; empirical evidence shows a concave function with an exponent of about 3/5.",
+    "Equating low implied volatility with high liquidity.",
+    "Reporting VaR without the cost of liquidating the position.",
+    "Slowly executing without limit to reduce price impact while ignoring timing risk."
+   ],
+   "terms": [
+    [
+     "Market Impact",
+     "Price impact of a trade; temporary (immediate liquidity cost) or permanent (lasting shift in equilibrium price)."
+    ],
+    [
+     "Participation Rate",
+     "Participation rate; the ratio of order volume to market trading volume during the execution period."
+    ],
+    [
+     "L-VaR",
+     "Liquidity-Adjusted Value at Risk, which adds the cost of liquidation to VaR."
+    ],
+    [
+     "Amihud ILLIQ",
+     "The average ratio of absolute daily returns to daily dollar trading volume; a measure of illiquidity."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکاریی مەترسیی نەقدینەیی و تێچووی جێبەجێکردنی مامەڵە گەورەکان",
+   "dek": "پەروەردەکردنی پێوانەکردنی تێچووی جێبەجێکردنی فەرمانە گەورەکان بە مۆدێلی ئالمگرێن-کریس، فرمانی توانیی کاریگەریی نرخ و پێوەرەی ئامیهود، و ژمێرکاریی هەنگاو بە هەنگاوی ئاڵوگۆڕ لە نێوان کاریگەریی نرخ و مەترسیی کاتدانان لەسەر داتای بازاڕی کۆتایی کانوونی یەکەم.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: بازاڕی کەمقووڵی کۆتایی ساڵ و گۆڕپانی شاراوەی نزم",
+     "t": [
+      "حەوتووەکانی کۆتایی کانوونی یەکەم بۆ جێبەجێکردنی فەرمانە گەورەکان ماوەیەکی هەستیارن. ڕاپۆرتی ١٨ی کانوونی یەکەمی Trade Ideas بیردەهێنێتەوە کە لەگەڵ کەمبوونەوەی کڕیناران و فرۆشیاران، مەودای نێوان پێشنیاری کڕین و فرۆشتن (Bid-Ask Spread) دەکرێتەوە، فەرمانەکانی بازاڕ دوورتر لە نرخی بینراو پڕ دەبنەوە و هەمان ژمارەی پشک، مەترسیی زیاتر هەڵدەگرێت.",
+      "لە داتای ماڵپەڕەکەدا، پێوەرەی VIX لە ٢١ی کانوونی یەکەم لەسەر ١٧.٠ داخرا؛ بە گۆڕانی حەوتووانەی -٣٠.٩٢ درصد و گۆڕانی مانگانەی -٥٢.٦٣ درصد. S&P 500 لە ٧٣٤٩.١٦ یەکە و بیتکۆین لە ٢٢ی کانوونی یەکەم بە ٤٨٠٣٣.٧٧ دۆلار و گۆڕانی ڕۆژانەی ٦.٦٣ درصد تۆمار کراون. گۆڕپانی شاراوەی نزم بە مانا نییە کە قووڵی دێفتەری فەرمان بەرزە؛ تێچووی جێبەجێکردنی فەرمانی گەورە دەبێت بە جیا مۆدێل بکرێت."
+     ]
+    },
+    {
+     "h": "چەمک: چوار پێکهاتەی تێچووی جێبەجێکردن و مەترسیی نەقدبوونەوە",
+     "t": [
+      "تێچووی جێبەجێکردنی فەرمانێکی گەورە لە چوار پێکهاتە پێک دێت: نیوەی ئەسپرێد، کاریگەریی کاتیی نرخ (Temporary Impact) کە «تێچووی دەستبەجێی نەقدبوونەوە و ناپایدار»ە، کاریگەریی هەمیشەیی (Permanent Impact) کە «کاریگەریی بەردەوامی مامەڵەیە لەسەر نرخی هاوسەنگ»ە، و مەترسیی کاتدانان؛ واتە گۆڕانی نرخ لە مەودای جێبەجێکردنی فەرمانەکەدا.",
+      "ئالمگرێن و کریس جێبەجێکردنی فەرمانیان وەک کێشەی کەمکردنەوەی تێکەڵەیەک لە «مەترسیی گۆڕپان و تێچووی مامەڵە» کە لە کاریگەریی کاتی و هەمیشەییەوە سەرچاوە دەگرێت پێناسە کرد. جێبەجێکردنی خێرا کاریگەریی نرخ بەرز دەکاتەوە و جێبەجێکردنی خاو مەترسیی کاتدانان؛ کۆمەڵەی ستراتیژە باشەکان «سنووری کارا» دروست دەکات. ئەوان هەروەها «بەهای لە مەترسیی ڕێکخراو بە نەقدبوونەوە» (L-VaR)یان ناساند کە تێچووی نەکردنی پارە بۆ سەر VaR زیاد دەکات.",
+      "بۆ پێوانەکردنی نەقدبوونەوە لە داتای ڕۆژانەدا، پێوەری نەبوونی نەقدبوونەوەی ئامیهود (Amihud ILLIQ) تێکڕای ڕێژەی بەهای ڕەهای گەڕانەوەی ڕۆژانە بۆ قەبارەی دۆلاری مامەڵەکانە: هەرچەندە گەورەتر بێت، هەر دۆلارێکی مامەڵە نرخەکە زیاتر دەجووڵێنێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: فرمانی توانیی کاریگەریی نرخ و قەرەبووی نەبوونی نەقدبوونەوە",
+     "t": [
+      "ئالمگرێن، تام، هاپتمەن و لی (٢٠٠٥) لە ٦٨٢,٥٦٢ فەرمانی مێزە مامەڵەییەکانی سیتیگرۆپ لە نێوان کانوونی یەکەمی ٢٠٠١ و حوزەیرانی ٢٠٠٣دا، پاش پاککردنەوە ٢٩,٥٠٩ فەرمانیان شیکردەوە. توانی مەزنەملێنکراوی کاریگەریی کاتی ٠.٦٠٠ بە هەڵەی ٠.٠٣٨ بوو و مۆدێلی ڕەگی دووەم (توان ١/٢) لە ئاستی متمانەی ٩٥ درصد ڕەتکرایەوە؛ ئەوان توانەکەیان لەسەر ٣/٥ جێگیر کرد. ضریبی کاریگەریی کاتی ٠.١٤٢ و ضریبی کاریگەریی هەمیشەیی ٠.٣١٤ مەزنەملێنکران.",
+      "مانای کرداریی ئەم فرمانە چەماوەیە ئەوەیە کە تێچوو کەمتر لە قەبارەی فەرمان گەشە دەکات، بەڵام بە زیادبوونی ڕێژەی بەشداری لە قەبارەی ڕۆژانەدا خێرا قورس دەبێت.",
+      "ئامیهود (٢٠٠٢) دەرخست کە نەبوونی نەقدبوونەوەی چاوەڕوانکراو پەیوەندیی ئەرێنی لەگەڵ گەڕانەوەی زیادەی داهاتوودا هەیە، واتە بەشێک لە گەڕانەوە «قەرەبووی نەبوونی نەقدبوونەوە»یە؛ بەڵام نەبوونی نەقدبوونەوەی چاوەڕواننەکراو پەیوەندیی نەرێنی لەگەڵ گەڕانەوەی هاوکاتدا هەیە و پشکی کۆمپانیا بچووکەکان زیاتر تووشی کاریگەریی دەبن. کەواتە مەترسیی نەقدبوونەوە ڕێک لە کاتی فشاری بازاڕدا تێچوودار دەبێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: مۆدێلکاریی تێچوو پێش ناردنی فەرمان",
+     "t": [
+      "گۆڕپانی ڕۆژانە مەزنەملێن بکەن؛ نزیککردنەوەی باو، دابەشکردنی گۆڕپانی ساڵانە بەسەر ڕەگی دووەمی نزیکەیی ژمارەی ڕۆژە مامەڵەیییەکانی ساڵدا.",
+      "ڕێژەی بەشداری هەژمار بکەن: قەبارەی فەرمان دابەشکراو بەسەر ئەنجامی لێکدانی قەبارەی ڕۆژانە و ماوەی جێبەجێکردن.",
+      "تێچووی کاتی بە پەیوەندیی ضریبی کاریگەری × گۆڕپانی ڕۆژانە × (ڕێژەی بەشداری بە توانی ٣/٥) مەزنەملێن بکەن و نیوە-ئەسپریدەکە بگوێزنەوە بۆی.",
+      "مەترسیی کاتدانان بە گۆڕپانی ڕۆژانە لێکدراوی ڕەگی دووەمی ژمارەی ڕۆژەکانی جێبەجێکردن نزیک بکەنەوە و هەردووکیان لەسەر سنووری کارای ئالمگرێن-کریس لە تەنیشت یەکدی دابنێن.",
+      "بۆ ڕاپۆرتی مەترسی، L-VaR هەژمار بکەن: VaRی ئاسایی لەگەڵ تێچووی مەزنەملێنکراوی نەقدکردنی پێگەکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: فەرمانێک بە قەبارەی قەبارەی ڕۆژێک",
+     "t": [
+      "هەنگاوی ١، گۆڕپانی ڕۆژانە: بە VIXی یەکسان بە ١٧.٠، گۆڕپانی ڕۆژانەی نزیکەیی ١.٠٦٢٥ درصدە.",
+      "هەنگاوی ٢، جێبەجێکردنی یەک ڕۆژی: گریمان فەرمانێکی خەیاڵی بە قەبارەی تێکڕای قەبارەی ڕۆژێک لە ڕۆژێکدا جێبەجێ بێت (ڕێژەی بەشداری ١). تێچووی کاتی یەکسانە بە ١٥.٠٩ یەکەی بنەڕەتی (bp). بۆ پێگەی خەیاڵی ١٠,٠٠٠,٠٠٠ دۆلاری، ئەمە واتە نزیکەی ١٥٠٨٧.٥ دۆلار.",
+      "هەنگاوی ٣، جێبەجێکردنی ٣٢ ڕۆژی: هەمان فەرمان لە ٣٢ ڕۆژدا بە ڕێژەی بەشداری ڕۆژانەی ١/٣٢ جێبەجێ دەبێت. لەبەر ئەوەی ١/٣٢ بە توانی ٣/٥ بە وردی ١/٨ە، تێچووی کاتی دەگاتە ١.٨٩ یەکەی بنەڕەتی واتە نزیکەی ١٨٨٦ دۆلار.",
+      "هەنگاوی ٤، باجی ئەم پاشەکەوتە: مەترسیی کاتدانانی ٣٢ ڕۆژی زۆرترین نزیکەی ٦.٠١ درصدە (ڕەگی ٣٢ نزیکەی ٥.٦٥٧)، واتە لادانی پێوانەیی نزیکەی ٦٠١١٠٠ دۆلار لەسەر پێگەی خەیاڵی؛ بەرامبەر بە پاشەکەوتی ١٣٢٠١.٥ دۆلار لە تێچووی کاریگەریی نرخدا. هەڵبژاردن لە نێوان ئەم دوو خاڵەدا هەمان هەڵبژاردنە لەسەر سنووری کارای ئالمگرێن-کریس.",
+      "هەنگاوی ٥، L-VaRی یەک ڕۆژی: بە چەندکی یەک لایەنی ٩٥ درصدی ئاسایی ١.٦٥، VaR یەکسانە بە ١.٧٥٣ درصد؛ بە زیادکردنی تێچووی نەقدکردنی یەک ڕۆژی ٠.١٥١ درصد، L-VaR دەگاتە ١.٩٠٤ درصد."
+     ]
+    },
+    {
+     "h": "مەترسیی جێبەجێکردن و هەڵەکان کە دەبێت خۆیان لێ بە دوور بگرن",
+     "t": [
+      "مەترسیی مۆدێل: ضریبەکانی ٠.١٤٢ و توانی ٣/٥ لە فەرمانەکانی پشکی ئەمریکا لە ٢٠٠١ تا ٢٠٠٣ مەزنەملێن کراون. گواستنەوەی ڕاستەوخۆیان بۆ بیتکۆین، بازاڕی دراو یان ڕۆژە پشووەکان بێ مەزنەملێنکردنەوەی دووبارە، هەڵەی سیستماتیک دروست دەکات.",
+      "مەترسیی ناپایداریی نەقدبوونەوە: بەپێی بەڵگەکانی ئامیهود، شۆکی چاوەڕواننەکراوی نەبوونی نەقدبوونەوە هاوکات لەگەڵ دابەزینی گەڕانەوە ڕوودەدات؛ واتە تێچووی جێبەجێکردن ڕێک لەو کاتەدا بەرز دەبێتەوە کە زۆرترین پێویستی بە دەرچوون هەیە. گۆڕانی -٥٢.٦٣ درصدی VIX لە مانگێکدا ئەم مەترسییە لانابات.",
+      "مەترسیی جێبەجێکردن لە بازاڕی کەمقووڵدا: ئەسپرێدی فراوانتر و خلیسکانی زیاتر لە کاتژمێرەکانی دەرەوەی بازاڕ و ڕۆژە کەمقەبارەکاندا، هەر مەزنەملێنێکی تێچوو گەشبینانە دەکات. ئەم بابەتە پەروەردەیییە، ڕاوێژی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش ناردنی فەرمان، ڕێژەکەی بۆ قەبارەی ڕۆژانەی مامەڵەکان هەژمار بکەن.",
+    "تێچووی کاتی، کاریگەریی هەمیشەیی و نیوە-ئەسپرید بە جیا مەزنەملێن بکەن.",
+    "کەمی دوو ئۆفقی جێبەجێکردن بە تێچوو و مەترسیی کاتدانانی هەر یەکێکیان بەراورد بکەن.",
+    "ضریبەکانی مۆدێل بە داتای جێبەجێکردنی ڕاستەقینەی هەمان بازاڕ دووبارە مەزنەملێن بکەن.",
+    "لە ڕۆژە کەمقەبارەکان و کاتژمێرەکانی دەرەوەی بازاڕدا، قەبارەی فەرمان بە بچووکتر لە بەرچاو بگرن."
+   ],
+   "mistakes": [
+    "گریمانی هێڵیبوونی تێچوو لەگەڵ قەبارەی فەرمان؛ بەڵگەی تاقیکاری فرمانی چەماوە بە توانی نزیکەی ٣/٥ پیشان دەدات.",
+    "یەک زانینی گۆڕپانی شاراوەی نزم لەگەڵ نەقدبوونەوەی بەرز.",
+    "ڕاپۆرتی VaR بێ تێچووی نەقدکردنی پێگە.",
+    "خاوکردنەوەی بێسنووری جێبەجێکردن بۆ کەمکردنەوەی کاریگەریی نرخ و پشتگوێخستنی مەترسیی کاتدانان."
+   ],
+   "terms": [
+    [
+     "Market Impact",
+     "کاریگەریی نرخ لەسەر مامەڵە؛ کاتی (تێچووی دەستبەجێی نەقدبوونەوە) یان هەمیشەیی (گواستنەوەی بەردەوامی نرخی هاوسەنگ)."
+    ],
+    [
+     "Participation Rate",
+     "ڕێژەی بەشداری؛ ڕێژەی قەبارەی فەرمان بۆ قەبارەی مامەڵەکانی بازاڕ لە ماوەی جێبەجێکردندا."
+    ],
+    [
+     "L-VaR",
+     "بەهای لە مەترسیی ڕێکخراو بە نەقدبوونەوە کە تێچووی نەقدکردن بۆ سەر VaR زیاد دەکات."
+    ],
+    [
+     "Amihud ILLIQ",
+     "تێکڕای ڕێژەی بەهای ڕەهای گەڕانەوەی ڕۆژانە بۆ قەبارەی دۆلاری مامەڵەکان؛ پێوەری نەبوونی نەقدبوونەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2107,5 +2283,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:24:00+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:24:07+00:00"
+  }
  }
 }

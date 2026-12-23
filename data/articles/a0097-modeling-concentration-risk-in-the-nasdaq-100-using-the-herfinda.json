@@ -479,6 +479,174 @@
      "ایدهٔ گابه که شوک‌های خاص بنگاه‌های بزرگ در توزیع دم‌کلفت در مجموع خنثی نمی‌شوند."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling Concentration Risk in the Nasdaq 100 Index Using the Herfindahl Index",
+   "dek": "A tutorial on quantifying concentration in the Nasdaq 100: Construct the Herfindahl index from company weights, measure it against the Nasdaq methodology's weight caps, and use Gabaix's \"granular\" logic to demonstrate why the idiosyncratic volatility of a few large firms does not cancel out in the index.",
+   "sections": [
+    {
+     "h": "Context: The rapid entry of a large firm and an index relying on ten names",
+     "t": [
+      "The Nasdaq 100 closed at 27897.92 on December 21; a 7.5% gain in one week and 11.51% over one year. During this same year, Apple rose 25.65% and Nvidia fell 18.78%; meaning the two largest constituents of the index moved in opposite directions.",
+      "The annual rebalancing announced by Nasdaq on December 12 was implemented on December 21, and Anthropic entered the index according to the methodology's \"Fast Entry\" rules. According to Slickcharts, this stock now ranks eighth in the index with a weight of 4.52%, and the top ten rows of the table account for a total of 63.07% of the weight.",
+      "When a new entrant takes nearly one-twentieth of the weight due to an index-shaping decision, the question \"How many independent stocks does this index really have?\" is no longer theoretical; the answer lies in the Herfindahl index."
+     ]
+    },
+    {
+     "h": "Concept: Herfindahl, effective number, and granular variance",
+     "t": [
+      "The Herfindahl-Hirschman Index (HHI) is the sum of the squares of the weights: H = Σw². If weights are in percentages, H ranges between 100 (one hundred equally weighted stocks) and 10000 (one stock). Its inverse, 10000/H, is the \"effective number\" of companies; that is, how many equally weighted companies the index is equivalent to in terms of concentration.",
+      "The link between Herfindahl and risk is direct: if each company has an independent idiosyncratic shock with variance σ², the variance of the contribution of these shocks to the index return is equal to σ²·H. In an equal-weighted index, this component shrinks rapidly as the number of stocks increases, but in a concentrated index, the idiosyncratic volatility of a few large firms remains in the overall index.",
+      "The Nasdaq 100 methodology has weight caps precisely to curb this phenomenon: during the quarterly review, weights above 4.5% are aggregated, and if their sum is 48% or more, they are reduced to 40%, and no company should exceed 24%; this process is repeated until both constraints are satisfied."
+     ]
+    },
+    {
+     "h": "Research evidence: Idiosyncratic shocks that do not cancel out",
+     "t": [
+      "Gabaix (2011) in Econometrica showed that the common argument that \"firm shocks cancel out in the aggregate\" collapses when the distribution of firm size is fat-tailed; the idiosyncratic movements of the 100 largest US firms explain about one-third of output growth fluctuations. The same logic applies to a market-cap-weighted stock index: the larger the H, the greater the share of idiosyncratic shocks.",
+      "Bessembinder (2018) in the Journal of Financial Economics showed that most common stocks in CRSP since 1926 have had lower buy-and-hold returns than one-month Treasury bills, and the top 4% of firms explain all of the market's net wealth creation. This positive skewness explains why a market-cap-weighted index naturally tends toward concentration.",
+      "The combined result of these two findings is that concentration has been both a source of return and a source of risk; Nasdaq's methodology caps are an attempt to limit the latter without completely eliminating the former."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps for modeling concentration",
+     "t": [
+      "Step one – Aggregation at the company level: Different share classes of a company (such as two Alphabet classes) must be aggregated because they share common idiosyncratic risk. The Slickcharts table has 101 rows because some companies have two share classes.",
+      "Step two – Calculating H and the effective number: For smaller stocks where the exact weight is not available, assuming equal weight provides the lower bound of H.",
+      "Step three – Testing methodology constraints: Compare the sum of the weights of companies above 4.5% with the 48% threshold and the largest weight with 24%. Weights from public websites may differ from the official adjusted weight; reconcile these before drawing conclusions.",
+      "Step four – Translation to risk: Assuming an idiosyncratic volatility σ for each company, the standard deviation of the index's idiosyncratic component is equal to σ·√H and is compared with the equal-weighted case."
+     ]
+    },
+    {
+     "h": "Example using today's data: Nasdaq 100 Herfindahl with Slickcharts weights",
+     "t": [
+      "Step 1 – Company weights: The two Alphabet classes together total 8.69%. The first eleven companies (twelve rows) have a total weight of 69.26%, and the remaining 30.74% is spread among the other 89 rows.",
+      "Step 2 – Herfindahl: The sum of the squares of the weights of the first eleven companies is 516.43. Assuming equal weight for the remaining 89 rows (lower bound), their contribution is 10.62; thus, H is about 527.05 and the effective number is about 18.97 companies, not 100.",
+      "Step 3 – New entrant's share: The 4.52% weight alone accounts for 20.43 units, or about 3.88 percent of the total H.",
+      "Step 4 – Testing the 48% constraint: Nine companies with weights above 4.5% have a total weight of 63.07%, which is 15.07 units above the threshold. If these were official weights, this group would be reduced to 40% (a factor of 0.6342) and their contribution to H would decrease from 496.28 to about 199.61; with the remaining 60% hypothetically spread among the other 91 companies, H would reach about 239.17 and the effective number would reach about 41.81.",
+      "Step 5 – Translation to volatility: With a hypothetical annual idiosyncratic volatility of 30% for each company, the ratio of the current H (0.0527) to the equal-weighted case (0.01) is 5.27. Its square root, using the Babylonian method from a hypothetical guess of 2.3, is about 2.2956; thus, √H is one-tenth of this number and the standard deviation of the index's idiosyncratic component (σ·√H) is about 6.89%, versus 3% in an equal-weighted index."
+     ]
+    },
+    {
+     "h": "Risk implementation and mistakes to avoid",
+     "t": [
+      "Assuming equal weight for small stocks underestimates H; the figure 527.05 is a lower bound. Also, weights from public sources may not match the official weight after applying caps.",
+      "Assuming the independence of idiosyncratic shocks is a simplification; large technology companies in practice have high correlations, and the true concentration risk can be even higher than σ·√H. The one-year divergence of Apple (25.65% growth) and Nvidia shows that idiosyncratic shocks are large.",
+      "Methodology caps are only applied at the time of review or if special rebalancing thresholds are crossed, and between these times, weights fluctuate with price. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Aggregate different share classes of a company before calculating H.",
+    "Calculate H and the effective number (10000/H) and compare with the equal-weighted case.",
+    "Measure the sum of the weights of companies above 4.5% against the methodology's 48% threshold.",
+    "Reconcile the source of weights with the official index weight.",
+    "Translate H into the standard deviation of the idiosyncratic component (σ·√H)."
+   ],
+   "mistakes": [
+    "Counting 100 stocks as 100 independent sources of diversification.",
+    "Calculating H at the row level instead of the company level.",
+    "Equating market-cap weight with the official weight after capping.",
+    "Ignoring the high correlation of large companies in the same industry."
+   ],
+   "terms": [
+    [
+     "Herfindahl-Hirschman Index",
+     "The sum of the squares of the weights; a measure of concentration that increases from perfect diversification to perfect concentration."
+    ],
+    [
+     "Effective Number of Constituents",
+     "The inverse of the Herfindahl index; the number of equally weighted companies that create the same concentration."
+    ],
+    [
+     "Granular Hypothesis",
+     "Gabaix's idea that idiosyncratic shocks of large firms in a fat-tailed distribution do not cancel out in the aggregate."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێل‌سازیکردنی مەترسیی چڕبوون (Concentration Risk) لە پشکی ناسداک 100 بە بەکارهێنانی پێوەرەی هێرفیندال",
+   "dek": "فێرکاریی پێوەرەییکردنی چڕبوون لە ناسداک 100: پێوەرەی هێرفیندال لە کێشی کۆمپانیاکان دروست بکە، لەگەڵ بنمیچە کێشییەکانی ڕێبازی فەرمیی ناسداکدا هەڵیسەنگێنە و بە لۆژیکی «ڕیشەی دەنکۆڵەیی» گابه پیشان بدە کە بۆچی نوسانی تایبەتی چەند کۆمپانیایەکی گەورە لە پشکەکەدا پووچەڵ نابێتەوە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: هاتنەژووری خێرای کۆمپانیایەکی گەورە و پشکبەستوو کە پشت بە دە ناوی تاقانە دەبەستێت",
+     "t": [
+      "ناسداک 100 لە 21ی کانوونی یەکەمدا لەسەر 27897.92 یەکە داخرا؛ 7.5 کۆتا لە هەفتەیەکدا و 11.51 کۆتا لە ساڵێکدا گەشەی کردووە. لە هەمان ئەم ساڵەدا، ئەپڵ 25.65 کۆتا سەری کەوتووە و ئێنڤیدیا 18.78 کۆتا دابەزیوە؛ واتە دوو ئەندامی گەورەی پشکەکە بە دوو ئاراستەی پێچەوانە جووڵاون.",
+      "ڕێکخستنەوەی ساڵانەی کە ناسداک لە 12ی کانوونی یەکەمدا ڕایگەیاند، لە 21ی کانوونی یەکەمەوە جێبەجێ کرا و Anthropic بەپێی ڕێساکانی «هاتنەژووری خێرای» (Fast Entry) ڕێبازی پشکەکە هاتە ناوەوە. بەپێی Slickcharts، ئەم پشکە ئێستا بە کێشی 4.52% لە پلەی هەشتەمی پشکەکەدایە و دە ڕیزە یەکەمەکەی خشتەکە بە کۆشتی 63.07%ی کێشەکەیان لە دەستدایە.",
+      "کاتێک کۆمپانیایەکی تازە هاتوو بە بڕیارێکی پشک ساز نزیکەی یەک لەسەر پێنجی کێشەکە دەبات، پرسیاری «ئایا ئەم پشکە بەڕاستی چەند پشکی سەربەخۆی هەیە؟» ئیتر تیۆری نییە؛ وەڵامەکەی لە پێوەرەی هێرفیندالدایە."
+     ]
+    },
+    {
+     "h": "چەمک: هێرفیندال، ژمارەی کاریگەر و گۆڕاوەی دەنکۆڵەیی",
+     "t": [
+      "پێوەرەی هێرفیندال-هیرشمن (HHI) کۆی دووجای کێشەکانە: H = Σw². ئەگەر کێشەکان بەپێی کۆتا بن، H لە نێوان 100 (سەد پشک بە کێشی یەکسان) و 10000 (یەک پشک)دا دەبێت. پێچەوانەکەی، 10000/H، «ژمارەی کاریگەر»ی کۆمپانیاکانە؛ واتە پشکەکە لە ڕووی چڕبوونەوە هاوتایە لەگەڵ چەند کۆمپانیایەک بە کێشی یەکسان.",
+      "پەیوەندیی هێرفیندال بە مەترسییەوە ڕاستەوخۆیە: ئەگەر هەر کۆمپانیایەک شۆکێکی تایبەتی سەربەخۆی هەبێت بە گۆڕاوەی σ²، ئەوا گۆڕاوەی بەشی ئەم شۆکانە لە بەرهەمی پشکەکەدا یەکسانە بە σ²·H. لە پشکی کێش-یەکساندا ئەم بەشە بە زیادبوونی ژمارەی پشکەکان خێرا بچووک دەبێتەوە، بەڵام لە پشکی چڕبوودا، نوسانی تایبەتی چەند کۆمپانیایەکی گەورە لە هەموو پشکەکەدا دەمێنێتەوە.",
+      "ڕێبازی ناسداک 100 بە وردی بۆ کۆنتڕۆڵکردنی هەمان ئەم دیاردەیە بنمیچی کێشی هەیە: لە پێداچوونەوەی وەرزیدا، کێشەکانی سەرووی 4.5% کۆ دەکرێنەوە و ئەگەر کۆی گشتیان 48% یان زیاتر بێت کەم دەکرێنەوە بۆ 40%، و هیچ کۆمپانیایەک نابێت لە 24% زیاتر بێت; ئەم پرۆسەیە تاوەکو سەلماندنی هەردوو مەرجەکە دووبارە دەبێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: شۆکە تایبەتەکان کە پووچەڵ نابنەوە",
+     "t": [
+      "گابه (Gabaix, 2011) لە Econometrica دا نیشانی دا کە لێکدانەوە باوەکەی «شۆکی کۆمپانیاکان بە کۆی گشتی پووچەڵ دەبنەوە» کاتێک دابەشبوونی قەبارەی کۆمپانیاکان کلک-ئەستوور بێت تێک دەشکێت; جووڵە تایبەتەکانی 100 کۆمپانیای گەورەی ئەمریکا نزیکەی یەک لەسەر سێی نوسانەکانی گەشەی بەرهەمهێنان ڕوون دەکەنەوە. هەمان لۆژیک بۆ پشکی پشکەکان بە کێشی بەهای بازاڕ جێبەجێ دەبێت: هەرچەندە H گەورەتر بێت، بەشی شۆکە تایبەتەکان زیاترە.",
+      "بەسیماینبەر (Bessembinder, 2018) لە Journal of Financial Economics دا نیشانی دا کە زۆربەی پشکە ئاساییەکانی ناو CRSP لە 1926ەوە بەرهەمی کڕین و هێشتنەوەیان کەمتر بووە لە بەڵگەنامەکانی خەزێنەی یەک مانگی و 4%ی کۆمپانیا پێشەنگەکان تەواوی دروستکردنی سامانی خاوێنی بازاڕ ڕوون دەکەنەوە. ئەم چەماوەییە ئەرێنییە ڕوون دەکاتەوە کە بۆچی پشکی کێش-کراو بە بەهای بازاڕ بە شێوەیەکی سروشتی بەرەو چڕبوون دەچێت.",
+      "ئەنجامی تێکەڵاوی دوو دۆزینەوەکە ئەوەیە کە چڕبوون هم سەرچاوەی بەرهەم بووە و هم سەرچاوەی مەترسی؛ بنمیچەکانی ڕێبازی ناسداک هەوڵێکن بۆ سنووردارکردنی بەشی دووەم بێ ئەوەی بەشی یەکەم بە تەواوی لاببرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاوی مۆدێل‌سازیکردنی چڕبوون",
+     "t": [
+      "هەنگاوی یەکەم ـ کۆکردنەوە لە ئاستی کۆمپانیادا: پۆلە جیاوازەکانی پشکی کۆمپانیایەک (وەکو دوو پۆلی ئەلفابێت) دەبێت کۆ بکرێنەوە، چونکە مەترسیی تایبەتی هاوبەشیان هەیە. خشتەی Slickcharts 101 ڕیزەی هەیە چونکە هەندێک کۆمپانیا دوو پۆلی پشکیان هەیە.",
+      "هەنگاوی دووەم ـ ژماردنی H و ژمارەی کاریگەر: بۆ پشکە بچووکترەکان کە کێشی وردیان بەردەست نییە، دانانی کێشی یەکسان سنووری خوارەوەی H دەدات.",
+      "هەنگاوی سێیەم ـ تاقیکردنەوەی مەرجەکانی ڕێباز: کۆی کێشی کۆمپانیاکانی سەرووی 4.5% لەگەڵ ئاستەنگی 48% و گەورەترین کێش لەگەڵ 24% بەروارد بکە. کێشی ماڵپەڕە گشتییەکان ڕەنگە جیاواز بێت لەگەڵ کێشی فەرمیی ڕێکخراو; پێش بڕیاردان، ئەم دووانە هاوتا بکە.",
+      "هەنگاوی چوارەم ـ وەرگێڕان بۆ سەر مەترسی: بە دانانی نوسانی تایبەتی σ بۆ هەر کۆمپانیایەک، لادانی پێوانەیی بەشی تایبەتی پشکەکە یەکسانە بە σ·√H و لەگەڵ دۆخی کێش-یەکساندا بەروارد دەکرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هێرفیندالی ناسداک 100 بە کێشەکانی Slickcharts",
+     "t": [
+      "هەنگاوی 1 ـ کێشی کۆمپانیاکان: دوو پۆلی ئەلفابێت پێکەوە دەبنە 8.69%. یازدە کۆمپانیای یەکەم (دوازدە ڕیز) بە کۆشتی 69.26%ی کێشیان هەیە و 30.74%ی ماوەوە لە نێوان 89 ڕیزەکەی تردا دابەش بووە.",
+      "هەنگاوی 2 ـ هێرفیندال: کۆی دووجای کێشی یازدە کۆمپانیای یەکەم 516.43ە. بە دانانی کێشی یەکسان بۆ 89 ڕیزەکەی ماوەوە (سنووری خوارەوە) بەشی ئەوان 10.62ە; کەواتە H نزیکەی 527.05 و ژمارەی کاریگەر نزیکەی 18.97 کۆمپانیایە، نەک 100.",
+      "هەنگاوی 3 ـ کێشی تازە هاتوو: کێشی 4.52% بە تەنیا 20.43 یەکە، واتە نزیکەی 3.88 کۆتای تەواوی H دروست دەکات.",
+      "هەنگاوی 4 ـ تاقیکردنەوەی مەرجی 48%: نۆ کۆمپانیا بە کێشی سەرووی 4.5% بە کۆشتی 63.07%ی کێشیان هەیە، واتە 15.07 یەکە بەرزتر لە ئاستەنگەکە. ئەگەر ئەم کێشانە فەرمی بوون، ئەم گرووپە کەم دابووەوە بۆ 40% (ڕێژەی 0.6342) و بەشیان لە H لە 496.28ەوە دەبووەوە بۆ نزیکەی 199.61؛ بە دابەشکردنی خەیاڵی 60%ی ماوەوە لە نێوان 91 کۆمپانیای تریشدا، H دەگاتە نزیکەی 239.17 و ژمارەی کاریگەر دەگاتە نزیکەی 41.81.",
+      "هەنگاوی 5 ـ وەرگێڕان بۆ سەر نوسان: بە نوسانی تایبەتی ساڵانەی خەیاڵی 30% بۆ هەر کۆمپانیایەک، ڕێژەی Hی ئێستا (0.0527) بۆ دۆخی کێش-یەکسان (0.01) یەکسانە بە 5.27. ڕیشەی دووجاکەی بە ڕێبازی بابلی لە خەمڵاندنی خەیاڵی 2.3وە نزیکەی 2.2956ە؛ کەواتە √H یەکسانە بە یەک لەسەر دەی ئەم ژمارەیە و لادانی پێوانەیی بەشی تایبەتی پشکەکە (σ·√H) نزیکەی 6.89%ە، لە بەرامبەر 3% لە پشکی کێش-یەکساندا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بە دوور بن",
+     "t": [
+      "دانانی کێشی یەکسان بۆ پشکە بچووکەکان، H کەمتر لە ڕاستی نیشان دەدات؛ ژمارەی 527.05 سنووری خوارەوەیە. هەروەها کێشی سەرچاوە گشتییەکان ڕەنگە لەگەڵ کێشی فەرمیی دوای جێبەجێکردنی بنمیچەکاندا یەک نەبێت.",
+      "دانانی سەربەخۆیی شۆکە تایبەتەکان ئاسانکارییە؛ کۆمپانیا گەورەکانی تەکنەلۆجیا لە پراکتیکدا پەیوەندییەکی بەرزیان هەیە و مەترسیی ڕاستەقینەی چڕبوون دەکرێت لە σ·√H زیاتریش بێت. جیاوازیی یەک ساڵەی ئەپڵ (25.65 کۆتا گەشە) و ئێنڤیدیا نیشان دەدات کە شۆکە تایبەتە گەورەکان گەورەن.",
+      "بنمیچەکانی ڕێباز تەنها لە کاتی پێداچوونەوەدا یان لە کاتی تێپەڕاندنی ئاستەنگە هاوسەنگکەرەوە تایبەتەکاندا جێبەجێ دەبن و لە نێوان ئەم کاتانەدا کێشەکان بە نرخ دەجووڵێن. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پۆلە جیاوازەکانی پشکی کۆمپانیایەک پێش ژماردنی H کۆ بکەرەوە.",
+    "H و ژمارەی کاریگەر (10000/H) بژمێرە و لەگەڵ دۆخی کێش-یەکساندا بەروارد بکە.",
+    "کۆی کێشی کۆمپانیاکانی سەرووی 4.5% لەگەڵ ئاستەنگی 48%ی ڕێبازدا هەڵسەنگێنە.",
+    "سەرچاوەی کێشەکان لەگەڵ کێشی فەرمیی پشکەکەدا هاوتا بکە.",
+    "H بگۆڕە بۆ لادانی پێوانەیی بەشی تایبەتی (σ·√H)."
+   ],
+   "mistakes": [
+    "ژماردنی 100 پشک وەک 100 سەرچاوەی سەربەخۆی هەمەجۆری.",
+    "ژماردنی H لە ئاستی ڕیزەکاندا لە جیاتی ئاستی کۆمپانیا.",
+    "یەک دانانی کێشی بەهای بازاڕ لەگەڵ کێشی فەرمی دوای بنمیچ-دانان.",
+    "پشتگوێخستنی پەیوەندیی بڵندی کۆمپانیا گەورە هاوپیشەکان."
+   ],
+   "terms": [
+    [
+     "Herfindahl-Hirschman Index",
+     "کۆی دووجای کێشەکان؛ پێوەرەی چڕبوون کە لە هەمەجۆریی تەواوەوە تا چڕبوونی تەواو زیاد دەکات."
+    ],
+    [
+     "Effective Number of Constituents",
+     "پێچەوانەی پێوەرەی هێرفیندال؛ ژمارەی کۆمپانیا هاوکێشەکان کە هەمان چڕبوون دروست دەکەن."
+    ],
+    [
+     "Granular Hypothesis",
+     "بیری گابه کە شۆکە تایبەتەکانی کۆمپانیا گەورەکان لە دابەشبوونی کلک-ئەستووردا بە کۆی گشتی پووچەڵ نابنەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2151,5 +2319,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:22:08+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:22:20+00:00"
+  }
  }
 }

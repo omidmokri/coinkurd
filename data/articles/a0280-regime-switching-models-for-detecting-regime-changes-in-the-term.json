@@ -436,6 +436,194 @@
      "ریسک جابه‌جایی رژیم که در قیمت اوراق لحاظ می‌شود و بخشی از بازده مازاد مورد انتظار را توضیح می‌دهد."
     ]
    ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی گۆڕینی دۆخ (Regime-Switching) بۆ دیاریکردنی گۆڕانی دۆخ لە صرف مدت (Term Premium)",
+   "dek": "تێبگەن کە چۆن مۆدێلەکانی مارکۆفی گۆڕینی دۆخ لەسەر بنەمای گۆڕانکارییەکانی صرف مدت (Term Premium)، ئەگەری بوون لە دۆخی ئارام یان پرنۆسەن خەمڵاندن بۆ دەکەن و ئەم ئەگەرە چ مانایەکی بۆ مەترسیی ماوەی مانەوەی (Duration) قەرزە درێژخایەنەکان هەیە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: صرف مدت بە ڕێژەی 1.32 درصد دوای بەرزکردنەوەی نرخی ڕێژەی فیدراڵی",
+     "t": [
+      "فیدراڵ ڕێزۆڤ لە 9ی کانوونی یەکەمی 2026 مەودای ئامانجی نرخی فنڈی فیدراڵی بە ڕێژەی 1/4 یەکەی لەسەد بەرزکردەوە و گەیاندیە 4 تا 4-1/4 درصد؛ بڕیارێک کە بە دەنگی 12 بەرامبەر 0 درا و بەیاننامەکەی جەختی کردەوە کە «هەڵاوسان هێشتا بەرزە».",
+      "بەپێی خەمڵاندنی مۆدێلی کریسنتسەن و ڕۆدبوش لە فیدراڵ ڕێزۆڤی سانفرانسیسکۆ، سوودی 10 ساڵە لە 21ی کانوونی یەکەمدا 5.06 درصد بوو کە 3.74 درصدی ئەوە تێکڕای نرخی شەوانەی چاوەڕوانکراو و 1.32 درصدی ئەوەش صرف مدت بوو. همین صرف در روز نشست فدرال 1.26 و یک سال پیش 1.21 درصد بود. صرف مدت اوراق 2 ساله در همین تاریخ‌ها 0.22، 0.20 و 0.17 درصد گزارش شده است.",
+      "سێرزی فەرمیی FRED سوودی 10 ساڵەی لە 21ی کانوونی یەکەمدا بە ڕێژەی 5.02 درصد تۆمار کردووە و پشکنەری دۆلار لە هەمان ڕۆژدا لەسەر 106.16 داخرا، بە گەشەی ساڵانەی 7.85 درصد. جیاوازیی 5.02 و 5.06 لە جیاوازیی شێوازی داڕشتنی چەماوەوە دێت و بیرمان دەخاتەوە کە صرف مدت بینراو نییە، بەڵکو خەمڵاندنی مۆدێلە."
+     ]
+    },
+    {
+     "h": "چەمک: صرف مدت، دۆخی شاراوە و ئەگەری پاڵاوتەراو (Filtered)",
+     "t": [
+      "صرف مدت (Term Premium) ئەو قەرەبووەیە کە وەبەرهێنەر بۆ هەڵگرتنی قەرزە درێژخایەنەکان لە جێگەی درێژکردنەوەی بەردەوامی قەرزە کورتخایەنەکان داوای دەکات: سوودی قەرزەکان کەمتر لە تێکڕای نرخی کورتخایەنی چاوەڕوانکراو لە ماوەی تەمەنیدا. مۆدێلی کریسنتسەن و ڕۆدبوش ئەم جیاکردنەوەیە بە مۆدێلێکی پێکهاتەی کاتیی گاووسی سێ هۆکاری ئەنجام دەدات.",
+      "دۆخی شاراوە: هێمیڵتۆن (Econometrica، 1989) گواستنەوە پچڕپچڕ و ناوبەناوکان لە پارامەتەرەکانی سێرزیەکدا بە زنجیرەی مارکۆف مۆدێل کرد و ئەلگۆریتمێکی بۆ دەرخستنی ئەم گواستنەوە نەبینراوانە پێشکەش کرد کە ڕێگە بە خەمڵاندنی پارامەتەرەکان بە زۆرترین دەرکەوتن (Maximum Likelihood) دەدات.",
+      "ماتریکسی گواستنەوە: ئەگەری مۆنەبوون لە هەر دۆخێکدا (p) و رۆیشتن بۆ دۆخێکی تر (1 − p)؛ تێکڕای مانەوەی چاوەڕوانکراوی هەر دۆخێک یەکسانە بە 1 / (1 − p) خول.",
+      "ئەگەری پاڵاوتەراو: لە هەر خولێکدا، ئەگەری پێشین لە ماتریکسی گواستنەوەوە بەدەست دێت و پاشان بە دەرکەوتنی بینراوی تازە لە هەر دۆخێکدا، بە ڕێگەی بەیزی نوێ دەکرێتەوە. دەرچوو، ئەگەری بوون لە دۆخی پرنۆسەن لەم ساتەدایە.",
+      "بۆ صرف مدت، دۆخەکان زۆرجار بە تێکڕا و گۆڕاوەی (Variance) گۆڕانکارییەکان پێناسە دەکرێن: دۆخی ئارام بە گۆڕانکاریی بچووک و دۆخی پرنۆسەن بە بازدانی گەورەتر و مانەوەی کەمتر."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: گۆڕانی دۆخەکان لە نرخی سوود و بەهای مەترسیدا",
+     "t": [
+      "هێمیڵتۆن دەریخست کە گواستنەوەی خولیی لە گەشەی ئەرێنییەوە بۆ گەشەی نەرێنی تایبەتمەندییەکی دووبارەبووەوەی سووڕی بازرگانیی ئەمریکایە و دەکرێت پێوەرێکی بابەتی بۆ پێناسەکردنی پاشەککشە بێت؛ خەمڵاندنەکانی ئەو پاشەککشەی ئاسایی بە دابەزینی هەمیشەیی 3 درصدی ئاستی GNP بەستەوە.",
+      "ئەنگ و بێکاێرت (Journal of Business & Economic Statistics، 2002) بە داتای نرخی سوودی ئەمریکا، ئەڵمانیا و بەریتانیا دەریانخست کە مۆدێلەکانی گۆڕینی دۆخ لە دەرەوەی نموونەدا باشتر لە مۆدێلە تاک دۆخییەکان، لەوانە مۆدێلی ئەفاینی چەند هۆکاری، پێشبینی دەکەن. زیادکردنی زانیاریی نرخی کورتخایەن و سپڕدی ماوەی نێودەوڵەتی، پۆلێنکردنی دۆخەکەی باشتر کرد و دۆخەکان بەلایەنی کەمەوە لە ئەمریکادا لەگەڵ سووڕە بازرگانییەکاندا هاوتەریب بوون.",
+      "دای، سینگڵتۆن و یانگ (Review of Financial Studies، 2007) مۆدێلێکی بێ ئاربیتراتژیان دروست کرد کە تێیدا گۆڕینی دۆخ بە زنجیرەی مارکۆف بە ئەگەری گواستنەوەی پەیوەست بە دۆخ بەڕێوە دەچێت. دۆزینەوەی سەرەکی: مەترسیی گۆڕینی دۆخ نرخی بۆ دەنرێت و لە ڕونکردنەوەی گۆڕانکارییە کاتییەکانی سوودی زیادەی چاوەڕوانکراوی قەرزەکاندا ڕۆڵی بنەڕەتی هەیە.",
+      "هەمان توێژینەوە دەریخست کە توخمی مەترسیی هۆکاری سوودی چاوەڕوانکراو لە دۆخە پرنۆسەن و کەمنۆسەنەکاندا ڕفتاری جیاوازی هەیە و قوزی بەناوبانگی پێکهاتەی کاتیی نۆسانی، بە پلەی یەکەم دیاردەیەکە پەیوەندیدارە بە دۆخی کەمنۆسەنەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی مۆدێلی دوو دۆخی لەسەر سێرزی صرف مدت",
+     "t": [
+      "سێرزەکە هەڵبژێرن: خەمڵاندنی ڕۆژانە یان هەفتانەی صرف مدت 10 ساڵە لە سەرچاوەیەکی جێگیرەوە؛ تێکەڵکردنی خەمڵاندنەکانی مۆدێلە جیاوازەکان لە سێرزیەکدا، دۆخی دەستکرد دروست دەکات.",
+      "لەسەر گۆڕانکارییەکانی صرف مدت، نەک ئاستەکەی، مۆدێلێکی مارکۆفی دوو دۆخی بە تێکڕا و گۆڕاوەی جیاواز دابڕێژن و ئەگەرەکانی مانەوە لە هەر دۆخێکدا بخەمڵێنن.",
+      "زانیارییە یارمەتیدەرەکان زیاد بکەن: ئەنگ و بێکاێرت دەریانخست کە نرخی کورتخایەن و سپڕدی ماوەی نێودەوڵەتی پۆلێنکردنی دۆخ باشتر دەکات؛ بۆ ئەمڕۆ، سیاسەتی دراوی توندتر و دۆلاری بەهێزتر گۆڕاوی سروشتین.",
+      "ڕێسای بڕیاردان لە پێشەوە بنووسن: بۆ نموونە ئەگەر ئەگەری پاڵاوتەراوی دۆخی پرنۆسەن لە ئاستێکی دیاریکراو تێپەڕی، بنکەی ماوەی مانەوەی سەبەتە کەمببێتەوە؛ ئاستەکە دەبێت لە دەرەوەی نموونە تاقی بکرێتەوە.",
+      "ئەگەری هاوسەوکراو (Smoothed) لە داتاکانی داهاتوو کەڵک وەردەگرێت و بۆ بەک‌تێستی بڕیارە لەخۆوەکان گونجاو نییە؛ تەنها ئەگەری پاڵاوتەراو لە کاتی بڕیارداندا بەردەستە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: جیاکردنەوە، پاڵاوتەری هێمیڵتۆن و کاریگەریی ماوەی مانەوە",
+     "t": [
+      "هەنگاوی 1: جیاکردنەوەی سوودی 21ی کانوونی یەکەم دووبارە دروست بکەنەوە: 5.06 کەمکردنەوەی 3.74 یەکسانە بە 1.32 درصدی صرف مدت. سپڕدی صرف مدی 10 ساڵە و 2 ساڵە 1.10 یەکەی لەسەد دەبێت.",
+      "هەنگاوی 2: لە کۆبوونەوەی فیدراڵەوە تا 21ی کانوونی یەکەم، سوود 0.10 یەکەی لەسەد و صرف مدت 0.06 یەکەی لەسەد بەرز بووەوە؛ واتە 60 درصدی بەرزبوونەوەی سوود لە صرف مدتەوە هاتووە. لە ماوەی ساڵێکدا، سوود 0.81 و صرف مدت 0.11 یەکە بەرز بووەوە و پشکی صرف مدت 13.58 درصد بوو.",
+      "هەنگاوی 3: ئەگەری پێشین. بە ئەگەری خەیاڵی مانەوە لە دۆخی ئارام 0.95 و لە دۆخی پرنۆسەن 0.90، و ئەگەری پاڵاوتەراوی خولی پێشوو بۆ دۆخی پرنۆسەن یەکسان بە 0.2، ئەگەری پێشینی دۆخی پرنۆسەن دەبێتە 0.22.",
+      "هەنگاوی 4: نوێکردنەوەی بەیزی. خەیاڵ بکەن بازدانی 0.06 یەکەیی صرف مدت لە دۆخی پرنۆسەن 4 ئەوەندە ئەگەری زیاتری هەبێت لە دۆخی ئارام (ڕێژەی درکەوتنی خەیاڵی). ئەگەری پاشینی دۆخی پرنۆسەن دەبێتە 0.53؛ بینراوێک ئەگەرەکەی لە 0.22ـەوە گەیاندە زیاتر لە دوو ئەوەندە.",
+      "هەنگاوی 5: مانەوەی چاوەڕوانکراوی دۆخی ئارام بە ئەگەری مانەوەی خەیاڵی 0.95 یەکسانە بە 20 خول و دۆخی پرنۆسەن بە 0.90 یەکسانە بە 10 خول؛ دۆخی پرنۆسەن کورتترە بەڵام تێچووی زیاترە.",
+      "هەنگاوی 6: کاریگەری لەسەر سەبەتە. بە ماوەی مانەوەی ڕێکخراوی خەیاڵی 8 ساڵ، هەمان بەرزبوونەوەی 0.06 یەکەی صرف مدت نزیکەی 0.48 درصد دابەزینی بەها دروست دەکات؛ لەسەر سەبەتەی خەیاڵی 100000 دۆلاری واتە نزیکەی 480 دۆلار."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بە دوور بن",
+     "t": [
+      "صرف مدت گۆڕاوێکی خەمڵێنراوە و مۆدێلەکان ژمارەی جیاواز دەدەن: مۆدێلی کریسنتسەن و ڕۆدبوش سێ هۆکارییە، لە کاتێکدا مۆدێلی ئەدریان، کراچ و مۆئنش (Journal of Financial Economics، 2013) بە پشتبەستن بە ڕەگڕێسۆنی هێڵی و پێنج توخمی سەرەکیی سوودەکان خەمڵاندنی بۆ دەکرێت. ئەو دۆخەی کە لەسەر خەمڵاندنێک دەدۆزرێتەوە لەوانەیە لەسەر خەمڵاندنێکی تر نەبینرێت؛ ناوی مۆدێل و ڕێکەوتی نوێکردنەوە هەمیشە تۆمار بکەن.",
+      "مۆدێلەکانی گۆڕینی دۆخ لە دەرەوەی نموونەدا پێشبینیی باشتر دەکەن، بەڵام بە وتەی ئەنگ و بێکاێرت هەمیشە گۆڕاوە پێوانەیییەکانی نموونە بە باشی دروست ناکەنەوە؛ ژمارەی دۆخەکان و ئاستی بڕیاردان زۆر بە داتای ڕابردووەوە نەبەستن.",
+      "ئەگەری گواستنەوە لە کرداردا پەیوەستە بە دۆخەوە، هەروەک چۆن دای، سینگڵتۆن و یانگ دەریانخست؛ بە جێگیر دانانی لەو سەردەمەی کە فیدراڵ نرخی بەرز دەکاتەوە، مانەوەی دۆخەکە بە کەمتر خەمڵاندن دەدات.",
+      "پارامەتەرەکانی نموونەی خەیاڵین و تەنها سازوکاری پاڵاوتەر دەردەخەن. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سەرچاوە و مۆدێلی خەمڵاندنی صرف مدتا بە جێگیری هێشتووەتەوە؟",
+    "مۆدێلەکەت لەسەر گۆڕانکارییەکانی صرف مدت دابڕشتووە، نەک لەسەر ئاستەکەی؟",
+    "لە بەک‌تێستدا تەنها لە ئەگەری پاڵاوتەراو کەڵکت وەرگرتووە؟",
+    "مانەوەی چاوەڕوانکراوی هەر دۆخێکدەت لە ئەگەرەکانی گواستنەوە هەژمار کردووە؟",
+    "کاریگەریی هەر سیناریۆیەکی دۆخەت بە ماوەی مانەوەی سەبەتە وەرگێڕاوەتە سەر زیانی دۆلاری؟"
+   ],
+   "mistakes": [
+    "بەکەس زانینی بەرزبوونەوەی سوود لەگەڵ بەرزبوونەوەی صرف مدتدا، بێ جیاکردنەوەی چاوەڕوانکارییەکانی نرخ.",
+    "کەڵک وەرگرتن لە ئەگەری هاوسەوکراو لە بڕیارە لەخۆوەکان و بەک‌تێستدا.",
+    "شیکردنەوەی بینراوێکی گەورە وەکو گۆڕانی یەکجاریی دۆخ، لە کاتێکدا ئەگەری پاشین تەنها کەمێک لەسەر نیوەوەیە.",
+    "بەراوردکردنی ژمارەکانی صرف مدت لە مۆدێلی جیاوازەوە لە پانتاییەکدا."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "جیاوازیی سوودی قەرزە درێژخایەنەکان لەگەڵ تێکڕای نرخی کورتخایەنی چاوەڕوانکراو لە ماوەی تەمەنیدا."
+    ],
+    [
+     "Markov Switching",
+     "مۆدێلێک کە پارامەتەرەکانی سێرز بەند دەکات بە دۆخێکی شاراوەوە کە بەپێی زنجیرەی مارکۆف دەگوازرێتەوە."
+    ],
+    [
+     "Filtered Probability",
+     "ئەگەری بوون لە هەر دۆخێکدا بە کەڵک وەرگرتن لە داتاکان تا هەمان سات."
+    ],
+    [
+     "Regime-Shift Risk",
+     "مەترسیی گۆڕینی دۆخ کە لە بەهای قەرزەکاندا لەبەرچاو دەگیرێت و بەشێک لە سوودی زیادەی چاوەڕوانکراو روون دەکاتەوە."
+    ]
+   ]
+  },
+  "en": {
+   "title": "Regime-switching models for detecting regime shifts in the term premium",
+   "dek": "Understand how Markov regime-switching models estimate the probability of being in a calm or volatile regime based on changes in the term premium, and what this probability implies for the duration risk of long-term bonds.",
+   "sections": [
+    {
+     "h": "Context: A 1.32% term premium following the rate hike",
+     "t": [
+      "On December 9, 2026, the Federal Reserve raised the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, a decision made by a 12-to-0 vote with a statement asserting that \"inflation remains elevated.\"",
+      "According to the Christensen and Rudebusch model estimate at the Federal Reserve Bank of San Francisco, the 10-year yield on December 21 was 5.06 percent, of which 3.74 percent was the expected average overnight rate and 1.32 percent was the term premium. This same premium was 1.26 percent on the day of the Fed meeting and 1.21 percent a year ago. The term premium for 2-year bonds on these same dates was reported as 0.22, 0.20, and 0.17 percent.",
+      "The official FRED series recorded the 10-year yield at 5.02 percent on December 21, and the dollar index closed at 106.16 on the same day, with a one-year growth of 7.85 percent. The discrepancy between 5.02 and 5.06 stems from differences in the curve-fitting methodology and serves as a reminder that the term premium is not observed, but rather model-estimated."
+     ]
+    },
+    {
+     "h": "Concept: Term premium, latent regime, and filtered probability",
+     "t": [
+      "The term premium is the compensation an investor demands for holding long-term bonds instead of repeatedly rolling over short-term bonds: the bond yield minus the expected average short-term rate over its lifespan. The Christensen and Rudebusch model performs this decomposition using a three-factor Gaussian term structure model.",
+      "Latent regime: Hamilton (Econometrica, 1989) modeled discrete and occasional shifts in the parameters of a series using a Markov chain and provided an algorithm for inferring these unobserved shifts, making maximum likelihood parameter estimation possible.",
+      "Transition matrix: The probability of staying in each regime (p) and moving to another regime (1 − p); the expected average duration of each regime equals 1 / (1 − p) periods.",
+      "Filtered probability: In each period, the prior probability is derived from the transition matrix and then updated via Bayes' rule using the likelihood of the fresh observation in each regime. The output is the probability of being in the volatile regime at the current moment.",
+      "For the term premium, regimes are typically defined by the mean and variance of changes: the calm regime with small changes and the volatile regime with larger jumps and lower persistence."
+     ]
+    },
+    {
+     "h": "Research evidence: Shifts of regimes in interest rates and risk pricing",
+     "t": [
+      "Hamilton showed that periodic shifts from positive to negative growth are a recurring feature of the U.S. business cycle and can serve as an objective criterion for defining a recession; his estimates associated a typical recession with a permanent 3 percent drop in the GNP level.",
+      "Ang and Bekaert (Journal of Business & Economic Statistics, 2002), using U.S., German, and U.K. interest rate data, demonstrated that regime-switching models forecast better out-of-sample than single-regime models, including the multi-factor affine model. Adding short-rate information and international term spreads improved regime classification, and the regimes aligned with business cycles, at least in the U.S.",
+      "Dai, Singleton, and Yang (Review of Financial Studies, 2007) constructed a no-arbitrage model in which regime switching is governed by a Markov chain with state-dependent transition probabilities. Key finding: Regime-switching risk is priced and plays a vital role in explaining time-variation in expected excess bond returns.",
+      "The same research showed that the factor risk component of expected returns behaves differently in volatile and low-volatility regimes, and the famous volatility term structure hump is predominantly a phenomenon associated with the low-volatility regime."
+     ]
+    },
+    {
+     "h": "Analytical framework: Building a two-regime model on the term premium series",
+     "t": [
+      "Select the series: Daily or weekly estimates of the 10-year term premium from a consistent source; combining estimates from different models into a single series creates a synthetic regime.",
+      "Fit a two-regime Markov model with separate means and variances on the changes in the term premium—not its level—and estimate the probabilities of remaining in each regime.",
+      "Add auxiliary information: Ang and Bekaert showed that the short rate and international term spread improve regime classification; for today, tighter monetary policy and a stronger dollar are natural variables.",
+      "Write down the decision rule in advance: For instance, if the filtered probability of the volatile regime exceeds a certain threshold, the portfolio duration cap should be lowered; the threshold must be tested out-of-sample.",
+      "The smoothed probability utilizes future data and is not suitable for backtesting real-time decisions; only the filtered probability is available at the time of the decision."
+     ]
+    },
+    {
+     "h": "Example using today's data: Decomposition, Hamilton filter, and duration impact",
+     "t": [
+      "Step 1: Reconstruct the decomposition of the December 21 yield: 5.06 minus 3.74 equals 1.32 percent term premium. The spread between the 10-year and 2-year term premiums is 1.10 percentage points.",
+      "Step 2: From the Fed meeting to December 21, the yield rose by 0.10 percentage points and the term premium by 0.06 percentage points; meaning 60 percent of the yield increase came from the term premium. Over one year, the yield rose by 0.81 and the term premium by 0.11 points, with the term premium share at 13.58 percent.",
+      "Step 3: Prior probability. With assumed probabilities of staying in the calm regime at 0.95 and in the volatile regime at 0.90, and the previous period's filtered probability for the volatile regime at 0.2, the prior probability of the volatile regime is 0.22.",
+      "Step 4: Bayesian update. Assume that a 0.06-point jump in the term premium is 4 times more likely in the volatile regime than in the calm regime (hypothetical likelihood ratio). The posterior probability of the volatile regime becomes 0.53; a single observation more than doubled the probability from 0.22.",
+      "Step 5: The expected persistence of the calm regime with an assumed staying probability of 0.95 is 20 periods, and for the volatile regime with 0.90 it is 10 periods; the volatile regime is shorter-lived but costlier.",
+      "Step 6: Impact on the portfolio. With a hypothetical adjusted duration of 8 years, that same 0.06-point increase in the term premium produces approximately a 0.48 percent price drop; on a hypothetical $100,000 portfolio, this amounts to about $480."
+     ]
+    },
+    {
+     "h": "Execution risk and pitfalls to avoid",
+     "t": [
+      "The term premium is an estimated variable, and models yield different figures: the Christensen and Rudebusch model is three-factor, whereas the Adrian, Crump, and Moench model (Journal of Financial Economics, 2013) is estimated using linear regressions and five principal components of yields. A regime discovered on one estimate may not appear on another; always record the model name and update date.",
+      "Regime-switching models forecast better out-of-sample, but according to Ang and Bekaert, they do not always reproduce sample moments well; do not overfit the number of regimes and the decision threshold to past data.",
+      "Transition probability is state-dependent in practice, as Dai, Singleton, and Yang showed; assuming it is constant during a period when the Fed is hiking rates underestimates regime persistence.",
+      "The parameters in the example are hypothetical and merely illustrate the filtering mechanism. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you kept the source and model for estimating the term premium consistent?",
+    "Have you fitted the model to changes in the term premium rather than its level?",
+    "Have you used only the filtered probability in your backtests?",
+    "Have you calculated the expected persistence of each regime from the transition probabilities?",
+    "Have you translated the impact of each regime scenario into dollar losses using portfolio duration?"
+   ],
+   "mistakes": [
+    "Equating the rise in yield with an increase in the term premium without decomposing rate expectations.",
+    "Using smoothed probabilities in real-time decisions and backtests.",
+    "Interpreting a single large observation as a definitive regime change when the posterior probability is only slightly above one-half.",
+    "Comparing term premium figures from different models on a single chart."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "The difference between the long-term bond yield and the expected average short-term rate over its lifespan."
+    ],
+    [
+     "Markov Switching",
+     "A model that makes the series parameters a function of a latent regime shifting according to a Markov chain."
+    ],
+    [
+     "Filtered Probability",
+     "The probability of being in each regime using data up to the current moment."
+    ],
+    [
+     "Regime-Shift Risk",
+     "Regime-switching risk that is priced into bond prices and explains part of the expected excess return."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1599,5 +1787,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:26:21+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:27:17+00:00"
+  }
  }
 }

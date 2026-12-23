@@ -403,6 +403,180 @@
      "دیرش کل اوراق رهنی در گردش که به‌عنوان شوک عرضهٔ ریسک نرخ بهره عمل می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "MBS Convexity Hedging and the Amplification of 10-Year Yield Movements",
+   "dek": "Understand how the prepayment option in US mortgages creates negative convexity, why hedging it amplifies 10-year yield movements, and how to calculate the hedge volume step-by-step with a 7.15% mortgage rate and a 5.02% yield.",
+   "sections": [
+    {
+     "h": "Context: 5% Yields and Mortgage Rates Above 7%",
+     "t": [
+      "Based on the Freddie Mac weekly survey, the average 30-year fixed mortgage rate reached 7.15% on December 17, 2026; the previous week it was 7.23%, and a year ago it was 6.21%. The 15-year mortgage rate stood at 6.55%, compared to 5.47% a year prior.",
+      "Meanwhile, the US 10-year Treasury yield closed at 5.02% on December 21. The S&P 500 index was at 7349.16 and the US dollar index at 106.16 on that same day, while the Federal Reserve raised the target rate range by a quarter of a percentage point on December 9. When mortgage rates are this far above the rates on existing loans, virtually no borrower has an incentive to refinance, which alters the behavior of mortgage-backed securities.",
+      "The question this article addresses is why, in such an environment, hedging a mortgage-backed securities (MBS) portfolio can magnify the movement of 10-year yields, and how an analyst quantifies this mechanism."
+     ]
+    },
+    {
+     "h": "Concept: The Prepayment Option and Negative Convexity",
+     "t": [
+      "Most US mortgages have a fixed rate and contain an embedded prepayment option: the borrower can pay off the loan at any time. When rates fall, prepayments accelerate and the duration of the securities shortens; when rates rise, prepayments slow down and duration lengthens. This is negative convexity.",
+      "Convexity hedging is the reaction of market participants who want to keep portfolio duration constant. If yields rise and MBS duration increases, they must offset the extra duration by selling Treasuries or entering into pay-fixed interest rate swaps; this selling pushes yields even higher. Conversely, buying Treasuries when yields fall exacerbates the decline.",
+      "According to Hanson, changes in MBS duration act like large shocks to the \"amount of interest rate risk\" the market must absorb. The result is a positive feedback loop."
+     ]
+    },
+    {
+     "h": "Research Evidence: MBS Duration, Risk Premia, and Rate Volatility",
+     "t": [
+      "Hanson showed in the Journal of Financial Economics that when total MBS duration is high, the risk premium on the securities is high, and changes in MBS duration act as a positive feedback mechanism that amplifies interest rate volatility.",
+      "Malkhozov, Mueller, Vedolin, and Venter incorporated these supply shocks into a term structure equilibrium model in the Review of Financial Studies and confirmed three predictions with data: MBS duration predicts nominal and real excess bond returns, especially at longer maturities; this predictive power is transitory; and MBS convexity increases interest rate volatility, with this effect having a hump-shaped term structure.",
+      "Perli and Sack found in a Federal Reserve study that implied volatility of 10-year swap rates in swaptions increases when prepayment risk rises, likely because investors expect prepayment hedging to amplify future rate movements. According to them, this effect can be large but typically lasts only a few months."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Indicators for Convexity Hedging Pressure",
+     "t": [
+      "Refinancing Incentive: Measure the gap between current mortgage rates and existing loan rates. A large negative gap means slow prepayments and long duration; a positive gap means a refinancing wave and shortened duration.",
+      "Mortgage Rate and 10-Year Yield Spread: This spread reflects the cost of negative convexity and prepayment risk that the MBS investor assumes.",
+      "Dollar Value of 01 (DV01): For any yield scenario, convert the duration change into dollars per basis point to determine the volume of Treasuries that must be traded for the hedge.",
+      "Horizon of Effect: Because predictability and the amplifying effect are transitory, assess this mechanism for the next few months, not for long-term trends."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: From Mortgage Spread to Hedge Volume",
+     "t": [
+      "Step 1, Spread: The 30-year mortgage rate is 7.15% and the 10-year yield is 5.02%; the spread is 2.13 percentage points.",
+      "Step 2, Refinancing Incentive: A borrower who took out a mortgage a year ago at an average of 6.21% now faces a 7.15% rate; their incentive is -0.94 percentage points, which is negative. The weekly decline of 0.08 percentage points, or 8 basis points, does not close this gap yet; therefore, MBS duration remains in the extended region.",
+      "Step 3, DV01 Change: Consider a hypothetical MBS portfolio worth $1000000000 whose effective duration increases from 5 to 6 years as yields rise (hypothetically). The portfolio's DV01 goes from $500000 to $600000 per basis point; that is $100000 of extra risk.",
+      "Step 4, Hedge Volume: If the duration of 10-year bonds is hypothetically 8 years, the DV01 per nominal dollar is $0.0008, and to neutralize $100000 of extra risk, $125000000 of 10-year bonds must be sold; this equals 12.5% of the portfolio's value.",
+      "Interpretation: When thousands of similar portfolios perform this calculation simultaneously, collective selling occurs in the direction of the yield movement—the exact positive feedback described by Hanson, Perli, and Sack. Under current conditions, because the refinancing incentive is negative, MBS duration is less sensitive to a further increase in yields than to a sharp drop that would reignite a refinancing wave."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Duration figures in the hypothetical example are illustrative; actual effective MBS duration depends on the prepayment model, and different models yield different figures. The magnitude of the amplifying effect is also not constant and, according to evidence, typically lasts only a few months.",
+      "Every sharp 10-year yield movement should not be attributed to convexity hedging; inflation, monetary policy, Treasury supply, and term premia also play a role, and MBS duration is only one of the factors predicting excess returns. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Compare the weekly mortgage rate with the rate from a year ago.",
+    "Record the spread between the 30-year mortgage rate and the 10-year yield.",
+    "For each yield scenario, calculate the change in duration and DV01 in dollars.",
+    "Examine signs of rising swaption implied volatility alongside prepayment risk.",
+    "Keep the analytical horizon to a few months, as the effect is transitory."
+   ],
+   "mistakes": [
+    "Treating MBS behavior as identical to Treasuries with constant duration.",
+    "Ignoring the fact that negative convexity manifests more severely during a sharp drop in yields driven by a refinancing wave.",
+    "Using the duration from a single prepayment model without sensitivity testing.",
+    "Extrapolating the amplifying effect to a multi-year trend."
+   ],
+   "terms": [
+    [
+     "Negative Convexity",
+     "A condition where bond duration lengthens when rates rise and shortens when rates fall, due to the prepayment option."
+    ],
+    [
+     "Convexity Hedging",
+     "Buying or selling Treasuries or swaps to keep an MBS portfolio's duration constant following rate changes."
+    ],
+    [
+     "DV01",
+     "The dollar change in portfolio value for a one-basis-point change in yield."
+    ],
+    [
+     "MBS Duration",
+     "The total duration of mortgage-backed securities in circulation that acts as an interest rate risk supply shock."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پۆشینی چەماوەیی (Convexity)ی قەواڵە ڕەهنکراوەکان (MBS) و توندکردنی جووڵەی سوودی ١٠ ساڵە",
+   "dek": "تێبگە لەوەی چۆن بژاردەی پێشوەختەدانەوە (Prepayment) لە قەرزەکانی خانووبەرەی ئەمریکادا چەماوەیی نەرێنی دروست دەکات، بۆچی پۆشینی ئەو مەترسییە جووڵەی سوودی ١٠ ساڵە توندتر دەکات، و چۆن بە ڕێژەی ٧.١٥٪ی قەرزی خانووبەرە و سوودی ٥.٠٢٪، قەبارەی پۆشینەکە بە هەنگاو بە هەنگاو حیساب بکەیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: سوودی ٥٪ و ڕێژەی قەرزی خانووبەرەی سەرووی ٧٪",
+     "t": [
+      "بەپێی ڕاپرسیی هەفتانەی Freddie Mac، تێکڕای ڕێژەی قەرزی خانووبەرەی جێگیری ٣٠ ساڵە لە ١٧ی کانوونی یەکەمی ٢٠٢٦ گەیشتە ٧.١٥٪؛ هەفتەی پێشوو ٧.٢٣٪ و ساڵێک لەمەوبەر ٦.٢١٪ بوو. ڕێژەی قەرزی ١٥ ساڵە ٦.٥٥٪ بوو، بەرامبەر بە ٥.٤٧٪ی ساڵێک لەمەوبەر.",
+      "لە هەمان کاتدا سوودی قەواڵە خەزێنەییەکانی ١٠ ساڵەی ئەمریکا لە ٢١ی کانوونی یەکەم لەسەر ٥.٠٢٪ داخرا. پێنوێنی S&P 500 لە هەمان ڕۆژدا ٧٣٤٩.١٦ خاڵ و پێنوێنی دۆلار ١٠٦.١٦ بوو؛ فیدراڵ ڕیزێڤیش لە ٩ی کانوونی یەکەم مەودای ڕێژەی ئامانجی بە چارەکێکی یەکەی سەدی بەرز کردەوە. کاتێک ڕێژەی قەرزی خانووبەرە بەو ئەندازەیە لە ڕێژەی قەرزەکانی ساڵی ڕابردوو بەرزترە، نزیکەی هیچ قەرزوەرگرێک هاندەرێکی بۆ دووبارە دارایی کردنەوە (Refinancing) نییە و ئەمەش ڕەفتاری قەواڵە ڕەهنکراوەکان دەگۆڕێت.",
+      "پرسیاری ئەم وتارە ئەوەیە کە بۆچی لە ژینگەیەکی وەهادا، پۆشینی مەترسیی سەبەتەی قەواڵە بە پشتگیریی قەرزی ڕەهنکراو (MBS) دەتوانێت جووڵەی سوودی ١٠ ساڵە گەورەتر بکات و شیکارکار چۆن ئەم میکانیزمە دەپێوێت."
+     ]
+    },
+    {
+     "h": "چەمک: بژاردەی پێشوەختەدانەوە و چەماوەیی نەرێنی",
+     "t": [
+      "زۆربەی قەرزەکانی خانووبەرە لە ئەمریکا ڕێژەی جێگیریان هەیە و بژاردەیەکی پێشوەختەدانەوە (Prepayment Option)یان لە ناودایە: قەرزوەرگر دەتوانێت هەر کاتێک قەرزەکە یەکلایی بکاتەوە. کاتێک سوودەکان دادەبەزن، پێشوەختەدانەوە خێرا دەبێت و ماوەی (Duration)ی قەواڵەکان کورت دەبێتەوە؛ کاتێک سوودەکان بەرز دەبنەوە، پێشوەختەدانەوە خاو دەبێتەوە و ماوەکە درێژ دەبێتەوە. ئەمە هەمان چەماوەیی نەرێنی (Negative Convexity)یە.",
+      "پۆشینی چەماوەیی (Convexity Hedging) کاردانەوەی خاوەن قەواڵەکانە کە دەیانەوێت ماوەی سەبەتەکە جێگیر ڕابگرن. ئەگەر سوود بەرز ببێتەوە و ماوەی MBS زیاد بکات، ئەوان دەبێت بە فرۆشتنی قەواڵەی خەزێنە یان گرتنی پێگەی پێدانی سوودی جێگیر لە سوآپدا، ماوە زیادەکەی بێکاریگەر بکەن؛ ئەم فرۆشتنە، سوودەکە زیاتر بەرز دەکاتەوە. لە ئاڕاستەی پێچەوانەدا، کڕینی قەواڵەی خەزێنە لە کاتی دابەزینی سووددا، دابەزینەکە توندتر دەکات.",
+      "بە وتەی Hanson، گۆڕانکارییەکانی ماوەی MBS وەک شۆکی گەورە بۆ «بڕی مەترسیی ڕێژەی سوود» کار دەکەن کە بازاڕ دەبێت هەڵیبمژێت. ئەنجامەکە میکانیزمێکی کاردانەوەی ئەرێنییە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: ماوەی MBS، قازانجی مەترسی و لەرەی سوود",
+     "t": [
+      "Hanson لە Journal of Financial Economics نیشانی دا کە کاتێک ماوەی کۆی MBS بەرزە، قازانجی مەترسیی قەواڵەکان بەرزە و گۆڕانکارییەکانی ماوەی MBS وەک میکانیزمی کاردانەوەی ئەرێنی، لەرەی ڕێژەی سوود بەهێز دەکات.",
+      "Malkhozov، Mueller، Vedolin و Venter لە Review of Financial Studies ئەم شۆکانەی خستنەڕوویان لە مۆدێلێکی هاوسەنگیی پێکهاتەی کاتیی سووددا دانا و سێ پێشبینییان بە داتا پشتڕاست کردەوە: ماوەی MBS قازانجی زیادەی ئەسمی و ڕاستەقینەی قەواڵەکان، بەتایبەت لە ماوە درێژەکاندا، پێشبینی دەکات؛ ئەم هێزی پێشبینییە کاتییە؛ و چەماوەیی MBS لەرەی ڕێژەی سوود بەرز دەکاتەوە و ئەم کاریگەرییە پێکهاتەی کاتیی کوهانی هەیە.",
+      "Perli و Sack لە توێژینەوەیەکی فیدراڵ ڕیزێڤدا بۆیان دەرکەوت لەرەی شاراوەی سوودی سوآپی ١٠ ساڵە لە بژاردەکانی سوآپ (Swaption)دا کاتێک مەترسیی پێشوەختەدانەوە بەرز دەبێتەوە، زیاد دەکات، ڕەنگە چونکە وەبەرهێنەران چاوەڕێن پۆشینی مەترسیی پێشوەختەدانەوە جووڵەکانی داهاتووی سوود توندتر بکات. بە وتەی ئەوان ئەم کاریگەرییە دەتوانێت گەورە بێت بەڵام بەزۆری تەنها چەند مانگێک بەردەوام دەبێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ پێنوێن بۆ فشاری پۆشینی چەماوەیی",
+     "t": [
+      "هاندەری دووبارە دارایی کردنەوە: مەودای ڕێژەی ئێستای قەرزی خانووبەرە لەگەڵ ڕێژەی قەرزە هەبووەکان بپێوە. مەودای نەرێنیی گەورە واتە پێشوەختەدانەوەی خاو و ماوەی درێژ؛ مەودای ئەرێنی واتە شەپۆلی دووبارە دارایی کردنەوە و کورت بوونەوەی ماوە.",
+      "سپریدی ڕێژەی قەرزی خانووبەرە و سوودی ١٠ ساڵە: ئەم سپریدە تێچووی چەماوەیی نەرێنی و مەترسیی پێشوەختەدانەوە کە وەبەرهێنەری MBS قبووڵی دەکات، نیشان دەدات.",
+      "گۆڕانکاریی دۆلاریی مەترسی (DV01): بۆ هەر سیناریۆیەکی سوود، گۆڕانکاریی ماوە بگۆڕە بۆ دۆلار بەرامبەر بە هەر یەکەیەکی بنەڕەتی تا قەبارەی ئەو قەواڵە خەزێنەیەی دەبێت بۆ پۆشین بگوازرێتەوە، دیار بێت.",
+      "ئاسۆی کاریگەری: چونکە پێشبینی‌پێکراوی و کاریگەریی بەهێزکەر کاتییە، ئەم میکانیزمە بۆ چەند مانگی داهاتوو بپێوە، نەک بۆ ڕەوتی درێژخایەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە سپریدی قەرزی خانووبەرەوە تا قەبارەی پۆشین",
+     "t": [
+      "هەنگاوی ١، سپرید: ڕێژەی قەرزی ٣٠ ساڵە ٧.١٥٪ و سوودی ١٠ ساڵە ٥.٠٢٪یە؛ سپریدەکە یەکسانە بە ٢.١٣ یەکەی سەدی.",
+      "هەنگاوی ٢، هاندەری دووبارە دارایی کردنەوە: قەرزوەرگرێک کە ساڵێک لەمەوبەر بە تێکڕای ٦.٢١٪ قەرزی وەرگرتووە، ئێستا ڕووبەڕووی ڕێژەی ٧.١٥٪ بووەتەوە؛ هاندەرەکەی -٠.٩٤ یەکەی سەدی، واتە نەرێنییە. دابەزینی هەفتانەی ٠.٠٨ یەکەی سەدی، واتە ٨ خاڵی بنەڕەتی، هێشتا ئەم مەودایە داناخات؛ کەواتە ماوەی MBS لە مەودای درێژکراوەدا جێگیرە.",
+      "هەنگاوی ٣، گۆڕانکاریی DV01: سەبەتەیەکی گریمانەیی MBS بە بەهای ١٠٠٠٠٠٠٠٠٠ دۆلار لەبەرچاو بگرە کە ماوەی کاریگەرەکەی بە بەرزبوونەوەی سوود لە ٥ بۆ ٦ ساڵ دەگات (گریمانەیی). DV01ی سەبەتەکە لە ٥٠٠٠٠٠ دۆلارەوە بۆ ٦٠٠٠٠٠ دۆلار لە هەر یەکەیەکی بنەڕەتی دەگات؛ واتە ١٠٠٠٠٠ دۆلار مەترسیی زیادە.",
+      "هەنگاوی ٤، قەبارەی پۆشین: ئەگەر ماوەی قەواڵەی ١٠ ساڵە بە گریمانە ٨ ساڵ بێت، DV01ی هەر دۆلارێکی ئەسمی ٠.٠٠٠٨ دۆلارە و بۆ بێکاریگەرکردنی ١٠٠٠٠٠ دۆلار مەترسیی زیادە دەبێت ١٢٥٠٠٠٠٠٠ دۆلار قەواڵەی ١٠ ساڵە بفرۆشرێت؛ واتە ١٢.٥٪ی بەهای سەبەتەکە.",
+      "لێکدانەوە: کاتێک هەزاران سەبەتەی هاوشێوە بەیەکەوە هەمان حیساب دەکەن، فرۆشتنی کۆمەڵ لە ئاڕاستەی جووڵەی سووددا ئەنجام دەدرێت؛ هەمان کاردانەوەی ئەرێنی کە Hanson و Perli و Sack باسیان کردووە. لە دۆخی ئێستادا، چونکە هاندەری دووبارە دارایی کردنەوە نەرێنییە، ماوەی MBS بۆ بەرزبوونەوەی زیاتری سوود هەستیاریی کەمتری هەیە بەراورد بە دابەزینێکی توند کە شەپۆلی دووبارە دارایی کردنەوە دووبارە دابگیرسێنێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ژمارەکانی ماوە لە نموونەدا گریمانەیین؛ ماوەی کاریگەری ڕاستەقینەی MBS بە مۆدێلی پێشوەختەدانەوە دەبەسترێتەوە و مۆدێلە جیاوازەکان ژمارەی جیاواز دەدەن. قەبارەی کاریگەریی بەهێزکەریش جێگیر نییە و بەپێی بەڵگەکان بەزۆری تەنها چەند مانگێک دەمێنێت.",
+      "هەر جووڵەیەکی توندی سوودی ١٠ ساڵە نابێت بدرێتە پاڵ پۆشینی چەماوەیی؛ هەڵاوسان، سیاسەتی دراویی، خستنەڕووی قەواڵەی خەزێنە و قازانجی مەترسیی کاتیش ڕۆڵیان هەیە و ماوەی MBS تەنها یەکێکە لە هۆکارە پێشبینیکەرەکانی قازانجی زیادە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی هەفتانەی قەرزی خانووبەرە لەگەڵ ڕێژەی ساڵێک لەمەوبەر بەراورد بکە.",
+    "سپریدی ڕێژەی قەرزی ٣٠ ساڵە و سوودی ١٠ ساڵە تۆمار بکە.",
+    "بۆ هەر سیناریۆیەکی سوود، گۆڕانکاریی ماوە و DV01 بە دۆلار حیساب بکە.",
+    "نیشانەکانی بەرزبوونی لەرەی شاراوەی سوآپشن لە تەنیشت مەترسیی پێشوەختەدانەوە تاوتوێ بکە.",
+    "ئاسۆی شیکارییەکە چەند مانگەیەک دابنێ، چونکە کاریگەرییەکە کاتییە."
+   ],
+   "mistakes": [
+    "یەکخستنی ڕەفتاری MBS لەگەڵ قەواڵەی خەزێنە بە ماوەی جێگیر.",
+    "پشتگوێخستنی ئەوەی چەماوەیی نەرێنی لە دابەزینی توندی سووددا، لەگەڵ شەپۆلی دووبارە دارایی کردنەوە، توندتر دەردەکەوێت.",
+    "بەکارهێنانی ماوەی مۆدێلێکی پێشوەختەدانەوە بەبێ تاقیکردنەوەی هەستیاری.",
+    "گشتاندنی کاریگەریی بەهێزکەر بۆ ڕەوتی چەند ساڵە."
+   ],
+   "terms": [
+    [
+     "Negative Convexity",
+     "دۆخێک کە ماوەی قەواڵەکان بە بەرزبوونی سوود درێژتر و بە دابەزینی سوود کورتتر دەبێت، بەهۆی بژاردەی پێشوەختەدانەوە."
+    ],
+    [
+     "Convexity Hedging",
+     "کڕین یان فرۆشتنی قەواڵەی خەزێنە یان سوآپ بۆ جێگیر ڕاگرتنی ماوەی سەبەتەی MBS دوای گۆڕانی سوودەکان."
+    ],
+    [
+     "DV01",
+     "گۆڕانکاریی دۆلاریی بەهای سەبەتە بەرامبەر بە یەک یەکەی بنەڕەتی گۆڕانی سوود."
+    ],
+    [
+     "MBS Duration",
+     "ماوەی کۆی قەواڵە ڕەهنکراوەکانی لە سووڕدان کە وەک شۆکی خستنەڕووی مەترسیی ڕێژەی سوود کار دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2077,5 +2251,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:20:52+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:20:53+00:00"
+  }
  }
 }

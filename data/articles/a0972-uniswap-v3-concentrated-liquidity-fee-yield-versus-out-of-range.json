@@ -400,6 +400,168 @@
      "هزینهٔ انتخاب نامطلوبی که تأمین‌کنندهٔ نقدینگی به دلیل قیمت‌های کهنه به آربیتراژگران می‌پردازد."
     ]
    ]
+  },
+  "en": {
+   "title": "Uniswap v3 Concentrated Liquidity: Fee Yield Versus Out-of-Range Risk",
+   "dek": "An educational quantification of how liquidity concentration in a price range simultaneously multiplies fees, impermanent loss, and Loss-Versus-Rebalancing (LVR), and why, given today's Ethereum volatility, a liquidity provider's profit or loss depends above all on time spent in range.",
+   "sections": [
+    {
+     "h": "Context: High Uniswap Volume in a Volatile Year for Ethereum",
+     "t": [
+      "According to Crypto Briefing on December 10, 2026, Uniswap ranked second with $0.67 trillion in spot trading volume from January to November 2026, trailing Binance at $2.94 trillion and outperforming Bybit at $0.65 trillion. This means a decentralized automated market maker now ranks among the largest centralized exchanges. According to CoinAlertNews on December 7, the protocol's weekly volume exceeded $20 billion, 30-day volume reached $70.6 billion, and Uniswap's share of total decentralized exchange volume in the past week was 26 percent.",
+      "Simultaneously, the volatility of the underlying asset is very high: according to site data, Ethereum closed at $1546.79 on December 22, with a daily change of 3.99 percent, weekly of 11.99 percent, monthly of -10.3 percent, and yearly of -48.6 percent. Bitcoin also reached $48033.77 with a daily growth of 6.63 percent. For someone providing liquidity in an ETH pool, these exact numbers determine how many days their position stays in range."
+     ]
+    },
+    {
+     "h": "Concept: Virtual Reserves and Active Range",
+     "t": [
+      "The core idea of Uniswap v3 is Concentrated Liquidity: liquidity restricted to a price range [p_a, p_b]. The real reserves of a position move on the curve (x + L/√p_b)(y + L√p_a) = L²; meaning the exact same market depth L is supplied with significantly less real capital than in a constant product pool.",
+      "The cost of this capital efficiency is that when the price moves out of range, the position's liquidity is no longer active, earns no fees, and the position converts entirely into a single asset. The protocol's initial fee tiers are defined as 0.05, 0.30, and 1 percent."
+     ]
+    },
+    {
+     "h": "Research Evidence: Fees Do Not Always Offset Losses",
+     "t": [
+      "Loesch et al. (2021), across 17 pools covering 43 percent of total value locked, showed that total fees earned were $199.3 million and total impermanent loss was $260.1 million; liquidity providers would have been $60.8 million better off simply holding the assets.",
+      "Heimbach, Schertenleib, and Wattenhofer (2022), using a theoretical model and real data, concluded that providing liquidity in v3 is highly complex and performances are heavily dispersed; simple strategies are profitable only in low-volatility pools and yield modest returns, while notable returns are achieved only by accepting higher financial risk and active management.",
+      "Milionis, Moallemi, Roughgarden, and Zhang termed the primary cost of adverse selection \"Loss-Versus-Rebalancing\": the loss arising from stale prices picked off by more informed arbitrageurs. According to them, in a competitive market fees must equal LVR, this calculation applies without any adjustments to concentrated liquidity market makers such as Uniswap v3, and the σ²/8 relationship is known for constant product market makers."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Questions Before Providing Liquidity",
+     "t": [
+      "What is the concentration factor? Calculate the ratio of required capital in v3 to the constant product pool for the selected range from the virtual reserves equation.",
+      "What is the percentage distance of the price to the boundaries, and what probability of crossing them does the asset's recent volatility indicate?",
+      "Fees versus LVR: Compare daily fees with estimated daily LVR using the pool fee rate and daily volume-to-liquidity turnover; concentration multiplies both by the same factor.",
+      "Exit plan: Determine before entry whether you will rebalance or hold the position when exiting the range, and account for the transaction cost of each rebalancing."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Symmetric Range Around $1546.79",
+     "t": [
+      "Step 1, range: Assume the square root of the boundary ratio is 1.1, meaning the boundaries are 1.21 times higher and lower than the current price: p_a equals $1278.34 and p_b equals $1871.62. The distance to the lower boundary is 17.36 percent and to the upper boundary is 21 percent.",
+      "Step 2, concentration factor: From the virtual reserves equation, the required real capital share equals 1 minus 1/1.1; thus the same market depth is supplied with approximately 11 times capital efficiency. The fee per dollar of capital is roughly 11 times that of a full pool as long as the price remains in range.",
+      "Step 3, impermanent loss at the boundary: In a constant product pool, a price reaching 1.21 times yields an impermanent loss of -0.45 percent relative to holding, whereas the concentrated position at that same boundary suffers -4.98 percent loss; meaning the same factor of roughly 11 applies to the loss as well.",
+      "Step 4, fees versus LVR: Estimate annualized volatility crudely from the weekly change of 11.99 percent multiplied by the square root of 52 weeks (7.211): approximately 0.8646. The relation σ²/8 yields an annualized rate of 9.34 percent and a daily rate of 0.0256 percent for a full pool, and approximately 0.2816 percent per day for the concentrated position. With a fee tier of 0.30 percent, daily trading volume must be at least 8.53 percent of pool liquidity for fees to offset this loss; the factor of 11 cancels out on both sides.",
+      "Step 5, long-term scenario test: A one-year change of -48.6 percent means Ethereum was around $3009.32 a year ago; any range with a downward width of 17.36 percent along such a path spends a large portion of the year out of range, earning zero fees and held entirely in ETH."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Smart contract risk, transaction costs of each rebalancing, and the permanent realization of loss when closing a position out of range are not included in these calculations. Evidence from Loesch et al. shows that total impermanent loss can exceed fees.",
+      "Estimating volatility from a single week is very crude, and high multipliers remain valid only as long as the price stays in range; a narrower range magnifies both fees and losses simultaneously. This is educational content, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you calculated the range concentration factor from the virtual reserves equation?",
+    "Have you compared the percentage distance of the price to both boundaries with the asset's recent weekly and monthly changes?",
+    "Have you weighed expected daily fees against estimated daily LVR?",
+    "Have you calculated impermanent loss at the range boundaries prior to entry?",
+    "Do you have a rebalancing plan and a transaction cost budget for exiting the range?"
+   ],
+   "mistakes": [
+    "Observing the high fee multiplier of a narrow range without seeing the identical multiplier on impermanent loss and LVR.",
+    "Assuming fees will always offset impermanent loss.",
+    "Selecting a range without regard to the underlying asset's recent volatility.",
+    "Counting yields solely for days spent inside the range while ignoring days spent outside of it."
+   ],
+   "terms": [
+    [
+     "Concentrated Liquidity",
+     "Liquidity that is active only within a specific price range and earns no fees outside of it."
+    ],
+    [
+     "Impermanent Loss",
+     "The difference in value between a liquidity position and simply holding the initial assets following a price change."
+    ],
+    [
+     "Loss-Versus-Rebalancing (LVR)",
+     "The cost of adverse selection paid by the liquidity provider to arbitrageurs due to stale prices."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "نەقدینەی چڕکراوەی Uniswap v3: قازانجی کرێی مامەڵە بەرامبەر بە مەترسیی دەرچوون لە مەودا",
+   "dek": "فێرکاریی پێوانەکردنی ئەوەی کە چۆن چڕکردنەوەی نەقدینە لە مەودایەکی نرخدا، هاوکات کرێی مامەڵە، زیانی ناجێگیر و زیانی بەرامبەر بە دووبارە هاوسەنگکردنەوە (LVR) چەند هێندە دەکات، و بۆچی لەگەڵ ناجێگیریی ئەمڕۆی Ethereum، قازانج یان زیانی دابینکەری نەقدینە زیاتر لە هەر شتێک بەستراوەتەوە بە ماوەی مانەوە لە مەوداکەدا.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: قەبارەی زۆری Uniswap لە ساڵێکی ناجێگیر بۆ Ethereum",
+     "t": [
+      "بەپێی ڕاپۆرتی Crypto Briefing لە ١٠ی کانوونی یەکەمی ٢٠٢٦، Uniswap بە ٠.٦٧ تریلیۆن دۆلار قەبارەی مامەڵەی سپۆت لە کانوونی دووەم تا تشرینی دووەمی ٢٠٢٦ پلەی دووەمی بەدەستهێنا؛ دوای Binance بە ٢.٩٤ تریلیۆن دۆلار و پێش Bybit بە ٠.٦٥ تریلیۆن دۆلار. ئەمە واتە دروستکەرێکی بازاڕی خۆکاری بێناوەند ئێستا لە ڕیزبەندی گەورەترین بۆرسە ناوەندییەکانە. بەپێی ڕاپۆرتی CoinAlertNews لە ٧ی کانوونی یەکەم، قەبارەی هەفتانەی پرۆتۆکۆڵەکە لە ٢٠ ملیار دۆلار تێپەڕی، قەبارەی ٣٠ ڕۆژە گەیشتە ٧٠.٦ ملیار دۆلار و پشکی Uniswap لە کۆی قەبارەی بۆرسە بێناوەندەکان لە هەفتەی ڕابردوودا ٢٦٪ بوو.",
+      "هاوکات ناجێگیریی سەرمایەی بنەڕەتی زۆر بەرزە: بەپێی داتاکانی ماڵپەڕەکە، Ethereum لە ٢٢ی کانوونی یەکەم لەسەر ١٥٤٦.٧٩ دۆلار داخرا؛ بە گۆڕانی ڕۆژانەی ٣.٩٩٪، هەفتانەی ١١.٩٩٪، مانگانەی -١٠.٣٪ و ساڵانەی -٤٨.٦٪. Bitcoinیش بە گەشەی ڕۆژانەی ٦.٦٣٪ گەیشتە ٤٨٠٣٣.٧٧ دۆلار. بۆ کەسێک کە لە حەوزی ETH نەقدینە دادەنێت، هەر ئەم ژمارانە دیاری دەکەن پێگەکەی چەند ڕۆژ لە مەوداکەدا دەمێنێتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: یەدەگی گریمانەیی و مەودای چالاک",
+     "t": [
+      "بیرۆکەی سەرەکیی Uniswap v3 نەقدینەی چڕکراوە (Concentrated Liquidity)یە: نەقدینەیەک کە بە مەودایەکی نرخ [p_a, p_b] سنووردار کراوە. یەدەگە ڕاستەقینەکانی پێگەیەک لەسەر چەماوەی (x + L/√p_b)(y + L√p_a) = L² دەجووڵێن؛ واتە هەمان قووڵایی بازاڕی L بە سەرمایەی ڕاستەقینەی زۆر کەمتر بەراورد بە حەوزی لێکدانی جێگیر دابین دەکرێت.",
+      "تێچووی ئەم کاراییەی سەرمایە ئەوەیە کە کاتێک نرخ لە مەوداکە دەردەچێت، نەقدینەی پێگەکە چیتر چالاک نییە و کرێی مامەڵە وەرناگرێت و پێگەکە بە تەواوی دەبێتە یەک سەرمایە. ئاستەکانی کرێی سەرەتایی پرۆتۆکۆڵەکە ٠.٠٥، ٠.٣٠ و ١٪ دیاری کراون."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: کرێی مامەڵە هەمیشە زیان قەرەبوو ناکاتەوە",
+     "t": [
+      "Loesch و هاوکارانی (٢٠٢١) لە ١٧ حەوزدا کە ٤٣٪ی بەهای قفڵکراویان دادەپۆشی، نیشانیاندا کۆی کرێی بەدەستهاتوو ١٩٩.٣ ملیۆن دۆلار و کۆی زیانی ناجێگیر ٢٦٠.١ ملیۆن دۆلار بوو؛ دابینکەرانی نەقدینە ئەگەر تەنها سەرمایەکەیان ڕاگرتایە ٦٠.٨ ملیۆن دۆلار دۆخیان باشتر بوو.",
+      "Heimbach، Schertenleib و Wattenhofer (٢٠٢٢) بە مۆدێلی تیۆری و داتای ڕاستەقینە گەیشتنە ئەو ئەنجامەی کە دابینکردنی نەقدینە لە v3 زۆر ئاڵۆزە و ئەنجامەکان بە توندی بڵاوەپێکراون؛ ستراتیژییە سادەکان تەنها لە حەوزە کەم-ناجێگیرەکاندا قازانج بەخشن و بازدانەکەیان مامناوەندە، و بازدانی بەرچاو تەنها بە قبوڵکردنی مەترسیی دارایی زیاتر و بەڕێوەبردنی چالاک بەدەست دێت.",
+      "Milionis، Moallemi، Roughgarden و Zhang تێچووی سەرەکیی هەڵبژاردنی نادروستیان ناونا «زیان بەرامبەر بە دووبارە هاوسەنگکردنەوە» (Loss-Versus-Rebalancing): زیانێک کە لە نرخە کۆنەکانەوە دێت کە ئاربیتراژگەرانی ئاگادارتر هەڵی دەگرن. بە وتەی ئەوان لە بازاڕی کێبڕکێکاردا کرێی مامەڵە دەبێت یەکسان بێت بە LVR، ئەم ژمێرکارییە بەبێ هیچ دەستکارییەک بۆ دروستکەرانی بازاڕی نەقدینەی چڕکراوە وەک Uniswap v3 بەکاردێت، و پەیوەندیی σ²/8 بۆ دروستکەری بازاڕی لێکدانی جێگیر ناسراوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار پرسیار پێش دانانی نەقدینە",
+     "t": [
+      "کۆفیسیێنتی چڕبوونەوە چەندە؟ لە هاوکێشەی یەدەگی گریمانەیی، ڕێژەی سەرمایەی پێویست لە v3 بۆ حەوزی لێکدانی جێگیر بۆ مەودای هەڵبژێردراو حیساب بکەن.",
+      "مەودای نرخ تا لێوارەکان چەند لەسەدە و ناجێگیریی ئەم دواییەی سەرمایەکە چ ئەگەرێک بۆ تێپەڕین لێیان نیشان دەدات؟",
+      "کرێی مامەڵە بەرامبەر بە LVR: بە ڕێژەی کرێی حەوز و سووڕی ڕۆژانەی قەبارە بۆ نەقدینە، کرێی ڕۆژانە بە مەزەندەی LVRی ڕۆژانە بەراورد بکەن؛ چڕبوونەوە هەردووکیان بە کۆفیسیێنتێک گەورە دەکات.",
+      "بەرنامەی دەرچوون: پێش چوونەژوورەوە دیاری بکەن کاتێک لە مەوداکە دەردەچن پێگەکە دووبارە ڕێکدەخەنەوە یان ڕایدەگرن، و تێچووی مامەڵەی هەر دووبارە ڕێکخستنەوەیەک بخەنە حیسابەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: مەودای هاوشێوە لە دەوری ١٥٤٦.٧٩ دۆلار",
+     "t": [
+      "هەنگاوی ١، مەودا: ڕیشەی ڕێژەی لێوارەکان بە گریمانەیی ١.١ دابنێن، واتە لێوارەکان ١.٢١ هێندە بەرزتر و نزمتر لە نرخی ئێستان: p_a یەکسانە بە ١٢٧٨.٣٤ و p_b یەکسانە بە ١٨٧١.٦٢ دۆلار. نرخ تا لێواری خوارەوە ١٧.٣٦٪ و تا لێواری سەرەوە ٢١٪ مەودای هەیە.",
+      "هەنگاوی ٢، کۆفیسیێنتی چڕبوونەوە: لە هاوکێشەی یەدەگی گریمانەیی، پشکی سەرمایەی ڕاستەقینەی پێویست یەکسانە بە ١ کەمکردنەوەی ١/١.١؛ کەواتە هەمان قووڵایی بازاڕ بە نزیکەی ١١ هێندە کارایی سەرمایە دابین دەکرێت. کرێی هەر دۆلارێک سەرمایە تا کاتێک نرخ لە مەوداکەدایە نزیکەی ١١ هێندەی حەوزی تەواوە.",
+      "هەنگاوی ٣، زیانی ناجێگیر لە لێواردا: لە حەوزی لێکدانی جێگیردا، گەیشتنی نرخ بە ١.٢١ هێندە زیانێکی یەکسان بە -٠.٤٥٪ بەراورد بە ڕاگرتن دەدات، بەڵام پێگەی چڕکراوە لە هەمان لێواردا -٤.٩٨٪ زیانی هەیە؛ واتە هەمان کۆفیسیێنتی نزیکەی ١١ لەسەر زیانیش جێبەجێ دەبێت.",
+      "هەنگاوی ٤، کرێی مامەڵە بەرامبەر بە LVR: ناجێگیریی ساڵانە بە شێوەی خاو لە گۆڕانی هەفتانەی ١١.٩٩٪ لێکدانی ڕیشەی ٥٢ هەفتە (٧.٢١١) مەزەندە بکەن: نزیکەی ٠.٨٦٤٦. پەیوەندیی σ²/8 ڕێژەی ساڵانەی ٩.٣٤٪ و ڕۆژانەی ٠.٠٢٥٦٪ بۆ حەوزی تەواو دەدات و پێگەی چڕکراوە نزیکەی ٠.٢٨١٦٪ لە ڕۆژێکدا. بە ئاستی کرێی ٠.٣٠٪، قەبارەی مامەڵەی ڕۆژانە دەبێت لانیکەم ٨.٥٣٪ی نەقدینەی حەوزەکە بێت تا کرێی مامەڵەکە ئەم زیانە قەرەبوو بکاتەوە؛ کۆفیسیێنتی ١١ لە هەردوو لاوە کەم دەبێتەوە.",
+      "هەنگاوی ٥، تاقیکردنەوەی سیناریۆی درێژخایەن: گۆڕانی ساڵانەی -٤٨.٦٪ واتە Ethereum ساڵێک لەمەوبەر نزیکەی ٣٠٠٩.٣٢ دۆلار بووە؛ هەر مەودایەک بە پانیی ١٧.٣٦٪ بەرەو خوارەوە لەم ڕێڕەوەدا بەشێکی گەورەی ساڵەکە لە دەرەوەی مەوداکە، بەبێ کرێی مامەڵە و بە تەواوی بە ETH دەمێنێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "مەترسیی گرێبەستی زیرەک، تێچووی مامەڵەی هەر دووبارە ڕێکخستنەوەیەک و بەدیهاتنی هەمیشەیی زیان کاتێک پێگەکە لە دەرەوەی مەوداکە دادەخرێت لەم ژمێرکارییانەدا نەهاتوون. بەڵگەی Loesch و هاوکاران نیشانی دەدات زیانی ناجێگیر بە کۆی گشتی دەتوانێت لە کرێی مامەڵە زیاتر بێت.",
+      "مەزەندەکردنی ناجێگیری لە یەک هەفتەوە زۆر خاوە و کۆفیسیێنتە بەرزەکان تەنها تا کاتێک بەکارن کە نرخ لە مەوداکەدا بمێنێتەوە؛ مەودای تەسکتر کرێی مامەڵە و زیان پێکەوە گەورە دەکات. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کۆفیسیێنتی چڕبوونەوەی مەوداکەت لە هاوکێشەی یەدەگی گریمانەییەوە حیساب کردووە؟",
+    "مەودای لەسەدیی نرخ تا هەردوو لێوارەکە لەگەڵ گۆڕانکارییە هەفتانە و مانگانەکانی ئەم دواییەی سەرمایەکە بەراوردت کردووە؟",
+    "کرێی ڕۆژانەی چاوەڕوانکراو لەگەڵ مەزەندەی LVRی ڕۆژانەدا پێوانە کردووە؟",
+    "زیانی ناجێگیر لە لێوارەکانی مەوداکەدا پێش چوونەژوورەوە حیساب کردووە؟",
+    "بۆ دەرچوون لە مەوداکە بەرنامەی دووبارە ڕێکخستنەوە و بودجەی تێچووی مامەڵەت هەیە؟"
+   ],
+   "mistakes": [
+    "بینینی کۆفیسیێنتی کرێی مامەڵەی بەرزی مەودای تەسک بەبێ بینینی کۆفیسیێنتی یەکسان لەسەر زیانی ناجێگیر و LVR.",
+    "گریمانەی ئەوەی کە کرێی مامەڵە هەمیشە زیانی ناجێگیر قەرەبوو دەکاتەوە.",
+    "هەڵبژاردنی مەودا بەبێ سەرنجدان بە ناجێگیریی ئەم دواییەی سەرمایەی بنەڕەتی.",
+    "ژماردنی بازدان تەنها بۆ ڕۆژانی ناو مەوداکە و پشتگوێخستنی ڕۆژانی دەرەوەی ئەو."
+   ],
+   "terms": [
+    [
+     "Concentrated Liquidity",
+     "نەقدینەیەک کە تەنها لە مەودایەکی نرخی دیاریکراودا چالاکە و لە دەرەوەی ئەو کرێی مامەڵە وەرناگرێت."
+    ],
+    [
+     "Impermanent Loss",
+     "جیاوازیی بەهای پێگەی نەقدینە لەگەڵ بەهای ڕاگرتنی هەمان سەرمایە سەرەتاییەکان دوای گۆڕانی نرخ."
+    ],
+    [
+     "Loss-Versus-Rebalancing (LVR)",
+     "تێچووی هەڵبژاردنی نادروست کە دابینکەری نەقدینە بەهۆی نرخە کۆنەکانەوە بە ئاربیتراژگەران دەیدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1563,5 +1725,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:23:44+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:23:47+00:00"
+  }
  }
 }

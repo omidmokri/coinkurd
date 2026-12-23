@@ -408,6 +408,182 @@
      "آزمودن هم‌زمان فرضیه‌های متعدد که آستانهٔ معناداری را بالاتر می‌برد."
     ]
    ]
+  },
+  "en": {
+   "title": "White's Reality Check and Hansen's SPA: Preventing Data Snooping in Backtesting",
+   "dek": "Learn why the best result of an extensive backtest search is usually overly optimistic, how White's Reality Check and Hansen's SPA test measure this bias, and how to quantify it step-by-step using Bitcoin data from December 2026.",
+   "sections": [
+    {
+     "h": "Market Context: A Month of Two Contrasting Regimes",
+     "t": [
+      "Bitcoin closed at $48,033.77 on December 22, 2026: a 1-month change of -21.6%, yet a 1-week gain of 8.41% and a 1-day gain of 6.63%. In the equity market, the S&P 500 rose 5.22% over the week while the VIX index changed -30.92% in the same week, reaching 17.0.",
+      "In such a month, a trader testing dozens of versions of a trading rule on recent data will almost certainly find a version with a brilliant backtest. Analyses sometimes rely on very small samples as well: Glassnode, citing ForkLog, reported the median price change across six previous similar drawdowns as -16.3%, a statistic based on just six observations.",
+      "The core question is: Is the best result of an extensive search a genuine edge or the product of data snooping? White's Reality Check and Hansen's SPA test are designed to answer precisely this question."
+     ]
+    },
+    {
+     "h": "Concept: Testing the Best Rule, Not Just Any Rule",
+     "t": [
+      "As defined by White, data snooping occurs when a given dataset is used more than once for model inference or selection. When we select the best rule from hundreds of options, its conventional p-value is no longer valid because it fails to account for the chance of \"one of them winning.\"",
+      "The Reality Check defines the null hypothesis as follows: The best model found in the search has no predictive superiority over the benchmark model. The test statistic is the maximum excess performance of all rules, and its distribution is constructed via bootstrap, thereby accounting for the correlation among the rules.",
+      "Hansen proposed the Superior Predictive Ability (SPA) test, which has higher statistical power than the Reality Check and is less sensitive to weak, irrelevant rules that merely clutter the list. This advantage matters in practice because including bad rules in the Reality Check can make the result unnecessarily conservative."
+     ]
+    },
+    {
+     "h": "Research Evidence: A Century of Technical Rules and a t-Statistic Threshold Above 3",
+     "t": [
+      "Sullivan, Timmermann, and White applied the Reality Check bootstrap methodology to evaluate simple technical analysis rules and quantify the data snooping bias. They expanded a set of 26 rules from previous studies into a much larger universe and tested the rules on 100 years of daily Dow Jones index data.",
+      "The lesson of this study is that evaluating the \"best rule\" without considering the entire universe from which it was chosen makes the result systematically optimistic—the very null hypothesis for which White constructed his framework.",
+      "Harvey, Liu, and Zhu extended this multiple testing logic to hundreds of asset pricing factors, concluding that a new factor must pass a much higher threshold: a t-statistic greater than 3.0. By their assessment, most claimed findings in financial economics are likely false."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five Steps for a Data-Snooping-Resilient Backtest",
+     "t": [
+      "Log the complete universe of rules: Every parameter combination, discarded version, and tested filter is part of the search and must be included in the test count.",
+      "Specify the benchmark: Define the benchmark model (e.g., simple buy-and-hold or cash) and the performance function (e.g., excess return or Sharpe ratio) before viewing the results.",
+      "Bootstrap the maximum statistic: Resample the return series using stationary bootstrapping and calculate the maximum excess performance of all rules in each iteration; the p-value is the share of iterations where the maximum exceeds the observed value.",
+      "Report SPA alongside the Reality Check to reveal the impact of weak rules on the outcome.",
+      "Set a stricter threshold: In extensive searches, treat a t-statistic of around 3.0 as a minimum and test the result out-of-sample."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: 200 Rule Versions on Bitcoin",
+     "t": [
+      "Step 1, Expected False Positives: Suppose 200 versions of a trend rule are tested on Bitcoin, and none possesses a genuine edge (hypothetically). At a 5% significance level, an average of 10 rules will appear \"significant\" purely by chance.",
+      "Step 2, Bonferroni Correction: The threshold for each test becomes 0.00025. If the p-value of the best rule is hypothetically 0.004, the adjusted p-value becomes 0.8, meaning it is entirely insignificant. This correction is conservative because it ignores rule correlation; the Reality Check specifically uses bootstrapping to account for this correlation.",
+      "Step 3, Reality Check p-value: If in 1,000 hypothetical bootstrap iterations, the maximum rule performance exceeds the observed performance of the best rule 87 times, the p-value is 0.087, and the null hypothesis is not rejected at the 5% level.",
+      "Step 4, t-Statistic Threshold: For 256 hypothetical trading days with a hypothetical daily excess return of 0.25% and a hypothetical daily standard deviation of 2%, the t-statistic is 2. To reach a threshold of 3.0, the daily return must reach 0.375%, which is 1.5 times higher.",
+      "Step 5, Regime Shift: A rule optimized on the previous month with a -21.6% change would be positioned in the wrong direction during the week Bitcoin rose 8.41%; the distance between these two figures is 30.01 percentage points. Any backtest observing only one of these two periods is not representative of the rule's behavior."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "The Reality Check and SPA are only as valid as the universe you provide them; if you omit discarded versions from the list, data snooping remains hidden. These assumptions also presume relative stationarity of returns, a weak assumption in a market that has displayed two contrasting regimes in a single month.",
+      "A low p-value in multiple testing does not guarantee future profitability either; transaction costs, price slippage, and structural market changes can erode the statistical edge. The figures in the example are hypothetical. This is educational content, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Log the total number of tested versions and parameters.",
+    "Define the benchmark model and performance metric prior to backtesting.",
+    "Adjust the p-value of the best rule using the Reality Check or SPA.",
+    "Set the t-statistic threshold to approximately 3.0 in extensive searches.",
+    "Test the result out-of-sample and across different market regimes."
+   ],
+   "mistakes": [
+    "Reporting only the best version without mentioning the number of tested versions.",
+    "Using a single-test p-value for a rule chosen from among hundreds of options.",
+    "Relying on statistics from a few similar events, such as six previous drawdowns, as definitive evidence.",
+    "Optimizing on one market regime and generalizing it to the next."
+   ],
+   "terms": [
+    [
+     "Data Snooping",
+     "Using a dataset more than once for model inference or selection."
+    ],
+    [
+     "Reality Check",
+     "White's test, which uses bootstrapping to examine whether the best model in a search is genuinely superior to the benchmark model."
+    ],
+    [
+     "SPA Test",
+     "Hansen's Superior Predictive Ability test; more powerful and less sensitive to weak rules."
+    ],
+    [
+     "Multiple Testing",
+     "Testing multiple hypotheses simultaneously, which raises the significance threshold."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "تاقیکردنەوەی ڕاستیی White و SPAی هانسن: ڕێگریکردن لە کانزاکردنی داتا لە بکستستدا",
+   "dek": "فێر دەبی بۆچی باشترین ئەنجامی گەڕانێکی فراوان لە بکستستدا بە شێوەیەکی گشتی گەشبینانەیە، تاقیکردنەوەی ڕاستیی White و تاقیکردنەوەی SPAی هانسن چۆن ئەم لارایییە دەکێشن، و چۆن بە داتای بیتکۆین لە کانوونی یەکەمی 2026 هەنگاو بە هەنگاو کێشی دەکەیت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: بازاڕێک کە لە مانگێکدا دوو ڕژێمی دژبەری نیشان دا",
+     "t": [
+      "بیتکۆین لە 22ی کانوونی یەکەمی 2026 لەسەر 48033.77 دۆلار داخرا: گۆڕانی یەک مانگ -21.6 سەدە، بەڵام گەشەی یەک هەفتە 8.41 سەدە و گەشەی یەک ڕۆژ 6.63 سەدە. لە بازاڕی پشکدا، S&P 500 لە هەفتەیەکدا 5.22 سەدە بەرز بووەوە و نیشانەی VIX لە هەمان هەفتەدا -30.92 سەدە گۆڕا و گەیشتە سەر 17.0.",
+      "لە مانگێکی لەم شێوەیەدا، مامەڵەکارێک کە دەها وەشانی بنەمایەکی مامەڵەکردن لەسەر داتای دوایی تاقی دەکاتەوە، نزیکەی بە دڵنیاییەوە وەشانیێک دەدۆزێتەوە کە بکستستێکی درەوشاوەی هەبێت. شیکارییەکانیش هەندێک جار پشت بە نمونەی زۆر بچووک دەبەستن: Glassnode بە گێڕانەوە لە ForkLogـەوە ناوەندی گۆڕانی نرخی لە شەش دابەزینی هاوشێوەی پێشوودا -16.3 سەدە ڕاگەیاند؛ ئامارێک کە تەنیا لەسەر شەش چاودێری ڕاوەستاوە.",
+      "پرسیاری سەرەکی ئەوەیە: ئایا باشترین ئەنجامی گەڕانێکی فراوان سوودی ڕاستەقینەیە یان بەرهەمی کانزاکردنی داتا (Data Snooping)؟ تاقیکردنەوەی ڕاستیی White و تاقیکردنەوەی SPAی هانسن بۆ وەڵامدانەوەی هەمان پرسیار دروست کراون."
+     ]
+    },
+    {
+     "h": "چەمک: تاقیکردنەوەی باشترین بنەما، نەک یەک بنەما",
+     "t": [
+      "بەپێی پێناسەی White، کانزاکردنی داتا کاتێک ڕو دەدات کە کۆمەڵە داتایەک زیاتر لە جارێک بۆ دەرهێنانی ئەنجام یان هەڵبژاردنی مۆدێل بە کار بهێنرێت. کاتێک لە نێوان سەدان بنەمادا باشترینەکە هەڵدەبژێرین، p-valueی ئاسایی ئەو بنەمایە ئیتر باوەڕپێکراو نییە، چونکە ئەگەری «سەرکەوتنی یەکێک لەوانە» لە بەرچاو ناگرێت.",
+      "تاقیکردنەوەی ڕاستی (Reality Check) مەرجی سفر بەم شێوەیە پێناسە دەکات: باشترین مۆدێل کە لە گەڕانەکەدا دۆزراوەتەوە، هیچ باڵادەستییەکی پێشبینیکردنی بەراورد بە مۆدێلی پێوەر نییە. ئامارەکە، زۆرترین کارایی زیادەی هەموو بنەماکانە و دابەشبوونەکەی بە بوتستراپ (Bootstrap) دروست دەبێت؛ بەم شێوەیە هاوکێشیی نێوان بنەماکانیش لەبەرچاو دەگیرێت.",
+      "Hansen تاقیکردنەوەی توانای پێشبینیکردنی باڵادەست (Superior Predictive Ability یان SPA)ـی پێشنیاز کرد کە بەراورد بە تاقیکردنەوەی ڕاستی توانیی ئاماریی زیاتری هەیە و کەمتر هەستیارە بەو بنەما لاواز و بێپەیوەندانەی کە تەنیا لیستی قەرەباڵغ دەکەن. ئەم سوودە لە کرداردا گرنگە، چونکە تێخستنی بنەما خراپەکان لە تاقیکردنەوەی ڕاستیدا دەتوانێت ئەنجامەکە بەبێ هۆ پارێزکارانە بکات."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: سەد ساڵ بنەمای تەکنیکی و ئاستی t بەرزتر لە 3",
+     "t": [
+      "Sullivan و Timmermann و White شێوازی بوتستراپی تاقیکردنەوەی ڕاستییان بۆ هەڵسەنگاندنی بنەما سادەکانی شیکاریی تەکنیکی بە کار هێنا و لاراییی کانزاکردنی داتایان کێش کرد. ئەوان کۆمەڵەی 26 بنەمای لێکۆڵینەوە پێشووەکانیان بۆ جیهانێکی زۆر گەورەتر فراوان کردەوە و بنەماکانیان لەسەر 100 ساڵ داتای ڕۆژانەی نیشانەی Dow Jones تاقی کردەوە.",
+      "پەندی ئەم لێکۆڵینەوەیە ئەوەیە کە هەڵسەنگاندنی «باشترین بنەما» بێ لەبەرچاوگرتنی هەموو ئەو جیهانەی کە لێی هەڵبژێردراوە، ئەنجامەکە بە شێوەیەکی سیستماتیک گەشبینانە دەکات؛ هەمان مەرجی سفری کە White بۆ تاقیکردنەوەکەی چوارچێوەی بۆ دانا.",
+      "Harvey و Liu و Zhu هەمان لۆژیکی تاقیکردنەوەی فرەجۆر (Multiple Testing)ـیان بۆ سەدان هۆکاری نرخینەری سامان درێژکردەوە و گەیشتنە ئەو ئەنجامەی کە هۆکارێکی نوێ دەبێت لە ئاستێکی زۆر بەرزترەوە، واتە ئاماری t گەورەتر لە 3.0، تێپەڕێت. بە هەڵسەنگاندنی ئەوان زۆربەی دۆزراوە ڕاگەیەندراوەکان لە ئابووریی دارایی ئەگەری هەیە هەڵە بن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاوی بکستستی خۆڕاگر لە بەرانبەر کانزاکردنی داتادا",
+     "t": [
+      "جیهانی تەواوی بنەماکان تۆمار بکەن: هەموو تێکەڵەیەکی پێوانە، هەموو وەشانی سڕدراوە و هەموو پاڵاوتەی تاقیکراوە بەشێکە لە گەڕانەکە و دەبێت لە ژمارەی تاقیکردنەوەکاندا بێت.",
+      "پێوەر دیاری بکەن: مۆدێلی پێوەر، بۆ نموونە ڕاگرتنی سادە یان کاش، و فرمانی کارایی، بۆ نموونە داهاتی زیادە یان ڕێژەی شارپ، پێش بینینی ئەنجامەکان دیاری بکەن.",
+      "ئاماری زۆرترین بوتستراپ بکەن: بە بوتستراپی جێگیر زنجیرەی داهاتەکان دووبارە نموونە وەرگرن و لە هر دووبارەکردنەوەیەکدا زۆرترین کارایی زیادەی هەموو بنەماکان هەژمار بکەن؛ p-value پشکی ئەو دووبارەکردنەوەیانەیە کە زۆرترین لە بڕی چاودێرکراو گەورەترە.",
+      "SPA لە تەنیشت تاقیکردنەوەی ڕاستی ڕاگەیەنن بۆ ئەوەی کاریگەریی بنەما لاوازەکان لەسەر ئەنجامەکە دیار بێت.",
+      "ئاستی توندگیرتر دابنێن: لە گەڕانە فراوانەکاندا، ئاماری t نزیکەی 3.0 بە بنەما بزانن و ئەنجامەکە لەسەر ماوەی دەرەوەی نموونە تاقی بکەنەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: 200 وەشانی بنەما لەسەر بیتکۆین",
+     "t": [
+      "هەنگاوی 1، پۆزەتیڤی هەڵەی چاوەڕوانکراو: گریمان 200 وەشانی بنەمایەکی ڕەوت لەسەر بیتکۆین تاقی کراوەتەوە و هیچ کامیان سوودی ڕاستەقینەی نییە (خەیاڵی). بە ئاستی ماناوەری 5 سەدە، بە شێوەیەکی تێکڕایی 10 بنەما تەنها بەهۆی ڕێککەوتەوە «مانادار» دەبینرێن.",
+      "هەنگاوی 2، ڕاستکردنەوەی بۆنفرۆنی: ئاستی هەر تاقیکردنەوەیەک دەبێتە 0.00025. ئەگەر p-valueی باشترین بنەما بە شێوەیەکی خەیاڵی 0.004 بێت، p-valueی ڕاستکراوە دەبێتە 0.8، واتە بە تەواوی بێمانایە. ئەم ڕاستکردنەوەیە پارێزکارانەیە چونکە هاوکێشیی بنەماکان پشتگوێ دەخات؛ تاقیکردنەوەی ڕاستی بە وردی بۆ لەبەرچاوگرتنی هەمان هاوکێشی بوتستراپ دەکات.",
+      "هەنگاوی 3، p-valueی تاقیکردنەوەی ڕاستی: ئەگەر لە 1000 دووبارەکردنەوەی خەیاڵی بوتستراپدا، 87 جار زۆرترین کارایی بنەماکان لە کارایی چاودێرکراوی باشترین بنەما زیاتر ببێت، p-value دەکاتە 0.087 و مەرجی سفر لە ئاستی 5 سەدەدا ڕەت ناکرێتەوە.",
+      "هەنگاوی 4، ئاستی t: بۆ 256 ڕۆژی مامەڵەکردنی خەیاڵی بە داهاتی زیادەی ڕۆژانەی خەیاڵی 0.25 سەدە و لادانی پێوانەیی ڕۆژانەی خەیاڵی 2 سەدە، ئاماری t دەکاتە 2. بۆ گەیشتن بە ئاستی 3.0، داهاتی ڕۆژانە دەبێت بگاتە 0.375 سەدە؛ واتە 1.5 هێندە.",
+      "هەنگاوی 5، گۆڕانی ڕژێم: ئەو بنەمایەی کە لەسەر مانگی ڕابردوو بە گۆڕانی -21.6 سەدەیی باشکراوە، لەو هەفتەیەدا کە بیتکۆین 8.41 سەدە بەرز بووەوە لە ئاراستەی پێچەوانەدا دەبوو؛ دووریی ئەم دوو ژمارەیە 30.01 یەکەی سەدەییە. هەر بکستستێک کە تەنها یەکێک لەم دوو ماوەیە ببینێت، نوێنەری ڕەفتاری بنەما نییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆیان لێ بە دوور بگرن",
+     "t": [
+      "تاقیکردنەوەی ڕاستی و SPA تەنها بە قەدەر قەبارەی ئەو جیهانە باوەڕپێکراون کە دەیانخەیتە بەردەست؛ ئەگەر وەشانە سڕدراوەکان لە لیستەکە بهێڵنەوە، کانزاکردنی داتا شاراوە دەمێنێتەوە. ئەم تاقیکردنەوەیانە هەروەها مەرجی نەگۆڕی ڕێژەیی داهاتەکانیان هەیە و لە بازاڕێکدا کە لە مانگێکدا دوو ڕژێمی دژبەری نیشان داوە، ئەم مەرجە لاوازە.",
+      "ژمارەی pی نزم لە تاقیکردنەوە فرەجۆرەکانیشدا گەرەنتی قازانجی داهاتوو نییە؛ تێچووی مامەڵە، خلیسکانی نرخ و گۆڕانی پێکهاتەی بازاڕ دەتوانێت سوودی ئاماری لەناو ببات. ژمارەکان خەیاڵین. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کۆی گشتیی وەشانەکان و پێوانە تاقیکراوەکان تۆمار بکەن.",
+    "مۆدێلی پێوەر و پێوەری کارایی پێش بکستست دیاری بکەن.",
+    "p-valueی باشترین بنەما بە تاقیکردنەوەی ڕاستی یان SPA ڕێک بخەن.",
+    "ئاستی ئاماری t لە گەڕانە فراوانەکاندا لە دەوروبەری 3.0 وەربگرن.",
+    "ئەنجامەکە لەسەر ماوەی دەرەوەی نموونە و ڕژێمە جیاوازەکانی بازاڕ تاقی بکەنەوە."
+   ],
+   "mistakes": [
+    "ڕاگەیاندنی تەنها باشترین وەش، بێ ئاماژەدان بە ژمارەی وەشانە تاقیکراوەکان.",
+    "بەکارهێنانی p-valueی تاکی تاقیکردنەوە بۆ بنەمایەک کە لە نێوان سەدان بژاردەدا هەڵبژێردراوە.",
+    "پشتبەستن بە ئاماری چەند ڕووداوێکی هاوشێوە، وەک شەش دابەزینی پێشوو، وەک بەڵگەی یەکجاری.",
+    "باشکردن لەسەر ڕژێمێکی بازاڕ و درێژکردنەوەی بۆ ڕژێمی داهاتوو."
+   ],
+   "terms": [
+    [
+     "Data Snooping",
+     "بەکارهێنانی زیاتر لە جارێکی کۆمەڵە داتایەک بۆ دەرهێنانی ئەنجام یان هەڵبژاردنی مۆدێل."
+    ],
+    [
+     "Reality Check",
+     "تاقیکردنەوەی White کە بە بوتستراپ لێکۆڵینەوە دەکات ئایا باشترین مۆدێلی گەڕانێک بە ڕاستی لە مۆدێلی پێوەر باشترە."
+    ],
+    [
+     "SPA Test",
+     "تاقیکردنەوەی توانای پێشبینیکردنی باڵادەستی هانسن؛ بەهێزتر و کەمتر هەستیار بە بنەما لاوازەکان."
+    ],
+    [
+     "Multiple Testing",
+     "تاقیکردنەوەی هاوکاتی چەندین مەرج کە ئاستی ماناوەری بەرزتر دەکاتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2084,5 +2260,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:20:58+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:21:03+00:00"
+  }
  }
 }

@@ -381,6 +381,176 @@
      "حداقل آمارهٔ t لازم برای پذیرش یک عامل یا استراتژی؛ HLZ برای عامل‌های جدید بیش از 3.0 پیشنهاد می‌کنند."
     ]
    ]
+  },
+  "en": {
+   "title": "The Multiple Testing Problem in Strategy Discovery: The t-threshold above 3 from Harvey, Liu, and Zhu",
+   "dek": "Learn why traditional significance thresholds are no longer sufficient when dozens or hundreds of trading rules are tested, what the argument of Harvey, Liu, and Zhu is for a t-threshold above 3, and how to translate it into the Sharpe ratio and the required data length.",
+   "sections": [
+    {
+     "h": "Context: Statistics circulating this week",
+     "t": [
+      "In recent weeks, two statements have been repeated frequently: that since 1928, the S&P 500 index has been higher one year after the bottom of 10% drawdowns in 26 out of 26 cases; and that Bitcoin has experienced a median decline of 16.3% after its six previous crashes since 2021. The S&P 500 fell 11.6% from its October 6 peak to November 20, and was still 9.5% below its peak on December 10.",
+      "Today, the S&P 500 is at 7349.16 points and the Nasdaq 100 is at 27897.92 points; the former has risen 5.22% in one week and the VIX is at 17.0. In such markets, traders are faced with a multitude of \"verified patterns,\" each of which looks excellent on historical data.",
+      "The main problem is not in these statistics themselves; it is that no one says how many other statements were tested and discarded before arriving at this one. This is the Multiple Testing problem."
+     ]
+    },
+    {
+     "h": "Concept: Family-Wise Error Rate and the price of searching",
+     "t": [
+      "In a single test with a significance level of 0.05, if the rule actually has no merit, the probability of it being \"significant\" by mistake is 5%. However, if m ineffective rules are tested, the probability that at least one becomes significant by mistake, i.e., the Family-Wise Error Rate (FWER), rises rapidly with m.",
+      "The simplest correction is the Bonferroni correction: evaluate each test at the α/m level so that the total error does not exceed α. There are also milder methods such as controlling the False Discovery Rate (FDR), but the logic of all is the same: the more you have searched, the higher the acceptance threshold must be.",
+      "The t-statistic of a strategy is approximately equal to the annualized Sharpe ratio multiplied by the square root of the number of years of data. Thus, any t-threshold translates directly into a minimum Sharpe ratio and a minimum data length."
+     ]
+    },
+    {
+     "h": "Research evidence: The 3.0 threshold and post-publication decay",
+     "t": [
+      "Harvey, Liu & Zhu (2016) in the Review of Financial Studies noted that hundreds of papers and hundreds of factors have been proposed to explain the cross-section of stock returns. They introduced a new framework for multiple testing, reconstructed historical thresholds from the first tests in 1967 to the present, and concluded that a new factor must have a t-statistic greater than 3.0; according to them, most claimed findings in financial economics are likely false.",
+      "McLean & Pontiff (2016) in the Journal of Finance measured the predictability of 97 variables out-of-sample from original papers. The average in-sample monthly return was 0.582%; this figure reached 0.402% out-of-sample before publication and 0.264% after publication. Their estimate is a 26% decline out-of-sample and a 58% decline post-publication.",
+      "These two findings are complementary: part of the decline is the effect of data mining (statistical overfitting) and another part is due to traders who use the pattern after publication. For the trader, the message is the same: backtest returns must be discounted in advance."
+     ]
+    },
+    {
+     "h": "Analytical framework: The test log and the adjusted threshold",
+     "t": [
+      "Before starting, record the total number of rules, parameters, and intervals you will test; m cannot be calculated without this log.",
+      "Raise the acceptance threshold in proportion to m: for extensive searches, consider a t-statistic greater than 3 as the minimum, not around 2.",
+      "Translate the t-threshold into a minimum Sharpe ratio with your actual data length and see if your strategy can even reach it.",
+      "Set aside a portion of the data from the beginning and test on it only once, after the rule is finalized.",
+      "Statistics with small samples, such as \"26 out of 26\" or \"median in six events,\" may be reported correctly but lack the statistical power to build a trading rule."
+     ]
+    },
+    {
+     "h": "Example on today's data: From Sharpe ratio to t-threshold",
+     "t": [
+      "Step 1: The one-year return of the S&P 500 is 8.48% and the VIX is 17.0. The approximate ratio of return to implied volatility is 0.50 (without deducting the risk-free rate, just for scale).",
+      "Step 2: If a hypothetical strategy maintains this same Sharpe ratio of 0.50 over 9 years of data (the square root of 9 is 3), its t-statistic is 1.50; even lower than the traditional threshold of about 2. To reach a t of 3 with 9 years of data, a Sharpe ratio of 1.00 is required, and with 4 years of data (the square root of 4 is 2), 1.5.",
+      "Step 3: The Sharpe ratio required for a t of 3 compared to a t of 2, with the same data length, is 1.5 times higher; meaning the HLZ threshold raises the required Sharpe ratio by 50%.",
+      "Step 4: A hypothetical researcher tests 200 versions of a rule on the S&P 500. If none have real merit, at the 0.05 level, on average 10 versions will become \"significant.\" The Bonferroni level for each test is 0.00025.",
+      "Step 5: According to McLean and Pontiff's data, of the 0.582% in-sample monthly return, only 0.264% remained post-publication; a simple decline of 54.64%. Before publication, only 69.07% of the in-sample return was maintained."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The 3.0 threshold is suggested for extensive factor searching and is not a universal law; if your hypothesis is defined before seeing the data and with clear economic logic, the search penalty is lower. But do not lower the threshold after seeing the result.",
+      "The Bonferroni correction is conservative, and when rules are correlated, the effective number of tests is less than m; this is not a reason to ignore the correction, but a reason to record tests accurately.",
+      "Include in-sample returns in your risk program at a discount; evidence shows a large portion of it disappears out-of-sample and post-publication. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have recorded the total number of tests, parameters, and intervals before starting.",
+    "I have set the t-threshold proportional to the number of tests.",
+    "I have converted the t-threshold to the minimum Sharpe ratio with my own data length.",
+    "I have set aside a portion of data for a one-time final test.",
+    "I have included backtest returns in the risk program at a discount."
+   ],
+   "mistakes": [
+    "Reporting the best result without stating the number of unsuccessful tests.",
+    "Using a traditional threshold after optimizing hundreds of parameter combinations.",
+    "Trusting \"always worked\" statistics with very small samples.",
+    "Expecting in-sample returns to be maintained after publication or widespread use."
+   ],
+   "terms": [
+    [
+     "Multiple Testing",
+     "Testing multiple hypotheses simultaneously or sequentially, which increases the probability of accidental discovery."
+    ],
+    [
+     "Family-Wise Error Rate (FWER)",
+     "The probability of incorrectly rejecting at least one true null hypothesis among a set of tests."
+    ],
+    [
+     "t-Statistic Hurdle",
+     "The minimum t-statistic required to accept a factor or strategy; HLZ suggest more than 3.0 for new factors."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کێشەی تاقیکردنەوە چەندوانەکان لە دۆزینەوەی ستراتیژدا: ئاستەنگی t لە سەروی 3 لای هارڤی، لیو و ژو",
+   "dek": "فێر دەبن بۆچی کاتێک دەیان یان سەدان بنەمای مامەڵەکردن تاقی دەکرێنەوە، ئاستەنگی ماناپەریزیی سنتی ئیتر بەس نییە، پاساوی هارڤی، لیو و ژو بۆ ئاستەنگی t لە سەروی 3 چییە و چۆن دەیگۆڕیت بۆ ڕێژەی شارپ و درێژیی داتا پێویست.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: ئەو ئامارانەی ئەم هەفتەیە دەستاودەست دەبن",
+     "t": [
+      "لە هەفتەکانی ڕابردوودا دوو دەستەواژە زۆر دووبارە بوونەوە: ئەوەی کە لە 1928ـەوە تا ئێستا پێوەرچەندی S&P 500 لە 26 حاڵەتدا لە 26 حاڵەتدا، یەک ساڵ دوای بنکەی دابەزینە 10 کۆدییەکان بەرزتر بووە؛ و ئەوەی کە بیتکۆین دوای شەش داڕمانەکەی پێشووی لە 2021، دابەزینێکی ناوەندیی 16.3 درەدی تاقیکردووەتەوە. S&P 500 لە لووتکەی 6ی تشرینی یەکەمەوە تا 20ی تشرینی دووەم 11.6 کۆدی دابەزی و لە 10ی کانوونی یەکەمدا هێشتا 9.5 کۆد لە ژێر لووتکەدا بوو.",
+      "ئەمڕۆ S&P 500 لە 7349.16 یەکەدا و ناسداک 100 لە 27897.92 یەکەدا جێگیرن؛ یەکەمیان لە هەفتەیەکدا 5.22 کۆد بەرز بووەوە و VIX لە 17.0 دایە. لە چنین بازاڕگەلێکدا، مامەڵەکاران ڕووبەڕووی کۆمەڵێک لە «قالبە پەسەندکراوان» دەبنەوە کە هەریەکەیان لەسەر داتای ڕابردوو نایاب دیارن.",
+      "کێشەی سەرەکی لەم ئامارانە خۆیاندا نییە؛ لەوەدایە کە کەس ناڵێت پێش گەیشتن بەم دەستەواژەیە، چەند دەستەواژەیەکی تریش تاقی کراونەتەوە و لادراون. ئەمە هەمان کێشەی تاقیکردنەوە چەندوانەکانە (Multiple Testing)."
+     ]
+    },
+    {
+     "h": "چەمک: ڕێژەی هەڵەی خێزانی و نرخی گەڕان",
+     "t": [
+      "لە تاقیکردنەوەیەکی تاکاتیدا بە ئاستی ماناپەریزیی 0.05، ئەگەر بنەماکە لە ڕاستیدا هیچ قازانجێکی نەبێت، ئەگەری ئەوەی بە هەڵە ببێتە «ماناپەر»، 5 کۆدە. بەڵام ئەگەر m بنەمای بێکاریگەر تاقی بکرێنەوە، ئەگەری ئەوەی دەستپێکرادەیەک بە هەڵە ببێتە ماناپەر، واتە ڕێژەی هەڵەی خێزانی (FWER)، لەگەڵ m خێرا بەرز دەبێتەوە.",
+      "سادەترین ڕاستکردنەوە، ڕاستکردنەوەی بۆنفڕۆنی (Bonferroni)یە: هەر تاقیکردنەوەیەک لە ئاستی α/m دا ببەینەوە تا هەڵەی گشتی لە α تێپەڕ نەبێت. ڕێگەی نەرمتری وەکو کۆنتڕۆڵکردنی ڕێژەی دۆزینەوەی هەڵە (FDR)ـیش هەن، بەڵام لۆژیکی هەموویان یەکێکە: چەندە زیاتر گەڕابێتیت، ئاستەنگی قبووڵکردن دەبێت بەرزتر ببێتەوە.",
+      "ئامارەی tـی ستراتیژێک نزیکەی یەکسانە بە ڕێژەی شارپی ساڵانە لێکدراوی ڕەگی دووجای ژمارەی ساڵەکانی داتا. کەواتە هەر ئاستەنگییەکی t ڕاستەوخۆ دەگۆڕدرێت بۆ کەمترین ڕێژەی شارپ و کەمترین درێژیی داتا."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: ئاستەنگی 3.0 و داخورانی دوای بڵاوکردنەوە",
+     "t": [
+      "هارڤی، لیو و ژو (Harvey, Liu & Zhu, 2016) لە گۆڤاری Review of Financial Studies بیریان هێنایەوە کە سەدان وتار و سەدان هۆکار بۆ ڕوونکردنەوەی بڕگەییی قازانجی پشکەکان پێشنیار کراون. ئەوان چوارچێوەیەکی نوێیان بۆ تاقیکردنەوەی چەندوانە پێشکەش کرد، ئاستەنگییە مێژووییەکانیان لە یەکەم تاقیکردنەوەکانی 1967ـەوە تا ئەمڕۆ نۆژەن کردەوە و گەیشتنە ئەو ئەنجامەی کە هۆکاری نوێ دەبێت ئامارەی tـی زیاتر لە 3.0 هەبێت؛ بە وتەی ئەوان زۆربەی دۆزراوە ڕاگەیەندراوەکان لە زانستی ئابووریی داراییاندا لەوانەیە هەڵە بن.",
+      "مکڵین و پۆنتیف (McLean & Pontiff, 2016) لە گۆڤاری Journal of Finance پێشبینیپێکاریی 97 گۆڕاوییان لە دەرەوەی نموونەی وتارە سەرەکییەکاندا هەڵسەنگاند. قازانجی مانگانەی ناوەندیی ناو نموونە 0.582 کۆد بوو؛ ئەم ژمارەیە لە دەرەوەی نموونە و پێش بڵاوکردنەوە گەیشتە 0.402 کۆد و دوای بڵاوکردنەوە گەیشتە 0.264 کۆد. مەزەندەکردنی ئەوان کەمبوونەوەیەکی 26 کۆدییە لە دەرەوەی نموونە و 58 کۆدی لە دوای بڵاوکردنەوە.",
+      "ئەم دوو دۆزراوەیە تەواوکەری یەکتریان: بەشێک لە دابەزینەکە، کاریگەریی داتاکۆکردنەوەیە (تێکڕادانی ئاماری) و بەشێکی تری دەگەڕێتەوە بۆ ئەو مامەڵەکارانەی کە دوای بڵاوکردنەوە، لە قالبەکە کەڵک وەردەگرن. بۆ مامەڵەکار، پەیام یەکێکە: قازانجی بکستست دەبێت لە پێشوەختەوە کەم بکرێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دەفتەری تاقیکردنەوە و ئاستەنگی دەستکاریکراو",
+     "t": [
+      "پێش دەستپێکردن، کۆی ژمارەی بنەماکان، گۆڕاوەکان و مەوداکان کە تاقییان دەکەیتەوە تۆمار بکە؛ m بێ ئەم دەפטەرە قابل بە ژماردن نییە.",
+      "ئاستەنگی قبووڵکردن بە ڕێژەی m بەرز بکەرەوە: بۆ گەڕانە بەرفراوانەکان، ئامارەی tـی زیاتر لە 3 بە کەمترین بزانە، نەک دەوروبەری 2.",
+      "ئاستەنگی t بگۆڕە بۆ کەمترین ڕێژەی شارپ لەگەڵ درێژیی داتای ڕاستەقینەی خۆت و ببینی ئایا ستراتیژەکەت بە هیچ شێوازێک دەتوانێت پێی بگات.",
+      "بەشێک لە داتا لە سەرەتاوە لانە دە و تەنها یەک جار، دوای کۆتاییهاتنی بنەماکە، لەسەری تاقی بکەوە.",
+      "ئامارگەلێک بە نموونەی بچووکەوە، وەکو «26 لە 26» یان «ناوەند لە شەش ڕووداودا»، لەوانەیە بە دروستی ڕاگەیەندراو بن بەڵام هێزی ئاماریی پێویست بۆ دروستکردنی بنەمای مامەڵەکردنیان نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە ڕێژەی شارپەوە تا ئاستەنگی t",
+     "t": [
+      "هەنگاوی 1: قازانجی یەک ساڵەی S&P 500 یەکسانە بە 8.48 کۆد و VIX یەکسانە بە 17.0. ڕێژەی نزیکەیی قازانج بە ناسەقامگیریی شاراوە دەبێتە 0.50 (بێ کەمکردنەوەی نرخی بێ مەترسی، تەنها بۆ پێوەر).",
+      "هەنگاوی 2: ئەگەر ستراتیژێکی خەیاڵی هەمان ڕێژەی شارپی 0.50 لە 9 ساڵ داتادا (رەگی دووجای 9 یەکسانە بە 3) بپارێزێت، ئامارەی tـیەکەی 1.50یە؛ تەنانەت لە ئاستەنگی سنتیی دەوروبەری 2ـش نزمترە. بۆ گەیشتن بە tـی یەکسان بە 3 لەگەڵ 9 ساڵ داتادا، ڕێژەی شارپی 1.00 پێویستە و لەگەڵ 4 ساڵ داتادا (رەگی دووجای 4 یەکسانە بە 2)، 1.5.",
+      "هەنگاوی 3: ڕێژەی شارپی پێویست بۆ tـی یەکسان بە 3 بەرانبەر بە tـی یەکسان بە 2، لەگەڵ درێژیی داتای یەکساندا، 1.5 هێندەیە؛ واتە ئاستەنگی HLZ ڕێژەی شارپی پێویست 50 کۆد بەرزتر دەکاتەوە.",
+      "هەنگاوی 4: توێژەرێکی خەیاڵی 200 نوسخە لە بنەمایەک لەسەر S&P 500 تاقی دەکاتەوە. ئەگەر هیچ کامێکیان قازانجی ڕاستەقینەیان نەبێت، لە ئاستی 0.05ـدا بە شێوەی ناوەندی 10 نوسخە دەبنە «ماناپەر». ئاستی بۆنفڕۆنی بۆ هەر تاقیکردنەوەیەک 0.00025ە.",
+      "هەنگاوی 5: بەپێی داتاکانی مکڵین و پۆنتیف، لە قازانجی مانگانەی 0.582 کۆدیی ناو نموونەدا تەنها 0.264 کۆد دوای بڵاوکردنەوە ماوەوە؛ دابەزینێکی سادە یەکسانە بە 54.64 کۆد. پێش بڵاوکردنەوەش تەنها 69.07 کۆدی قازانجی ناو نموونە پارێزرا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "ئاستەنگی 3.0 بۆ گەڕانی بەرفراوانی هۆکارەکان پێشنیار کراوە و یاسایەکی جیهانی نییە؛ ئەگەر گریمانەکەت پێش بینینی داتا و بە لۆژیکی ئابووریی ڕوون پێناسە کرابێت، سزای گەڕان کەمترە. بەڵام ئاستەنگەکە دوای بینینی ئەنجام نزم مەکەرەوە.",
+      "ڕاستکردنەوەی بۆنفڕۆنی پارێزکارە و کاتێک بنەماکان بەیەکەوە گرێدراون، ژمارەی کاریگەری تاقیکردنەوەکان کەمترە لە m؛ ئەمە پاساوێک نییە بۆ پشتگوێخستنی ڕاستکردنەوەکە، بەڵکو پاساوێکە بۆ تۆمارکردنی وردی تاقیکردنەوەکان.",
+      "قازانجی ناو نموونە بە داشکاندنەوەوە بخە ناو بەرنامەی مەترسییەوە؛ بەڵگەکان دەردەخەن بەشێکی گەورەی لە دەرەوەی نموونە و دوای بڵاوکردنەوە لەناو دەچێت. ئەم بابەتە فێرکارییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کۆی ژمارەی تاقیکردنەوەکان، گۆڕاوەکان و مەوداکانم پێش دەستپێکردن تۆمار کردووە.",
+    "ئاستەنگی tـم بە پێی ژمارەی تاقیکردنەوەکان دیاری کردووە.",
+    "ئاستەنگی tـم گۆڕیوە بۆ کەمترین ڕێژەی شارپ لەگەڵ درێژیی داتای خۆمدا.",
+    "بەشێکی داتام بۆ تاقیکردنەوەی کۆتایی یەکجارەکی لابردووە.",
+    "قازانجی بکستستم لە بەرنامەی مەترسیدا بە داشکاندنەوەوە تۆمار کردووە."
+   ],
+   "mistakes": [
+    "ڕاپۆرتکردنی باشترین ئەنجام بێ باسکردنی ژمارەی تاقیکردنەوە سەرکەوتوو نەبووەکان.",
+    "کەڵکوەرگرتن لە ئاستەنگی سنتی دوای باشکردنی سەدان تێکەڵەی گۆڕاو.",
+    "متمانە بە ئامارە «هەمیشە وەڵامداوەکان» بە نموونە زۆر بچووکەکانەوە.",
+    "چاوەڕوانیی ئەوەی کە قازانجی ناو نموونە دوای بڵاوکردنەوە یان کەڵکوەرگرتنی بەرفراوان بپارێزرێت."
+   ],
+   "terms": [
+    [
+     "Multiple Testing",
+     "تاقیکردنەوەی هاوکات یان بەدوای یەکی چەند گریمانەیەک کە ئەگەری دۆزینەوەی هەڕەمەکی بەرز دەکاتەوە."
+    ],
+    [
+     "Family-Wise Error Rate (FWER)",
+     "ئەگەری ڕەتکردنەوەی هەڵەی دەستپێکرادەیەک لە گریمانە سفرییە ڕاستەکان لەناو کۆمەڵە تاقیکردنەوەکاندا."
+    ],
+    [
+     "t-Statistic Hurdle",
+     "کەمترین ئاستەنگی tـی پێویست بۆ قبووڵکردنی هۆکارێک یان ستراتیژێک؛ HLZ بۆ هۆکارە نوێیەکان زیاتر لە 3.0 پێشنیار دەکەن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2053,5 +2223,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:17:11+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:17:38+00:00"
+  }
  }
 }

@@ -437,6 +437,172 @@
      "مدلی که در آن پارامترهای بازده، نوسان و همبستگی میان چند حالت پنهان بازار جابه‌جا می‌شوند."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Effect of Unstable Correlation on Portfolio Risk in Crisis Regimes",
+   "dek": "Educational guide on quantifying the effect of changing correlation on portfolio risk: Learn why correlation rises in bear markets, why raw correlation in volatile periods is biased, and how to calculate the variance of a 60/40 portfolio in normal and crisis regimes using December 2026 VIX data.",
+   "sections": [
+    {
+     "h": "Market Context: The Superficial Calm of the VIX and the Positive Stock-Bond Correlation",
+     "t": [
+      "The VIX volatility index closed at 17.0 on December 21, 2026; its one-month change is -52.63 percent and its one-year change is 21.43 percent. This indicates that the market has emerged from a one-month fear wave, but the volatility level remains higher than a year ago. The S&P 500 closed at 7349.16, up 2.42 percent over the month, and the 10-year U.S. Treasury yield stood at 5.02 percent.",
+      "In its 2027 outlook, T. Rowe Price writes that the stock-bond correlation has increased \"dramatically\" in recent years and was also positive during most of the period prior to the early 2000s. According to the report, with core U.S. inflation at 2.6 percent in September, inflation is near a threshold where relatively small changes can determine whether the two asset classes move in tandem or not. Gold, with a one-year change of -17.78 percent, has also failed to demonstrate its traditional hedging role during this period."
+     ]
+    },
+    {
+     "h": "Concept: Conditional Correlation and the Crisis Regime",
+     "t": [
+      "Portfolio risk does not depend solely on the volatility of individual assets; the covariance term in the portfolio variance formula—namely, twice the product of the weights, standard deviations, and the correlation coefficient—can be negative and risk-reducing or positive and risk-increasing. If correlation were stable, a single historical figure would suffice. However, correlation is \"conditional\": its value depends on the market regime (calm, bear, crisis) and the type of shock (growth or inflation).",
+      "A crisis regime is a period when volatility spikes and the market trends downward. In this regime, two effects occur simultaneously: asset standard deviations rise and correlations shift. A common error is to estimate crisis risk by multiplying volatility by a fixed coefficient while keeping correlation at its calm-period level."
+     ]
+    },
+    {
+     "h": "Research Evidence: Correlation in the Downside Tail, Not in Volatility",
+     "t": [
+      "Longin and Solnik used Extreme Value Theory to derive the distribution of correlation in the tails for international equity markets. The hypothesis of multivariate normality was rejected for the negative tail but not for the positive tail; correlation depends on the market trend rather than volatility itself, increasing in a bear market rather than a bull market. They warned that the spurious relationship between correlation and volatility has repeatedly led to misleading results.",
+      "Forbes and Rigobon demonstrated that the correlation coefficient is conditional on market volatility and that heteroskedasticity biases correlation-based contagion tests: in a volatile period, raw correlation rises even without a change in the true linkage. By adjusting for this bias—dividing raw correlation by the square root of one plus the product of the relative increase in variance and one minus the squared correlation—they found that during the Asian crisis (1997), the Mexican peso devaluation (1994), and the U.S. market crash (1987), unconditional correlation barely increased; what was observed was persistent \"interdependence,\" not contagion.",
+      "Ang and Bekaert solved the dynamic portfolio choice problem for an investor facing a regime-switching model; a regime in which correlations and volatilities rise simultaneously during bad times. Their finding has two parts: international diversification remains valuable even in the presence of regime shifts, and currency hedging yields further benefits; however, the cost of ignoring regimes is small for all-equity portfolios and becomes large when a conditional risk-free asset is permitted in the portfolio. This means regime modeling provides the highest value in allocation decisions between risky and safe assets."
+     ]
+    },
+    {
+     "h": "Analytical Framework: A Three-Step Correlation Stress Test",
+     "t": [
+      "Construct two sets of parameters: one for the normal regime and another for the crisis regime, incorporating both volatility and correlation. Derive crisis parameters from actual bear market periods or scenarios, rather than from the full-period average.",
+      "Scale crisis volatility by the relative level of market fear; for U.S. equities, the ratio of the VIX at the peak of fear to today's level is a straightforward estimate.",
+      "Set crisis correlation independently of volatility. Raw correlation is statistically overestimated during volatile periods; perform a heteroskedasticity adjustment before drawing conclusions."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: A 60/40 Portfolio in Two Regimes",
+     "t": [
+      "Step 1, Normal Regime: Consider a hypothetical portfolio with 60 percent equities and 40 percent bonds, a hypothetical annualized volatility of 16 percent for equities and 8 percent for bonds, and a hypothetical correlation of -0.3. The equity share of variance is 92.16, the bond share is 10.24, and the covariance term is -18.43, yielding a portfolio variance of 83.97 (in percentage squared terms).",
+      "Step 2, Crisis Volatility Scaling: The VIX one month ago was approximately 35.89, which is 2.11 times today's level (17.0). If equity volatility rises proportionally in a crisis, it reaches 33.76 percent, and the equity share of variance rises to 410.31.",
+      "Step 3, Two Assumptions for Correlation: If correlation remains at -0.3, the covariance term becomes -38.89 and portfolio variance becomes 381.66. However, if correlation rises to 0.5 (hypothetically) in a crisis, the covariance term is 64.82 and portfolio variance is 485.37. The difference between the two estimates is 103.71 units—representing 27.17 percent higher variance—stemming entirely from the change in correlation; relative to the normal regime, portfolio variance has multiplied by 5.78.",
+      "Step 4, Forbes-Rigobon Adjustment: The increase in equity variance in Step 2 is 3.45 (the ratio of 2.11 squared minus 1). If a raw correlation of 0.5 was measured during a volatile period, the adjusted correlation squared is 0.0697, compared to 0.25 for the raw correlation; thus, the adjusted correlation is roughly half of the raw figure. Part of the observed \"correlation spike\" may be a statistical volatility effect rather than a genuine shift in the linkage between the two markets."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "All weights, volatilities, and correlations in the hypothetical example are illustrative and serve only to demonstrate the mechanism. Scaling volatility by the VIX ratio is a simplification, as the VIX is the one-month implied volatility of index options, not the realized volatility of your portfolio. Furthermore, higher variance does not necessarily mean higher losses; the distribution tail deviates from normality in a crisis regime.",
+      "Heteroskedasticity adjustment cuts both ways: if ignored, you may see \"contagion\" where there is only persistent interdependence; if applied mechanically, you may understate the true increase in correlation in the downside tail. Keep both estimates side by side. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Maintain two correlation matrices for each portfolio: normal and crisis.",
+    "Stress-test volatility and correlation separately to determine each one's contribution to risk.",
+    "Adjust volatile-period correlations for heteroskedasticity before interpretation.",
+    "Estimate regime-specific parameters separately for asset allocation between risky and safe assets.",
+    "Monitor the sensitivity of stock-bond correlations to inflation shocks using core inflation data."
+   ],
+   "mistakes": [
+    "Assuming historical correlation remains constant during a crisis stress test.",
+    "Interpreting every increase in correlation during volatile periods as genuine contagion.",
+    "Relying on bonds or gold as an automatic hedge during periods when correlations have turned positive.",
+    "Using full-period average correlation, which masks the difference between upper and lower tails."
+   ],
+   "terms": [
+    [
+     "Conditional Correlation",
+     "The correlation coefficient calculated on a subset of data, such as days of severe drawdown or a crisis regime."
+    ],
+    [
+     "Heteroskedasticity Bias",
+     "The upward bias of raw correlation during volatile periods, which makes cross-regime correlation comparisons misleading."
+    ],
+    [
+     "Extreme Value Theory",
+     "A branch of statistics used to model the behavior of distribution tails and extreme events."
+    ],
+    [
+     "Regime-switching Model",
+     "A model in which return, volatility, and correlation parameters switch between several hidden market states."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەریی هاوبەستەیی ناجێگیر لەسەر مەترسیی پۆرتفۆلیۆ لە ڕژێمە قەیراناوییەکاندا",
+   "dek": "فێربوونی کەمکردنەوەی کاریگەریی گۆڕانی هاوبەستەیی لەسەر مەترسیی سەبەتەی دارایی: فێربە بۆچی هاوبەستەیی لە بازاڕە دابەزیوەکاندا بەرز دەبێتەوە، بۆچی هاوبەستەیی خاو لە ماوە پڕ لە گۆڕانکارییەکاندا خاوەن لایەنگرییە و چۆن بە بەکارهێنانی داتای VIXی کانوونی یەکەمی ٢٠٢٦، ڤاریانسی سەبەتەی ٦٠/٤٠ لە دوو ڕژێمی ئاسایی و قەیراناویدا حیساب بکەیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ئارامیی ڕووکەشیی VIX و هاوبەستەیی ئەرێنیی پشک و قەرزەکان",
+     "t": [
+      "پێوەرەی گۆڕانکاریی VIX لە ڕۆژی ٢١ی کانوونی یەکەمی ٢٠٢٦ لەسەر ١٧.٠ داخرا؛ گۆڕانکاریی مانگانەکەی -٥٢.٦٣٪ و گۆڕانکاریی ساڵانەکەی ٢١.٤٣٪یە. ئەمە واتە بازاڕ لە شەپۆلێکی ترسناک لە مانگێکدا دەرچووە، بەڵام ئاستی گۆڕانکارییەکە هێشتا لە ساڵی ڕابردوو بەرزترە. S&P 500 بە داخستنی ٧٣٤٩.١٦ لە مانگێکدا ٢.٤٢٪ بەرز بووەتەوە و قازانجی قەرزەکانی ١٠ ساڵەی ئەمریکا لەسەر ٥.٠٢٪ وەستاوە.",
+      "کۆمپانیای T. Rowe Price لە پێشبینیی ساڵی ٢٠٢٧ی خۆیدا دەنووسێت هاوبەستەیی پشک و قەرزەکان لە ساڵانی ڕابردوودا «بە شێوەیەکی بەرچاو» زیادی کردووە و لە زۆربەی ماوەی پێش سەرەتای دەیەی ٢٠٠٠یشدا ئەرێنی بووە. بەپێی ئەم ڕاپۆرتە، لەگەڵ هەڵاوسانی بنەڕەتیی ٢.٦٪ی ئەمریکا لە ئەیلوولدا، هەڵاوسان نزیکە لەو سنوورەی کە گۆڕانکارییە بچووکەکان دەتوانن دیاری بکەن دوو چینی دارایی بە یەک ئاڕاستەدا دەجووڵێن یان نا. زێڕیش بە گۆڕانکاریی ساڵانەی -١٧.٧٨٪ ڕۆڵی قەرەبووکەرەوەی نەریتیی خۆی لەم ماوەیەدا نیشان نەداوە."
+     ]
+    },
+    {
+     "h": "چەمک: هاوبەستەییی مەرجدار و ڕژێمی قەیران",
+     "t": [
+      "مەترسیی سەبەتە تەنیا بە گۆڕانکاریی تاکە داراییەکانەوە بەند نییە؛ بڕگەی کۆڤاریانس لە هاوکێشەی ڤاریانسی سەبەتەدا، واتە دوو هێندەی ئەنجامی لێکدانی کێشەکان، لادانی پێوانەیی و کۆئێفیسیێنتی هاوبەستەیی، دەتوانێت نەرێنی و کەمکەرەوەی مەترسی یان ئەرێنی و زیادکەری مەترسی بێت. ئەگەر هاوبەستەیی جێگیر بووایە، ژمارەیەکی مێژوویی بەس بوو. بەڵام هاوبەستەیی «مەرجدار»ە: بڕەکەی بە ڕژێمی بازاڕ (ئارام، دابەزیو، قەیراناوی) و بە جۆری شۆک (گەشە یان هەڵاوسان) بەندە.",
+      "ڕژێمی قەیران (Crisis Regime) ئەو ماوەیەیە کە گۆڕانکاریی تێیدا باز دەدات و بازاڕ ڕەوتی دابەزینی هەیە. لەم ڕژێمەدا دوو کاریگەری بەیەکەوە ڕوو دەدەن: لادانی پێوانەییی داراییەکان بەرز دەبێتەوە و هاوبەستەیییەکان دەگۆڕێن. هەڵەی باو ئەوەیە کە مەترسیی قەیران بە لێکدانی گۆڕانکاری لە کۆئێفیسیێنتێکی جێگیردا مەزەندە بکەین و هاوبەستەیی هەر بەو ژمارەیەی ماوەی ئارام بهێڵینەوە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: هاوبەستەیی لە کۆتایی دابەزیندا، نەک لە گۆڕانکارییدا",
+     "t": [
+      "Longin و Solnik بە تیۆریی بڕە سنوورییەکان (Extreme Value Theory) دابەشبوونی هاوبەستەیی لە کۆتاییەکاندا بۆ بازاڕە نێودەوڵەتییەکانی پشک دەرهێنا. گریمانەی ئاساییبوونی فرەگۆڕەکی بۆ کۆتایی نەرێنی ڕەت کرایەوە بەڵام بۆ کۆتایی ئەرێنی نەخێر؛ هاوبەستەیی نەک بە خودی گۆڕانکاری، بەڵکو بە ڕەوتی بازاڕەوە بەندە و لە بازاڕی دابەزیودا زیاد دەکات، نەک لە بازاڕی گەشەسەندندا. ئەوان هۆشدارییان دا کە پەیوەندیی هەڵەی نێوان هاوبەستەیی و گۆڕانکاری چەندین جار بووەتە هۆی ئەنجامی چەواشەکارانە.",
+      "Forbes و Rigobon نیشانیان دا کۆئێفیسیێنتی هاوبەستەیی بە گۆڕانکاریی بازاڕەوە مەرجدارە و نایەکسانیی ڤاریانس (Heteroskedasticity) تاقیکردنەوەکانی گواستنەوەی پشت بەستوو بە هاوبەستەیی تووشی لایەنگری دەکات: لە ماوەی پڕ لە گۆڕانکارییدا، هاوبەستەییی خاو تەنانەت بەبێ گۆڕانی پەیوەندیی ڕاستەقینەش بەرز دەبێتەوە. ئەوان بە ڕێکخستنی ئەم لایەنگرییە، واتە دابەشکردنی هاوبەستەییی خاو بەسەر ڕەگی دووجای یەک لەگەڵ ئەنجامی لێکدانی زیادبوونی ڕێژەییی ڤاریانس لە یەک کەمکردنی دووجای هاوبەستەیی، بۆیان دەرکەوت کە لە قەیرانی ئاسیا (١٩٩٧)، دابەزینی بەهای پێزۆی مەکسیک (١٩٩٤) و داڕمانی بازاڕی ئەمریکا (١٩٨٧) هاوبەستەییی بێ مەرج بە نزیکەیی زیاد نەبوو؛ ئەوەی دەبینرا «پەیوەندیی متەقابیل»ی هەمیشەیی بوو، نەک گواستنەوە.",
+      "Ang و Bekaert کێشەی هەڵبژاردنی سەبەتەی داینامیکییان بۆ وەبەرهێنان چارەسەر کرد کە ڕووبەڕووی مۆدێلی گۆڕانی ڕژێم (Regime-switching) دەبێتەوە؛ ڕژێمێک کە تێیدا هاوبەستەیییەکان و گۆڕانکارییەکان لە ماوە خراپەکاندا بەیەکەوە بەرز دەبنەوە. دۆزینەوەکەیان دوو بەشی هەیە: جۆراوجۆرکردنی نێودەوڵەتی تەنانەت بە بوونی گۆڕانی ڕژێمیش هێشتا بەنرخە و داپۆشینی دراویش قازانجی زیاتری هەیە؛ بەڵام تێچووی پشتگوێخستنی ڕژێمەکان بۆ سەبەتە پڕ پشکەکان بچووکە و کاتێک دارایی بێ مەترسیی مەرجدار لە سەبەتەدا ڕێگەپێدراو بێت، گەورە دەبێت. واتە مۆدێلکردنی ڕژێم زۆرترین نرخی لە بڕیاری دابەشکردنی نێوان دارایی پڕ مەترسی و ئەمن هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: تاقیکردنەوەی فشاری هاوبەستەیی لە سێ هەنگاودا",
+     "t": [
+      "دوو کۆمەڵە پارامێتەر دروست بکە: یەکێک بۆ ڕژێمی ئاسایی و ئەوی تر بۆ ڕژێمی قەیران، کە هەموو گۆڕانکاری و هاوبەستەیی لەخۆ بگرێت. پارامێتەرەکانی قەیران لە ماوە دابەزیوە ڕاستەقینەکان یان لە سیناریۆ وەربگرە، نەک لە تێکڕای کۆی ماوەکە.",
+      "گۆڕانکاریی قەیران بە ڕێژەی ئاستی ترسی بازاڕ پێوانە بکە؛ بۆ پشکەکانی ئەمریکا ڕێژەی VIX لە لووتکەی ترسدا بۆ ئاستی ئەمڕۆ مەزەندەیەکی سادەیە.",
+      "هاوبەستەییی قەیران سەربەخۆ لە گۆڕانکاری ڕێک بخە. هاوبەستەییی خاو لە ماوە پڕ لە گۆڕانکارییەکاندا بە شێوەی ئاماری زیاتر لە ڕاستی مەزەندە دەکرێت؛ پێش ئەنجامگرتن، ڕێکخستنی نایەکسانیی ڤاریانس ئەنجام بدە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سەبەتەی ٦٠/٤٠ لە دوو ڕژێمدا",
+     "t": [
+      "هەنگاوی ١، ڕژێمی ئاسایی: سەبەتەی گریمانەیی بە ٦٠٪ پشک و ٤٠٪ قەرز، گۆڕانکاریی ساڵانەی گریمانەیی ١٦٪ بۆ پشک و ٨٪ بۆ قەرز، و هاوبەستەییی گریمانەیی -٠.٣ لەبەرچاو بگرە. پشکی پشکەکان لە ڤاریانسی ٩٢.١٦، پشکی قەرزەکان ١٠.٢٤ و بڕگەی کۆڤاریانس -١٨.٤٣یە؛ ڤاریانسی سەبەتە دەبێتە ٨٣.٩٧ (بەپێی سەدی دووجا).",
+      "هەنگاوی ٢، پێوانەی گۆڕانکاریی قەیران: VIX مانگێک پێش ئێستا نزیکەی ٣٥.٨٩ بوو کە ٢.١١ هێندەی ئاستی ئەمڕۆیە (١٧.٠). ئەگەر گۆڕانکاریی پشک لە قەیراندا بە هەمان ڕێژە بەرز ببێتەوە، دەگاتە ٣٣.٧٦٪ و پشکی پشکەکان لە ڤاریانس دەگاتە ٤١٠.٣١.",
+      "هەنگاوی ٣، دوو گریمانە بۆ هاوبەستەیی: ئەگەر هاوبەستەیی هەر -٠.٣ بمێنێتەوە، بڕگەی کۆڤاریانس -٣٨.٨٩ و ڤاریانسی سەبەتە دەبێتە ٣٨١.٦٦. بەڵام ئەگەر هاوبەستەیی لە قەیراندا بگاتە ٠.٥ (گریمانەیی)، بڕگەی کۆڤاریانس ٦٤.٨٢ و ڤاریانسی سەبەتە ٤٨٥.٣٧ دەبێت. جیاوازیی دوو مەزەندەکە ١٠٣.٧١ یەکە، واتە ٢٧.١٧٪ ڤاریانسی زیاتر، تەنیا لە گۆڕانی هاوبەستەیییەوە دێت؛ بەراورد بە ڕژێمی ئاسایی، ڤاریانسی سەبەتە ٥.٧٨ هێندە بووە.",
+      "هەنگاوی ٤، ڕێکخستنی Forbes-Rigobon: زیادبوونی ڤاریانسی پشک لە هەنگاوی ٢دا یەکسانە بە ٣.٤٥ (ڕێژەی ٢.١١ بە دووجا کەمکردنی ١). ئەگەر هاوبەستەییی خاوی ٠.٥ لە ماوەی پڕ لە گۆڕانکارییدا پێوانە کرابێت، دووجای هاوبەستەییی ڕێکخراو ٠.٠٦٩٧ە، بەرامبەر بە ٠.٢٥ بۆ هاوبەستەییی خاو؛ واتە هاوبەستەییی ڕێکخراو بە نزیکەیی نیوەی ژمارە خاوەکەیە. بەشێک لە «بازدانی هاوبەستەیی»ی بینراو دەکرێت کاریگەریی ئاماریی گۆڕانکاری بێت، نەک گۆڕانی ڕاستەقینەی پەیوەندیی دوو بازاڕەکە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هەموو کێشەکان، گۆڕانکارییەکان و هاوبەستەیییەکانی نموونەکە گریمانەیین و تەنیا میکانیزمەکە نیشان دەدەن. پێوانەکردنی گۆڕانکاری بە ڕێژەی VIX ئاسانکارییە، چونکە VIX گۆڕانکاریی مەرجداری مانگانەی بژاردەکانی پێوەرە، نەک گۆڕانکاریی بەدیهاتووی سەبەتەکەت. هەروەها ڤاریانسی زیاتر بە مانا زیانی زیاتر نییە؛ کۆتایی دابەشبوون لە ڕژێمی قەیراندا لە ئاسایی دوور دەکەوێتەوە.",
+      "ڕێکخستنی نایەکسانیی ڤاریانس دوو لای هەیە: ئەگەر پشتگوێی بخەیت، ڕەنگە «گواستنەوە» لەو شوێنە ببینیت کە تەنیا پەیوەندیی هەمیشەیییە؛ ئەگەر بە شێوەی میکانیکی بەکاری بهێنیت، ڕەنگە زیادبوونی ڕاستەقینەی هاوبەستەیی لە کۆتایی دابەزیندا بە کەم بزانیت. هەردوو مەزەندەکە بەیەکەوە بهێڵەرەوە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بۆ هەر سەبەتەیەک دوو ماتریسی هاوبەستەیی، ئاسایی و قەیران، بهێڵەرەوە.",
+    "گۆڕانکاری و هاوبەستەیی بە جیا لەژێر فشاردا دابنێ تا پشکی هەر کامیان لە مەترسیدا دیار بێت.",
+    "هاوبەستەییی ماوە پڕ لە گۆڕانکارییەکان پێش لێکدانەوە، بۆ نایەکسانیی ڤاریانس ڕێک بخە.",
+    "بۆ دابەشکردنی نێوان دارایی پڕ مەترسی و ئەمن، پارامێتەرەکانی هەر ڕژێمێک بە جیا مەزەندە بکە.",
+    "پەیوەندیی هاوبەستەییی پشک و قەرزەکان بە شۆکەکانی هەڵاوسانەوە بە داتای هەڵاوسانی بنەڕەتی چاودێری بکە."
+   ],
+   "mistakes": [
+    "جێگیر گریمانەکردنی هاوبەستەییی مێژوویی لە تاقیکردنەوەی فشاری قەیراندا.",
+    "لێکدانەوەی هەر زیادبوونێکی هاوبەستەیی لە ماوە پڕ لە گۆڕانکارییەکاندا وەک گواستنەوەی ڕاستەقینە.",
+    "پشت بەستن بە قەرز یان زێڕ وەک داپۆشینی خۆکار لەو ماوەیەی کە هاوبەستەیییەکان ئەرێنی بوون.",
+    "بەکارهێنانی هاوبەستەییی تێکڕای کۆی ماوەکە کە جیاوازیی کۆتایی بەرز و نزم دەشارێتەوە."
+   ],
+   "terms": [
+    [
+     "Conditional Correlation",
+     "کۆئێفیسیێنتی هاوبەستەییی حیسابکراو لە ژێرکۆمەڵەیەک لە داتاکاندا، بۆ نموونە تەنیا ڕۆژەکانی دابەزینی توند یان ڕژێمی قەیران."
+    ],
+    [
+     "Heteroskedasticity Bias",
+     "لایەنگریی بەرەو سەرەوەی هاوبەستەییی خاو لە ماوە پڕ لە گۆڕانکارییەکاندا کە بەراوردکردنی هاوبەستەیی لە نێوان ڕژێمەکاندا چەواشەکارانە دەکات."
+    ],
+    [
+     "Extreme Value Theory",
+     "لقێک لە ئامار بۆ مۆدێلکردنی ڕەفتاری کۆتایی دابەشبوونەکان و ڕووداوە سنوورییەکان."
+    ],
+    [
+     "Regime-switching Model",
+     "مۆدێلێک کە تێیدا پارامێتەرەکانی قازانج، گۆڕانکاری و هاوبەستەیی لە نێوان چەند دۆخێکی شاراوەی بازاڕدا دەگوازرێنەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2113,5 +2279,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:22:30+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:22:35+00:00"
+  }
  }
 }

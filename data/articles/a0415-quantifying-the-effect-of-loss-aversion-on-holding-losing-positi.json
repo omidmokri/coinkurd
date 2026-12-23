@@ -340,6 +340,170 @@
      "ارزش تحقق‌یافته؛ مجموع ارزش واحدها به قیمت آخرین جابه‌جایی روی زنجیره، نمایندهٔ بهای تمام‌شدهٔ دارندگان."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Loss Aversion on Holding Loss-Making Positions",
+   "dek": "An educational guide on quantifying how loss aversion drives traders to hold loss-making positions and liquidate profitable ones prematurely, utilizing prospect theory parameters, disposition effect measurement indices, and Bitcoin holder loss data from December 2026.",
+   "sections": [
+    {
+     "h": "Market Context: USD 79.6 Billion in Unrealized Losses Held by Short-Term Holders",
+     "t": [
+      "Short-term Bitcoin holders experienced three major waves of realized losses between December 5 and December 17, 2026: USD 5.21 billion on December 5, USD 4.76 billion on December 11, and USD 4.50 billion on December 17, totaling USD 14.48 billion. Nevertheless, this cohort's realized value stands at USD 339.1 billion and its market value at USD 259.5 billion, meaning approximately USD 79.6 billion, equivalent to 23.5% of the cost basis, is still held as unrealized losses.",
+      "As reported on December 21, Bitcoin holders have sold at a net loss for 45 consecutive days—the third-longest streak in network history, following the 58-day record and the 49-day period after the 2022 bottom. The price closed on December 22 at USD 48,033.77, with a monthly change of -21.6% and an annual change of -45.8%; Ethereum similarly recorded an annual change of -48.6%.",
+      "This dual picture is the subject of this article: a segment of the market ultimately capitulates and realizes losses (even long-term holders transferred nearly 99,000 bitcoins to exchanges between December 3 and December 5), but a much larger segment holds onto losses. Loss aversion explains why the latter is more common and why capitulation typically occurs late and all at once."
+     ]
+    },
+    {
+     "h": "Concept: The Value Function, Reference Point, and the Disposition Effect",
+     "t": [
+      "In prospect theory, gains and losses are evaluated relative to a reference point (typically the purchase price). Tversky and Kahneman (1992) estimated the median value function exponent for gains and losses at 0.88 and the median loss aversion coefficient (λ) at 2.25; meaning the pain of a unit of loss is approximately 2.25 times the pleasure of a unit of gain. For this reason, a gamble with equal probabilities of winning and losing is accepted only when the potential gain is at least twice the potential loss.",
+      "Two features combine to create the disposition effect: loss aversion, which makes realizing losses more painful than holding them, and diminishing sensitivity (an exponent of less than 1), which makes the value function convex in the loss domain and individuals risk-seeking. Result: a loss-making trader prefers to wait in the hope of returning to breakeven, and a profitable trader prefers to lock in gains early.",
+      "Simple Quantification: If the price is L percent below the cost basis, a growth of 1/(1−L)−1 is required to return to the breakeven point. This required growth is always greater than the loss itself, and this asymmetry makes the expectation of recovery highly unrealistic."
+     ]
+    },
+    {
+     "h": "Research Evidence: Investors Realize Losses Late",
+     "t": [
+      "Odean (1998), analyzing the trading records of 10,000 accounts at a large discount brokerage, tested the disposition effect—the tendency to hold loss-making investments for too long and sell profitable ones too soon. Investors demonstrated a strong preference for realizing gains rather than losses, a behavior not explained by portfolio rebalancing motives or transaction cost avoidance, nor justified by subsequent portfolio performance.",
+      "The sample period of this research was January 1987 to December 1993, with the only exception to the pattern being December, when tax-motivated selling predominated. The CFA Institute summary emphasizes that this behavior leads to lower returns, particularly in taxable accounts.",
+      "Connection to Current Data: The fact that held unrealized losses (USD 79.6 billion) exceed by more than five times the realized losses of the three peak days (USD 14.48 billion) is consistent with the predictions of the disposition effect, although on-chain data does not directly reveal individual motivations."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring the Disposition Effect in Your Own Trading Journal",
+     "t": [
+      "Proportion of Gains Realized (PGR): The number of winning sales divided by the sum of winning sales and winning positions held on those same days.",
+      "Proportion of Losses Realized (PLR): The same definition applied to losses. The difference between PGR and PLR serves as the disposition effect index; a positive number indicates that you close losses later than gains.",
+      "Holding Period Ratio: The average holding days of loss-making trades divided by that of winning trades. A ratio greater than 1 is another sign of this bias.",
+      "Pre-commitment: Write down the stop-loss and exit conditions before entry, and evaluate each position with the question, \"If I did not own this today, would I buy it?\", rather than focusing on the distance to the purchase price."
+     ]
+    },
+    {
+     "h": "Example Based on Current Data: Required Growth, Psychological Pain, and Journal Index",
+     "t": [
+      "Step 1, Required Growth to Breakeven for Short-Term Holders: The ratio of realized value to market value is 339.1 to 259.5; therefore, the price must grow by approximately 30.67% for this cohort to reach breakeven on average, while their loss stands at 23.5%.",
+      "Step 2, Psychological Pain via Coefficient λ: A position with a (hypothetical) cost basis of USD 10,000 and a 23.5% loss is now worth USD 7,650 with a USD 2,350 loss. Using linear approximation and a λ of 2.25, the subjective value of realizing this loss is -5,287.5 units; this is the psychological equivalent of a gain of about 69.1% of the position's current value.",
+      "Step 3, Journal Index (Hypothetical Figures): Out of 40 winning positions, 12 were closed (PGR of 0.30), and out of 50 loss-making positions, 8 were closed (PLR of 0.16); the disposition effect index is 0.14. If the average holding period for losses is 30 days and for gains is 12 days, the holding period ratio is 2.5; both figures indicate significant bias."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The coefficient of 2.25 is the median of laboratory subjects, not your personal figure; loss aversion varies across individuals and positions, and the linear approximation ignores the effect of diminishing sensitivity.",
+      "On-chain data reflects collective behavior and cannot be used to infer the motivation of individual holders; furthermore, closing losses is not correct by default but must be based on a pre-determined rule rather than panic capitulation.",
+      "The purpose of this quantification is to recognize decision-making bias, and no inference about price direction should be drawn from it. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you recorded your stop-loss and exit conditions prior to entry?",
+    "Have you calculated the PGR and PLR for your trades over the past three months?",
+    "Do you know the ratio of the holding period of losses to that of gains?",
+    "Have you written down the required growth to return to breakeven for every loss-making position?",
+    "Have you reviewed positions using the \"Would I buy this today?\" criterion?"
+   ],
+   "mistakes": [
+    "Moving the stop-loss downward in the hope of a price recovery.",
+    "Averaging down automatically without any new analytical rationale.",
+    "Locking in gains prematurely to escape the probability of giving them back.",
+    "Using the purchase price as a decision benchmark instead of future prospects."
+   ],
+   "terms": [
+    [
+     "Loss Aversion",
+     "Loss aversion; the psychological impact of a loss being greater than that of an equivalent gain, measured by the coefficient λ."
+    ],
+    [
+     "Disposition Effect",
+     "Disposition effect; the tendency to sell winning assets prematurely and hold loss-making assets for too long."
+    ],
+    [
+     "Realized Cap",
+     "Realized value; the sum of the value of units at the price of their last on-chain movement, representing the cost basis of holders."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمیکردنی کاریگەری زیانترسی لەسەر ڕاگرتنی پۆزیشنە زیانبەخشەکان",
+   "dek": "پەروەردەی کەمیکردنی ئەوەی کە چۆن زیانترسی (Loss Aversion) مامەڵەگر بەرەو ڕاگرتنی پۆزیشنە زیانبەخشەکان و فرۆشتنی زووەوەختی قازانجەکان ڕادەکێشێت، بە ضەریبەکانی تیۆریی پێشبینی، پێوەرەکانی پێوانەکردنی کاریگەریی ئاراستەیی و داتاکانی زیانی خاوەنەکانی بیتکۆین لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: 79.6 ملیار دۆلار زیانی بەدیهاتوو لە لای خاوەنە کورتخایەنەکاندا",
+     "t": [
+      "خاوەنە کورتخایەنەکانی بیتکۆین لە نێوان 5 بۆ 17ی کانوونی یەکەمی 2026 سێ شەپۆلی گورە زیانی بەدیهاتوویان ئەزموون کرد: 5.21 ملیار دۆلار لە 5ی کانوونی یەکەم، 4.76 ملیار دۆلار لە 11ی کانوونی یەکەم و 4.50 ملیار دۆلار لە 17ی کانوونی یەکەم؛ بە کۆی گشتی 14.48 ملیار دۆلار. لەگەڵ ئەوەشدا، بەهای بەدیهاتووی ئەم گرووپە 339.1 ملیار دۆلارە و بەهای بازارەکەی 259.5 ملیار دۆلارە؛ واتە نزیکەی 79.6 ملیار دۆلار، بەرامبەر بە 23.5 سەدی تێچوو، هێشتا بە شێوەی زیانی بەدیهاتوو ڕادەگیرێت.",
+      "بە پێی ڕاپۆرتی 21ی کانوونی یەکەم، خاوەنەکانی بیتکۆین 45 ڕۆژی تەواو بە شێوەیەکی خاوێن بە زیان فرۆشتوویانە؛ سێیەم درێژترین ماوە لە مێژوو تۆڕەکەدا، دوای تۆماری 58 ڕۆژ و ماوەی 49 ڕۆژەی دوای نزمترین خاڵی 2022. نرخ لە 22ی کانوونی یەکەم لە 48033.77 دۆلار داخرا، لەگەڵ گۆڕانکاری مانگانەی -21.6 سەد و ساڵانەی -45.8 سەد؛ ئێتریۆمیش گۆڕانکاری ساڵانەی -48.6 سەدی هەبوو.",
+      "ئەم وێنە دووانەیە بابەتی ئەم وتارەیە: بەشێک لە بازار لە کۆتاییدا خۆی بەدەستەوە دەدات و زیانەکە بەدی دێنێت (تەنانەت خاوەنە درێژخایەنەکانیش لە نێوان 3 بۆ 5ی کانوونی یەکەم نزیکەی 99,000 بیتکۆینیان گواستەوە بۆ صرافییەکان)، بەڵام بەشێکی زۆر گەورەتر زیانەکە ڕادەگرێت. زیانترسی ڕوون دەکاتەوە بۆچی دووەمیان باوترە و بۆچی خۆبەدەستەوەدان، بە شێوەیەکی گشتی لە کاتێکی درەنگ و بەیەکجار ڕوودەدات."
+     ]
+    },
+    {
+     "h": "چەمک: تابی بەها، خاڵی ئاراستە و کاریگەریی ئاراستەیی",
+     "t": [
+      "لە تیۆریی پێشبینیدا، قازانج و زیان بەراورد بە خاڵی ئاراستە (بە شێوەیەکی گشتی نرخی کڕین) هەڵسەنگاندنی بۆ دەکرێت. Tversky و Kahneman (1992) ناوەڕاستی نەمای تابی بەهایان بۆ قازانج و زیان بە 0.88 و ناوەڕاستی ضەریبی زیانترسی (λ) بە 2.25 خەمڵاند؛ واتە ئازاری یەک یەکە زیان نزیکەی 2.25 هێندەی چێژی یەک یەکە قازانچە. هەر لەبەر ئەم هۆکارە قمارێک بە ئەگەری یەکسانی بردنەوە و دۆڕان تەنها لەو کاتەدا قبووڵ دەکرێت کە قازانجی ئەگەربراو کەمتر نەبێت لە دوو هێندەی زیانی ئەگەربراو.",
+      "دوو تایبەتمەندی پێکەوە کاریگەریی ئاراستەیی (Disposition Effect) دروست دەکەن: زیانترسی، کە بەدیهێنانی زیان بە ئازارتر دەکات لە ڕاگرتنی، و هەستیاری کەمبووەوە (نمای کەمتر لە 1)، کە تابەکە لە ناوچەی زیاندا چەماوە و تاک بەرەو مەترسیخواز دەبات. دەرئەنجام: مامەڵەگەری زیانبەخش پێش دەنێت بە هیوای گەڕانەوە بۆ خاڵی سەرەبەسەر سەر بگرێت، و مامەڵەگەری قازانجخواز پێش دەنێت قازانج زووتر یەکلایی بکاتەوە.",
+      "کەمیکردنی ئاسان: ئەگەر نرخ بە ڕێژەی L سەد لە ژێر تێچوودا بێت، بۆ گەڕانەوە بۆ خاڵی سەرەبەسەر گەشەیەکی یەکسان بە 1/(1−L)−1 پێویستە. ئەم گەشە پێویستە هەمیشە لە خودی زیان گەورەترە و هەر ئەم نەشیاوییە، چاوەڕوانی گەڕانەوە ناڕاستەقینەتر دەکات."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: سەرمایەگوزارەکان زیانەکان بە درەنگی بەدی دێنن",
+     "t": [
+      "Odean (1998) بە شیکردنەوەی تۆمارەکانی مامەڵەی 10,000 هەژمار لە صرافێکی دابشکراوی گەورەدا، کاریگەریی ئاراستەیی واتە ئارەزووی ڕاگرتنی درێژخایەنی سەرمایەگوزارییە زیانبەخشەکان و فرۆشتنی زووەوەختی قازانجدارەکانی تاقی کردەوە. سەرمایەگوزارەکان ئارەزوویەکی بەهێزیان بۆ بەدیهێنانی قازانج لە جێگەی زیان نیشان دا و ئەم ڕەفتارە بە پاڵنەری هاوسەنگکردنەوەی پۆرتفۆلیۆ یان خۆپاراستن لە تێچووی مامەڵە ڕوون نەدەکرایەوە و کارایی داهاتووی پۆرتفۆلیۆش پاساوی بۆ نەدەدات.",
+      "ماوەی نموونەی ئەم توێژینەوەیە کانوونی دووەمی 1987 تا کانوونی یەکەمی 1993 بوو و تەنها استثنای شێوازەکە، مانگی کانوونی یەکەم بوو کە فرۆشتن بە پاڵنەری باج زاڵ دەبوو. کورتەی CFA Institute جەخت لەوە دەکاتەوە کە ئەم ڕەفتارە دەبێتە هۆی گەڕانەوەی نزمتر، بەتایبەت لە هەژمارە باجدەستەکاندا.",
+      "پەیوەندی بە داتای ئەمڕۆوە: ئەوەی کە زیانی بەدیهاتووی ڕاگرتوو (79.6 ملیار دۆلار) زیاترە لە پێنج هێندەی زیانی بەدیهاتوو لە سێ ڕۆژی لووتکەدا (14.48 ملیار دۆلار)، لەگەڵ پێشبینی کاریگەریی ئاراستەییدا گونجاوە؛ هەرچەندە داتاکانی سەر زنجیرە پاڵنەری تاک ڕاستەوخۆ نیشان نادەن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانەکردنی کاریگەریی ئاراستەیی لە ڕۆژنامەی مامەڵەی خۆتدا",
+     "t": [
+      "ڕێژەی قازانجی بەدیهاتوو (PGR): ژمارەی فرۆشتنە قازانجدارەکان دابەشکراو بەسەر کۆی فرۆشتنە قازانجدارەکان و پۆزیشنە قازانجدارەکان کە لە هەمان ڕۆژەکاندا ڕاگران.",
+      "ڕێژەی زیانی بەدیهاتوو (PLR): هەمان پێناسە بۆ زیانەکان. جیاوازی PGR کەمکردنی PLR پێوەری کاریگەریی ئاراستەیییە؛ ژمارەی ئەرێنی واتە زیانەکان زووتر لە قازانجەکان داناخەیت.",
+      "ڕێژەی ماوەی ڕاگرتن: تێکڕای ڕۆژەکانی ڕاگرتنی مامەڵە زیانبەخشەکان دابەشکراو بەسەر قازانجدارەکان. ڕێژەی گەورەتر لە 1 نیشانەی تری هەمان لایەنگرییە.",
+      "پێش-پەیمان: حد ضرر و مەرجی دەرچوون پێش هاتنەژوورەوە بنووسە و هەر پۆزیشنێک بە پرسیاری «ئگەر ئەمڕۆ ئەمەم نەبووایە، ئایا دەمکڕی؟» هەڵسەنگێنە، نەک بە دووری تا نرخی کڕین."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: گەشەی پێویست، ئازاری دەروونی و پێوەری ڕۆژنامە",
+     "t": [
+      "هەنگاوی 1، گەشەی پێویست بۆ سەرەبەسەری خاوەنە کورتخایەنەکان: ڕێژەی بەهای بەدیهاتوو بە بەهای بازار 339.1 بۆ 259.5ە؛ کەواتە نرخ دەبێت نزیکەی 30.67 سەد گەشە بکات تا ئەم گرووپە بە شێوەیەکی تێکڕا دەگەنە خاڵی سەرەبەسەر، لە کاتێکدا زیانیان 23.5 سەدە.",
+      "هەنگاوی 2، ئازاری دەروونی بە ضەریبی λ: پۆزیشنێک بە تێچووی 10,000 دۆلار (بۆ نموونە) و زیانی 23.5 سەد، ئێستا 7,650 دۆلار بەها و 2,350 دۆلار زیانی هەەیە. بە نزیککردنەوەی هێڵی و λ یەکسان بە 2.25، بەهای عەقڵی بەدیهێنانی ئەم زیانە -5287.5 یەکە؛ واتە هاوتا دەروونی قازانجێک نزیکەی 69.1 سەدی بەهای ئێستای پۆزیشنەکە.",
+      "هەنگاوی 3، پێوەری ڕۆژنامە (ژمارەی گریمانەیی): لە 40 پۆزیشنی قازانجدار، 12 دانە داخراون (PGR یەکسان بە 0.30) و لە 50 پۆزیشنی زیانبەخش، 8 دانە (PLR یەکسان بە 0.16)؛ پێوەری کاریگەریی ئاراستەیی 0.14ە. ئەگەر تێکڕای ڕاگرتنی زیانەکان 30 ڕۆژ و قازانجەکان 12 ڕۆژ بێت، ڕێژەی ماوەی ڕاگرتن 2.5ە؛ هەردوو ژمارەکە لایەنگری وادە نیشان دەدن."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لە خۆیان دوور بخەیتەوە",
+     "t": [
+      "ضەریبی 2.25 ناوەڕاستی تاقیکراوەکانی تاقیگەییە، نەک ژمارەی کەسی خۆت؛ زیانترسی لە نێوان تاکەکان و پۆزیشنەکاندا جیاوازە و نزیککردنەوەی هێڵی، کاریگەری هەستیاری کەمبووەوە پشتگوێ دەخات.",
+      "داتاکانی سەر زنجیرە ڕەفتاری کۆمەڵایەتی نیشان دەدن و ناتوانرێت لەوانەوە پاڵنەری هەر تاکێکی خاوەن بەدیار بخریت؛ هەروەها داخستنی زیان بە خۆیەوە ڕاست نییە، بەڵکو دەبێت لەسەر بنەمای بنەمای پێشوەختە دیاریکراو بێت، نەک تاسانی خۆبەدەستەوەدان.",
+      "ئامانجی ئەم کەمیکردنە ناسینی لایەنگری لە بڕیارداندا و هیچ بۆچوونێک لەسەر ئاراستەی نرخ لەوێوە ناکرێت. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "حد ضرر و مەرجی دەرچوون پێش هاتنەژوورەوە تۆمار کردووە؟",
+    "PGR و PLR مامەڵەکانی سێ مانگی ڕابردووی خۆتت ژماردووە؟",
+    "ڕێژەی ماوەی ڕاگرتنی زیانەکان بەسەر قازانجەکاندا دەزانیت؟",
+    "گەشەی پێویست بۆ گەڕانەوە بۆ سەرەبەسەر بۆ هەر پۆزیشنێکی زیانبەخش نووسیوە؟",
+    "پۆزیشنت بە پێوەری «ئەمڕۆ دەمکڕی؟» پێداچوونەوە بۆ کردووە؟"
+   ],
+   "mistakes": [
+    "گواستنەوەی حد ضرر بە هیوای گەڕانەوەی نرخ.",
+    "تێکڕاکردنی خۆکار بەبێ هۆکاری شیکاری نوێ.",
+    "یەکلاییکردنی زووەوەختی قازانج بۆ ڕاکردن لە ئەگەری لەدەستدانی.",
+    "بەکارهێنانی نرخی کڕین وەکو پێوەری بڕیار لە جێگەی پێشبینی داهاتوو."
+   ],
+   "terms": [
+    [
+     "Loss Aversion",
+     "زیانترسی؛ گەورەتری کاریگەری دەروونی زیان بەراورد بە قازانجی هاوێنداز، کە بە ضەریبی λ دەپێورێت."
+    ],
+    [
+     "Disposition Effect",
+     "کاریگەریی ئاراستەیی؛ ئارەزووی فرۆشتنی زووەوەختی سامانە قازانجدارەکان و ڕاگرتنی درێژخایەنی سامانە زیانبەخشەکان."
+    ],
+    [
+     "Realized Cap",
+     "بەهای بەدیهاتوو؛ کۆی بەهای یەکەکان بە نرخی کۆتا گواستنەوە لەسەر زنجیرە، نوێنەری تێچووی خاوەنەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1499,5 +1663,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:18:58+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:20:19+00:00"
+  }
  }
 }

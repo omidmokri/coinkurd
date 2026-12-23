@@ -404,6 +404,182 @@
      "بازار معامله روی اوراقی که اعلام شده اما هنوز حراج یا تسویه نشده‌اند."
     ]
    ]
+  },
+  "en": {
+   "title": "Treasury Auctions: Bid-to-Cover, Auction Tail, and Indirect Bidders' Share",
+   "dek": "Learn how to assess the quality of US Treasury supply absorption using three metrics: the bid-to-cover ratio, auction tail, and indirect bidders' share; with a step-by-step reconstruction of the December 2026 10-year and 30-year auctions from the official results table.",
+   "sections": [
+    {
+     "h": "Context: December Auctions with Yields Close to 5 Percent",
+     "t": [
+      "On December 8, 2026, the US Treasury sold USD 39 billion in 10-year notes at a high yield of 4.977 percent, slightly below the 4.982 percent when-issued yield at the bidding deadline. The bid-to-cover ratio rose from 2.46 to 2.64, and the share of indirect bidders—which also includes foreign buyers—increased from 61.2 to 73.4 percent.",
+      "Two days later, the USD 22 billion 30-year bond auction closed at a yield of 5.300 percent with a tail of 1.1 basis points, while the average tail of the previous six auctions was -0.2 basis points; meanwhile, the bid-to-cover ratio stood at 2.57x, higher than the 2.44 average.",
+      "Data from the site shows the US 10-year yield at 5.02 percent on December 21 and the dollar index at 106.16 with a monthly growth of 2.18 percent. At such rate levels, the quality of absorbing new bond supply has become one of the main variables of the yield curve."
+     ]
+    },
+    {
+     "h": "Concept: Three Demand Metrics in Treasury Auctions",
+     "t": [
+      "Bid-to-Cover Ratio: Total amount of submitted bids divided by the accepted amount. A higher number means more excess bidding, but this ratio does not show the composition and pricing of the bids.",
+      "Auction Tail: The difference between the auction's high yield and the when-issued market yield at the moment bidding closes. A positive tail means the Treasury had to accept a higher yield than the market to sell the total amount; a negative tail (stop-through) means demand was stronger than expected. Nyborg and Sundaresan showed that in a uniform-price auction, when-issued trading volume is higher and its volatility decreases after the auction and results announcement; meaning the when-issued market already prices in a significant portion of auction information.",
+      "Bidders' Share: Fleming (2007) defines three groups: primary dealers, who have a trading relationship with the Federal Reserve Bank of New York; direct bidders, who submit their bids directly to the Treasury; and indirect bidders, who bid through direct submitters and also include foreign monetary authorities. A low primary dealer share usually means they have not been forced to absorb excess supply."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Hidden Cost of Issuance and the Information Content of Indirect Bids",
+     "t": [
+      "Lou, Yan, and Zhang (2013) showed that secondary market Treasury prices drop significantly in the few days leading up to an auction and rebound shortly after, even though the auction time and amount are announced in advance. Their estimate of this hidden issuance cost is 9 to 18 basis points of the auction amount.",
+      "Fleming (2007) showed that primary dealers absorbed an average of 70.9 percent of the securities sold to the public, and the share of indirect bidders was about 21.6 percent; foreign investors were the largest segment of indirect buying, averaging 46 percent. Changes in indirect bids explained 75 percent of the variation in foreign purchases of 10-year notes, but only 16 percent for 3-month bills. Therefore, the indirect share for medium-term securities is a relatively good proxy for foreign demand, but not for short-term bills.",
+      "Comparing the 70.9 percent primary dealer share in that era with today's single-digit shares indicates that the buyer structure has shifted; hence, each metric must be evaluated against the moving average of the same maturity rather than a fixed historical figure."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Three-Metric Scorecard of Every Auction",
+     "t": [
+      "Step 1: Calculate the tail precisely: high yield minus when-issued yield at the bidding closing time, in basis points.",
+      "Step 2: Compare the bid-to-cover ratio and each group's share with the average of the previous six auctions for the same maturity, not with an auction of a different maturity.",
+      "Step 3: Calculate each group's share from the official results table using competitive amounts only, and also observe the \"fill rate\" (accepted to bid ratio) for each group.",
+      "Step 4: Isolate the pre-auction pattern; since part of the pre-auction price drop reverses afterward, the auction-day reaction should not be entirely attributed to \"weak demand.\""
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Anatomy of the December 10-Year and 30-Year Auctions",
+     "t": [
+      "1) 10-year auction tail: 4.977 minus 4.982 equals -0.5 basis points; meaning the auction closed tailless and with a stop-through. The bid-to-cover ratio derived from official amounts is 2.64, which is 0.18 higher than the previous auction.",
+      "2) Buyer composition from accepted competitive amounts (USD 38,785,052,400): indirect 73.41 percent, direct 22.59 percent, and primary dealers only 4.00 percent; the figure 73.41 is the same as the reported 73.4 percent.",
+      "3) Fill rate: Primary dealers bid USD 53,979,000,000, but only 2.88 percent of it was accepted; in contrast, 84.36 percent of indirect bidders' bids were filled. This means primary dealers' bids largely featured higher yields, and real demand came from others.",
+      "4) 30-year auction: The tail is 1.1 basis points, worsening by 1.3 points compared to the six-auction average; however, the bid-to-cover ratio is 0.13 better, the dealers' share is 1.32 percentage points lower, and the indirect share is only 0.04 points higher than average. The scorecard is mixed: poor pricing, ordinary buyer composition.",
+      "5) Hidden cost: If we apply the 9 to 18 basis point estimate directly to the USD 39,000,052,500 auction, the cost amounts to between USD 35.10 and USD 70.20 million. Furthermore, the 10-year yield on December 21 was 4.3 basis points higher than the auction yield, meaning auction buyers held a small paper loss by that day."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The tail and bid-to-cover ratio are sensitive to the exact timestamp of the when-issued yield and its source; a tenth of a basis point difference in the benchmark figure flips the sign of the tail. Always keep the source of the when-issued yield constant.",
+      "The indirect share does not equal \"foreign demand\": this group also includes domestic funds that bid through a dealer, and its correlation with foreign buying in short-term maturities is weak. The result of a single auction does not establish a trend.",
+      "The hidden cost estimate is derived from historical data, and applying it directly to a current auction only indicates the order of magnitude. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have recorded the when-issued yield from a single source and at the bidding closing time.",
+    "I have calculated the tail in basis points with the correct sign (positive or stop-through).",
+    "I have compared each metric with the average of the previous six auctions of the same maturity.",
+    "I have reconstructed the groups' shares from the official Treasury table and competitive amounts.",
+    "I have isolated the effect of the pre-auction price drop from the post-auction reaction."
+   ],
+   "mistakes": [
+    "Judging an auction solely by the bid-to-cover ratio, without looking at the tail.",
+    "Equating the share of indirect buyers with the demand of foreign central banks.",
+    "Comparing the figures of one maturity with the average of another maturity or with figures from decades ago.",
+    "Attributing the entire yield movement on auction day to the auction result."
+   ],
+   "terms": [
+    [
+     "Bid-to-Cover Ratio",
+     "Total submitted bids divided by the accepted amount in the auction."
+    ],
+    [
+     "Auction Tail",
+     "The auction's high yield minus the when-issued yield at the moment bidding closes; its negative value is called a stop-through."
+    ],
+    [
+     "Indirect Bidders",
+     "Bidders who enter the auction through direct submitters and also include foreign monetary authorities."
+    ],
+    [
+     "When-Issued Market",
+     "The market trading securities that have been announced but not yet auctioned or settled."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "حراجەکانی خەزێنە: Bid-to-Cover، دمی حراج (Tail) و پشکی کڕیارە ناڕاستەوخۆکان",
+   "dek": "فێربە کە چۆن بە سێ پێوەرەکەی ڕێژەی پێشنیار بۆ قەبووڵکردن، دمی حراج و پشکی کڕیارە ناڕاستەوخۆکان، کوالیتیی هەڵمژینی خستنەڕووی خەزێنەی ئەمەریکا هەڵسەنگێنیت؛ بە دووبارە دروستکردنەوەی هەنگاو بە هەنگاوی حراجەکانی ١٠ ساڵە و ٣٠ ساڵەی کانونی یەکەمی ٢٠٢٦ لە خشتەی فەرمی ئەنجامەکان.",
+   "sections": [
+    {
+     "h": "ژێرخانی بابەتی: حراجەکانی کانونی یەکەم بە سوودی نزیکەی ٥ درصد",
+     "t": [
+      "خەزێنەی ئەمەریکا لە ٨ی کانونی یەکەمی ٢٠٢٦، ٣٩ ملیار دۆلار ئاوراقی ١٠ ساڵەی بە سوودی سەروی ٤.٩٧٧ درصد فرۆشت؛ بە شێوەیەکی کەمتر لە سوودی پێش-مامەڵەی ٤.٩٨٢ درصدی لە ساتەوەختی حراجدا. ڕێژەی پێشنیار بۆ قەبووڵکردن لە ٢.٤٦ەوە گەیشتە ٢.٦٤ و پشکی کڕیارە ناڕاستەوخۆکان، کە کڕیارە بیانییەکانیش دەگرێتەوە، لە ٦١.٢ بۆ ٧٣.٤ درصد بەرز بووەوە.",
+      "دوو ڕۆژ دوای ئەوە، حراجی ٢٢ ملیار دۆلاریی ئاوراقی ٣٠ ساڵە بە سوودی ٥.٣٠٠ درصد و دمی ١.١ خاڵی بنچینەیی داخرا، لە کاتێکدا تێکڕای دمی شەش حراجی پێشوو -٠.٢ خاڵی بنچینەیی بوو؛ هاوکات ڕێژەی پێشنیار بۆ قەبووڵکردن ٢.٥٧ بەرانبەر و بەرزتر لە تێکڕای ٢.٤٤ بوو.",
+      "داتای ماڵپەڕەکە سوودی ١٠ ساڵەی ئەمەریکای لە ٢١ی کانونی یەکەمدا بە ٥.٠٢ درصد و پێوەرەی دۆلاری بە ١٠٦.١٦ خاڵ بە گەشەی مانگانەی ٢.١٨ درصد پیشان دەدات. لەم ئاستەی نرخەکاندا، کوالیتیی هەڵمژینی خستنەڕووی نوێی ئاوراق بووەتە یەکێک لە گۆڕاوە سەرەکییەکانی چەماوەی سوود."
+     ]
+    },
+    {
+     "h": "چەمک: سێ پێوەرەکەی خواست لە حراجی ئاوراقی خەزێنەدا",
+     "t": [
+      "ڕێژەی پێشنیار بۆ قەبووڵکردن (Bid-to-Cover): کۆی بڕی پێشنیارە تۆمارکراوەکان دابەش بە بڕی قەبووڵکراو. ژمارەی بەرزتر واتە پێشنیاری زیادەی زیاتر، بەڵام ئەم ڕێژەیە تێکەڵە و نرخی پێشنیارەکان نیشان نادات.",
+      "دمی حراج (Tail): جیاوازیی سوودی سەروی حراج لەگەڵ سوودی بازاڕی پێش-مامەڵە (When-Issued) لە ساتەوەختی کۆتایی هاتنی پێشنیارەکاندا. دمی ئەرێنی واتە خەزێنە بۆ فرۆشتنی کۆی بڕەکە ناچار بووە سوودێکی بەرزتر لە بازاڕ قەبووڵ بکات؛ دمی نەرێنی (Stop-through) واتە خواست بەهێزتر لە چاوەڕوانی بووە. نایبۆرگ و ساندارسان پیشانیان دا لە حراجی یەک-نرخدا، قەبارەی مامەڵە پێش-مامەڵەکان زیاترە و نوسانی ئەو دوای حراج و ڕاگەیاندنی ئەنجام کەم دەبێتەوە؛ واتە بازاڕی پێش-مامەڵە بەشێکی گرنگی زانیارییەکانی حراجی پێشتر لەخۆ گرتووە.",
+      "پشکی کڕیارەکان: فلیمینگ (٢٠٠٧) سێ گرووپ دیاری دەکات: مامەڵەکارە سەرەتاییەکان (Primary Dealers) کە پەیوەندیی مامەڵەیان لەگەڵ بانکی ناوەندیی فیدراڵی لە نیویۆرک هەیە، کڕیارە ڕاستەوخۆکان کە پێشنیاری خۆیان ڕاستەوخۆ بە خەزێنە دەدەن، و کڕیارە ناڕاستەوخۆکان کە لە ڕێگەی نێرەرە ڕاستەوخۆکانەوە پێشنیار دەنێرن و بەرپرسە دراوییە بیانییەکانیش دەگرنەوە. پشکی نزم مامەڵەکارە سەرەتاییەکان بە معمول واتە ئەوان ناچار نەبوون خستنەڕووی زیادە هەڵمژن."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: تێچووی شاراوەی بڵاوکردنەوە و ناوەڕۆکی زانیاریی پێشنیاری ناڕاستەوخۆ",
+     "t": [
+      "لۆ، یان و ژانگ (٢٠١٣) پیشانیان دا نرخی ئاوراقی خەزێنە لە بازاڕی دووەمدا لە چەند ڕۆژی پێش حراجدا بە شێوەیەکی بەرچاو کەم دەبێتەوە و کەمێک دواتر دەگەڕێتەوە، لەگەڵ ئەوەی کات و بڕی حراج پێشتر ڕاگەیەندراوە. مەزەندەی ئەوان بۆ ئەم تێچووی شاراوەی بڵاوکردنەوەیە ٩ تا ١٨ خاڵی بنچینەیی لە بڕی حراجە.",
+      "فلیمینگ (٢٠٠٧) پیشانی دا مامەڵەکارە سەرەتاییەکان بە تێکڕا ٧٠.٩ درصدی ئاوراقە فرۆشراوەکانیان بە گشتی هەڵدەمژین و پشکی کڕیارە ناڕاستەوخۆکان نزیکەی ٢١.٦ درصد بوو؛ وەبەرهێنەرە بیانییەکان بە تێکڕای ٤٦ درصد گەورەترین بەشی کڕینی ناڕاستەوخۆ بوون. گۆڕانکارییەکانی پێشنیاری ناڕاستەوخۆ ٧٥ درصدی گۆڕانکارییەکانی کڕینی بیانیی ئاوراقی ١٠ ساڵەی ڕوون دەکردەوە، بەڵام بۆ بەڵگەنامە سێ مانگییەکان تەنها ١٦ درصد. کەواتە پشکی ناڕاستەوخۆ بۆ ئاوراقە ماوە-ناوەڕاستەکان نوێنەرێکی ڕێژەیی باشتری خواستی بیانییە، نەک بۆ بەڵگەنامە کورت-ماوەکان.",
+      "بەراوردکردنی پشکی ٧٠.٩ درصدی مامەڵەکارە سەرەتاییەکان لەو سەردەمەدا لەگەڵ پشکە تاک-قمرییەکانی ئەمڕۆدا پیشان دەدات پێکهاتەی کڕیارەکان گۆڕاوە؛ کەواتە دەبێت هەر پێوەرێک لەگەڵ تێکڕای جووڵاوی هەمان ماوەی پێگەیشتن هەڵبەسەنگێنرێت، نەک بە ژمارەیەکی جێگیری مێژوویی."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: کارنامەی سێ-پێوەریی هەر حراجێک",
+     "t": [
+      "هەنگاوی یەکەم: دم بە وردی دروست بکە: سوودی سەر کەمکردنەوەی سوودی پێش-مامەڵە لە کاتژمێر کۆتایی پێشنیارەکاندا، بە پێی خاڵی بنچینەیی.",
+      "هەنگاوی دووەم: ڕێژەی پێشنیار بۆ قەبووڵکردن و پشکی هەر گرووپێک لەگەڵ تێکڕای شەش حراجی پێشوو هەمان ماوەی پێگەیشتن بەراورد بکە، نەک لەگەڵ حراجی ماوەیەکی پێگەیشتنی تر.",
+      "هەنگاوی سێیەم: پشکی هەر گرووپێک لە خشتەی فەرمی ئەنجامەکان و تەنها لە بڕە رکابەرییەکان دروست بکە و «نرخی پڕبوونەوەی» هەر گرووپێک (قەبووڵکراو بۆ پێشنیارکراو) ببینە.",
+      "هەنگاوی چوارەم: شێوازی پێش حراج جیا بکەرەوە؛ چونکە بەشێک لە دابەزینی نرخی پێش حراج دوای ئەوە دەگەڕێتەوە، کاردانەوەی ڕۆژی حراج نابێت بە تەواوی بدرێتە پاڵ «خواستی لاواز»."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: توێکاریی حراجی ١٠ ساڵە و ٣٠ ساڵەی کانونی یەکەم",
+     "t": [
+      "١) دمی حراجی ١٠ ساڵە: ٤.٩٧٧ کەمکردنەوەی ٤.٩٨٢ یەکسانە بە -٠.٥ خاڵی بنچینەیی؛ واتە حراج بێ دم و بە Stop-through داخرا. ڕێژەی پێشنیار بۆ قەبووڵکردن لە دابەشکردنی بڕە فەرمییەکان ٢.٦٤ و بەراورد بە حراجی پێشوو ٠.١٨ بەرزترە.",
+      "٢) پێکهاتەی کڕیارەکان لە بڕە رکابەرییە قەبووڵکراوەکان (٣٨,٧٨٥,٠٥٢,٤٠٠ دۆلار): ناڕاستەوخۆ ٧٣.٤١ درصد، ڕاستەوخۆ ٢٢.٥٩ درصد و مامەڵەکارە سەرەتاییەکان تەنها ٤.٠٠ درصد؛ ژمارەی ٧٣.٤١ هەمان ٧٣.٤ درصدی ڕاگەیەندراوە.",
+      "٣) نرخی پڕبوونەوە: مامەڵەکارە سەرەتاییەکان ٥٣,٩٧٩,٠٠٠,٠٠٠ دۆلاریان پێشنیار کرد بەڵام تەنها ٢.٨٨ درصدی قەبووڵ کرا؛ لە بەرانبەردا ٨٤.٣٦ درصدی پێشنیاری کڕیارە ناڕاستەوخۆکان پڕ بوو. واتە پێشنیارەکانی مامەڵەکاران بە شێوەیەکی سەرەکی سوودی بەرزتریان هەبوو و خواستی ڕاستەقینە لە لایەن ئەوانی ترەوە هات.",
+      "٤) حراجی ٣٠ ساڵە: دم ١.١ خاڵی بنچینەیی و بەراورد بە تێکڕای شەش حراج ١.٣ خاڵ خراپترە؛ بەڵام ڕێژەی پێشنیار بۆ قەبووڵکردن ٠.١٣ باشتر، پشکی مامەڵەکاران ١.٣٢ خاڵی سەددی کەمتر و پشکی ناڕاستەوخۆ تەنها ٠.٠٤ خاڵ بەرزتر لە تێکڕاکەیە. کارنامەکە دووانەیە: نرخدانانی لاواز، پێکهاتەی کڕیاری ئاسایی.",
+      "٥) تێچووی شاراوە: ئەگەر مەزەندەی ٩ تا ١٨ خاڵی بنچینەیی ڕاستەوخۆ بە حراجی ٣٩,٠٠٠,٠٥٢,٥٠٠ دۆلارییەوە جێبەجێ بکەین، تێچووەکە لە نێوان ٣٥.١٠ و ٧٠.٢٠ ملیۆن دۆلار دەبێت. هەروەها سوودی ١٠ ساڵە لە ٢١ی کانونی یەکەمدا ٤.٣ خاڵی بنچینەیی بەرزتر لە سوودی حراج بوو؛ واتە کڕیارانی حراج تا ئەو ڕۆژە زیانێکی دەفتەریی بچووکیان هەبوو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆت لێیان بپارێزیت",
+     "t": [
+      "دم و ڕێژەی پێشنیار بۆ قەبووڵکردن هەستیارن بە کاتژمێری وردی سوودی پێش-مامەڵە و سەرچاوەکەی؛ جیاوازیی یەک-دەیەمی خاڵی بنچینەیی لە ژمارەی سەرچاوەدا، نیشانەی دم دەگۆڕێت. هەمیشە سەرچاوەی سوودی پێش-مامەڵە بە جێگیری بهێڵەوە.",
+      "پشکی ناڕاستەوخۆ یەکسان نییە بە «خواستی بیانی»: ئەم گرووپە سندوقە ناوخۆییەکانیش کە لە ڕێگەی دەلالەوە پێشنیار دەدەن دەگرێتەوە و پەیوەندییەکەی لەگەڵ کڕینی بیانی لە ماوە پێگەیشتنە کورتەکاندا لاوازە. ئەنجامی حراجێکی تەنهایش ڕەوت دروست ناکات.",
+      "مەزەندەکردنی تێچووی شاراوە لە داتاکانی ڕابردووەوەیە و جێبەجێکردنی ڕاستەوخۆی لەسەر حراجێکی ئەمڕۆ تەنها پلەی گەورەیی نیشان دەدات. ئەم بابەتە پەروەردەیییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سوودی پێش-مامەڵەم لە سەرچاوەیەکەوە و لە کاتژمێری کۆتایی هاتنی پێشنیارەکاندا تۆمار کردووە.",
+    "دمم بە پێی خاڵی بنچینەیی و بە نیشانەی ڕاست (ئەرێنی یان Stop-through) ژماردووە.",
+    "هەر پێوەرێکم لەگەڵ تێکڕای شەش حراجی پێشووی هەمان ماوەی پێگەیشتن بەراورد کردووە.",
+    "پشکی گرووپەکانم لە خشتەی فەرمی خەزێنە و بڕە رکابەرییەکانەوە دووبارە دروست کردووەتەوە.",
+    "کاریگەریی دابەزینی نرخی پێش حراجم لە کاردانەوەی دوای حراج جیا کردووەتەوە."
+   ],
+   "mistakes": [
+    "دادوەریکردن لەسەر حراج تەنها بە ڕێژەی پێشنیار بۆ قەبووڵکردن، بێ سێرکردنی دم.",
+    "یەکسانکردنی پشکی کڕیارە ناڕاستەوخۆکان بە خواستی بانکی ناوەندیی بیانی.",
+    "بەراوردکردنی ژمارەکانی ماوەی پێگەیشتنێک لەگەڵ تێکڕای ماوەیەکی پێگەیشتنی تر یان لەگەڵ ژمارەکانی چەند دەیەی ڕابردوو.",
+    "پێدانی کۆی جووڵەی سوود لە ڕۆژی حراجدا بە ئەنجامی حراج."
+   ],
+   "terms": [
+    [
+     "Bid-to-Cover Ratio",
+     "کۆی پێشنیارە تۆمارکراوەکان دابەش بە بڕی قەبووڵکراو لە حراجدا."
+    ],
+    [
+     "Auction Tail",
+     "سوودی سەروی حراج کەمکردنەوەی سوودی پێش-مامەڵە لە ساتەوەختی کۆتایی هاتنی پێشنیارەکاندا؛ نەرێنییەکەی پێی دەوترێت Stop-through."
+    ],
+    [
+     "Indirect Bidders",
+     "پێشنیارکەرانێک کە لە ڕێگەی نێرەرە ڕاستەوخۆکانەوە دەچنە ناو حراج و بەرپرسە دراوییە بیانییەکانیش دەگرنەوە."
+    ],
+    [
+     "When-Issued Market",
+     "بازاڕی مامەڵە لەسەر ئەو ئاوراقەی کە ڕاگەیەندراون بەڵام هێشتا حراج یان تەسفیە نەکراون."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1565,5 +1741,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:17:09+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:17:31+00:00"
+  }
  }
 }

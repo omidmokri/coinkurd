@@ -409,6 +409,178 @@
      "مارپیچ نقدینگی؛ چرخه‌ای که در آن فروش اجباری ناشی از وجه تضمین قیمت را پایین‌تر می‌برد و فروش اجباری بیشتری ایجاد می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Leverage on the Speed and Severity of Drawdown",
+   "dek": "An educational guide to quantifying how leverage shortens the distance to liquidation, multiplies drawdowns, and makes recovery to the previous high non-linearly difficult, with step-by-step calculations using today's Bitcoin and Ethereum data.",
+   "sections": [
+    {
+     "h": "Context: Fourth-Quarter Liquidation Wave and the Return of Leverage",
+     "t": [
+      "Bitcoin closed at 48033.77 USD on December 22, 2026; the 1-day change was +6.63%, the 1-month change was -21.6%, and the 1-year change was -45.8%. Ethereum closed at 1546.79 USD, with a 1-week change of +11.99% and a 1-month change of -10.3%. This intense two-way volatility is the environment where the impact of leverage is more evident than ever.",
+      "According to The Block (December 10), fourth-quarter long liquidations in Bitcoin reached 9.97 billion USD, making it the second-highest recorded figure after the 12.66 billion USD in the fourth quarter of 2025. Bitcoin dropped nearly 30% over three days, falling to 40800 USD; however, Glassnode reported that futures open interest increased by 9% following this crash, meaning leverage was not fully flushed out.",
+      "Crypto Briefing also reported Bitcoin futures open interest between 40.74 and 42.59 billion USD in early December, noting that long liquidations exceeded 3.4 billion USD over a 30-day window. The current price distance to the 40800 USD low is 17.73%; this rapid bounce demonstrates that multi-percent daily moves are normal in this market, and the primary question is the size of the leverage that can withstand such a move."
+     ]
+    },
+    {
+     "h": "Concept: Leverage, Distance to Liquidation, and the Non-Linear Recovery Function",
+     "t": [
+      "Drawdown is the distance of an account's value from its previous peak. Leverage (L) transfers the return of the underlying asset to the account multiplied by approximately a factor of L; therefore, ignoring financing costs and maintenance margin, an adverse move of 1/L wipes out the entire allocated capital. This means leverage increases both the severity of the drawdown and the speed of reaching zero.",
+      "The second dimension is recovery asymmetry: an account that has dropped by D percent requires a return of D/(1−D) to return to its previous level. This function is convex; small drawdowns are offset by roughly the same magnitude, but large drawdowns require exponential returns. Because leverage magnifies the drawdown, it pushes the account into the steep region of this curve.",
+      "The third dimension is volatility drag. Avellaneda and Zhang showed that in daily-rebalanced leveraged instruments, logarithmic return includes the term ((β−β²)/2)∫σ² ds; meaning the holder of a leveraged instrument is exposed to the negative realized variance of the underlying asset. For any β greater than one, this term is negative and grows with the square of the leverage."
+     ]
+    },
+    {
+     "h": "Research Evidence: Path Dependency and the Liquidity Spiral",
+     "t": [
+      "Cheng and Madhavan (Journal of Investment Management, 2009) demonstrated with a two-day example that a 2x ETF drops to a net asset value of 80 USD following a 10% index decline on the first day, and reaches 96 USD with a 10% gain the following day. Their general conclusion is that if volatility is sufficiently high, the median investor faces value erosion in the leveraged instrument over the long run.",
+      "Avellaneda and Zhang (2009) reported that in 2008 most leveraged ETFs lagged behind their corresponding static strategy; empirical evidence that in volatile years, the variance penalty outweighs the market direction effect.",
+      "Brunnermeier and Pedersen (Review of Financial Studies, 2009) showed that margin requirements are destabilizing under certain conditions, and market liquidity and funding liquidity reinforce each other. In practice, this means forced selling by leveraged accounts drives prices lower, which in turn pushes more accounts to the liquidation threshold.",
+      "Ang, Goroviy, and Van Inwegen (Journal of Financial Economics, 2011) found that decreasing funding costs and increasing market valuations both predict higher hedge fund leverage, and hedge fund leverage was at its lowest level in early 2009. Therefore, leverage typically rises following quiet periods; precisely before volatility returns."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Metrics for Measuring Leverage Vulnerability",
+     "t": [
+      "Distance to Liquidation: Compare the 1/L ratio with the largest adverse move recorded in the holding horizon; if the historical move is larger, the position is structurally exposed to wipeout.",
+      "Maximum Leverage Compatible with the Worst Move: If the worst recent 3-day drawdown was close to 30%, the leverage that can withstand such a drawdown without account zeroing is a maximum of 3.33x; factoring in maintenance margin and fees, this cap is effectively lower.",
+      "Speed of Drawdown: Dividing the liquidation distance by the typical daily move size yields the number of adverse days the account can withstand; this figure is a direct measure of \"time remaining.\"",
+      "Variance Penalty: Calculate the term (L−L²)/2 multiplied by annual variance for various leverage levels to determine how much account value volatility erodes, even without a downward trend."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: 2x, 3x, 5x, and 10x Leverage on Bitcoin and Ethereum",
+     "t": [
+      "Step 1, Distance to Liquidation (excluding maintenance margin): 33.33% for 3x leverage, 20% for 5x, and 10% for 10x. Bitcoin's recent 1-day move was 6.63%; thus, a 5x position can withstand only 3.02 days of equal-sized adverse movement, and a 10x position 1.51 days.",
+      "Step 2, Severity of Drawdown in the Recent Crash Scenario: A nearly 30% 3-day drawdown results in a 60% account drawdown with 2x leverage, and a 90% drawdown with 3x leverage.",
+      "Step 3, Required Return for Recovery: An account that has dropped by 60% requires a 150% return, and an account that has dropped by 90% requires 900%. Therefore, tripling the drawdown (from 30% to 90%) raises the required return from 42.86% to 900%.",
+      "Step 4, Monthly Horizon: Bitcoin's 1-month change was -21.6%; with 5x leverage, this move equals -108%, meaning the account would be wiped out before month-end. For Ethereum with a 1-month change of -10.3%, the same leverage generates a -51.5% change in the account.",
+      "Step 5, Path Dependency: An index reaches 99 with a 10% drop followed by a 10% rise, but a 2x ETF reaches 96; the 3-unit difference arises solely from the path, with no net trend.",
+      "Step 6, Variance Penalty with a Hypothetical Annual Volatility of 60%: For 2x leverage, the term (L−L²)/2×σ² equals -0.36, and for 3x leverage, -1.08 units of annualized logarithmic return; meaning an increase in leverage from 2 to 3 triples the penalty."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The 1/L distance is an optimistic ceiling; maintenance margin, fees, funding rates, and slippage at the moment of liquidation bring the wipeout point closer. In a 24/7 market, price gaps during low-liquidity hours can skip multiple tiers at once.",
+      "A 9% increase in open interest following the recent crash means a portion of leverage has been rebuilt; according to the liquidity spiral mechanism, the concentration of leverage in one direction increases the probability of a liquidation cascade.",
+      "Derive position sizing from the worst historical move and the stop-loss distance, rather than the exchange's maximum allowed leverage. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you calculated the liquidation distance accounting for maintenance margin and fees?",
+    "Have you compared the largest adverse move in the holding horizon with 1/L?",
+    "Do you know the number of typical move days the account can withstand?",
+    "Have you calculated the required return to recover from the worst-case scenario drawdown?",
+    "Have you estimated the variance penalty for the asset's current volatility?"
+   ],
+   "mistakes": [
+    "Choosing leverage based on the exchange's maximum limit instead of asset volatility.",
+    "Assuming recovery is linear; meaning assuming a large drawdown is offset by an equal-sized gain.",
+    "Ignoring path dependency in the long-term holding of daily-rebalanced leveraged instruments.",
+    "Increasing leverage after a quiet period, right before volatility returns."
+   ],
+   "terms": [
+    [
+     "Drawdown",
+     "Drawdown; the distance of account value from the previous peak, which requires a return of D/(1−D) to recover."
+    ],
+    [
+     "Volatility Drag",
+     "Value erosion caused by volatility in leveraged instruments; proportional to (β−β²)/2 multiplied by realized variance."
+    ],
+    [
+     "Liquidity Spiral",
+     "Liquidity spiral; a cycle where margin-induced forced selling drives prices lower and triggers further forced selling."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەریی ڕێژەی قەرز (لێڤەرەج) لەسەر خێرایی و توندیی دابەزینی سەرمایە",
+   "dek": "فێرکاریی کەمکردنەوەی قەرز بۆ ئەوەی چۆن مەودای هەتا لیکوییدیشن کورت دەکاتەوە، دابەزینی سەرمایە چەند قات دەکات و گەڕانەوە بۆ خاڵی پێشوو بە شێوەیەکە کە بە ناخطی قورسە؛ بە ژمێرکاریی هەنگاو بە هەنگاو لەسەر داتای ئەمڕۆی بیتکۆین و ئێتیریۆم.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: شەپۆلی لیکوییدیشنی چارەکی چوارەم و سەرلەنوێ گەڕانەوەی ڕێژەی قەرز (لێڤەرەج)",
+     "t": [
+      "بیتکۆین لە ڕێکەوتی 22ی کانوونی یەکەمی 2026 لەسەر 48033.77 دلار داخرا؛ گۆڕانکاریی یەک ڕۆژە 6.63+ درصد، گۆڕانکاریی یەک مانگە -21.6 درصد و گۆڕانکاریی یەک ساڵە -45.8 درصد بووە. ئێتیریۆمیش لە 1546.79 دلار داخرا، لەگەڵ گۆڕانکاریی یەک هەفتەیی 11.99+ درصد و یەک مانگەی -10.3 درصد. ئەم نوسانە دوو لایەنە توندە، ئەو ژینگەیەیە کە کاریگەریی قەرز تێیدا لە هەموو کاتێک زیاتر دەردەکەوێت.",
+      "بەپێی ڕاپۆرتی The Block (مێژووی 10ی کانوونی یەکەم)، لیکوییدیشنی پۆزیشنە کڕینەکانی بیتکۆین لە چارەکی چوارەمدا گەیشتە 9.97 میلیارد دلار، کە ئەمە دوای ژمارەی 12.66 میلیارد دلاری چارەکی چوارەمی 2025 دووەم ڕیکۆردی تۆمارکراوە. بیتکۆین لە ماوەی سێ ڕۆژدا نزیکەی 30 درصد دابەزی و تا 40800 دلار دابەزیە خوارەوە؛ لەگەڵ ئەوەشدا Glassnode ڕاپۆرتی دا کە سوودی کراوەی گرێبەستە داهاتووەکان دوای ئەم داڕمانە 9 درصد زیاد بووە، واتە ڕێژەی قەرز بە تەواوی نەبڕدراوەتەوە.",
+      "هەروەها Crypto Briefing سوودی کراوەی داهاتووی بیتکۆینی لە سەرەتای کانوونی یەکەمدا لە نێوان 40.74 تا 42.59 میلیارد دلار ڕاگەیاند و نووسی لە ماوەیەکی 30 ڕۆژەدا لیکوییدیشنی کڕینەکان لە 3.4 میلیارد دلار تێپەڕی. مەودای نرخی ئێستا تا بنی 40800 دلاری یەکسانە بە 17.73 درصد؛ ئەم گەڕانەوە خێرایە نیشان دەدات کە جووڵە چەند لە سەدییە ڕۆژانەکان لەم بازاڕەدا ئاسایین و پرسیاری سەرەکی، قەبارەی ئەو قەرزەیە کە بەرگەی چنین جووڵەیەک دەگرێت."
+     ]
+    },
+    {
+     "h": "چەمک: لێڤەرەج، مەودای هەتا لیکوییدیشن و تابعی ناخطی گەڕانەوە",
+     "t": [
+      "دابەزینی سەرمایە (Drawdown) مەودای بەهای هەژمارەکەیە لە بەرزترین ئاستی پێشووی خۆی. قەرز (Leverage) بە ضریبی L قازانجی دارایی بنەڕەتی نزیکەی L قات دەگوازێتەوە بۆ هەژمار؛ بۆیە ئەگەر چاوپۆشی لە تێچووی دابینکەرەوەی دارایی و حاشیەی ڕاگرتن بکەین، جووڵەیەکی دژە ئاڕاستە بە قەبارەی 1/L کۆی سەرمایەی تەرخانکراو لەناو دەبات. ئەمەش واتە قەرز هەم توندیی دابەزین بەرز دەکاتەوە و هەم خێرایی گەیشتن بە خاڵی سفر.",
+      "ڕەهەندی دووەم، نایەکسانیی گەڕانەوەیە: هەژمارێک کە D درصد دابەزینی بەخۆیەوە بینیوە بۆ گەڕانەوە بۆ ئاستی پێشوو پێویستی بە قازانجێکی یەکسانە بە D/(1−D). ئەم تابعییە موحەدەبە؛ دابەزینە بچووکەکان نزیکەی بە هەمان قەبارە قەرەبوو دەکرێنەوە، بەڵام دابەزینە گەورەکان پێویستیان بە قازانجی چەند قات هەیە. لەبەر ئەوەی قەرز دابەزین گەورە دەکات، هەژمارەکە دەباتە ناوچە لێژەکەی ئەم چەماوەیەوە.",
+      "ڕەهەندی سێیەم، کەمبوونەوەی بەها بەهۆی نوسانەوە (Volatility Drag)یە. ئۆڤالانیدا و ژانگ نیشانیان دا کە لە ئامڕازە قەرزدارەکاندا بە ڕێکخستنی ڕۆژانە، قازانجی لۆگاریتمی بڕگەی ((β−β²)/2)∫σ² ds لەخۆ دەگرێت؛ واتە خاوەنی ئامڕازی قەرزدار ڕووبەڕووی نەرێنی ڤاریانسی بەدیهاتووی دارایی بنەڕەتی دەبێتەوە. بۆ هەر βـیەک کە گەورەتر بێت لە یەک، ئەم بڕگەیە نەرێنییە و بە دووجای قەرز گەشە دەکات."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: پشتبەستن بە ڕێڕەو و گێژاوی نقدینگی",
+     "t": [
+      "چێنگ و مادهاوان (Journal of Investment Management، 2009) بە نموونەیەکی دوو ڕۆژە نیشانیان دا کە سندوقی دوو قاتی بە دابەزینی 10 درصدی شاخص لە ڕۆژی یەکەمدا دەگاتە خاڵس بەهای 80 دلار و بە گەشەی 10 درصدی ڕۆژی دواتر دەگاتە 96 دلار. ئەنجامی گشتییان ئەوەیە کە ئەگەر نوسان بە قەدری پێویست بەرز بێت، وەبەرهێنەری ناوەند لە درێژخایەندا تووشی داخورانی بەها دەبێت لە ئامڕازی قەرزداردا.",
+      "ئۆڤالانیدا و ژانگ (2009) ڕایانگەیاند کە لە ساڵی 2008دا زۆرینەی ETFـە قەرزدارەکان لە ستراتیژی جێگیری هاوتای خۆیان دواکەوتن؛ ئەمەش بەڵگەیەکی تاقیگەیییە لەسەر ئەوەی کە لە ساڵە پرنوسانەکاندا، سزای ڤاریانس لە کاریگەریی ئاڕاستەی بازاڕ گرنگتر دەبێت.",
+      "بڕۆنرمایر و پدرسن (Review of Financial Studies، 2009) نیشانیان دا کە مەرجەکانی متمانەی دارایی لە بارودۆخێکی ناسەقامگیرکەردان و نقدینگی بازاڕ و نقدینگی دابینکەری دارایی یەکتر بەهێز دەکەن. لە کردەوەدا ئەمە واتە فرۆشتنی ناچاریی هەژمارە قەرزدارەکان نرخەکە دەباتە خوارەوە و هەمان دابەزین، هەژماری زیاتر دەگەیەنێتە ئاستی لیکوییدیشن.",
+      "ئانگ، گۆرۆفی و ڤەن‌اینۆگەن (Journal of Financial Economics، 2011) بۆیان دەرکەوت کە کەمبوونەوەی تێچووی دابینکردنی دارایی و بەرزبوونەوەی بەهای بازاڕ هەردووکیان بەرزبوونەوەی قەرزی سندوقەکانی پوشش پێشبینی دەکەن و قەرزی ئەم سندوقانە لە سەرەتای 2009دا لە نزمترین ئاستیدا بوو. بۆیە قەرز بە شێوەیەکی گشتی دوای ماوە ئارامەکان بەرز دەبێتەوە؛ ڕێک پێش ئەوەی نوسان بگڕێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار پێوەر بۆ پێوانەکردنی لاوازیی قەرز",
+     "t": [
+      "مەودای هەتا لیکوییدیشن: ڕێژەی 1/L بە گەورەترین جووڵەی دژە ئاڕاستەی تۆمارکراو لە ئۆفقی ڕاگرتن بەروارد بکەن؛ ئەگەر جووڵەی مێژوویی گەورەتر بێت، پۆزیشنەکە لە ڕووی پێکهاتەیییەوە لە مەترسیی سڕینەوەدایە.",
+      "سەقفی قەرز گونجاو لەگەڵ خراپترین جووڵە: ئەگەر خراپترین دابەزینی سێ ڕۆژەی ڕابردوو نزیکەی 30 درصد بووبێت، ئەو قەرزەی بەرگەی چنین دابەزینێک بگرێت بێ ئەوەی هەژمار سفر ببێتەوە ئەوپەڕی 3.33 قاتە؛ و بە هەژمارکردنی حاشیەی ڕاگرتن و کرێ، ئەم سەقفە بە کردەوە نزمترە.",
+      "خێرایی دابەزین: ئەنجامی دابەشکردنی مەودای لیکوییدیشن بەسەر قەبارەی جووڵەی ڕۆژانەی ئاساییدا، ژمارەی ڕۆژەکانی دژە ئاڕاستە دەدات کە هەژمار بەرگەی دەگرێت؛ ئەم ژمارەیە پێوەرێکی ڕاستەوخۆی «کاتی ماوە»یە.",
+      "سزای ڤاریانس: بڕگەی (L−L²)/2 لێکدراوی ڤاریانسی ساڵانە بۆ قەرزە جیاوازەکان ژمێرکاری بکەن تاوەکو ڕوون بێتەوە تەنانەت بێ ڕەوتی دابەزین، نوسان چەندە لە بەهای هەژمار دەخوات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەرزی 2، 3، 5 و 10 قات لەسەر بیتکۆین و ئێتیریۆم",
+     "t": [
+      "هەنگاوی 1، مەودای هەتا لیکوییدیشن (بێ حاشیەی ڕاگرتن): بۆ قەرزی 3 قات 33.33 درصد، بۆ 5 قات 20 درصد و بۆ 10 قات 10 درصد. جووڵەی یەک ڕۆژەی ڕابردووی بیتکۆین 6.63 درصد بووە؛ کەواتە پۆزیشنی 5 قاتی تەنها 3.02 ڕۆژ جووڵەی هاوئەندازە لە ئاڕاستەی پێچەوانەدا بەرگە دەگرێت و پۆزیشنی 10 قاتی 1.51 ڕۆژ.",
+      "هەنگاوی 2، توندیی دابەزین لە سیناریۆی داڕمانی ڕابردوو: دابەزینی نزیکەی 30 درصدی سێ ڕۆژە بە قەرزی 2 قات دەبێتە هۆی دابەزینی 60 درصدی هەژمار و بە قەرزی 3 قات دەبێتە هۆی دابەزینی 90 درصدی.",
+      "هەنگاوی 3، قازانجی پێویست بۆ قەرەبووکردنەوە: هەژمارێک کە 60 درصد دابەزینی بەخۆیەوە بینیوە پێویستی بە 150 درصد قازانج هەیە و هەژمارێک کە 90 درصد دابەزینی کردووە پێویستی بە 900 درصد هەیە. بۆیە سێ قات بوونی دابەزین (لە 30 بۆ 90 درصد) قازانجی پێویست لە 42.86 درصدەوە دەگەیەنێتە 900 درصد.",
+      "هەنگاوی 4، ئۆفقی مانگانە: گۆڕانکاریی یەک مانگەی بیتکۆین -21.6 درصد بووە؛ بە قەرزی 5 قات ئەم جووڵەیە یەکسانە بە 108- درصد، واتە هەژمار پێش کۆتایی مانگ دەسڕایەوە. بۆ ئێتیریۆم بە گۆڕانکاریی مانگانەی -10.3 درصد، هەمان قەرز گۆڕانکارییەکی یەکسان بە -51.5 درصد لە هەژماردا دروست دەکات.",
+      "هەنگاوی 5، پشتبەستن بە ڕێڕەو: شاخص بە 10 درصد دابەزین و پاشان 10 درصد گەشە دەگاتە 99، بەڵام سندوقی دوو قاتی دەگاتە 96؛ جیاوازیی 3 یەکەیی بێ هیچ ڕەوتێکی خاڵس، تەنها لە ڕێڕەوەوە دروست بووە.",
+      "هەنگاوی 6، سزای ڤاریانس بە نوسانی ساڵانەی خەیاڵی 60 درصد: بۆ قەرزی 2 قات بڕگەی (L−L²)/2×σ² یەکسانە بە 0.36- و بۆ قەرزی 3 قات 1.08- یەکەی قازانجی لۆگاریتمی ساڵانەیە؛ واتە گەشەی قەرز لە 2 بۆ 3 سزاکە سێ قات دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بەدوور بگیرێت",
+     "t": [
+      "مەودای 1/L سەقفێکی گەشبینانەیە؛ حاشیەی ڕاگرتن، کرێ، نرخی دابینکردنی دارایی و لغژانی نرخ لە کاتی لیکوییدیشن، خاڵی سڕینەوە نزیکتر دەکەنەوە. لە بازاڕی شەو و ڕۆژدا، کەلێنی نرخ لە کاتژمێرە کەم قەرەباڵغەکاندا دەتوانێت لە چەند پلە یەکجاری تێپەڕێت.",
+      "بەرزبوونەوەی 9 درصدی سوودی کراوە دوای داڕمانی ڕابردوو واتە بەشێک لە قەرزەکە سەرلەنوێ دروست بووەوە؛ بەپێی سازوکاری گێژاوی نقدینگی، چڕبوونەوەی قەرز لە یەک ئاڕاستەدا ئەگەری زنجیرەی لیکوییدیشن بەرز دەکاتەوە.",
+      "قەبارەی پۆزیشن لە خراپترین جووڵەی مێژوویی و مەودای حەدی زیان دەربهێنن، نەک لە قەرزی ڕێگەپێدراوی صرافی. ئەم بابەتە فێرکارییە، ئامۆژگاریی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مەودای لیکوییدیشنتان بە هەژمارکردنی حاشیەی ڕاگرتن و کرێ ژمێرکاری کردووە؟",
+    "گەورەترین جووڵەی دژە ئاڕاستە لە ئۆفقی ڕاگرتندا بەروارد کردووە لەگەڵ 1/L؟",
+    "ژمارەی ڕۆژەکانی جووڵەی ئاسایی کە هەژمار بەرگەی دەگرێت دەزانن؟",
+    "قازانجی پێویست بۆ قەرەبووکردنەوەی دابەزینی سیناریۆی خراپتان ژمێرکاری کردووە؟",
+    "سزای ڤاریانستان بۆ نوسانی ئێستای دارایی خەمڵاندووە؟"
+   ],
+   "mistakes": [
+    "هەڵبژاردنی قەرز لەسەر بنەمای سەقفی ڕێگەپێدراوی صرافی لە جیاتی نوسانی دارایی.",
+    "بە خەتی زانینی گەڕانەوە؛ واتە خەیاڵکردنی ئەوەی کە دابەزینێکی گەورە بە گەشەیەکی بە هەمان قەبارە قەرەبوو دەبێتەوە.",
+    "گوێپێنەدان بە پشتبەستن بە ڕێڕەو لە ڕاگرتنی درێژخایەنی ئامڕازە قەرزدارەکان بە ڕێکخستنی ڕۆژانە.",
+    "بەرزکردنەوەی قەرز دوای ماوەیەکی ئارام، ڕێک پێش گەڕانەوەی نوسان."
+   ],
+   "terms": [
+    [
+     "Drawdown",
+     "دابەزینی سەرمایە؛ مەودای بەهای هەژمار لە بەرزترین ئاستی پێشووی، کە بۆ قەرەبووکردنەوەی قازانجی D/(1−D) پێویستە."
+    ],
+    [
+     "Volatility Drag",
+     "داخورانی بەها بەهۆی نوسان لە ئامڕازە قەرزدارەکاندا؛ هاوتەریب لەگەڵ (β−β²)/2 لێکدراوی ڤاریانسی بەدیهاتوو."
+    ],
+    [
+     "Liquidity Spiral",
+     "گێژاوی نقدینگی؛ ئەو سووڕەی کە تێیدا فرۆشتنی ناچاریی بەهۆی متمانەی داراییەوە نرخ دەباتە خوارەوە و فرۆشتنی ناچاریی زیاتر دروست دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1572,5 +1744,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:12:40+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:12:51+00:00"
+  }
  }
 }

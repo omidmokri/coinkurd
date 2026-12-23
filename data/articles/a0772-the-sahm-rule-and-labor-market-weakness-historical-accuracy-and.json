@@ -386,6 +386,90 @@
      "داده‌ها به همان شکلی که در زمان انتشار در دسترس بوده‌اند، پیش از بازنگری‌های بعدی."
     ]
    ]
+  },
+  "en": {
+   "title": "The Sahm Rule and Labor Market Weakness: Historical Accuracy of Recession Signals and False Positives",
+   "dek": "Learn what the Sahm Rule measures precisely, how accurate its historical record has been in the US and OECD countries, where its false positives originate, and how today's figure is calculated using the November 2026 employment data.",
+   "sections": [
+    {
+     "h": "Context: A Decline of 6 Thousand Jobs but a 4 Percent Unemployment Rate",
+     "t": [
+      "The November 2026 employment report, released on December 4, presented a dual picture: nonfarm payrolls decreased by 6,000, while economists had expected an increase of 90,000, but the unemployment rate reached 4.0%, which was lower than the 4.1% estimate. Additionally, payroll employment for September and October combined was revised down by 78,000 from previous reports.",
+      "Based on the Bureau of Labor Statistics summary table, the unemployment rate was 4.2% in September, 4.1% in October, and 4.0% in November. The rate one year ago was 4.5%, and this indicator has remained within the 3.4% to 4.5% range since 2022.",
+      "Simultaneously, the yield on the 10-year US Treasury note closed at 5.02% on December 21, and the S&P 500 index closed at 7349.16 points. Under these conditions, the real-time Sahm Rule indicator at the Federal Reserve Bank of St. Louis for November 2026 shows a value of -0.03 percentage points; that is, far from the warning threshold."
+     ]
+    },
+    {
+     "h": "Concept: A Simple Rule with Coincident Logic, Not Leading",
+     "t": [
+      "The official definition of the rule is: when the three-month moving average of the unemployment rate (U3) rises by at least 0.50 percentage points above its minimum over the previous 12 months, it signals the onset of a recession.",
+      "Claudia Sahm designed this rule in 2019 to automatically trigger stimulus payments, not to forecast the market. According to her own writings, this indicator typically issues a warning 4 to 5 months after a recession begins; thus, it is a coincident or slightly lagging indicator that \"diagnoses\" a recession rather than \"predicting\" it.",
+      "Its value lies in relative speed. The NBER business cycle dating committee typically announces dates with a significant delay; for example, the onset of the December 2007 recession was announced in December 2008, a 12-month lag, and in Congressional report tables, these lags have ranged between 5 and 21 months."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Rule's Track Record in the US and OECD",
+     "t": [
+      "According to a Congressional Research Service report, the Sahm Rule has been triggered in all nine US recessions from 1960 to the fourth month of the recession. The only historical false positive prior to 2024 was in November 1976, which occurred without a concurrent or subsequent recession.",
+      "In July 2024, the rule was triggered with a reading of 0.53 percentage points, but Sahm herself stated that she did not consider the US to be in a recession and merely viewed the recession risk as higher. Subsequent data also kept the unemployment rate within the same 3.4% to 4.5% range, reaching 4.0% in November 2026.",
+      "A 2026 OECD working paper on 32 member countries showed that about two-thirds of recessionary periods were signaled in their opening months, but about one-third of the warnings occurred outside of recessionary periods; for this reason, the authors proposed country-specific thresholds.",
+      "Academic literature explains the reason for this limitation. Hamilton showed that real-time recession detection is more difficult than it appears due to data revisions and changing economic relationships. Estrella and Mishkin also demonstrated that for horizons beyond one quarter, the yield curve slope is the best single predictor of recessions, and stock prices are useful for horizons of one to three quarters."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Sahm Rule Alongside Leading Indicators",
+     "t": [
+      "A practical framework has three layers: leading indicators such as the yield curve slope for a multi-quarter horizon, stock prices for a shorter horizon, and the Sahm Rule as a coincident confirmation. If all three align, the signal's credibility is higher.",
+      "The causes of the rule's errors must be recognized. An increase in the unemployment rate can stem from a rapid influx of new labor rather than layoffs; for example, in October 2026, the unemployment rate declined while 421,000 individuals entered the labor force. Therefore, always read changes in the number of unemployed and the participation rate alongside the unemployment rate.",
+      "Instead of a fixed 0.50 threshold, monitor the current distance to the threshold and the speed of approach toward it; a figure like 0.30 that has risen for three consecutive months provides more information than a static figure of 0.45."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Step-by-Step Calculation of the Rule with November 2026 Data",
+     "t": [
+      "Step 1: The three-month moving average of the unemployment rate for September through November is 4.1%.",
+      "Step 2: The published value of the indicator is -0.03; thus, the implied minimum of the three-month moving averages over the prior 12 months was approximately 4.13%, and the current average is 0.03 units below it. In other words, the labor market by this metric is at a one-year minimum.",
+      "Step 3: Starting next month, this same 4.1% average becomes the reference minimum, and the trigger threshold rises to 4.6%; meaning the sum of the unemployment rate for three months must reach at least 13.8 units.",
+      "Step 4: A hypothetical path of 4.3%, 4.6%, and 4.9% yields a 4.6% average and triggers the rule precisely; however, a hypothetical path of 4.2%, 4.3%, and 4.4% with a 4.3% average is only 0.2 units above the minimum.",
+      "Step 5: Quantify historical accuracy. With nine correct triggers and one error in the US prior to 2024, the correct warning ratio is 90%, whereas in the OECD sample, roughly one-third of the warnings were inaccurate. The number of unemployed persons also declined from 7,109 thousand in September to 6,868 thousand in November, representing a decrease of 241 thousand."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Employment data is subject to revision; the November employment report itself revised down employment from two months prior by 78,000. The real-time version of the indicator may differ from the revised version.",
+      "The rule was constructed for the US and the post-war period; the OECD sample demonstrates that mechanically transferring the 0.50 threshold to other countries introduces substantial error.",
+      "The Sahm Rule is a tool for diagnosing the state of the economy and has no mechanical relationship with the timing of trades in the stock or bond markets. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the three-month moving average of the unemployment rate and its 12-month minimum yourself.",
+    "Record the current distance to the threshold and its rate of change on a monthly basis.",
+    "Compare changes in the unemployment rate with changes in the number of unemployed and labor force entries.",
+    "Match the signal with the yield curve slope and the trend of stock prices.",
+    "Review employment report revisions prior to drawing conclusions."
+   ],
+   "mistakes": [
+    "Using the Sahm Rule as a leading indicator to forecast a future multi-quarter recession.",
+    "Ignoring false positives such as 1976 and the 2024 trigger.",
+    "Applying the fixed American threshold to countries with different labor markets.",
+    "Drawing conclusions from a single month of data without regard to the three-month average."
+   ],
+   "terms": [
+    [
+     "Sahm Rule",
+     "A rule that diagnoses the onset of a recession via an increase of at least 0.50 percentage points in the three-month moving average of the unemployment rate relative to its 12-month minimum."
+    ],
+    [
+     "False Positive",
+     "A warning issued without a concurrent or subsequent recession; such as November 1976 in the US."
+    ],
+    [
+     "Real-time Data",
+     "Data exactly as it was available at the time of publication, prior to subsequent revisions."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1617,5 +1701,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:12:36+00:00"
+  }
  }
 }

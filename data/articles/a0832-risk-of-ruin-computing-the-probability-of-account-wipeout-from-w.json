@@ -406,6 +406,168 @@
      "میانگین سود یا زیان هر معامله بر حسب واحد ریسک اولیه."
     ]
    ]
+  },
+  "en": {
+   "title": "Risk of Ruin: Calculating the Probability of Account Destruction Using Win Rate and Payoff Ratio",
+   "dek": "Educational Guide on Quantifying the Probability of Account Destruction: Learn how the win rate, payoff ratio, and per-trade risk convert to a specific probability using the gambler's ruin model, and why position sizing matters more than the strategy itself.",
+   "sections": [
+    {
+     "h": "Market Context: Nine Consecutive Weeks of Decline and Bitcoin's Worst December",
+     "t": [
+      "According to Cointelegraph on December 14, 2026, Bitcoin concluded a nine-week consecutive weekly losing streak with a weekly close of approximately 47,500 USD; the price stood at 50,949 USD on Monday of that same week, and month-to-date returns had declined past -20 percent; CoinGlass data indicated the likelihood of the worst December since 2013.",
+      "Site data shows Bitcoin closed at 48,033.77 USD on December 22, with a one-month return of -21.6 percent and a one-year return of -45.8 percent; Ethereum likewise posted a one-year return of -48.6 percent with a close of 1,546.79 USD. Such periods are precisely where accounts with improper position sizing are forced out of the game."
+     ]
+    },
+    {
+     "h": "Concept: The Probability of Reaching the Ruin Threshold Before Achieving Profit",
+     "t": [
+      "Risk of Ruin is the probability of losing total capital, or having it fall below the minimum required to continue trading. In trading, \"ruin\" is best defined as the capital level beyond which you effectively cease operations; the distance to this level in terms of risk units per trade is designated as U.",
+      "In the classical Gambler's Ruin problem with equal wins and losses, if the win probability p exceeds the loss probability q and the opponent possesses unlimited resources, the probability of ruin with U units of capital equals (q/p)^U. If the game is fair or has negative expectancy, a player with limited capital will inevitably go bankrupt sooner or later.",
+      "When profits and losses are asymmetric, for instance a win of 2 units and a loss of 1 unit, the probability of ruin equals θ^U, where θ is the root between zero and one of the equation pθ³ − θ + q = 0. For continuous steps with mean μ and standard deviation σ, a similar approximation exists; Wikipedia reports the probability of failure for s equal to 10, σ equal to 1, and μ equal to 0.1 as approximately 0.1371."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Rarity of Skill and the Cost of Overbetting",
+     "t": [
+      "Barber, Lee, Liu, and Odean (Journal of Financial Markets, 2014) demonstrated using data from Taiwanese day traders that fewer than 1 percent of the day trader population can predictably and sustainably generate positive abnormal returns after fees, although the top 500 day traders in the subsequent period earned an after-fee return of 37.9 basis points per day. The implication for the risk of ruin is clear: for most individuals, the assumption of positive expectancy is itself a high-risk proposition.",
+      "Kelly (1956) showed that wagering total capital in every round, given infinite continuation, leads to ruin with a probability of one. MacLean, Ziemba, and Thorp (2010) cite the collapse of Long-Term Capital Management as a real-world example of overbetting and remind us that professionals who prioritize capital preservation drastically reduce risk as drawdowns increase.",
+      "Bououstt, Rebuffet, and Boyd (2016) formalized this exact logic: they determine bet size using a constraint that keeps the probability of wealth reaching an undesirable drawdown level bounded; thus, the risk of ruin transforms from an outcome into a design input."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Risk of Ruin Control Levers",
+     "t": [
+      "Mathematical expectancy per trade in terms of R: E = p × b − q. If E is zero or negative, no position size removes the certainty of ruin.",
+      "Number of risk units to the ruin threshold: U = distance from capital to the ruin level ÷ risk per trade. Because the probability of ruin decreases exponentially with U, minimizing the risk per trade is the most powerful lever.",
+      "Distribution Shape: A low win rate paired with a high payoff ratio creates longer losing streaks; simulate these streaks prior to execution.",
+      "Reaction Rule: Similar to the professionals described by MacLean and colleagues, predetermine how the risk per trade should decrease as capital drawdowns deepen."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Two Strategies with Positive Expectancy and Vastly Different Risks",
+     "t": [
+      "Strategy A (Hypothetical): Win rate of 0.55 with equal win and loss sizes. Loss probability is 0.45 and per-trade expectancy is 0.1R. The q/p ratio is 0.8182. With a risk of 10 percent of capital per trade (U equal to 10), the probability of ruin is 0.1345, or 13.45 percent; with a 5 percent risk (U equal to 20) it reaches 0.0181, and with a 2.5 percent risk (U equal to 40) it reaches 0.00033.",
+      "Strategy B (Hypothetical): Win rate of 0.4 with a win size 2 times the loss. Expectancy per trade is 0.2R, exactly double Strategy A. The equation root θ is 0.8229, and substituting it into 0.4θ³ + 0.6 yields 0.8229 once again. With U equal to 10, the probability of ruin is 0.1424, and with U equal to 20 it is 0.0203; thus, despite having double the expectancy, the risk of ruin is slightly higher than that of Strategy A.",
+      "The cause is losing streaks: in Strategy B, the probability of five consecutive losses is 0.07776, or about 7.78 percent. Now connecting this to the market: Bitcoin's one-month return was -21.6 percent; a position with a hypothetical 5x leverage along this same path would experience a loss equivalent to 108 percent of the margin, meaning ruin in a single step, independent of the win rate."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Risk of ruin formulas assume trade independence; during consecutive drawdowns such as Bitcoin's nine negative weeks, losses are correlated, and real risk exceeds the formulaic figure.",
+      "Win rates and payoff ratios are estimates subject to error; the evidence from Barber and colleagues shows that sustained positive expectancy is observed in fewer than 1 percent of day traders.",
+      "Leverage covertly shrinks U: a normal price movement in a volatile asset can traverse the entire distance to the ruin threshold in a single trade. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the mathematical expectancy of the strategy in terms of R and after fees.",
+    "I have numerically defined the ruin level and derived U from it.",
+    "I have compared the probability of ruin across several per-trade risk levels.",
+    "I have simulated the longest probable losing streak.",
+    "I have predetermined the risk-reduction rule for capital drawdowns."
+   ],
+   "mistakes": [
+    "Focusing solely on the win rate while ignoring the payoff ratio.",
+    "Increasing position size to recover recent losses.",
+    "Assuming trade independence in markets experiencing consecutive drawdowns.",
+    "Employing leverage that turns a normal price movement into total ruin."
+   ],
+   "terms": [
+    [
+     "Risk of Ruin",
+     "The probability of capital reaching zero or falling below the minimum required to continue trading."
+    ],
+    [
+     "Gambler's Ruin",
+     "The classical random walk model demonstrating that a fair game or one with negative expectancy inevitably results in bankruptcy given limited capital."
+    ],
+    [
+     "Expectancy (R)",
+     "The average profit or loss per trade in units of initial risk."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مەترسیی پووکانەوە (Risk of Ruin): ژمێرکاریی ئەگەر لەناوچوونی هەژمار بە ڕێژەی بردنەوە و ڕێژەی قازانج بە زیان",
+   "dek": "پەروەردەی پێوانەکردنی ئەگەری لەناوچونی هەژمار: فێر ببن کە چۆن ڕێژەی بردنەوە، ڕێژەی قازانج بە زیان و مەترسیی هەر مامەڵەیەک لەگەڵ مۆدێلی پووکانەوەی قومارچی دەگۆڕێن بۆ ئەگەرێکی دیاریکراو و بۆچی قەبارەی پۆزیشن لە خودی ستراتیژ گرنگترە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: نۆ هەفتە دابەزینی بەدوای یەک و خراپترین کانوونی یەکەمی بیتکۆین",
+     "t": [
+      "بەپێی ڕاپۆرتی کۆین‌تلەگراف لە ١٤ی کانوونی یەکەمی ٢٠٢٦، بیتکۆین ماوەیەکی نۆ هەفتەیی دابەزینی بەدوای یەکی هەفتانەی بە داخستنی هەفتانەی دەوروبەری ٤٧,٥٠٠ دۆلار کۆتایی پێ هێنا؛ نرخ لە ڕۆژی دووشەممەی هەمان هەفتەدا ٥٠,٩٤٩ دۆلار بوو و قازانجی لە سەرەتای مانگەوە بۆ سەرووی ٢٠ درصد نەرێنی پاشەکشەی کردبوو؛ داتاکانی CoinGlass ئاماژەیان بە ئەگەری خراپترین کانوونی یەکەم لە ساڵی ٢٠١٣وە دەکرد.",
+      "داتاکانی ماڵپەڕەکە نیشان دەدەن کە بیتکۆین لە ٢٢ی کانوونی یەکەمدا لەسەر ٤٨٠٣٣.٧٧ دۆلار داخرا، بە قازانجی یەک مانگیی -٢١.٦ درصد و یەک ساڵیی -٤٥.٨ درصد؛ ئێتریۆمیش بە داخستنی لەسەر ١٥٤٦.٧٩ دۆلار قازانجی یەک ساڵیی -٤٨.٦ درصدی هەیە. ئەم جۆرە سەردەمانە ακριβώς ئەو شوێنەن کە هەژمارەکان بە قەبارەی پۆزیشنی ناگونجاو لە یارییەکە دەردەکەون."
+     ]
+    },
+    {
+     "h": "چەمک: ئەگەری گەیشتن بە سنووری لەناوچوون پێش گەیشتن بە قازانج",
+     "t": [
+      "مەترسیی پووکانەوە (Risk of Ruin) بریتییە لە ئەگەری لەدەستدانی تەواوی سەرمایه، یان گەیشtنی بۆ خوار کەمترین بڕ کە بەردەوامیی مامەڵە مومکن دەکات. لە مامەڵەکاندا، «لەناوچوون» باشترە بەو ئاستەی سەرمایه پێناسە بکەیت کە پاش ئەوە بە کردەوە بەردەوام نابی؛ دووری تا ئەم ئاستە بە پێوەری واحدی مەترسیی هەر مامەڵەیەک بە U ناودەبرێت.",
+      "لە کێشەی کلاسیکی پووکانەوەی قومارچی (Gambler's Ruin) بە بردنەوە و دۆڕانی یەکسان، ئەگەر ئەگەری بردنەوەی p لە ئەگەری دۆڕانی q زیاتر بێت و لایەنی بەرامبەر سەرچاوەی بێسنووری هەبێت، ئەگەری لەناوچوون بە U واحد سەرمایه یەکسانە بە (q/p)^U. ئەگەر یارییەکە دادپەروەر بێت یان بە هیوای نەرێنی بێت، یاریزانەکە بە سەرمایەی سنوردارەوە زوو با زوو تووشی پووکانەوە دەبێت.",
+      "کاتێک قازانج و زیان نایەکسانن، بۆ نموونە بردنەوەی ٢ واحد و دۆڕانی ١ واحد، ئەگەری لەناوچوون یەکسانە بە θ^U کە تیایدا θ ڕەگەکەی نێوان سفر و یەکی هاوکێشەی pθ³ − θ + q = 0ە. بۆ هەنگاوە بەردەوامەکان بە ناونجی μ و لادانی پێوانەیی σش تقریبێکی هاوشێوە بوونی هەیە؛ ویکیپیدیا بۆ s بەرامبەر ١٠، σ بەرامبەر ١ و μ بەرامبەر ٠.١ ئەگەری شکست بە دەوروبەری ٠.١٣٧١ ڕاپۆرت دەکات."
+     ]
+    },
+    {
+     "h": "بەڵگەنامە لێکۆڵینەوەییەکان: شارەزایی دەگمەن و تێچووی زیاتر لە پێویست مەرج دانان",
+     "t": [
+      "باربەر، لی، لیو و ئۆدین (Journal of Financial Markets، ٢٠١٤) لە داتاکانی مامەڵەکارانی ڕۆژانەی تایواندا نیشانیان دا کە کەمتر لە ١ درصدی کۆمەڵەی مامەڵەکارانی ڕۆژانە دەتوانن بە شێوەیەکی پێشبینیکراو و بەردەوام پاش کرێی مامەڵە قازانجی نائاسایی ئەرێنی بەدەست بهێنن، ئەگەرچی ٥٠٠ مامەڵەکاری ڕۆژانەی پلەبەرز لە ماوەی پاشوودا قازانجی ٣٧.٩ خاڵی بنچینەیی لە ڕۆژێکدا پاش کرێی مامەڵە بەدەست هێنا. پەیام بۆ مەترسیی پووکانەوە روونە: بۆ زۆرینەی کەسەکان، سەپاندنی هیوای ئەرێنی خۆی مەرجێکی پر مەترسییە.",
+      "کێلی (١٩٥٦) دەخستە ڕوو کە مەرج دانانی تەواوی سەرمایه لە هەر خولێکدا، لەگەڵ بەردەوامیی بێپایان، بە ئەگەری یەک دەبێتە هۆی پووکانەوە. مک‌لین، تۆرپ و زیمبا (٢٠١٠) داڕمانی Long Term Capital بە یەکێک لە نموونە ڕاستەقینەکانی زیادە مەرج‌دانان دەزانن و بیر دەخەنەوە کە پیشەگەرەکان کە پاراستنی سەرمایه بۆیان لە پێشینەدایە، لەگەڵ زیادبوونی دابەزینی سەرمایه مەترسییەکە بە توندی کەم دەکەنەوە.",
+      "بوستی، ریو و بۆید (٢٠١٦) هەمان لۆژیکیان شێوەبەند کردووە: قەبارەی مەرجەکە بە مەرجێک دیاری دەکەن کە ئەگەری گەیشتنی سەرمایه بە ئاستێکی دابەزینی نەخوازراو سنوردار ڕاگرێت؛ واتە مەترسیی پووکانەوە بە جێگەی دەرئەنجام، دەبێتە چوونەژوورەوەی نەخشەسازی."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاریی: سێ ڕووەکی کۆنترۆڵکردنی مەترسیی پووکانەوە",
+     "t": [
+      "هیوای بیرکاریانەی هەر مامەڵەیەک بە پێوەری R: E = p × b − q. ئەگەر E سفر یان نەرێنی بێت، هیچ قەبارەیەکی پۆزیشن مەترسیی لەناوچوون لە دڵنیایی دوور ناکاتەوە.",
+      "ژمارەی واحدی مەترسی تا سنووری لەناوچوون: U = دووریی سەرمایه تا ئاستی لەناوچوون ÷ مەترسیی هەر مامەڵەیەک. لەبەر ئەوەی ئەگەری لەناوچوون بە شێوەی توانی بە U کەم دەبێتەوە، بچووک کردنەوەی مەترسیی هەر مامەڵەیەک بەهێزترین ڕووەکە.",
+      "شێوەی دابەشبوون: ڕێژەی بردنەوەی نزم لەگەڵ ڕێژەی قازانج بە زیانی بەرز، زنجیرەی دۆڕانی درێژتر دروست دەکات؛ ئەم زنجیرانە پێش جێبەجێکردن شێوەکاری بکەن.",
+      "یاسای کاردانەوە: وەک ئەو پیشەگەرانەی کە مک‌لین و هاوکارەکانی وەسفیان دەکەن، لە پێشدا دیاری بکەن کە لەگەڵ قووڵبوونەوەی دابەزینی سەرمایه، مەترسیی هەر مامەڵەیەک چۆن کەم بێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دوو ستراتیژ بە هیوای ئەرێنی و مەترسیی زۆر جیاوازەوە",
+     "t": [
+      "ستراتیژی الف (خەیاڵی): ڕێژەی بردنەوەی ٠.٥٥ بە قازانج و زیانی یەکسان. ئەگەری دۆڕانی ٠.٤٥ و هیوای هەر مامەڵەیەک ٠.١Rە. ڕێژەی q/p بەرامبەر ٠.٨١٨٢ە. بە مەترسیی ١٠ درصدی سەرمایه لە هەر مامەڵەیەکدا (U بەرامبەر ١٠)، ئەگەری لەناوچوون ٠.١٣٤٥ واتە ١٣.٤٥ درصدە؛ بە مەترسیی ٥ درصد (U بەرامبەر ٢٠) دەگاتە ٠.٠١٨١ و بە مەترسیی ٢.٥ درصد (U بەرامبەر ٤٠) دەگاتە ٠.٠٠٠٣٣.",
+      "ستراتیژی ب (خەیاڵی): ڕێژەی بردنەوەی ٠.٤ بە قازانجی ٢ هێندەی زیان. هیوای هەر مامەڵەیەک ٠.٢R، واتە دوو هێندەی ستراتیژی الفە. ڕەگی هاوکێشەی θ = ٠.٨٢٢٩ە و دانانی لە ٠.٤θ³ + ٠.٦ جارێکی دیکە ٠.٨٢٢٩ دەدات. بە Uی ١٠، ئەگەری لەناوچوون ٠.١٤٢٤ و بە Uی ٢٠ بەرامبەر ٠.٠٢٠٣ە؛ واتە سەرەڕای هیوای دوو هێندە، مەترسیی لەناوچوون تەنانەت کەمێک زیاترە لە ستراتیژی الف.",
+      "هۆکارەکە زنجیرەی دۆڕانەکانە: لە ستراتیژی ب دا ئەگەری پێنج دۆڕانی بەدوای یەک ٠.٠٧٧٧٦ واتە دەوروبەری ٧.٧٨ درصدە. ئێستا گرێدان بە بازاڕەوە: قازانجی یەک مانگیی بیتکۆین -٢١.٦ درصد بوو؛ پۆزیشنێک بە لێواری خەیاڵی ٥ هێندە لە هەمان ڕێڕەوی زیانیدا زیانێکی یەکسان بە ١٠٨ درصدی پارەی گرەنتی ئەزموون دەکرد، واتە لەناوچوون لە یەک هەنگاودا، بێبەش لە ڕێژەی بردنەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لێیان دوور کەوینەوە",
+     "t": [
+      "فۆرمولەکانی مەترسیی پووکانەوە سەربەخۆیی مامەڵەکان دەسەپێنن؛ لە دابەزینە بەردەوامەکاندا وەک نۆ هەفتە نەرێنییەکەی بیتکۆین، زیانەکان پێکەوەبەستراون و مەترسیی ڕاستەقینە لە ژمارەی فۆرمولەکە زیاترە.",
+      "ڕێژەی بردنەوە و ڕێژەی قازانج بە زیان خەمڵاندنن بە هەڵە؛ بەڵگەکانی باربەر و هاوکارانی نیشان دەدەن کە هیوای ئەرێنی بەردەوام بۆ کەمتر لە ١ درصدی مامەڵەکارانی ڕۆژانە دبینرێت.",
+      "لێوار، U بە شێوەیەکی نهێنی بچووک دەکاتەوە: جووڵەیەکی ئاسایی نرخ بۆ سەروەتێکی پرجووڵە دەتوانێت تەواوی دوورییەکە تا سنووری لەناوچوون لە یەک مامەڵەدا ببڕێت. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هیوای بیرکاریانەی ستراتیژەکەم بە پێوەری R و پاش کرێی مامەڵە ژمێرکار کردووە.",
+    "ئاستی لەناوچوونم بە شێوەی ژمارەیی پێناسە کردووە و Uم لێی بەدەست هێناوە.",
+    "ئەگەری لەناوچوونم بۆ چەند ئاستێکی مەترسیی هەر مامەڵەیەک بەراورد کردووە.",
+    "درێژترین زنجیرەی دۆڕانی ئەگەردار شێوەکاری کردووە.",
+    "یاسای کەمکردنەوەی مەترسی لە دابەزینی سەرمایەدا لە پێشەوە نووسیوە."
+   ],
+   "mistakes": [
+    "تەرکیز تەنها لەسەر ڕێژەی بردنەوە و پشتگوێخستنی ڕێژەی قازانج بە زیان.",
+    "زیادکردنی قەبارەی پۆزیشن بۆ قەرەبووکردنەوەی زیانەکانی پێشوو.",
+    "سەپاندنی سەربەخۆیی مامەڵەکان لە بازاڕەکاندا کە دابەزینی بەردەوامیان هەیە.",
+    "بەکارهێنانی لێوارێک کە جووڵەیەکی ئاسایی نرخ دەگۆڕێت بۆ لەناوچوون."
+   ],
+   "terms": [
+    [
+     "Risk of Ruin",
+     "ئەگەری گەیشتنی سەرمایه بە سفر یاخود خوار کەمترین بڕی پێویست بۆ بەردەوامیی مامەڵە."
+    ],
+    [
+     "Gambler's Ruin",
+     "مۆدێلی کلاسیکی هەنگاوی هەڕەمەکی کە نیشان دەدات یاریی دادپەروەر یان بە هیوای نەرێنی بە سەرمایەی سنوردارەوە دەگاتە پووکانەوە."
+    ],
+    [
+     "Expectancy (R)",
+     "ناونجی قازانج یاخود زیانی هەر مامەڵەیەک بە پێوەری واحدی مەترسیی سەرەتایی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1583,5 +1745,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:12:04+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:12:10+00:00"
+  }
  }
 }

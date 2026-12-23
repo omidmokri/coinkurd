@@ -369,6 +369,89 @@
      "فرضیه‌ای که می‌گوید اخبار نامرتبط هم‌زمان، واکنش بازار به خبر مرتبط را کند می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Post-Earnings-Announcement Drift (PEAD) in Cyclical Semiconductor Stock Sell-Off Waves",
+   "dek": "Understand how post-earnings-announcement drift in the cyclical semiconductor industry interacts with sector sell-off waves, and quantify step by step earnings surprise, revenue surprise direction alignment, and position sizing using Micron's December 2026 quarterly report data.",
+   "sections": [
+    {
+     "h": "Context: Micron's Record Report and the Memory Stock Sell-Off",
+     "t": [
+      "On December 17, 2026, Micron reported its first-quarter fiscal 2027 results: adjusted earnings per share of $39.93 versus the $38.44 expected, and revenue of $63.61 billion versus the $62.16 billion expected; revenue grew 366 percent compared to $13.64 billion a year ago. Next-quarter earnings guidance was $43.50 versus the $42.25 expected. However, the stock, which had risen 7.6 percent in the regular session, dropped 4.3 percent in after-hours trading.",
+      "Based on investingLive reports, the after-hours drop reached about 8 percent and the price hit approximately $790, while the stock had closed the session just below $860. The next morning, Micron, SanDisk, and SK hynix pulled back more than 5 percent ahead of the opening, and Intel, Marvell, and AMD retreated between 2 and 3 percent; as Finviz noted, despite being higher than analysts' estimates, the next-quarter guidance failed to meet higher market-segment expectations.",
+      "This reaction occurred within the heart of a sector sell-off cycle. On December 10, the Philadelphia Semiconductor Index (SOX) registered the sharpest single-session drop among sector indices with a 4.69 percent decline, and Nvidia dropped 5.46 percent on the same day; HDFC Sky called semiconductors \"the most cyclical sector of the AI supply chain.\" A week later the picture reversed: by December 21, Nvidia gained 14.42 percent in a week and the Nasdaq 100 about 7.5 percent, but Nvidia's one-month change remained -3.11 percent."
+     ]
+    },
+    {
+     "h": "Concept: Standardized Surprise and Drift in Its Direction",
+     "t": [
+      "Post-Earnings-Announcement Drift (PEAD) is the tendency of a stock's cumulative abnormal returns to move in the direction of the earnings surprise for several weeks following the announcement. This phenomenon was first documented by Ball and Brown in 1968. Its classic metric is Standardized Unexpected Earnings (SUE): the difference between actual and expected earnings, divided by the standard deviation of earnings.",
+      "\"Expected earnings\" can be defined using a time-series model or analysts' mean estimates. Livnat and Mendenhall showed that drift is significantly larger when the surprise is defined based on analysts' estimates (I/B/E/S). In a cyclical industry like memory, where earnings multiply with the supply cycle and chip prices, a time-series model almost always shows a large and misleading surprise; therefore, the logical benchmark is analysts' consensus.",
+      "The subtle point is that the announcement-day reaction and the subsequent drift are two separate phenomena. The initial reaction is sensitive to the gap between the result and the \"actual market expectation,\" which may be higher than the official consensus; exactly what happened in the case of Micron. Drift, however, tests the hypothesis of gradual underreaction to earnings information."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Bernard and Thomas to Investor Distraction",
+     "t": [
+      "Bernard and Thomas showed that the return difference between the top and bottom SUE deciles was positive in 41 out of 48 quarters from 1974 to 1985 and attributed it to investors' failure to fully grasp the implication of current earnings for future earnings. In their subsequent work, about 25 to 30 percent of the drift occurred within three-day windows around subsequent announcements, and a zero-investment portfolio generated about 8 to 9 percent abnormal return in a quarter.",
+      "Livnat found that drift is stronger when the revenue surprise is aligned with the earnings surprise: the average quarterly return of the hedged portfolio based on earnings was about 1.94 percent and based on earnings and sales was 2.21 percent; in the sample based on analysts' estimates, these figures reached 2.20 and 3.62 percent.",
+      "Two other findings relate to the cyclical context. Hirshleifer, Lim, and Teoh showed that when more companies report earnings on the same day, the immediate reaction is weaker and subsequent drift is stronger; meaning news clutter disperses attention. Chordia and Shivakumar also showed that price momentum is explained by the systematic component of earnings momentum and that earnings-based portfolio returns are linked to future macroeconomic activity; thus, in a cyclical industry, part of the drift is the economic cycle risk itself."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Filters for PEAD in Cyclical Stocks",
+     "t": [
+      "Surprise Filter: Measure the earnings surprise relative to analysts' consensus and examine its alignment with the revenue surprise and next-quarter guidance; a double surprise carries higher weight.",
+      "Reaction Filter: Compare the sign of the announcement window return with the sign of the surprise. A negative reaction to a positive surprise means the hidden market expectation was higher than consensus and the drift signal is distorted.",
+      "Sector Wave Filter: Compare the stock's movement with the SOX index. On a day when the sector itself moves by several percent, the stock's idiosyncratic movement is small and should not be termed drift.",
+      "Horizon and Size Filter: Define the horizon up to the next announcement, since part of the drift occurs in the next announcement window, and adjust the position size using the sector's one-day volatility, not the expected drift return."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Micron's Surprise and Position Sizing",
+     "t": [
+      "Step 1, Surprises: The earnings per share surprise is 3.88 percent, the revenue surprise is 2.33 percent, and the next-quarter earnings guidance surprise is 2.96 percent. All three are positive and aligned, meaning it is a double surprise according to Livnat's criterion.",
+      "Step 2, Reaction: With an approximate close price just below $860 and an after-hours price of about $790, the announcement window return is about -8.14 percent. The sign of the reaction is opposite to the sign of the surprise; according to the second filter, this sample is not a clean drift signal and one must wait to see which expectation the market has priced in.",
+      "Step 3, Sector Wave Scale: The 4.69 percent one-day drop of the SOX on December 10 equals 2.42 times the average quarterly return of 1.94 percent for the earnings-based drift portfolio, and is even 1.30 times larger than the 3.62 percent quarterly return of the double surprise sample. This means a single day of sector sell-off wave can wipe out more than a quarter's entire statistical advantage.",
+      "Step 4, Position Sizing: For a hypothetical $100,000 account with a hypothetical risk of 0.5 percent per trade, the maximum allowable loss is $500. If the stop-loss distance is assumed to equal one day of the sector sell-off wave (4.69 percent), the position size becomes $10,660.98, which is 10.66 percent of the account."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Classic drift evidence is the average of hundreds of stocks across historical periods, not a return promise for a single stock. In a stock that moves about 8 percent in a single session, the random error of a single event easily exceeds the seasonal statistical average, and the widespread dissemination of this anomaly and arbitrage may have reduced its magnitude compared to older samples.",
+      "In the semiconductor sector, shared shocks such as the suspension of data center financing (Nscale) move all stocks together; thus, multiple drift positions in one sector are effectively a bet on the sector cycle. The official consensus may also lag behind the actual market expectation. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate earnings surprise relative to analysts' consensus, not relative to the same quarter of the previous year.",
+    "Record the alignment of earnings, revenue, and next-quarter guidance surprises.",
+    "Compare the sign of the announcement window return with the sign of the surprise.",
+    "Evaluate the stock's movement alongside the SOX index movement on the same day.",
+    "Record the next announcement date as the review horizon.",
+    "Adjust position size using sector one-day volatility."
+   ],
+   "mistakes": [
+    "Reading any post-report rally as drift while the entire sector is rebounding.",
+    "Using a time-series model for a corporate stock whose earnings multiply with the memory cycle.",
+    "Ignoring a negative reaction to a positive surprise and assuming automatic drift continuation.",
+    "Opening multiple drift positions in stocks of a single sector and assuming diversification."
+   ],
+   "terms": [
+    [
+     "PEAD",
+     "The tendency of a stock's cumulative abnormal returns to move in the direction of the earnings surprise for several weeks following the announcement."
+    ],
+    [
+     "SUE",
+     "The difference between actual and expected earnings, standardized by the standard deviation of earnings."
+    ],
+    [
+     "Investor Distraction",
+     "The hypothesis stating that simultaneous unrelated news slows down the market reaction to relevant news."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1590,5 +1673,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:16:22+00:00"
+  }
  }
 }

@@ -388,6 +388,168 @@
      "اوج‌گرفتن تقویت ارز با تأخیر پس از شوک انقباضی، به‌جای لحظهٔ اعلام."
     ]
    ]
+  },
+  "en": {
+   "title": "Exchange Rate Overshooting and Real Yield Differentials in Central Bank Decision Windows",
+   "dek": "Theoretical and Practical Guide to Exchange Rate Overshooting: Understand why a monetary decision can drive a currency beyond its long-term equilibrium, and calculate the real yield differential and implied USD/JPY path step by step using Federal Reserve and Bank of Japan decision data from December 2026.",
+   "sections": [
+    {
+     "h": "Context: Two Rate Hikes in Nine Days and a Yen That Did Not Budge",
+     "t": [
+      "On December 9, 2026, the Federal Reserve raised the federal funds rate range by a quarter of a percentage point to 4% to 4.25% in a 12-to-0 vote, stating in its release that inflation \"remains elevated.\" Annual US consumer inflation was reported at 3.7%.",
+      "Nine days later, on December 18, the Bank of Japan raised its policy rate from 1.25% to 1.50%, the highest level since 1995, in a 7-to-2 vote—a decision in line with economists' expectations. Japan's annual inflation in November was 2.5% and core-core inflation was 2.6%. USD/JPY dipped to about 160.916 before the announcement and bounced back to around 161.40 afterward; the 10-year Japanese government bond yield rose 3.41 basis points to 2.6939%.",
+      "On the US side, the real yield on 10-year Treasury Inflation-Protected Securities (TIPS) reached 2.90%, up 28 basis points since November 1, while the 10-year nominal yield stood at 5.01% and the breakeven inflation rate at 2.11%. The FRED package for December 21 showed the 10-year yield at 5.02%, and USD/JPY closed at 161.684 on December 22. The dollar index also rose 2.18% over the month, standing at 106.16 on December 21, meaning the dollar remained broadly strong following both decisions."
+     ]
+    },
+    {
+     "h": "Concept: Why Exchange Rates Overshoot Their Long-Term Equilibrium",
+     "t": [
+      "The Dornbusch model shows that initial exchange rate \"overshooting\" stems from differential market adjustment speeds: the asset and foreign exchange markets adjust quickly, while the goods market adjusts slowly. In this model, the domestic interest rate minus the expected rate of currency depreciation equals the world interest rate; therefore, following a monetary shock, the exchange rate immediately shifts beyond its long-term level so that its subsequent path compensates for the interest rate differential.",
+      "The practical takeaway is that before any decision, the \"surprise component\" must be separated from the \"anticipated component.\" In Dornbusch's logic, what drives the exchange rate beyond equilibrium is the unanticipated shift in the monetary path; a decision already priced in by the market leaves little room for overshooting.",
+      "The real yield differential is the second tool: the nominal rate minus inflation in each country, and then the difference between the two. Because goods prices are sticky in the short run, a change in the nominal rate is practically equivalent to a change in the real rate, and this is what activates the overshooting channel."
+     ]
+    },
+    {
+     "h": "Research Evidence: Delayed Overshooting and the Real Yield Puzzle",
+     "t": [
+      "Using three independent measures of US monetary policy shocks, Eichenbaum and Evans showed that a contractionary shock leads to a significant and persistent nominal and real appreciation of the dollar, creating a sustained deviation from unearned interest rate parity in favor of US rates. This finding represents \"delayed overshting\": the peak of currency appreciation occurs not at the moment of announcement, but with a lag.",
+      "Engel juxtaposed two puzzles: countries with high interest rates have higher expected returns on short-term deposits, and at the same time, the currencies of countries with high real rates are stronger than expected by the path of real rate differentials within the UIP framework. The implication for the central bank decision window is that the currency level depends more on the entire expected path of real rate differentials than on today's rate change."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Metrics in the Decision Window",
+     "t": [
+      "The first metric, surprise: compare the decision with prior expectations. A decision in line with economists' expectations, such as the Bank of Japan's rate hike, has a small surprise component.",
+      "The second metric, the real differential across two maturities: the policy rate minus current inflation for the short term, and the 10-year yield minus inflation or inflation expectations for the long term. If these two do not move in the same direction, the overshooting signal is ambiguous.",
+      "The third metric, the UIP path: calculate the one-year implied forward rate using the nominal interest rate differential. The distance of the spot rate from this path indicates the potential overshooting space; however, according to Engel, a high real-rate currency typically remains stronger than this path."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: USD/JPY After the Two Decisions",
+     "t": [
+      "Step 1, nominal rate differential: the midpoint of the Fed's target range is 4.125%, and its difference with the Bank of Japan's 1.50% rate yields 2.625 percentage points.",
+      "Step 2, short-term real rate differential: the US real policy rate after deducting 3.7% inflation is about 0.43%, and Japan's real rate after deducting 2.5% inflation is -1.00%; the short-term real differential is 1.43 percentage points in favor of the dollar.",
+      "Step 3, long-term real rate differential: deducting the 2.6% core-core inflation from Japan's 10-year bond yield of 2.6939%, Japan's approximate real yield is 0.09%. Compared to the 2.90% TIPS yield, the 10-year real differential is 2.81 percentage points; meaning that at the long maturity, the gap in favor of the dollar is even larger than at the short maturity.",
+      "Step 4, UIP path: with a spot rate of 161.684, the one-year implied forward rate is 157.61, meaning UIP requires a 2.52% decline in USD/JPY over one year. The Bank of Japan decision-day move from 160.916 to 161.40 represented a 0.30% retracement, and up to 161.684 on December 22 represented a 0.48% reversal; meaning the initial appreciation of the yen not only failed to persist but was completely retraced, which is consistent with the negligible decision surprise and the large long-term real gap.",
+      "Step 5, position impact: for a hypothetical $100,000 position, the 0.48% post-decision reversal equals $480; a figure showing that a stop-loss based purely on the announcement-moment spike, without accounting for subsequent retracement, is inadequate."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The inflation rates in this example are retrospective and monthly, whereas the Dornbusch model and UIP tests depend on expectations; using current inflation instead of expected inflation can shift the real differential by several dozen basis points. Prices are also sourced from different feeds and times.",
+      "UIP is regularly violated in the data, and overshooting may be delayed; therefore, the implied forward rate is not a price forecast, but a benchmark for comparison. Foreign exchange intervention risk and price gaps at market open can also cause execution slippage on stop-losses. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Prior to any decision, record market expectations so the surprise component can be measured.",
+    "Calculate real differentials for both the policy rate and the 10-year maturity.",
+    "Compare the UIP implied forward rate with the spot rate.",
+    "Track post-announcement price action for several days, not just the opening minutes.",
+    "Reconstruct all figures from a single data source and reference time."
+   ],
+   "mistakes": [
+    "Expecting overshooting from a decision that was already fully priced in.",
+    "Equating nominal interest rate differentials with real interest rate differentials.",
+    "Reading the UIP implied forward rate as a price forecast.",
+    "Setting stop-losses based on the announcement-moment spike while ignoring the subsequent retracement."
+   ],
+   "terms": [
+    [
+     "Overshooting",
+     "The immediate shift of an exchange rate beyond its long-term equilibrium level due to fast asset market adjustment and slow goods market adjustment."
+    ],
+    [
+     "Uncovered Interest Parity",
+     "The condition stating that interest rate differentials must be offset by expected changes in the exchange rate."
+    ],
+    [
+     "Delayed Overshooting",
+     "The peak of currency appreciation occurring with a lag following a contractionary shock, rather than at the moment of announcement."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئۆرشۆتینگی ڕێژەی ئاڵوگۆڕی دراو و جیاوازیی بازدەی ڕاستەقینە لە پەنجەرەکانی بڕیاردانی بانکی ناوەندیدا",
+   "dek": "ڕێنمایی زۆری و پراکتیکیی ئۆرشۆتینگی ڕێژەی ئاڵوگۆڕی دراو: تێبگەن لەوەی بۆچی بڕیارێکی دراوی دەتوانێت دراو لە هاوسەنگیی درێژخایەن تێپەڕێنێت، و بە داتای بڕیارەکانی فیدراڵ ڕێزێڤ و بانکی ژاپۆن لە کانونی یەکەمی 2026، جیاوازیی بازدەی ڕاستەقینە و ڕێڕەوی تێوی پشتبەستوو بە USD/JPY هەنگاو بە هەنگاو بژمێرن.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: دوو بەرزکردنەوەی ڕێژە لە نۆ ڕۆژدا و یەنێک کە جووڵەی نەکرد",
+     "t": [
+      "فیدراڵ ڕێزێڤ لە 9ی کانونی یەکەمی 2026 بە دەنگی 12 بەرامبەر 0 مەودای ڕێژەی سەروەتە فیدراڵییەکانی چارەکە یەکەکی لەسەد بەرزکردەوە و گەیاندیە 4 بۆ 4.25 لەسەد و لە ڕاگەیەندراوەکەیدا نووسی کە هەڵاوسان «هەر بە بەرزی دەمێنێتەوە». هەڵاوسانی ساڵانەی بەکارهێنەر لە ئەمەریکا 3.7 لەسەد ڕاگەیەندراوە.",
+      "نۆ ڕۆژ دواتر، لە 18ی کانونی یەکەمدا، بانکی ژاپۆن بە دەنگی 7 بەرامبەر 2 ڕێژەی سیاسەتی لە 1.25 بۆ 1.50 لەسەد بەرزکردەوە، کە بەرزترین ئاستە لە 1995ەوە؛ بڕیارێک کە لەگەڵ پێشبینیی ئابووریناسان کۆک بوو. هەڵاوسانی ساڵانەی ژاپۆن لە تشرینی دووەمدا 2.5 لەسەد و هەڵاوسانی بێ خۆراکی تازە 2.6 لەسەد بوو. USD/JPY پێش ڕاگەیاندن بۆ دەوروبەری 160.916 دابەزی و دوای ڕاگەیاندن بۆ دەوروبەری 161.40 گەڕایەوە؛ بازدەی قەبالە 10 ساڵییەکانی ژاپۆن 3.41 خاڵی بنەمایی بەرزبووەوە و گەیشتە 2.6939 لەسەد.",
+      "لە لای ئەمەریکا، بازدەی ڕاستەقینەی قەبالە 10 ساڵییەکانی پارێزراو لە بەرامبەر هەڵاوساندا (TIPS) گەیشتووەتە 2.90 لەسەد و لە 1ی تشرینی دووەمەوە 28 خاڵی بنەمایی بەرزبووەوە، لە کاتێکدا بازدەی ڕێژەیی 10 ساڵە 5.01 لەسەد و ڕێژەی سەر بە سەر هەڵاوسان 2.11 لەسەد دەبێت. پاکێجی FRED بۆ 21ی کانونی یەکەم بازدەی 10 ساڵە بە 5.02 لەسەد نیشان دەدات و USD/JPY لە 22ی کانونی یەکەمدا لەسەر 161.684 داخرا. پشکی دۆلاریش لە مانگێکدا 2.18 لەسەد بەرزبووەوە و لە 21ی کانونی یەکەمدا لەسەر 106.16 وستا؛ واتە دۆلار دوای هەردوو بڕیارەکە، بە گشتی بە بەهێزی ماوەوە."
+     ]
+    },
+    {
+     "h": "چەمک: بۆچی ڕێژەی ئاڵوگۆڕی دراو لە هاوسەنگیی درێژخایەنی خۆی پێش دەکەوێت",
+     "t": [
+      "مۆدێلی دۆرنبوش نیشان دەدات کە «ئۆرشۆتینگ»ـی (Overshooting) سەرەتاییی ڕێژەی ئاڵوگۆڕی دراو لە جیاوازیی خێرایی ڕێکخستنەوەی بازاڕەکانەوە سەرچاوە دەگرێت: بازاڕی سەروەت و دراو بە خێرایی ڕێک دەبنەوە و بازاڕی کاڵا بە خاوی. لەم مۆدێلەدا ڕێژەی سوودی ناوخۆیی کەمتر لە ڕێژەی چاوەڕوانکراوی دابەزینی بەهای دراو یەکسانە بە ڕێژەی جیهانی؛ کەواتە دوای شۆکێکی دراوی، ڕێژەی ئاڵوگۆڕی دراو دەستبەجێ زیاتر لە ئاستی درێژخایەنی خۆی دەگوازرێتەوە بۆ ئەوەی ڕێڕەوی دواتری، جیاوازیی ڕێژەی سوود قەرەبوو بکاتەوە.",
+      "ئەنجامی پراکتیکی ئەوەیە کە پێش هەر بڕیارێک، دەبێت «بەهای سەرسوڕهێنەر» لە «بەشی پێشبینیکراو» جیا بکرێتەوە. لە لۆژیکی دۆرنبوشدا ئەوەی ڕێژەی ئاڵوگۆڕی دراو لە هاوسەنگی پێش دەخات گۆڕانی پێشبینینەکراوی ڕێڕەوی دراوییە؛ بڕیارێک کە بازاڕ پێشتر نرخەکەی داناوە، بۆشایییەکی کەم بۆ ئۆرشۆتینگ دەهێڵێتەوە.",
+      "جیاوازیی بازدەی ڕاستەقینە (Real Yield Differential) دووەم ئامرازە: ڕێژەی ڕێژەیی کەمتر لە هەڵاوسان لە هەر وڵاتێکدا، و پاشان جیاوازیی ئەم دووانە. چونکە لە ماوەی کورتدا نرخی کاڵاکان چەسپاون، گۆڕانی ڕێژەی ڕێژەیی هەمان گۆڕانی ڕێژەی ڕاستەقینەیە و ئەوەش کەناڵی ئۆرشۆتینگ چالاک دەکات."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: ئۆرشۆتینگی دواکەوتوو و مەتەڵی بازدەی ڕاستەقینە",
+     "t": [
+      "آیکینباوم و ئێڤانز بە سێ پێوانەی سەربەخۆی شۆک لە سیاسەتی دراویی ئەمەریکا نیشانیان دا کە شۆکی گرژبوونەوە دەبێتە هۆی بەهێزبوونێکی واتادار و بەردەوامی دۆلار بە شێوەی ڕێژەیی و ڕاستەقینە و لادانی بەردەوام لە یەکسانیی ڕێژەی سوودی داپۆشراونەکراو (UIP) بەرژەوەندیی ڕێژەکانی ئەمەریکا دروست دەکات. ئەم دۆزینەوەیە هەمان «ئۆرشۆتینگی دواکەوتوو»ـیە: لوتکەی بەهێزبوونی دراو نەک لە کاتی ڕاگەیاندندا، بەڵکوو بە دواکەوتن ڕوو دەدات.",
+      "ئێنگڵ دوو مەتەڵی تەنیشت یەک دانابوو: وڵاتانی خاوەن ڕێژەی سوودی بەرز بازدەی چاوەڕوانکراوی بەرزتریان لەسەر سپاردە کورتخایەنەکان هەیە، و هاوکات دراوی وڵاتانی خاوەن ڕێژەی ڕاستەقینەی بەرز بەهێزترە لەوەی کە ڕێڕەوی چاوەڕوانکراوی جیاوازیی ڕێژەی ڕاستەقینە لە چوارچێوەی UIP دا ڕوونی بکاتەوە. پەیام بۆ پەنجەرەی بڕیاری بانکی ناوەندی ئەوەیە کە ئاستی دراو زیاتر لە گۆڕانی ڕێژەی ئەمڕۆ، بەستراوە بە تەواوی ڕێڕەوی چاوەڕوانکراوی جیاوازیی ڕێژەی ڕاستەقینە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ پێوانە لە پەنجەرەی بڕیاردا",
+     "t": [
+      "پێوانەی یەکەم، سەرسووڕمان: بڕیارەکە لەگەڵ پێشبینیی پێشوو بەراورد بکەن. بڕیارێک کە لەگەڵ پێشبینیی ئابووریناسان کۆک بێت، وەک بەرزکردنەوەی بانکی ژاپۆن، بەشێکی سەرسووڕهێنەری کەمی هەیە.",
+      "پێوانەی دووەم، جیاوازیی ڕاستەقینە لە دوو ماوەدا: ڕێژەی سیاسەت کەمتر لە هەڵاوسانی ئێستا بۆ کورتخایەن، و بازدەی 10 ساڵە کەمتر لە هەڵاوسان یان پێشبینیی هەڵاوسان بۆ درێژخایەن. ئەگەر ئەم دووانە لە یەک ئاڕاستەدا نەجووڵێن، ئاماژەی ئۆرشۆتینگ ناتەواوە.",
+      "پێوانەی سێیەم، ڕێڕەوی UIP: بە جیاوازیی ڕێژەی ڕێژەیی، ڕێژەی داهاتووی تێوی یەک ساڵە بژمێرن. دووریی ڕێژەی نەقد لەم ڕێڕەوەوە، بۆشایییەکی ئەگەریی ئۆرشۆتینگ نیشان دەدات؛ بەڵام بەپێی ئێنگڵ، دراو بە ڕێژەی ڕاستەقینەی بەرزەوە بە معمول بەهێزتر لەم ڕێڕەوە دەمێنێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: USD/JPY دوای دوو بڕیار",
+     "t": [
+      "هەنگاوی 1، جیاوازیی ڕێژەی ڕێژەیی: ناوەڕاستی مەودای فیدراڵ ڕێزێڤ 4.125 لەسەد دەبێت و جیاوازییەکەی لەگەڵ ڕێژەی 1.50 لەسەدی بانکی ژاپۆن دەبێتە 2.625 خاڵی بنەمایی.",
+      "هەنگاوی 2، جیاوازیی ڕێژەی ڕاستەقینەی کورتخایەن: ڕێژەی ڕاستەقینەی سیاسەتی ئەمەریکا بە لێدەرکردنی هەڵاوسانی 3.7 لەسەد نزیکەی 0.43 لەسەد و ڕێژەی ڕاستەقینەی ژاپۆن بە لێدەرکردنی هەڵاوسانی 2.5 لەسەد -1.00 لەسەد دەبێت؛ جیاوازیی ڕاستەقینەی کورتخایەن 1.43 خاڵی بنەمایی لە بەرژەوەندیی دۆلارە.",
+      "هەنگاوی 3، جیاوازیی ڕێژەی ڕاستەقینەی درێژخایەن: بە لێدەرکردنی هەڵاوسانی بێ خۆراکی تازەی 2.6 لەسەدی لە بازدەی 2.6939 لەسەدی قەبالە 10 ساڵییەکانی ژاپۆن، بازدەی ڕاستەقینەی خەمڵێنراوی ژاپۆن 0.09 لەسەد دەبێت. بەرامبەر بازدەی 2.90 لەسەدی TIPS، جیاوازیی ڕاستەقینەی 10 ساڵە 2.81 خاڵی بنەمایییە؛ واتە لە ماوەی درێژدا، کەلێنەکە لە بەرژەوەندیی دۆلار تەنانەت لە ماوەی کورت گەورەترە.",
+      "هەنگاوی 4، ڕێڕەوی UIP: بە ڕێژەی نەقدی 161.684، ڕێژەی داهاتووی تێوی یەک ساڵە یەکسانە بە 157.61، واتە UIP دابەزینی 2.52 لەسەدی USD/JPY لە ماوەی ساڵێکدا پێویست دەکات. جووڵەی ڕۆژی بڕیاری بانکی ژاپۆن لە 160.916 بۆ 161.40 یەکسان بوو بە 0.30 لەسەد و تا 161.684 لە 22ی کانونی یەکەمدا یەکسان بوو بە گەڕانەوەی 0.48 لەسەد؛ واتە بەهێزبوونی سەرەتاییی یەن نەک هەر بەردەوام نەبوو، بەڵکوو بە تەواوی گەڕێنرایەوە، کە لەگەڵ سەرسووڕمانی کەمچەکی بڕیارەکە و کەلێنە ڕاستەقینە گەورە درێژخایەنەکەدا گونجاوە.",
+      "هەنگاوی 5، کاریگەری لەسەر پۆزیشن: بۆ پۆزیشنی مەفرضری 100000 دۆلاری، گەڕانەوەی 0.48 لەسەدی دوای بڕیارەکە بەرانبەرە بە 480 دۆلار؛ بڕێک کە نیشان دەدات سنووری زەرەر لەسەر بنەمای بازدانی کاتی ڕاگەیاندن، بە بێ لەبەرچاوگرتنی گەڕانەوەی دوای ئەوە، بەس نییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "ڕێژەکانی هەڵاوسانی ئەم نموونەیە پێشەنگ نین و مانگانەن، لە کاتێکدا مۆدێلی دۆرنبوش و تاقیکردنەوەی UIP وابەستەی پێشبینییەکانن؛ بەکارهێنانی هەڵاوسانی ئێستا لە جیاتی هەڵاوسانی چاوەڕوانکراو دەتوانێت جیاوازیی ڕاستەقینە چەند دەیەیەک خاڵی بنەمایی بگوازێتەوە. نرخەکانیش لە سەرچاوە و کاتی جیاوازەوە هاتوون.",
+      "UIP لە داتاکاندا بە شێوەیەکی رێکوپێک پێشێل دەکرێت و ئۆرشۆتینگ لەوانەیە دواکەوتوو بێت؛ کەواتە ڕێژەی داهاتووی تێو پێشبینیی نرخ نییە، بەڵکوو پێوەرێکی بەراوردکارییە. مەترسیی دەوەردانی دراوی و کەلێنی نرخ لە کردنەوەشدا دەتوانێت سنووری زەرەر بە خلیسکانی جێبەجێکردنەوە تووش بکات. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش هەر بڕیارێک، پێشبینیی بازاڕ تۆمار بکەن بۆ ئەوەی بەشی سەرسووڕهێنەر شیاوی پێوانەکردن بێت.",
+    "جیاوازیی ڕاستەقینە هەم لە ڕێژەی سیاسەت و هەم لە ماوەی 10 ساڵەدا بژمێرن.",
+    "ڕێژەی داهاتووی تێوی UIP لەگەڵ ڕێژەی نەقددا بەراورد بکەن.",
+    "جووڵەی دوای ڕاگەیاندن تا چەند ڕۆژ دواتر بەدواداچوون بکەن، نەک تەنها خولەکە یەکەکان.",
+    "هەموو ژمارەکان لە یەک سەرچاوە و یەک کاتی سەرچاوەوە دووبارە دروست بکەنەوە."
+   ],
+   "mistakes": [
+    "چاوەڕوانیی ئۆرشۆتینگ لە بڕیارێک کە بە تەواوی نرخەکەی دانرابوو.",
+    "یەکزانینی جیاوازیی ڕێژەی ڕێژەیی و جیاوازیی ڕێژەی ڕاستەقینە.",
+    "خوێندنەوەی ڕێژەی داهاتووی تێوی UIP وەک پێشبینیی نرخ.",
+    "ڕێکخستنی سنووری زەرەر لەسەر بنەمای بازدانی کاتی ڕاگەیاندن و پشتگوێخستنی گەڕانەوەی دواتری."
+   ],
+   "terms": [
+    [
+     "Overshooting",
+     "گواستنەوەی دەستبەجێی ڕێژەی ئاڵوگۆڕی دراو تێپەڕ لە ئاستی هاوسەنگیی درێژخایەن، بەهۆی خێرایی ڕێکخستنەوەی بازاڕی سەروەت و ڕێکخستنەوەی خاوی بازاڕی کاڵا."
+    ],
+    [
+     "Uncovered Interest Parity",
+     "ئەو مەرجەی کە دەڵێت جیاوازیی ڕێژەی سوود دەبێت بە گۆڕانی چاوەڕوانکراوی ڕێژەی ئاڵوگۆڕی دراو قەرەبوو بکرێتەوە."
+    ],
+    [
+     "Delayed Overshooting",
+     "لوتکەسەندنەوەی بەهێزبوونی دراو بە دواکەوتن دوای شۆکی گرژبوونەوە، لە جیاتی کاتی ڕاگەیاندن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2104,5 +2266,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:16:16+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:17:37+00:00"
+  }
  }
 }

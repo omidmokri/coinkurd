@@ -395,6 +395,92 @@
      "شرطی که می‌گوید تفاوت نرخ بهره باید با تغییر مورد انتظار نرخ ارز جبران شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Spillover of Monetary Policy Shocks from the U.S. to Global Markets",
+   "dek": "A tutorial on quantifying monetary policy spillovers: understand the channels through which the Federal Reserve's rate hike on December 9 reaches the currencies, bonds, and risky assets of other countries, why the unexpected component of the shock must be isolated, and how to estimate the sensitivity of each market step-by-step using today's data.",
+   "sections": [
+    {
+     "h": "Context: Three rate hikes in ten days and a 7.85% stronger dollar over one year",
+     "t": [
+      "On December 9, the Federal Reserve raised the target range for the federal funds rate by a quarter of a percentage point to 4 to 4.25 percent, emphasizing in its statement that inflation remains high. According to Finimize, the Fed's new projections showed that rates might remain high through 2027; the emerging market currency index fell by about 0.1% and the South African rand by 0.5% against the dollar.",
+      "A week later, the European Central Bank raised the deposit facility rate from 2.50% to 2.75%, and on December 18, the Bank of Japan raised its policy rate to 1.50%—the highest level since 1995—with a 7 to 2 vote. However, the USD/JPY was around 161.40 after the decision; the domestic rate hike could not neutralize the pressure resulting from the rate differential with the U.S.",
+      "According to the site's data, the yield on the 10-year U.S. Treasury note was 5.02% on December 21, the dollar index closed at 106.16 with a one-year growth of 7.85%, and the EUR/USD stood at 1.069 on December 22 with a one-year change of -9.14%."
+     ]
+    },
+    {
+     "h": "Concept: The Global Financial Cycle and three channels of spillover",
+     "t": [
+      "Monetary Policy Spillover refers to the change in financial conditions of other countries in response to a U.S. policy shock. The exchange rate channel: U.S. tightening raises dollar yields and strengthens the dollar. The financial channel: the cost of dollar funding and the risk-taking capacity of global intermediaries change. The trade channel: U.S. demand and commodity prices shift.",
+      "The key concept is the \"Global Financial Cycle\": a common factor that synchronizes the prices of risky assets and credit flows across the world. If this factor is influenced by U.S. policy, floating exchange rates alone do not insulate countries.",
+      "For measurement, the shock must be separated from the expected component. Kuttner (2001), using federal funds futures data, decomposed the target rate change into anticipated and unanticipated components and showed that the response of bond yields to the anticipated change is virtually zero, but the response to the unanticipated component is large and highly significant."
+     ]
+    },
+    {
+     "h": "Research evidence: Dollar strengthening, reduction in intermediary leverage, and spillover even with floating rates",
+     "t": [
+      "Eichenbaum and Evans (1995) in the Quarterly Journal of Economics showed that a contractionary U.S. monetary policy shock leads to a persistent and significant strengthening of the dollar in nominal and real terms and creates a persistent deviation from uncovered interest parity in favor of U.S. rates; meaning, the dollar's strengthening is not a one-off event but continues gradually.",
+      "Miranda-Agrippino and Rey (2020) in the Review of Economic Studies showed that U.S. policy shocks create co-movement in international financial variables, the global asset price factor declines significantly after U.S. tightening, and U.S. tightening leads to a significant reduction in the leverage of global financial intermediaries. Countries with floating exchange rates are also exposed to similar financial spillovers.",
+      "Kuttner's (2001) finding also determines the methodology: if a rate change is fully anticipated, the response of yields is near zero. Therefore, not recording a market reaction on the day of the announcement does not mean there is no spillover; the shock may have already been priced in."
+     ]
+    },
+    {
+     "h": "Analytical framework: Estimating the sensitivity of foreign markets to the U.S. unexpected shock",
+     "t": [
+      "Construct the shock: The change in the implied federal funds futures rate or the 2-year U.S. yield within a short window around the announcement; this is the unexpected component in the Kuttner method.",
+      "Define the target variable: The change in the 10-year yield of the destination country, the exchange rate against the dollar, or a stock index, within the same window or over multi-day horizons.",
+      "Estimate the sensitivity coefficient by regressing the change in the target variable on the shock over several sessions; for longer horizons, use Local Projections or VAR.",
+      "Control the coefficient with the simultaneous decision of the destination central bank; in December, all three major banks raised rates, and isolating the share of each is essential.",
+      "Report the global common factor separately; according to Miranda-Agrippino and Rey, part of the spillover occurs through the reduction in intermediary leverage and global risk aversion, not just the rate differential."
+     ]
+    },
+    {
+     "h": "Example using today's data: Rate differentials, expected path, and hypothetical sensitivity",
+     "t": [
+      "Step 1 (Policy rate differential): The midpoint of the Fed range is 4.125%. Its differential with the ECB deposit rate is 1.375 and with the Bank of Japan rate is 2.625 percentage points.",
+      "Step 2 (Long-term yield differential): The 10-year U.S. yield was 5.02%, and according to nai500 citing Yonhap Infomax, the 10-year Japanese yield was 2.6939% on December 18; a 2.33 percentage point differential that supports carry trades funded in yen.",
+      "Step 3 (Expected path): According to The Private Banker, futures contracts on December 11 were pricing in an average rate of 4.64% through June 2027 against the current 4.14%; meaning a 0.5 percentage point increase or two 25-basis-point hikes. Only the deviation of future decisions from this path counts as a shock.",
+      "Step 4 (Cumulative effect on currency): The EUR/USD has reached 1.069 with a one-year change of -9.14%; so a year ago it was about 1.1765. The alignment of this decline with the 7.85% growth of the dollar index is consistent with Eichenbaum and Evans' prediction regarding the persistent strengthening of the dollar after tightening, although it does not prove causality.",
+      "Step 5 (Hypothetical sensitivity): If a session-by-session regression for the 10-year yield of an emerging country gives a hypothetical coefficient of 0.4 and the next Fed decision is 10 basis points more contractionary than expected, the expected change in that yield is 4 basis points; this number is only to demonstrate the method."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "If you do not separate the unexpected shock from the total rate change, you will estimate the sensitivity toward zero; the same point Kuttner demonstrated.",
+      "The simultaneity of decisions by the Fed, the ECB, and the Bank of Japan in one week makes it difficult to isolate spillover from domestic policy; event windows must be short and separate.",
+      "Daily news reports on emerging currencies come from private sources with different methods, and to estimate the coefficient, raw market data is required.",
+      "Spillover coefficients are unstable during crises and may suddenly become large; past numbers are no guarantee of future reactions. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have isolated the unexpected component of the Fed decision using futures or short-term yield data.",
+    "I have chosen the event window to be short and separate from the decisions of other central banks.",
+    "I have estimated the sensitivity over several sessions, not a single event.",
+    "I have controlled for the global common factor and risk aversion in the model.",
+    "I have examined both the policy rate differential and the long-term yield differential."
+   ],
+   "mistakes": [
+    "Using the total rate change instead of the unexpected component.",
+    "Assuming that a floating exchange rate insulates the economy from U.S. financial spillover.",
+    "Attributing the entire one-year movement to a single policy decision.",
+    "Ignoring the simultaneous decision of the destination country's central bank."
+   ],
+   "terms": [
+    [
+     "Global Financial Cycle",
+     "A common factor that synchronizes the prices of risky assets and credit flows across the world and is influenced by U.S. policy."
+    ],
+    [
+     "Monetary Policy Surprise",
+     "The part of a policy decision that was not anticipated in the federal funds futures price."
+    ],
+    [
+     "Uncovered Interest Parity",
+     "The condition stating that the interest rate differential must be offset by the expected change in the exchange rate."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2111,5 +2197,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:21:23+00:00"
+  }
  }
 }

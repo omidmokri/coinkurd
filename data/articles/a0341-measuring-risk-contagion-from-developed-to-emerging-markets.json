@@ -429,6 +429,176 @@
      "هم‌حرکتی جهانی قیمت دارایی‌ها، اهرم و جریان اعتبار که به شوک‌های سیاست پولی آمریکا پاسخ می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Risk Contagion from Developed to Emerging Markets",
+   "dek": "Learn how to separate true risk contagion from constant market interdependence, adjust correlation for volatility spikes, and measure capital flow and FX channels using this month's data.",
+   "sections": [
+    {
+     "h": "Context: Federal Reserve Rate Path and USD 24.2 Billion Outflows from Emerging Debt Funds",
+     "t": [
+      "Following the December meeting, Federal Reserve projections pointed to a continuation of rate hikes into 2027, and futures in mid-December priced in a 50% probability of two consecutive hikes. According to Bank of America data cited by Reuters, five weeks of selling withdrew USD 24.2 billion from emerging market debt funds, averaging USD 4.84 billion per week; the USD 1.4 billion inflow in the final week was only 28.93 percent of this average.",
+      "On an annualized scale, net capital inflows to emerging equities and debt through the end of November stood at USD 101 billion, compared to USD 281 billion in the same period last year, marking a 64.06 percent decrease. As estimated by the same report, these markets have recovered only about 43% of the outflows seen from 2022 to 2024.",
+      "Price reactions were uneven: on December 10, the MSCI Emerging Markets Currency Index fell by about 0.1%, while the MSCI Emerging Markets Index rose 0.3%, and the South African rand weakened by 0.5% against the dollar. Over the one-month period ending December 21, the S&P 500 recorded a change of 2.42 percent, South Korea's KOSPI 8.63 percent, and India's Nifty 0.19 percent."
+     ]
+    },
+    {
+     "h": "Concept: Contagion vs. Interdependence",
+     "t": [
+      "In financial literature, contagion is typically defined as a significant increase in market co-movement following a shock in a single country. Interdependence refers to high co-movement that persists across all periods, whether calm or turbulent. Distinguishing between the two has practical importance: if co-movement increases only during crises, international diversification fails precisely when it is needed most.",
+      "Measurement Challenge: Forbes and Rigobon (2002) demonstrated that the correlation coefficient is conditional on market volatility. When the volatility of the source market surges, the calculated correlation rises even without any change in the transmission mechanism. Their proposed adjustment: the conditional correlation divided by the square root of the expression 1 plus δ multiplied by (1 minus the square of the correlation), where δ is the relative increase in the variance of the source market.",
+      "Primary Transmission Channel from the U.S.: Miranda-Agrippino and Rey (2020) showed that a U.S. monetary policy tightening shock lowers the global common factor for risky asset prices, leading to deleveraging by global financial intermediaries, a retreat in international credit flows, and tighter external financial conditions; countries with floating exchange rates are not immune to these spillovers either."
+     ]
+    },
+    {
+     "h": "Research Evidence: Most \"Contagions\" Have Been Interdependence",
+     "t": [
+      "After adjusting for heteroskedasticity, Forbes and Rigobon found virtually no increase in unconditional correlation during the 1997 Asian crisis, the 1994 Mexican peso devaluation, and the 1987 U.S. market crash. In other words, what was termed \"contagion\" was largely the same perennial co-movement observed during the larger high-volatility period.",
+      "Miranda-Agrippino and Rey identified a global factor that explains a major portion of risky asset price variations worldwide, which declines significantly following U.S. monetary tightening. This finding explains why news regarding the Federal Reserve's rate path shifts capital flows to emerging markets in the absence of any local crisis.",
+      "December data is consistent with both findings: outflows from bond funds (credit channel) and the decline in currencies (financial conditions channel), without emerging market equities following suit on the same day. As Finimize puts it, the rate hike path in 2027 could pressure emerging market currencies even when equities hold their ground."
+     ]
+    },
+    {
+     "h": "Analytical Framework: A Four-Step Contagion Assessment Protocol",
+     "t": [
+      "Define Periods: Pre-define a calm period and a turbulent period based on source market volatility (e.g., the VIX level) rather than after observing the outcome.",
+      "Adjust Correlation: Adjust the turbulent period correlation using the Forbes-Rigobon formula and then compare it with the calm period.",
+      "Disaggregate Channels: Measure fund flows, the currency index, and the equity index separately; contagion may occur in only one channel.",
+      "Country Heterogeneity: Emerging markets are not a monolithic block; record the reaction of each market individually.",
+      "The one-week or one-month return ratio of two markets is not beta. Beta or correlation must be estimated by regression over a large number of simultaneous observations; simple ratios serve only for preliminary descriptions."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Adjusting Correlation for a VIX Spike",
+     "t": [
+      "Step 1 (Source Volatility): The VIX on December 21 was 17.0 with a one-month change of −52.63 percent; thus, one month prior it was approximately 35.89. The implied standard deviation ratio is 2.111 and the variance ratio is 4.456; therefore, δ, representing the relative increase in variance during the turbulent period, equals 3.456.",
+      "Step 2 (Adjustment): Assume that the daily correlation between the U.S. equity index and an emerging market index during that turbulent period was calculated as 0.6 (hypothetical). The adjustment denominator is 3.212 and the squared adjusted correlation is 0.1121; the adjusted correlation becomes approximately 0.3348 (the square root of 0.1121).",
+      "Step 3 (Interpretation): If the calm period correlation is also around 0.3348, the apparent increase in correlation during the turbulent period is entirely the effect of the volatility spike, not contagion. Only if the adjusted correlation is significantly higher than the calm period level do we have evidence of contagion.",
+      "Step 4 (Heterogeneity): In the week ending December 21, the S&P 500 recorded a 5.22 percent change; KOSPI 3.1 percent, and Nifty −1.42 percent. The simple ratio is 0.594 for KOSPI and −0.272 for Nifty. Over the one-year horizon, KOSPI was 19.2 percentage points higher and Nifty 9.24 percentage points lower than the S&P 500; two emerging markets with completely divergent behaviors."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The Forbes-Rigobon adjustment relies on assumptions, including the absence of omitted variables and a clear direction of transmission; if shocks originate from both directions, the adjustment can be misleading.",
+      "The VIX is implied volatility, not realized volatility; use the variance of actual returns across both periods to accurately calculate δ.",
+      "Differences in Asian and U.S. trading hours underestimate contemporaneous daily correlation; use two-day or weekly returns.",
+      "The turbulent period correlation in the hypothetical example is illustrative and none of the calculations constitute a market forecast. This content is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Define calm and turbulent periods prior to calculation and based on source volatility.",
+    "Adjust turbulent period correlation for increases in variance.",
+    "Assess fund flows, currencies, and equities as three distinct channels.",
+    "Control for the effect of U.S. monetary policy as a global common factor.",
+    "Examine each emerging market individually."
+   ],
+   "mistakes": [
+    "Equating an increase in correlation during a crisis with contagion.",
+    "Concluding from a one-week return ratio instead of statistical beta estimation.",
+    "Assuming countries with floating exchange rates are immune to U.S. financial spillovers.",
+    "Ignoring the fund flow channel when the equity index is calm."
+   ],
+   "terms": [
+    [
+     "Contagion",
+     "A significant increase in market co-movement following a shock in a single country, beyond normal levels."
+    ],
+    [
+     "Interdependence",
+     "High and persistent market co-movement across all periods, regardless of crises."
+    ],
+    [
+     "Global Financial Cycle",
+     "The global co-movement of asset prices, leverage, and credit flows that responds to U.S. monetary policy shocks."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی بڵاوبوونەوەی مەترسی لە بازاڕە پێشکەوتووەکانەوە بۆ بازاڕە تازەپێگەیشتووەکان",
+   "dek": "فێربن چۆن «بڵاوبوونەوەی» ڕاستەقینەی مەترسی لە «پەیوەندیی پێکەوەیی» هەمیشەیی بازاڕەکان جیا بکەنەوە، هاوکۆڵێری بۆ بازدانی گۆڕانکارییەکان ڕێکبخەن و کەناڵەکانی ڕۆیشتنی سەرمایە و دراو لە داتاکانی هەمان مانگدا بپێون.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ڕێڕەوی ڕێژەی سووی فیدراڵ ڕیزێڤ و دەرچوونی 24.2 ملیار دۆلار لە سندوقەکانی قەرزی بازاڕە تازەپێگەیشتووەکان",
+     "t": [
+      "دوای کۆبوونەوەی کانوونی یەکەم، پێشبینییەکانی فیدراڵ ڕیزێڤ ئەگەری بەردەوامبوونی بەرزکردنەوەی ڕێژەی سووی لە 2027 خستە ڕوو و لە ناوەڕاستی کانوونی یەکەمدا، بازاڕی داهاتوو (Futures) ئەگەری دوو بەرزکردنەوەی لەدوای یەکی بە 50% نرخاند. بەپێی داتای بانکی ئەمریکا کە ڕۆیتەرز گێڕاویەتەوە، پێنج هەفتە فرۆشتن بووە هۆی دەرچوونی 24.2 ملیار دۆلار لە سندوقەکانی قەرزی بازاڕە تازەپێگەیشتووەکان، واتە بە تێکڕا 4.84 ملیار دۆلار لە هەفتەیەکدا؛ هاتنەژوورەوەی 1.4 ملیار دۆلار لە هەفتەی کۆتاییدا تەنها 28.93 لەسەدی ئەم تێکڕایە بوو.",
+      "لە پێوەرێکی ساڵانەدا، پاکانەی هاتنەژوورەوەی سەرمایە بۆ پشک و قەرزی بازاڕە تازەپێگەیشتووەکان تا کۆتایی تشرینی دووەم 101 ملیار دۆلار بوو، بەرامبەر بە 281 ملیار دۆلار لە هەمان ماوەی ساڵی پێشوو؛ کە دابەزینێکی 64.06 لەسەدییە. بە مەزەندەی هەمان ڕاپۆرت، ئەم بازاڕانە تەنها نزیکەی 43%ی دەرچوونەکانی 2022 تا 2024یان قەرەبوو کردووەتەوە.",
+      "کاردانەوەی نرخەکان یەکگرتوو نەبوو: لە ڕۆژی 10ی کانوونی یەکەمدا، پێنوێنی دراوەکانی بازاڕە تازەپێگەیشتووەکانی MSCI نزیکەی 0.1% دابەزی بەڵام پێنوێنی پشکە تازەپێگەیشتووەکان 0.3% بەرزبووەوە و ڕاندی ئەفریقای باشوور 0.5% بەرامبەر بە دۆلار لاواز بوو. لە ماوەی یەک مانگ تا 21ی کانوونی یەکەم، S&P 500 گۆڕانکارییەکی 2.42 لەسەدی، کۆسپی کۆریا 8.63 لەسەد و نیفتی هیندستان 0.19 لەسەدیان تۆمار کرد."
+     ]
+    },
+    {
+     "h": "چەمک: بڵاوبوونەوە بەرامبەر بە پەیوەندیی پێکەوەیی",
+     "t": [
+      "لە ئەدەبیاتی داراییدا، بڵاوبوونەوە (Contagion) بەزۆری بە زیادبوونی بەرچاوی هاوڕێژەیی بازاڕەکان دوای شۆکێک لە وڵاتێکدا دەوترێت. پەیوەندیی پێکەوەیی (Interdependence) بریتییە لە هاوڕێژەیییەکی بەرز کە لە هەموو سەردەمەکاندا، چ ئارام یان پڕ لە ئاڵۆزی، بوونی هەیە. جیاکردنەوەی ئەم دووانە گرنگیی کردەیی هەیە: ئەگەر هاوڕێژەیی تەنها لە قەیراندا بەرز ببێتەوە، ئەوا فرەچەشنکردنی نێودەوڵەتی هەر لەو کاتەدا شکست دەهێنێت کە زۆرترین پێویستی پێیەتی.",
+      "کێشەی پێوانەکردن: فۆربس و ڕیگۆبۆن (2002) نیشانیان دا کە هاوکۆڵێری (Correlation coefficient) بەستراوەتەوە بە ئاڵۆزیی بازاڕەوە. کاتێک ئاڵۆزیی بازاڕی سەرچاوە باز دەدات، هاوکۆڵێریی پێوانەکراو تەنانەت بەبێ هیچ گۆڕانکارییەک لە میکانیزمی گواستنەوەدا بەرز دەبێتەوە. ڕێکخستنی پێشنیارکراوی ئەوان: هاوکۆڵێریی مەرجدار دابەش بە ڕەگی دووجای دەستەواژەی 1 کۆی δ لێکدانی (1 کەمکردنی دووجای هاوکۆڵێری)، کە δ زیادبوونی ڕێژەیی گۆڕانکاریی (Variance) بازاڕی سەرچاوەیە.",
+      "کەناڵی سەرەکیی گواستنەوە لە ئەمریکاوە: میراندا-ئاگرێپینۆ و ڕەی (2020) نیشانیان دا کە شۆکی توندکردنەوەی سیاسەتی دراویی ئەمریکا وەک هۆکارێکی جیهانیی هاوبەش، نرخی داراییە مەترسیدارەکان دادەبەزێنێت، دەبێتە هۆی کەمکردنەوەی قەرز (Leverage) لەلایەن نێوەندگیرە داراییە جیهانییەکانەوە، پاشەکشەی ڕۆیشتنی قەرزی نێودەوڵەتی و توندتربوونی مەرجە داراییە دەرەکییەکان؛ و وڵاتانی خاوەن ڕێژەی دراوی مەلەوان (Floating exchange rate)یش لەم لافاوە پارێزراو نین."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: زۆربەی «بڵاوبوونەوەکان» پەیوەندیی پێکەوەیی بوون",
+     "t": [
+      "فۆربس و ڕیگۆبۆن دوای ڕێکخستنی نایەکسانیی گۆڕانکاری (Heteroskedasticity)، لە قەیرانی ئاسیا (1997)، دابەزینی بەهای پێزۆی مەکسیک (1994) و داڕمانی بازاڕی ئەمریکا (1987) نزیکەی هیچ زیادبوونێکیان لە هاوکۆڵێریی بێ مەرجدا نەدۆزییەوە. واتە ئەوەی بە «بڵاوبوونەوە» ناودەبرا، بەشێوەیەکی سەرەکی هەمان هاوڕێژەییی هەمیشەیی بوو کە لە سەردەمی پڕ لە ئاڵۆزیی گەورەتردا دەبینرا.",
+      "میراندا-ئاگرێپینۆ و ڕەی هۆکارێکی جیهانییان دەستنیشان کرد کە بەشێکی گرنگی گۆڕانکارییەکانی نرخی داراییە مەترسیدارەکان لە سەرانسەری جیهاندا ڕوون دەکاتەوە و دوای توندکردنەوەی دراویی ئەمریکا بەشێوەیەکی بەرچاو دادەبەزێت. ئەم دۆزینەوەیە ڕوون دەکاتەوە بۆچی هەواڵی ڕێڕەوی ڕێژەی سووی فیدراڵ ڕیزێڤ بەبێ هیچ قەیرانێکی ناوخۆیی، ڕۆیشتنی سەرمایە بۆ بازاڕە تازەپێگەیشتووەکان دەگۆڕێت.",
+      "داتای کانوونی یەکەم لەگەڵ هەردوو دۆزینەوەکەدا گونجاوە: دەرچوون لە سندوقەکانی قەرز (کەناڵی قەرز) و دابەزینی دراوەکان (کەناڵی مەرجە داراییەکان)، بەبێ ئەوەی پشکە تازەپێگەیشتووەکان لە هەمان ڕۆژدا هاوکاری بکەن. بە گوتەی فینیمایز، ڕێڕەوی بەرزکردنەوەی ڕێژەی سوو لە 2027 دەتوانێت دراوە تازەپێگەیشتووەکان بخاتە ژێر گوشارەوە تەنانەت کاتێک پشکەکان خۆڕاگری دەکەن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پڕۆتۆکۆڵی چوار قۆناغیی پێوانی بڵاوبوونەوە",
+     "t": [
+      "دیاریکردنی سەردەمەکان: سەردەمێکی ئارام و سەردەمێکی پڕ لە ئاڵۆزی لەسەر بنەمای ئاڵۆزیی بازاڕی سەرچاوە (بۆ نموونە ئاستی VIX) لەپێشەوە دیاری بکەن، نەک دوای بینینی ئەنجامەکە.",
+      "ڕێکخستنی هاوکۆڵێری: هاوکۆڵێریی سەردەمی پڕ لە ئاڵۆزی بە هاوکێشەی فۆربس-ڕیگۆبۆن ڕێکبخەن و پاشان لەگەڵ سەردەمی ئارامدا بەراوردی بکەن.",
+      "جیاکردنەوەی کەناڵەکان: ڕۆیشتنی سندوقەکان، پێنوێنی دراو و پێنوێنی پشکەکان بەجیا بپێون؛ بڵاوبوونەوە لەوانەیە تەنها لە یەک کەناڵدا ڕوو بدات.",
+      "نایەکجۆریی وڵاتان: بازاڕە تازەپێگەیشتووەکان یەک پارچەی یەکگرتوو نین؛ کاردانەوەی هەر بازاڕێک بەجیا تۆمار بکەن.",
+      "ڕێژەی قازانجی یەک هەفتە یان یەک مانگی دوو بازاڕ، بێتا (Beta) نییە. بێتا یان هاوکۆڵێری دەبێت بە ڕێگرێسیۆن (Regression) لەسەر ژمارەیەکی زۆری بینینی هاوکات مەزەندە بکرێت؛ ڕێژە سادەکان تەنها بۆ وەسفی سەرەتایین."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕێکخستنی هاوکۆڵێری بۆ بازدانی VIX",
+     "t": [
+      "هەنگاوی 1 (ئاڵۆزیی سەرچاوە): VIX لە 21ی کانوونی یەکەم 17.0 بوو لەگەڵ گۆڕانکاریی یەک مانگەی −52.63 لەسەد؛ کەواتە مانگێک پێشتر نزیکەی 35.89 بووە. ڕێژەی لادانی پێوانەییی چاوەڕوانکراو 2.111 و ڕێژەی گۆڕانکاری 4.456ە؛ کەواتە δ، واتە زیادبوونی ڕێژەییی گۆڕانکاری لە سەردەمی پڕ لە ئاڵۆزیدا، یەکسانە بە 3.456.",
+      "هەنگاوی 2 (ڕێکخستن): وای دابنێن هاوکۆڵێریی ڕۆژانەی پێنوێنی پشکەکانی ئەمریکا و پێنوێنێکی تازەپێگەیشتوو لەو سەردەمە پڕ لە ئاڵۆزییەدا 0.6 مەزەندە کرابێت (بە گریمانە). مەخرج (Denominator)ی ڕێکخستن 3.212 و دووجای هاوکۆڵێریی ڕێکخراو 0.1121ە؛ هاوکۆڵێریی ڕێکخراو نزیکەی 0.3348 دەبێت (ڕەگی دووجای 0.1121).",
+      "هەنگاوی 3 (لێکدانەوە): ئەگەر هاوکۆڵێریی سەردەمی ئارامیش نزیکەی 0.3348 بێت، زیادبوونی ڕواڵەتیی هاوکۆڵێری لە سەردەمی پڕ لە ئاڵۆزیدا بەتەواوی کاریگەریی بازدانی ئاڵۆزییە، نەک بڵاوبوونەوە. تەنها ئەگەر هاوکۆڵێریی ڕێکخراو بەشێوەیەکی بەرچاو لە ئاستی سەردەمی ئارام بەرزتر بێت، بەڵگەی بڵاوبوونەوەمان هەیە.",
+      "هەنگاوی 4 (نایەکجۆری): لە هەفتەی کۆتاییهاتوو بە 21ی کانوونی یەکەم، S&P 500 گۆڕانکارییەکی 5.22 لەسەدی هەبوو؛ کۆسپی 3.1 لەسەد و نیفتی −1.42 لەسەد. ڕێژەی سادە بۆ کۆسپی 0.594 و بۆ نیفتی −0.272ە. لە ئاسۆی یەک ساڵدا، کۆسپی 19.2 یەکەی سەدی بەرزتر و نیفتی 9.24 یەکەی سەدی نزمتر لە S&P 500 بوون؛ دوو بازاڕی تازەپێگەیشتوو بە دوو ڕەفتاری تەواو جیاوازەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "ڕێکخستنی فۆربس-ڕیگۆبۆن پشت بە گریمانەکان دەبەستێت، لەوانە نەبوونی گۆڕاوە سڕاوەکان و ئاڕاستەی دیاریکراوی گواستنەوە؛ ئەگەر شۆکەکە لە هەردوو لاوە بێت، ڕێکخستنەکە دەتوانێت چەواشەکار بێت.",
+      "VIX ئاڵۆزیی چاوەڕوانکراوە، نەک ئاڵۆزیی بەدیهاتوو؛ بۆ پێوانەی وردی δ لە گۆڕانکاریی قازانجە ڕاستەقینەکانی دوو سەردەمەکە کەڵک وەربگرن.",
+      "جیاوازیی کاتەکانی مامەڵەکردنی ئاسیا و ئەمریکا هاوکۆڵێریی ڕۆژانەی هاوکات کەم مەزەندە دەکات؛ لە قازانجەکانی دوو ڕۆژە یان هەفتانە کەڵک وەربگرن.",
+      "هاوکۆڵێریی سەردەمی پڕ لە ئاڵۆزی لە نموونەکەدا گریمانەییە و هیچ کام لە ژمێرکارییەکان پێشبینیی بازاڕ نین. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە. ئومێد دەباغچی مکری"
+     ]
+    }
+   ],
+   "checklist": [
+    "سەردەمە ئارام و پڕ لە ئاڵۆزییەکان پێش ژمێرکاری و لەسەر بنەمای ئاڵۆزیی سەرچاوە دیاری بکەن.",
+    "هاوکۆڵێریی سەردەمی پڕ لە ئاڵۆزی بۆ زیادبوونی گۆڕانکاری ڕێکبخەن.",
+    "ڕۆیشتنی سندوقەکان، دراو و پشکەکان وەک سێ کەناڵی جیا بپێون.",
+    "کاریگەریی سیاسەتی دراویی ئەمریکا وەک هۆکارێکی جیهانیی هاوبەش کۆنتڕۆڵ بکەن.",
+    "هەر بازاڕێکی تازەپێگەیشتوو بەجیا لێکۆڵینەوەی بۆ بکەن."
+   ],
+   "mistakes": [
+    "بەرامبەر دانانی زیادبوونی هاوکۆڵێری لە قەیراندا لەگەڵ بڵاوبوونەوەدا.",
+    "ئەنجامگرتن لە ڕێژەی قازانجی یەک هەفتە لەبری مەزەندەی ئاماریی بێتا.",
+    "گریمانەی پارێزراوبوونی وڵاتانی خاوەن ڕێژەی دراوی مەلەوان لە لافاوی دارایی ئەمریکا.",
+    "پشتگوێخستنی کەناڵی ڕۆیشتنی سندوقەکان کاتێک پێنوێنی پشکەکان ئارامە."
+   ],
+   "terms": [
+    [
+     "Contagion",
+     "زیادبوونی بەرچاوی هاوڕێژەییی بازاڕەکان دوای شۆکێک لە وڵاتێکدا، زیاتر لە ئاستی ئاسایی."
+    ],
+    [
+     "Interdependence",
+     "هاوڕێژەییی بەرز و بەردەوامی بازاڕەکان لە هەموو سەردەمەکاندا، بەبێ ڕەچاوکردنی قەیران."
+    ],
+    [
+     "Global Financial Cycle",
+     "هاوڕێژەییی جیهانیی نرخی داراییەکان، قەرز و ڕۆیشتنی قەرز کە بە شۆکەکانی سیاسەتی دراویی ئەمریکا وەڵام دەداتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2101,5 +2271,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:27:38+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:27:40+00:00"
+  }
  }
 }

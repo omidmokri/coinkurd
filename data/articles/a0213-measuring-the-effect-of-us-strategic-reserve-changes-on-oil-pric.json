@@ -455,6 +455,182 @@
      "درصد تغییر مقدار عرضه یا تقاضا به ازای یک درصد تغییر قیمت؛ مخرج تبدیل شوک عرضه به اثر قیمتی."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the Impact of U.S. Strategic Petroleum Reserve Changes on Oil Prices",
+   "dek": "A tutorial on quantifying the impact of U.S. Strategic Petroleum Reserve (SPR) releases and replenishments on prices: from converting barrel volumes to global supply shares to estimating price effects using empirical supply and demand elasticities, based on this week's data.",
+   "sections": [
+    {
+     "h": "Market Context: Lowest Reserve Levels Since 1982 Amid Tanker Attacks",
+     "t": [
+      "The U.S. Strategic Petroleum Reserve reached 270.5 million barrels in the final week of November, its lowest level since August 1982. These reserves stood at 415.4 million barrels in March, representing a decline of 144.9 million barrels in approximately nine months. The release is part of a coordinated global 400-million-barrel program in which the U.S. share was 172 million barrels, or 43 percent.",
+      "According to the EIA, the total capacity of these reserves is 714 million barrels, meaning the storage facilities are currently only about 37.89 percent full. A large portion of the release has been conducted in the form of an \"Exchange\": companies have borrowed oil and must return more than 216 million barrels—44 million barrels more—by late 2028. The Department of Energy has announced a premium on repayments of 25 percent.",
+      "Concurrently, Brent closed at $93.9 on December 22 following its October peak of $116.72, registering a weekly gain of 12.9 percent and an annual gain of 55.28 percent. The short-term catalyst was tanker attacks in the Persian Gulf, which pushed Brent up by 6.2 percent in the week ending December 18. WTI was also recorded at $77.73 on December 15. The question addressed in this article is: what share did the 144.9-million-barrel release have in containing prices?"
+     ]
+    },
+    {
+     "h": "Concept: Converting Released Barrels into a Price Effect",
+     "t": [
+      "A release from strategic reserves constitutes a supply shock: it temporarily increases the daily flow of oil in the market. In a simple supply and demand model, if supply increases by x percent of global production, the logarithmic price change is approximately equal to x divided by the sum of the supply elasticity and the absolute value of the demand elasticity. The smaller these two elasticities are, the larger the price impact of an additional barrel.",
+      "Three distinctions are necessary for accurate measurement:",
+      "Emergency Sales versus Exchanges: In an exchange, oil is returned later with a premium; therefore, today's downward price pressure is accompanied by future upward pressure.",
+      "Anticipated versus Surprising Releases: The portion of the program announced since March has likely already been priced into futures.",
+      "Dominant Shock Type: As Kilian (2009) notes, oil prices are driven by supply shocks, global commodity demand shocks, and oil-market-specific demand shocks, each having a distinct effect; reserve releases respond only to the supply component, not to precautionary demand driven by geopolitical risk."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Real Impact of Releases Has Been \"Moderate\"",
+     "t": [
+      "Kilian and Zhou (2020), utilizing comprehensive global oil market models that incorporate inventory demand, demonstrated that the historical impact of SPR interventions on prices has been \"moderate.\" The cumulative effect of releases following Iraq's invasion of Kuwait in 1990 was a $2 reduction in the real price per barrel after 7 months. Another key finding of theirs: emergency releases lower real prices, but exchanges drive prices higher over the long term.",
+      "Caldara, Cavallo, and Iacoviello (2019), through a narrative analysis of severe production shortfall episodes, estimated the short-term supply elasticity at 0.08 and the demand elasticity at −0.08; their VAR-compatible model version yields elasticities of 0.10 for supply and −0.14 for demand. By their estimation, supply shocks account for approximately 35% of oil price volatility.",
+      "Kilian (2009) showed that the composition of shocks changes over time, which is why simple regressions of macroeconomic variables on oil prices are unstable. The practical takeaway: the effect of a specific release should not be treated as a definitive, fixed historical coefficient."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps to Assess the Impact of the SPR",
+     "t": [
+      "Step One, Converting Inventory to Flow: Divide the inventory reduction by the number of release days to obtain the daily flow.",
+      "Step Two, Normalization: Divide the daily flow by global production (IEA forecast for 2027: 106.9 million barrels per day).",
+      "Step Three, Price Conversion: Divide the supply share by the sum of the elasticities, applying two pairs of elasticities simultaneously for sensitivity analysis.",
+      "Step Four, Repayment Deduction: Convert the returning oil flow from exchanges into future upward price pressure using the same method.",
+      "Do not read the EIA weekly data in isolation; evaluate it against market expectations. In the week ending December 11, commercial inventories declined by 2.1 million barrels to 422.5 million barrels, whereas a Reuters poll had anticipated an increase of 860,000 barrels."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The Impact of the 144.9-Million-Barrel Release on Brent",
+     "t": [
+      "Step 1: Assume the release took place over 260 days from March through the end of November (hypothetical). The average flow amounts to approximately 0.557 million barrels per day. Step 2: This flow is equivalent to 0.521 percent of global production of 106.9 million barrels per day.",
+      "Step 3: Using elasticities of 0.08 and −0.08, the price impact is a reduction of approximately 3.26 percent; using elasticities of 0.10 and −0.14, it is about 2.17 percent. Step 4: Applied to Brent at $93.9, these two figures translate to $3.06 and $2.04 per barrel, respectively.",
+      "The lower estimate ($2.04) aligns with the $2 impact reported by Kilian and Zhou for the 1990 release. Conversely, Brent has fallen by approximately $22.82 from its peak of $116.72 to $93.9; meaning reserve releases account for at most about 13.41 percent of this decline, with the remainder driven by other factors.",
+      "Step 5 (Repayment): If 216 million barrels are returned over 730 days (hypothetically, through late 2028), the reverse flow of 0.296 million barrels per day represents 0.277 percent of global production and, using VAR elasticities, generates roughly 1.15 percent upward pressure on prices—the exact mechanism that makes the long-term impact of exchanges expansionary.",
+      "Step 6 (Program Momentum): The latest weekly decline from 273.5 to 270.5 million barrels—amounting to 3.0 million barrels—corresponds to roughly 0.429 million barrels per day; lower than the 0.557 average. With November and December deliveries concluding, the downward flow impact is tapering off."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Short-term elasticities are historical average estimates and may shift during periods when roughly one-fifth of global supply traverses a high-risk route. Treat the example's result as an approximate range rather than a definitive figure.",
+      "A portion of the program was announced as early as March and has likely been priced in; this simple model does not account for the distinction between anticipated and surprise releases.",
+      "Hedge fund positioning is aggressive on both sides simultaneously: net long bets more than tripled in the week ending December 15; in such an environment, the impact of inventory news can be masked by speculative flows.",
+      "The number of release and repayment days in the example are hypothetical, and none of the calculations constitute a price forecast. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Convert the SPR inventory decline into a daily flow and subsequently into a percentage of global production.",
+    "Evaluate the price impact using at least two pairs of supply and demand elasticities.",
+    "Separate emergency sales from exchanges and calculate the repayment impact independently.",
+    "Compare the release's share against the total price movement to avoid exaggerating its significance.",
+    "Always assess weekly EIA data against market expectations."
+   ],
+   "mistakes": [
+    "Attributing the entire price decline following the October peak to reserve releases.",
+    "Ignoring the 25 percent repayment premium and its future upward price impact.",
+    "Conflating a supply shock with precautionary demand shocks driven by geopolitical risk.",
+    "Interpreting weekly inventory declines without comparing them against the program's average flow."
+   ],
+   "terms": [
+    [
+     "Strategic Petroleum Reserve (SPR)",
+     "U.S. government crude oil reserves maintained to counter supply disruptions, with a full capacity of 714 million barrels."
+    ],
+    [
+     "SPR Exchange",
+     "Lending oil from reserves to companies under the obligation to return it alongside premium barrels."
+    ],
+    [
+     "Price Elasticity of Supply/Demand",
+     "The percentage change in supply or demand quantity for a one percent change in price; the denominator used to convert a supply shock into a price impact."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی گۆڕانکارییەکانی یەدەگی ستراتیژیی ئەمریکا لەسەر نرخی نەوت",
+   "dek": "فێرکاریی چەندێتی‌کردنی کاریگەریی کێشان و گەڕاندنەوەی یەدەگی ستراتیژیی نەوتی ئەمریکا (SPR) لەسەر نرخ: لە گۆڕینی قەبارەی بەرمیل بۆ پشکی خستنەڕووی جیهانی تا خەمڵاندنی کاریگەریی نرخی بە بەکارهێنانی کشانی تاقیکاریی خستنەڕوو و داواکاری، لەسەر داتاکانی ئەم هەفتەیە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: نزمترین ئاستی یەدەگ لە ١٩٨٢ەوە لە ناوەڕاستی هێرشەکان بۆ سەر نەوتهەڵگرەکان",
+     "t": [
+      "یەدەگی ستراتیژیی نەوتی ئەمریکا (Strategic Petroleum Reserve) لە هەفتەی کۆتایی نۆڤەمبەردا گەیشتە ٢٧٠.٥ ملیۆن بەرمیل؛ نزمترین ئاست لە ئۆگەستی ١٩٨٢ەوە. ئەم یەدەگە لە مارسدا ٤١٥.٤ ملیۆن بەرمیل بوو؛ واتە لە ماوەی نزیکەی نۆ مانگدا ١٤٤.٩ ملیۆن بەرمیل کەمی کردووە. کێشانەکە بەشێکە لە بەرنامەی هەماهەنگیی جیهانیی ٤٠٠ ملیۆن بەرمیلی کە پشکی ئەمریکا تێیدا ١٧٢ ملیۆن بەرمیل، واتە ٤٣ لەسەد بوو.",
+      "توانای تەواوی ئەم یەدەگە بەپێی EIA یەکسانە بە ٧١٤ ملیۆن بەرمیل؛ کەواتە کۆگاکان ئێستا تەنها نزیکەی ٣٧.٨٩ لەسەد پڕن. بەشێکی زۆری کێشانەکە بە شێوەی «ئاڵوگۆڕ» (Exchange) ئەنجام دراوە: کۆمپانیاکان نەوتیان قەرز کردووە و دەبێت زیاتر لە ٢١٦ ملیۆن بەرمیل، واتە ٤٤ ملیۆن بەرمیل زیاتر، تا کۆتایی ٢٠٢٨ بیگەڕێننەوە. وەزارەتی وزە سوودی گەڕاندنەوەکەی ٢٥ لەسەد ڕاگەیاندووە.",
+      "هاوکات، برێنت دوای لووتکەی ١١٦.٧٢ دۆلاریی ئۆکتۆبەر، لە ٢٢ی دیسەمبەردا لە ٩٣.٩ دۆلار داخرا؛ بە گەشەی هەفتانەی ١٢.٩ لەسەد و گەشەی ساڵانەی ٥٥.٢٨ لەسەد. پاڵنەری کورتخایەن، هێرشەکان بۆ سەر نەوتهەڵگرەکان لە کەنداوی فارس بوو کە برێنتی لە هەفتەی کۆتاییهاتوو بە ١٨ی دیسەمبەر ٦.٢ لەسەد بەرز کردەوە. WTIیش لە ١٥ی دیسەمبەردا ٧٧.٧٣ دۆلار تۆمار کرابوو. پرسیاری ئەم وتارە: کێشانی ١٤٤.٩ ملیۆن بەرمیلی چ پشکێکی لە کۆنترۆڵکردنی نرخدا هەبووە؟"
+     ]
+    },
+    {
+     "h": "چەمک: گۆڕینی بەرمیلی ئازادکراو بۆ کاریگەریی نرخی",
+     "t": [
+      "کێشان لە یەدەگی ستراتیژی شۆکێکی خستنەڕووە: ڕۆیشتنی ڕۆژانەی نەوت لە بازاڕدا بۆ ماوەیەک بەرز دەکاتەوە. لە مۆدێلێکی سادەی خستنەڕوو و داواکاریدا، ئەگەر خستنەڕوو بە ئەندازەی x لەسەدی بەرهەمهێنانی جیهانی زیاد بکات، گۆڕانی لۆگاریتمیی نرخ بە نزیکەیی یەکسانە بە x دابەش بە کۆی کشانی خستنەڕوو و بەهای ڕەهای کشانی داواکاری. هەرچەند ئەم دوو کێشانە بچووکتر بن، بەرمیلێکی زیادە کاریگەریی نرخیی گەورەتری دەبێت.",
+      "سێ جیاکاری بۆ پێوانەکردنی دروست پێویستن:",
+      "فرۆشتنی بەپەلە بەرامبەر ئاڵوگۆڕ: لە ئاڵوگۆڕدا، نەوت دواتر بە سوودەوە دەگەڕێنرێتەوە؛ کەواتە کاریگەریی کەمکەرەوەی ئەمڕۆ لەگەڵ کاریگەریی زیادکەرەوەی داهاتوودا دەبێت.",
+      "کێشانی پێشبینیکراو بەرامبەر بە لەناکاو: بەشێکی بەرنامەکە کە لە مارسەوە ڕاگەیەندرا بوو، ئەگەری زۆرە پێشتر لە نرخی داهاتووەکاندا ڕەنگیدابێتەوە.",
+      "جۆری شۆکی زاڵ: بە وتەی کیلیان (٢٠٠٩)، نرخی نەوت لە شۆکی خستنەڕوو، شۆکی داواکاریی گشتیی کاڵاکان و شۆکی داواکاریی تایبەتی بازاڕی نەوت کاریگەرە و هەر کامیان کاریگەریی جیاوازی هەیە؛ کێشانی یەدەگ تەنها وەڵامی بەشی خستنەڕوو دەداتەوە، نەک داواکاریی وریایانەی ناشی لە مەترسیی جیۆپۆلیتیکی."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: کاریگەریی ڕاستەقینەی کێشانەکان «مامناوەند» بووە",
+     "t": [
+      "کیلیان و ژۆ (٢٠٢٠) بە مۆدێلە تەواوەکانی بازاڕی جیهانیی نەوت، بە لەخۆگرتنی داواکاریی کۆگاکردن، نیشانیان دا کاریگەریی مێژوویی دەستێوەردانەکانی SPR لەسەر نرخ «مامناوەند» بووە. کاریگەریی کۆکراوەی کێشانەکانی دوای هێرشی عێراق بۆ سەر کوێت لە ١٩٩٠، کەمبوونەوەی ٢ دۆلاریی نرخی ڕاستەقینەی هەر بەرمیلێک بوو دوای ٧ مانگ. دۆزینەوەیەکی گرنگی تریان: کێشانە بەپەلەکان نرخی ڕاستەقینە دادەبەزێنن، بەڵام ئاڵوگۆڕەکان لە درێژخایەندا نرخ بەرز دەکەنەوە.",
+      "کالدارا، کاڤالۆ و یاکۆڤیلۆ (٢٠١٩) بە شیکاریی گێڕانەوەیی قۆناغەکانی دابەزینی توندی بەرهەمهێنان، کشانی کورتخایەنی خستنەڕوویان ٠.٠٨ و کشانی داواکارییان ٠.٠٨- خەمڵاند؛ وەشانی گونجاو لەگەڵ مۆدێلی VARـی ئەوان کشانی ٠.١٠ بۆ خستنەڕوو و ٠.١٤- بۆ داواکارییە. بە خەمڵاندنی ئەوان شۆکەکانی خستنەڕوو نزیکەی ٣٥٪ی گۆڕانی نرخی نەوت ڕوون دەکەنەوە.",
+      "کیلیان (٢٠٠٩) نیشانی دا تێکەڵەی شۆکەکان بە درێژایی کات دەگۆڕێت و هەر بۆیە ڕێگرێسیۆنە سادەکانی گۆڕاوە ماکرۆییەکان لەسەر نرخی نەوت ناجێگیرن. پەیامی پراکتیکی: کاریگەریی کێشانێکی دیاریکراو نابێت بە کۆفیسیێنتێکی جێگیری مێژوویی بە یەکلاکەرەوە دابنرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ پێوانەکردنی کاریگەریی SPR",
+     "t": [
+      "هەنگاوی یەکەم، گۆڕینی یەدەگ بۆ ڕۆیشتن: کەمبوونەوەی یەدەگ دابەش بکە بەسەر ژمارەی ڕۆژەکانی کێشاندا تا ڕۆیشتنی ڕۆژانە بەدەست بێت.",
+      "هەنگاوی دووەم، ئاساییکردنەوە: ڕۆیشتنی ڕۆژانە دابەش بکە بەسەر بەرهەمهێنانی جیهانی (پێشبینیی IEA بۆ ٢٠٢٧: ١٠٦.٩ ملیۆن بەرمیل لە ڕۆژێکدا).",
+      "هەنگاوی سێیەم، گۆڕین بۆ نرخ: پشکی خستنەڕوو دابەش بکە بەسەر کۆی کێشانەکاندا و بۆ هەستیاری، دوو جووت کێشان هاوکات بەکار بهێنە.",
+      "هەنگاوی چوارەم، لێدەرکردنی گەڕاندنەوە: ڕۆیشتنی گەڕانەوەی نەوت لە ئاڵوگۆڕەکاندا بە هەمان ڕێگە بگۆڕە بۆ کاریگەریی زیادکەرەوەی داهاتوو.",
+      "داتای هەفتانەی EIA بە تەنها مەخوێنەرەوە؛ بە چاوەڕوانیی بازاڕ هەڵی بسەنگێنە. لە هەفتەی کۆتاییهاتوو بە ١١ی دیسەمبەر، یەدەگی بازرگانی ٢.١ ملیۆن بەرمیل کەمی کرد و گەیشتە ٤٢٢.٥ ملیۆن بەرمیل، لە کاتێکدا ڕاپرسیی ڕۆیتەرز چاوەڕوانیی زیادبوونی ٨٦٠,٠٠٠ بەرمیلی دەکرد."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کاریگەریی کێشانی ١٤٤.٩ ملیۆن بەرمیلی لەسەر برێنت",
+     "t": [
+      "هەنگاوی ١: گریمانە بکە کێشانەکە لە مارسەوە تا کۆتایی نۆڤەمبەر لە ٢٦٠ ڕۆژدا ئەنجام دراوە (گریمانەیی). ڕۆیشتنی مامناوەند نزیکەی ٠.٥٥٧ ملیۆن بەرمیل لە ڕۆژێکدا دەبێت. هەنگاوی ٢: ئەم ڕۆیشتنە هاوتای ٠.٥٢١ لەسەدی بەرهەمهێنانی جیهانیی ١٠٦.٩ ملیۆن بەرمیلییە.",
+      "هەنگاوی ٣: بە کێشانی ٠.٠٨ و ٠.٠٨-، کاریگەریی نرخی نزیکەی ٣.٢٦ لەسەد دابەزینە؛ بە کێشانی ٠.١٠ و ٠.١٤-، نزیکەی ٢.١٧ لەسەد. هەنگاوی ٤: لەسەر برێنتی ٩٣.٩ دۆلاری، ئەم دوو ژمارەیە بە ڕیز دەبنە ٣.٠٦ و ٢.٠٤ دۆلار بۆ هەر بەرمیلێک.",
+      "خەمڵاندنی نزم (٢.٠٤ دۆلار) لەگەڵ کاریگەریی ٢ دۆلاریی کە کیلیان و ژۆ بۆ کێشانی ١٩٩٠ ڕایانگەیاندبوو گونجاوە. بەرامبەر بەوە، برێنت لە لووتکەی ١١٦.٧٢ دۆلارییەوە تا ٩٣.٩ دۆلار نزیکەی ٢٢.٨٢ دۆلار دابەزیوە؛ واتە کێشانی یەدەگ لە باشترین حاڵەتدا نزیکەی ١٣.٤١ لەسەدی ئەم دابەزینە ڕوون دەکاتەوە و ئەوەی دیکەی پەیوەندی بە هۆکارەکانی ترەوە هەیە.",
+      "هەنگاوی ٥ (گەڕاندنەوە): ئەگەر ٢١٦ ملیۆن بەرمیل لە ٧٣٠ ڕۆژدا (گریمانەیی، تا کۆتایی ٢٠٢٨) بگەڕێنرێتەوە، ڕۆیشتنی پێچەوانەی ٠.٢٩٦ ملیۆن بەرمیل لە ڕۆژێکدا، هاوتای ٠.٢٧٧ لەسەدی بەرهەمهێنانی جیهانییە و بە کێشانەکانی VAR نزیکەی ١.١٥ لەسەد پەستانی زیادکەرەوە لەسەر نرخ دروست دەکات؛ هەمان ئەو میکانیزمەی کە کاریگەریی درێژخایەنی ئاڵوگۆڕەکان زیادکەرەوە دەکات.",
+      "هەنگاوی ٦ (خێرایی بەرنامە): کەمبوونەوەی هەفتانەی کۆتایی لە ٢٧٣.٥ بۆ ٢٧٠.٥ ملیۆن بەرمیل، واتە ٣.٠ ملیۆن بەرمیل، هاوتای نزیکەی ٠.٤٢٩ ملیۆن بەرمیل لە ڕۆژێکدا؛ کەمتر لە مامناوەندی ٠.٥٥٧. بە کۆتاییهاتنی ڕادەستکردنەکانی نۆڤەمبەر و دیسەمبەر، کاریگەریی کەمکەرەوەی ڕۆیشتنەکە لە کەمبوونەوەدایە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "کێشانە کورتخایەنەکان خەمڵاندنی مامناوەندی مێژوویین و لە قۆناغێکدا کە نزیکەی یەک لەسەر پێنجی خستنەڕووی جیهانی لە ڕێگەیەکی پڕمەترسیدا تێدەپەڕێت، لەوانەیە بگۆڕێن. ئەنجامی نموونەکە بە مەودایەکی نزیکەیی بزانە، نەک ژمارەی یەکلاکەرەوە.",
+      "بەشێکی بەرنامەکە لە مارسەوە ڕاگەیەندرا بوو و ئەگەری زۆرە پێشتر نرخەکەی دیاری کرابێت؛ ئەم مۆدێلە سادەیە جیاوازیی کێشانی پێشبینیکراو و لەناکاو لەبەرچاو ناگرێت.",
+      "هەڵوێستوەرگرتنی سندوقەکان هاوکات لە هەردوو لاوە توندە: پوختەی بەڵێنە زیادکەرەوەکان لە هەفتەی کۆتاییهاتوو بە ١٥ی دیسەمبەر زیاتر لە سێ هێندە بوو؛ لە فەزایەکی وادا کاریگەریی هەواڵەکانی یەدەگ دەکرێت بە ڕۆیشتنە سپێکولاسیۆنییەکان داپۆشرێت.",
+      "ژمارەی ڕۆژەکانی کێشان و گەڕاندنەوە لە نموونەکەدا گریمانەیین و هیچ کامیان پێشبینیی نرخ نین. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کەمبوونەوەی یەدەگی SPR بگۆڕە بۆ ڕۆیشتنی ڕۆژانە و پاشان بۆ لەسەدی بەرهەمهێنانی جیهانی.",
+    "کاریگەریی نرخی بە بەکارهێنانی لانیکەم دوو جووت کشانی خستنەڕوو و داواکاری بپێوە.",
+    "کێشانی فرۆشتن لە ئاڵوگۆڕ جیا بکەرەوە و کاریگەریی گەڕاندنەوەکە بە جیا حیساب بکە.",
+    "پشکی کێشانەکە لەگەڵ کۆی جووڵەی نرخ بەراورد بکە تا گرنگییەکەی گەورە نەکرێت.",
+    "داتای هەفتانەی EIA هەمیشە بەرامبەر بە چاوەڕوانیی بازاڕ بخوێنەرەوە."
+   ],
+   "mistakes": [
+    "پاڵدانی کۆی دابەزینی نرخ دوای لووتکەی ئۆکتۆبەر بۆ کێشانی یەدەگ.",
+    "پشتگوێخستنی سوودی گەڕاندنەوەی ٢٥ لەسەدی و کاریگەریی زیادکەرەوەی داهاتووی.",
+    "بە یەک زانینی شۆکی خستنەڕوو لەگەڵ شۆکی داواکاریی وریایانەی ناشی لە مەترسیی جیۆپۆلیتیکی.",
+    "خوێندنەوەی کەمبوونەوەی یەدەگی هەفتانە بەبێ بەراوردکردن لەگەڵ ڕۆیشتنی مامناوەندی بەرنامەکە."
+   ],
+   "terms": [
+    [
+     "Strategic Petroleum Reserve (SPR)",
+     "یەدەگی نەوتی خاوی دەوڵەتی ئەمریکا بۆ ڕووبەڕووبوونەوەی پچڕانی خستنەڕوو، بە توانای تەواوی ٧١٤ ملیۆن بەرمیل."
+    ],
+    [
+     "SPR Exchange",
+     "قەرزدانی نەوت لە یەدەگەوە بۆ کۆمپانیاکان بە بەڵێنی گەڕاندنەوەی لەگەڵ بەرمیلەکانی سوود."
+    ],
+    [
+     "Price Elasticity of Supply/Demand",
+     "لەسەدی گۆڕانی بڕی خستنەڕوو یان داواکاری بەرامبەر بە یەک لەسەد گۆڕانی نرخ؛ مەخرج بۆ گۆڕینی شۆکی خستنەڕوو بۆ کاریگەریی نرخی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1658,5 +1834,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:27:25+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:27:28+00:00"
+  }
  }
 }

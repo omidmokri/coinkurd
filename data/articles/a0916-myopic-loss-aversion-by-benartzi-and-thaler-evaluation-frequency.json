@@ -390,6 +390,96 @@
      "بزرگی بازده اضافی سهام نسبت به اوراق که با ریسک‌گریزی متعارف توضیح‌پذیر نیست."
     ]
    ]
+  },
+  "en": {
+   "title": "Myopic Loss Aversion by Benartzi and Thaler: Frequency of P&L Evaluation and Risk Choice",
+   "dek": "Understand why the more frequently you check your portfolio's profit and loss, the less risk you assume; with a loss aversion coefficient of 2.25, quantify the evaluation horizon effect step by step using laboratory evidence and this week's markets.",
+   "sections": [
+    {
+     "h": "Context: One Asset, Three Horizons, and Three Different Sentiments",
+     "t": [
+      "Bitcoin closed at 48033.77 USD (Tether) on December 22, 2026. Someone looking only at the last day sees a 6.63% gain, and a weekly observer sees an 8.41% gain; however, a monthly observer sees a change of -21.6%, and an annual observer sees a change of -45.8%. The asset is the same, but the subjective experience of the four individuals is entirely different.",
+      "In the stock market, the picture is more uniform: the S&P 500 index closed at 7349.16 units on December 21, growing by 5.22% in a week, 2.42% in a month, and 8.48% in a year. Meanwhile, the VIX volatility index reached 17.0, changing by -52.63% over a month, although it remains 21.43% higher compared to a year ago.",
+      "The behavioral question is: Does the mere number of times an investor looks at these numbers change their decision regarding the level of risk? Benartzi and Thaler's answer is yes."
+     ]
+    },
+    {
+     "h": "Concept: Loss Aversion Plus Short-Term Mental Accounting",
+     "t": [
+      "Loss aversion means greater sensitivity to a loss than to an equivalent gain. Tversky and Kahneman (Journal of Risk and Uncertainty, 1992) estimated the median loss aversion coefficient (λ) at 2.25 and the median power of the value function for gains and losses at 0.88; meaning the pain of a dollar loss is approximately two and a quarter times the pleasure of a dollar gain.",
+      "Benartzi and Thaler (Quarterly Journal of Economics, 1995) combined this trait with \"myopia\": an investor who has a long-term goal but evaluates their portfolio frequently. They termed this combination Myopic Loss Aversion.",
+      "Mechanism: Over a short horizon, the probability of seeing a negative figure for a volatile asset is higher, and every negative figure is weighted by the coefficient λ.",
+      "Consequence: A risky asset looks \"bad\" in the short-term view, and the investor demands a higher risk premium to hold it.",
+      "Difference from Classical Risk Aversion: Here the preference is constant; what changes is the framing and the evaluation frequency."
+     ]
+    },
+    {
+     "h": "Research Evidence: From the Equity Premium Puzzle to Professional Traders",
+     "t": [
+      "Benartzi and Thaler showed through simulation that the magnitude of the equity risk premium is consistent with the estimated parameters of prospect theory if investors evaluate their portfolio annually; as if they make choices with a time horizon of about one year.",
+      "Gneezy and Potters (QJE, 1997) demonstrated in an experiment that the more frequently returns are evaluated, the more risk-averse investors become. Gneezy, Kapteyn, and Potters (Journal of Finance, 2003) tested this same effect in a laboratory market: an asset that paid 150 cents with a 1/3 probability and zero with a 2/3 probability was priced at an average of 49.3 in the high-frequency treatment and 58.4 in the low-frequency treatment.",
+      "Haigh and List (Journal of Finance, 2005) tested Chicago Board of Trade (CBOT) traders to see whether professionals are immune to this bias. The result was the opposite: professional traders exhibited behavior consistent with myopic loss aversion even more than students.",
+      "The shared conclusion of this evidence: experience does not neutralize bias; it is the reporting structure and review frequency that must be managed."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Aligning the Evaluation Horizon with the Decision Horizon",
+     "t": [
+      "Write down your investment horizon and align the performance review frequency with it; daily evaluation of a portfolio with a multi-year horizon is the exact definition of that myopic frame.",
+      "Prefer aggregate reporting over disaggregated reporting; seeing the total portfolio result instead of each individual position reduces the number of mental \"loss-making accounts\".",
+      "Separate risk review from performance review: monitoring stop-losses and leverage can be daily, but judgments regarding asset allocation should not be.",
+      "Before altering the weight of a volatile asset, reassess the same decision on an annual horizon and see if the outcome changes."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The Subjective Value of a Bet and an Asset Across Two Horizons",
+     "t": [
+      "Step 1: Evaluate a hypothetical bet with equal probabilities for a 200 USD gain and a 100 USD loss using a coefficient of 2.25 and a simplified linear value function. The subjective value of a single play of the game is -12.5, and the individual rejects it.",
+      "Step 2: If the same bet is played twice and only the aggregate outcome is observed, the states are 400 USD (one-quarter probability), 100 USD (half probability), and a 200 USD loss (one-quarter probability). The subjective value becomes 37.5 and positive; the preference is identical, just framed with a longer horizon.",
+      "Step 3: For Bitcoin, the weekly observer perceives an 8.41% gain with a weight of 1, whereas the monthly observer experiences a change of -21.6% weighted by 2.25, yielding -48.6 units of subjective value; the annual observer experiences -103.05 units.",
+      "Step 4: In the experimental market of Gneezy, Kapteyn, and Potters, the expected value of the asset was 50 cents. The price difference between the two treatments was 9.1 cents, or about 18.46% relative to the high-frequency treatment price; this gap stems entirely from the difference in evaluation frequency."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Looking less frequently at profit and loss is not a license to ignore risk; in leveraged positions, frequent review of stop-losses and margin requirements is necessary, and myopia here serves as a safeguard rather than a bias.",
+      "The 2.25 coefficient is the median of a laboratory sample and varies greatly among individuals; the calculations above are educational and do not represent any specific individual's actual subjective value.",
+      "Expanding the evaluation horizon does not make a volatile asset low-risk; it merely aligns the decision framework with the actual horizon. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Write down the investment horizon of each portfolio.",
+    "Align the performance review frequency with that horizon.",
+    "Report performance on an aggregate, total-portfolio level.",
+    "Keep daily risk control separate from asset allocation judgment.",
+    "Before changing weights following a drawdown, reassess the decision on an annual horizon."
+   ],
+   "mistakes": [
+    "Making long-term allocation decisions based on one day or one week of volatility.",
+    "Assuming professional experience eliminates myopic loss aversion bias.",
+    "Evaluating individual positions rather than the total portfolio outcome.",
+    "Confusing a lower review frequency with the elimination of risk control."
+   ],
+   "terms": [
+    [
+     "Myopic Loss Aversion",
+     "The combination of heightened loss sensitivity with frequent portfolio evaluation that reduces risk acceptance."
+    ],
+    [
+     "Loss Aversion Coefficient (λ)",
+     "The ratio of the subjective weight of a loss to an equivalent gain; Tversky and Kahneman's estimated median is 2.25."
+    ],
+    [
+     "Evaluation Period",
+     "The time interval at the end of which an individual calculates and experiences profit and loss."
+    ],
+    [
+     "Equity Premium Puzzle",
+     "The magnitude of the excess return of stocks over bonds that cannot be explained by conventional risk aversion."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2068,5 +2158,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:18:36+00:00"
+  }
  }
 }

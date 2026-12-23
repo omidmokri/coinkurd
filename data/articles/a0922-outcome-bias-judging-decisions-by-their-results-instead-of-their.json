@@ -396,6 +396,172 @@
      "اختلاف استانداردشدهٔ دو میانگین؛ در پژوهش‌های سوگیری نتیجه برای سنجش شدت اثر به کار می‌رود."
     ]
    ]
+  },
+  "en": {
+   "title": "Outcome Bias: Evaluating a decision based on the outcome rather than the process",
+   "dek": "Understand why evaluating a trade based on its profit or loss is misleading, recognize the experimental evidence for outcome bias, and calculate with this week's Bitcoin data how many trades are needed to judge a process.",
+   "sections": [
+    {
+     "h": "Context: The week where a single decision made both a \"genius\" and a \"loser\"",
+     "t": [
+      "Bitcoin rose 6.63% in one day on December 22, 2026, closing at 48033.77 Tether, while its one-month change is still -21.6%. The Nasdaq 100 also grew 7.5% in one week to reach 27897.92. In such volatility, an identical decision can lead to significant profit or loss depending on the entry day.",
+      "CryptoQuant estimates that short-term Bitcoin holders, with a realized value of 339.1 billion USD against a market value of 259.5 billion USD, have about 79.6 billion USD in unrealized losses, meaning 23.5% of the cost basis. The natural temptation is to label all these purchases as \"bad decisions\"; this temptation is the subject of this article."
+     ]
+    },
+    {
+     "h": "Concept: Separate decision quality from outcome quality",
+     "t": [
+      "Outcome bias is a phenomenon where decisions that led to a successful outcome are evaluated more favorably than the same decisions with an unsuccessful outcome. In the market, the outcome of a trade depends on two things: process quality (information, logic, position sizing, stop-loss) and randomness.",
+      "A proper evaluation means asking, \"Given the information available before the decision, was the expected value and risk acceptable?\" and not, \"Did it make money?\". This distinction is related to hindsight bias but is not the same: outcome bias occurs even when the evaluator fully knows the outcome was random."
+     ]
+    },
+    {
+     "h": "Research evidence: From the Baron and Hershey experiment to the evaluation of financial managers",
+     "t": [
+      "Baron and Hershey (1988) first demonstrated this effect in an intra-subject experiment with 20 participants. The registered replication by Ayer et al. (2023) with 692 people not only confirmed the direction of the effect but its effect size (d between 0.77 and 1.1) was larger than the original version (0.21 to 0.53). Even those who stated that the outcome should not interfere with the evaluation showed an effect with a d of 0.64.",
+      "Brownback and Kuhn (Games and Economic Behavior, 2019) showed that an employer's judgment of an agent is influenced by luck even when their effort is fully observable; meaning that knowing the process alone does not eliminate the bias.",
+      "Koenig-Kersting, Pollmann, Potters, and Trautmann (Theory and Decision, 2021) showed in three experiments that the evaluation and financial reward of an agent who makes a risky investment decision for another are heavily influenced by the random outcome, and the employer is more satisfied after a random success, even if the agent ignored their instructions.",
+      "The market implication of this bias is shown by Barber et al. (2014): when traders are ranked based on one-year returns, less than 1% of the population predictably and consistently earns abnormal returns after fees; most \"winners\" of a year are the product of outcome, not skill."
+     ]
+    },
+    {
+     "h": "Analytical framework: The four-quadrant evaluation and the pre-decision log",
+     "t": [
+      "Place every trade in one of four quadrants: good process and good outcome (skill or luck), good process and bad outcome (bad luck), bad process and good outcome (dangerous luck), bad process and bad outcome (the real lesson).",
+      "Before entering, write down the hypothesis, estimated probability, stop-loss, target, and position size so that the subsequent evaluation is done with the information of that moment and not with modified memory.",
+      "Tie the judgment of a method to a sufficient sample size; ranking based on short-term returns primarily measures luck.",
+      "When evaluating others, such as a fund manager or a signal provider, first grade the process without seeing the outcome, and then see the outcome."
+     ]
+    },
+    {
+     "h": "Example on today's data: One decision, two outcomes, and the necessary sample size",
+     "t": [
+      "Step 1: Two traders with a hypothetical 10,000 USD position and identical process, one chose to buy and the other to sell Bitcoin one day before the December 22 close. With the one-day change of 6.63%, the first records a 663 USD profit and the second a 663 USD loss; the 1326 USD difference came solely from the random direction of one day.",
+      "Step 2: A hypothetical good process with a 40% win rate and a 2:1 profit-to-loss ratio has an expectation of 0.2R; but the probability of three consecutive losses is 21.6%. A hypothetical bad process with a 60% win rate and a 0.5 ratio has an expectation of -0.1R but brings three consecutive wins with the same 21.6% probability.",
+      "Step 3: The variance of the outcome of each trade in the good process: the deviation of each win from the mean is 1.8R and each loss is 1.2R; the variance becomes 2.16.",
+      "Step 4: For the sample mean to be about two standard errors above zero, the number of trades required is approximately 4 times the variance divided by the square of the expectation: about 216 trades. Judging with 3 or 10 trades is effectively judging the outcome, not the process.",
+      "Step 5: The 23.5% loss of short-term holders alone does not show their purchase had a bad process; the criteria are the information and risk management at the time of purchase. The same logic applies to the 5.22% weekly growth of the S&P 500."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Separating process from outcome is not an excuse to ignore consecutive bad results; if after a sufficient sample the result does not match the estimated expectation, the p and R estimates were likely wrong.",
+      "Praising or blaming oneself or others based on one trade reinforces random risky behavior; the evidence from Koenig-Kersting et al. shows that rewards are also skewed in this direction.",
+      "The hypothetical numbers in this article are only to demonstrate the mechanism and say nothing about the future direction of the market. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before every trade, write down the hypothesis, probability, stop-loss, and size.",
+    "Record every trade in the process and outcome four-quadrant table.",
+    "Postpone the evaluation of the method until a sufficient sample size is reached.",
+    "Grade the process of others before seeing their outcome.",
+    "For every win, estimate the probability of reaching the same result by pure chance."
+   ],
+   "mistakes": [
+    "Concluding from one or several trades that a method is good or bad.",
+    "Following a signal provider just because of a few consecutive wins.",
+    "Rewriting the reason for entry after seeing the outcome.",
+    "Ignoring consecutive bad results with the justification that \"the process was correct\"."
+   ],
+   "terms": [
+    [
+     "Outcome Bias",
+     "Evaluating a decision more favorably simply because its outcome was successful."
+    ],
+    [
+     "Decision Quality",
+     "Decision quality with information and logic available before the outcome, independent of the random consequence."
+    ],
+    [
+     "Effect Size (Cohen's d)",
+     "The standardized difference of two means; used in outcome bias research to measure the intensity of the effect."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "سوگیریی دەرەنجام (Outcome Bias): هەڵسەنگاندنی بڕیار لەسەر بنەمای دەرەنجام نەک پرۆسە",
+   "dek": "تێبگە کە بۆچی هەڵسەنگاندنی مامەڵە لەسەر بنەمای قازانج یان زیانەکەی چەواشەکارانەیە، بەڵگە تاقیکارییەکانی سوگیریی دەرەنجام بناسە و بە داتای ئەم هەفتەیەی بیتکۆین حیساب بکە کە بۆ دادگاییکردنی پرۆسەیەک پێویستت بە چەند مامەڵەیە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ئەو هەفتەیەی کە بڕیارێکی تاک، هەم «نەبەغە» و هەم «دۆڕاو»ی دروست کرد",
+     "t": [
+      "بیتکۆین لە ٢٢ی دیسەمبەری ٢٠٢٦ لە یەک ڕۆژدا ٦.٦٣٪ بەرزبووەوە و لەسەر ٤٨٠٣٣.٧٧ تێدەر داخرا، لە کاتێکدا گۆڕانی مانگانەکەی هێشتا -٢١.٦٪ە. ناسدەک ١٠٠یش لە یەک هەفتەدا ٧.٥٪ گەشەی کرد و گەیشتە ٢٧٨٩٧.٩٢. لەم جۆرە گۆڕانکارییەدا، بڕیارێکی یەکسان بەپێی ڕۆژی چوونەژوورەوە دەکرێت بگاتە قازانج یان زیانی بەرچاو.",
+      "کریتۆکوانت مەزەندەی کردووە خاوەنانی کورتخایەنی بیتکۆین بە بەهای بەدیهاتووی ٣٣٩.١ ملیار دۆلار بەرامبەر بە بەهای بازاڕی ٢٥٩.٥ ملیار دۆلار، نزیکەی ٧٩.٦ ملیار دۆلار زیانی بەدینەهاتوویان هەیە، واتە ٢٣.٥٪ی تێچووی کۆتایی. ئارەزووی سروشتی ئەوەیە کە هەموو ئەم کڕینانە بە «بڕیاری خراپ» ناوببەین؛ هەمان ئەم ئارەزووە بابەتی ئەم وتارەیە."
+     ]
+    },
+    {
+     "h": "چەمک: کوالێتیی بڕیار لە کوالێتیی دەرەنجام جیا بکەرەوە",
+     "t": [
+      "سوگیریی دەرەنجام (Outcome Bias) دیاردەیەکە کە تێیدا ئەو بڕیارانەی گەیشتوونەتە دەرەنجامی سەرکەوتوو، بە خوازراوتر لە هەمان بڕیارەکان بە دەرەنجامی سەرنەکەوتوو هەڵدەسەنگێندرێن. لە بازاڕدا، دەرەنجامی مامەڵەیەک سەر بە دوو شتە: کوالێتیی پرۆسە (زانیاری، لۆژیک، قەبارەی پۆزیسیۆن، سنووری زیان) و ڕێکەوت.",
+      "هەڵسەنگاندنی دروست واتە پرسیارکردن لەوەی «بەو زانیارییانەی پێش بڕیار لەبەردەست بوون، ئایا هیوای بیرکاری و مەترسییەکە قبوڵکراو بوو؟» نەک ئەوەی «ئایا پارەی لێ پەیدا بوو؟». ئەم جیاکارییە لەگەڵ سوگیریی پاشگەزبوونەوە (Hindsight Bias) خزمە بەڵام یەک نییە: سوگیریی دەرەنجام تەنانەت کاتێک ڕوودەدات کە هەڵسەنگێنەر بەتەواوی دەزانێت دەرەنجامەکە بە ڕێکەوت بووە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە تاقیکردنەوەی بارۆن و هێرشییەوە تا هەڵسەنگاندنی بەڕێوەبەرانی دارایی",
+     "t": [
+      "بارۆن و هێرشی (١٩٨٨) بۆ یەکەمجار ئەم کاریگەرییەیان لە تاقیکردنەوەیەکی ناوخۆیی لەگەڵ ٢٠ بەشداربوو نیشاندا. دووبارەکردنەوەی تۆمارکراوی ئایر و هاوکارانی (٢٠٢٣) لەگەڵ ٦٩٢ کەس نەک تەنها ئاراستەی کاریگەرییەکەی پشتڕاست کردەوە، بەڵکو قەبارەی کاریگەرییەکەی (d لە نێوان ٠.٧٧ و ١.١) لە وەشانی سەرەکی (٠.٢١ تا ٠.٥٣) گەورەتر بوو. تەنانەت ئەوانەشی کە وتبوویان دەرەنجام نابێت لە هەڵسەنگاندندا دەستوەردان بکات، کاریگەرییەکیان بە d یەکسان بە ٠.٦٤ نیشاندا.",
+      "براونبێک و کۆهێن (گۆڤاری Games and Economic Behavior، ٢٠١٩) نیشانیاندا دادگاییکردنی خاوەنکار دەربارەی بریکار تەنانەت کاتێک هەوڵەکانی بەتەواوی دەبینرێت، کاریگەریی بەخت و شانس کاری لێ دەکات؛ واتە زانینی پرۆسەکە بەتەنها سوگیرییەکە لەناو نابات.",
+      "کۆنیگ-کرێستینگ، پۆلمان، پۆتەرز و تراوتمن (گۆڤاری Theory and Decision، ٢٠٢١) لە سێ تاقیکردنەوەدا نیشانیاندا هەڵسەنگاندن و پاداشتی دارایی ئەو بریکارەی بڕیاری وەبەرهێنانی پڕمەترسی بۆ کەسێکی تر دەدات، بەتوندی کاریگەریی دەرەنجامی ڕێکەوتی لەسەرە و خاوەنکار دوای سەرکەوتنێکی ڕێکەوت ڕەزامەندی زیاتری هەیە، تەنانەت ئەگەر بریکارەکە فەرمانەکەی پشتگوێ خستبێت.",
+      "دەرەنجامی بازاڕیی ئەم سوگیرییە باربەر و هاوکارانی (٢٠١٤) نیشانی دەدەن: کاتێک مامەڵەکاران لەسەر بنەمای قازانجی یەک ساڵ ڕیزبەندی دەکەن، کەمتر لە ١٪ی دانیشتووان بەشێوەیەکی پێشبینیکراو و جێگیر دوای کرێی مامەڵە قازانجی نائاسایی بەدەست دەهێنن؛ زۆربەی «براوەکانی» یەک ساڵ، بەرهەمی دەرەنجامن نەک لێهاتوویی."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: هەڵسەنگاندنی چوارخانەیی و دەفتەری پێش بڕیار",
+     "t": [
+      "هەر مامەڵەیەک بخەرە یەکێک لە چوار خانەکەوە: پرۆسەی باش و دەرەنجامی باش (لێهاتوویی یان شانس)، پرۆسەی باش و دەرەنجامی خراپ (بەدشانسی)، پرۆسەی خراپ و دەرەنجامی باش (شانسی مەترسیدار)، پرۆسەی خراپ و دەرەنجامی خراپ (وانەی ڕاستەقینە).",
+      "پێش چوونەژوورەوە، گریمانە، ئەگەری مەزەندەکراو، سنووری زیان، ئامانج و قەبارەی پۆزیسیۆن بنووسە تا هەڵسەنگاندنی دواتر بە زانیاریی هەمان سات ئەنجام بدرێت و نەک بە بیرەوەریی دەستکاریکراو.",
+      "دادگاییکردنی ڕێگایەک بە قەبارەی نموونەی پێویستەوە ببەستەرەوە؛ ڕیزبەندی لەسەر بنەمای قازانجی کورتخایەن بەشێوەیەکی سەرەکی شانس دەپێوێت.",
+      "کاتی هەڵسەنگاندنی کەسانی تر، وەک بەڕێوەبەری سندوق یان سیگناڵدەر، سەرەتا پرۆسەکە بەبێ بینینی دەرەنجام نمرە بدە و پاشان دەرەنجامەکە ببینە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: بڕیارێک، دوو دەرەنجام و قەبارەی نموونەی پێویست",
+     "t": [
+      "هەنگاوی ١: دوو مامەڵەکار بە پۆزیسیۆنی گریمانەیی ١٠٠٠٠ دۆلاری و پرۆسەی یەکسان، یەکێکیان کڕین و ئەوی تریان فرۆشتنی بیتکۆینیان ڕۆژێک پێش داخستنی ٢٢ی دیسەمبەر هەڵبژاردووە. بە گۆڕانی ڕۆژانەی ٦.٦٣٪، یەکەم ٦٦٣ دۆلار قازانج و دووەم ٦٦٣ دۆلار زیان تۆمار دەکات؛ جیاوازی ١٣٢٦ دۆلارییەکە تەنها لە ئاراستەی ڕێکەوتی یەک ڕۆژەوە هاتووە.",
+      "هەنگاوی ٢: پرۆسەی باشی گریمانەیی بە ڕێژەی بردنەوەی ٤٠٪ و ڕێژەی قازانج بە زیانی ٢، هیوای ٠.٢Rی هەیە؛ بەڵام ئەگەری سێ دۆڕانی بەدوای یەکی ٢١.٦٪ە. پرۆسەی خراپی گریمانەیی بە ڕێژەی بردنەوەی ٦٠٪ و ڕێژەی ٠.٥، هیوای -٠.١Rی هەیە بەڵام بە هەمان ئەگەری ٢١.٦٪ سێ بردنەوەی بەدوای یەک دێنێت.",
+      "هەنگاوی ٣: بڵاوبوونەوەی دەرەنجامی هەر مامەڵەیەک لە پرۆسەی باشدا: لادانی هەر بردنەوەیەک لە تێکڕا ١.٨R و هەر دۆڕانێک ١.٢Rە؛ ڤاریانس دەبێتە ٢.١٦.",
+      "هەنگاوی ٤: بۆ ئەوەی تێکڕای نموونەکە نزیکەی دوو هەڵەی پێوانەیی بەرزتر لە سفر بێت، ژمارەی مامەڵەی پێویست نزیکەی ٤ جار ڤاریانس دابەش بە چوارگۆشەی هیوا دەبێت: نزیکەی ٢١٦ مامەڵە. دادگاییکردن بە ٣ یان ١٠ مامەڵە بە کردەوە دادگاییکردنی دەرەنجامە، نەک پرۆسە.",
+      "هەنگاوی ٥: زیانی ٢٣.٥٪ی خاوەنانی کورتخایەن بەتەنها نیشان نادات کڕینەکەیان پرۆسەی خراپی هەبووە؛ پێوەر، زانیاری و بەڕێوەبردنی مەترسیی کاتی کڕینە. هەمان لۆژیک دەربارەی گەشەی هەفتانەی ٥.٢٢٪ی S&P 500یش ڕاستە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "جیاکردنەوەی پرۆسە لە دەرەنجام بیانوویەک نییە بۆ پشتگوێخستنی دەرەنجامە خراپەکانی بەدوای یەک؛ ئەگەر دوای نموونەی پێویست دەرەنجامەکە لەگەڵ هیوا مەزەندەکراوەکە نەگونجا، ئەگەری زۆرە مەزەندەی p و R هەڵە بووبێت.",
+      "هاندان یان سەرزەنشتکردنی خۆت یان کەسانی تر لەسەر بنەمای یەک مامەڵە، ڕەفتاری پڕمەترسیی ڕێکەوت بەهێز دەکات؛ بەڵگەکانی کۆنیگ-کرێستینگ و هاوکارانی نیشانی دەدات پاداشتەکانیش بەرەو هەمان ئاراستە لار دەبنەوە.",
+      "ژمارە گریمانەیییەکانی ئەم وتارە تەنها بۆ نیشاندانی سازوکارەکەن و هیچ شتێک دەربارەی ئاراستەی داهاتووی بازاڕ ناڵێن. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش هەر مامەڵەیەک گریمانە، ئەگەر، سنووری زیان و قەبارە بنووسە.",
+    "هەر مامەڵەیەک لە خشتەی چوارخانەیی پرۆسە و دەرەنجام تۆمار بکە.",
+    "هەڵسەنگاندنی ڕێگاکە تا گەیشتن بە قەبارەی نموونەی پێویست دوابخە.",
+    "پرۆسەی کەسانی تر پێش بینینی دەرەنجامەکەیان نمرە بدە.",
+    "بۆ هەر بردنەوەیەک، ئەگەری گەیشتن بە هەمان دەرەنجام بە شانس بەتەنها مەزەندە بکە."
+   ],
+   "mistakes": [
+    "دەرەنجام وەرگرتن لە یەک یان چەند مامەڵەیەک کە ڕێگاکە باش یان خراپە.",
+    "شوێنکەوتنی سیگناڵدەر تەنها لەبەر چەند بردنەوەیەکی بەدوای یەک.",
+    "نووسینەوەی هۆکاری چوونەژوورەوە دوای بینینی دەرەنجام.",
+    "بێباکیی بەرامبەر دەرەنجامە خراپەکانی بەدوای یەک بەو پاساوەی کە «پرۆسەکە دروست بوو»."
+   ],
+   "terms": [
+    [
+     "Outcome Bias",
+     "هەڵسەنگاندنی خوازراوتری بڕیارێک تەنها لەبەر ئەوەی دەرەنجامەکەی سەرکەوتوو بووە."
+    ],
+    [
+     "Decision Quality",
+     "کوالێتیی بڕیار بە زانیاری و لۆژیکی لەبەردەست پێش دەرەنجام، سەربەخۆ لە دەرەنجامی ڕێکەوت."
+    ],
+    [
+     "Effect Size (Cohen's d)",
+     "جیاوازیی ستانداردکراوی دوو تێکڕا؛ لە توێژینەوەکانی سوگیریی دەرەنجام بۆ پێوانی توندیی کاریگەری بەکاردێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2072,5 +2238,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:25:35+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:25:44+00:00"
+  }
  }
 }

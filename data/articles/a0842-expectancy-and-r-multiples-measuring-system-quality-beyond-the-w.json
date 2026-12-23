@@ -416,6 +416,174 @@
      "وابستگی نتیجهٔ هر دوره به دوره‌های قبل که برآوردهای آماری عملکرد را منحرف می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Expectancy and R-Multiple: Measuring System Quality Beyond Win Rate",
+   "dek": "A guide to quantifying the quality of a trading system: learn why win rate alone is misleading, how to normalize all trade results using the R risk unit, calculate expectancy after costs, and estimate the number of trades required for statistical confidence using Bitcoin data from December 2026.",
+   "sections": [
+    {
+     "h": "Context: Sharp Crypto Spikes and the Temptation of High Win Rates",
+     "t": [
+      "On December 22, 2026, Bitcoin closed at $48033.77 with a single-day jump of 6.63%, bringing its weekly gain to 8.41%; Ethereum rose 11.99% in a week. However, the one-year change for Bitcoin is -45.8% and for Ethereum -48.6%. According to The Motley Fool, Bitcoin had reached a two-week low near $42450 on the Wednesday evening before December 17, prior to this rebound. In the stock market, the S&P 500 and Nasdaq 100 also grew by 5.22% and 7.5% respectively in the week ending December 21.",
+      "In such a market, many traders evaluate the quality of their method based on Win Rate after a few profitable trades in a bullish week. However, the win rate says nothing about the size of gains versus the size of losses; a system where most trades are profitable can be loss-making in the long run, and a system where less than half of the trades are profitable can be profitable."
+     ]
+    },
+    {
+     "h": "Concept: The R Risk Unit and Expectancy in R",
+     "t": [
+      "R (Risk Unit) is the amount lost if a trade's stop-loss is triggered; that is, the distance to the stop-loss multiplied by the position size. The result of each trade is expressed as an R-Multiple: a profit twice the initial risk equals 2R, and a total loss equals -1R. This normalizes trades with different sizes, assets, and volatility.",
+      "Expectancy is the weighted average of results in R: win rate multiplied by average gain in R, minus loss rate multiplied by average loss in R. Positive expectancy is a necessary condition for profitability, but it is not sufficient; it must remain positive after costs and be statistically distinguishable from zero. The break-even win rate is also derived from the ratio of average loss divided by the sum of average gain and average loss."
+     ]
+    },
+    {
+     "h": "Research Evidence: Costs, Dispersion, and Statistical Error",
+     "t": [
+      "Barber, Lee, Liu, and Odean in the Journal of Financial Markets (2014) examined Taiwanese day traders from 1992 to 2006: the top 500 traders had a daily return of 61.3 basis points before fees and 37.9 basis points after fees in the following year, while the lowest-ranked traders earned -11.5 and -28.9 basis points respectively; less than 1% of the day trader population had predictably positive abnormal returns after fees.",
+      "Chague, De-Losso, and Giovannetti examined all individuals who began day trading in the Brazilian stock futures market between 2013 and 2015 and continued for at least 300 days: 97% lost money, only 0.4% earned more than a bank teller ($54 per day), and the top individual earned only $310 per day with a standard deviation of $2560. This is the issue of small expectancy versus large dispersion.",
+      "Lo in the Financial Analysts Journal (2002) showed that the monthly Sharpe ratio cannot be annualized by multiplying by the square root of 12 except under specific conditions, and due to the serial correlation of returns, the annual Sharpe may be overestimated by up to 65%. The same logic applies to expectancy: if R results are serially dependent (winning and losing streaks), the estimation error is larger than what simple formulas suggest."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Layers of System Evaluation",
+     "t": [
+      "Layer 1, Normalization: Before entering, determine R in dollars and record each result as an R-multiple.",
+      "Layer 2, Gross and Net Expectancy: Subtract the commission, spread, and slippage of each trade in R from the expectancy; the gap in returns before and after fees in the data by Barber et al. shows that this layer is decisive.",
+      "Layer 3, Break-even Win Rate: Compare the actual win rate with the break-even win rate derived from the profit-to-loss ratio; the margin between these two is the system's margin of safety.",
+      "Layer 4, Statistical Confidence: Calculate the ratio of expectancy to the standard deviation of R results and estimate the number of trades required to distinguish from zero."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Two Hypothetical Systems on Bitcoin",
+     "t": [
+      "Step 1, Defining R: In a hypothetical $10000 account with 1% risk, 1R equals $100. If the stop-loss distance is taken as the 6.63% single-day jump of December 22, the position size is $1508.30 and the stop-loss distance at the price of $48033.77 is about $3184.64.",
+      "Step 2, Expectancy: System A (hypothetical) with a 40% win rate, 2.5R average gain, and 1R average loss has an expectancy of 0.40R. System B (hypothetical) with a 70% win rate, 0.5R average gain, and 1.5R average loss has an expectancy of -0.10R. Step 3, Break-even Win Rate: For System A it is 28.57% and for System B it is 75%; A is 11.43 percentage points above break-even and B is 5 percentage points below it.",
+      "Step 4, Cost Impact: In the data by Barber et al., fees consume 38.17% of the top traders' pre-fee returns. For System A with a hypothetical round-trip cost of 0.1% on a $1508.30 position, the cost per trade is $1.51 or 0.0151R, and the net expectancy reaches 0.3849R; in 100 trades, that is 38.49R or $3849, without considering slippage.",
+      "Step 5, Statistical Confidence: For the top individual in the Brazilian sample, the ratio of mean to standard deviation of daily income is 0.1211; to reach a t-statistic of about 2, approximately 272.75 days of data are needed. For System A with a hypothetical standard deviation of 1.6R for results, this ratio is 0.25 and at least 64 trades are required, assuming independence of results which, according to Lo's warning, may not hold."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "All parameters of systems A and B are hypothetical, and using the single-day jump as the stop-loss distance is only to demonstrate the method. In the crypto market, price gaps and slippage can make the actual loss larger than -1R and destroy the expectancy calculated on paper.",
+      "Historical expectancy is not a prediction of the future; the Brazilian and Taiwanese evidence shows that the majority of day traders lose money after costs, and distinguishing skill from luck requires a vast amount of data. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before every entry, specify R in dollars and the stop-loss distance.",
+    "Record the result of each trade as an R-multiple in the trading journal.",
+    "Calculate expectancy after deducting commissions, spreads, and slippage.",
+    "Compare the actual win rate with the break-even win rate.",
+    "Estimate the ratio of expectancy to the standard deviation of R and the number of trades required for statistical confidence."
+   ],
+   "mistakes": [
+    "Judging a system only by win rate and without the size of gains and losses.",
+    "Ignoring costs in expectancy, while they can consume a large portion of gross returns.",
+    "Drawing conclusions from a small number of trades in a bullish week.",
+    "Assuming independence of trade results while winning and losing streaks are dependent."
+   ],
+   "terms": [
+    [
+     "R-Multiple",
+     "The result of a trade divided by its initial risk; a total loss to the stop-loss equals -1R."
+    ],
+    [
+     "Expectancy",
+     "The weighted average of results in R: win rate multiplied by average gain minus loss rate multiplied by average loss."
+    ],
+    [
+     "Breakeven Win Rate",
+     "The win rate at which expectancy becomes zero, derived from the ratio of average loss to the sum of average gain and loss."
+    ],
+    [
+     "Serial Correlation",
+     "The dependence of each period's result on previous periods, which biases statistical performance estimates."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئومێد ڕیازی (Expectancy) و R-Multiple: پێوانی کوالێتیی سیستەم لە دەرەوەی ڕێژەی بردنەوە",
+   "dek": "فێرکاریی پێوانەکردنی کوالێتیی سیستەمێکی مامەڵەکردن: فێربن بۆچی ڕێژەی بردنەوە بە تەنیا چەواشەکەرە، چۆن بە بەکارهێنانی یەکەی مەترسیی R ئەنجامی هەموو مامەڵەکان هاوتەریب بکەن، ئومێدی ڕیازی دوای تێچووەکان بپێون و بە بەکارهێنانی داتای بیتکۆین لە کانوونی یەکەمی 2026، ئەو ژمارەیەی مامەڵەکان مەزەندە بکەن کە بۆ متمانەی ئاماری پێویستە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بازدانە خێراکانی کریپتۆ و تەمای ڕێژەی بردنەوەی بەرز",
+     "t": [
+      "بیتکۆین لە ڕۆژی 22ی کانوونی یەکەمی 2026 بە بازدانێکی ڕۆژانەی 6.63 لەسەد لەسەر 48033.77 دۆلار داخرا و گەشەی هەفتانەکەی گەیشتە 8.41 لەسەد؛ ئیتریۆم لە یەک هەفتەدا 11.99 لەسەد بەرز بووەوە. لەگەڵ ئەوەشدا گۆڕانی ساڵانەی بیتکۆین -45.8 لەسەد و ئیتریۆم -48.6 لەسەد بوو. بەپێی ڕاپۆرتی Motley Fool، بیتکۆین پێش ئەو گەڕانەوەیە، ئێوارەی چوارشەممەی پێش 17ی کانوونی یەکەم گەیشتبووە نزمترین ئاستی دوو هەفتەیی نزیک 42450 دۆلار. لە بازاڕی پشکەکانیشدا S&P 500 و Nasdaq 100 لە هەفتەی کۆتاییهاتوو بە 21ی کانوونی یەکەم بە ڕیز 5.22 و 7.5 لەسەد گەشەیان کرد.",
+      "لە بازاڕێکی وادا زۆرێک لە مامەڵەکاران دوای چەند مامەڵەیەکی قازانجدار لە هەفتەیەکی بەرزبوونەوەدا، کوالێتیی شێوازەکەیان بە ڕێژەی بردنەوە (Win Rate) دەپێون. بەڵام ڕێژەی بردنەوە هیچ شتێک لەبارەی قەبارەی قازانجەکان بەرامبەر قەبارەی زیانەکان ناڵێت؛ سیستەمێک کە زۆربەی مامەڵەکانی قازانجدارە دەکرێت لە درێژخایەندا زیانبەخش بێت و سیستەمێک کە کەمتر لە نیوەی مامەڵەکانی قازانجدارە، قازانجدار بێت."
+     ]
+    },
+    {
+     "h": "چەمک: یەکەی مەترسیی R و ئومێدی ڕیازی بەپێی R",
+     "t": [
+      "R (یەکەی مەترسی) ئەو بڕە پارەیەیە کە ئەگەر سنووری زیانی مامەڵەیەک چالاک ببێت لەدەست دەچێت؛ واتە مەودای چوونەژوورەوە تا سنووری زیان لێکدانی قەبارەی پۆزیشن. ئەنجامی هەر مامەڵەیەک بەپێی لێکدەرەوەی R (R-Multiple) دەردەبڕدرێت: قازانجی دوو هێندەی مەترسیی سەرەتایی یەکسانە بە 2R و زیانی تەواو یەکسانە بە -1R. ئەم کارە مامەڵەکان بە قەبارە، دارایی و ناجێگیریی جیاوازەوە هاوتەریب دەکات.",
+      "ئومێدی ڕیازی (Expectancy) تێکڕای کێشدارکراوی ئەنجامەکانە بەپێی R: ڕێژەی بردنەوە لێکدانی تێکڕای قازانج بەپێی R، کەمکردنەوەی ڕێژەی دۆڕاندن لێکدانی تێکڕای زیان بەپێی R. ئومێدی ڕیازیی ئەرێنی مەرجی پێویستە بۆ قازانجکردن، بەڵام بەس نییە؛ دەبێت دوای تێچووەکان ئەرێنی بمێنێتەوە و لە ڕووی ئامارییەوە لە سفر جیاواز بێت. ڕێژەی بردنەوەی سەربەسەر (Break-even) لە پەیوەندیی تێکڕای زیان دابەشکردنی سەر کۆی تێکڕای قازانج و تێکڕای زیان بەدەست دێت."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: تێچوو، بڵاوبوونەوە و هەڵەی ئاماری",
+     "t": [
+      "Barber، Lee، Liu و Odean لە Journal of Financial Markets (2014) مامەڵەکارانی ڕۆژانەی تایوانیان لە 1992 تا 2006 لێکۆڵینەوە لێ کرد: 500 مامەڵەکاری پلە یەک لە ساڵی دواتردا گەڕانەوەی ڕۆژانەی 61.3 یەکەی بنەڕەتی پێش کرێی مامەڵە و 37.9 یەکەی بنەڕەتی دوای کرێی مامەڵەیان هەبوو، لە کاتێکدا مامەڵەکارانی پلە نزم بە ڕیز -11.5 و -28.9 یەکەی بنەڕەتییان بەدەستهێنا؛ کەمتر لە 1 لەسەدی کۆمەڵگەی مامەڵەکارانی ڕۆژانە بە شێوەیەکی پێشبینیکراو گەڕانەوەی نائاسایی ئەرێنی دوای کرێی مامەڵەیان هەبوو.",
+      "Chague، De-Losso و Giovannetti هەموو ئەو کەسانەیان لێکۆڵینەوە لێ کرد کە لە نێوان 2013 و 2015 مامەڵەکردنی ڕۆژانەیان لە بازاڕی داهاتووی پشکەکانی بەڕازیل دەست پێ کرد و لانیکەم 300 ڕۆژ بەردەوام بوون: 97 لەسەد زیانیان کرد، تەنیا 0.4 لەسەد زیاتر لە کارمەندێکی بانکی (54 دۆلار لە ڕۆژێکدا) داهاتیان هەبوو و کەسی پلە یەک تەنیا 310 دۆلار لە ڕۆژێکدا بە لادانی پێوانەیی 2560 دۆلار بەدەستهێنا. ئەمە هەمان کێشەی ئومێدی ڕیازیی بچووک بەرامبەر بڵاوبوونەوەی گەورەیە.",
+      "Lo لە Financial Analysts Journal (2002) نیشانی دا ڕێژەی شارپی مانگانە تەنیا لە بارودۆخی تایبەتدا نەبێت ناکرێت بە لێکدان لە ڕیشەی 12 ساڵانە بکرێت و بەهۆی پەیوەندیی زنجیرەیی گەڕانەوەکان، شارپی ساڵانە ڕەنگە تا 65 لەسەد بە هەڵە بە زیاتر مەزەندە بکرێت. هەمان لۆژیک بۆ ئومێدی ڕیازییش ڕاستە: ئەگەر ئەنجامەکانی R بەدوای یەکدا بە یەکەوە پەیوەست بن (زنجیرەی بردنەوە و دۆڕاندن)، هەڵەی مەزەندەکردن لەوەی فۆرموولە سادەکان نیشانی دەدەن گەورەترە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار چینی هەڵسەنگاندنی سیستەم",
+     "t": [
+      "چینی 1، هاوتەریبکردن: پێش چوونەژوورەوە، R بەپێی دۆلار دیاری بکەن و هەر ئەنجامێک بەپێی لێکدەرەوەی R تۆمار بکەن.",
+      "چینی 2، ئومێدی ڕیازیی ناخالص و خالص: کرێی مامەڵە، سپرێد و خلیسکانی هەر مامەڵەیەک بەپێی R لە ئومێدی ڕیازی کەم بکەنەوە؛ کەلێنی گەڕانەوەی پێش و دوای کرێی مامەڵە لە داتاکانی Barber و هاوکاران نیشانی دەدات ئەم چینە یەکلاکەرەوەیە.",
+      "چینی 3، ڕێژەی بردنەوەی سەربەسەر: ڕێژەی بردنەوەی ڕاستەقینە لەگەڵ ڕێژەی بردنەوەی سەربەسەری بەدەستهاتوو لە ڕێژەی قازانج بە زیان بەراورد بکەن؛ مەودای نێوان ئەم دووانە، مەودای سەلامەتیی سیستەمەکەیە.",
+      "چینی 4، متمانەی ئاماری: ڕێژەی ئومێدی ڕیازی بەسەر لادانی پێوانەیی ئەنجامەکانی R هەژمار بکەن و ئەو ژمارەیەی مامەڵەکان مەزەندە بکەن کە بۆ جیاکردنەوە لە سفر پێویستە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دوو سیستەمی گریمانەیی لەسەر بیتکۆین",
+     "t": [
+      "هەنگاوی 1، پێناسەی R: لە هەژماری گریمانەیی 10000 دۆلاری بە مەترسیی 1 لەسەد، 1R یەکسانە بە 100 دۆلار. ئەگەر مەودای سنووری زیان یەکسان بە بازدانی ڕۆژانەی 6.63 لەسەدی 22ی کانوونی یەکەم وەربگیرێت، قەبارەی پۆزیشن 1508.30 دۆلار و مەودای سنووری زیان لە نرخی 48033.77 دۆلار نزیکەی 3184.64 دۆلارە.",
+      "هەنگاوی 2، ئومێدی ڕیازی: سیستەمی الف (گریمانەیی) بە ڕێژەی بردنەوەی 40 لەسەد، تێکڕای قازانجی 2.5R و تێکڕای زیانی 1R ئومێدی ڕیازیی 0.40R هەیە. سیستەمی ب (گریمانەیی) بە ڕێژەی بردنەوەی 70 لەسەد، تێکڕای قازانجی 0.5R و تێکڕای زیانی 1.5R ئومێدی ڕیازیی -0.10R هەیە. هەنگاوی 3، ڕێژەی بردنەوەی سەربەسەر: بۆ سیستەمی الف 28.57 لەسەد و بۆ سیستەمی ب 75 لەسەد؛ الف 11.43 یەکەی لەسەدی لە سەربەسەر بەرزترە و ب 5 یەکەی لەسەدی لە خوارەوەی ئەوەیە.",
+      "هەنگاوی 4، کاریگەریی تێچوو: لە داتای Barber و هاوکاران، کرێی مامەڵە 38.17 لەسەدی گەڕانەوەی پێش کرێی مامەڵەی مامەڵەکارانی پلە یەک دەبات. بۆ سیستەمی الف بە تێچووی هاتووچۆی گریمانەیی 0.1 لەسەد لەسەر پۆزیشنی 1508.30 دۆلاری، تێچووی هەر مامەڵەیەک 1.51 دۆلار یان 0.0151Rە و ئومێدی ڕیازیی خالص دەگاتە 0.3849R؛ لە 100 مامەڵەدا واتە 38.49R یان 3849 دۆلار، بەبێ لەبەرچاوگرتنی خلیسکان.",
+      "هەنگاوی 5، متمانەی ئاماری: بۆ کەسی پلە یەکی نموونەی بەڕازیلی، ڕێژەی تێکڕا بەسەر لادانی پێوانەیی داهاتی ڕۆژانە 0.1211ە؛ بۆ گەیشتن بە ئامارەی t نزیکەی 2، پێویست بە نزیکەی 272.75 ڕۆژ داتا هەیە. بۆ سیستەمی الف بە لادانی پێوانەیی گریمانەیی 1.6R بۆ ئەنجامەکان، ئەم ڕێژەیە 0.25ە و لانیکەم 64 مامەڵە پێویستە، بە گریمانەی سەربەخۆیی ئەنجامەکان کە بەپێی ئاگاداریی Lo ڕەنگە نەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان دوور بکەونەوە",
+     "t": [
+      "هەموو پارامەترەکانی سیستەمەکانی الف و ب گریمانەیین و بەکارهێنانی بازدانی ڕۆژانە وەک مەودای سنووری زیان تەنیا بۆ نیشاندانی شێوازەکەیە. لە بازاڕی کریپتۆدا کەلێنی نرخ و خلیسکان دەکرێت زیانی ڕاستەقینە لە -1R گەورەتر بکات و ئومێدی ڕیازیی هەژمارکراو لەسەر کاغەز لەناو ببات.",
+      "ئومێدی ڕیازیی مێژوویی پێشبینیکەری داهاتوو نییە؛ بەڵگەکانی بەڕازیل و تایوان نیشانی دەدات زۆربەی مامەڵەکارانی ڕۆژانە دوای تێچووەکان زیان دەکەن و ناسینەوەی لێهاتوویی لە بەخت پێویستی بە داتای زۆر زۆر هەیە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش هەر چوونەژوورەوەیەک، R بەپێی دۆلار و مەودای سنووری زیان دیاری بکەن.",
+    "ئەنجامی هەر مامەڵەیەک بەپێی لێکدەرەوەی R لە دەفتەری مامەڵەکان تۆمار بکەن.",
+    "ئومێدی ڕیازی دوای کەمکردنەوەی کرێی مامەڵە، سپرێد و خلیسکان هەژمار بکەن.",
+    "ڕێژەی بردنەوەی ڕاستەقینە لەگەڵ ڕێژەی بردنەوەی سەربەسەر بەراورد بکەن.",
+    "ڕێژەی ئومێدی ڕیازی بەسەر لادانی پێوانەیی R و ژمارەی مامەڵەی پێویست بۆ متمانەی ئاماری مەزەندە بکەن."
+   ],
+   "mistakes": [
+    "دادوەری لەسەر سیستەم تەنیا بە ڕێژەی بردنەوە و بەبێ قەبارەی قازانج و زیان.",
+    "پشتگوێخستنی تێچووەکان لە ئومێدی ڕیازیدا، لە کاتێکدا دەکرێت بەشێکی گەورەی گەڕانەوەی ناخالص ببەن.",
+    "دەرەنجامگرتن لە ژمارەیەکی کەم لە مامەڵە لە هەفتەیەکی بەرزبوونەوەدا.",
+    "گریمانەی سەربەخۆیی ئەنجامی مامەڵەکان لە کاتێکدا زنجیرەی بردنەوە و دۆڕاندن بە یەکەوە پەیوەستن."
+   ],
+   "terms": [
+    [
+     "R-Multiple",
+     "ئەنجامی یەک مامەڵە دابەشکردنی سەر مەترسیی سەرەتاییەکەی؛ زیانی تەواو تا سنووری زیان یەکسانە بە -1R."
+    ],
+    [
+     "Expectancy",
+     "تێکڕای کێشدارکراوی ئەنجامەکان بەپێی R: ڕێژەی بردنەوە لێکدانی تێکڕای قازانج کەمکردنەوەی ڕێژەی دۆڕاندن لێکدانی تێکڕای زیان."
+    ],
+    [
+     "Breakeven Win Rate",
+     "ڕێژەی بردنەوەیەک کە تێیدا ئومێدی ڕیازی سفر دەبێت و لە ڕێژەی تێکڕای زیان بەسەر کۆی تێکڕای قازانج و زیان بەدەست دێت."
+    ],
+    [
+     "Serial Correlation",
+     "پەیوەستبوونی ئەنجامی هەر خولێک بە خولەکانی پێشوو کە مەزەندە ئامارییەکانی کارکردن لادەدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2092,5 +2260,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:24:22+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:24:31+00:00"
+  }
  }
 }

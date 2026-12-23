@@ -427,6 +427,91 @@
      "مدل همبستگی شرطی پویا که GARCH تک‌متغیره را با مدلی صرفه‌جو برای همبستگی ترکیب می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Volatility Spillover from the Energy Market to Industrial Metals",
+   "dek": "Educational Guide to Volatility Spillover Quantification: Learn how oil and gas shocks are transmitted through channels to the volatility of copper and other industrial metals, how the Diebold-Yilmaz spillover index is constructed from forecast error variance decomposition, and what picture emerges from this week's data.",
+   "sections": [
+    {
+     "h": "Market Context: A 6.2% Surge in Brent, a Collapse in Gas, and Quiet Copper",
+     "t": [
+      "According to Nation Thailand, Brent crude rose 6.2% in the week ending December 18 following attacks on at least 8 tankers within 24 hours, settling at $90.02, whereas it had hit a four-month low of $82.61 on December 15. The distance from the low to the weekly close is 8.97%.",
+      "In the gas market, the direction was reversed: according to Energy News Beat, the January natural gas futures contract dropped 7.44% on December 17 from $3.897 to $3.607, as inventories stood at 3756 billion cubic feet, 219 billion cubic feet above the five-year average.",
+      "According to site data, WTI oil on December 15 stood at $77.73 with a one-month change of -15.47%, natural gas on December 22 with a weekly change of -7.09% at $3.579, and copper with a weekly change of 2.77% at $5.3885 per pound. Energy was volatile and base metals were relatively quiet; the question is how long this calmness will last."
+     ]
+    },
+    {
+     "h": "Concept: Three Transmission Channels and a Variance-Decomposition-Based Spillover Index",
+     "t": [
+      "Volatility spillover means that a portion of a market's future uncertainty stems from shocks in another market. Between energy and industrial metals, there are three main channels: the cost channel (energy constitutes a large share of aluminum smelting and copper mining costs), the demand channel (an oil shock alters expectations for economic growth and metal demand), and the financial channel (index investors and common risk aversion move both markets simultaneously).",
+      "Diebold and Yilmaz constructed a simple metric: a vector autoregression (VAR) model is fitted to market volatilities, and for each market, the share of the multi-day forecast error variance coming from shocks in other markets is calculated. The sum of these off-diagonal shares divided by the number of markets is the \"Total Spillover Index\". The 2012 version, with a generalized framework, makes variance decomposition invariant to variable ordering and yields directional spillovers \"to\" and \"from\" each market separately.",
+      "Complementing this metric is the Dynamic Conditional Correlation (DCC) introduced by Engle (2002): it combines the flexibility of univariate GARCH models with a parsimonious model for correlations and can be estimated via a simple two-step method."
+     ]
+    },
+    {
+     "h": "Research Evidence: Explosive Spillovers, Copper as a Net Receiver",
+     "t": [
+      "Diebold and Yilmaz (2009) in the Economic Journal showed on global equity markets that return spillovers exhibit a smooth, upward trend without jumps, whereas volatility spillovers show no trend and display pronounced jumps. This means volatility spillover is a cyclical and crisis-driven phenomenon.",
+      "The same authors (2012) in the International Journal of Forecasting measured daily volatility spillover among US stock, bond, foreign exchange, and commodity markets from January 1999 to January 2010: cross-market spillover was limited until the onset of the 2007 financial crisis and increased sharply as the crisis intensified, particularly after the bankruptcy of Lehman Brothers in September 2008.",
+      "Umar, Jareño, and Escribano (2021) in Energy Economics decomposed oil shocks into demand, supply, and risk shocks, examining six industrial metals from January 2009 to July 2020. Demand and risk shocks were the primary transmission channels between oil and metal returns; copper and zinc were net receivers of spillovers, whereas aluminum, nickel, lead, and tin were occasionally net transmitters. Directional volatility connectedness increased noticeably during the pandemic crisis."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Constructing the Energy-Metals Spillover Index in Five Steps",
+     "t": [
+      "Construct daily volatility for oil, gas, and copper; the simplest estimation is the daily high-low range (Parkinson volatility) or GARCH conditional volatility.",
+      "Fit a VAR model on the logarithms of the volatilities with a lag length selected by an information criterion, and obtain the generalized variance decomposition for a 10-day horizon.",
+      "Normalize each row of the table so that its sum equals 100; calculate total, directional, and net spillovers from the off-diagonal elements.",
+      "Repeat this calculation in a multi-month rolling window to observe spillover spikes during shock events, such as the tanker attacks.",
+      "Decompose the oil shock prior to measuring spillover: according to Umar et al., demand and risk shocks carry the highest transmission, so a supply-driven surge such as a tanker attack does not necessarily spill over to copper to the same extent."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Calculating Total and Net Spillovers with a Hypothetical Table",
+     "t": [
+      "Step 1 (Hypothetical Table): Assume the 10-day variance decomposition is as follows (hypothetical numbers, percentage): oil variance is 80 from itself, 12 from gas, and 8 from copper; gas variance is 15 from oil, 78 from itself, and 7 from copper; copper variance is 18 from oil, 5 from gas, and 77 from itself.",
+      "Step 2 (Total Spillover): The sum of the off-diagonal elements is 65, and the total spillover index is 21.67%; meaning about one-fifth of the uncertainty in these three markets originates from one another.",
+      "Step 3 (Net Spillover): Copper receives 23 units from others and gives only 15 units, so its net spillover is -8, making it a net receiver, consistent with the findings of Umar et al. Oil gives 33 units and receives 20 units, making it a net transmitter with +13. The bilateral net spillover from oil to copper is 10 units.",
+      "Step 4 (Matching with This Week's Data): In the recent week, Brent crude rose 6.2% and gas changed by -7.09%, but copper grew 2.77%. The divergence in weekly movement between copper and gas is 9.86 percentage points; a sign that the supply-driven shock in Brent has not yet spilled over to copper volatility. To confirm, the actual table must be re-estimated within a rolling window."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The spillover index is sensitive to window length, forecast horizon, and lag length; changing any of these can shift the figure by several units. Always report these three alongside the metric.",
+      "Spillover in variance decomposition represents a forecasting relationship rather than economic causality; a common factor such as the US dollar or global risk aversion can create the appearance of a spillover from oil to copper.",
+      "Evidence from Diebold and Yilmaz shows that volatility spillover is episodic; hence, the long-term average underestimates crisis-day risk.",
+      "Oil prices this week have depended on news of tanker attacks, and such shocks can reverse or intensify without warning; this article is not a price forecast for any commodity. This is educational content, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have constructed the daily volatility of each market using a consistent methodology.",
+    "I have applied generalized variance decomposition to ensure results are invariant to variable ordering.",
+    "I have reported the window length, horizon, and lag count alongside the spillover figure.",
+    "I have identified the type of oil shock prior to interpreting spillovers.",
+    "I have examined dynamic conditional correlation as a complementary test."
+   ],
+   "mistakes": [
+    "Interpreting predictive spillovers as economic causality.",
+    "Relying on long-term average spillovers while ignoring episodic spikes.",
+    "Treating all industrial metals as identical, whereas some are net transmitters and others are net receivers.",
+    "Using variable-ordering-dependent variance decomposition without sensitivity testing."
+   ],
+   "terms": [
+    [
+     "Spillover Index",
+     "The share of a market's forecast error variance originating from shocks in other markets, based on VAR variance decomposition."
+    ],
+    [
+     "Net Directional Spillover",
+     "The difference between the spillovers a market transmits to others and those it receives from them; a positive value indicates a net transmitter."
+    ],
+    [
+     "DCC",
+     "A dynamic conditional correlation model that combines univariate GARCH with a parsimonious correlation model."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2117,5 +2202,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:21:18+00:00"
+  }
  }
 }

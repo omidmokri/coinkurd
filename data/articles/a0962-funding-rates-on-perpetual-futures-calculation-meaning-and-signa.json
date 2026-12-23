@@ -364,6 +364,178 @@
      "کری کریپتو؛ تفاوت قیمت آتی و نقد که می‌تواند تا 60 درصد سالانه برسد."
     ]
    ]
+  },
+  "en": {
+   "title": "Funding Rate of Perpetual Contracts: Calculation, Meaning, and Position Crowding Signals",
+   "dek": "Theoretical and Practical Guide to Perpetual Contract Funding Rates: Reconstruct the Binance formula step by step, annualize and dollarize the rates, and examine what the December Bitcoin drop data reveals about position congestion.",
+   "sections": [
+    {
+     "h": "Context: The December Bitcoin Drop and Rates Below Neutral",
+     "t": [
+      "Across 40 BTC/USDT perpetual contract funding settlements on Binance from 00:00 on December 2, 2026, to 00:00 on December 15, all figures were below the 0.01 percent neutral level; the 00:00 settlement on December 3, prior to the initial decline wave, was recorded at 0.00683 percent. Over this same interval, the price dropped 22.8 percent in two days.",
+      "According to data recorded on the site, Bitcoin closed at 48033.77 on December 22 with a 1-day change of 6.63 percent and a 1-month change of -21.6 percent; Ethereum closed at 1546.79 with a weekly return of 11.99 percent. Earlier, around October 15, the Bitcoin funding rate on Binance had reached -0.0073 percent."
+     ]
+    },
+    {
+     "h": "Concept: Anchoring the Perpetual Price to the Spot Market",
+     "t": [
+      "Perpetual futures have no maturity date and therefore no guarantee of convergence with the spot price. Instead of maturity, buyers periodically pay a funding rate proportional to the divergence between the perpetual and spot prices to sellers; when the rate is negative, the payment direction is reversed.",
+      "On Binance, the funding rate has two components: the Premium Index, which measures the perpetual price distance from the spot index, and the fixed interest component, which defaults to 0.03 percent daily or 0.01 percent per 8-hour period. Formula: The rate equals the premium index plus clamp(interest rate minus premium index, 0.05 percent, -0.05 percent). The payment amount equals the position's notional value multiplied by the rate.",
+      "The consequence of this dampening mechanism: As long as the premium index stays between roughly -0.04 and +0.06 percent, the rate settles at exactly 0.01 percent. Thus, a rate below 0.01 percent indicates a discount exceeding roughly 0.04 percent relative to spot, and a rate above it implies a premium exceeding roughly 0.06 percent."
+     ]
+    },
+    {
+     "h": "Research Evidence: Deviation from No-Arbitrage Pricing and Carry Risk",
+     "t": [
+      "He, Manla, Ross, and von Wachter in \"Foundations of Perpetual Contracts\" showed that perpetual price deviations from no-arbitrage prices in crypto are larger than in traditional FX markets, and an implied carry strategy has a high Sharpe ratio.",
+      "Akçer, Hugonnier, and Yerman (NBER 2024, published in Mathematical Finance) demonstrated that the futures price is anchored to spot through periodic funding payments from the buyer to the seller, and the perpetual price equals the risk-neutral expectation of the spot price at a random time reflecting the anchoring intensity.",
+      "Schmeling, Schrimpf, and Todorov (BIS Working Paper No. 1087) showed that \"crypto carry\" can become very large (up to 60 percent annualized) and vary substantially over time; however, exploiting it is risky due to margin jumps and liquidations during drawdowns."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Reading the Rate as a Crowding Thermometer",
+     "t": [
+      "Convert each period's rate into daily and annualized costs; for an 8-hour period, there are 3 settlements per day.",
+      "Compare the rate against the 0.01 percent neutral level rather than zero; a positive rate below 0.01 percent means the perpetual contract is trading at a discount.",
+      "Read Open Interest in both coin units and USD; divergence between the two decouples price action from positioning.",
+      "Extreme rates typically appear when one side of the trade is congested; however, as the December drop illustrated, a normal or even sub-neutral rate does not rule out crash risk."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Funding Cost and Open Interest Divergence",
+     "t": [
+      "Step 1, Annualization: The 0.01 percent neutral rate across 3 daily settlements and 365 days equates to 10.95 percent per year (1095 settlements). The 0.00683 percent rate on December 3, if sustained, would have annualized to 7.48 percent.",
+      "Step 2, Dollar Amount: On a hypothetical 10,000 USD position, each settlement costs 1 USD at the neutral rate. For one Bitcoin at a price of 48033.77, each settlement is approximately 4.80 USD.",
+      "Step 3, Clamp Functionality: If the premium index is assumed to be 0.08 percent, the difference between the interest rate and the premium falls below -0.05 percent, and the clamp holds it at -0.05 percent; the final rate becomes 0.03 percent, which is three times the neutral level.",
+      "Step 4, Altcoin Extreme Rate: A rate of -1.95 percent per 4 hours on the EDEN contract, across 6 daily settlements, represents an 11.7 percent daily cost for sellers; a figure showing that the short side had become heavily congested.",
+      "Step 5, Open Interest Divergence: From November 16 to December 15, open interest in Bitcoin units increased by 22.2 percent while decreasing in USD by 16.7 percent. Their ratio yields an implied price change of -31.83 percent; meaning traders were opening more coin-denominated positions during the decline."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "Binance can alter the settlement period during severe volatility, and certain contracts settle every 4 hours or every hour; hence, annualizing with 3 settlements per day is not correct for all contracts. Each exchange's rates also differ from one another.",
+      "The funding rate is a crowding thermometer, not a price direction forecast; crypto carry research indicates that even market-neutral strategies face margin spikes and liquidations during drawdowns. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have checked the contract settlement period (8, 4, or 1 hour) prior to calculation.",
+    "I have converted the rate into daily, annualized, and dollar costs.",
+    "I have compared the rate against the 0.01 percent neutral level rather than zero.",
+    "I have read open interest in both coins and USD.",
+    "I have assessed liquidation risk even for hedged positions."
+   ],
+   "mistakes": [
+    "Interpreting a positive rate as a definitive bull market signal.",
+    "Forgetting to multiply the rate by the position's notional value rather than the margin.",
+    "Annualizing altcoin rates assuming persistence when these rates fluctuate hourly.",
+    "Ignoring the funding cost when holding a leveraged position for several weeks."
+   ],
+   "terms": [
+    [
+     "Funding Rate",
+     "Funding rate; periodic payments between buyers and sellers of a perpetual contract to keep its price close to spot."
+    ],
+    [
+     "Premium Index",
+     "Premium index; the distance between the perpetual contract price and the spot price index."
+    ],
+    [
+     "Open Interest",
+     "Open interest; the total number of open contracts that have not yet been closed."
+    ],
+    [
+     "Crypto Carry",
+     "Crypto carry; the difference between futures and spot prices that can reach up to 60 percent annualized."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێژەی دابینکردنی دارایی (Funding Rate) بۆ گرێبەستە بەردەوامەکان: ژمێرکاری، واتاکە و نیشانەکانی قەرەباڵغیی پۆزیسیۆنەکان",
+   "dek": "ڕێبەری تیۆری و کردەیی بۆ ڕێژەی دابینکردنی دارایی گرێبەستە بەردەوامەکان: فۆرمولەکەی بایننس بە هەنگاو بە هەنگاو دروست بکەنەوە، ڕێژەکان ساڵانە و دۆلاری بکەن و ببینن داتاکانی دابەزینی مانگی دیسەمبەری بیتکۆین دەربارەی قەرەباڵغیی پۆزیسیۆنەکان چی دەڵێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دابەزینی مانگی دیسەمبەری بیتکۆین و ڕێژەکان لە خوار ئاستی بێلایەن",
+     "t": [
+      "لە 40 یەکلاکردنەوەی ڕێژەی دابینکردنی دارایی گرێبەستی بەردەوامی BTC/USDT لە بایننس، لە کاتژمێر 00:00ی ڕۆژی 2ی دیسەمبەر تا 00:00ی ڕۆژی 15ی دیسەمبەری 2026، هەموو ژمارەکان لە خوار ئاستی بێلایەنی 0.01٪ بوون؛ یەکلاکردنەوەی 00:00ی ڕۆژی 3ی دیسەمبەر، پێش یەکەم شەپۆلی دابەزین، 0.00683٪ تۆمار کرا. لەم ماوەیەدا نرخ لە ماوەی دوو ڕۆژدا 22.8٪ دابەزی.",
+      "بەپێی ئەو داتایانەی لە ماڵپەڕەکە تۆمار کراون، بیتکۆین لە 22ی دیسەمبەر لە 48033.77 داخرا بە گۆڕانکارییەکی ڕۆژانەی 6.63٪ و گۆڕانکارییەکی مانگانەی -21.6٪؛ ئەتێریۆم لە 1546.79 داخرا و قازانجی هەفتانەکەی 11.99٪ بوو. پێشتر، لە دەوروبەری 15ی ئۆکتۆبەر، ڕێژەی دابینکردنی دارایی بیتکۆین لە بایننس گەیشتبووە -0.0073٪."
+     ]
+    },
+    {
+     "h": "چەمک: لەنگەری نرخی بەردەوام بۆ بازاڕی نەقد",
+     "t": [
+      "گرێبەستی بەردەوام (Perpetual Futures) کاتی کۆتاییهاتنی نییە و بۆیە گەرەنتییەک بۆ یەکگرتنەوە لەگەڵ نرخی نەقد نییە. لە جیاتی کاتی کۆتاییهاتن، کڕیاران بە شێوەی خولی ڕێژەی دابینکردنی دارایی گونجاو لەگەڵ جیاوازیی نرخی بەردەوام و نەقد بە فرۆشیاران دەدەن؛ کاتێک ڕێژەکە نەرێنییە، ئاڕاستەی پارەدانەکە پێچەوانە دەبێتەوە.",
+      "لە بایننس، ڕێژەی دابینکردنی دارایی دوو بەشی هەیە: تێکڕای پێنوێنی پریم (Premium Index) کە جیاوازیی نرخی بەردەوام لە پێنوێنی نەقد دەپێوێت، و بەشی سوودی جێگیر کە بە شێوەی بنەڕەتی ڕۆژانە 0.03٪ یان 0.01٪ لە هەر خولێکی 8 کاتژمێرییە. فۆرمولە: ڕێژە یەکسانە بە پێنوێنی پریم کۆی clamp(ڕێژەی سوود کەمکردنی پێنوێنی پریم، 0.05٪، -0.05٪). بڕی پارەی دراو یەکسانە بە بەهای ئەسمیی پۆزیسیۆنەکە لێکدانی ڕێژەکە.",
+      "ئەنجامی ئەم ڕێکخەرە: تا ئەو کاتەی پێنوێنی پریم لە نێوان دەوروبەری -0.04 و +0.06٪ بمێنێتەوە، ڕێژەکە بە وردی 0.01٪ یەکلا دەبێتەوە. کەواتە ڕێژەی خوار 0.01٪ واتە داشکاندنی زیاتر لە دەوروبەری 0.04٪ بەراورد بە نەقد، و ڕێژەی سەرووی ئەو واتە پریمێکی زیاتر لە دەوروبەری 0.06٪."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لادان لە نرخی بێ-ئاربیتراژ و مەترسیی کری",
+     "t": [
+      "هی، مانلا، راس و فۆن ڤاختر لە «بنەماکانی گرێبەستە بەردەوامەکان» نیشانیاندا لادانی نرخە بەردەوامەکان لە نرخە بێ-ئاربیتراژەکان لە کریپتۆدا گەورەترە لە بازاڕەکانی دراوی نەریتی و ستراتیژییەکی ئاربیتراژی ناڕاستەوخۆ ڕێژەی شارپی بەرزی هەیە.",
+      "ئاکرەر، هوگۆنیە و یەرمان (NBER 2024، بڵاوکراوە لە Mathematical Finance) نیشانیاندا لەنگەری نرخی داهاتوو بۆ نەقد بە پارەدانە خولییەکانی دابینکردنی دارایی لە کڕیارەوە بۆ فرۆشیار دەپارێزرێت و نرخی بەردەوام یەکسانە بە ئومێدی بێ-مەترسیی نرخی نەقد لە کاتێکی هەڕەمەکیدا کە چڕیی لەنگەرەکە نیشان دەدات.",
+      "ئەشمڵینگ، شریمپف و تۆدۆرۆڤ (BIS، کارنامەی 1087) نیشانیاندا «کری کریپتۆ» دەتوانێت زۆر گەورە ببێت (تا 60٪ ساڵانە) و بە تێپەڕبوونی کات بە توندی بگۆڕێت؛ بەڵام سوودوەرگرتن لێی بەهۆی بازدانی مارجینەکان و یەکلاکردنەوە ناچارییەکان لە دابەزینەکاندا پڕمەترسییە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خوێندنەوەی ڕێژە وەک گەرمپێوی قەرەباڵغی",
+     "t": [
+      "ڕێژەی هەر خولێک بکەن بە تێچووی ڕۆژانە و ساڵانە؛ بۆ خولی 8 کاتژمێری، 3 یەکلاکردنەوە لە ڕۆژێکدا.",
+      "ڕێژەکە لەگەڵ ئاستی بێلایەنی 0.01٪ بەراورد بکەن، نەک لەگەڵ سفر؛ ڕێژەی ئەرێنی بەڵام خوار 0.01٪ واتە گرێبەستی بەردەوام بە داشکاندنەوە مامەڵەی پێوە دەکرێت.",
+      "گۆڕانکاریی پۆزیسیۆنە کراوەکان (Open Interest) هەم بە یەکەی کۆین و هەم بە دۆلار بخوێننەوە؛ جیاوازیی ئەم دووانە، ڕۆڵی نرخ لە ڕۆڵی پۆزیسیۆن-گرتن جیا دەکاتەوە.",
+      "ڕێژە توندەکان زۆربەی کات کاتێک دەبینرێن کە لایەنێکی مامەڵەکە قەرەباڵغ بووە؛ بەڵام وەک دابەزینی دیسەمبەر نیشانی دا، ڕێژەی ئاسایی یان تەنانەت خوار بێلایەن مەترسیی دابەزین ناهێڵێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچووی دابینکردنی دارایی و جیاوازیی پۆزیسیۆنە کراوەکان",
+     "t": [
+      "هەنگاوی 1، ساڵانەکردن: ڕێژەی بێلایەنی 0.01٪ لە 3 یەکلاکردنەوەی ڕۆژانە و 365 ڕۆژدا، بەرامبەرە بە 10.95٪ لە ساڵێکدا (1095 یەکلاکردنەوە). ڕێژەی 0.00683٪ی 3ی دیسەمبەر، ئەگەر بەردەوام بوایە، ساڵانە 7.48٪ دەبوو.",
+      "هەنگاوی 2، بڕی دۆلاری: لەسەر پۆزیسیۆنێکی گریمانەیی 10,000 دۆلاری، هەر یەکلاکردنەوەیەک لە ڕێژەی بێلایەندا 1 دۆلار تێچووی هەیە. بۆ یەک بیتکۆین بە نرخی 48033.77، هەر یەکلاکردنەوەیەک دەوروبەری 4.80 دۆلارە.",
+      "هەنگاوی 3، کارکردی clamp: ئەگەر پێنوێنی پریم بە گریمانە 0.08٪ بێت، جیاوازیی ڕێژەی سوود و پریم لە -0.05٪ نزمترە و clampـەکە لەسەر -0.05٪ ڕای دەگرێت؛ ڕێژەی کۆتایی 0.03٪ دەبێت، واتە سێ هێندەی ئاستی بێلایەن.",
+      "هەنگاوی 4، ڕێژەی توندی ئاڵتکۆین: ڕێژەی -1.95٪ لە هەر 4 کاتژمێرێکدا لەسەر گرێبەستی EDEN، لە 6 یەکلاکردنەوەی ڕۆژانەدا، تێچووی 11.7٪ لە ڕۆژێکدا بۆ فرۆشیارانە؛ ژمارەیەک کە نیشان دەدات لایەنی فرۆش بە توندی قەرەباڵغ بووە.",
+      "هەنگاوی 5، جیاوازیی پۆزیسیۆنە کراوەکان: لە 16ی نۆڤەمبەر تا 15ی دیسەمبەر، پۆزیسیۆنە کراوەکان بە یەکەی بیتکۆین 22.2٪ زیاد و بە دۆلار 16.7٪ کەم بوو. ڕێژەی ئەم دووانە، گۆڕانکاریی ناڕاستەوخۆی نرخ -31.83٪ دەدات؛ واتە مامەڵەکاران لە کاتی دابەزیندا، پۆزیسیۆنی زیاتریان بە یەکەی کۆین کردبووەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "بایننس دەتوانێت لە نوسانی تونددا ماوەی یەکلاکردنەوە بگۆڕێت و هەندێک گرێبەست هەر 4 کاتژمێر یان هەر کاتژمێرێک یەکلا دەبنەوە؛ کەواتە ساڵانەکردن بە 3 یەکلاکردنەوە لە ڕۆژێکدا بۆ هەموو گرێبەستەکان ڕاست نییە. ڕێژەی هەر بۆرسەیەکیش لەگەڵ ئەوی تر جیاوازە.",
+      "ڕێژەی دابینکردنی دارایی گەرمپێوی قەرەباڵغییە، نەک پێشبینیکردنی ئاڕاستەی نرخ؛ توێژینەوەی کری کریپتۆ نیشان دەدات تەنانەت ستراتیژییە بێلایەنەکانیش بۆ بازاڕ لە دابەزینەکاندا ڕووبەڕووی بازدانی مارجین و یەکلاکردنەوەی ناچاری دەبنەوە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ماوەی یەکلاکردنەوەی گرێبەست (8، 4 یان 1 کاتژمێر)م پێش ژمێرکاری پشکنیوە.",
+    "ڕێژەکەم کردووە بە تێچووی ڕۆژانە، ساڵانە و دۆلاری.",
+    "ڕێژەکەم لەگەڵ ئاستی بێلایەنی 0.01٪ بەراورد کردووە، نەک لەگەڵ سفر.",
+    "پۆزیسیۆنە کراوەکانم هەم بە کۆین و هەم بە دۆلار خوێندووەتەوە.",
+    "مەترسیی یەکلاکردنەوەی ناچاریم تەنانەت بۆ پۆزیسیۆنە پارێزراوەکانیش پێوانە کردووە."
+   ],
+   "mistakes": [
+    "لێکدانەوەی ڕێژەی ئەرێنی وەک نیشانەی یەکلاکەرەوەی بازاڕی بەرزبوونەوە.",
+    "لەبیرکردنی لێکدانی ڕێژە لە بەهای ئەسمیی پۆزیسیۆن، نەک لە پارەی گەرەنتی.",
+    "ساڵانەکردنی ڕێژەی ئاڵتکۆینەکان بە گریمانەی بەردەوامی، لە کاتێکدا ئەم ڕێژانە کاتژمێری دەگۆڕێن.",
+    "گوێنەدان بە تێچووی دابینکردنی دارایی لە ڕاگرتنی چەند هەفتەیی پۆزیسیۆنی قەرزداری (ئەهەرمی)."
+   ],
+   "terms": [
+    [
+     "Funding Rate",
+     "ڕێژەی دابینکردنی دارایی؛ پارەدانی خولی لە نێوان کڕیاران و فرۆشیارانی گرێبەستی بەردەوام بۆ نزیک ڕاگرتنی نرخەکەی لە نەقد."
+    ],
+    [
+     "Premium Index",
+     "پێنوێنی پریم؛ جیاوازیی نرخی گرێبەستی بەردەوام لە پێنوێنی نرخی نەقد."
+    ],
+    [
+     "Open Interest",
+     "پۆزیسیۆنە کراوەکان؛ کۆی گرێبەستە کراوەکان کە هێشتا دانەخراون."
+    ],
+    [
+     "Crypto Carry",
+     "کری کریپتۆ؛ جیاوازیی نرخی داهاتوو و نەقد کە دەتوانێت تا 60٪ ساڵانە بگات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1525,5 +1697,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:12:15+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:12:18+00:00"
+  }
  }
 }

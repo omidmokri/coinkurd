@@ -436,6 +436,180 @@
      "قیودی مانند الزام به شکست شاخص که مانع اصلاح قیمت‌گذاری نادرست می‌شوند."
     ]
    ]
+  },
+  "en": {
+   "title": "Low-Volatility Anomaly: Why Low-Risk Stocks Have Better Risk-Adjusted Returns",
+   "dek": "Understand why, contrary to CAPM predictions, low-beta and low-volatility stocks have yielded higher risk-adjusted returns over the long term, what explanations exist for this anomaly in research literature, and how to calculate alpha, the Sharpe ratio, and the betting-against-beta portfolio using today's data.",
+   "sections": [
+    {
+     "h": "Context: The VIX Drop and the Re-testing of Defensive Stocks",
+     "t": [
+      "The S&P 500 index closed at 7349.16 on December 21, 2026; a 5.22 percent gain in one week and an 8.48 percent gain in one year. Simultaneously, the VIX volatility index reached 17, reflecting a -30.92 percent change compared to a week ago and a -52.63 percent change compared to a month ago.",
+      "If the VIX has reached 17 following a -52.63 percent change over a month, its level a month prior was approximately 35.89; meaning the market has shifted from a high-volatility regime to a calm regime over four weeks. In such reversals, low-volatility portfolios typically lag the index, and the age-old question arises: does lower risk truly yield better risk-adjusted returns?",
+      "A Zacks report on December 16 recalled that the SPLV ETF selects the hundred stocks with the lowest realized volatility from the S&P 500, allocating 27 percent to the utilities sector, whereas USMV allocates about 31 percent of its assets to information technology; two different implementations of the same idea, both of which declined significantly less than the index during the 2022 drawdown."
+     ]
+    },
+    {
+     "h": "Concept: The Security Market Line Flatter than Theory",
+     "t": [
+      "In the Capital Asset Pricing Model (CAPM), expected return increases linearly with beta. The low-volatility anomaly means that in real-world data, this line is much flatter: high-beta and high-volatility stocks have long underperformed low-beta and low-volatility stocks.",
+      "Total Volatility and Idiosyncratic Volatility: Ang et al. showed that stocks with high idiosyncratic volatility exhibit \"severely low\" average returns relative to the Fama-French model.",
+      "Beta: Frazzini and Pedersen link high beta with low alpha because leverage-constrained investors buy up high-beta stocks instead of borrowing.",
+      "Benchmark: Baker, Bradley, and Wurgler show that institutional mandates to beat a fixed index discourage arbitrage in high-alpha low-beta stocks and low-alpha high-beta stocks."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Idiosyncratic Volatility to Betting Against Beta",
+     "t": [
+      "Ang, Hodrick, Xing, and Zhang (Journal of Finance, 2006) found that stocks sensitive to aggregate volatility innovations have low average returns, and size, book-to-market, momentum, and liquidity cannot explain the low returns of high idiosyncratic volatility stocks.",
+      "Blitz and van Vliet (Journal of Portfolio Management, 2007) showed that low-volatility stocks command high risk-adjusted returns, with the annualized alpha spread between global low-volatility and high-volatility deciles reaching 12 percent over the 1986 to 2006 period.",
+      "Frazzini and Pedersen (Journal of Financial Economics, 2014) constructed the BAB factor: leveraged buying of low-beta stocks and selling of high-beta stocks. The Sharpe ratio of this factor in the US between 1926 and March 2012 was 0.78, roughly twice the value effect and 40 percent higher than momentum; its Fama-French alpha was reported at 0.73 percent per month with a t-statistic of 7.39. Factor returns are lower when financing constraints tighten.",
+      "Baker et al. (Financial Analysts Journal, 2011) provide an institutional explanation: a manager evaluated on tracking error views a low-beta stock as risky even with positive alpha, because it deviates from the index."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring the Anomaly in a Portfolio",
+     "t": [
+      "Estimate the beta of each portfolio by regressing against the index and the updated risk-free rate; the yield on the 10-year US Treasury bond today is 5.02 percent.",
+      "Calculate the CAPM expected return and measure alpha as the difference between realized and expected return.",
+      "For a fair comparison, rescale both sides to a beta of one; the same logic applied by the BAB factor.",
+      "Instead of simple return, compare the Sharpe ratio and geometric return; high volatility erodes the geometric mean."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Alpha, Sharpe, and the BAB Portfolio",
+     "t": [
+      "Step 1: With a risk-free rate of 5.02 percent (using the 10-year yield as a proxy) and a one-year S&P 500 return of 8.48 percent, the realized market premium is 3.46 percent. The CAPM expected return for a hypothetical portfolio with a beta of 0.7 is 7.442 percent and for a beta of 1.4 is 9.864 percent.",
+      "Step 2: If the hypothetical realized return of the low-beta portfolio is 9 percent and the high-beta portfolio is 8 percent, the alpha of the former is 1.558 percent and of the latter is -1.864 percent; a depiction of the flat market line.",
+      "Step 3: The BAB portfolio scales the low-beta side by a factor of 1.4286 and the high-beta side by 0.7143 to achieve a beta of one. The excess return of the long side is 5.6857 percent and of the short side is 2.1286 percent, and BAB yields an excess return of 3.5571 percent with a net-zero beta.",
+      "Step 4: Assuming a volatility of 12 percent for the low-beta and 30 percent for the high-beta portfolio, the Sharpe ratio is 0.3317 versus 0.0993, and the approximate geometric return (mean minus half variance) is 8.28 versus 3.5 percent.",
+      "Step 5: For scale, the monthly BAB alpha of 0.73 percent in the US translates simply to approximately 8.76 percent annualized; a figure consistent in direction with, yet larger than, our hypothetical example of 3.5571 percent."
+     ]
+    },
+    {
+     "h": "Execution Risks and Pitfalls to Avoid",
+     "t": [
+      "BAB profits depend on leverage, and Frazzini and Pedersen showed that its returns are lower when financing tightens, and liquidity risk compresses betas toward one.",
+      "A low-volatility portfolio can possess hidden sector concentration; 27 percent utilities in SPLV makes it sensitive to interest rates.",
+      "In rapid market reversals, such as the sharp drop in the VIX over the past month, lagging the index is normal and should not be interpreted as an anomaly breakdown.",
+      "The numbers are hypothetical and provided to illustrate the calculation methodology. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Estimate beta and volatility over a specified time window using updated data.",
+    "Evaluate alpha relative to CAPM expected return or a multi-factor model, rather than against the raw index.",
+    "Rescale two portfolios to equal beta prior to comparison.",
+    "Report the Sharpe ratio and geometric return alongside simple return.",
+    "Examine sector concentration and interest rate sensitivity in the low-volatility portfolio."
+   ],
+   "mistakes": [
+    "Equating \"lower return than the index\" with \"worse risk-adjusted return\".",
+    "Ignoring leverage costs and financing constraints in BAB implementation.",
+    "Judging the anomaly based on the performance of a single month or quarter.",
+    "Assuming all low-volatility funds share identical composition and behavior."
+   ],
+   "terms": [
+    [
+     "Betting Against Beta (BAB)",
+     "A factor that buys low-beta stocks on leverage and sells high-beta stocks to achieve a net-zero beta."
+    ],
+    [
+     "Idiosyncratic Volatility",
+     "The portion of a stock's volatility not explained by market factors such as the Fama-French model."
+    ],
+    [
+     "Limits to Arbitrage",
+     "Constraints such as benchmark-tracking mandates that impede the correction of mispricing."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئانۆمالیی کەم-ناتەپۆڕی: بۆچی پشکی کەم-مەترسی خاوەنی بازگشتێکی ڕێکخراوی باشتر بەپێی مەترسین",
+   "dek": "تێبگە لەوەی کە بۆچی پێچەوانەی پێشبینییەکانی مۆدێلی CAPM، پشکە کەم-بیتایەکان و کەم-ناتەپۆڕەکان لە درێژخایەنیدا بازگشتی ڕێکخراوی بەرزیان بەپێی مەترسی هەبووە، چ ڕوونکردنەوەیەک بۆ ئەم ئانۆمالییە لە ئەدەبیاتی توێژینەوەدا هەیە و چۆن دەکرێت ئالفا، ڕێژەی شارپ و پۆرتفۆی «مەرج دژی بیتا» بە داتای ئەمڕۆوە هەژمار بکرێن.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: دابەزینی VIX و تاقیکردنەوەی دووبارەی پشکە بەرگریکارەکان",
+     "t": [
+      "پێوەرەی S&P 500 لە ٢١ی کانوونی یەکەمی ٢٠٢٦ لەسەر ٧٣٤٩.١٦ یەکە داخرا؛ ٥.٢٢ درصد گەشە لە یەک هەفتەدا و ٨.٤٨ درصد لە یەک ساڵدا. هاوکات پێوەری ناتەپۆڕی VIX گەیشتە ١٧ یەکە، کە بەراورد بە هەفتەیەک پێشتر -٣٠.٩٢ درصد و بەراورد بە مانگێک پێشتر -٥٢.٦٣ درصد گۆڕانکاری بەخۆیەوە بینیوە.",
+      "ئەگەر VIX لە دوا گۆڕانکاری -٥٢.٦٣ درصدی لە مانگێکدا گەیشتبێتە ١٧، ئاستی مانگی پێشووی نزیکەی ٣٥.٨٩ یەکە بووە؛ واتە بازار لە چوار هەفتەدا لە دۆخێکی پرناتەپۆڕەوە گواستراوەتەوە بۆ دۆخێکی هێمن. لەم جۆرە گەڕانەوانەدا، پۆرتفۆیە کەم-ناتەپۆڕەکان بە شێوەیەکی گشتی لە پێوەرەکە دواکەوتن و پرسی کۆن سەرهەڵدەکاتەوە: ئایا مەترسی کەم بەڕستی بازگشتێکی ڕێکخراوی باشتر بەپێی مەترسی دەدات؟",
+      "ڕاپۆرتی زێکس لە ١٦ی کانوونی یەکەمدا بیرهێنایەوە کە سندوقی SPLV سەد پشک بە کەمترین ناتەپۆڕی بەدیهاتوو لە S&P 500 هەڵدەبژێرێت و ٢٧ درصدی لە پیشەسازی خزمەتگوزارییە گشتییەکاندایە، لە کاتێکدا USMV نزیکەی ٣١ درصدی داراییەکەی دداوەتە تەکنەلۆژیای زانیاری؛ دوو جێبەجێکردنی جیاواز لە بیرۆکەیەک کە لە پاشکەشەی ٢٠٢٢دا هەردووکیان زۆر کەمتر لە پێوەرەکە دابەزین."
+     ]
+    },
+    {
+     "h": "مۆفاهیم: هێڵی بازاری سەروەتە کاغەزینەکان تەختتر لە تیۆر",
+     "t": [
+      "لە مۆدێلی نرخدانانی دارایی سەرمایە (CAPM)، بازگشتی چاوەڕوانکراو بە بیتا بە شێوەیەکی هێڵی بەرز دەبێتەوە. ئانۆمالیی کەم-ناتەپۆڕی (Low-Volatility Anomaly) واتە لە داتا ڕاستەقینەکاندا ئەم هێڵە زۆر تەختترە: پشکە پربیتا و پرناتەپۆڕەکان بۆ ماوەیەکی درێژ ئەنجامی لاوازتریان لە پشکە کەم-بیتا و کەم-ناتەپۆڕەکان هەبووە.",
+      "ناتەپۆڕی گشتی و ناتەپۆڕی تایبەت: ئانگ و هاوکارانیان نیشانیان دا کە پشکەکان خاوەنی ناتەپۆڕی تایبەت (Idiosyncratic Volatility) بەرز بەپێی مۆدێلی فاما-فرەنچ بازگشتی میانگینی «بە توندی نزم»یان هەیە.",
+      "بیتا: فراتزینی و پدرسن بیتا بەرز بە ئالفای نزمەوە دەبەستنەوە، چونکە سەرمایەگذارە سنوردارەکان بە قەرزکردن نەبێت، پشکە پربیتاکان بەرز دەکڕن.",
+      "پێوەری هەڵسەنگاندن: بەیکەر، برادلی و ڤێرگلر ئەوە نیشان دەدەن کە مەرجی دامەزراویی بۆ تێکشکاندنی پێوەرێکی جێگیر، ئاربیتراتژ لە پشکە کەم-بیتاکان بە ئالفای بەرز و پشکە پربیتاکان بە ئالفای نزمەوە سارد دەکاتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: لە ناتەپۆڕی تایبەتەوە بۆ مەرج دژی بیتا",
+     "t": [
+      "ئانگ، هودریک، شینگ و ژانگ (Journal of Finance، ٢٠٠٦) بۆیان دەرکەوت کە پشکە هەستیارەکان بە داهێنانەکانی ناتەپۆڕی گشتی بازار خاوەنی بازگشتی میانگینی نزمەن و قەبارە، بەهای دەفتەری بۆ بازار، مۆمێنتۆم و شلەکی ناتوانن بازگشتی نزمی پشکە پرناتەپۆڕە تایبەتەکان روون بکەنەوە.",
+      "بلیتز و ڤەن‌فلیت (Journal of Portfolio Management، ٢٠٠٧) نیشانیان دا کە پشکە کەم-ناتەپۆڕەکان بازگشتی ڕێکخراوی بەرزیان بەپێی مەترسی هەیە و جیاوازی ئالفای ساڵانەی دەیەکی کەم-ناتەپۆڕ و پرناتەپۆڕە جیهانییەکان لە ماوەی ١٩٨٦ تا ٢٠٠٦ گەیشتە ١٢ درصد.",
+      "فراتزینی و پدرسن (Journal of Financial Economics، ٢٠١٤) عاملی BABیان دروست کرد: کڕینی قەرزی پشکە کەم-بیتاکان و فرۆشتنی پشکە پربیتاکان. ڕێژەی شارپی ئەم عاملە لە ئەمەریکا لە نێوان ١٩٢٦ تا ئازاری ٢٠١٢ بەرامبەر ٠.٧٨ بوو، نزیکەی دوو هێندەی کاریگەری بەها و ٤٠ درصد زیاتر لە مۆمێنتۆم؛ ئالفای فاما-فرەنچەکەی ٠.٧٣ درصد لە مانگێکدا بە ئامارەی t بەرامبەر ٧.٣٩ ڕاگەیەندرا. بازگشتی عاملەکە لە کاتی توندبوونەوەی سنووردارکردنەکانی دابینکردنی دارایی نزمە.",
+      "بەیکەر و هاوکارانیان (Financial Analysts Journal، ٢٠١١) روونکردنەوەی دامەزراویی دەدەن: بەڕێوەبەرێک کە بە هەڵەی بەدواکەوتن (Tracking Error) هەڵدەسەنگێنرێت، پشکی کەم-بیتا تەنانەت بە ئالفای ئەرێنیشەوە مەترسیدار دەبینێت، چونکە لە پێوەرەکە دوور دەکەوێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: هەڵسەنگاندنی ئانۆمالی لە پۆرتفۆیەکدا",
+     "t": [
+      "بیتا بۆ هەر پۆرتفۆیەک بە ڕەگڕێسیۆن لەسەر پێوەر و ڕێژەی بێ‌مەترسی نوێکراوەوە خەمڵێنە؛ بازگشتی کاغەزە دەساڵییەکانی ئەمەریکا ئەمڕۆ ٥.٠٢ درصدە.",
+      "بازگشتی چاوەڕوانکراوی CAPM هەژمار بکە و ئالفا بە شێوەی جیاوازی بازگشتی بەدیهاتوو و چاوەڕوانکراو هەڵسەنگێنە.",
+      "بۆ بەراوردێکی دادپەروەرانە، هەردوولا بگەینە بیتا یەک؛ هەمان ئەو لۆژیکەی کە عاملی BAB بەکاری دەهات.",
+      "بە شوێنی بازگشتی سادە، ڕێژەی شارپ و بازگشتی هێندسی بەراورد بکە؛ ناتەپۆڕی بەرز میانگینی هێندسی دەسوتێنێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئالفا، شارپ و پۆرتفۆی BAB",
+     "t": [
+      "هەنگاوی ١: بە ڕێژەی بێ‌مەترسی ٥.٠٢ درصد (بازگشتی دەساڵی وەکو جێگرەوە) و بازگشتی یەکساڵەی ٨.٤٨ درصدی S&P 500، قازانجی بازار بەدیهاتوو ٣.٤٦ درصدە. بازگشتی چاوەڕوانکراوی CAPM بۆ پۆرتفۆی خەیاڵی بە بیتای ٠.٧ بەرامبەر ٧.٤٤٢ و بۆ بیتای ١.٤ بەرامبەر ٩.٨٦٤ درصدە.",
+      "هەنگاوی ٢: ئەگەر بازگشتی بەدیهاتوی خەیاڵی پۆرتفۆی کەم-بیتا ٩ درصد و پربیتا ٨ درصد بێت، ئالفای یەکەمیان ١.٥٥٨ و دووەمیان -١.٨٦٤ درصدە؛ وێنەیەک لە هێڵی بازاری تەخت.",
+      "هەنگاوی ٣: پۆرتفۆی BAB لایەنی کەم-بیتا بە زەربی ١.٤٢٨٦ و لایەنی پربیتا بە زەربی ٠.٧١٤٣ دەگەیەنێتە بیتا یەک. بازگشتی زیادەی لایەنی کڕین ٥.٦٨٥٧ و لایەنی فرۆشتن ٢.١٢٨٦ درصدە و BAB بە بیتای خاوێن سەرۆکی سفر ٣.٥٥٧١ درصد بازگشتی زیادە دەدات.",
+      "هەنگاوی ٤: بە ناتەپۆڕی خەیاڵی ١٢ درصد بۆ کەم-بیتا و ٣٠ درصد بۆ پربیتا، ڕێژەی شارپ ٠.٣٣١٧ بەرامبەر ٠.٠٩٩٣ دەبێت و بازگشتی هێندسی مەزەندەکراو (میانگین کەمکردنەوەی نیوەی ڤاریانس) ٨.٢٨ بەرامبەر ٣.٥ درصد دەبێت.",
+      "هەنگاوی ٥: بۆ پێوەر، ئالفای مانگانەی ٠.٧٣ درصدی BAB لە ئەمەریکا بە شێوەیەکی سادە نزیکەی ٨.٧٦ درصدە لە ساڵدا؛ عددێک کە لەگەڵ ٣.٥٥٧١ درصدی نموونەی خەیاڵی ئێمە هاوڕا بەڵام گەورەترە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "قازانجی BAB وابەستەی قەرزە و فراتزینی و پدرسن نیشانیان دا کە بازگشتی لە کاتی توندبوونەوەی دابینکردنی دارایی نزمە و مەترسی شلەکی، بیتاکان بەرەو یەک دەگوشێت.",
+      "پۆرتفۆی کەم-ناتەپۆڕ دەکرێت چڕبوونەوەیەکی پیشەسازی شاراوەی هەبێت؛ ٢٧ درصدی خزمەتگوزارییە گشتییەکان لە SPLV ئەوە بە ڕێژەی سوود هەستیار دەکات.",
+      "لە گەڕانەوە خێراکانی بازاردا، وەک دابەزینی سەرنجڕاکێشی VIX لە مانگی ڕابردوودا، دواکەوتن لە پێوەرەکە ئاساییە و نابێت ئەوە وەکو تێکشکانی ئانۆمالی لێکبدرێتەوە.",
+      "ئەژمارەکانی نموونەی خەیاڵین و بۆ پیشاندانی ڕێگای هەژمارکردن هاتوون. ئەم بابەتە پەروەردەییە، ئامۆژگاری مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بیتا و ناتەپۆڕی لە پەنجەرەی کاتی دیاریکراو و بە داتای نوێکراوەوە خەمڵێنە.",
+    "ئالفا بەراورد بە بازگشتی چاوەڕوانکراوی CAPM's یان مۆدێلی فرەعاملی هەڵسەنگێنە، نەک بەراورد بە پێوەری خاو.",
+    "دوو پۆرتفۆ پێش بەراوردکردن بگەیەنە بیتای یەکسان.",
+    "ڕێژەی شارپ و بازگشتی هێندسی لە تەنیشت بازگشتی سادەوە ڕابگەیەنە.",
+    "چڕبوونەوەی پیشەسازی و هەستیاری بە ڕێژەی سوود لە پۆرتفۆی کەم-ناتەپۆڕدا پشکنە."
+   ],
+   "mistakes": [
+    "یەکتریگرتنی «بازگشتی کەمتر لە پێوەر» لەگەڵ «بازگشتی ڕێکخراوی بە مەترسی کەمتر».",
+    "گوێپێنەدان بە تێچووی قەرز و سنوردارکردنی دابینکردنی دارایی لە جێبەجێکردنی BAB.",
+    "دادوەریکردن لەسەر ئانۆمالی لەسەر بنەمای کارایی یەک مانگ یان یەک وەرزی.",
+    "پێشبینی ئەوەی کە هەموو سندوقە کەم-ناتەپۆڕەکان تێکەڵە و هەڵسوکەوتی یەککسانیان هەبێت."
+   ],
+   "terms": [
+    [
+     "Betting Against Beta (BAB)",
+     "ئەو عاملەی کە پشکی کەم-بیتا بە قەرز دەکڕێت و پشکی پربیتا دەفرۆشێت تا بیتای خاوێن سفر دەبێت."
+    ],
+    [
+     "Idiosyncratic Volatility",
+     "بەشێک لە ناتەپۆڕی پشک کە لەگەڵ عاملەکانی بازار وەک مۆدێلی فاما-فرەنچ ڕوون ناکرێتەوە."
+    ],
+    [
+     "Limits to Arbitrage",
+     "مەرجەکان وەک مەرجی تێکشکاندنی پێوەر کە ڕێگر دەبن لە چاککردنەوەی نرخدانانی هەڵە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2112,5 +2286,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:26:36+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:26:41+00:00"
+  }
  }
 }

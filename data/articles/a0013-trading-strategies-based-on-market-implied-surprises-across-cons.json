@@ -405,6 +405,168 @@
      "سنجش واکنش قیمت در پنجرهٔ زمانی کوتاه اطراف یک رویداد مشخص."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading strategies based on market-implied surprises in sequential central bank windows",
+   "dek": "A theoretical and practical guide to converting market-implied surprises in consecutive decisions by the Federal Reserve, the ECB, and the Bank of Japan into expected currency movements, and measuring them against decision-day noise; using Kearns and Manners empirical elasticities and December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: Three rate hikes in ten days and a market that already knew",
+     "t": [
+      "December 2026 brought three consecutive decisions by major central banks within a ten-day span. The Federal Reserve raised rates by 25 bp to a range of 4.00% to 4.25% on December 9; the ECB moved the deposit rate from 2.50% to 2.75% on December 17; and the Bank of Japan, in a 7-2 vote, raised rates to 1.50%, the highest level since 1995, on December 18.",
+      "The common thread among all three was that the market had already priced in the decision: the Fed hike was fully priced, the ECB decision was in line with forecasts, and the BoJ move was widely expected. According to site data, EUR/USD closed at 1.069 on December 22 with a monthly change of -2.28%, USD/JPY at 161.684, and the Dollar Index at 106.16 on December 21."
+     ]
+    },
+    {
+     "h": "Concept: Implied surprise, not the decision itself",
+     "t": [
+      "Market-implied surprise is the distance of the actual decision from the decision reflected in interest rate futures and options prices prior to the announcement. A hike priced with 100% probability has zero surprise, even if the headline reads \"rate hike.\"",
+      "Surprise has two components: the Action component, related to today's decision, and the Path/Statement component, which shifts expectations for future meetings. In sequential windows, the first central bank's surprise alters the pricing for the second; therefore, for each currency pair, one must track the net surprise (first country's surprise minus second country's surprise), rather than each decision's headline separately."
+     ]
+    },
+    {
+     "h": "Research evidence: Currency elasticity to surprise and the dominance of the statement",
+     "t": [
+      "Kearns and Manners (2006, International Journal of Central Banking), using event studies on intraday data from four countries, showed that an unanticipated 25 bp tightening leads to a rapid appreciation of approximately 0.35% in the national currency. If the surprise revises the entire future policy path, the effect is larger (0.4%), and if it merely pulls forward an already expected change, the effect is smaller (0.2%).",
+      "Rosa (2011, Journal of Banking & Finance) separated news stemming from the Fed's decision and the statement, showing that the statement surprise component explains most of the explainable variation in exchange rate returns and that exchange rates absorb FOMC surprises rapidly. This means that in periods where actions are fully priced, the primary signal lies in communication, not in the rate figure."
+     ]
+    },
+    {
+     "h": "Analytical framework: A three-step rule for sequential windows",
+     "t": [
+      "Before each decision, record the implied probability of today's action and the next meeting; read again immediately after the announcement and after the press conference. Express the difference in basis points.",
+      "Convert the surprise into expected currency movement using empirical elasticity and identify its type: path revision (higher elasticity) or pulling forward an expected change (lower elasticity).",
+      "Compare the expected movement with the typical volatility range of decision days; if the signal is smaller than the noise, the strategy stands aside.",
+      "In a sequence, update the net surprise for each currency pair; the Fed's surprise affects both EUR/USD and USD/JPY simultaneously, and the next decision must be measured against this new baseline."
+     ]
+    },
+    {
+     "h": "Example using today's data: Measuring the three December decisions",
+     "t": [
+      "Step 1, Federal Reserve: The action surprise was zero, as the hike was fully priced. The probability of a hike in January rose from about 70% to 73.5%; this is a path surprise of 0.875 bp of tightening.",
+      "Step 2, Expected dollar movement: With an elasticity of 0.35% per 25 bp, this surprise justifies only 0.012% of dollar appreciation; however, the Dollar Index closed about 0.14% lower. The remaining 0.152% must be sought in the press conference, the statement, and post-news profit-taking; the same communication channel that Rosa deems dominant.",
+      "Step 3, ECB: The decision was in line with forecasts and the action surprise was zero. Nevertheless, EUR/USD rose from 1.0709 to 1.0723, i.e., 14 pips, then fell to 1.0684, i.e., 25 pips below the pre-decision level, and returned to 1.0706, ending the day only 3 pips lower.",
+      "Step 4, BoJ: The yen strengthened to 160.916 after the decision and then returned to 161.40; the 0.484 yen range represents 0.30%, without a sustained change in direction.",
+      "Step 5, Signal threshold: If the ECB had delivered a hypothetical 10 bp hawkish surprise, the 0.35% elasticity would result in a 0.14% move in the euro, i.e., about 14.97 pips at today's 1.069 price. This figure is only 0.60 times the 25-pip volatility of the decision day; thus, even a 10 bp surprise does not generate a definitive signal on its own.",
+      "Step 6, Surprise type: That same 10 bp has a 0.08% effect if it only pulls forward an expected change, and a 0.16% effect if it revises the entire path; a two-fold difference whose identification depends on reading the statement."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Empirical elasticities are estimated from data from four countries and past periods and are only approximations for today's dollar, euro, and yen. On decision days, spreads and execution slippage widen, and whipsaw movements like those on the ECB day can trigger both sides of a stop-loss.",
+      "Implied surprise depends on the quality of pre-event pricing, and analyst surveys are not a substitute for market prices. The 10 bp surprise figures in the example are hypothetical. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you recorded the implied probability of today's action and the next meeting before the announcement?",
+    "Have you decomposed the surprise into action and path?",
+    "Have you calculated the expected movement using empirical elasticity and the type of surprise?",
+    "Have you compared the expected movement with the typical volatility range of the decision day?",
+    "Do you update the net currency pair surprise after each decision in the sequence?"
+   ],
+   "mistakes": [
+    "Trading based on the \"rate hike\" headline when the action is fully priced.",
+    "Ignoring the press conference and the statement, which constitute the main part of the surprise.",
+    "Measuring each decision separately from the other central bank's decision in the same currency pair.",
+    "Following the initial move after the announcement on a day when the surprise is near zero."
+   ],
+   "terms": [
+    [
+     "Market-implied Surprise",
+     "The distance of the central bank's actual decision from the decision that market prices reflected before the announcement."
+    ],
+    [
+     "Path Surprise",
+     "The change in market expectations for future meetings resulting from today's decision or statement."
+    ],
+    [
+     "Event Study",
+     "Measuring price reaction in a short time window around a specific event."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "سترراتیژییە معاملاتییەکان لەسەر بنەمای سەرسووڕمانە چاوەڕوانکراوەکانی بازاڕ لە پەنجەرە بەدوایەکەکانی بانکی ناوەندیدا",
+   "dek": "ڕێنمایی تیۆری و کرداری بۆ گۆڕینی سەرسووڕمانی چاوەڕوانکراوی بازاڕ لە بڕیارە بەدوایەکەکان لە فیدراڵ ڕەزێڤ، بانکی ناوەندی ئەورووپا (ECB) و بانکی ناوەندی ژاپۆن بۆ جووڵەی چاوەڕوانکراوی بەدیوی دراو، و پێوانەکردنی لە بەرامبەر دەنگی ناڕەسەنی (نۆیز) ڕۆژی بڕیارەکە؛ بە کشانی ئەزموونی Kearns و Manners و داتاکانی کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "ژێرخانی بابەت: سێ بەرزکردنەوەی سوود لە ماوەی دە ڕۆژدا و بازاڕێک کە پێشوەختە دەزانی",
+     "t": [
+      "کانوونی یەکەمی 2026 سێ بڕیاری بەدوایەکی بانکی ناوەندی گەورەی لە ماوەی دە ڕۆژدا خستە پاڵ یەکدی. فیدراڵ ڕەزێڤ لە 9ی کانوونی یەکەمدا ڕێژەی سوودی 25 خاڵی بنەڕەتی بەرز کردەوە بۆ مەودای 4.00 بۆ 4.25 درصد؛ بانکی ناوەندی ئەورووپا لە 17ی کانوونی یەکەمدا ڕێژەی سوودی سپاردەی لە 2.50 بۆ 2.75 درصد بەرز کردەوە؛ و بانکی ناوەندی ژاپۆن لە 18ی کانوونی یەکەمدا بە دەنگی 7 لە بەرامبەر 2 ڕێژەی سوودی گەیاندە 1.50 درصد، کە بەرزترین ئاستە لە ساڵی 1995ـەوە.",
+      "خاڵی هاوبەشی هەرسێکیان ئەوە بوو کە بازاڕ پێشوەختە بڕیارەکەی نرخبڕی کردبوو: بەرزکردنەوەی فیدراڵ ڕەزێڤ بە تەواوی پێشتر کڕدرابوو، بڕیاری بانکی ناوەندی ئەورووپا هاوتای پێشبینییەکان بوو و جووڵەی بانکی ناوەندی ژاپۆن بە شێوەیەکی فراوان چاوەڕوان دەکرا. بەپێی داتاکانی ماڵپەڕەکە، EUR/USD لە 22ی کانوونی یەکەمدا لەسەر 1.069 بە گۆڕانکاری مانگانەی -2.28 درصد، USD/JPY لەسەر 161.684 و پێوەرەی دۆلار لە 21ی کانوونی یەکەمدا لەسەر 106.16 داخرا."
+     ]
+    },
+    {
+     "h": "چەمک: سەرسووڕمانی چاوەڕوانکراو، نەک خودی بڕیارەکە",
+     "t": [
+      "سەرسووڕمانی چاوەڕوانکراوی بازاڕ (Market-implied Surprise) بریتییە لە مەودای نێوان بڕیاری ڕاستەقینە و ئەو بڕیارەی کە نرخەکانی داهاتوو و بژاردەی ڕێژەی سوود پێش ڕاگەیاندنەکەی نیشانی دەدان. ئەو بەرزکردنەوەیەی کە بە ئەگەری تەواوەوە نرخبڕی کراوە، سەرسووڕمانی سفری هەیە؛ تەنانەت ئەگەر سەردێڕی هەواڵەکە «بەرزکردنەوەی ڕێژەی سوود»یش بێت.",
+      "سەرسووڕمان دوو بەشی هەیە: بەشی کردار (Action) کە پەیوەندی بە بڕیاری ئەمڕۆوە هەیە، و بەشی ڕێڕەو یان ڕاگەیەندراو (Path/Statement) کە چاوەڕوانیی کۆبوونەوەکانی داهاتوو دەگۆڕێت. لە پەنجەرە بەدوایەکەکاندا، سەرسووڕمانی یەکەم بانکی ناوەندی نرخبڕی کردنی بانکی دووەم دەگۆڕێت؛ بۆیە بۆ هەر جووتە دراوێک دەبێت سەرسووڕمانی تێر (سەرسووڕمانی وڵاتی یەکەم کەمکردنەوەی سەرسووڕمانی وڵاتی دووەم) بەدواداچوونی بۆ بکرێت، نەک سەردێڕی هەر بڕیارێک بە جیا."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: کشانی ڕێژەی دراو بۆ سەرسووڕمان و زاڵبوونی ڕاگەیەندراو",
+     "t": [
+      "Kearns و Manners (2006، International Journal of Central Banking) بە لێکۆڵینەوە لەسەر ڕووداوەکە لەسەر داتای ناو ڕۆژی چوار وڵات نیشانیان دا کە گرژبوونێکی پێشبینینەکراوی 25 خاڵی بنەڕەتی دەبێتە هۆی بەهێزبوونەوەی خێرای نزیکەی 0.35 درصدی پولی نیشتمانی. ئەگەر سەرسووڕمانەکە هەموو ڕێڕەوی داهاتووی سیاسەتەکە پێداچوونەوەی بۆ بکات کاریگەرییەکی گەورەتر (0.4 درصد) و ئەگەر تەنها گۆڕانکارییەکی پێشتر چاوەڕوانکراو پێش بخات کاریگەرییەکی بچووکتر (0.2 درصد) دەبێت.",
+      "Rosa (2011، Journal of Banking & Finance) هەواڵەکانی سەرچاوەگرتوو لە بڕیار و ڕاگەیەندراوی فیدراڵ ڕەزێڤی جیا کردەوە و نیشانی دا کە بەشی سەرسووڕمانی ڕاگەیەندراوەکە زۆرینەی گۆڕانکارییە لێکدراوەکانی بەرهەمی ڕێژەی دراو روونکاتەوە و ڕێژەی دراوەکان سەرسووڕمانەکانی FOMC بە خێرایی هەڵدەمژن. واتە لەو ماوەیەی کە کردارەکان پێشتر کڕدراون، ئاماژەی سەرەکی لە پەیوەندیکردندا هەیە، نەک لە ژمارەی ڕێژەی سووددا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: ڕێسای سێ قۆناغی بۆ پەنجەرە بەدوایەکەکان",
+     "t": [
+      "پێش هەر بڕیارێک، ئەگەری چاوەڕوانکراوی کرداری ئەمڕۆ و کۆبوونەوەی داهاتوو تۆمار بکەن؛ دەستبەجێ دوای ڕاگەیاندن و پاش کۆنگرەی ڕۆژنامەوانی دووبارە بخوێننەوە. جیاوازییەکە بە خاڵی بنەڕەتی دەرببڕن.",
+      "سەرسووڕمانەکە بگۆڕن بۆ جووڵەی چاوەڕوانکراوی دراو بە بەکارهێنانی کشانی ئەزموونی و جۆرەکەی دیاری بکەن: پێداچوونەوەی ڕێڕەو (کشان بەرزتر) یان پێشئکەوتنی گۆڕانکاری چاوەڕوانکراو (کشان نزمتر).",
+      "جووڵەی چاوەڕوانکراو بەراورد بکەن لەگەڵ مەودای نوسانی ئاسایی ڕۆژانی بڕیار؛ ئەگەر ئاماژەکە لە نۆیز بچووکتر بوو، ستراتیژییەکە لەسەر ڕێگا دەوەستێت.",
+      "لە بەدوایەکییەکەدا، سەرسووڕمانی تێری هەر جووتە دراوێک نوێ بکەنەوە؛ سەرسووڕمانی فیدراڵ ڕەزێڤ بۆ EUR/USD و USD/JPY لە یەک کاتدا کاریگەری هەیە و بڕیاری داهاتوو دەبێت بەراورد بەم بنکە نوێیە پێوانە بکرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێوانەکردنی سێ بڕیارەکەی کانوونی یەکەم",
+     "t": [
+      "هەنگاوی 1، فیدراڵ ڕەزێڤ: سەرسووڕمانی کردار سفربوو، چونکە بەرزکردنەوەکە بە تەواوی نرخبڕی کرابوو. ئەگەری بەرزکردنەوە لە کانوونی دووەمدا لە نزیکەی 70 بۆ 73.5 درصد بەرزبووەوە؛ واتە سەرسووڕمانی ڕێڕەو 0.875 خاڵی بنەڕەتی گرژکەر.",
+      "هەنگاوی 2، جووڵەی چاوەڕوانکراوی دۆلار: بە کشانی 0.35 درصد لە بەرامبەر 25 خاڵی بنەڕەتی، ئەم سەرسووڕمانە تەنها 0.012 درصدی بەهێزبوونی دۆلار دەپارێزێت؛ بەڵام پێوەرەی دۆلار نزیکەی 0.14 درصد نزمتر داخرا. پاشماوەی 0.152 درصدی دەبێت لە کۆنگرەی ڕۆژنامەوانی، ڕاگەیەندراو و قازانجکردن پاش هەواڵەکە بگەڕێندرێت؛ هەمان کەناڵی پەیوەندیکردن کە Rosa بە زاڵ دەزانێت.",
+      "هەنگاوی 3، بانکی ناوەندی ئەورووپا (ECB): بڕیارەکە هاوتای پێشبینی و سەرسووڕمانی کردار سفربوو. لەگەڵ ئەوەشدا EUR/USD لە 1.0709 تا 1.0723 واتە 14 پیپ بەرزبووەوە، پاشان تا 1.0684 واتە 25 پیپ لەژێر ئاستی پێش بڕیارەکە دابەزی و بە گەڕانەوە بۆ 1.0706 ڕۆژەکەی تەنها بە 3 پیپ نزمتر کۆتایی پێهێنا.",
+      "هەنگاوی 4، بانکی ناوەندی ژاپۆن (BoJ): یەن پاش بڕیارەکە تا 160.916 بەهێزبوو و پاشان بۆ 161.40 گەڕایەوە؛ مەودای 0.484 یەن واتە 0.30 درصد، بێ گۆڕانی بەردەوامی ئاراستە.",
+      "هەنگاوی 5، ئاستانەی ئاماژە: ئەگەر بانکی ناوەندی ئەورووپا سەرسووڕمانێکی گرژکەری خەیاڵی 10 خاڵی بنەڕەتی بدایە، کشانی 0.35 درصد جووڵەی 0.14 درصدی یۆرۆ، واتە لەسەر نرخی ئەمڕۆی 1.069 نزیکەی 14.97 پیپ، بەرهەم دەهێنا. ئەم ژمارەیە تەنها 0.60 ئەوەندەی نوسانی 25 پیپی ڕۆژی بڕیارەکەیە؛ بۆیە تەنانەت سەرسووڕمانی 10 خاڵی بنەڕەتیش بە تەنها ئاماژەیەکی یەکلاکەرەوە دروست ناکات.",
+      "هەنگاوی 6، جۆری سەرسووڕمان: هەمان 10 خاڵی بنەڕەتی ئەگەر تەنها گۆڕانکاری چاوەڕوانکراو پێش بخات 0.08 درصد و ئەگەر هەموو ڕێڕەوەکە پێداچوونەوەی بۆ بکات 0.16 درصد کاریگەری هەیە؛ جیاوازییەکی دوو ئەوەندەی کە ناسینەوەی بەستراوەتەوە بە خوێندنەوەی ڕاگەیەندراوەکە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەونەوە",
+     "t": [
+      "کشانە ئەزموونییەکان لە داتای چوار وڵات و ماوەکانی ڕابردووەوە خەمڵێنراون و بۆ دۆلار، یۆرۆ و یەنی ئەمڕۆ تەنها نزیکەیین. لە ڕۆژانی بڕیاردا، سپڕێد و خلیسکانی جێبەجێکردن فراوان دەبێت و جووڵە گەڕاوەکان وەک ڕۆژی بانکی ناوەندی ئەورووپا دەتوانن هەردوولا لای زیانسنوور (حەد زەرەر) چالاک بکەن.",
+      "سەرسووڕمانی چاوەڕوانکراو بەستراوەتەوە بە کوالێتی نرخبڕیکردنی پێش ڕووداوەکە و ڕاپرسی شیکارکاران جێگرەوەی نرخی بازاڕ نییە. ژمارەکانی سەرسووڕمانی 10 خاڵی بنەڕەتی لە نموونە خەیاڵییەکەدان. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئەگەری چاوەڕوانکراوی کرداری ئەمڕۆ و کۆبوونەوەی داهاتووتان پێش ڕاگەیاندن تۆمار کردووە؟",
+    "سەرسووڕمانتان بۆ سەر کردار و ڕێڕەو جیا کردووەتەوە؟",
+    "جووڵەی چاوەڕوانکراوتان بە کشانی ئەزموونی و جۆری سەرسووڕمان هەژمار کردووە؟",
+    "جووڵەی چاوەڕوانکراوتان بەراورد کردووە لەگەڵ مەودای نوسانی ئاسایی ڕۆژی بڕیارەکە؟",
+    "سەرسووڕمانی تێری جووتە دراو پاش هەر بڕیارێک لە بەدوایەکییەکەدا نوێ دەکەنەوە؟"
+   ],
+   "mistakes": [
+    "ماملەکردن لەسەر بنەمای سەردێڕی «بەرزکردنەوەی ڕێژەی سوود» کاتێک کردارەکە بە تەواوی نرخبڕی کراوە.",
+    "گوێپێنەدانی کۆنگرەی ڕۆژنامەوانی و ڕاگەیەندراو، کە بەشی سەرەکی سەرسووڕمانەکە پێکدەهێنێت.",
+    "پێوانەکردنی هەر بڕیارێک بە جیا لە بڕیاری بانکی ناوەندی دیکە لە هەمان جووتە دراودا.",
+    "بەدواداچوونی یەکەم جووڵە پاش ڕاگەیاندن لەو ڕۆژەی کە سەرسووڕمان نزیکی سفرە."
+   ],
+   "terms": [
+    [
+     "Market-implied Surprise",
+     "مەودای نێوان بڕیاری ڕاستەقینەی بانکی ناوەندی و ئەو بڕیارەی کە نرخەکانی بازاڕ پێش ڕاگەیاندن نیشانی دەدان."
+    ],
+    [
+     "Path Surprise",
+     "گۆڕانی چاوەڕوانی بازاڕ بۆ کۆبوونەوەکانی داهاتوو لە کاریگەری بڕیار یان ڕاگەیەندراوی ئەمڕۆدا."
+    ],
+    [
+     "Event Study",
+     "پێوانەکردنی کاردانەوەی نرخ لە پەنجەرەی کاتی کورتی دەوروبەری ڕووداوێکی دیاریکراودا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2077,5 +2239,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:27:09+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:27:18+00:00"
+  }
  }
 }

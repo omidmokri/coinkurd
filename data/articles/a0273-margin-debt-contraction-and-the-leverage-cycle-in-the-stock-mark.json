@@ -438,6 +438,176 @@
      "کسری از ارزش وثیقه که وام‌دهنده نمی‌پذیرد؛ معکوس آن سقف اهرم را تعیین می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Margin Debt Contraction and the Leverage Cycle in the Stock Market",
+   "dek": "Understand how margin debt contraction leads to forced selling and liquidity dryness through the dual channels of price decline and tighter collateral requirements, and learn to calculate the pace of deleveraging and the distance to a margin call using FINRA data and today's indices.",
+   "sections": [
+    {
+     "h": "Context: The Largest Dollar Decline in Margin Debt in FINRA Records",
+     "t": [
+      "According to BeInCrypto on December 14 based on FINRA data, U.S. investors borrowed a record 1.50 trillion USD from brokers to buy stocks this year, but this debt shrank by 119.3 billion USD, or about 8%, over two months. December recorded a drop of 87.6 billion USD in November alone, marking the largest one-month dollar decline in FINRA records since 1997 and bringing the balance to 1.36 trillion USD; this two-month drop even exceeds the 118 billion USD contraction of late 2008.",
+      "Simultaneously, the PHLX Semiconductor Index fell 17.1% in November. Nevertheless, the November balance of 1.36 trillion USD remains higher than any month prior to May 2026; meaning leverage has decreased, but still stands at a historically high level.",
+      "Based on the site's data, the S&P 500 closed at 7349.16 points and the Nasdaq 100 at 27897.92 points on December 21; their one-week changes are 5.22% and 7.5% respectively, and the VIX stands at 17.0 with a one-month change of -52.63%. Price recovery following deleveraging is the exact phase of the cycle that this article quantifies."
+     ]
+    },
+    {
+     "h": "Concept: The Leverage Cycle and the Margin Spiral",
+     "t": [
+      "Margin debt is a loan an investor takes from a broker by pledging securities as collateral. Two ratios govern it: the initial margin, which is the share of the investor's own capital in the purchase, and the maintenance margin, below which a margin call is issued if the ratio of equity to account value falls.",
+      "The leverage cycle means that during booms, collateral requirements ease, and leverage and asset prices rise simultaneously; during crises, requirements tighten, leverage drops, and prices fall below levels commensurate with fundamentals, even if all market participants act rationally.",
+      "Margin debt contraction exerts downward pressure on prices through two channels: price drops directly reduce equity and trigger margin calls, while increases in margin requirements or haircuts reduce the allowable position size without any price decline. Both channels lead to forced selling and subsequent market liquidity dry-up, which in turn drives margin requirements even higher."
+     ]
+    },
+    {
+     "h": "Research Evidence: Procyclical Leverage and Mutual Reinforcement of Liquidity",
+     "t": [
+      "Geanakoplos (2010) argued in the NBER Macroeconomics Annual that without intervention, leverage becomes excessively high in booms and excessively low in busts; from this perspective, the key variable in a crisis is not just the interest rate, but the collateral ratio.",
+      "Adrian and Shin (2010) showed in the Journal of Financial Intermediation that mark-to-market leverage in financial intermediaries is strongly procyclical and that repo contracts are the primary channel for their balance sheet adjustments; they defined aggregate liquidity as the rate of change of the intermediaries' consolidated balance sheets.",
+      "Brunnermeier and Pedersen (2009) demonstrated in the Review of Financial Studies that margins can be destabilizing and that market liquidity and funding liquidity reinforce each other; this exact mechanism explains why liquidity suddenly dries up and is linked to volatility.",
+      "Market illustration of this spiral can be seen in Goldman Sachs's November 20 note: the market depth of the best price level for E-mini reached 1.5 million USD, whereas its long-term average is 13 to 18 million USD and the stress threshold is 7 million USD."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Assessing the Phase of the Leverage Cycle Across Four Indicators",
+     "t": [
+      "Rate of Change of Margin Debt: Instead of the absolute level, measure the monthly and two-month change; per Adrian and Shin's definition, the balance sheet growth rate is liquidity.",
+      "Ratio to Market Value: Divide margin debt by total stock market value or the base index to isolate the effect of price growth from leverage growth.",
+      "Distance to Margin Call: For a standard margin structure, calculate the percentage drop that brings a sample account to the maintenance threshold and compare it with implied volatility.",
+      "Depth and Volatility Indicators: A drop in the VIX without a recovery in order book depth indicates the market remains vulnerable to the next wave of forced selling."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The Pace of Deleveraging and Distance to Margin Call on the Nasdaq 100",
+     "t": [
+      "Step 1, balances at the end of October and September: 1.36 + 0.0876 = 1.4476 trillion USD and 1.36 + 0.1193 = 1.4793 trillion USD.",
+      "Step 2, contraction rate: The November drop is 0.0876 ÷ 1.4476 = 6.05% and the two-month drop is 0.1193 ÷ 1.4793 = 8.06%, which is consistent with the reported \"about 8%\".",
+      "Step 3, hypothetical account: Equity of 100,000 USD, initial margin of 50% and maintenance of 25% (hypothetical). The position is 100,000 ÷ 0.5 = 200,000 USD and the loan is 100,000 USD. A margin call is issued when (V − 100,000) ÷ V = 0.25, meaning V = 100,000 ÷ 0.75 = 133,333.33 USD.",
+      "Step 4, required drop to margin call: 1 − 133,333.33 ÷ 200,000 = 33.33%. For a portfolio tracking the Nasdaq 100, this implies a level of 27897.92 × (1 − 0.3333) = 18599.54 points.",
+      "Step 5, collateral channel without price decline: If the haircut rises from 20% to 40% (hypothetical), maximum leverage drops from 1 ÷ 0.2 = 5 to 1 ÷ 0.4 = 2.5, and the sustainable position size with the same 100,000 USD equity decreases from 500,000 to 250,000 USD; 250,000 USD of forced selling occurs without any negative news regarding the asset itself."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "FINRA statistics are published monthly with a lag and cover only member brokerage accounts; the leverage of hedge funds via repos, swaps, and options is not captured.",
+      "A high level of margin debt on its own does not determine the timing of a crash; this metric indicates vulnerability, and the trigger is usually an external shock or an increase in margin requirements.",
+      "Calculating the distance to a margin call assuming an index-weighted portfolio underestimates concentration risk in volatile stocks; real accounts are typically more concentrated. This is educational content, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Are you monitoring the monthly change in margin debt rather than its absolute level?",
+    "Have you normalized margin debt relative to market value?",
+    "Have you compared the distance to margin call with implied volatility?",
+    "Have you evaluated the collateral haircut increase channel separately from the price drop channel?",
+    "Have you examined order book depth alongside leverage indicators?"
+   ],
+   "mistakes": [
+    "Treating record margin debt as a definitive sign of an imminent crash.",
+    "Ignoring hidden leverage in derivatives and repo contracts.",
+    "Equating a drop in implied volatility with the end of deleveraging.",
+    "Calculating margin calls without accounting for actual account concentration."
+   ],
+   "terms": [
+    [
+     "Margin Debt",
+     "Brokerage loans collateralized by securities for purchasing stocks, for which FINRA publishes monthly balances."
+    ],
+    [
+     "Leverage Cycle",
+     "The simultaneous fluctuation of leverage and asset prices, which become excessively high in booms and excessively low in crises."
+    ],
+    [
+     "Haircut",
+     "The fraction of collateral value that a lender refuses to finance; its inverse determines the maximum leverage limit."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "تەسکبوونەوەی قەرزی مارجین و سووڕی ڕێژەی قەرز لە بازاڕی پشکدا",
+   "dek": "تێبگەن کە چۆن تەسکبوونەوەی قەرزی مارجین لە ڕێگەی دوو کەناڵی دابەزینی نرخ و قورسترکردنی بارمتە دەگاتە فرۆشتنی ناچارەکی و وشکبوونی نقدینگی، و فێر ببن کە چۆن خێرایی کەمکردنەوەی ڕێژەی قەرز و مەودای بانگکرنی پارەی بارمتە لەسەر داتای FINRA و پێوەرەکانی ئەمڕۆ بژمێرن.",
+   "sections": [
+    {
+     "h": "پێشەکیی بابەت: گەورەترین دابەزینی دۆلاریی قەرزی مارجین لە ئامارەکانی FINRA دا",
+     "t": [
+      "بەپێی ڕاپۆرتی BeInCrypto لە ١٤ی کانوونی یەکەم لەسەر بنەمای داتای FINRA، وەبەرهێنەرانی ئەمەریکی ئەمساڵ ڕێکۆردی ١.٥٠ تریلیۆن دۆلاریان لە برۆکەرەکان بۆ کڕینی پشک قەرز کرد، بەڵام ئەم قەرزە لە ماوەی دوو مانگدا ١١٩.٣ میلیارد دۆلار، واتە نزیکەی ٨٪، بچووک بووەوە. تەنها لە تشرینی دووەمدا ٨٧.٦ میلیارد دۆلار دابەزین تۆمار کرا کە گەورەترین دابەزینی مانگانەی دۆلارییە لە ئامارەکانی FINRA دا لە ساڵی ١٩٩٧ەوە و پاشماوەکەی گەیاندە ١.٣٦ تریلیۆن دۆلار؛ ئەم دابەزینە دوو مانگییە تەنانەت لە دابەزینی ١١٨ میلیارد دۆلاریی کۆتایی ساڵی ٢٠٠٨یش زیاترە.",
+      "هاوکات پێوەری نیوەگەیەنەری PHLX لە تشرینی دووەمدا ١٧.١٪ دابەزی. سەرەڕای ئەوەش، پاشماوەی ١.٣٦ تریلیۆن دۆلاریی تشرینی دووەم هێشتا لە هەموو مانگێکی پێش ئایاری ٢٠٢٦ بەرزترە؛ واتە ڕێژەی قەرز کەم بووەوە، بەڵام هێشتا لە ئاستێکی بەرزی مێژووییدا دەمێنێتەوە.",
+      "لە داتای ماڵپەڕەکەدا، S&P 500 لە ٢١ی کانوونی یەکەم لە ٧٣٤٩.١٦ خاڵ و Nasdaq 100 لە ٢٧٨٩٧.٩٢ خاڵ داخران؛ گۆڕانکاریی یەک هەفتەییان ٥.٢٢٪ و ٧.٥٪ و VIX بە گۆڕانکاریی یەک مانگەی -٥٢.٦٣٪ لە ١٧.٠ خاڵدایە. گەڕانەوەی نرخ دوای کەمکردنەوەی ڕێژەی قەرز، هەمان ئەو قۆناغەی سووڕەکەیە کە ئەم بابەتە دەیخاتە قالبێکی ژمارەییەوە."
+     ]
+    },
+    {
+     "h": "چەمک: سووڕی ڕێژەی قەرز و گێژاوی پارەی بارمتە",
+     "t": [
+      "قەرزی مارجین (Margin Debt) قەرزێکە کە وەبەرهێنەر بە بارمتەدانانی کاغەزە داراییەکان لەلای برۆکەر وەری دەگرێت. دوو ڕێژە کۆنتڕۆڵی دەکەن: پارەی بارمتەی سەرەتایی (Initial Margin) کە پشکی سەرمایەی خودی وەبەرهێنەرە لە کڕیندا، و پارەی بارمتەی ڕاگرتن (Maintenance Margin) کە ئەگەر ڕێژەی سەروەت لەگەڵ بەهای هەژمارەکە لەو ئاستە نزمتر ببێتەوە، بانگکرنی پارەی بارمتە (Margin Call) دەردەچێت.",
+      "سووڕی ڕێژەی قەرز (Leverage Cycle) واتە لە سەردەمی گەشەسەندن, مەرجەکانی بارمتە ئاسان دەبن، ڕێژەی قەرز و بەهای سامان بەیەکەوە بەرز دەبنەوە؛ لە کاتی قەیراندا، مەرجەکان قورستر دەبن، ڕێژەی قەرز کەمتر دەبێتەوە و نرخەکان لەو ئاستە نزمتر دەبنەوە کە لەگەڵ بنەماکاندا گونجاوە، تەنانەت ئەگەر هەموو بەشداربووان بە شێوازێکی عەقڵانی هەڵسوکەوت بکەن.",
+      "تەسکبوونەوەی قەرزی مارجین لە دوو کەناڵەوە فشار دەخاتە سەر نرخ: دابەزینی نرخ ڕاستەوخۆ سەروەت کەم دەکاتەوە و بانگکرن دروست دەکات، و بەرزبوونەوەی پارەی بارمتە یان کەمکردنەوەی بارمتە (Haircut) بێ هیچ دابەزینێکی نرخ، قەبارەی ڕێگەپێدراوی پێگەکە بچووک دەکاتەوە. هەردوو کەناڵ دەگەنە فرۆشتنی ناچارەکی و پاشان دابەزینی نقدینگی بازاڕ کە ئەمەش خۆی پارەی بارمتە بەرزتر دەکاتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: ڕێژەی قەرز هاوئاراستە لەگەڵ سووڕ و بەهێزکردنی یەکترکاریی نقدینگی",
+     "t": [
+      "Geanakoplos (2010) لە NBER Macroeconomics Annual دا دەلیل دەهێنێتەوە کە بێ دەوەردان، ڕێژەی قەرز لە سەردەمی گەشەسەندن لەڕادەبەدەر بەرز و لە سەردەمی خراپیدا لەڕادەبەدەر نزم دەبێتەوە؛ لەم ڕوانگەیەوە، گۆڕاوی سەرەکیی قەیران تەنها سوودی بانکی نییە، بەڵکو ڕێژەی بارمتەیە.",
+      "Adrian و Shin (2010) لە Journal of Financial Intermediation دا پیشانیان دا کە ڕێژەی قەرزی بەهای پێدراو بە پێای بازاڕ لە ناوەندگیرە داراییەکاندا بە شێوازێکی توند هاوئاراستەی سووڕە (Procyclical) و گرێبەستەکانی دووبارە کڕینەوە سەرەکیترین کەناڵی ڕێکخستنی هاوسەنگیی دارایی ئەوانە؛ ئەوان نقدینگیی گشتی بە ڕێژەی گۆڕانی هاوسەنگیی کۆکراوەی ناوەندگیرەکان پێناسە دەکەن.",
+      "Brunnermeier و Pedersen (2009) لە Review of Financial Studies دا پیشانیان دا کە پارەی بارمتە دەکرێت سەقامگیرکەر نەبێت و نقدینگیی بازاڕ و نقدینگیی دابینکردنی دارایی یەکتر بەهێز بکەن؛ هەمان میکانیزم ڕوون دەکاتەوە کە بۆچی نقدینگی لەناکاو وشک دەبێتەوە و لەگەڵ نوساندا گرێ دراوە.",
+      "پیشاندانی بازاڕیی ئەم گێژاوە لە یاداشتەی ٢٠ی تشرینی دووەمی گۆڵدمەن ساکسدا دەبینرێت: قوولایی باشترین ئاستی نرخی E-mini گەیشتە ١.٥ میلیون دۆلار، لە کاتێکدا تێکڕای درێژخایەنی ١٣ تا ١٨ میلیون دۆلار و ئاستانەی فشار ٧ میلیون دۆلارە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانەکردنی قۆناغی سووڕی ڕێژەی قەرز لە چوار پێوەردا",
+     "t": [
+      "ڕێژەی گۆڕانی قەرزی مارجین: لە جیاتی ئاستی ڕەها، گۆڕانی مانگانە و دوو مانگە بپێون؛ بەپێی پێناسەی Adrian و Shin، ڕێژەی گۆڕانی هاوسەنگیی دارایی هەمان نقدینگییە.",
+      "بەراورد بە بەهای بازاڕ: قەرزی مارجین دابەش بکەن بەسەر بەهای بازاڕی پشکەکان یان پێوەری بنەڕەتیدا بۆ ئەوەی کاریگەریی گەشەی نرخ لە گەشەی ڕێژەی قەرز جیا بکرێتەوە.",
+      "مەودا تا بانگکرن: بۆ پێکهاتەیەکی باوی پارەی بارمتە، سەدەی دابەزین کە هەژماری نموونەیی دەگەیەنێتە ئاستانەی ڕاگرتن بژمێرن و لەگەڵ نوسانی شاراوەدا بەراورد بکەن.",
+      "پێوەرەکانی قوولایی و نوسان: دابەزینی VIX بێ گەڕانەوەی قوولایی دفتری داواکارییەکان واتە بازاڕ هێشتا لە بەرامبەر شەپۆلی داهاتووی فرۆشتنی ناچارەکیدا شکانۆکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: خێرایی کەمکردنەوەی ڕێژەی قەرز و مەودای بانگکرن لەسەر Nasdaq 100",
+     "t": [
+      "هەنگاوی ١، پاشماوە لە کۆتایی تشرینی یەکەم و ئەیلوول: ١.٣٦ + ٠.٠٨٧٦ = ١.٤٤٧٦ تریلیۆن دۆلار و ١.٣٦ + ٠.١١٩٣ = ١.٤٧٩٣ تریلیۆن دۆلار.",
+      "هەنگاوی ٢، ڕێژەی تەسکبوونەوە: دابەزینی تشرینی دووەم ٠.٠٨٧٦ ÷ ١.٤٤٧٦ = ٦.٠٥٪ و دابەزینی دوو مانگی ٠.١١٩٣ ÷ ١.٤٧٩٣ = ٨.٠٦٪یە کە لەگەڵ «نزیکەی ٨٪»ی ڕاگەیەندراودا گونجاوە.",
+      "هەنگاوی ٣، هەژماری خەیاڵی: سەروەت ١٠٠,٠٠٠ دۆلار، پارەی بارمتەی سەرەتایی ٥٠٪ و ڕاگرتن ٢٥٪ (خەیاڵی). پێگە ١٠٠,٠٠٠ ÷ ٠.٥ = ٢٠٠,٠٠٠ دۆلار و قەرز ١٠٠,٠٠٠ دۆلارە. بانگکرن کاتێک دەردەچێت کە (V − ١٠٠,٠٠٠) ÷ V = ٠.٢٥، واتە V = ١٠٠,٠٠٠ ÷ ٠.٧٥ = ١٣٣,٣٣٣.٣٣ دۆلار.",
+      "هەنگاوی ٤، دابەزینی پێویست تا بانگکرن: ١ − ١٣٣,٣٣٣.٣٣ ÷ ٢٠٠,٠٠٠ = ٣٣.٣٣٪. بۆ سەبەتەیەک کە Nasdaq 100 پەیڕەو بکات، ئەمە واتە ئاستی ٢٧٨٩٧.٩٢ × (١ − ٠.٣٣٣٣) = ١٨٥٩٩.٥٤ خاڵ.",
+      "هەنگاوی ٥، کەناڵی بارمتە بێ دابەزینی نرخ: ئەگەر کەمکردنەوەی بارمتە لە ٢٠٪ەوە بگاتە ٤٠٪ (خەیاڵی)، زۆرترین ڕێژەی قەرز لە ١ ÷ ٠.٢ = ٥ەوە دەگاتە ١ ÷ ٠.٤ = ٢.٥ و پێگەی شایەنی ڕاگرتن بە هەمان ١٠٠,٠٠٠ دۆلار سەروەتەوە لە ٥٠٠,٠٠٠ بۆ ٢٥٠,٠٠٠ دۆلار کەم دەبێتەوە؛ ٢٥٠,٠٠٠ دۆلار فرۆشتنی ناچارەکی بێ هیچ هەواڵێکی نەرێنی لەسەر خودی سامانەکە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەوینەوە",
+     "t": [
+      "ئاماری FINRA مانگانەیە و بە دواکەوتنەوە بڵاو دەبێتەوە و تەنها هەژمارە برۆکەرییە ئەندامەکان دەپۆشێت؛ ڕێژەی قەرزی سندوقەکانی پۆشەکی مەترسی لە ڕێگەی گربەستەکانی دووبارە کڕینەوە، سوو‌پ و ئۆپشنەوە تێیدا دیار نییە.",
+      "ئاستی بەرزی قەرزی مارجین بەتەنها کاتی داڕمان دیاری ناکات؛ ئەم پێوەرە شکانۆکەیی دەردەخات و پەلکێشکەی بە معمول شۆکی دەرەکی یان بەرزبوونەوەی پارەی بارمتەیە.",
+      "ژماردنی مەودای بانگکرن بە دانانی مەرجی سەبەتەی هاوئاکێشی پێوەر، مەترسیی چڕبوونەوە لە پشکە نوساناوییەکاندا کەم نرخ دەنرخێنێت؛ هەژمارە ڕاستەقینەکان بە معمول چڕترن. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانی مانگانەی قەرزی مارجین لە جیاتی ئاستی ڕەهای پشکنین دەکەن؟",
+    "قەرزی مارجینتان بەراورد بە بەهای بازاڕ ئاسایی کردووەتەوە؟",
+    "مەودای تا بانگکرنتان لەگەڵ نوسانی شاراوەدا بەراورد کردووە؟",
+    "کەناڵی بەرزبوونەوەی کەمکردنەوەی بارمتەتان جیا لە کەناڵی دابەزینی نرخ پشکنیوە؟",
+    "قوولایی دفتری داواکارییەکانتان لە تەنیشت پێوەرەکانی ڕێژەی قەرزەوە بینیوە؟"
+   ],
+   "mistakes": [
+    "وەرگرتنی ڕێکۆردی قەرزی مارجین وەک نیشانەیەکی یەکجاریی داڕمانی نزیک.",
+    "گوێنەدانی شاردراوەی ڕێژەی قەرز لە مشتەکەکان و گرێبەستەکانی دووبارە کڕینەوەدا.",
+    "بەیەکزانینی دابەزینی نوسانی شاراوە لەگەڵ کۆتاییهاتنی کەمکردنەوەی ڕێژەی قەرزدا.",
+    "ژماردنی بانگکرن بێ لەبەرچاوگرتنی چڕبوونی ڕاستەقینەی هەژمارەکان."
+   ],
+   "terms": [
+    [
+     "Margin Debt",
+     "قەرزی برۆکەری بە بارمتەی کاغەزە داراییەکان بۆ کڕینی پشک کە FINRA پاشماوە مانگانەکەی بڵاو دەکاتەوە."
+    ],
+    [
+     "Leverage Cycle",
+     "نوسانی هاوکاتی ڕێژەی قەرز و بەهای سامان کە لە گەشەسەندنیدا لەڕادەبەدەر بەرز و لە قەیراندا لەڕادەبەدەر نزم دەبێتەوە."
+    ],
+    [
+     "Haircut",
+     "بەشێک لە بەهای بارمتە کە قەرزدەر قبوڵی ناکات؛ پێچەوانەکەی سەقفەی ڕێژەی قەرز دیاری دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2112,5 +2282,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:17:50+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:18:20+00:00"
+  }
  }
 }

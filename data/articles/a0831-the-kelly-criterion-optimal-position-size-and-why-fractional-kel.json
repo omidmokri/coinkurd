@@ -421,6 +421,172 @@
      "افت سرمایه از اوج قبلی تا کف بعدی؛ قید آن می‌تواند اندازهٔ شرط را محدود کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Kelly Criterion: Calculating Optimal Position Size and Why a Fraction of Kelly Is Safer",
+   "dek": "Learn how the Kelly Criterion derives the optimal fraction of capital from win rate, profit-to-loss ratio, and return variance, and why estimation error in expected return makes a fraction of Kelly a safer choice.",
+   "sections": [
+    {
+     "h": "Context: Higher Interest Rates, Calm VIX, and Volatile Bitcoin",
+     "t": [
+      "In its December 9, 2026 meeting, the Federal Reserve raised the target range for the federal funds rate by a quarter percentage point to 4%–4.25%, emphasizing in its statement that inflation remains high and the goal is to return it to 2%. This figure is important for position sizing because the risk-free rate sits directly in the numerator of the continuous Kelly formula.",
+      "Simultaneously, the implied volatility index VIX closed at 17.0 on December 21, with a one-week change of -30.92% and a one-month change of -52.63%. The S&P 500 index closed at 7349.16 on the same day, with a one-year return of 8.48%.",
+      "In contrast, Bitcoin closed at $48033.77 on December 22; its one-day return was 6.63%, but its one-month return was -21.6% and its one-year return was -45.8%. These two contrasting pictures show that the \"optimal size\" is not a fixed number and depends on the variance of each asset."
+     ]
+    },
+    {
+     "h": "Concept: Maximizing Logarithmic Capital Growth",
+     "t": [
+      "The Kelly Criterion was introduced by John Kelly in 1956 in the Bell System Technical Journal. He demonstrated that a gambler with superior information can achieve the maximum exponential growth rate by betting a specific fraction of their capital, and this maximum rate is equal to the Shannon information transmission rate. The same paper notes that if the entire capital is bet in each round, bankruptcy occurs with probability one as the game continues indefinitely.",
+      "In the discrete case with win probability p, loss probability q, and profit-to-loss ratio b, the optimal fraction is f* = p − q/b. In the continuous case for an asset with expected return μ, risk-free rate r, and standard deviation σ, the optimal fraction becomes (μ − r)/σ²; Wikipedia, in a numerical example, derives this fraction as 267%, implying leverage of more than two times.",
+      "The term \"Fractional Kelly\" means using only a portion of f*; for example, a Half-Kelly bet is exactly half of a full Kelly bet."
+     ]
+    },
+    {
+     "h": "Research Evidence: Pros and Cons of Kelly and Drawdown Constraints",
+     "t": [
+      "MacLean, Thorp, and Ziemba (Quantitative Finance, 2010), in summarizing the characteristics of the Kelly Criterion, write that its main drawback is the large size of the suggested bets, which can make it very risky in the short term. According to them, with fractions smaller than Kelly, some growth is traded for safety, but betting more than Kelly is never optimal: as one exceeds it, risk increases and long-term growth decreases.",
+      "The most important warning in this paper concerns estimation error: logarithmic calculations are highly sensitive to errors in estimating the mean return, and for caution, the bet size should be reduced. In practice, μ is the least accurate input in the formula, and this point is the main logic behind Fractional Kelly.",
+      "Busseti, Ryu, and Boyd (Journal of Investing, 2016) solved the Kelly problem with an additional risk constraint that limits the probability of reaching a certain level of drawdown. By setting a bound for this probability, they transform the problem into convex optimization; that is, the Kelly fraction, instead of being an arbitrary coefficient, can be the output of an explicit drawdown constraint."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From Formula to Executable Size",
+     "t": [
+      "Step 1: For a trading strategy, estimate p and b from out-of-sample trades after deducting commissions and slippage, not from optimized backtests.",
+      "Step 2: For a portfolio or index, take σ from implied or historical volatility and assume μ conservatively; the denominator is σ², so doubling the volatility reduces the optimal fraction to one-fourth.",
+      "Step 3: View f* as a theoretical ceiling, not a target. Since betting more than Kelly both increases risk and reduces growth, estimation error toward overestimation is much more costly than underestimation.",
+      "Step 4: Adjust the final fraction with a drawdown constraint, for example, by limiting the probability of a decline to a level that is psychologically and capital-wise tolerable."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Discrete and Continuous Kelly with VIX and Federal Rate",
+     "t": [
+      "Discrete case: Consider a hypothetical strategy with a 55% win rate and a 1.5 profit-to-loss ratio. The Kelly fraction is 25% of capital per trade, and Half-Kelly is 12.5%. The expected value of each trade is 0.375 times the risk (R); however, 25% risk per trade is practically intolerable for most traders.",
+      "Continuous case for S&P 500: Take VIX of 17.0 as an annual volatility of 0.17 and the ceiling of the federal range, 4.25%, as the risk-free rate of 0.0425. If the expected return is assumed to be 0.09, the risk premium is 0.0475 and the variance is 0.0289, making the Kelly fraction 1.64 times capital, i.e., leverage; Half-Kelly is 0.82.",
+      "Now assume the actual return is 0.07. The actual risk premium is 0.0275 and the actual Kelly fraction is 0.95; meaning the estimated fraction is 1.73 times the correct value. With the excess logarithmic growth relation g = f(μ − r) − f²σ²/2, the excess annual growth with a fraction of 1.64 is only 0.62%, with the correct fraction of 0.95 it is 1.31%, and with the Half-Kelly of that same wrong estimate (0.82) it is 1.28%.",
+      "Educational Conclusion: Half-Kelly with the wrong input gave almost the same growth as the correct Kelly, while full Kelly with the wrong input destroyed more than half of the growth. If you assume an annual volatility of 0.6 for Bitcoin, the variance is 0.36, and with the same risk premium, the Kelly fraction becomes only 0.13."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Low VIX (17.0 with a -52.63% one-month change) makes the Kelly fraction appear large; however, implied volatility can suddenly spike after calm periods, and the leverage that was \"optimal\" yesterday can become more than Kelly today.",
+      "Kelly assumes that the distribution of returns is constant and trades are independent. Bitcoin's -21.6% one-month return shows that consecutive and correlated losses occur in real markets.",
+      "Betting the entire capital, in Kelly's own words, leads to bankruptcy with probability one in the long run; the Kelly fraction is a tool to stay away from this boundary, not an excuse for high leverage. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have estimated p and b from out-of-sample data and after deducting costs.",
+    "I have assumed μ conservatively and calculated the sensitivity of the Kelly fraction to its error.",
+    "I have taken σ from current volatility and not just the recent calm period.",
+    "I have set the final fraction as a fraction of f* (e.g., Half-Kelly or less).",
+    "I have predetermined the tolerable drawdown ceiling."
+   ],
+   "mistakes": [
+    "Using the win rate of an optimized backtest instead of the actual win rate.",
+    "Applying full Kelly to a volatile asset without considering that the denominator of the formula is σ².",
+    "Ignoring that betting more than Kelly both increases risk and reduces growth.",
+    "Keeping the fraction constant after a change in the volatility regime or interest rate."
+   ],
+   "terms": [
+    [
+     "Kelly Criterion",
+     "The fraction of capital that maximizes the long-term logarithmic growth rate of wealth."
+    ],
+    [
+     "Fractional Kelly",
+     "Applying a portion of the Kelly fraction to trade some growth for greater safety."
+    ],
+    [
+     "Drawdown",
+     "The decline from a previous peak to the next trough; its constraint can limit the bet size."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "معیاری کەلی (Kelly Criterion): ژمێوەرکردنی قەبارەی باشترینی پۆزیشن و بۆچی بەشێک لە کەلی سەلامەتترە",
+   "dek": "فێر دەبیت کە چۆن معیاری کەلی بەشی باشترینی سەرمایە لە ڕێژەی بردنەوە، ڕێژەی سود بە زیان و واریانسی بەدەستهاتوو دەردەهێنێت و بۆچی هەڵەی مەزەندەکردنی بەدەستهاتووی چاوەڕوانکراو، بەشێک لە کەلی دەکاتە هەڵبژاردەیەکی سەلامەتتر.",
+   "sections": [
+    {
+     "h": "ژێرخانی بابەتی: سودی بانکی بەرزتر، VIXی ئارام و بیتکۆینێکی پڕلەلە نوسان",
+     "t": [
+      "فیدڕاڵ ڕێزۆڤ لە کۆبوونەوەی 9ی کانوونی یەکەمی 2026 مەودای ئامانجی سودی فیدڕاڵی بە یەک لەسەر چواری یەکەی لەسەدا بەرز کردەوە و گەیاندە 4 تا 4.25 لەسەدا و لە ڕاگەیەندراوەکەیدا جەختی لەسەر ئەوە کردەوە کە هەڵاوسان هێشتا بەرزە و ئامانج ئەوەیە بگەڕێتەوە بۆ 2 لەسەدا. بۆ باسی قەبارەی پۆزیشن ئەم ژمارەیە گرنگە، چونکە سودی بێ مەترسی (Risk-free Rate) ڕاستەوخۆ دەکەوێتە ڕووی کەرتەکەی هاوکێشەی بەردەوامی کەلی.",
+      "لە هەمان کاتدا، ئاماژەی نوسانی ناڕاستەوخۆی VIX لە 21ی کانوونی یەکەم لەسەر 17.0 داخرا کە گۆڕانکاریی هەفتانەکەی -30.92 لەسەدا و گۆڕانکاریی مانگانەکەی -52.63 لەسەدا بووە. ئاماژەی S&P 500 لە هەمان ڕۆژدا لە 7349.16 یەکە داخرا و بەدەستهاتووی ساڵانەکەی 8.48 لەسەدا بوو.",
+      "لە بەرامبەردا، بیتکۆین لە 22ی کانوونی یەکەم لە 48033.77 دۆلار داخرا؛ بەدەستهاتووی ڕۆژانەکەی 6.63 لەسەدا بوو، بەڵام بەدەستهاتووی مانگانە -21.6 لەسەدا و ساڵانە -45.8 لەسەدا تۆمار کراوە. ئەم دوو وێنە دژبەرە ئەوە دەردەخات کە «قەبارەی باشترین» ژمارەیەکی نەگۆڕ نییە و بە واریانسی هەر سامانێکەوە بەستراوە."
+     ]
+    },
+    {
+     "h": "چەمک: گەورەکردنی گەشەی لۆغاریتمی سەرمایە",
+     "t": [
+      "معیاری کەلی (Kelly Criterion) لە ساڵی 1956 لەلایەن جۆن کەلی لە گۆڤاری تەکنیکی بڵدا ناسێنرا. ئەو پیشانی دا ئەو قیماربازەی زانیاریی باڵاتری هەیە، بە مەرجکردنی بەشێکی دیاریکراوی سەرمایە، دەتوانێت زۆرترین ڕێژەی گەشەی هێمایی بەدەست هێنێت و ئەم ڕێژە زۆرترینە یەکسانە بە ڕێژەی گواستنەوەی زانیاریی شانۆن. لە هەمان وتاردا هاتووە کە ئەگەر تەواوی سەرمایە لە هەر خولێکی مەرجدا دابنرێت، بە بەردەوامبوونی بێ کۆتایی یارییەکە، مایەپووچبوون بە ئەگەری یەک ڕوو دەدات.",
+      "لە دۆخی جیاوازدا بە ئەگەری بردنەوەی p، ئەگەری دۆڕانی q و ڕێژەی سود بە زیانی b، بەشی باشترین یەکسانە بە f* = p − q/b. لە دۆخی بەردەوامدا بۆ سامانێک بە بەدەستهاتووی چاوەڕوانکراوی μ، سودی بێ مەترسی r و لادانی پێوانەیی σ، بەشی باشترین دەبێتە (μ − r)/σ²؛ ویکیپیدیا لە نموونەیەکی ژمارەییدا هەمان کەرت دەکاتە 267 لەسەدا، واتە هێزەکی زیاتر لە دوو هێندە دەردەهێنێت.",
+      "مەبەست لە «بەشێک لە کەلی» (Fractional Kelly) ئەوەیە کە تەنها بەشێک لە f* بەکار بێت؛ بۆ نموونە، مەرجی نیوەکەلی (Half-Kelly) بە تەواوی نیوەی مەرجی تەواوی کەلییە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: تایبەتمەندییە باش و خراپەکانی کەلی و سنورەکانی دابەزینی سەرمایە",
+     "t": [
+      "مک‌لین، تورپ و زیمبا (Quantitative Finance، 2010) لە کۆکردنەوەی تایبەتمەندییەکانی معیاری کەلیدا دەنووسن کە کەمکووری سەرەکی ئەوەیە مەرجە پێشنیارکراوەکان گەورەن و بەو هۆیەوە لە کورتماوەدا دەتوانێت زۆر پرترس بێت. بە گوتەی ئەوان بە بەشە بچووکترەکانی کەلی، بەشێک لە گەشە بە ئارامی ئاڵوگۆڕ دەکرێت، بەڵام مەرجی زیاتر لە کەلی هەرگیز بەسود نییە: بە تێپەڕبوون لەو، مەترسی بەرز دەبێتەوە و گەشەی درێژماوە کەم دەکاتەوە.",
+      "گرنگترین هۆشداری هەمان وتار لەسەر هەڵەی مەزەندەکردن ئەوەیە: ژمێریارییە لۆغاریتمییەکان بەرانبەر بە هەڵە لە مەزەندەکردنی تێکڕای بەدەستهاتوو زۆر هەستەوەرن و بۆ ئاگاداری دەبێت قەبارەی مەرج کەم بکرێتەوە. لە کرداردا، μ کەمترین وردی هۆکاری هاوکێشەکەیە و هەمان خاڵ لۆژیکی سەرەکی بەشی کەلییە.",
+      "بوستی، ریو و بۆید (Journal of Investing، 2016) کێشەی کەلییان بە سنورێکی مەترسی زیادە چارەسەر کردووە کە ئەگەری گەیشتن بە ئاستێکی دیاریکراوی دابەزینی سەرمایە (Drawdown) سنووردار دەکاتەوە. ئەوان بە سنورێک بۆ ئەم ئەگەرییە، کێشەکە دەگۆڕن بۆ باشترکردنی چەماوەیی؛ واتە بەشی کەلی لە جیاتی هاوکێشەیەکی دڵخواز، دەتوانێت دەرچەی سنورێکی ڕوونی دابەزینی سەرمایە بێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە هاوکێشەوە تا قەبارەی جێبەجێکراو",
+     "t": [
+      "هەنگی یەکەم: بۆ ڕێبازێکی معاملەیی، p و b لە نموونەی معاملە دەرەکییەکان (Out-of-sample) و دوای لێدەرکردنی کرێ و خزانی نرخ مەزەندە بکەن، نەک لە بک‌تەستی باشترکراو.",
+      "هەنگی دووەم: بۆ سەبەتەیەک یان ئاماژەیەک، σ لە نوسانی ناڕاستەوخۆ یان مێژوویی وەربگرەن و μ بە پارێزگارانە دابنێن؛ بنچینە σ²یە، کەواتە دوو هێندەبوونی نوسان بەشی باشترین دەگەیەنێتە یەک لەسەر چوار.",
+      "هەنگی سێیەم: f* وەک بنکەی تیۆری ببینن، نەک ئامانج. چون مەرجی زیاتر لە کەلیش مەترسی بەرز دەکاتەوە و هم گەشە کەم دەکاتەوە، هەڵەی مەزەندەکردن بەرەو مەزەندەکردنی زیادە زۆر تێچووی زیاترە لە هەڵەی مەزەندەکردنی کەم.",
+      "هەنگی چوارەم: بەشی کۆتایی بە سنورێکی دابەزینی سەرمایە، بۆ نموونە سنووردارکردنی ئەگەری دابەزین بۆ ئاستێک کە لە ڕووی دەروونی و سەرمایەوە قبوڵکراوە، ڕێک بخەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کەلی جیاواز و بەردەوام لەگەڵ VIX و سودی فیدڕاڵ",
+     "t": [
+      "دۆخی جیاواز: ڕێبازێکی خەیاڵی بە ڕێژەی بردنەوەی 55 لەسەدا و ڕێژەی سود بە زیانی 1.5 لە بەرچاو بگرن. بەشی کەلی یەکسانە بە 25 لەسەدای سەرمایە لە هەر معاملەیەکدا و نیوەکەلی 12.5 لەسەدایە. هیوای بیرکاریانەی هەر معاملەیەک 0.375 بەرانبەر مەترسی (R)ە؛ لەگەڵ ئەوەشدا 25 لەسەدا مەترسی لە هەر معاملەیەکدا بۆ زۆربەی معاملەکاران لە ڕاستیدا قبوڵنەکراوە.",
+      "دۆخی بەردەوام بۆ S&P 500: VIXی 17.0 وەک نوسانی ساڵانەی 0.17 و سەقفەی مەودای فیدڕاڵ واتە 4.25 لەسەدا وەک سودی بێ مەترسی 0.0425 وەربگرەن. ئەگەر بەدەستهاتووی چاوەڕوانکراو بە خەیاڵی 0.09 بێت، قازانجی مەترسی 0.0475 و واریانس 0.0289ە و بەشی کەلی 1.64 هێندەی سەرمایە، واتە هێزەکی، دەبێت؛ نیوەکەلی 0.82ە.",
+      "ئێستا دابنێن بەدەستهاتووی ڕاستەقینە 0.07 بێت. قازانجی مەترسی ڕاستەقینە 0.0275 و بەشی کەلی ڕاستەقینە 0.95ە؛ واتە بەشی مەزەندەکراو 1.73 هێندەی بڕی دروستە. بە پەیوەندی گەشەی لۆغاریتمی زیادە g = f(μ − r) − f²σ²/2، گەشەی ساڵانەی زیادە بە بەشی 1.64 تەنها 0.62 لەسەدا، بە بەشی دروستی 0.95 بەرانبەر 1.31 لەسەدا و بە نیوەکەلی هەمان مەزەندەی هەڵە (0.82) بەرانبەر 1.28 لەسەدایە.",
+      "ئەنجامی پەروەردەیی: نیوەکەلی بە هۆکاری هەڵە نزیکەی هەمان گەشەی کەلی دروستی دادا، لە کاتێکدا کەلی تەواو بە هۆکاری هەڵە زیاتر لە نیوەی گەشەکەی لەناو براد. ئەگەر بۆ بیتکۆین نوسانی ساڵانە بە خەیاڵی 0.6 دابنێن، واریانس 0.36 و بە هەمان قازانجی مەترسی بەشی کەلی تەنها 0.13 دەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بپارێزین",
+     "t": [
+      "VIXی نزم (17.0 لەگەڵ گۆڕانکاری مانگانەی -52.63 لەسەدا) بەشی کەلی بە گەورە دەردەخات؛ بەڵام نوسانی ناڕاستەوخۆ دوای ماوە ئارامەکان دەتوانێت لەپڕ هەڵبچێت و ئەو هێزەکییەی کە دوێنێ «باشترین» بوو، ئەمڕۆ ببێتە زیاتر لە کەلی.",
+      "کەلی وا دابنێت دابەشبوونی بەدەستهاتووەکان نەگۆڕە و معاملەکان سەربەخۆن. بەدەستهاتووی مانگانەی -21.6 لەسەدای بیتکۆین دەردەخات کە زیانە بەدوایەکداهاتووەکان و پەیوەندیدارەکان لە بازاڕە ڕاستەقینەکاندا ڕوو دەدەن.",
+      "مەرجکردنی تەواوی سەرمایە، بە وتەی خودی کەلی، لە درێژماوەدا بە ئەگەری یەک دەگاتە مایەپووچبوون؛ بەشی کەلی ئامرازێکە بۆ دوورکەوتنەوە لەم سنورە، نەک پاساوێک بۆ هێزەکی بەرز. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "p و b لە داتا دەرەکییەکان و دوای لێدەرکردنی تێچووەکان مەزەندە کردووە.",
+    "μم بە پارێزگارانە داناوە و هەستیاری بەشی کەلی بەرانبەر بە هەڵەکەی ژمێریاری کردووە.",
+    "σم لە نوسانی ئێستا و نەک تەنها ماوەی ئارامی ڕابردوو وەرگرتووە.",
+    "بەشی کۆتایی کردووەتە بەشێک لە f* (بۆ نموونە نیوەکەلی یان کەمتر).",
+    "سەقفەی دابەزینی سەرمایەی قبوڵکراو پێشوەختە دیاری کردووە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی ڕێژەی بردنەوەی بک‌تەستی باشترکراو لە جیاتی ڕێژەی بردنەوەی ڕاستەقینە.",
+    "جێبەجێکردنی کەلی تەواو لەسەر سامانی پڕلەلە نوسان بێ سەرنجدان بەوەی کە بنچینەی هاوکێشەکە σ²یە.",
+    "گوێنەدان بەوەی کە مەرجی زیاتر لە کەلیش مەترسی بەرز دەکاتەوە و هم گەشە کەم دەکاتەوە.",
+    "نەگۆڕ ڕاگرتنی بەشەکە دوای گۆڕانی ڕێژیمی نوسان یان سودی بانکی."
+   ],
+   "terms": [
+    [
+     "Kelly Criterion",
+     "بەشێک لە سەرمایە کە ڕێژەی گەشەی لۆغاریتمی درێژماوەی سامان گەورە دەکات."
+    ],
+    [
+     "Fractional Kelly",
+     "بەکارهێنانی بەشێک لە بەشی کەلی بۆ ئاڵوگۆڕی بەشێک لە گەشە لەگەڵ سەلامەتی زیاتر."
+    ],
+    [
+     "Drawdown",
+     "دابەزینی سەرمایە لە بەرزترین خاڵی پێشوو تا نزمترین خاڵی داهاتوو; سنورەکەی دەتوانێت قەبارەی مەرج سنووردار بکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2095,5 +2261,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:12:03+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:12:11+00:00"
+  }
  }
 }

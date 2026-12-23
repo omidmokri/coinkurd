@@ -380,6 +380,184 @@
      "داده‌ای که دقیقاً همان چیزی را نشان می‌دهد که در هر تاریخ قابل مشاهده بود، بدون اصلاحات بعدی."
     ]
    ]
+  },
+  "en": {
+   "title": "Survivorship Bias and Look-Ahead Bias in Backtest Data: Common Examples and How to Eliminate Them",
+   "dek": "Understand why a backtest executed only on today's index constituents or on data not available at the decision moment systematically overstates returns, and see with a step-by-step calculation how much these two biases can skew the result.",
+   "sections": [
+    {
+     "h": "Context: The Annual Nasdaq 100 Reconstitution and a Constantly Changing Roster",
+     "t": [
+      "On December 12, 2026, Nasdaq announced the annual reconstitution of the Nasdaq 100 index, implemented prior to market open on December 21: five companies, including Anthropic, General Motors, and Hilton, entered, and five companies, including CoreWeave, DexCom, and Microchip Technology, exited the index.",
+      "Simultaneously, the Nasdaq 100 closed at 27897.92 on December 21, recording a 1-year return of 11.51%; over the same period, the S&P 500 rose about 8.48% and the Russell 2000 about 7.49%.",
+      "This annual event serves as a reminder of a simple reality: index constituents are not static. Anyone who takes today's list of current constituents and tests their strategy on the past of these same companies has unintentionally tested only the winners."
+     ]
+    },
+    {
+     "h": "Concept: Two Errors That Both Stem from \"Knowing the Future\"",
+     "t": [
+      "Survivorship bias occurs when the test sample includes only assets that have survived to the present day. Stocks that went bankrupt, merged, or were delisted drop out of the data, and since delisting usually happens after poor performance, the sample's average return appears higher than reality.",
+      "Look-ahead bias occurs when information published only after time t is used at time t; for example, annual earnings not yet reported, data revised later, or index membership announced later.",
+      "The common thread between both is that the backtest uses knowledge that a real trader did not have on that date. The remedy for both is also the same: data must be point-in-time, meaning precisely what was observable on that day."
+     ]
+    },
+    {
+     "h": "Research Evidence: Delisted Stocks, Disappeared Funds, and the Six-Month Lag",
+     "t": [
+      "Shumway (1997) showed in the Journal of Finance that in the CRSP database, delisting due to bankruptcy and other negative reasons is usually unexpected, and the correct delisting return for most stocks delisted for these reasons since 1962 is unavailable; the omitted returns are large.",
+      "Shumway and Warther (1999) estimated for Nasdaq data that substituting a -55% return for omitted performance-related delisting returns corrects the bias; after this correction, no evidence of a size effect remained in the Nasdaq. In other words, a famous anomaly was largely the product of incomplete data.",
+      "Elton, Gruber, and Blake (1996) in the Review of Financial Studies, by tracking all funds existing at the end of 1976, showed that funds that disappear usually do so due to poor performance, and provided a precise estimate of survivorship bias across various horizons and models.",
+      "On the look-ahead side, Fama and French (1992) matched fiscal year-end accounting data for year t-1 only with returns from July of year t to June of t+1 to ensure variables were known before returns, considering a minimum 6-month lag conservative. Kothari, Shanken, and Sloan (1995) also conjectured that prior book-to-market ratio results with COMPUSTAT data were affected by selection bias."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Tests for Cleaning Backtest Data",
+     "t": [
+      "Investment Universe Test: For each date, reconstruct the list of index constituents as of that exact date, not today's list. An annual reconstitution such as December 21, 2026, where five names exited and five entered, must be applied in the historical data on that exact day.",
+      "Delisted Stocks Test: Delisted stocks must remain in the sample with their actual return on the last trading day (or a conservative substitute, such as -55% for performance-related delistings in Nasdaq) rather than being silently dropped.",
+      "Publication Timing Test: For any fundamental or economic variable, retain the actual publication date and activate the signal only after that date; Fama and French's minimum 6-month lag rule is a conservative boundary.",
+      "Signal Execution Test: If a signal is calculated using day t's closing price, trade execution cannot be at the same price; shift entry to the next day's open or close. This is the simplest form of look-ahead and is very common in backtest code."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The Magnitude of Survivorship Bias in a Hypothetical Backtest",
+     "t": [
+      "Step 1 - Replacement Rate: In this year's reconstitution, 5 names out of 100 Nasdaq 100 constituents changed. Assuming this same pace annually, a 10-year backtest on today's constituents populates up to 50 slots with names that were not index members at the start of the period.",
+      "Step 2 - Surviving Returns: Assume in a hypothetical universe of 100 stocks, the average annual return of the 92 surviving stocks equals the 1-year Nasdaq 100 return, i.e., 11.51%, and 8 stocks (hypothetically) were delisted due to poor performance.",
+      "Step 3 - Correction with Delisting Return: By substituting -55% for the 8 delisted stocks, the equal-weighted average drops to 6.19%; meaning survivorship bias in this example is 5.32 percentage points per year, a figure that even brings the adjusted return below the Russell 2000 1-year return (7.49%).",
+      "Step 4 - Compounding Effect: On a hypothetical $10,000 account over 10 years, an 11.51% rate brings capital to about $29,726 and a 6.19% rate to about $18,232; the difference of about $11,494 comes purely from dropping losers from the data, not from strategy skill.",
+      "These numbers are hypothetical and illustrate only the mechanism; the actual magnitude of bias depends on the delisting rate, the reason for delisting, and portfolio weighting. But the direction of the bias is always the same: a backtest without delisted stocks is optimistic."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Free price data that retains only active symbols suffers from survivorship bias by default. Before any conclusion, ask: Where are the delisted stocks and what was their last return?",
+      "Look-ahead bias is often hidden in the details: normalizing the entire series with the mean and standard deviation of the full period, using revised economic data instead of initial releases, and executing the trade at the exact price that generated the signal.",
+      "When an anomaly disappears after data correction, just as the size effect in Nasdaq vanished after correcting for delistings, the correct conclusion is that that profit never existed, not that \"the market has changed.\" This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Is the asset list for each date constructed from constituents of that same date?",
+    "Have delisted stocks remained in the sample with their actual return or a conservative delisting substitute?",
+    "Is the actual publication date (not the period-end date) recorded for each fundamental variable?",
+    "Is trade execution at least one time step after signal generation?",
+    "Are results compared with and without delisting corrections, and the difference reported?"
+   ],
+   "mistakes": [
+    "Backtesting on today's constituents of an index and generalizing the result to the past.",
+    "Silently dropping symbols whose data has been cut off.",
+    "Using annual earnings on the exact fiscal year-end date, prior to report publication.",
+    "Normalizing or selecting parameters using statistics calculated from the entire period, including the future."
+   ],
+   "terms": [
+    [
+     "Survivorship Bias",
+     "The error resulting from testing only on assets surviving to the present day and removing losers from the sample."
+    ],
+    [
+     "Look-Ahead Bias",
+     "Using information at the decision moment that was not yet published at that time."
+    ],
+    [
+     "Delisting Return",
+     "The return of the final period of a stock delisted from the exchange; omitting those returns skews returns upward."
+    ],
+    [
+     "Point-in-Time Data",
+     "Data showing precisely what was observable on each date, without subsequent revisions."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "لادانی مانەوە و لادانی پێشبینی لە داتاکانی بەک‌تێستدا: نموونەکانی باو و ڕێگەی لابردن",
+   "dek": "تێبگەن کە بۆچی بەک‌تێستێک کە تەنها لەسەر ئەندامانی ئەمڕۆی پشکانێک یان لەسەر داتایەک کە لە ساتەوەختی بڕیاردا بەردەست نەبووە جێبەجێ دەبێت، قازانج بە شێوازێکی سیستماتیک گەورەتر پیشان دەدات، و بە ژمێرکارییەکی هەنگاو بە هەنگاو ببینن کە ئەم دوو لادانە چەندە دەتوەنن ئەنجامەکە بگۆڕن.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: ڕێکخستنەوەی ساڵانەی ناسداک 100 و پێڕستێک کە هەموو ساڵێک دەگۆڕدرێت",
+     "t": [
+      "ناسداک لە 12ی کانوونی یەکەمی 2026 ڕێکخستنەوەی ساڵانەی پشکانەکانی ناسداک 100ی ڕاگەیاند کە پێش کردنەوەی بازاڕ لە 21ی کانوونی یەکەمدا جێبەجێ کرا: پێنج کۆمپانیا، لەوانە Anthropic و General Motors و Hilton، هاتنە ناوەوە و پێنج کۆمپانیا، لەوانە CoreWeave و DexCom و Microchip Technology، لە پشکانەکە دەرچوون.",
+      "لە هەمان کاتدا، پشکانی ناسداک 100 لە 21ی کانوونی یەکەمدا لەسەر 27897.92 یەکە داخرا و قازانجی یەک ساڵەی بە 11.51 سەدەت تۆمار کرا؛ لە هەمان ماوەدا ئێس ئەند پی 500 نزیکەی 8.48 سەدەت و ڕەسڵ 2000 نزیکەی 7.49 سەدەت گەشەیان کرد.",
+      "ئەم ڕووداوە ساڵانەیە یادخەرەوەی ڕاستییەکی سادەیە: «ئەندامانی پشکان» نەگۆڕ نین. هەرکەسێک ئەمڕۆ پێڕستی ئەندامانی ئێستا هەڵبگرێت و ستراتیژەکەی لەسەر ڕابردووی هەمان ئەم کۆمپانیایانە تاقی بکاتەوە، بە نەزانمکارییەوە تەنها بردەوەکانی تاقی کردووەتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: دوو هەڵە کە هەردوکیان لە «زانینی داهاتوو»وە سەرچاوە دەگرن",
+     "t": [
+      "لادانی مانەوە (Survivorship Bias) کاتێک ڕوودەدات کە نموونەی تاقیکردنەوە تەنها ئەو سامانانە لەخۆ بگرێت کە تا ئەمڕۆ ماونەتەوە. ئەو پشکەانەی کە تووشی مایەپووچبوون هاتن، یەکگرتن یان لە بۆرسە دەرکران (Delisting) لە داتا دەرچوون و لەبەر ئەوەی دەرکردن بە معمول دوای ئەنجامی لاواز ڕوودەدات، تێکڕای قازانجی نموونەکە لە ڕاستی بەرزتر دەردەکەوێت.",
+      "لادانی پێشبینی (Look-Ahead Bias) کاتێک ڕوودەدات کە لە ساتەوەختی t دا لەو زانیارییانە کەڵک وەربگیرێت کە تەنها دوای t بڵاو بوونەتەوە؛ بۆ نموونە قازانجی ساڵانە کە هێشتا ڕاپۆرت نەکراوە، داتایەک کە دواتر چاککراوەتەوە (Revision) یان ئەندامێتی پشکان کە دواتر ڕاگەیەندراوە.",
+      "خاڵی هاوبەشی هەردووکیان ئەوەیە کە بەک‌تێست لە زانیارییەک کەڵک وەردەگرێت کە مامەڵەکەری ڕاستەقینە لەو ڕێکەوتەدا نەبوویەتی. ڕێگەی لابردنی هەردووکیان نیز یەکە: داتا دەبێت «خاڵێک لە کاتدا» (Point-in-Time) بێت؛ واتە بە מדققی ئەو شتەی کە لەو ڕۆژەدا بینراو بوو."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: پشکە لابراوەکان، سندوقە ونبووەکان و ماوەی شەش مانگی",
+     "t": [
+      "شۆمی (Shumway, 1997) لە Journal of Finance دا پیشانی دا کە لە بنکەدراوەی CRSP دا، دەرکردن لە بۆرسە بەهۆی مایەپووچبوون و هۆکارە نەرێنییەکانی تر بە معمول سەرسوڕهێنەرە و قازانجی ڕاستەقینەی دەرکردن بۆ زۆرینەی ئەو پشکانەی کە لە 1962ەوە بەم هۆکارانە دەرکراون بەردەست نییە؛ قازانجە بەجێماوەکانیش گەورەن.",
+      "شۆمی و وارثێر (Shumway & Warther, 1999) بۆ داتاکانی ناسداک خەمڵاندویانە کە جێگۆڕکێکردنی قازانجی -55 سەدەت بۆ قازانجە بەجێماوەکانی دەرکردنە پەیوەندیدارەکان بە ئەنجامەوە، لادانەکە ڕاست دەکاتەوە؛ و دوای ئەم ڕاستکردنەوەیە، هیچ بەڵگەیەک لەسەر بوونی کاریگەری قەبارە (Size Effect) لە ناسداکدا نەماوە. واتە «ئانۆمالی»یەکی بەناوبانگ تا ڕادەیەکی زۆر بەرهەمی داتای ناتەواو بوو.",
+      "ئێڵتۆن، گروبێر و بلێک (Elton, Gruber & Blake, 1996) لە Review of Financial Studies دا بە شوێنپێهەڵگرتنی هەموو ئەو سندوقانەی کە لە کۆتایی 1976دا هەبوون، پیشانییان دا کە ئەو سندوقانەی کە ون دەبن بە معمول بەهۆی ئەنجامی لاوازەوە ون دەبن، و خەمڵاندنێکی وردی لادانی مانەوەیان لە ئاسۆکان و مۆدێلە جیاوازەکاندا پێشکەش کرد.",
+      "لە لای پێشبینییەوە، فاما و فڕەنچ (Fama & French, 1992) داتای ژمێریاری ساڵی دارایی کۆتاییهاتوو لە ساڵی t-1 تەنها لەگەڵ قازانجەکانی تەممووزی ساڵی t تا حوزەیرانی t+1 لێک جوت کرد تاکو گۆڕاوەکان پێش قازانج دیار ببن و ماوەی بەلایەنی کەم 6 مانگی بە پارێزگارانە زانی. کۆتاری، شانکەن و ئێسلۆن (Kothari, Shanken & Sloan, 1995) نیز مەزەندەیان کرد کە ئەنجامە پێشوەختەکان لەگەڵ بەهای دەفتەری بۆ بازاڕ بە داتای COMPUSTAT کەوتووەتە ژێر کاریگەری لادانی هەڵبژاردن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار تاقیکردنەوە بۆ پاککردنەوەی داتای بەک‌تێست",
+     "t": [
+      "تاقیکردنەوەی جیهانی سەرمایەگوزاری: بۆ هەر ڕێکەوتێک، پێڕستی ئەندامانی پشکان لە هەمان ڕێکەوتدا سەرلەنوێ دروست بکەنەوە، نەک پێڕستی ئەمڕۆ. ڕێکخستنەوەی ساڵانەی وەک 21ی کانوونی یەکەمی 2026 کە تیدا پێنج ناو دەرچوون و پێنج ناو هاتنە ژوورەوە، دەبێت لە داتاکانی مێژووییدا بێدنگ لە هەمان ڕۆژدا جێبەجێ بکرێت.",
+      "تاقیکردنەوەی لابراوەکان: پشکە لابراوەکان دەبێت بە قازانجی ڕاستەقینەی دوا ڕۆژی مامەڵە (یان جێگرەوەی پارێزگارانە، وەک -55 سەدەت بۆ دەرکردنە پەیوەندیدارەکان بە ئەنجامەوە لە ناسداک) لە نموونەکەدا بمێننەوە، نەک بە بێدەنگی بسڕدرێنەوە.",
+      "تاقیکردنەوەی کاتی بڵاوکردنەوە: بۆ هەر گۆڕاوێکی بنەڕەتی یان ئابووری، ڕێکەوتی بڵاوکردنەوەی ڕاستەقینە بپارێزن و ئاماژەکە تەنها دوای ئەو ڕێکەوتە چالاک بکەن؛ بنەمای ماوەی بەلایەنی کەم 6 مانگی فاما و فڕەنچ سنوورێکی پارێزگارانەیە.",
+      "تاقیکردنەوەی جێبەجێکردنی ئاماژە: ئەگەر ئاماژە بە نرخی داخستنی ڕۆژی t ژمێرە دەبێت، جێبەجێکردنی مامەڵە ناتوانێت لە هەمان نرخدا بێت؛ هاتنەژوورەوە بۆ کردنەوە یان داخستنی ڕۆژی دواتر بگوازنەوە. ئەمە سادەترین شێوەی پێشبینییە و لە کۆدەکانی بەک‌تێستدا زۆر باوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەبارەی لادانی مانەوە لە بەک‌تێستێکی خەیاڵیدا",
+     "t": [
+      "هەنگاو 1 ـ ڕێژەی جێگرەوە: لە ڕێکخستنەوەی ئەمساڵدا 5 ناو لە 100 ئەندامی ناسداک 100 گۆڕدرا. ئەگەر ئەم خێراییە بە ساڵانە دابنێین، بەک‌تێستێکی دە ساڵە لەسەر ئەندامانی ئەمڕۆ تا 50 شوێن بە ناوانێک پڕ دەکاتەوە کە لە سەرەتای ماوەکەدا ئەندامی پشکان نەبوون.",
+      "هەنگاو 2 ـ قازانجی ڕزگاربووان: خەیاڵ بکەن لە جیهانێکی خەیاڵی 100 پشکیدا، تێکڕای قازانجی ساڵانەی 92 پشکی ڕزگاربوو یەکسان بێت بە قازانجی یەک ساڵەی ناسداک 100، واتە 11.51 سەدەت و 8 پشک (خەیاڵی) بەهۆی ئەنجامی لاوازەوە لابراون.",
+      "هەنگاو 3 ـ ڕاستکردنەوە بە قازانجی لابراو: بە جێگۆڕکێکردنی -55 سەدەت بۆ 8 پشکی لابراو، تێکڕای کێش-یەکساڵ دەگاتە 6.19 سەدەت; واتە لادانی مانەوە لە ئەم نموونەیەدا 5.32 یەکەی سەدەتە لە ساڵێکدا، ڕێژەیەک کە تەنانەت قازانجی ڕاستکراوەش دەباتە ژێر قازانجی یەک ساڵەی ڕەسڵ 2000 (7.49 سەدەت).",
+      "هەنگاو 4 ـ کاریگەری لێکدراو: لەسەر هەژماری خەیاڵی 10000 دۆلاری لە 10 ساڵدا، ڕێژەی 11.51 سەدەت سەرمایە دەگەیەنێتە نزیکەی 29726 دۆلار و ڕێژەی 6.19 سەدەت دەگەیەنێتە نزیکەی 18232 دۆلار; جیاوازییەکەی نزیکەی 11494 دۆلار تەنها لە لابردنی دۆڕاوەکان لە داتادا سەرچاوە دەگرێت، نەک لە لێهاتوویی ستراتیژ.",
+      "ئەم ژمارانە خەیاڵین و تەنها سازوکارەکە پیشان دەدەن; قەبارەی ڕاستەقینەی لادان دەبەسترێتەوە بە ڕێژەی لابردن، هۆکاری لابردن و کێشدانانی سەبەتە. بەڵام ئاڕاستەی لادان هەمیشە یەکە: بەک‌تێست بێ لابراوەکان گەشبینانەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لێیان بەدوور ببن",
+     "t": [
+      "داتای بەڕوخۆڕایی نرخ کە تەنها هێما چالاکەکان دەپارێزێت، بە پێشوەخستن تووشی لادانی مانەوە دەبێت. پێش هەر ئەنجامگیرییەک بپرسن: پشکە لابراوەکان لە کوێن و دوایین قازانجیان چی بەسەر هات؟",
+      "لادانی پێشبینی بە معمول لە وردەکارییەکاندا شاردراوەتەوە: ئاساییکردنەوەی هەموو زنجیرەکە بە تێکڕا و لادانی پێوەری هەموو ماوەکە، کەڵکوەرگرتن لە داتای ئابووری چاککراوە لە جیاتی یەکەم بڵاوکردنەوە، و جێبەجێکردنی مامەڵە لە هەمان نرخدا کە ئاماژەکەی دروست کردووە.",
+      "کاتێک ئانۆمالییەک دوای ڕاستکردنەوەی داتا ون دەبێت، وەک چۆن کاریگەری قەبارە لە ناسداکدا دوای ڕاستکردنەوەی لابراوەکان ون بوو، ئەنجامی ڕاست ئەوەیە کە ئەو قازانجە هەرگیز نەبووە، نەک بگوترێت «بازاڕ گۆڕدراوە». ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا پێڕستی سامانەکان بۆ هەر ڕێکەوتێک لە ئەندامانی هەمان ڕێکەوت دروست کراوە؟",
+    "ئایا پشکە لابراوەکان بە قازانجی ڕاستەقینە یان جێگرەوەی پارێزگارانەی لابردن لە نموونەکەدا ماونەتەوە؟",
+    "ئایا بۆ هەر گۆڕاوێکی بنەڕەتی ڕێکەوتی بڵاوکردنەوەی ڕاستەقینە (نەک ڕێکەوتی کۆتایی ماوە) تۆمار کراوە؟",
+    "ئایا جێبەجێکردنی مامەڵە بەلایەنی کەم یەک هەنگاوی کاتی دوای دروستکردنی ئاماژەیە؟",
+    "ئایا ئەنجام لەگەڵ و بێ ڕاستکردنەوەی لابراوەکان بەراورد کراوە و جیاوازییەکەی ڕاگەیەندراوە؟"
+   ],
+   "mistakes": [
+    "بەک‌تێست لەسەر ئەندامانی ئەمڕۆی پشکانێک و گشتاندنی ئەنجامەکە بۆ ڕابردوو.",
+    "لابردنی بێدەنگی ئەو هێمایانەی کە داتاکانیان پچڕاوە.",
+    "کەڵکوەرگرتن لە قازانجی ساڵانە لە هەمان ڕۆژی کۆتایی ساڵی دارایی، پێش بڵاوکردنەوەی ڕاپۆرت.",
+    "ئاساییکردنەوە یان هەڵبژاردنی پێوەر بە ئامارێک کە لە هەموو ماوەکە، لەوانە داهاتوو، ژمێرە دراوە."
+   ],
+   "terms": [
+    [
+     "Survivorship Bias",
+     "هەڵەی سەرچاوەگرتوو لە تاقیکردنەوە تەنها لەسەر ئەو سامانانەی کە تا ئەمڕۆ ماونەتەوە و لابردنی دۆڕاوەکان لە نموونەکەدا."
+    ],
+    [
+     "Look-Ahead Bias",
+     "کەڵکوەرگرتن لە زانیارییەک لە ساتەوەختی بڕیاردا کە لەو کاتەدا هێشتا بڵاو نەکرابووەوە."
+    ],
+    [
+     "Delisting Return",
+     "قازانجی دوایین ماوەی پشکێک کە لە بۆرسە دەردەکرێت; بەجێماوی ئەو قازانجانە دەبێتە هۆی لادانی بەرەو سەرەوە."
+    ],
+    [
+     "Point-in-Time Data",
+     "داتایەک کە بە مدققی ئەو شتە پیشان دەدات کە لە هەر ڕێکەوتێکدا بینراو بوو، بێ چاککردنەوە دواکەوتووەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2072,5 +2250,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:21:56+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:22:04+00:00"
+  }
  }
 }

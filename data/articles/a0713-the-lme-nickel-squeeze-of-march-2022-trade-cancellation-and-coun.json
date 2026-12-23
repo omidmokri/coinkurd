@@ -409,6 +409,180 @@
      "معامله‌ای که نیاز دیگران به بستن موقعیت را ایجاد یا از آن بهره‌برداری می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "The LME Nickel Squeeze in March 2022: Trade Cancellation and Counterparty Risk in Commodity Exchanges",
+   "dek": "Understand how a more than doubling of nickel prices overnight exposed the London Metal Exchange clearinghouse to multiple member defaults, why the exchange cancelled one day of trading, and what this event teaches the commodity futures trader about margin, counterparty risk, and the legal authority of an exchange.",
+   "sections": [
+    {
+     "h": "Context: Today's Quiet Nickel and the Memory of March 2022",
+     "t": [
+      "Nickel reached $15,100 per tonne on December 14, 2026, the lowest level since October 2026; with a 4.69% decline over four weeks and a 5.75% growth over twelve months. Copper also closed at $5.3885 per pound on December 22, with a one-year change of -0.94%, and platinum at $1,304 with a one-year change of -35.23%.",
+      "This calm is incomparable to March 2022. According to the UK Financial Conduct Authority (FCA), the three-month nickel contract experienced extreme volatility between March 4 and 8, with the price reaching over $100,000, more than double the closing price of March 7.",
+      "The London Metal Exchange (LME) suspended nickel trading at 08:15 on March 8 and cancelled all trades recorded that day prior to the suspension at 12:05; the market remained closed for 8 days, and the value of the cancelled trades was approximately $12 billion."
+     ]
+    },
+    {
+     "h": "Concept: Clearinghouse, Margin, and Counterparty Risk",
+     "t": [
+      "In commodity exchanges, the Central Counterparty (CCP), here LME Clear, becomes the counterparty to every buyer and seller. Counterparty Risk is not eliminated but is concentrated in the CCP and managed through initial margin and Variation Margin.",
+      "A major price shock creates a large margin call; between March 4 and 8, participants paid nearly $16 billion in calls.",
+      "If members cannot pay, the CCP faces a collateral shortfall; the LME was concerned that maintaining trades would lead to multiple member defaults and a collateral shortfall at LME Clear.",
+      "Short Squeeze: Sellers forced to close positions drive the price higher through forced buying; a mechanism explained in the literature as a \"predatory trade\"."
+     ]
+    },
+    {
+     "h": "Research and Legal Evidence: From Predatory Trading to Court Ruling",
+     "t": [
+      "Brunnermeier and Pedersen (Journal of Finance, 2005) showed that when a trader is forced to close a position, others trade in the same direction and then reverse; the result is an excessive price jump and a decrease in the distressed trader's liquidation value. The market is least liquid exactly when liquidity is needed most, and the crisis can spill over into other markets.",
+      "Duffie and Zhu (Review of Asset Pricing Studies, 2011) showed that central clearing of a derivative category might reduce netting efficiency and increase average default exposure; clearing different categories in separate CCPs always increases exposure. This means that concentrating the risk of one metal in one CCP does not inherently provide safety.",
+      "The UK High Court dismissed the Elliott and Jane Street lawsuit on November 29, 2023. Elliott had claimed lost profits of approximately $456 million and Jane Street approximately $15 million. According to the judgment summary, the LME had estimated that maintaining the trades would require $19.75 billion in additional margin, and the court deemed LME Clear's conservative approach correct.",
+      "The FCA issued its first fine against a recognized exchange on March 20, 2025: £9.2 million after a 30% discount (£13.2 million without the discount). Key finding: during Asian hours, 1 to 7 AM GMT, only relatively inexperienced staff were present, and systems were insufficient to ensure orderly trading under extreme pressure."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Assessing Exchange and Counterparty Risk",
+     "t": [
+      "Margin Stress Test: Calculate the position loss during a price doubling and compare it with the liquidity available for calls.",
+      "Read the exchange rules: The court confirmed that the LME had the authority to cancel trades; paper profit in a futures contract is not final until settlement.",
+      "Assess low-liquidity hours separately; the breakdown in controls occurred during Asian hours.",
+      "Aggregate exposure across all CCPs; imperfect netting between clearinghouses makes net exposure larger than it appears."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Dimensions of the Shock and Position Stress Test",
+     "t": [
+      "Step 1: A jump from $50,000 to $101,000 means a 102% growth in less than a day; that same price is 6.69 times today's nickel price.",
+      "Step 2: A hypothetical 100-tonne short position at a price of $50,000 has a nominal value of $5,000,000. With a hypothetical 10% initial margin, i.e., $500,000, the jump to $101,000 creates a $5,100,000 loss; 10.2 times the initial margin.",
+      "Step 3: The same position at today's price has a nominal value of $1,510,000, and a 102% jump creates a $1,540,200 loss; relative to the 10% margin, it is still 10.2 times. Conclusion: The price level does not matter, the relative size of the movement is the determinant.",
+      "Step 4: The $19.75 billion additional margin is 1.2344 times the $16 billion paid between March 4 and 8; the total of $35.75 billion is about 2.98 times the value of the cancelled trades.",
+      "Step 5: The ratio of the final fine to the pre-discount fine shows a 30.30% reduction, which is consistent with the announced 30% discount. The interval from suspension to cancellation was also 230 minutes; the time the market remained without a price."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Paper profit in a commodity exchange may be cancelled by the exchange's decision; the court confirmed this authority for the LME, and Elliott's claim was dismissed despite a loss of approximately $456 million.",
+      "Variation margin is cash-based and immediate; a position that lacks sufficient liquidity during a sharp move becomes a forced seller or buyer and falls prey to a predatory trade.",
+      "Low-volume hours and insufficient price controls amplify the shock; the FCA found this exact weakness in the LME's Asian hours.",
+      "The position numbers are hypothetical and provided to demonstrate the stress test mechanism. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the position loss during a price doubling.",
+    "Keep liquidity available for margin calls separate from account capital.",
+    "Read the exchange rules regarding suspension, cancellation, and volatility limits.",
+    "Aggregate exposure to every clearinghouse and broker.",
+    "Monitor price behavior in low-liquidity hours separately."
+   ],
+   "mistakes": [
+    "Assuming that the existence of a clearinghouse makes counterparty risk zero.",
+    "Considering open profit as certain before settlement.",
+    "Measuring risk by price level instead of relative movement size.",
+    "Ignoring the concentration of large short positions in a contract."
+   ],
+   "terms": [
+    [
+     "Central Counterparty (CCP)",
+     "The entity that becomes the counterparty to all trades and manages default risk with margin."
+    ],
+    [
+     "Variation Margin",
+     "Margin that is paid or received daily based on the profit and loss of a position."
+    ],
+    [
+     "Predatory Trading",
+     "A trade that creates or exploits others' need to close a position."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئێسکویز (Squeeze)ـی نیکڵ لە LME لە ئاداری 2022: هەڵوەشاندنەوەی مامەڵەکان و مەترسیی لایەنی بەرامبەر لە بۆرسەی کاڵادا",
+   "dek": "تێبگە لەوەی چۆن بازدانی زیاتر لە دوو هێندەی نرخی نیکڵ لە شەوێکدا، ژووری پایاپای (Clearing House)ـی بۆرسەی کانزاکانی لەندەنی تووشی مەترسیی نکۆڵیکردنی چەندین ئەندام کرد، بۆچی بۆرسەکە مامەڵەکانی یەک ڕۆژی هەڵوەشاندەوە و ئەم ڕووداوە چی فێری بازرگانی کاڵای داهاتوو دەکات سەبارەت بە پارەی بارمتە (Margin)، مەترسیی لایەنی بەرامبەر و دەسەڵاتی یاسایی بۆرسە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: نیکڵی هێمنی ئەمڕۆ و بیرەوەریی ئاداری 2022",
+     "t": [
+      "نیکڵ لە 14ی کانوونی یەکەمی 2026 گەیشتە 15100 دۆلار بۆ هەر تەنێک، کە نزمترین ئاستە لە تشرینی یەکەمی 2026؛ بە 4.69٪ دابەزین لە چوار هەفتەدا و گەشەی 5.75٪ لە دوازدە مانگدا. مسیش لە 22ی کانوونی یەکەم لەسەر 5.3885 دۆلار بۆ هەر پاوەندێک داخرا بە گۆڕانکاریی ساڵانەی -0.94٪ و پلاتین لەسەر 1304 دۆلار بە گۆڕانکاریی ساڵانەی -35.23٪.",
+      "ئەم هێمنییه بەراورد ناکرێت بە ئاداری 2022. بەپێی ڕاپۆرتی دەستەی ڕەفتاری دارایی بەریتانیا (FCA)، گرێبەستی سێ مانگەی نیکڵ لە نێوان 4 بۆ 8ی ئادار نوسانی توندی هەبوو و نرخ گەیشتە زیاتر لە 100000 دۆلار، کە زیاترە لە دوو هێندەی نرخی کۆتایی 7ی ئادار.",
+      "بۆرسەی کانزاکانی لەندەن (LME) مامەڵەکانی نیکڵی لە کاتژمێر 08:15ی ڕۆژی 8ی ئادار ڕاگرت و لە کاتژمێر 12:05 هەموو مامەڵە تۆمارکراوەکانی ئەو ڕۆژەی پێش ڕاگرتنەکە هەڵوەشاندەوە؛ بازاڕەکە 8 ڕۆژ داخرا و بەهای مامەڵە هەڵوەشاوەکان نزیکەی 12 ملیار دۆلار بوو."
+     ]
+    },
+    {
+     "h": "چەمک: ژووری پایاپای، پارەی بارمتە و مەترسیی لایەنی بەرامبەر",
+     "t": [
+      "لە بۆرسەی کاڵادا، ژووری پایاپای ناوەندی (Central Counterparty یان CCP)، کە لێرەدا LME Clearـە، دەبێتە لایەنی بەرامبەری هەر کڕیار و فرۆشیارێک. مەترسیی لایەنی بەرامبەر (Counterparty Risk) لەناو ناچێت، بەڵکو لە CCPـدا چڕ دەبێتەوە و بە پارەی بارمتەی سەرەتایی و گۆڕانکاریی ڕۆژانە (Variation Margin) بەڕێوە دەبرێت.",
+      "شۆکی گەورەی نرخ، داواکاریی گەورەی پارەی بارمتە دروست دەکات؛ لە نێوان 4 بۆ 8ی ئادار بەشداربووان نزیکەی 16 ملیار دۆلار داواکارییان پارە کرد.",
+      "ئەگەر ئەندامان نەتوانن پارە بدەن، CCP تووشی کەمیی بارمتە دەبێت؛ LME نیگەران بوو لەوەی مانەوەی مامەڵەکان ببێتە هۆی نکۆڵیکردنی چەندین ئەندام و کەمیی بارمتەی LME Clear.",
+      "ئێسکویز (Short Squeeze): ئەو فرۆشیارانەی ناچارن پۆزیسیۆنەکانیان دابخەن، بە کڕینی ناچاری نرخەکە زیاتر بەرز دەکەنەوە؛ میکانیزمێک کە لە ئەدەبیاتی «مامەڵەی ڕاوکەرانە»دا ڕوونکراوەتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی و یاسایی: لە مامەڵەی ڕاوکەرانەوە تا بڕیاری دادگا",
+     "t": [
+      "برۆنەرمایەر و پادرسن (Journal of Finance، 2005) نیشانیان دا کاتێک بازرگانێک ناچارە پۆزیسیۆنێک دابخات، ئەوانی دیکەش بە هەمان ئاڕاستە مامەڵە دەکەن و پاشان پێچەوانە دەبنەوە؛ ئەنجامەکە، بازدانی زیاد لە پێویستی نرخ و دابەزینی بەهای یەکلاکردنەوەی بازرگانە دەستەوەستانەکەیە. بازاڕ کاتێک کەم-نەقدینەیە کە زۆرترین پێویستی بە نەقدینەیی هەیە و قەیرانەکە دەکرێت بۆ بازاڕەکانی دیکەش بگوازرێتەوە.",
+      "دافی و ژۆ (Review of Asset Pricing Studies، 2011) نیشانیان دا پایاپای ناوەندیی دەستەیەک لە مشتەقەکان (Derivatives) ڕەنگە کارایی یەکلاکردنەوە کەم بکاتەوە و تێکڕای ڕووبەڕووبوونەوە لەگەڵ نکۆڵیکردن بەرز بکاتەوە؛ پایاپای دەستە جیاوازەکان لە CCPـی جیاوازدا هەمیشە ڕووبەڕووبوونەوە زیاد دەکات. واتە چڕکردنەوەی مەترسیی کانزایەک لە CCPـیەکدا، بەخۆیی سەلامەتی ناهێنێت.",
+      "دادگای باڵای بەریتانیا لە 29ی تشرینی دووەمی 2023 سکاڵای ئێلیۆت و جین ستریتی ڕەت کردەوە. ئێلیۆت زیانی لەدەستچووی بە نزیکەی 456 ملیۆن دۆلار و جین ستریت بە نزیکەی 15 ملیۆن دۆلار ڕاگەیاندبوو. بەپێی پوختەی بڕیارەکە، LME مەزەندەی کردبوو مانەوەی مامەڵەکان پێویستی بە 19.75 ملیار دۆلار پارەی بارمتەی زیادە هەبوو و دادگا ڕێکارە پارێزکارانەکەی LME Clearـی بە دروست زانی.",
+      "FCA لە 20ی ئاداری 2025 یەکەمین سزای خۆی دژی بۆرسەیەکی ناسراو دەرکرد: 9.2 ملیۆن پاوەند دوای 30٪ داشکاندن (بەبێ داشکاندن 13.2 ملیۆن پاوەند). دۆزینەوەی سەرەکی: لە کاتژمێرەکانی ئاسیا، 1 بۆ 7ی بەیانی بە کاتی گرینویچ، تەنها کارمەندی کەم ئەزموون ئامادە بوون و سیستەمەکان بۆ زامنکردنی مامەڵەی ڕێکخراو لەژێر پەستانی تونددا بەس نەبوون."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: هەڵسەنگاندنی مەترسیی بۆرسە و لایەنی بەرامبەر",
+     "t": [
+      "تاقیکردنەوەی پەستانی پارەی بارمتە: زیانی پۆزیسیۆنەکە لە بازدانی دوو هێندەی نرخدا حیساب بکە و بە نەقدینەیی بەردەست بۆ داواکاریی پارە بەراوردی بکە.",
+      "ڕێساکانی بۆرسە بخوێنەرەوە: دادگا پشتڕاستی کردەوە LME دەسەڵاتی هەڵوەشاندنەوەی مامەڵەکانی هەبوو؛ قازانجی کاغەزی لە گرێبەستی داهاتوودا تا یەکلاکردنەوەی کۆتایی، یەکلایی نییە.",
+      "کاتژمێرەکانی کەم-نەقدینەیی بە جیا هەڵبسەنگێنە؛ شکستی کۆنترۆڵەکان لە کاتژمێرەکانی ئاسیادا ڕوویدا.",
+      "ڕووبەڕووبوونەوەکان لە کۆی CCPـکاندا کۆ بکەرەوە؛ یەکلاکردنەوەی ناتەواو لە نێوان ژوورەکانی پایاپادا، ڕووبەڕووبوونەوەی پوخت لەوەی دەردەکەوێت گەورەتر دەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەبارەی شۆک و تاقیکردنەوەی پەستانی پۆزیسیۆنێک",
+     "t": [
+      "هەنگاوی 1: بازدان لە 50000 بۆ 101000 دۆلار واتە گەشەی 102٪ لە کەمتر لە ڕۆژێکدا؛ هەمان نرخ 6.69 هێندەی نیکڵی ئەمڕۆیە.",
+      "هەنگاوی 2: پۆزیسیۆنی فرۆشتنی گریمانەیی 100 تەن بە نرخی 50000 دۆلار بەهای ئەسمیی 5000000 دۆلاری هەیە. بە پارەی بارمتەی سەرەتایی گریمانەیی 10٪، واتە 500000 دۆلار، بازدان بۆ 101000 دۆلار زیانی 5100000 دۆلاری دروست دەکات؛ 10.2 هێندەی پارەی بارمتەی سەرەتایی.",
+      "هەنگاوی 3: هەمان پۆزیسیۆن بە نرخی ئەمڕۆ بەهای ئەسمیی 1510000 دۆلاری هەیە و بازدانی 102٪ زیانی 1540200 دۆلاری دروست دەکات؛ بەراورد بە پارەی بارمتەی 10٪، دیسان 10.2 هێندەیە. ئەنجام: ئاستی نرخ گرنگ نییە، قەبارەی جووڵەی ڕێژەیی یەکلاکەرەوەیە.",
+      "هەنگاوی 4: پارەی بارمتەی زیادەی 19.75 ملیار دۆلاری، 1.2344 هێندەی ئەو 16 ملیار دۆلارەیە کە لە نێوان 4 بۆ 8ی ئادار پارە کرابوو؛ کۆی 35.75 ملیار دۆلار، نزیکەی 2.98 هێندەی بەهای مامەڵە هەڵوەشاوەکانە.",
+      "هەنگاوی 5: ڕێژەی سزای کۆتایی بە سزای پێش داشکاندن، 30.30٪ دابەزین نیشان دەدات کە لەگەڵ داشکاندنی 30٪ـی ڕاگەیەندراو دەگونجێت. مەودای نێوان ڕاگرتن تا هەڵوەشاندنەوەش 230 خولەک بوو؛ ئەو کاتەی بازاڕ بێ نرخ مایەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "قازانجی کاغەزی لە بۆرسەی کاڵادا ڕەنگە بە بڕیاری بۆرسە هەڵبوەشێتەوە؛ دادگا ئەم دەسەڵاتەی بۆ LME پشتڕاست کردەوە و سکاڵای ئێلیۆت سەرەڕای زیانی نزیکەی 456 ملیۆن دۆلاری ڕەت کرایەوە.",
+      "پارەی بارمتە گۆڕانکاریی نەقدی و دەستبەجێیە؛ پۆزیسیۆنێک کە لە جووڵەی تونددا نەقدینەیی پێویستی نەبێت، دەبێتە فرۆشیار یان کڕیاری ناچاری و دەبێتە نێچیری مامەڵەی ڕاوکەرانە.",
+      "کاتژمێرەکانی کەم-قەبارە و کۆنترۆڵە ناتەواوەکانی نرخ، شۆکەکە گەورەتر دەکەن؛ FCA هەمان لاوازیی لە کاتژمێرەکانی ئاسیای LME دۆزییەوە.",
+      "ژمارەکانی پۆزیسیۆن لە نموونەکەدا گریمانەیین و بۆ نیشاندانی میکانیزمی تاقیکردنەوەی پەستان هاتوون. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "زیانی پۆزیسیۆنەکە لە بازدانی دوو هێندەی نرخدا حیساب بکە.",
+    "نەقدینەیی بەردەست بۆ داواکاریی پارەی بارمتە بە جیا لە سەرمایەی هەژمارەکە ڕابگرە.",
+    "ڕێساکانی بۆرسە سەبارەت بە ڕاگرتن، هەڵوەشاندنەوە و سنووری نوسان بخوێنەرەوە.",
+    "ڕووبەڕووبوونەوە لەگەڵ هەر ژوورێکی پایاپای و بریکارێکدا کۆ بکەرەوە.",
+    "ڕەفتاری نرخ لە کاتژمێرەکانی کەم-نەقدینەییدا بە جیا چاودێری بکە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی بوونی ژووری پایاپای مەترسیی لایەنی بەرامبەر سفر دەکات.",
+    "بە یەکلایی زانینی قازانجی کراوە پێش یەکلاکردنەوە.",
+    "پێوانی مەترسی بە ئاستی نرخ لە جیاتی قەبارەی جووڵەی ڕێژەیی.",
+    "پشتگوێخستنی چڕبوونەوەی پۆزیسیۆنە گەورەکانی فرۆشتن لە گرێبەستێکدا."
+   ],
+   "terms": [
+    [
+     "Central Counterparty (CCP)",
+     "دامەزراوەیەک کە دەبێتە لایەنی بەرامبەری هەموو مامەڵەکان و مەترسیی نکۆڵیکردن بە پارەی بارمتە بەڕێوە دەبات."
+    ],
+    [
+     "Variation Margin",
+     "پارەی بارمتەیەک کە ڕۆژانە بەپێی قازانج و زیانی پۆزیسیۆن پارە دەکرێت یان وەردەگیرێت."
+    ],
+    [
+     "Predatory Trading",
+     "مامەڵەیەک کە پێویستیی ئەوانی دیکە بۆ داخستنی پۆزیسیۆن دروست دەکات یان سوودی لێ وەردەگرێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1568,5 +1742,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:25:17+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:25:26+00:00"
+  }
  }
 }

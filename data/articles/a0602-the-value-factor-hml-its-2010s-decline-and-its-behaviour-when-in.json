@@ -432,6 +432,182 @@
      "تغییر وزن یک فاکتور بر اساس سیگنال‌هایی مانند نرخ بهره که شواهد پشتیبان آن برای ارزش ضعیف است."
     ]
    ]
+  },
+  "en": {
+   "title": "Value Factor (HML): The 2010s Decline and Performance in High Interest Rate Periods",
+   "dek": "Understand how the Fama-French value factor (HML) is constructed, how research explains its prolonged drawdown after 2007, and why a simple relationship such as \"high interest rates mean value stocks outperform\" lacks robust support in the data.",
+   "sections": [
+    {
+     "h": "Market Context: The Resounding Return of Value in a High-Rate Year",
+     "t": [
+      "According to AAII on December 17, 2026, the Russell 1000 Value Index has outperformed the Russell 1000 Growth Index by over 28 percentage points year-to-date through December 15; as noted by Ryan Detrick of Carson Group, this is the second-largest outperformance in history, with a larger gap in favor of value having been recorded only in 2000.",
+      "This rotation occurred in an environment where the Federal Reserve raised the target range for the federal funds rate by a quarter of a percentage point to 4% to 4.25% on December 9, and the 10-year Treasury yield was recorded at 5.02% on December 21.",
+      "Meanwhile, on December 21, the S&P 500 stood at 7349.16 with a 1-year return of 8.48%, and the Russell 2000 stood at 2695.66 with a 1-year return of 7.49%. The question this article addresses is whether high interest rates are truly the driver of this outperformance, or if this is a coincidence that research does not support."
+     ]
+    },
+    {
+     "h": "Concept: What HML Is and What It Measures",
+     "t": [
+      "The HML (High Minus Low) factor is the return of a portfolio of stocks with a high book-to-market ratio minus the return of a portfolio of stocks with a low book-to-market ratio. Arnott et al. explicitly identify \"value investing\" with this very Fama-French factor.",
+      "HML returns can be divided into two components: the fundamental component (the difference in earnings growth and dividend yield between the two portfolios) and the valuation component (the change in the relative price ratio of the two portfolios, or the \"valuation spread\"). If growth stocks become more expensive, HML incurs losses even without any change in fundamentals.",
+      "In discounted cash flow theory, growth stocks have cash flows further out in the future and thus possess a higher \"duration\"; this exact reasoning underpins the common belief that rising interest rates harm growth stocks more."
+     ]
+    },
+    {
+     "h": "Research Evidence: The 55% Drawdown, Valuation Spread, and the Weak Role of Rates",
+     "t": [
+      "Arnott, Harvey, Kalesnik, and Linnainmaa (Financial Analysts Journal, 2021) demonstrated that HML underperformed growth starting in 2007 and suffered a 55% drawdown by mid-2020. In their view, two factors were responsible: the book-to-market definition fails to capture intangible assets, whose importance is growing, and the valuation of value stocks relative to growth stocks collapsed. Changes in the valuation spread, they state, \"explain the entire drawdown,\" with relative valuation moving from the historical top quartile at the start of 2007 to the bottom percentile in June 2020.",
+      "Fama and French (Review of Asset Pricing Studies, 2021) showed that the value premium was on average much lower in the second half of the period from July 1963 to June 2019, but the high volatility of the monthly premium prevents rejecting the hypothesis that the expected premium is equal across both halves. In other words, the decline of the 2010s is statistically indistinguishable from \"bad luck.\"",
+      "Maloney and Moskowitz (Journal of Portfolio Management, 2021) tested this exact question: Are interest rates to blame for value's poor performance? According to them, theory renders the relationship between value and interest rates ambiguous and complex, and in the data, the linkages are relatively weak and model-dependent; the economic significance of any relationship is small and does not persist in other samples, and factor timing strategies based on interest rate signals are likely to underperform."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Read Value Through Three Metrics, Not Interest Rates",
+     "t": [
+      "Metric one, valuation spread: Compare the price-to-earnings or book-to-market ratios of the two portfolios. According to the findings of Arnott et al., a large portion of short-term HML returns stems from this spread.",
+      "Metric two, the definition of value: If intangible assets are not factored into book value, technology and pharmaceutical companies systematically appear \"expensive.\"",
+      "Metric three, horizon and volatility: The monthly value premium is so volatile that even decades of data are insufficient to detect a shift in the expected premium; do not draw definitive conclusions from a single year or a single decade.",
+      "View interest rates merely as context rather than a timing signal, as the evidence from Maloney and Moskowitz shows no stable relationship."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: P/E Spread, Earnings Yield, and Theoretical Rate Sensitivity",
+     "t": [
+      "Step 1, valuation spread: According to AAII, the P/E ratio of the Russell 1000 Value Index at the end of November was 17.0 and that of the Growth Index was 17.9. The discount of the value portfolio is 5.03%, which is right around the 5.0% mentioned in the report; this spread is much narrower than what Arnott et al. described for 2020.",
+      "Step 2, earnings yield: For the value portfolio, it is 5.88%, and for the growth portfolio, it is 5.59%. Their gaps relative to the 10-year Treasury yield of 5.02% are 0.86 and 0.57 percentage points, respectively; meaning that at this rate level, the excess earnings yield of both portfolios over Treasuries is modest.",
+      "Step 3, theoretical rate sensitivity using the Gordon growth model (P/E ≈ 1/(r − g)): For a hypothetical value stock with a discount rate of 9% and a growth rate of 3%, the multiple is 16.67, and for a hypothetical growth stock with a growth rate of 5%, the multiple is 25. If the discount rate rises to 10%, the multiples become 14.29 and 20; a 14.29% decline versus a 20% decline.",
+      "This difference in sensitivity is clear in theory, but Maloney and Moskowitz show that in the data, the effect is small and unstable, because the discount rates of growth and value stocks do not move identically, and higher rates are typically accompanied by changing growth expectations.",
+      "Step 4, depth of historical drawdown: Recovering from HML's 55% drawdown requires a return of 122.22%. Even this year's outperformance of over 28 percentage points alone cannot make up for such a drawdown, because these two figures are measured on different indices and periods and are not additive."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "HML is a theoretical long-short portfolio, and the Russell Value and Growth indices are not identical to it; directly comparing the 28-point index outperformance with the factor return is an error. The sectoral composition of the portfolios also matters: the value index has a higher share of banks and energy, while the growth index focuses on technology.",
+      "Fama and French's finding regarding the high volatility of the monthly premium implies that extended periods of underperformance are a normal part of this factor; anyone measuring it over a short horizon will likely exit at the worst possible point.",
+      "The article offers no forecasts for the future performance of value or growth stocks, and the numerical examples are hypothetical. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Define value clearly: book value with or without intangible assets.",
+    "Track the valuation spread of the two portfolios alongside the factor return.",
+    "Do not equate the returns of the Value and Growth indices with the HML factor.",
+    "Account for the volatility of the monthly premium when judging changes in the value premium.",
+    "Treat interest rates as analytical context, not as a timing signal."
+   ],
+   "mistakes": [
+    "Concluding the \"death of value\" from a single decade of poor performance.",
+    "Assuming a fixed relationship between rising interest rates and value stock outperformance.",
+    "Ignoring the sectoral composition of value and growth indices.",
+    "Summing up returns measured across different indices and time periods."
+   ],
+   "terms": [
+    [
+     "HML (High Minus Low)",
+     "The return of stocks with a high book-to-market ratio minus the return of stocks with a low ratio; the Fama-French value factor."
+    ],
+    [
+     "Valuation Spread",
+     "The gap between the valuation ratios of the growth and value portfolios, whose variation explains a large portion of short-term HML returns."
+    ],
+    [
+     "Equity Duration",
+     "The sensitivity of a stock's valuation to the discount rate, which is higher for stocks with more distant cash flows."
+    ],
+    [
+     "Factor Timing",
+     "Adjusting the weight of a factor based on signals such as interest rates, for which supporting evidence regarding value is weak."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "فاکتۆری بەارزش (HML): پاشەکشەی دەیەی ٢٠١٠ و ئەنجام لە سەردەمانی سوودی بەرزی بانکییدا",
+   "dek": "تێبگەن کە چۆن فاکتۆری بەارخی فاما و فەرەنچ (HML) دروست دەبێت، توێژینەوەکان چۆن پاشەکشە درێژخایەنەکەی دوای ساڵی ٢٠٠٧ ڕوون دەکەنەوە و بۆچی پەیوەندییەکی ساکار وەک «سوودی بەرزی بانکی واتە سەرکەوتنی پشکە بەارخەکان» پشتگیرییەکی پتەوی لە داتاکاندا نییە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: گەڕانەوەی پرشنگداری بەارخ لە ساڵی سوودە بەرزەکاندا",
+     "t": [
+      "وەک ڕاپۆرتی AAII لە ١٧ی کانوونی یەکەمی ٢٠٢٦ ئاماژەی بۆ دەکات، پێوەرەکانی Russell 1000 Value لە سەرەتای ساڵەوە تا ١٥ی کانوونی یەکەم زیاتر لە ٢٨ خاڵی لەسەدا لە Russell 1000 Growth پێش کەوتووە؛ بە گوتەی ڕایان دەتیریک لە Carson Group ئەمە دووەم گەورەترین سەرکەوتنە لە مێژوودا و تەنها لە ساڵی ٢٠٠٠ دا مەودایەکی گەورەتر بە بەرژەوەندیی بەارخ تۆمار کراوە.",
+      "ئەم گۆڕانکارییە لە ژینگەیەکدا ڕووی داوە کە بانکی ناوەندیی فیدراڵی لە ٩ی کانوونی یەکەمدا مەودای ئامانجی سوودی فیدراڵی بە چارەکە خاڵێکی لەسەدا بەرز کردەوە و گەیاندە ٤ تا ٤.٢٥ لەسەدا، و قازانجی قەواڵە ١٠ ساڵییەکانی گەنجینە لە ٢١ی کانوونی یەکەمدا ٥.٠٢ لەسەدا تۆمار کرا.",
+      "لە هەمان کاتدا S&P 500 لە ٢١ی کانوونی یەکەمدا بە ٧٣٤٩.١٦ خاڵ قازانجی یەک ساڵەی ٨.٤٨ لەسەدای هەبوو و Russell 2000 بە ٢٦٩٥.٦٦ خاڵ قازانجی یەک ساڵەی ٧.٤٩ لەسەدای هەبوو. پرسیاری ئەم وتارە ئەوەیە کە ئایا سوودی بەرزی بانکی بە ڕاستی هۆکاری ئەم سەرکەوتنەیە، یان ئەمە هاوکاتبوونێکە کە توێژینەوەکان پشتڕاستی ناکەنەوە."
+     ]
+    },
+    {
+     "h": "چەمک: HML چییە و چ شتێک دەپێوێت",
+     "t": [
+      "فاکتۆری HML (High Minus Low) قازانجی سەبەتەیەک لە پشکەکانە کە ڕێژەی بەهای دەفتەری بۆ نرخیان بەرزە کەمکردنەوەی قازانجی سەبەتەیەک لە پشکەکان بەم ڕێژەیە نزمەوە. ئارنوت و هاوکاران لە پێناسەکەی خۆیاندا بە ئاشکرا «سەرمایەگوزاریی بەارخ» بە هەمان فاکتۆری فاما و فەرەنچ دیاری دەکەن.",
+      "قازانجی HML دەکرێت دابەش بکرێت بەسەر دوو بەشدا: بەشی بنەڕەتی (جیاوازیی گەشەی سوود و قازانجی نەختینەی دوو سەبەتە) و بەشی بەارخکردن (گۆڕانی ڕێژەی نرخی دوو سەبەتە بەرامبەر یەکدی، یاخود «ئاسپێردی بەارخکردن»). ئەگەر پشکە گەشەسەندوەکان گرانتر ببن، HML تەنانەت بەبێ گۆڕانکاری لە بنەماکانیشدا زیان دەکات.",
+      "لە تیۆریی داکۆکیکردنی نەختینەی تێپەڕدا، پشکە گەشەسەندوەکان نەختینەی تێپەڕی دوورتر دەبن و لەبەر ئەوە «ماوە» (Duration) ی بەرزیان هەیە؛ هەمان پاساو لە پشت ئەم باوەڕە باوەوەیە کە بەرزبوونەوەی سوودی بانکی زیاتر زیان بە پشکە گەشەسەندوەکان دەگەیەنێت."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: پاشەکشەی ٥٥ لەسەدی، ئاسپێردی بەارخکردن و رۆڵی لاوازی سوودەکان",
+     "t": [
+      "ئارنوت، هارڤی، کالسنیک و لینامائا (Financial Analysts Journal، ٢٠٢١) پیشانیان دا کە HML لە ساڵی ٢٠٠٧ـەوە بەراورد بە گەشە لاوازتر کارکردووە و تا ناوەڕاستی ٢٠٢٠ پاشەکشەیەکی ٥٥ لەسەدی دروست کردووە. بە باوەڕی ئەوان دوو هۆکار بەرپرس بوون: پێناسەی بەهای دەفتەری بۆ نرخ، داراییە نەبیندراوەکان کە گرنگییان ڕوو لە زیادبوونە، نابینێت، و بەارخکردنی پشکە بەارخەکان بەراورد بە گەشەسەندوەکان داڕماوە. گۆڕانی ئاسپێردی بەارخکردن بە گوتەی ئەوان «تەواوی پاشەکشەکە ڕوون دەکاتەوە» و بەارخکردنی ڕێژەیی لە چارەکی سەرەوەی مێژوویی لە سەرەتای ٢٠٠٧ـەوە گەیشتە سەدەی نزم لە حوزەیرانی ٢٠٢٠.",
+      "فاما و فەرەنچ (Review of Asset Pricing Studies، ٢٠٢١) پیشانیان دا کە قازانجی بەارخ لە نیوەی دووەمی ماوەی تەمموزی ١٩٦٣ تا حوزەیرانی ٢٠١٩ بە تێکڕا زۆر کەمتر بووە، بەڵام هەوسانی بەرزی قازانجی مانگانە ڕێگا نادات خەیاڵپەداوی یەکسانیی قازانجی چاوەڕوانکراو لە هەردوو نیوەدا ڕەت بکرێتەوە. واتە پاشەکشەی دەیەی ٢٠١٠ لە ڕووی ئامارییەوە لە «بەدبەختی» جیابوونەوەی نییە.",
+      "مالۆنی و مۆسکۆڤیتز (Journal of Portfolio Management، ٢٠٢١) بە وردی هەمان پرسیاریان تاقی کردەوە: ئایا سوودی بانکی تۆمەتباری کارکردنی خراپی بەارخە؟ بە گوتەی ئەوان تیۆری، پەیوەندیی بەارخ و سوودی بانکی نڕوون و ئاڵۆز دەزانێت و لە داتاکاندا بەستەرەکان ڕێژەییەن لاوازن و پاشکۆی پێکهاتەی مۆدێلن؛ گرنگیی ئابووریی هەر پەیوەندییەک بچووکە و لە نموونەکانی دیکەدا جێگیر نابێت، و ستراتیژەکانی کاتدانانی فاکتۆری لەسەر بنەمای ئاماژەکانی سوودی بانکی ئەگەری هەیە کارکردنی لاوازیان هەبێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بەارخ بە سێ پێوەر بخوێنەوە، نەک بە سوودی بانکی",
+     "t": [
+      "پێوەری یەکەم، ئاسپێردی بەارخکردن: ڕێژەی نرخ بۆ سوود یان نرخ بۆ بەهای دەفتەری دوو سەبەتە بەراورد بکەن. بەپێی دۆزینەوەی ئارنوت و هاوکاران، بەشی گەورەی قازانجی کورتخایەنی HML لە هەمان ئەم ئاسپێردەوە دێت.",
+      "پێوەری دووەم، پێناسەی بەارخ: ئەگەر داراییە نەبیندراوەکان لە بەهای دەفتەریدا لەبەر نەنێن، کۆمپانیاکانی تەکنەلۆجیا و دەرمانسازی بە شێوەیەکی سیستماتیک «گران» دەبینرێن.",
+      "پێوەری سێدەم، ئۆفق و هەوسان: قازانجی مانگانەی بەارخ ئەوەندە پر هەوسانە کە تەنانەت دەیان ساڵ داتاش بەسەر نییە بۆ دەستنیشانکردنی گۆڕانی قازانجی چاوەڕوانکراو؛ بۆیە دوا ئەنجام لە دوای ساڵێک یان دەیەیەک دەرمەهێنن.",
+      "سوودی بانکی تەنها وەک زەمینە ببینن نەک ئاماژەی کاتدانان، چونکە بەڵگەکانی مالۆنی و مۆسکۆڤیتز پەیوەندییەکی جێگیر نیشان نادەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئاسپێردی P/E، قازانجی سوود و هەستیاریی تیۆری بۆ سوود",
+     "t": [
+      "هەنگاوی ١، ئاسپێردی بەارخکردن: بەپێی AAII ڕێژەی P/E ی پێوەری Russell 1000 Value لە کۆتایی تشرینی دووەمدا ١٧.٠ و پێوەری Growth بەرامبەر ١٧.٩ بوو. داشکاندنی سەبەتەی بەارخ ٥.٠٣ لەسەدایە، واتە هەمان نزیکەی ٥.٠ لەسەدای کە ڕاپۆرتەکە باسی دەکات؛ ئاسپێردێک کە زۆر تەسکترە لەوەی ئارنوت و هاوکاران بۆ ساڵی ٢٠٢٠ وەسفیان کردووە.",
+      "هەنگاوی ٢، قازانجی سوود (Earnings Yield): بۆ سەبەتەی بەارخ ٥.٨٨ لەسەدا و بۆ سەبەتەی گەشە ٥.٥٩ لەسەدایە. مەودای نێوانیان بە قازانجی ٥.٠٢ لەسەدی قەواڵە ١٠ ساڵییەکان بە ترتیب ٠.٨٦ و ٠.٥٧ خاڵی لەسەدایە؛ واتە لەم ئاستەی سووددا، زیاتری قازانجی سوودی هەردوو سەبەتە بەراورد بە قەواڵەکان کەمن.",
+      "هەنگاوی ٣، هەستیاریی تیۆری بۆ سوود بە مۆدێلی گەشەی جێگیر (P/E ≈ 1/(r − g)): بۆ پشکی بەارخی خەیاڵی بە سوودی داکۆکیکردن ٩ لەسەدا و گەشەی ٣ لەسەدا، زەریبەکە ١٦.٦٧ و بۆ پشکی گەشەسەندوی خەیاڵی بە گەشەی ٥ لەسەدا، زەریبەکە ٢٥ـە. ئەگەر سوودی داکۆکیکردن بگاتە ١٠ لەسەدا، زەریبەکان دەبنە ١٤.٢٩ و ٢٠؛ پاشەکشەی ١٤.٢٩ لەسەدی بەرامبەر ٢٠ لەسەدی.",
+      "ئەم جیاوازییەی هەستیاری لە تیۆریدا روونە، بەڵام مالۆنی و مۆسکۆڤیتز پیشانی دەدەن کە لە داتاکاندا کاریگەرییەکە بچووک و نەجێگیرە؛ لەبەر ئەوەی سوودی داکۆکیکردنی پشکە گەشەسەندوەکان و بەارخەکان بە یەک شێواز جووڵە ناکەن و سوودی بەرزتر بە معمول لەگەڵ گۆڕانی چاوەڕوانیی گەشەشدا هاوڕێیە.",
+      "هەنگاوی ٤، قووڵایی پاشەکشەی مێژوویی: قەرەبووکردنەوەی پاشەکشەی ٥٥ لەسەدیی HML پێویستی بە قازانجی ١٢٢.٢٢ لەسەدی هەیە. تەنانەت سەرکەوتنی زیاتر لە ٢٨ خاڵی لەسەدیی ئەمساڵیش، بە تەنها شوێنی پاشەکشەیەکی وا پڕ ناکاتەوە، چونکە ئەم دوو ژمارەیە لەسەر پێوەرەکان و ماوە جیاوازەکان پێوراون و کۆکرابوونەوە نیین."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆیان لێ بەدور بگرن",
+     "t": [
+      "HML سەبەتەیەکی درێژ و کورتی تیۆرییە و پێوەرەکانی Russell Value و Growth لەگەڵیدا یەک نەبن; بەراوردی ڕاستەوخۆی سەرکەوتنی ٢٨ خاڵی پێوەرەکان لەگەڵ قازانجی فاکتۆر هەڵەیە. تێکەڵەی بەشی سەبەتەکانیش گرنگە: پێوەری بەارخ پشکی زیاتری لە بانکییەکان و انرژییەکان هەەیە و پێوەری گەشە لە تەکنەلۆجیا.",
+      "دۆزینەوەی فاما و فەرەنچ سەبارەت بە هەوسانی بەرزی قازانجی مانگانە واتە ماوە درێژەکانی کارکردنی لاواز بەشێکی ئاسایی ئەم فاکتۆرەیە; هەرکەسێک ئەوە بە ئۆفقی کورت دەپێوێت، ئەگەری هەیە لە خراپترین خاڵدا لەو دەرچێت.",
+      "وتارەکە هیچ پێشبینییەک بۆ کارکردنی داهاتووی پشکە بەارخەکان یاخود گەشەسەندوەکان پێشکەش ناکات و نموونە ژمارەییەکان خەیاڵین. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێناسەی بەارخ دیاری بکەن: بەهای دەفتەری لەگەڵ یان بێ داراییە نەبیندراوەکان.",
+    "ئاسپێردی بەارخکردنی دوو سەبەتە لە تەنیشت قازانجی فاکتۆرەوە بەدواداچوون بکەن.",
+    "قازانجی پێوەرەکانی Value و Growth لەگەڵ فاکتۆری HML بە یەک مەزانن.",
+    "بۆ دادوەری لەسەر گۆڕانی قازانجی بەارخ، هەوسانی قازانجی مانگانە لەبەر بگرن.",
+    "سوودی بانکی بە زەمینەی شیکاری بزانن، نەک ئاماژەی کاتدانان."
+   ],
+   "mistakes": [
+    "ئەنجامگیریی «مردنی بەارخ» لە دەیەیەک کارکردنی لاواز.",
+    "داتاشینی پەیوەندییەکی جێگیر لە نێوان بەرزبوونەوەی سوودی بانکی و سەرکەوتنی پشکە بەارخەکان.",
+    "پشتگوێخستنی تێکەڵەی بەشی پێوەرە بەارخەکان و گەشەسەندوەکان.",
+    "کۆکردنەوەی ئەو قازانجانەی کە لەسەر پێوەرەکان و ماوە جیاوازەکان پێوراون."
+   ],
+   "terms": [
+    [
+     "HML (High Minus Low)",
+     "قازانجی پشکەکان بە بەهای دەفتەری بۆ نرخی بەرز کەمکردنەوەی قازانجی پشکەکان بەم ڕێژەیە نزمەوە؛ فاکتۆری بەارخی فاما و فەرەنچ."
+    ],
+    [
+     "Valuation Spread",
+     "مەودای ڕێژەکانی بەارخکردنی سەبەتەی گەشەسەندو و بەارخ کە گۆڕانەکەی بەشی گەورەی قازانجی کورتخایەنی HML ڕوون دەکاتەوە."
+    ],
+    [
+     "Equity Duration",
+     "هەستیاریی بەارخی پشک بۆ سوودی داکۆکیکردن کە بۆ پشکەکان بە نەختینەی تێپەڕی دوورترەوە زیاترە."
+    ],
+    [
+     "Factor Timing",
+     "گۆڕانی کێشی فاکتۆرێک لەسەر بنەمای ئاماژەکانی وەک سوودی بانکی کە بەڵگە پشتگیرەکانی بۆ بەارخ لاوازە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2106,5 +2282,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:23:18+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:23:26+00:00"
+  }
  }
 }

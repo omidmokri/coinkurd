@@ -411,6 +411,170 @@
      "زنجیره‌ای از فعال شدن سفارش‌های حد ضرر که حرکت قیمت را تشدید می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Filtering false breakouts in major currency pairs using implied volatility regimes",
+   "dek": "A theoretical and practical guide to determining the confirmation threshold for a breakout of a round number in EUR/USD using the expected daily move derived from implied volatility, rather than a fixed pip count; based on Osler's evidence regarding stop-loss order clustering and current EUR/USD data.",
+   "sections": [
+    {
+     "h": "Context: Euro at annual lows and rising implied volatility",
+     "t": [
+      "According to CME Group on December 10, 2026, the Euro futures contract fell to an intraday low of 1.0750 and settled at 1.0755; the lowest level of the year and the lowest since March 2025. The Euro has fallen approximately 4.5% since early November, and the CVOL implied volatility index has risen in tandem with the currency's retreat.",
+      "According to site data, EUR/USD closed at 1.069 on December 22, with a weekly change of -0.4%, monthly of -2.28%, and annual of -9.14%. The Dollar Index stood at 106.16 on December 21 with a monthly gain of 2.18%, and USD/JPY at 161.684 with a monthly gain of 1.64%. On December 18, the largest EUR/USD option expiry was recorded at the 1.0750 strike price with a volume of 5.7 billion Euros."
+     ]
+    },
+    {
+     "h": "Concept: False breakout and the role of the volatility regime",
+     "t": [
+      "A false breakout is a move through a support or resistance level that does not persist, with the price returning to the other side of that level. The core issue is 'how far the move must be to be significant.' A fixed answer, such as a specific number of pips, does not behave the same way in calm versus volatile markets.",
+      "Implied Volatility is the options market's expectation of the future price range. By dividing the annual volatility by the square root of the number of trading days, the expected daily move (one standard deviation) is obtained. The regime-based filter sets the breakout confirmation threshold as a fraction of this daily move; the threshold becomes larger in a high-volatility regime and smaller in a calm regime."
+     ]
+    },
+    {
+     "h": "Research evidence: Stop-loss orders and round numbers",
+     "t": [
+      "Osler (2003, Journal of Finance), using the first real-world dataset of currency stop-loss and take-profit orders, showed that take-profit orders cluster heavily at round numbers, while stop-loss orders cluster just behind them. This pattern explains two common technical analysis phenomena: trend reversals at support and resistance levels, and the acceleration of movement after crossing them.",
+      "Osler (2005, Journal of International Money and Finance) showed that trends become unusually fast when the rate reaches stop-loss cluster levels, that the reaction to stop-loss orders is larger and more persistent than the reaction to take-profit orders, and that stop-loss orders sometimes trigger in waves, creating a price cascade; however, most results are significant for only a few hours, not for several days.",
+      "The practical conclusion of these two studies is that a short crossing of a round number is often merely the triggering of a stop-loss cluster; an effect that is strong on an hourly horizon but weak on a daily horizon. Therefore, breakout confirmation must exceed this short-term effect in both size and time."
+     ]
+    },
+    {
+     "h": "Analytical framework: Two-dimensional size and time filter",
+     "t": [
+      "Level identification: Mark round numbers and levels with large option expiries; the probability of a stop-loss cluster behind them is high.",
+      "Regime determination: Convert one-month implied volatility into the expected daily move and separate calm and high-volatility regimes with a pre-determined threshold.",
+      "Size threshold: Consider a breakout valid only when the daily close is at least half a daily standard deviation beyond the level.",
+      "Time threshold: Since the stop-loss effect is more significant on an hourly horizon, assess the persistence of the move at least until the daily close and do not rely on intraday crossings."
+     ]
+    },
+    {
+     "h": "Example using current data: The 1.0600 level in two volatility regimes",
+     "t": [
+      "Step 1, distance to the round number: EUR/USD is at 1.069, and the hypothetical round number 1.0600 is 0.009, or 90 pips, lower.",
+      "Step 2, expected daily move: With a hypothetical implied volatility of 6% in a calm regime and 9% in a high-volatility regime, and the square root of 252 trading days equal to 15.87, one daily standard deviation is approximately 0.00404 and 0.00606, or about 40.4 and 60.6 pips, respectively.",
+      "Step 3, distance in standard deviations: 90 pips is 2.23 daily standard deviations in a calm regime and only 1.49 in a high-volatility regime; meaning reaching the level in a high-volatility regime is a more common occurrence and not news in itself.",
+      "Step 4, confirmation threshold: Using the half-standard-deviation rule, a downside breakout is confirmed in a calm regime with a close below 1.0580 and in a high-volatility regime with a close below 1.0570. Any crossing that only reaches 1.0590 and returns on the same day is considered a false breakout in both regimes.",
+      "Step 5, real example of a round number: The intraday low of 1.0750 and the settlement of 1.0755 on December 10 show that the market stopped at the round number itself and closed 5 pips higher; meaning the daily close did not confirm any breakout of the level.",
+      "Step 6, real false breakout on ECB decision day: On December 17, EUR/USD rose from about 1.0709 before the decision to 1.0723, slipped to 1.0684 after the press conference, and returned near 1.0706. The crossing below the 1.0700 round number was only 16 pips; less than the 20.2-pip threshold of the calm regime and the 30.3-pip threshold of the high-volatility regime. The regime-based filter does not count this move as a confirmed breakout."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The regime-based filter reduces false breakouts but makes entry later and more expensive; part of the real move after crossing stop-loss cluster levels occurs in the very first hours. The implied volatility numbers in this example are hypothetical and should be replaced with actual options market data.",
+      "On central bank decision days, implied volatility rises before the event and falls afterward, and the regime changes within a single day. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Is the target level a round number or a level with a large option expiry?",
+    "Have you converted the implied volatility into the expected daily move?",
+    "Have you measured the price distance to the level in terms of daily standard deviations?",
+    "Do you confirm the breakout with a daily close and a half-standard-deviation threshold, rather than an intraday crossing?",
+    "Have you checked the central bank event calendar for sudden regime changes?"
+   ],
+   "mistakes": [
+    "Using a fixed pip threshold across all volatility regimes.",
+    "Entering immediately after crossing a round number, while the stop-loss cluster effect is mostly hourly.",
+    "Placing a stop-loss right behind a round number, exactly where the order cluster forms.",
+    "Equating pre-event implied volatility with normal market volatility."
+   ],
+   "terms": [
+    [
+     "False Breakout",
+     "A crossing of a support or resistance level that does not continue and the price returns to the other side of the level."
+    ],
+    [
+     "Implied Volatility",
+     "The options market's expectation of the future price range, expressed annually."
+    ],
+    [
+     "Stop-Loss Cascade",
+     "A chain of triggered stop-loss orders that intensifies price movement."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "فیلتەرکردنی شکانی درۆزن لە جووتارزە سەرەکییەکاندا بە بەکارهێنانی ڕێژێمەکانی هەوسانی شاراوە",
+   "dek": "ڕێنمایی تیۆری و کردارەکی بۆ ئەوەی ئاستانەی پەسەندکردنی شکانی ئاستێکی ڕەق لە EUR/USD دا لە جیاتی بڕە خاڵی جێگیر، بە بەکارهێنانی جووڵەی ڕۆژانەی چاوەڕوانکراو لە هەوسانی شاراوە دیاری بکەیت؛ لەسەر بنەمای بەڵگەکانی Osler لەسەر کۆمەڵەفشاری داواکارییەکانی حد ضرر و داتای ئەمڕۆی یۆرۆ و دۆلار.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: یۆرۆ لە نزمترین ئاستی ساڵانەدا و هەوسانی شاراوە بەرەو سەرەوە",
+     "t": [
+      "بەپێی ڕاپۆرتی CME Group لە 10ی کانوونی یەکەمی 2026، گرێبەستی داهاتووی یۆرۆ دابەزی بۆ نزمترین ئاستی نێوڕۆژ لە 1.0750 و لەسەر 1.0755 یەکلایی بووەوە؛ کە نزمترین ئاستی ساڵ و نزمترین ئاست بوو لە مارسی 2025وە. یۆرۆ لە سەرەتای نۆڤەمبەرەوە نزیکەی 4.5 درصد دابەزیوە و پێوەری هەوسانی شاراوەی CVOL هاوکات لەگەڵ پاشەکشەی دراوەکە بەرز بووبووەوە.",
+      "بەپێی داتاکانی ماڵپەڕەکە، EUR/USD لە 22ی کانوونی یەکەم لەسەر 1.069 داخرا؛ بە گۆڕانی هەفتانەی -0.4 درصد، مانگانەی -2.28 درصد و ساڵانەی -9.14 درصد. پێوەری دۆلار لە 21ی کانوونی یەکەم لەسەر 106.16 بە گەشەی مانگانەی 2.18 درصد و USD/JPY لەسەر 161.684 بە گەشەی مانگانەی 1.64 درصد وەستان. لە 18ی کانوونی یەکەمیشدا گەورەترین ڕێکەوتی پێگەیشتنی بژاردەی مامەڵە لە EUR/USD دا لەسەر نرخی جێبەجێکردنی 1.0750 بە قەبارەی 5.7 میلیارد یۆرۆ تۆمار کرابوو."
+     ]
+    },
+    {
+     "h": "چەمک: شکانی درۆزن و ڕۆڵی ڕێژێمی هەوسان",
+     "t": [
+      "شکانی درۆزن (False Breakout) پەڕینەوەیە کە لە ئاستێکی پشتگیری یان بەرگری کە بەردەوام نابێت و نرخ بۆ خوارەوە یان سەرووی هەمان ئاست دەگەڕێتەوە. کێشەی سەرەکی ئەوەیە کە «پەڕینەوەکە دەبێت چەند بێت تاوەکو بەمعنا بێت». وەڵامی جێگیر، بۆ نموونە ژمارەیەکی دیاریکراو لە خاڵ، لە بازارێکی هێمن و پڕشێواودا بە هەمان شێوە هەڵسوکەوت ناکات.",
+      "هەوسانی شاراوە (Implied Volatility) چاوەڕوانی بازاڕی بژاردەی مامەڵەیە بۆ مەودای جووڵەی داهاتوو. بە دابەشکردنی هەوسانی ساڵانە لەسەر ڕیشەی ژمارەی ڕۆژانی مامەڵە، جووڵەی ڕۆژانەی چاوەڕوانکراو (یەک لادانی پێوانەیی) بەدەست دێت. فیلتەری ڕێژێم-تەوەر، ئاستانەی پەسەندکردنی شکان دەکاتە بەشێک لە هەمان جووڵەی ڕۆژانە؛ لە ڕێژێمی پڕهەوساندا ئاستانەکە گەورەتر دەبێت و لە ڕێژێمی هێمندا بچووکتر دەبێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: داواکارییەکانی حد ضرر و ئاستە ڕەقەکان",
+     "t": [
+      "Osler (2003، Journal of Finance) بە یەکەم داتای داواکارییە ڕاستەقینەکانی حد ضرر و حد سود دراوی نیشانی دا کە داواکارییەکانی حد سود بە توندی لەسەر ژمارە ڕەقەکان کۆدەبنەوە و داواکارییەکانی حد ضرر ڕێک لە پشت ژمارە ڕەقەکانەوە دەبن. ئەم نەخشەیە دوو دیاردەی باوی شیکاریی تەکنیکی ڕوون دەکاتەوە: گەڕانەوەی ڕەوڕەو لە ئاستەکانی پشتگیری و بەرگریدا، و خێرابوونی جووڵەکە دوای پەڕینەوە لەوان.",
+      "Osler (2005، Journal of International Money and Finance) نیشانی دا ڕەوڕەوەکان کاتێک ڕێژەکە دەگاتە ئاستەکانی کۆمەڵەفشاری حد ضرر بە شێوازێکی نائاسایی خێرا دەبن، کاردانەوە بەرامبەر داواکارییەکانی حد ضرر گەورەتر و بەردەوامترە لە کاردانەوە بەرامبەر حد سود و داواکارییەکانی حد ضرر هەندێک جار بە شەپۆل چالاک دەبن و تاڤگەی نرخ دروست دەکەن؛ بەڵام زۆرینەی ئەنجامەکان بۆ چەند کاتژمێرێک بەمعنان، نەک بۆ چەند ڕۆژ.",
+      "ئەنجامی کردارەکی ئەم دوو توێژینەوەیە ئەوەیە کە پەڕینەوەی کورتبڕ لە ژمارەیەکی ڕەق زۆر جار تەنها چالاکبوونی کۆمەڵەفشاری حد ضررە؛ کاریگەرییەک کە لە ئۆفقی کاتژمێریدا بەهێزە و لە ئۆفقی ڕۆژانەدا لاوازە. کەواتە پەسەندکردنی شکان دەبێت هەم لە ڕووی قەبارە و هەم لە ڕووی کاتەوە لەم کاریگەرییە کورتخایەنە تێپەڕێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: فیلتەری دوو ڕەهەندی قەبارە و کات",
+     "t": [
+      "دیاریکردنی ئاست: ژمارە ڕەقەکان و ئاستە خاوەن پێگەیشتنی گەورەی بژاردەی مامەڵە نیشانە بکەن؛ لە پشتیانەوە ئەگەری کۆمەڵەفشاری حد ضرر بەرزە.",
+      "دیاریکردنی ڕێژێم: هەوسانی شاراوەی یەک مانگی بگۆڕە بۆ جووڵەی ڕۆژانەی چاوەڕوانکراو و ڕێژێمی هێمن و پڕهەوسان بە ئاستانەیەکی پێشوەختە دیاریکراو جیا بکەرەوە.",
+      "ئاستانەی قەبارە: شکان تەنها کاتێک بە ڕەوا بزانە کە پاکێجی ڕۆژانە بەلای کەمەوە نیوەی لادانی پێوانەیی ڕۆژانە لەویووی ئاستەکەوە بێت.",
+      "ئاستانەی کات: لەبەر ئەوەی کاریگەری حد ضرر زیاتر لە ئۆفقی کاتژمێریدا بەمعنایە، بەردەوامی پەڕینەوەکە بەلای کەمەوە تا پاکێجی ڕۆژ بپێوە و بە پەڕینەوەی نێوڕۆژ قایل مەبە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئاستی 1.0600 لە دوو ڕێژێمی هەوساندا",
+     "t": [
+      "گام 1، مەودا تا ئاستی ڕەق: EUR/USD لەسەر 1.069ە و ئاستی ڕەقی خەیاڵی 1.0600 بە مەودای 0.009 واتە 90 خاڵ نزمتر دەکەوێتە خوارەوە.",
+      "گام 2، جووڵەی ڕۆژانەی چاوەڕوانکراو: بە هەوسانی شاراوەی خەیاڵی 6 درصد لە ڕێژێمی هێمندا و 9 درصد لە ڕێژێمی پڕهەوساندا، و ڕیشەی 252 ڕۆژی مامەڵە کە یەکسانە بە 15.87، یەک لادانی پێوانەیی ڕۆژانە بە ترتیب بریتییە لە 0.00404 و 0.00606 واتە نزیکەی 40.4 و 60.6 خاڵ.",
+      "گام 3، مەودا بەپێی لادانی پێوانەیی: 90 خاڵ لە ڕێژێمی هێمندا 2.23 و لە ڕێژێمی پڕهەوساندا تەنها 1.49 لادانی پێوانەیی ڕۆژانەیە؛ واتە گەیشتن بە ئاستەکە لە ڕێژێمی پڕهەوساندا ڕووداوێکی ئاساییترە و بە تەنها هیچ هەواڵێک نییە.",
+      "گام 4، ئاستانەی پەسەندکردن: بە ڕێسای نیوە لادانی پێوانەیی، شکان بۆ خوارەوە لە ڕێژێمی هێمندا بە پاکێجی خوار 1.0580 و لە ڕێژێمی پڕهەوساندا بە پاکێجی خوار 1.0570 پەسەند دەبێت. هەر پەڕینەوەیەک کە تەنها تا 1.0590 بڕوات و لە هەمان ڕۆژدا بگەڕێتەوە، لە هەردوو ڕێژێمەکەدا بە شکانی درۆزن هەژمار دەکرێت.",
+      "گام 5، نموونەی ڕاستەقینە لە ئاستی ڕەق: نزمترین ئاستی نێوڕۆژ 1.0750 و یەکلاکردنەوەی 1.0755 لە 10ی کانوونی یەکەمدا نیشانی دەدات بازاڕ لەسەر خودی ژمارە ڕەقەکە وەستا و 5 خاڵ بەرزتر داخرا؛ واتە پاکێجی ڕۆژ هیچ پەڕینەوەیەکی لە ئاستەکە پەسەند نەکرد.",
+      "گام 6، شکانی درۆزنی ڕاستەقینە لە ڕۆژی بڕیاری ECB: لە 17ی کانوونی یەکەمدا، EUR/USD لە نزیکەی 1.0709 پێش بڕیارەکە تا 1.0723 بەرز بووەوە، دوای کۆنگرەی ڕۆژنامەوانی تا 1.0684 خلیسکا و دووبارە نزیک 1.0706 گەڕایەوە. پەڕینەوە بۆ ژێر ژمارە ڕەقەی 1.0700 تەنها 16 خاڵ بوو؛ کەمتر لە ئاستانەی 20.2 خاڵی ڕێژێمی هێمن و 30.3 خاڵی ڕێژێمی پڕهەوسان. فیلتەری ڕێژێم-تەوەر ئەم جووڵەیەی بە شکانی پەسەندکراو هەژمار نەکرد."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بەدوور بگیرێت",
+     "t": [
+      "فیلتەری ڕێژێم-تەوەر شکانە درۆزنەکان کەم دەکاتەوە، بەڵام چوونەژوورەوەکە دوا دەخات و گرانتر دەکات؛ بەشێک لە جووڵە ڕاستەقینەکە دوای پەڕینەوە لە ئاستەکانی کۆمەڵەفشاری حد ضرر لە هەمان کاتژمێرە یەکەمەکاندا ڕوو دەدات. ژمارەکانی هەوسانی شاراوە لەم نموونەیەدا خەیاڵین و دەبێت بە داتای ڕاستەقینەی بازاڕی بژاردەی مامەڵە بگۆڕدرێنەوە.",
+      "لە ڕۆژانی بڕیاری بانکی ناوەندیدا، هەوسانی شاراوە پێش ڕووداوەکە بەرز دەبێتەوە و دوای ئەو نزم دەبێتەوە و ڕێژێمەکە لە یەک ڕۆژدا دەگۆڕێت. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئاستی مەبەست ژمارەی ڕەقە یان ئاستی خاوەن پێگەیشتنی گەورەی بژاردەی مامەڵەیە؟",
+    "هەوسانی شاراوەت بۆ جووڵەی ڕۆژانەی چاوەڕوانکراو گۆڕیوە؟",
+    "مەودای نرخ تا ئاستەکەت بەپێی لادانی پێوانەیی ڕۆژانە پێوانە کردووە؟",
+    "شکان بە پاکێجی ڕۆژانە و ئاستانەی نیوە لادانی پێوانەیی پەسەند دەکەیت، نەک بە پەڕینەوەی نێوڕۆژ؟",
+    "خشتەی ڕووداوەکانی بانکی ناوەندیت بۆ گۆڕانی لەپڕی ڕێژێم پشکنیوە؟"
+   ],
+   "mistakes": [
+    "بەکارهێنانی ئاستانەی جێگیری خاڵ لە هەموو ڕێژێمەکانی هەوساندا.",
+    "چوونەژوورەوەی خێرا دوای پەڕینەوە لە ژمارەی ڕەق، لە کاتێکدا کاریگەری کۆمەڵەفشاری حد ضرر زیاتر کاتژمێرییە.",
+    "دانانی حد ضرر ڕێک لە پشت ژمارەی ڕەقەوە، هەمان ئەو شوێنەی کە کۆمەڵەفشاری داواکارییەکان دروست دەبێت.",
+    "تێکەڵکردنی هەوسانی شاراوەی پێش ڕووداو لەگەڵ هەوسانی ئاسایی بازاڕدا."
+   ],
+   "terms": [
+    [
+     "False Breakout",
+     "پەڕینەوە لە ئاستی پشتگیری یان بەرگری کە بەردەوام نابێت و نرخ بۆ ئەوویووی ئاستەکە دەگەڕێتەوە."
+    ],
+    [
+     "Implied Volatility",
+     "چاوەڕوانی بازاڕی بژاردەی مامەڵە بۆ مەودای جووڵەی داهاتووی نرخ، بە شێوەی ساڵانە."
+    ],
+    [
+     "Stop-Loss Cascade",
+     "زنجیرەیەک لە چالاکبوونی داواکارییەکانی حد ضرر کە جووڵەی نرخ توندتر دەکاتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2083,5 +2247,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:23:43+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:24:11+00:00"
+  }
  }
 }

@@ -468,6 +468,180 @@
      "چرخهٔ تقویت متقابل افت نقدینگی بازار و نقدینگی تأمین مالی از راه وجه تضمین و فروش اجباری."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying Order Flow Toxicity and Liquidity Breakdown in Volatile Markets",
+   "dek": "Educational guide on quantifying order flow toxicity using the VPIN metric and bulk volume classification; understand why the combination of one-sided flow, a hollow order book, and leverage leads to liquidity breakdown, and why VPIN alone is not a reliable predictor.",
+   "sections": [
+    {
+     "h": "Context: Hollow Order Book in E-mini and Bitcoin Liquidation Wave",
+     "t": [
+      "In a November 20 note cited by Crypto Briefing, Goldman Sachs estimated the Top-of-Book depth in S&P 500 E-mini futures at 1.5 million USD; the long-term average for this metric is typically 13 to 18 million USD, and Goldman considers 7 million USD to be the liquidity stress threshold. Under these conditions, medium-sized orders moved the contract price by 0.4% to 0.6%, and comparisons to the 2010 flash crash have resurfaced.",
+      "In the cryptocurrency market, The Block reported on December 10 that Bitcoin dropped nearly 30% over three days, sinking to 40,800 USD; long liquidations in the fourth quarter reached 9.97 billion USD, and following the drop, open interest in futures rose by 9%. Forced selling driven by liquidations is a clear example of one-sided order flow that catches liquidity providers off guard.",
+      "According to site data, the VIX closed at 17.0 on December 21 with a one-month change of -52.63%; Bitcoin closed at 48,033.77 USD on December 22. The decline in implied volatility does not necessarily mean the order book depth has recovered, and this discrepancy is the subject of this article."
+     ]
+    },
+    {
+     "h": "Concept: Order Flow Toxicity, Adverse Selection, and VPIN",
+     "t": [
+      "Order flow is \"toxic\" when it exposes the market maker to adverse selection, meaning the counterpart possesses information or directional pressure, causing the market maker to trade at a loss involuntarily. The market maker's rational response to this rising risk is to widen spreads, reduce order sizes, or exit the order book entirely; this collective reaction collapses liquidity precisely when it is needed most.",
+      "VPIN (Volume-Synchronized Probability of Trading) measures this risk in \"volume time\": trades are divided into buckets of equal volume V, and for the last n buckets, VPIN = Σ|V_S − V_B| ÷ (n × V). A value near zero indicates balanced buying and selling, while a value near one indicates nearly one-sided flow.",
+      "Because the buy or sell label of every trade is not always available, Bulk Volume Classification is used: the buyer-initiated share of each bucket is assumed to be Z(ΔP ÷ σ), where Z is the standard normal cumulative distribution function and ΔP is the price change within the bucket.",
+      "The liquidity breakdown loop is completed when toxic flow is combined with leverage: a price drop increases margin requirements, forced selling intensifies the one-sided flow, and market makers pull back further."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Promise and Critique of VPIN",
+     "t": [
+      "Easley, López de Prado, and O'Hara (2012) in the Review of Financial Studies introduced the VPIN metric; this metric updates in volume time, requires no estimation of unobservable parameters, and, according to the authors, serves as a useful indicator for short-term volatility driven by flow toxicity.",
+      "Andersen and Bondarenko (2014) in the Journal of Financial Markets concluded that VPIN is a weak predictor of short-term volatility; its historical peak occurred not before the flash crash but after it, and its apparent power stems largely from a mechanical relationship with trading intensity. Their recommendation is that the acceptance of any toxicity metric must be conditional on proven performance.",
+      "Brunnermeier and Pedersen (2009) in the Review of Financial Studies demonstrated that margins can be destabilizing and that market liquidity and funding liquidity reinforce one another; this model explains why liquidity suddenly dries up, why this dryness is shared across different assets, and why it is tied to volatility and flights to quality.",
+      "Conclusion: VPIN is more of a flow \"thermometer\" than a predictor; its value increases when read alongside order book depth and leverage metrics."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three-Layer Monitoring of Toxicity and Fragility",
+     "t": [
+      "Layer One, Flow: Calculate VPIN with a fixed bucket size (e.g., a fraction of daily volume) and an n-bucket window, and read its percentile relative to the history of that same market rather than its absolute level.",
+      "Layer Two, Depth: Compare the Top-of-Book depth and subsequent levels against the stress threshold; high VPIN in a deep order book carries less risk than moderate VPIN in a hollow order book.",
+      "Layer Three, Leverage: Monitor open futures positions, the share of long and short liquidations, and changes in margin requirements; rising open interest after a drop means the fuel for subsequent forced selling is still in the market.",
+      "To control for the Andersen and Bondarenko critique, adjust VPIN for trading intensity or control for volume effects in regressions so that an increase in the metric does not merely reflect high volume."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Hypothetical VPIN, Depth Gap, and Price Impact on the S&P 500",
+     "t": [
+      "Step 1, calculate VPIN for five hypothetical buckets with a volume of 1,000 contracts and buyer volumes of 620, 710, 540, 800, and 760: the imbalance of each bucket is |V − 2V_B|, which equals 240, 420, 80, 600, and 520; the sum is 1,860 and VPIN = 1,860 ÷ (5 × 1,000) = 0.372.",
+      "Step 2, bulk volume classification for a hypothetical bucket where ΔP ÷ σ equals 1.2: the value of the normal distribution function at this point is 0.8849, thus buyer volume is estimated at 1,000 × 0.8849 = 884.9 and seller volume at 1,000 − 884.9 = 115.1 contracts.",
+      "Step 3, E-mini depth gap: 1.5 ÷ 13 = 0.1154 and 1.5 ÷ 7 = 0.2143; meaning current depth is approximately 11.54% of the long-term average lower bound and 21.43% of the stress threshold.",
+      "Step 4, price impact of medium-sized orders on today's S&P 500 level: 7,349.16 × 0.004 = 29.40 and 7,349.16 × 0.006 = 44.09 units; assuming the relative impact is identical in the futures contract and the cash index.",
+      "Step 5, VIX level one month ago: 17.0 ÷ (1 − 0.5263) = 35.89; implied volatility has more than halved, but order book depth has not recovered in tandem.",
+      "Step 6, one-sidedness of liquidations in Bitcoin: 9.97 ÷ 13.77 = 0.7240, meaning 72.40% of liquidations were on the long side, and the distance between the price of 48,033.77 USD and the low of 40,800 USD is 48,033.77 ÷ 40,800 − 1 = 0.1773 or 17.73%."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "VPIN is sensitive to the choice of bucket size, window length, and classification method; changing any of these can shift the metric's level, so comparisons are only valid among calculations with identical settings.",
+      "High VPIN is a warning rather than a directional forecast; evidence from Andersen and Bondarenko shows this metric can peak post-event, so using it mechanically for timing creates hindsight bias.",
+      "In cryptocurrency markets, reported volume is scattered across exchanges and part of it is of low quality; calculating VPIN on a single exchange's data does not reflect the whole market picture. This is educational content, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you kept the bucket size and VPIN window length constant and documented?",
+    "Have you read VPIN relative to the history of that same market (percentile) rather than as an absolute number?",
+    "Have you compared order book depth against the stress threshold?",
+    "Have you isolated the effect of trading intensity from the toxicity metric?",
+    "Do you monitor open positions and liquidations as fuel for forced selling?"
+   ],
+   "mistakes": [
+    "Misinterpreting a drop in the VIX as a recovery of order book liquidity.",
+    "Using VPIN mechanically to forecast price direction.",
+    "Comparing VPIN across markets with completely different volume structures without normalization.",
+    "Ignoring leverage and margin requirements in liquidity breakdown analysis."
+   ],
+   "terms": [
+    [
+     "Order Flow Toxicity",
+     "A situation where order flow subjects the market maker to adverse selection and involuntary losses."
+    ],
+    [
+     "VPIN",
+     "The ratio of the sum of buy and sell imbalances to total volume across n equal volume buckets; a measure of flow toxicity in volume time."
+    ],
+    [
+     "Liquidity Spiral",
+     "The mutually reinforcing cycle of declining market liquidity and funding liquidity via margins and forced selling."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوەرکردنی ژاراویبوونی لێشاوی فەرمانەکان و داڕمانی شلەمەنی لە بازاڕە پڕنوسانەکاندا",
+   "dek": "پەروەردەی پێوەرکردنی ژاراویبوونی لێشاوی فەرمان بە ئامرازی VPIN و پۆلێنکردنی قەبارەیی کۆکراوە؛ تێبگەن کە بۆچی تێکەڵەی لێشاوی یەک‌لایەنە، دەفتەری فەرمانی خاڵی و ڕێژەی سەرچاوە (لێڤەرەج) دەبنە هۆی داڕمانی شلەمەنی و بۆچی VPIN بەتەنیا پێشبینیکەرێکی جێگیر نییە.",
+   "sections": [
+    {
+     "h": "بەرەی بابەت: دەفتەری فەرمانی خاڵی لە E-mini و شەپۆلی لیکویدبوونەوەی بیت‌کۆین",
+     "t": [
+      "یاداشتی ٢٠ی تشرینی دووەمی گۆلدمن ساکس، بەپێی ڕاپۆرتی Crypto Briefing، قووڵایی باشترین ئاستی نرخ (Top-of-Book) لە گرێبەستەکانی داهاتووی E-miniی پێوەرەکەی S&P 500ی بە ١.٥ ملیۆن دۆلار خەمڵاند؛ ناوەندی درێژخایەنی ئەم پێوەرە بە گشتی ١٣ تا ١٨ ملیۆن دۆلارە و گۆلدمن ٧ ملیۆن دۆلار بە ئاراستەی قەیرانی شلەمەنی دەزانێت. لەم دۆخەدا فەرمانە ناونجییەکان نرخەکەی گرێبەستیان لە 0.4% تا 0.6% جووڵاندووە و بەراوردکردن لەگەڵ داڕمانی کتوپڕی ٢٠١٠ جارێکی تر هاتووەتە گۆڕێ.",
+      "لە بازاڕی دراوی دیجیتالدا، The Block لە ١٠ی کانوونی یەکەمدا ڕایگەیاند کە بیت‌کۆین لە ماوەی سێ ڕۆژدا نزیکەی 30% دابەزی و تا 40,800 دۆلار دابەزیە خوارەوە؛ لیکویدبوونەوەی پێگەکانی کڕین لە چوارچەکی چارەکی چوارەمدا گەیشتە 9.97 ملیار دۆلار و دوای داڕمانەکە، پێگە کراوەکانی داهاتوو 9% زیاد بوون. فرۆشتنی ناچارەکی بەهۆی لیکویدبوونەوە، نموونەیەکی روونی لێشاوی فەرمانی یەک‌لایەنەیە کە دابینکەرانی شلەمەنی تووشی سەرسوڕمان دەکات.",
+      "لە داتای ماڵپەڕەکەدا، VIX لە ٢١ی کانوونی یەکەمدا لەسەر ١٧.٠ یەکە داخرا و گۆڕانکاری مانگانەکەی -52.63%ە؛ بیت‌کۆین لە ٢٢ی کانوونی یەکەمدا لەسەر 48033.77 دۆلار داخرا. دابەزینی نوسانی وەرگیراو مەرج نییە بە مانای گەڕانەوەی قووڵایی دەفتەری فەرمان بێت و هەر ئەم کەلێنەش، بابەتی ئەم وتارەیە."
+     ]
+    },
+    {
+     "h": "چەمک: ژاراویبوونی لێشاوی فەرمان، هەڵبژاردەی ناگونجاو و VPIN",
+     "t": [
+      "لێشاوی فەرمان کاتێک «ژاراوی» (Toxic)ە کە بازاڕساز تووشی هەڵبژاردەی ناگونجاو (Adverse Selection) بکات؛ واتە لایەنی بەرامبەری زانیاری یان فشاری ئاراستەداری هەیە و بازاڕساز بەبێ‌ئاگایی بە زیانەوە مامەڵە دەکات. کاردانەوەی عەقڵانی بازاڕساز بۆ زیادبوونی ئەم مەترسییە، فراوانکردنی سپڕێد، بچووککردنەوەی قەبارەی فەرمانەکان یان کشانەوەی تەواوەتییە لە دەفتەری فەرمان؛ هەر ئەم کاردانەوە کۆمەڵییە، شلەمەنی لە کاتی پێویستدا دەتوێنێتەوە.",
+      "VPIN (ئەگەری مامەڵەی ئاگادارانە لەسەر بنەمای قەبارە) ئەم مەترسییە لە «کاتی قەبارەییدا» دەپێوێت: مامەڵەکان دەبنە سەبەتەی قەبارەی یەکسانی V و بۆ n سەبەتەی ڕابردوو، VPIN = Σ|V_S − V_B| ÷ (n × V). بەهای نزیک بە سفر واتە کڕین و فرۆشتنی هاوسەنگ و بەهای نزیک بە یەک واتە لێشاوێکی نزیکەی یەک‌لایەنە.",
+      "لەبەر ئەوەی تاگی کڕین یان فرۆشتنی هەموو مامەڵەیەک هەمیشە لەبەردەستدا نییە، ڕێبازی پۆلێنکردنی قەبارەیی کۆکراوە (Bulk Volume Classification) بەکار دێت: پشکی کڕینی هەر سەبەتەیەک یەکسان بە Z(ΔP ÷ σ) دادەنرێت کە Z فۆنکشنی دابەشبوونی کۆکراوەی ئاسایی ستاندارد و ΔP گۆڕانی نرخە لە سەبەتەکەدا.",
+      "بازنەی داڕمانی شلەمەنی کاتێک تەواو دەبێت کە لێشاوی ژاراوی لەگەڵ ڕێژەی سەرچاوە تێکەڵ دەبێت: دابەزینی نرخ، بارمتە بەرز دەکاتەوە، فرۆشتنی ناچارەکی لێشاوی یەک‌لایەنە توندتر دەکات و بازاڕسازەکان پاشەکشە دەکەن."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: بەڵێنی VPIN و ڕەخنە لێی",
+     "t": [
+      "Easley، López de Prado و O'Hara (2012) لە Review of Financial Studies پێوەری VPINیان ناساند؛ ئەم پێوەرە لە کاتی قەبارەییدا نوێ دەبێتەوە، پێویستی بە خەمڵاندنی پارامەتری نەبینراو نییە و بە وتەی نووسەران نیشاندەرێکی بەسوودە بۆ نوسانی کورتمەودای بەهۆی ژاراویبوونی لێشاو.",
+      "Andersen و Bondarenko (2014) لە Journal of Financial Markets گەیشتنە ئەو ئەنجامەی کە VPIN پێشبینیکەرێکی لاوازە بۆ نوسانی کورتمەودا؛ لوتکەی مێژوویی ئەو نەک پێش داڕمانی کتوپڕ بەڵکو دوای ئەوە ڕووی دا، و توانای ڕواڵەتیی ئەو بە پلەی یەکەم لە پەیوەندییە میکانیکییەکەی لەگەڵ توندیی مامەڵەکانەوە سەرچاوە دەگرێت. پێشنیاری ئەوان ئەوەیە کە قبووڵکردنی هەر پێوەرێکی ژاراویبوون دەبێت مەرجدار بێت بە کارکردنی سەلمێنراو.",
+      "Brunnermeier و Pedersen (2009) لە Review of Financial Studies نیشانیان دا کە بارمتە دەتوانێت ناسەقامگیرکنەر بێت و شلەمەنی بازاڕ و شلەمەنی دابینکردنی دارایی یەکتر بەهێزتر دەکەن؛ ئەم مۆدێلە ڕوون دەکاتەوە کە بۆچی شلەمەنی لەناکاو وشک دەبێتەوە، بۆچی ئەم وشکبوونەوەیە لە نێوان کاغەزە جیاوازەکاندا هاوبەشە و بۆچی بە نوسان و هەڵاتن بەرەو کوالێتییەوە گرێ دراوە.",
+      "کۆتایی: VPIN زیاتر «پلەبەدەر»ی دۆخی لێشاوە وەک لەوەی پێشبینیکەر بێت؛ بەهای ئەو کاتێک بەرز دەبێتەوە کە لە تەنیشت پێوەرەکانی قووڵایی دەفتەری فەرمان و ڕێژەی سەرچاوەوە بخوێنرێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چاودێری سێ توێژی ژاراویبوون و شکاویی",
+     "t": [
+      "توێژی یەکەم، لێشاو: VPIN بە قەبارەی سەبەتەی جێگیر (بۆ نموونە بەشێک لە قەبارەی ڕۆژانە) و پەنجەرەی n سەبەتەیی بژمێرن و لە جیاتی ئاستی ڕەها، سەدەکەکی بەراورد بە مێژووی هەمان بازاڕ بخوێننەوە.",
+      "توێژی دووەم، قووڵایی: قووڵایی باشترین ئاستی نرخ و چەند ئاستێکی تری دواتر بەراورد بکەن لەگەڵ ئاراستەی قەیران؛ VPINی بەرز لە دەفتەری فەرمانی قوولدا مەترسی کەمترە لە VPINی ناونجی لە دەفتەری فەرمانی خاڵیدا.",
+      "توێژی سێیەم، ڕێژەی سەرچاوە: پێگە کراوەکانی داهاتوو، پشکی لیکویدبوونەوەی پێگەکانی کڕین و فرۆشتن و گۆڕانی بارمتە چاودێری بکەن؛ زیادبوونی پێگەی کراو دوای داڕمانێک واتە سووتەمەنی فرۆشتنی ناچارعەکی داهاتوو هێشتا لە بازاڕدایە.",
+      "بۆ کۆنتڕۆڵکردنی شلەمەنی Andersen و Bondarenko، VPIN بەراورد بە توندیی مامەڵەکان ڕێک بخەن یان کاریگەری قەبارە لە ڕێگریکردنەکەدا کۆنتڕۆڵ بکەن بۆ ئەوەی زیادبوونی پێوەرەکە تەنها ڕەنگدانەوەی قەبارەی بەرز نەبێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: VPINی گریمانەیی، کەلێنی قووڵایی و کاریگەری نرخ لەسەر S&P 500",
+     "t": [
+      "هەنگاوی ١، ژماردنی VPIN بۆ پێنج سەبەتەی گریمانەیی بە قەبارەی ١٠٠٠ گرێبەست و قەبارەی کڕینی ٦٢٠، ٧١٠، ٥٤٠، ٨٠٠ و ٧٦٠: نەبوونی هاوسەنگی هەر سەبەتەیەک بریتییە لە |V − 2V_B|، واتە ٢٤٠، ٤٢٠، ٨٠، ٦٠٠ و ٥٢٠؛ کۆی گشتی ١٨٦٠ و VPIN = 1860 ÷ (5 × 1000) = 0.372.",
+      "هەنگاوی ٢، پۆلێنکردنی قەبارەیی کۆکراوە بۆ سەبەتەیەکی گریمانەیی کە تێیدا ΔP ÷ σ یەکسانە بە 1.2: بەهای فۆنکشنی دابەشبوونی ئاسایی لەم خاڵەدا 0.8849ە، کەواتە قەبارەی کڕین 1000 × 0.8849 = 884.9 و قەبارەی فرۆشتن 1000 − 884.9 = 115.1 گرێبەست خەمڵێنراوە.",
+      "هەنگاوی ٣، کەلێنی قووڵایی E-mini: 1.5 ÷ 13 = 0.1154 و 1.5 ÷ 7 = 0.2143؛ واتە قووڵایی ئێستا نزیکەی 11.54%ی سنووری خوارەوەی ناوەندی درێژخایەن و 21.43%ی ئاراستەی قەیرانە.",
+      "هەنگاوی ٤، کاریگەری نرخی فەرمانە ناونجییەکان لەسەر ئاستی ئەمڕۆی S&P 500: 7349.16 × 0.004 = 29.40 و 7349.16 × 0.006 = 44.09 یەکە؛ بە دانانی یەکسانبوونی کاریگەری ڕێژەیی لە گرێبەستی داهاتوو و پێوەری کاشدا.",
+      "هەنگاوی ٥، ئاستی VIXی مانگێکی پێشوو: 17.0 ÷ (1 − 0.5263) = 35.89؛ نوسانی وەرگیراو زیاتر لە نیوە کەم بووەتەوە، بەڵام قووڵایی دەفتەری فەرمانیش هاوتەریب لەگەڵیدا نەگەڕاوەتەوە.",
+      "هەنگاوی ٦، یەک‌لایەنەبوونی لیکویدبوونەوەکان لە بیت‌کۆیندا: 9.97 ÷ 13.77 = 0.7240، واتە 72.40%ی لیکویدبوونەوەکان لە لایەنی کڕینەوە بوون و دووری نرخی 48033.77 دۆلار لە بنی 40,800 دۆلارەوە یەکسانە بە 48033.77 ÷ 40800 − 1 = 0.1773 یان 17.73%."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆیان لێ بە دوور بگرین",
+     "t": [
+      "VPIN هەستیارە بە هەڵبژاردنی قەبارەی سەبەتە، درێژی پەنجەرە و ڕێبازی پۆلێنکردن؛ گۆڕینی هەر یەکێکیان دەتوانێت ئاستی پێوەرەکە بگوازێتەوە، کەواتە بەراوردکردن تەنها لە نێوان ئەو ژمارەکردنانەدا دروستە کە هەمان ڕێکخستنیان هەیە.",
+      "VPINی بەرز ئاگادارکردنەوەیە نەک پێشبینی ئاراستە؛ بەڵگەکانی Andersen و Bondarenko نیشان دەن دەدەن کە ئەم پێوەرە دەتوانێت دوای ڕووداوەکە بگاتە لوتکە، کەواتە بەکارهێنانی میکانیکی بۆ کاتدانان، هەڵەی پاشگەزبوونەوە دروست دەکات.",
+      "لە بازاڕەکانی دراوی دیجیتالدا، قەبارەی ڕاگەیەندراو لە نێوان صرافییەکاندا پەرتبووە و بەشێکی کوالێتی نزمیان هەیە؛ ژماردنی VPIN لەسەر داتای صرافییەک، وێنەی هەموو بازاڕەکە نییە. ئەم بابەتە پەروەردەییە، پێشنیاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "قەبارەی سەبەتە و درێژی پەنجەرەی VPINت بە جێگیری و بە دیکۆمێنتکراوی هێشتووەتەوە؟",
+    "VPINت بەراورد بە مێژووی هەمان بازاڕ (سەدەک) خوێندووەتەوە، نەک وەک ژمارەیەکی ڕەها؟",
+    "قووڵایی دەفتەری فەرمانت لەگەڵ ئاراستەی قەیران بەراورد کردووە؟",
+    "کاریگەری توندیی مامەڵەکانت لە پێوەری ژاراویبوون جیا کردووەتەوە؟",
+    "پێگە کراوەکان و لیکویدبوونەوەکان وەک سووتەمەنی فرۆشتنی ناچارەکی چاودێری دەکەیت؟"
+   ],
+   "mistakes": [
+    "وەرگرتنی دابەزینی VIX وەک گەڕانەوەی شلەمەنی دەفتەری فەرمان.",
+    "بەکارهێنانی میکانیکی VPIN بۆ پێشبینیکردنی ئاراستەی نرخ.",
+    "بەراوردکردنی VPINی بازاڕەکان بە پێکهاتەی قەبارەی تەواو جیاواز بێ‌ئەوەی نەرمالایز بکرێن.",
+    "گوێپێنەدانی ڕێژەی سەرچاوە و بارمتە لە شیکاری داڕمانی شلەمەنیدا."
+   ],
+   "terms": [
+    [
+     "Order Flow Toxicity",
+     "دۆخێک کە تێیدا لێشاوی فەرمان، بازاڕساز تووشی هەڵبژاردەی ناگونجاو و زیانی نەخوازراو دەکات."
+    ],
+    [
+     "VPIN",
+     "ڕێژەی کۆی نەبوونی هاوسەنگی کڕین و فرۆشتن بە هەموو قەبارە لە n سەبەتەی قەبارەیی یەکساندا؛ پێوەری ژاراویبوونی لێشاو لە کاتی قەبارەییدا."
+    ],
+    [
+     "Liquidity Spiral",
+     "سوڕی بەهێزکردنی یەکترانەی دابەزینی شلەمەنی بازاڕ و شلەمەنی دابینکردنی دارایی لە ڕێگەی بارمتە و فرۆشتنی ناچارەکییەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2142,5 +2316,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:17:54+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:18:02+00:00"
+  }
  }
 }

@@ -390,6 +390,176 @@
      "سقف از پیش تعیین‌شدهٔ زیان روزانه که رسیدن به آن یعنی توقف معامله تا روز بعد."
     ]
    ]
+  },
+  "en": {
+   "title": "Revenge Trading and Tilt: Signs and Rules for Halting Trading After a Loss",
+   "dek": "Learn the psychological mechanism and measurable footprint of revenge trading, what field evidence from professional traders says about risk-taking after losses, and how to limit a bad day's losses with quantitative rules for halting trading.",
+   "sections": [
+    {
+     "h": "Context: The Volatile Market and the Temptation of Instant Recovery",
+     "t": [
+      "On December 22, Bitcoin rose 6.63% in a single day to reach 48033.77 USD, but remains 21.6% lower than a month ago; Ethereum also rose 3.99% on the same day. Such volatility has tested both sides of the market. Meanwhile, the VIX volatility index closed at 17.0 on December 21, dropping 30.92% in a week; meaning the apparent calm in the equity market coincided with extreme cryptocurrency volatility.",
+      "Bitcoin dropped to 40,800 USD on December 5 and closed the week around 47,500 USD. According to a report by The Block, forced liquidations of long positions in Q4 reached 9.97 billion USD by December 10, and open futures positions increased by 9% after the crash; meaning some traders immediately re-entered after losses, often using leverage.",
+      "This behavior, known as \"revenge trading\" in trading literature and the \"Tilt state\" in competitive gaming literature, is precisely this: the next decision is made not on the basis of opportunity, but to recover a previous loss."
+     ]
+    },
+    {
+     "h": "Concept: When Trading Becomes About \"Breaking Even\"",
+     "t": [
+      "Thaler and Johnson (1990) documented the \"Break-Even Effect\" in Management Science: in the presence of prior losses, options that offer a chance to break even become uniquely attractive. This is the core of revenge trading; the mental reference point remains fixed on the entry price or morning balance, and any trade that \"takes the loss back\" looks appealing.",
+      "Tilt is a state, not a trait: a set of symptoms that appear after one or more consecutive losses; enlarging the trade size, shortening the interval between trades, abandoning the stop-loss, changing the market or timeframe without a plan, and focusing on the loss figure rather than signal quality.",
+      "Key Point: In the Tilt state, the feeling of \"being in control\" is usually high. For this reason, the rule for halting trading must be defined in advance, numerically, and outside the heat of the moment."
+     ]
+    },
+    {
+     "h": "Research Evidence: From the Chicago Trading Floor to Clinical Experiments",
+     "t": [
+      "Coval and Shumway (2005) examined proprietary Treasury bond futures traders at the CBOT in the Journal of Finance and found that these traders are highly loss-averse and systematically take higher-than-average risk in the afternoon to recover morning losses.",
+      "Based on the CFA summary of the same paper, the sample included over 5 million trades from 1,082 traders in 1998. The probability of accepting higher-than-average risk for traders with morning losses was 31.2% versus 27%, and these traders executed 38% of market-makers' quote-driven trades; prices that were reversed more quickly.",
+      "Lo, Repin, and Steenbarger (2005) demonstrated in the American Economic Review, through daily emotional-state tracking of 80 day traders over a five-week period, that individuals who reacted more intensely emotionally to gains and losses—whether positive or negative—had significantly worse trading performance.",
+      "Evidence is mixed: Liu et al. (2010) found a positive relationship between prior outcome and subsequent risk-taking in the Taiwan options market, explaining that prospect theory can predict both an increase and a decrease in risk-taking after losses depending on parameters. The practical takeaway is that each individual's reaction direction must be measured against their own trading data."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Three Layers of Halting Trading",
+     "t": [
+      "Layer One — Daily Loss Cap in Terms of R: If R is the risk of each trade, define a cap such as 3R per day. Reaching it means the end of trading for that day, without exception.",
+      "Layer Two — Consecutive Loss Rule: After two or three consecutive losses, a mandatory time-out (e.g., until the end of the session) and journal review prior to the next trade.",
+      "Layer Three — Trade Size Lock: Trade size never increases after a loss; any size change is made only during the weekly review and based on a pre-written rule. This rule directly combats the pattern of \"higher risk in the afternoon following morning losses\" found by Coval and Shumway.",
+      "On volatile days, these rules become stricter, not more lenient; as stated in the CFA summary, following loss-heavy mornings, afternoon volatility was 11.5% higher on a one-second horizon."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The Cost of a Tilt Day in a Hypothetical Account",
+     "t": [
+      "Step 1 — Effect Intensity in Data: The ratio of 31.2 to 27 percent shows that the probability of higher-than-average risk after a morning loss is about 15.6 percent higher.",
+      "Step 2 — Base Plan: A 10000 USD hypothetical account with 1% risk per trade, meaning an R of 100 USD, and a daily loss cap of 3R equal to 300 USD.",
+      "Step 3 — Tilt Scenario: The trader does not stop after reaching 300 USD in losses and doubles the size (200 USD risk). Two more losses mean an additional 400 USD and a total daily loss of 700 USD, equal to 7% of the account.",
+      "Step 4 — Recovery Cost: Recovering a 7% loss requires a 7.53% return on the remaining capital, whereas a 3% cap required only 3.09%.",
+      "Step 5 — Today's Volatility Impact: If a trader in a Tilt state takes a hypothetical 10000 USD position in Bitcoin without a stop-loss, a 6.63% move like the one on December 22, in the opposite direction, generates a 663 USD loss; more than double the daily cap in a single trade."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The rule for halting trading only works when its execution does not depend on momentary willpower; utilizing a daily loss limit on the platform or entrusting its enforcement to another person reduces the likelihood of bypassing the rule.",
+      "The break-even effect causes the trader to seek out options after a loss that have a \"chance of recovery\"; in the crypto market, this means higher leverage, and in a season where forced long liquidations have reached 9.97 billion USD, this path is perilous.",
+      "The risk is that rules are abandoned after a few good days. The daily journal, by recording emotional states—the exact tool used by Lo et al.—helps you see your personal pattern. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Write down the daily loss cap in terms of R and USD before the session begins.",
+    "Enforce a mandatory time-out after two or three consecutive losses.",
+    "Do not increase trade size after a loss; size changes only during weekly review.",
+    "Ask before every trade: Is this entry based on a signal or to recover a loss?",
+    "Record the emotional state and daily outcome in the journal."
+   ],
+   "mistakes": [
+    "Doubling trade size to quickly reverse a loss.",
+    "Moving or removing the stop-loss after entry.",
+    "Changing the market or timeframe mid-day without a prior plan.",
+    "Evaluating the trading day by the morning balance figure rather than rule execution quality."
+   ],
+   "terms": [
+    [
+     "Tilt",
+     "The emotional state following a loss where decisions deviate from the plan and unsystematic risk increases."
+    ],
+    [
+     "Break-Even Effect",
+     "The special appeal of options that offer a chance to break even after a loss."
+    ],
+    [
+     "Daily Loss Limit",
+     "The pre-determined daily loss cap, reaching which means stopping trading until the next day."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مامەڵەی تۆڵەسەندنەوە و دۆخی Tilt: نیشانەکان و ڕێساکانی ڕاگرتنی مامەڵە دوای زیان",
+   "dek": "فێربە کە مامەڵەی تۆڵەسەندنەوە چ سازوکارێکی دەروونی و چ شوێنپێیەکی پێوانەکراوی هەیە، بەڵگەی مەیدانی لە مامەڵەکارانی پیشەگەرەوە سەبارەت بە ئارەزووی مەترسی دوای زیان چی دەڵێت، و چۆن بە ڕێسا ژمارەیییەکانی ڕاگرتنی مامەڵە، زیانی ڕۆژێکی خراپ سنوردار بکەیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ماسی پڕلەرینەوە و تاقیکردنەوەی قەرەبووکردنەوەی خێرا",
+     "t": [
+      "بیتکۆین لە ٢٢ی کانوونی یەکەمدا بە ٦.٦٣٪ گەشە لە ڕۆژێکدا گەیشتە ٤٨٠٣٣.٧٧ دۆلار، بەڵام هێشتا ٢١.٦٪ لە خوار مانگێک پێش خۆیەوەیە؛ ئێسەریۆمیش لە هەمان ڕۆژدا ٣.٩٩٪ بەرزبووەوە. ئەم جۆرە لەرینەوەیە هەردوو لای بازاڕی تاقیکردووەوە. لە هەمان کاتدا پێوەری لەرینەوەی VIX لە ٢١ی کانوونی یەکەمدا لە ١٧.٠ داخرا و لە هەفتەیەکدا ٣٠.٩٢٪ دابەزی؛ واتە ئارامیی ڕواڵەتی بازاڕی پشک لەگەڵ لەرینەوەی توندی دراوی کریپتۆدا هاوکات بووە.",
+      "بیتکۆین لە ٥ی کانوونی یەکەمدا دابەزی بۆ ٤٠,٨٠٠ دۆلار و هەفتەکەی بە نزیکەی ٤٧,٥٠٠ دۆلار داخست. بەپێی ڕاپۆرتی The Block، یەکلاکردنەوە ناچارەکییەکانی پێگەکانی کڕین لە وەرزی چوارەمدا تا ١٠ی کانوونی یەکەم گەیشتە ٩.٩٧ ملیار دۆلار و دوای داڕمانەکە، پێگەکانی داهاتووی کراوە ٩٪ زیادیان کرد؛ واتە بەشێک لە مامەڵەکاران دوای زیان، دەستبەجێ دووبارە و زۆرجار بە ڕێژەی قەرز (لێڤەرێج) هاتنە ژوورەوە.",
+      "ئەو هەڵسوکەوتەی کە لە ئەدەبیاتی مامەڵەکردندا پێی دەگوترێت «مامەڵەی تۆڵەسەندنەوە» (Revenge Trading) و لە ئەدەبیاتی یارییە ڕکابەرییەکاندا «دۆخی Tilt»، بە دقیقت هەر ئەوەیە: بڕیاری دواتر لەسەر بنەمای هەل نا، بەڵکو بۆ قەرەبووکردنەوەی زیانی پێشوو دەدرێت."
+     ]
+    },
+    {
+     "h": "چەمک: کاتێک ئامانجی مامەڵە دەبێتە «سەربەسر بوون»",
+     "t": [
+      "تالەر و جۆنسن (Thaler & Johnson, 1990) لە Management Science «کاریگەریی سەربەسر» (Break-Even Effect)-یان بەدیکرد: لە بوونی زیانەکانی پێشوودا، ئەو هەڵبژاردنانەی کە هەلی سەربەسر بوونیان هەیە بەشێوەیەکی تایبەت سەرنجڕاکێش دەبن. ئەمە هەمان ناوکی مامەڵەی تۆڵەسەندنەوەیە؛ خاڵی ئاوڕدانی دەروونی لەسەر نرخی چوونەژوورەوە یان باڵانسی بەیانی دەمێنێتەوە و هەر مامەڵەیەک کە «زیانەکە وەربگرێتەوە» سەرنجڕاکێش دیارە.",
+      "Tilt دۆخێکە، نەک سیفەتێک: کۆمەڵێک نیشانە کە دوای یەک یان چەند زیانێکی بەدوای یەکدا دەردەکەون؛ گەورەکردنی قەبارەی مامەڵە، کورتکردنەوەی مەودای نێوان مامەڵەکان، لادانی ستۆپ لەس، گۆڕینی بازاڕ یان تایمفریم بێ بەرنامە و تەرکیزکردن لەسەر ژمارەی زیانەکە لە جێگەی کوالێتی نیشانە.",
+      "خاڵی سەرەکی: لە دۆخی Tiltدا، هەستی «کۆنترۆڵکردن» زۆرجار بەرزە. هەر لەبەر ئەم هۆکارە ڕێسای ڕاگرتنی مامەڵە دەبێت لە پێشەوە، بە شێوەی ژمارەیی و دەرەوەی ساتی بڕیاردان پێناسە بکرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لە هۆڵی مامەڵەی شیکاگۆوە تا تاقیکردنەوە پزیشکییەکان",
+     "t": [
+      "کۆڤال و شۆمەی (Coval & Shumway, 2005) لە Journal of Finance مامەڵەکارە تایبەتەکانی بازاڕی گرێبەستەکانی داهاتووی گەنجینەیان لە CBOT لێکۆڵەوە و بۆیان دەرکەوت کە ئەم مامەڵەکارانە زۆر دژەزیانن و بە شێوازێکی ڕێکوپێک لە نیوەڕۆدا مەترسییەکی بەرزتر لە تێکڕا قبووڵ دەکەن بۆ ئەوەی زیانی بەیانی قەرەبوو بکەنەوە.",
+      "لەسەر بنەمای کورتەی CFA لە هەمان وتار، نموونەکە زیاتر لە ٥ ملیۆن مامەڵە لە ١,٠٨٢ مامەڵەکار لە ١٩٩٨ لەخۆگرتبوو. ئەگەری قبووڵکردنی مەترسی بەرزتر لە تێکڕا بۆ مامەڵەکارانی خاوەن زیانی بەیانی ٣١.٢٪ بەرامبەر بە ٢٧٪ بوو، و ئەم مامەڵەکارانە ٣٨٪ی مامەڵەکانی نرخدەری بازاڕسازەکانیان ئەنجامدا؛ ئەو نرخەی کە زووتر گەڕێنرانەوە.",
+      "لۆ، ڕێپین و ستینبارگەر (Lo, Repin & Steenbarger, 2005) لە American Economic Review بە بەدواداچوونی ڕۆژانەی دۆخی هەستبزوێنی ٨٠ مامەڵەکاری ڕۆژانە لە ماوەی پێنج هەفتەدا پیشانیان دا کە ئەو کەسانەی کاردانەوەی هەستبزوێنی توندتریان بەرامبەر قازانج و زیان هەبوو، چ لە لایەنی ئەرێنی و چ نەرێنی، ئەنجامی مامەڵەکردنیان بە شێوازێکی بەرچاو خراپتر بوو.",
+      "بەڵگەکان یەکدەست نیین: لیو و هاوکارانی (Liu et al., 2010) لە بازاڕی ئۆپشنی تایوان پەیوەندییەکی ئەرێنییان لە نێوان ئەنجامی پێشوو و ئارەزووی مەترسی دواتردا دۆزییەوە و ڕوونیان کردەوە کە تیۆریی ئاراستە بەپێی پارامەتەرەکان دەتوانێت هەم زیادبوون و هەم کەمبوونەوەی ئارەزووی مەترسی دوای زیان پێشبینی بکات. پەیامی پراکتیکی ئەوەیە کە ئاراستەی کاردانەوەی هەر کەسێک دەبێت لەگەڵ داتای مامەڵەکانی خۆی هەڵسەنگێندرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ توێژی ڕاگرتنی مامەڵە",
+     "t": [
+      "توێژی یەکەم ـ سەقفەی زیانی ڕۆژانە بەپێی R: ئەگەر R مەترسی هەر مامەڵەیەک بێت، سەقفێک وەک 3R لە ڕۆژدا پێناسە بکە. گەیشتن بەو واتە کۆتایی مامەڵەی ئەو ڕۆژە، بێ جیاوازی.",
+      "توێژی دووەم ـ ڕێسای زیانە بەدوای یەکەکان: دوای دوو یان سێ زیانی بەدوای یەکدا، پشوویەکی کاتی ناچارەکی (بۆ نموونە تا کۆتایی کۆبوونەوەکە) و پێداچوونەوەی ژورناڵ پێش مامەڵەی داهاتوو.",
+      "توێژی سێیەم ـ قفڵکردنی قەبارەی مامەڵە: قەبارەی مامەڵە دوای زیان هەرگیز زیاد ناکات؛ هەر گۆڕانکارییەکی قەبارە تەنها لە پێداچوونەوەی هەفتانەدا و لەسەر بنەمای ڕێسای پێشوەختە نووسراو ئەنجام دەدرێت. ئەم ڕێسایە ڕاستەوخۆ بەرەنگاری شێوازی «مەترسی زیاتر لە نیوەڕۆدا دوای زیانی بەیانی» دەبێتەوە کە کۆڤال و شۆمەی دۆزییانەوە.",
+      "لە ڕۆژە پڕلەرینەوەکاندا، ئەم ڕێسایانە توندتر دەبن، نەک نەرمتر؛ هەروەک لە کورتەی CFAدا هاتووە، دوای بەیانییە پڕزیانەکان، لەرینەوەی نیوەڕۆ لە ئاسۆی یەک چرکەدا ١١.٥٪ بەرزتر بوو."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچووی ڕۆژێکی Tilt لە هەژماری خەیاڵیدا",
+     "t": [
+      "هەنگاوی ١ ـ توندی کاریگەری لە داتادا: ڕێژەی ٣١.٢ بۆ ٢٧٪ پیشان دەدات کە ئەگەری مەترسی بەرزتر لە تێکڕا دوای زیانی بەیانی نزیکەی ١٥.٦٪ زیاترە.",
+      "هەنگاوی ٢ ـ بەرنامەی بنەڕەتی: هەژماری خەیاڵی ١٠٠٠٠ دۆلاری بە مەترسی ١٪ لە هەر مامەڵەیەکدا، واتە R یەکسانە بە ١٠٠ دۆلار، و سەقفی زیانی ڕۆژانەی 3R یەکسانە بە ٣٠٠ دۆلار.",
+      "هەنگاوی ٣ ـ سیناریۆی Tilt: مامەڵەکار دوای گەیشتن بە ٣٠٠ دۆلار زیان ناوەستێت و قەبارەکە دوو هێندە دەکات (مەترسی ٢٠٠ دۆلار). دوو زیانی تر واتە 400 دۆلار زیادە و زیانی کۆی ڕۆژ ٧٠٠ دۆلار، یەکسانە بە ٧٪ی هەژمار.",
+      "هەنگاوی ٤ ـ تێچووی گەڕانەوە: قەرەبووکردنەوەی ٧٪ی زیان پێویستی بە ٧.٥٣٪ بەرهەم لەسەر سەرمایەی ماوەوە هەیە، لە کاتێکدا سەقفی ٣٪ تەنها پێویستی بە ٣.٠٩٪ هەبوو.",
+      "هەنگاوی ٥ ـ کاریگەریی لەرینەوەی ئەمڕۆ: ئەگەر مامەڵەکار لە دۆخی Tiltدا بێ ستۆپ لەس پێگەیەکی خەیاڵی بە بەهای ١٠٠٠٠ دۆلار لە بیتکۆیندا وەربگرێت، جووڵەیەکی ٦.٦٣٪ی وەک جووڵەی ٢٢ی کانوونی یەکەم، لە ئاراستەی پێچەوانەدا، ٦٦٣ دۆلار زیان دروست دەکات؛ زیاتر لە دوو هێندەی سەقفی ڕۆژانە لە یەک مامەڵەدا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "ڕێسای ڕاگرتنی مامەڵە تەنها کاتێک کار دەکات کە جێبەجێکردنی نەبەسترابێتەوە بە ئیرادەی ساتی; بەکارهێنانی سنورداری زیانی ڕۆژانە لە پلاتفۆرمدا یاخود سپاردنی جێبەجێکردنەکەی بە کەسێکی تر، ئەگەری تێپەڕاندنی ڕێساکە کەم دەکاتەوە.",
+      "کاریگەریی سەربەسر دەبێتە هۆی ئەوەی مامەڵەکار دوای زیان بەدوای ئەو هەڵبژاردنانەدا بگەڕێت کە «هەلی قەرەبووکردنەوە»یان هەیە؛ لە بازاڕی کریپتۆدا ئەمە واتە لێڤەرێجی بەرزتر، و لەو وەرزەی کە یەکلاکردنەوە ناچارەکییەکانی کڕین گەیشتووەتە ٩.٩٧ ملیار دۆلار، ئەم ڕێگەیە مەترسیدارە.",
+      "مەترسییەکە لەوەدایە کە ڕێساکە دوای چەند ڕۆژێکی باش فڕێ بدرێن. ژوورناڵی ڕۆژانە بە تۆمارکردنی دۆخی هەستبزوێن، هەمان ئەو ئامرازەی کە لۆ و هاوکارانی بەکاریان هێنا، یارمەتیت دەدات شێوازی کەسیی خۆت ببینیت. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سەقفی زیانی ڕۆژانە بەپێی R و دۆلار پێش دەستپێکردنی کۆبوونەوەکە بنووسە.",
+    "دوای دوو یان سێ زیانی بەدوای یەکدا، پشووی ناچارەکی جێبەجێ بکە.",
+    "قەبارەی مامەڵە دوای زیان زیاد مەکە؛ گۆڕینی قەبارە تەنها لە پێداچوونەوەی هەفتانەدا.",
+    "پێش هەر مامەڵەیەک بپرسە: ئایا ئەم چوونەژوورەوەیە لەسەر بنەمای نیشانەیە یان بۆ قەرەبووکردنەوەی زیان؟",
+    "دۆخی هەستبزوێن و ئەنجامی هەر ڕۆژێک لە ژوورناڵدا تۆمار بکە."
+   ],
+   "mistakes": [
+    "دوو هێندەکردنی قەبارەی مامەڵە بۆ گەڕاندنەوەی خێرای زیان.",
+    "گواستنەوە یان سڕینەوەی ستۆپ لەس دوای چوونەژوورەوە.",
+    "گۆڕینی بازاڕ یان تایمفریم لە نیوەی ڕۆژدا بێ بەرنامەی پێشوەختە.",
+    "هەڵسەنگاندنی ڕۆژی مامەڵەکردن بە ژمارەی باڵانسی بەیانی لە جێگەی کوالێتی جێبەجێکردنی ڕێساکان."
+   ],
+   "terms": [
+    [
+     "Tilt",
+     "دۆخی هەستبزوێن دوای زیان کە تیایدا بڕیارەکان لە بەرنامە دوور دەکەونەوە و مەترسی بێ بەرنامە زیاد دەکات."
+    ],
+    [
+     "Break-Even Effect",
+     "سەرنجڕاکێشی تایبەتی ئەو هەڵبژاردنانەی کە دوای زیان، هەلی سەربەسر بوونیان هەیە."
+    ],
+    [
+     "Daily Loss Limit",
+     "سەقفی پێشوەختە دیاریکراوی زیانی ڕۆژانە کە گەیشتن پێی واتە وەستانی مامەڵە تا ڕۆژی داهاتوو."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2094,5 +2264,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:22:17+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:22:22+00:00"
+  }
  }
 }

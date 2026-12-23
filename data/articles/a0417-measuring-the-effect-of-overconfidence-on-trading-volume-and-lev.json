@@ -411,6 +411,94 @@
      "بدهی خرید اعتباری سهام نزد کارگزاران که FINRA ماهانه منتشر می‌کند؛ سنجهٔ اهرم کل بازار."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the Impact of Overconfidence on Trading Volume and Leverage",
+   "dek": "Education on Overconfidence Quantification: Learn how this bias enters a trader's account through the two channels of trading volume and leverage size, how Odean and Barber's research measured its effect with numbers, and what the liquidation distance in today's Bitcoin is compared to conventional leverages.",
+   "sections": [
+    {
+     "h": "Market Context: A 6.1% Drop in Margin Debt and a Wave of Bitcoin Long Liquidations",
+     "t": [
+      "According to Wolf Street citing FINRA, margin debt in the US stock market decreased by $88 billion or 6.1% in November, reaching $1.36 trillion. This same index had reached a peak of $1.50 trillion in June 2026 with a 50% year-over-year growth; meaning the leverage accumulated during the bull market was unloaded through forced liquidation.",
+      "The picture is similar in the crypto market. According to The Block, the liquidation of long positions in Bitcoin futures in the fourth quarter up to December 10 reached $9.97 billion, which accounts to 72.40% of the total $13.77 billion liquidations. Bitcoin dropped by nearly 30% in three days, falling as low as $40,800.",
+      "According to the site's data, Bitcoin closed at $48,033.77 on December 22 with a daily growth of 6.63%, but its one-month change is -21.6% and its one-year change is -45.8%. The S&P 500 index also closed at 7,349.16 on December 21 with a weekly growth of 5.22%.",
+      "Simultaneously, according to Cboe, the share of retail accounts at online brokerages with options trading authorization has reached 15 to 17 percent, and 55 to 60 percent of zero-day options (0DTE) trades are executed by retail traders. Leverage tools are more accessible than ever."
+     ]
+    },
+    {
+     "h": "Concept: Overestimating Information Precision and the Two Channels of Volume and Leverage",
+     "t": [
+      "Overconfidence in financial literature mostly refers to \"miscalibration\": an individual overestimates the precision of their private information. Its other two forms are the \"better-than-average\" effect and the \"illusion of control.\" Odean (1998) in the Journal of Finance showed that in all model scenarios, overconfidence increases the expected trading volume and market depth while simultaneously decreasing the expected utility of the overconfident traders themselves.",
+      "Volume channel: A trader who views the error variance of their signal as smaller than it actually is treats the gap between their belief and the market price as significant, entering and exiting more frequently. Leverage channel: In the mean-variance framework, the optimal position size is proportional to the ratio of expected return to variance; if the subjective variance is half of the actual variance, the chosen leverage becomes twice the optimal amount.",
+      "The market consequence of these two channels is an asymmetric reaction to information. As Odean (1998) writes, markets underreact to abstract, statistical, or highly relevant information and overreact to prominent, narrative, or low-relevance information; the very news items that get the most views on social media."
+     ]
+    },
+    {
+     "h": "Research Evidence: 75% Turnover, Return Gap, and 60x Leverage",
+     "t": [
+      "Barber and Odean (2000) in the Journal of Finance examined the accounts of 66,465 households at a discount brokerage from 1991 to 1996. The most active traders yielded an annual return of 11.4%, while the market returned 17.9%; a gap of 6.5 percentage points. The average household turned over 75 percent of its portfolio annually.",
+      "The same authors in the Quarterly Journal of Economics (2001), using data from over 35,000 households, used gender as a proxy for overconfidence: men traded 45 percent more than women, and trading reduced the net annual returns of men by 2.65 and women by 1.72 percentage points; the 0.93 percentage point difference is the additional cost of overtrading.",
+      "Odean (1999) in the American Economic Review, using records of 10,000 accounts from 1987 to 1993, showed that the average return of purchased securities was 3.3 percent lower than that of sold securities; meaning extra trades did not create value even before deducting commissions.",
+      "In the leverage channel, Cheng et al. (2021, arXiv working paper) on Bitcoin perpetual contracts on BitMEX showed that daily forced liquidation accounts for 3.51% of open long positions and 1.89% of short positions, and investors who were liquidated traded with an average leverage of 60x. Their proposal was to increase the margin requirement to 33% (leverage of 3) for long positions."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Metrics for Measuring the Impact of Overconfidence",
+     "t": [
+      "Portfolio turnover: Total annual trading value divided by the average portfolio value. The 75% turnover of the average household in Barber and Odean's sample is a benchmark for comparison.",
+      "Gross and net return gap: Returns before and after deducting commissions, spreads, and price slippage. If gross returns do not improve with increased turnover and only the gap widens, the additional trades are non-information-driven.",
+      "Effective leverage and liquidation distance: The nominal value of positions divided by net capital. In an isolated account, the approximate price distance to losing the entire margin is equal to one divided by the leverage; compare this distance with the asset's actual daily volatility.",
+      "Market-wide metrics: Monthly change in margin debt and the share of long liquidations out of total liquidations; rapid growth in the former and dominance of the latter indicate one-sided leverage accumulation.",
+      "In your trading journal before each entry, write down your subjective probability of success and compare it with the actual success rate after a few dozen trades; this personal calibration curve is the most direct metric of overconfidence."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Liquidation Distance and Turnover Cost in a Hypothetical Account",
+     "t": [
+      "Step 1 (60x leverage): A hypothetical $10,000 account with 60x leverage, which is the average liquidation leverage in the study by Cheng et al., creates a position with a nominal value of $600,000. The price distance to the zeroing of the margin is about 1.67%, which at the price of $48,033.77 equals $800.56.",
+      "Step 2 (Comparison with actual volatility): Bitcoin's daily change on December 22 was 6.63%; meaning a one-day move is 3.97 times the liquidation distance of such a position. If this same move had occurred in the opposite direction, the entire hypothetical capital would have been lost.",
+      "Step 3 (3x leverage): With the 33% margin requirement suggested by the study, the liquidation distance reaches about 33.33%; this distance is greater than Bitcoin's -21.6% absolute one-month change, and the position survives this drop.",
+      "Step 4 (Turnover cost): A hypothetical $100,000 stock portfolio with 75% turnover and a hypothetical round-trip cost of 1% costs $750 annually. If overconfidence increases turnover by 45% like the difference between men and women, turnover reaches 108.75% and the cost rises to $1,087.5; meaning $337.5 in extra cost with no proven improvement in gross returns.",
+      "Step 5 (Return impact): The 6.5 percentage point gap of the most active traders on the same hypothetical portfolio is $6,500 annually. At the market-wide level, margin debt has also decreased by 9.33% from its peak of $1.50 trillion to $1.36 trillion."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "High volume correlation with losses is not causality on its own; volume can stem from liquidity, news releases, or portfolio rebalancing. To isolate this, Barber and Odean used gender as a proxy for overconfidence, and this very design limits interpretation.",
+      "The classical data in this field dates from 1991 to 1996 and an American discount brokerage, and the BitMEX study is an unrefereed working paper; generalizing these figures to today's market, especially crypto with different fees and funding rates, must be done with caution.",
+      "The formula of one divided by leverage ignores commissions, maintenance margin, and funding rates; actual liquidation occurs earlier than this approximate distance.",
+      "Leverage unwinding, like the recent drop in margin debt or the wave of long liquidations, often occurs in a cascading manner within a few days, and recovering losses sustained at high leverage is practically impossible. This educational material is not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I calculate my portfolio's annual turnover and compare it with the range of the past few years.",
+    "I record gross and net returns separately to make the cost of extra trades visible.",
+    "Before entering, I compare the liquidation distance with the asset's actual daily and monthly volatility.",
+    "I write down the subjective success probability of each trade and evaluate it against the actual outcome every season.",
+    "I track the trend of margin debt and the share of long liquidations as a thermometer for market-wide leverage."
+   ],
+   "mistakes": [
+    "Conflating a few consecutive wins with skill and raising leverage afterwards.",
+    "Relying on the approximate liquidation distance formula without factoring in commissions and maintenance margin.",
+    "Reacting quickly to prominent, high-view news while ignoring low-profile statistical data.",
+    "Evaluating performance solely by gross returns while forgetting the cost of turnover."
+   ],
+   "terms": [
+    [
+     "Overconfidence",
+     "Overestimating the precision of information or one's own skill; in Odean's model, the driver of increased trading volume and reduced trader utility."
+    ],
+    [
+     "Turnover",
+     "The ratio of annual trading value to average portfolio value; the primary metric of overtrading."
+    ],
+    [
+     "Margin Debt",
+     "Brokers' margin debt for purchasing stocks published monthly by FINRA; a metric of market-wide leverage."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1606,5 +1694,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:21:35+00:00"
+  }
  }
 }

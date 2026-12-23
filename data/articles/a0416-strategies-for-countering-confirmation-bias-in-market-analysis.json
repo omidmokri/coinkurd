@@ -331,6 +331,174 @@
      "نمرهٔ بریر؛ میانگین مجذور فاصلهٔ احتمال پیش‌بینی‌شده با نتیجهٔ واقعی (صفر یا یک) که هرچه کمتر باشد پیش‌بینی دقیق‌تر است."
     ]
    ]
+  },
+  "en": {
+   "title": "Strategies for Mitigating Confirmation Bias in Market Analysis",
+   "dek": "Learn how confirmation bias leads analysts to reach opposite conclusions from identical data, and quantify and manage its effect on the analysis of the Bitcoin bottom in December 2026 using the \"consider the opposite\" strategy, Bayesian updating, and forecast scoring.",
+   "sections": [
+    {
+     "h": "One Data Point, Two Narratives: The Bitcoin Bottom in December 2026",
+     "t": [
+      "Bitcoin dropped by approximately 22.6% in the first week of December 2026, and its low of $41,310 was 67% below the cycle peak; holders experienced net paper losses of $177 billion on that day alone. Analysts reached two contrasting conclusions from the exact same data. CoinShares stated that conditions were set for a year-end rally because its Top & Bottom indicator dropped below 0.1 for the first time in four years, having previously been in this zone during the long-term bottoms of 2018, 2020, and 2022. Bitfinex wrote that there is likely still more ground to cover until the bottom and pointed to the growth of open interest in futures reaching a one-year high as a warning sign.",
+      "By December 22, Bitcoin closed at $48,033.77 with a one-day gain of 6.63%, and Ethereum rose 11.99% in a week, although both remained negative compared to a month prior. Both camps now have evidence to prove themselves \"right\"; this is the exact environment where confirmation bias does the most damage."
+     ]
+    },
+    {
+     "h": "Confirmation Bias: The Biased Search and Interpretation of Evidence",
+     "t": [
+      "Nickerson defines confirmation bias as the search for or interpretation of evidence in a way that is biased toward existing beliefs. In market analysis, this bias manifests in three ways: source selection (following only like-minded channels and analysts), interpretation (reading ambiguous data to favor one's position), and memory (remembering past successes of one's narrative while forgetting failures).",
+      "The fundamental difference between a disciplined analyst and one trapped by bias lies in the updating rule. In Bayesian updating, every piece of evidence shifts belief in proportion to its diagnostic power, whether supportive or contradictory. In confirmatory updating, supporting evidence is fully accepted while contradictory evidence is ignored or underweighted; the result is a level of certainty that is disproportionate to the data."
+     ]
+    },
+    {
+     "h": "From Psychological Experiments to Capital Market Data",
+     "t": [
+      "Lord, Ross, and Lepper (1979) presented proponents and opponents of capital punishment with two fabricated studies, one confirming and the other refuting their beliefs. Both groups rated the results and research methodology that aligned with their beliefs as more valid, and the net effect was an increase in attitude polarization. This same mechanism explains why identical December data drove the two analytical camps further apart.",
+      "Pouget, Sauvagnat, and Villeneuve (2017) built a model in which some traders ignore evidence inconsistent with their favored hypothesis and showed that this bias provides a unified explanation for excess volatility, excess volume, and momentum. Using analyst earnings forecast data, they found that belief updating depends on the sign of past signals and prior belief. Park et al., through a field experiment involving 502 investor responses on one of South Korea's largest stock forums, demonstrated that investors prefer messages that align with prior beliefs, trade more actively, and expect unjustifiably high returns."
+     ]
+    },
+    {
+     "h": "Five Strategies for Combating Confirmation Bias in the Analytical Process",
+     "t": [
+      "Consider the Opposite: Before reaching any conclusion, write down the strongest opposing argument using its own data. Lord, Lepper, and Preston (1984) showed that inducing this strategy had a greater corrective effect in both experiments than the general instruction to \"be fair and impartial.\"",
+      "Pre-established Falsification Criterion: Record the price level or data point that refutes the hypothesis prior to entry, rather than after observing price action.",
+      "A Priori Evidence Weighting: Before viewing the data, determine how much each indicator (such as open interest in futures or holder loss metrics) strengthens the bullish or bearish hypothesis so that you do not adjust its weight later based on the outcome.",
+      "Balanced Information Regime: Deliberately follow sources with opposing viewpoints; the evidence from Park et al. shows that like-minded environments artificially inflate confidence and trading volume.",
+      "Recording and Scoring Forecasts: Record each forecast with a numerical probability and evaluate it after realization using the Brier score so that selective memory does not replace an actual track record."
+     ]
+    },
+    {
+     "h": "Real-Data Example: Bayesian Updating Versus Confirmatory Updating",
+     "t": [
+      "Step 1, Prior Belief: A hypothetical analyst assigns a probability of 0.5 to the formation of a long-term bottom. Assume supportive evidence, i.e., an indicator below 0.1, appears with a probability of 0.6 in a bottom state and 0.3 in a non-bottom state. Following this evidence, the posterior probability becomes 0.667.",
+      "Step 2, Contradictory Evidence: Assume that the growth of futures open interest to a one-year high occurs with a probability of 0.3 in a bottom state and 0.6 in a non-bottom state. A Bayesian analyst reverts the probability back to 0.5, but a confirmation-biased analyst ignores it and remains at 0.667; this represents 16.7 percentage points of unwarranted certainty.",
+      "Step 3, The Cost of Unwarranted Certainty via the Brier Score: If the event does not occur, the Brier score for a 0.667 forecast is 0.445, and for a 0.5 forecast, it is 0.25; the confirmatory error is 78% higher. Step 4, Real-Data Scale: The rebound from the $41,310 low to the $48,033.77 close equals 16.28%, and the cycle peak with a 67% drop was approximately $125,182; the current price is still 61.63% below it. Such a rebound alone proves neither hypothesis."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Excess certainty resulting from confirmation bias typically leads to a larger position size and a more distant stop-loss; determine position size based on a probability that incorporates opposing evidence as well.",
+      "Shifting the falsification criterion after entry is the most common practical form of confirmation bias; keep the invalidation level in writing and unalterable.",
+      "Corrective methods do not eliminate bias, they only reduce it; studies show that even knowledgeable individuals perceive supportive evidence as more valid, making process structure more important than individual intent. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you written down the strongest opposing argument using its own data?",
+    "Have you recorded the hypothesis falsification criterion prior to entry?",
+    "Have you determined the weight of each indicator before seeing the outcome?",
+    "Have you reviewed at least one serious source with an opposing viewpoint?",
+    "Have you recorded the forecast with a numerical probability so it can be scored later?"
+   ],
+   "mistakes": [
+    "Following only like-minded channels and analysts.",
+    "Interpreting ambiguous data to favor one's open position.",
+    "Moving the stop-loss or invalidation level after price moves contrary to expectations.",
+    "Remembering correct forecasts and forgetting errors."
+   ],
+   "terms": [
+    [
+     "Confirmation Bias",
+     "Confirmation bias: The search for or interpretation of evidence in a way that is biased toward existing beliefs."
+    ],
+    [
+     "Biased Assimilation",
+     "Biased assimilation: Considering supportive evidence more valid and discrediting contradictory evidence, leading to belief polarization."
+    ],
+    [
+     "Consider the Opposite",
+     "Consider the opposite: A corrective strategy that forces an individual to weigh possibilities contrary to their momentary belief."
+    ],
+    [
+     "Brier Score",
+     "Brier score: The mean squared difference between the forecasted probability and the actual outcome (zero or one); the lower it is, the more accurate the forecast."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی ڕووبەڕووبوونەوەی «تەعەسوبی پشتڕاستکردنەوە» لە شیکاریی بازاڕدا",
+   "dek": "فێربە چۆن تەعەسوبی پشتڕاستکردنەوە، شیکارکاران بە داتای یەکسانەوە دەگەیەنێتە ئەنجامی دژبەیەک و بە ستراتیژیی «لەبەرچاوگرتنی خاڵی بەرامبەر»، نوێکردنەوەی بەیزی و نمرەدان بە پێشبینییەکان، کاریگەرییەکەی لە شیکاریی بنمیچی بیتکۆین لە کانوونی یەکەمی 2026دا کەم بکەرەوە و کۆنتڕۆڵی بکەیت.",
+   "sections": [
+    {
+     "h": "یەک داتا، دوو گێڕانەوە: بنمیچی بیتکۆین لە کانوونی یەکەمی 2026",
+     "t": [
+      "بیتکۆین لە هەفتەی یەکەمی کانوونی یەکەمی 2026 نزیکەی 22.6٪ دابەزی و بنمیچی 41310 دۆلارییەکەی 67٪ نزمتر بوو لە لووتکەی سووڕەکە؛ خاوەن پشکەکان لە هەمان ڕۆژدا زیانی کاغەزیی پوختی 177 ملیار دۆلارییان هەبوو. شیکارکاران لەسەر هەمان داتا گەیشتنە دوو ئەنجامی دژبەیەک. CoinShares وتی بارودۆخەکە بۆ ڕالی کۆتایی ساڵ گونجاوە، چونکە ئیندێکسی Top & Bottomەکەی بۆ یەکەمجار لە چوار ساڵدا چووەتە خوار 0.1 و پێشتر لە بنمیچە درێژخایەنەکانی 2018، 2020 و 2022دا لە هەمان ناوچەدا بووە. Bitfinex نووسی ئەگەری هەیە هێشتا ڕێگایەکی زۆر مابێت تا بنمیچەکە و گەشەی پۆزیسیۆنە کراوەکانی داهاتووی بۆ بەرزترین ئاستی ساڵێک وەک نیشانەی هۆشداری بینی.",
+      "تا 22ی کانوونی یەکەم، بیتکۆین بە گەشەی ڕۆژانەی 6.63٪ لە 48033.77 دۆلار داخرا و ئەسێریەم لە هەفتەیەکدا 11.99٪ بەرز بووەوە، هەرچەندە هەردووکیان بەراورد بە مانگێک پێشتر نەرێنی مانەوە. هەردوو بەرەکە ئێستا بەڵگەیان بۆ «ڕاستبوونی» خۆیان هەیە؛ ئەمە هەمان ئەو ژینگەیەیە کە تەعەسوبی پشتڕاستکردنەوە تێیدا زۆرترین زیان دەگەیەنێت."
+     ]
+    },
+    {
+     "h": "تەعەسوبی پشتڕاستکردنەوە: گەڕان و لێکدانەوەی لایەنگرانەی بەڵگەکان",
+     "t": [
+      "Nickerson تەعەسوبی پشتڕاستکردنەوە (Confirmation Bias) بە گەڕان یان لێکدانەوەی بەڵگەکان بە شێوازێک پێناسە دەکات کە بەرژەوەندیی باوەڕە هەبووەکان لەبەرچاو دەگرێت. لە شیکاریی بازاڕدا ئەم تەعەسوبە سێ ڕووی هەیە: هەڵبژاردنی سەرچاوە (تەنها بەدواداچوونی کەناڵ و شیکارکارە هاوڕاکان)، لێکدانەوە (خوێندنەوەی داتای ناڕوون بە قازانجی هەڵوێستی خۆ) و بیرەوەری (بیرخستنەوەی سەرکەوتنەکانی ڕابردووی گێڕانەوەکەی خۆ و لەبیرکردنی شکستەکان).",
+      "جیاوازیی سەرەکیی شیکارکاری بەسەلیقە و شیکارکاری گیرۆدەی تەعەسوب لە یاسای نوێکردنەوەدایە. لە نوێکردنەوەی بەیزی‌دا، هەر بەڵگەیەک بە ڕێژەی هێزی دەستنیشانکردنەکەی باوەڕەکە دەجوڵێنێت، جا هاوڕا بێت یان دژ. لە نوێکردنەوەی پشتڕاستکەرەوەدا، بەڵگەی هاوڕا بە تەواوی وەردەگیرێت و بەڵگەی دژ پشتگوێ دەخرێت یان کێشی کەم دەکرێتەوە؛ ئەنجامەکە، دڵنیاییەکە کە لەگەڵ داتاکاندا ناگونجێت."
+     ]
+    },
+    {
+     "h": "لە تاقیکردنەوە دەروونییەکانەوە تا داتاکانی بازاڕی سەرمایە",
+     "t": [
+      "Lord، Ross و Lepper (1979) بە هاوڕێیان و دژانی سزای لەسێدارەدان دوو توێژینەوەی ساختەیان نیشان دا کە یەکێکیان باوەڕەکەیانی پشتڕاست دەکردەوە و ئەوی دیکەیان ڕەت دەکردەوە. هەردوو گروپەکە ئەنجام و شێوازی توێژینەوەکەیان کە لەگەڵ باوەڕیاندا هاوتا بوو بە دروستتر هەڵسەنگاند و کاریگەریی پوختەکە، زیادبوونی جەمسەرگیریی بیروبۆچوونەکان بوو. هەمان میکانیزم ڕوونی دەکاتەوە بۆچی داتاکانی یەکسانی کانوونی یەکەم، دوو بەرەی شیکاریی لە یەکتر دوورتر کردەوە.",
+      "Pouget، Sauvagnat و Villeneuve (2017) مۆدێلێکیان دروست کرد کە تێیدا هەندێک مامەڵەکار بەڵگە ناکۆکەکان لەگەڵ گریمانە دڵخوازەکەی خۆیان پشتگوێ دەخەن و نیشانیان دا ئەم تەعەسوبە ڕوونکردنەوەیەکی یەکگرتووە بۆ لەرەلەری زیادە، قەبارەی زیادە و مۆمێنتەم. بە داتای پێشبینیی قازانجی شیکارکاران بۆیان دەرکەوت نوێکردنەوەی باوەڕەکان بە نیشانەی سیگناڵەکانی ڕابردوو و باوەڕی پێشوو بەندە. Park و هاوکارانی بە 502 وەڵامی وەبەرهێنەران لە تاقیکردنەوەیەکی مەیدانی لەسەر یەکێک لە گەورەترین هۆڵەکانی گفتوگۆی پشکی کۆریای باشوور نیشانیان دا وەبەرهێنەران پەیامە هاوڕاکانی باوەڕی پێشوو هەڵدەبژێرن، چالاکتر مامەڵە دەکەن و چاوەڕوانیی قازانجی زیاتر لە ئاستی گونجاو دەکەن."
+     ]
+    },
+    {
+     "h": "پێنج ستراتیژیی ڕووبەڕووبوونەوەی تەعەسوبی پشتڕاستکردنەوە لە پرۆسەی شیکاریدا",
+     "t": [
+      "لەبەرچاوگرتنی خاڵی بەرامبەر (Consider the Opposite): پێش هەر ئەنجامگیرییەک، بەهێزترین بەڵگەی دژ بە داتاکانی خۆی بنووسە. Lord، Lepper و Preston (1984) نیشانیان دا سەپاندنی ئەم ستراتیژییە، لە هەردوو تاقیکردنەوەکەدا، کاریگەریی چاکسازیی زیاتری لە فەرمانی گشتیی «دادپەروەر و بێلایەن بە» هەبوو.",
+      "پێوەری هەڵوەشاندنەوە لە پێشەوە: ئاستی نرخ یان داتایەک کە گریمانەکە ڕەت دەکاتەوە پێش چوونەژوورەوە تۆمار بکە، نەک دوای بینینی جووڵەی نرخ.",
+      "کێشکردنی پێشینەیی بۆ بەڵگەکان: پێش بینینی داتا، دیاری بکە هەر ئیندێکسێک (بۆ نموونە پۆزیسیۆنە کراوەکانی داهاتوو یان ئیندێکسی زیانی خاوەن پشکەکان) چەند گریمانەی بەرزبوونەوە یان دابەزین بەهێز دەکات تا دواتر کێشەکەی بە ئەنجامەکە ڕێک نەخەیت.",
+      "ڕژێمی زانیاریی هاوسەنگ: بە ئەنقەست سەرچاوەیەک بە دیدگای دژ بەدواداچوون بکە؛ بەڵگەکانی Park و هاوکارانی نیشانی دەدات ژینگەی هاوڕا، دڵنیایی و قەبارەی مامەڵە بەبێ هۆکار بەرز دەکەنەوە.",
+      "تۆمارکردن و نمرەدان بە پێشبینییەکان: هەر پێشبینییەک بە ئەگەری ژمارەیی تۆمار بکە و دوای هاتنەدی بە نمرەی بریر (Brier score) هەڵیسەنگێنە تا بیرەوەریی هەڵبژێردراو جێگەی کارنامەی ڕاستەقینە نەگرێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: نوێکردنەوەی بەیزی بەرامبەر بە نوێکردنەوەی پشتڕاستکەرەوە",
+     "t": [
+      "هەنگاوی 1، باوەڕی سەرەتایی: شیکارکارێکی گریمانەیی ئەگەری «دروستبوونی بنمیچی درێژخایەن» بە 0.5 دەزانێت. بەڵگەی هاوڕا، واتە ئیندێکسی خوار 0.1، گریمانە بکە لە دۆخی بنمیچدا بە ئەگەری 0.6 و لە دۆخی نا-بنمیچدا بە ئەگەری 0.3 دەربکەوێت. دوای ئەم بەڵگەیە ئەگەری پاشین دەبێتە 0.667.",
+      "هەنگاوی 2، بەڵگەی دژ: گەشەی پۆزیسیۆنە کراوەکانی داهاتوو بۆ بەرزترین ئاستی ساڵێک گریمانە بکە بە ئەگەری 0.3 لە دۆخی بنمیچ و 0.6 لە دۆخی نا-بنمیچ ڕوو بدات. شیکارکاری بەیزی ئەگەرەکە دەگەڕێنێتەوە بۆ 0.5، بەڵام شیکارکاری پشتڕاستکەرەوە پشتگوێی دەخات و لە 0.667 دەمێنێتەوە؛ واتە 16.7 یەکەی سەدی دڵنیایی زیادە.",
+      "هەنگاوی 3، تێچووی دڵنیایی زیادە بە نمرەی بریر: ئەگەر ڕووداوەکە ڕوو نەدات، نمرەی بریری پێشبینیی 0.667 بەرامبەرە بە 0.445 و پێشبینیی 0.5 بەرامبەرە بە 0.25؛ هەڵەی پشتڕاستکردنەوە 78٪ زیاترە. هەنگاوی 4، پێوانەی داتا ڕاستەقینەکان: گەڕانەوە لە بنمیچی 41310 تا داخستنی 48033.77 دۆلار بەرامبەرە بە 16.28٪ و لووتکەی سووڕەکە بە دابەزینی 67٪ نزیکەی 125182 دۆلار بووە؛ نرخی ئێستا هێشتا 61.63٪ لە خوار ئەوەوەیە. گەڕانەوەیەکی وا بە تەنها هیچ کام لە دوو گریمانەکە نەسەلمێنێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "دڵنیایی زیادەی بەرهەمی تەعەسوبی پشتڕاستکردنەوە بەزۆری دەبێتە هۆی پۆزیسیۆنی گەورەتر و ستۆپ لۆسی دوورتر؛ قەبارەی پۆزیسیۆن لەسەر بنەمای ئەگەرێک دیاری بکە کە بەڵگە دژەکانیشی تێدایە.",
+      "گۆڕینی پێوەری هەڵوەشاندنەوە دوای چوونەژوورەوە، باوترین شێوەی کردەیی تەعەسوبی پشتڕاستکردنەوەیە؛ ئاستی هەڵوەشاندنەوە بە نووسراوی و نەگۆڕ بهێڵەرەوە.",
+      "شێوازەکانی چاکسازی تەعەسوبەکان ناهێڵن، تەنها کەمیان دەکەنەوە؛ توێژینەوەکان نیشانی دەدەن تەنانەت کەسانی ئاگاداریش بەڵگە هاوڕاکان بە دروستتر دەبینن، کەواتە پێکهاتەی پرۆسەکە لە نیەتی تاکەکەسی گرنگترە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەهێزترین بەڵگەی دژ بە داتاکانی خۆی نووسیوە؟",
+    "پێوەری هەڵوەشاندنەوەی گریمانەکەت پێش چوونەژوورەوە تۆمار کردووە؟",
+    "کێشی هەر ئیندێکسێکت پێش بینینی ئەنجامەکە دیاری کردووە؟",
+    "بە لایەنی کەمەوە یەک سەرچاوەی جیدی بە دیدگای دژ لێکۆڵینەوەت کردووە؟",
+    "پێشبینییەکەت بە ئەگەری ژمارەیی تۆمار کردووە تا دواتر نمرەی پێ بدرێت؟"
+   ],
+   "mistakes": [
+    "بەدواداچوونی تەنها کەناڵ و شیکارکارە هاوڕاکان.",
+    "لێکدانەوەی داتای ناڕوون بە قازانجی پۆزیسیۆنی کراوەی خۆت.",
+    "گۆڕینی ستۆپ لۆس یان ئاستی هەڵوەشاندنەوە دوای جووڵەی پێشبینینەکراوی نرخ.",
+    "بیرخستنەوەی پێشبینییە دروستەکان و لەبیرکردنی هەڵەکان."
+   ],
+   "terms": [
+    [
+     "Confirmation Bias",
+     "تەعەسوبی پشتڕاستکردنەوە؛ گەڕان یان لێکدانەوەی بەڵگەکان بە شێوازێک کە بەرژەوەندیی باوەڕە هەبووەکان لەبەرچاو دەگرێت."
+    ],
+    [
+     "Biased Assimilation",
+     "مژینی لایەنگرانە؛ بە دروستتر زانینی بەڵگە هاوڕاکان و بە نادروست زانینی بەڵگە دژەکان کە دەبێتە هۆی جەمسەرگیریی باوەڕەکان."
+    ],
+    [
+     "Consider the Opposite",
+     "لەبەرچاوگرتنی خاڵی بەرامبەر؛ ستراتیژییەکی چاکسازی کە تاک ناچار دەکات ئەگەرە دژەکانی باوەڕی ساتەوەختەکە هەڵبسەنگێنێت."
+    ],
+    [
+     "Brier Score",
+     "نمرەی بریر؛ تێکڕای چوارگۆشەی مەودای ئەگەری پێشبینیکراو لەگەڵ ئەنجامی ڕاستەقینە (سفر یان یەک) کە هەرچەند کەمتر بێت پێشبینییەکە وردترە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1496,5 +1664,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:20:19+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:20:31+00:00"
+  }
  }
 }

@@ -378,6 +378,162 @@
      "ریسک زیان ناگهانی موقعیت‌های کری هنگام کاهش ریسک‌پذیری و نقدینگی، که به چولگی منفی بازده می‌انجامد."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading strategies based on the divergence between countries' real interest rates",
+   "dek": "Learn how to calculate the real interest rates of the US, Japan, and the Eurozone after the December 2026 rate hikes, why real divergence differs from nominal divergence, and how to quantify carry income, break-even points, and crash risk step-by-step.",
+   "sections": [
+    {
+     "h": "Context: Three central banks, three rate hikes in ten days",
+     "t": [
+      "The Federal Reserve raised the target rate to 4 to 4.25% on December 9, 2026; the European Central Bank moved the deposit rate from 2.50 to 2.75% on December 17; and the Bank of Japan, with a 7-to-2 vote, raised the policy rate from 1.25 to 1.50% on December 18. According to MUFG on December 21, the market has priced in an 80% probability of another 25 bp hike on January 27.",
+      "Nominal rates are not the whole story. The US annual core PCE inflation is projected at 3.3%, Eurozone inflation in November was 3.7%, and Japan's inflation excluding fresh food was 2.6%. Meanwhile, EUR/USD is at 1.069 with a one-year change of -9.14%, and USD/JPY is at 161.684 with a one-year change of 3.41%, with the yen approaching the 162 level against the dollar, as reported by Al Jazeera."
+     ]
+    },
+    {
+     "h": "Concept: Real interest rate and its divergence between countries",
+     "t": [
+      "The real interest rate is approximately equal to the nominal rate minus inflation. The ex-post version uses realized inflation, while the ex-ante version uses expected inflation. \"Real rate divergence\" means the gap between two countries' real rates is widening or narrowing; the change in this gap, rather than its level, is usually the primary driver of capital flows and exchange rates over the medium term.",
+      "Strategies based on this divergence take two forms: (1) Level strategy, which holds the currency of the country with the higher real rate against the currency of the country with the lower real rate, profiting from the interest rate differential (carry); (2) Change strategy, which positions on the widening or narrowing of the gap, for example, when a central bank raises rates faster than its inflation."
+     ]
+    },
+    {
+     "h": "Research evidence: The Engel puzzle and carry crash risk",
+     "t": [
+      "Engel juxtaposed two seemingly contradictory empirical findings. On one hand, according to the Uncovered Interest Parity (UIP) puzzle, the country with the higher interest rate among developed nations has a higher expected return on its short-term assets. On the other hand, the currencies of countries with high real interest rates are actually stronger than what the expected path of the real rate differential would justify. Practical conclusion: Real rate divergence affects both the currency level and short-term returns, and these two channels should not be considered identical.",
+      "Brunnermeier, Nagel, and Pedersen showed that carry traders are exposed to crash risk: the exchange rate movement between high-interest and low-interest currencies has negative skewness because sudden position unwinding occurs during periods of reduced risk appetite and funding liquidity. Funding liquidity measures predict currency movements, and currencies with similar interest rates exhibit excess co-movement; meaning several carry pairs in a portfolio have less diversification than they appear to have."
+     ]
+    },
+    {
+     "h": "Analytical framework: Real rate table and three risk filters",
+     "t": [
+      "Create a real rate table: Record the policy rate, latest inflation, and inflation forecast for each country, and calculate the ex-post and ex-ante real rates separately; if the two versions give different signs, the signal is weak.",
+      "Read the nominal differential for carry income and the real differential for the medium-term direction; this is the distinction required by the Engel puzzle.",
+      "Risk filter: Before entering, assess the probability of currency intervention, funding liquidity, and the co-movement of similar currency pairs, and determine position size based on a hypothetical crash, not normal volatility."
+     ]
+    },
+    {
+     "h": "Example using today's data: Real rates of the US, Japan, and the Eurozone",
+     "t": [
+      "Step 1, ex-post real rate: The midpoint of the Fed's range is 4.125%, and with core PCE inflation at 3.3%, the US real rate is 0.83%. Japan's real rate with a 1.50% rate and 2.6% inflation is -1.1%, and the Eurozone's real rate with a 2.75% rate and 3.7% inflation is -0.95%. At a longer maturity, the US 10-year yield is 5.02%, which, with the same core inflation, gives an approximate real rate of 1.72%; meaning the US real curve is even higher than the short-term policy.",
+      "Step 2, divergence: The nominal rate gap between the US and Japan is 2.63 percentage points, but the real gap is 1.93 points. The real gap between the US and the Euro is 1.78 points; if we use the ECB staff's 3.1% inflation forecast for the Euro, the Euro's ex-ante real rate becomes -0.35% and the gap becomes 1.18 points. This means a large part of the dollar's superiority against the Euro depends on the Euro's current high inflation.",
+      "Step 3, carry income and break-even point: On a hypothetical $100,000 USD/JPY position, the 2.63% annual nominal gap yields about $219.17 per month; meaning a monthly yen appreciation of more than about 0.22% wipes out this income. In the past month, USD/JPY grew by 1.64% instead of falling.",
+      "Step 4, crash test: If the yen appreciates by 5% (hypothetically) in one week due to intervention or position unwinding, the loss on the hypothetical position is $5,000, which is equal to about 22.81 months of carry income. This is the negative skewness that pits steady, continuous income against sudden loss."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The ex-post real rate is calculated with different inflation measures (core PCE, total Eurozone inflation, Japan's inflation excluding fresh food) and is not fully comparable; the choice of measure can change the divergence signal. Carry income in the example is calculated without transaction costs and assuming rates remain constant.",
+      "The yen has approached a level that led to a coordinated intervention of over 15 trillion yen in July; the risk of intervention and sudden unwinding of carry positions at these levels is high. The shock sizes in the example are hypothetical and not a forecast. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate and compare the ex-post and ex-ante real rates for both countries for every currency pair.",
+    "Select consistent inflation measures for countries or note the differences in measures in your analysis.",
+    "Calculate the monthly carry break-even point and compare it with the one-month volatility of the currency pair.",
+    "Follow the central bank meeting calendar and priced-in probabilities.",
+    "Determine position size based on the crash scenario and intervention risk."
+   ],
+   "mistakes": [
+    "Equating the nominal rate differential with the real rate differential.",
+    "Ignoring the negative skewness of carry returns and judging based on average monthly income.",
+    "Holding several similar carry currency pairs under the assumption that risk is diversified.",
+    "Ignoring currency intervention warnings at sensitive levels."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate Differential",
+     "The difference between the real interest rates of two countries, obtained by subtracting inflation from the nominal rate of each country."
+    ],
+    [
+     "Uncovered Interest Parity",
+     "A hypothesis stating that the interest rate differential should be neutralized by the expected change in the exchange rate; data usually rejects it."
+    ],
+    [
+     "Carry Trade Crash Risk",
+     "The risk of sudden loss in carry positions during periods of reduced risk appetite and liquidity, which leads to negative skewness of returns."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێبازە معاملاتییەکان لەسەر بنەمای جیاوازیی نێوان سوودی ڕاستەقینەی وڵاتان",
+   "dek": "فێر دەبن کە چۆن سوودی ڕاستەقینەی ئەمەریکا، ژاپۆن و ناوچەی یۆرۆ دوای بەرزکردنەوەی سوودەکانی کانوونی یەکەمی 2026 بژمێرن، بۆچی جیاوازیی ڕاستەقینە لە جیاوازیی ناوەکی جیاوازە، و داهاتی کەری، خاڵی سەرەبەسەر و مەترسیی داڕمان هەنگاو بە هەنگاو کێش بکەن.",
+   "sections": [
+    {
+     "h": "ژێرخانی بابەتی: سێ بانکی ناوەندی، سێ بەرزکردنەوەی سوود لە دە ڕۆژدا",
+     "t": [
+      "فیدڕال ڕێزڤ لە 9ی کانوونی یەکەمی 2026 سوودی ئامانجی گەیاندە 4 تا 4.25 کۆمەدا، بانکی ناوەندیی یۆرۆ لە 17ی کانوونی یەکەم سوودی سپاردنی لە 2.50 بۆ 2.75 کۆمە برد و بانکی ژاپۆن لە 18ی کانوونی یەکەم بە دەنگی 7 بەرامبەر 2 سوودی سیاسەتی لە 1.25 بۆ 1.50 کۆمە بەرز کردەوە. بەپێی ڕاپۆرتی MUFG لە 21ی کانوونی یەکەم، بازاڕ ئەگەری 80 دراوی بەرزکردنەوەیەکی تری 25 خاڵی بنەمایی لە 27ی کانوونی دووەمدا نرخگذاری کردووە.",
+      "سوودە ناوەکییەکان بەڵام هەموو چیڕۆکەکە نیین. هەاوسەنگیی ساڵانەی ناوەکیی PCEی ئەمەریکا 3.3 دراو پێشبینی دەکرێت، هەاوسەنگیی ناوچەی یۆرۆ لە تشرینی دووەم 3.7 دراو و هەاوسەنگیی ژاپۆن بێ ماددە خۆراکییە تازەکان 2.6 دراو بووە. لە هەمان کاتدا EUR/USD لەسەر 1.069 بە گۆڕانکاریی ساڵانەی -9.14 دراو و USD/JPY لەسەر 161.684 بە گۆڕانکاریی ساڵانەی 3.41 دراو جێگیرە و یەن بەپێی ڕاپۆرتی جەزیرە گەیشتووەتە ئاستی 162 بەرامبەر دۆلار."
+     ]
+    },
+    {
+     "h": "مفهوم: سوودی ڕاستەقینە و جیاوازییەکەی لە نێوان وڵاتان",
+     "t": [
+      "سوودی ڕاستەقینە (Real Interest Rate) بە نزیکەیی یەکسانە بە سوودی ناوەکی کەمتر لە هەاوسەنگی. وەشان دواوەکەوتوو (Ex-post) لە هەاوسەنگیی بەدیهاتوو کەڵک وەرگرێت و وەشان پێشوەختە (Ex-ante) لە هەاوسەنگیی چاوەڕوانکراو. «جیاوازیی سوودی ڕاستەقینە» واتە مەودای سوودی ڕاستەقینەی دوو وڵات لە کرانەوە یان داخستندایە؛ گۆڕانکاریی ئەم مەودایە، نەک ئاستەکەی، بە شێوەیەکی گشتی بزوێنەری سەرەکیی لێشاوی سەرمایە و نرخی دراوە لە ئۆفقی مامناوەنددا.",
+      "ڕێبازە بنەماییەکانی ئەم جیاوازییە دوو شێوەیان هەیە: (1) ڕێبازی ئاست، کە دراوی وڵاتی خاوەن سوودی ڕاستەقینەی بەرزتر بەرامبەر دراوی وڵاتی خاوەن سوودی ڕاستەقینەی نزمتر ڕادەگرێت و لە جیاوازیی سوود (Carry) سوودمەند دەبێت؛ (2) ڕێبازی گۆڕانکاری، کە لەسەر کرانەوە یان داخستنی مەوداکە هەڵوێست دەگرێت، بۆ نموونە کاتێک بانکی ناوەندییەک بە خێراییەکی زیاتر لە هەاوسەنگیی خۆی سوود بەرز دەکاتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەنامە لێکۆڵینەوەییەکان: مەتەڵی Engel و مەترسیی داڕمانی کەری",
+     "t": [
+      "Engel دوو دۆزینەوەی ئەزموونیی دژبەیەکی خستە پاڵ یەکتر. لە لایەکەوە، بەپێی مەتەڵی یەکسانیی سوودی داپۆشراونەدراو (UIP)، وڵات لەگەڵ سوودی بەرزتر لە ناو وڵاتە گەشەسەندووەکاندا، گەڕانەوەی چاوەڕوانکراوی بەرزی لەسەر داراییە کورتخایەنەکانی هەیە. لە لایەکی ترەوە، دراوی وڵاتانی خاوەن سوودی ڕاستەقینەی بەرز بە شێوەیەکی ڕاستەقینە بەهێزترە لەوەی ڕێڕەوی چاوەڕوانکراوی جیاوازیی سوودی ڕاستەقینە ڕوونی بکاتەوە. ئەنجامی کرداری: جیاوازیی سوودی ڕاستەقینە هم لەسەر ئاستی دراو کاریگەرە و هم لەسەر گەڕانەوەی کورتخایەن، و ئەم دوو کەناڵە نابێت یەکتر بزانرێن.",
+      "Brunnermeier، Nagel و Pedersen نیشانیان دا کە مامەڵەکارانی کەری لە مەترسیی داڕمانداین: جووڵەی نرخی دراو لە نێوان دراوە پرسوود و کم‌سوودەکاندا لارێتیی نەرێنیی هەیە، چونکە کردنەوەی لەناکاوی پێگاکان لە سەردەمی کەمبوونەوەی مەترسیپەژری و نوقمی دابینکردندا ڕوودەدات. پێوەرەکانی نوقمی دابینکردن جووڵەی دراوەکان پێشبینی دەکەن و دراوەکان بە سوودی هاوشێوە جووڵەی هاوبەشی زیاتریان هەیە؛ واتە چەند جووتدراوێکی کەری لە سەبەتەیەکدا، هەمەجۆریی کەمتریان لەوەی دەردەکەوێت هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خشتەی سوودی ڕاستەقینە و سێ پاڵێوی مەترسی",
+     "t": [
+      "خشتەی سوودی ڕاستەقینە دروست بکەن: بۆ هەر وڵاتێک سوودی سیاسەت، کۆتا هەاوسەنگی و پێشبینیی هەاوسەنگی تۆمار بکەن و سوودی ڕاستەقینەی دواوەکەوتوو و پێشوەختە بە جیا بژمێرن؛ ئەگەر دوو وەشان نیشانەی جیاوازیان دا، نیشاندەرەکە لاوازە.",
+      "جیاوازیی ناوەکی بۆ داهاتی کەری و جیاوازیی ڕاستەقینە بۆ ئاراستەی مامناوەند بخوێننەوە؛ ئەمە هەمان جیاکارییە کە مەتەڵی Engel داوای دەکات.",
+      "پاڵێوی مەترسی: پێش چوونەژوورەوە، ئەگەری دەوەردانی دراوی، نوقمی دابینکردن و جووڵەی هاوبەشی جووتدراوە هاوشێوەکان هەڵسەنگێنن و قەبارەی پێگە لەسەر بنەمای داڕمانێکی مەملووک، نەک نوسانی ئاسایی، دیاری بکەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سوودی ڕاستەقینەی ئەمەریکا، ژاپۆن و ناوچەی یۆرۆ",
+     "t": [
+      "هەنگاوی 1، سوودی ڕاستەقینەی دواوەکەوتوو: خاڵی ناوەڕاستی مەودای فیدڕال ڕێزڤ 4.125 کۆمەیە و لەگەڵ هەاوسەنگیی ناوەکیی PCE یەکسان بە 3.3 دراو، سوودی ڕاستەقینەی ئەمەریکا دەبێتە 0.83 دراو. سوودی ڕاستەقینەی ژاپۆن بە سوودی 1.50 و هەاوسەنگیی 2.6 دراو یەکسانە بە -1.1 دراو و سوودی ڕاستەقینەی ناوچەی یۆرۆ بە سوودی 2.75 و هەاوسەنگیی 3.7 دراو یەکسانە بە -0.95 دراو. لە ماوەی درێژتردا، گەڕانەوەی 10 ساڵەی ئەمەریکا 5.02 کۆمەیە کە لەگەڵ هەمان هەاوسەنگیی ناوەکیدا، سوودی ڕاستەقینەی نزیکەی 1.72 دراو دەدات؛ واتە چەماوەی ڕاستەقینەی ئەمەریکا لە سیاسەتی کورتخایەنیش بەرزترە.",
+      "هەنگاوی 2، جیاوازی: مەودای سوودی ناوەکیی ئەمەریکا و ژاپۆن 2.63 یەکەی سوودە، بەڵام مەودای ڕاستەقینە 1.93 یەکە. مەودای ڕاستەقینەی ئەمەریکا و یۆرۆ 1.78 یەکەیە; ئەگەر بۆ یۆرۆ پێشبینیی هەاوسەنگیی 3.1 دراوی کارمەندانی بانکی ناوەندیی یۆرۆ بەکاربهێنین، سوودی ڕاستەقینەی پێشوەختەی یۆرۆ -0.35 دراو و مەوداکە دەبێتە 1.18 یەکە. واتە بەشێکی گەورەی سەرکەوتوویی دۆلار بەرامبەر یۆرۆ پەیوەستە بە هەاوسەنگیی بەرزەی ئێستای یۆرۆ.",
+      "هەنگاوی 3، داهاتی کەری و خاڵی سەرەبەسەر: لەسەر پێگەی مەملووک لە 100000 دۆلاری USD/JPY، مەودای ناوەکیی 2.63 دراوی ساڵانە نزیکەی 219.17 دۆلار لە مانگێکدا داهات دەدات؛ واتە بەهێزبوونی مانگانەی یەن لە زیاتر لە نزیکەی 0.22 دراو ئەم داهاتە لەناو دەبات. لە مانگی ڕابردوودا USD/JPY بە جێگای دابەزین، 1.64 دراو گەشەی کرد.",
+      "هەنگاوی 4، تاقیکردنەوەی داڕمان: ئەگەر بەدوای دەوەردان یان کردنەوەی پێگاکاندا یەن لە حەفتەیەکدا 5 دراو (مەملووک) بەهێز بێت، زیانی پێگەی مەملووک 5000 دۆلارە کە یەکسانە بە داهاتی کەری نزیکەی 22.81 مانگ. ئەمە هەمان لارێتیی نەرێنییە کە داهاتی هێمن و بەردەوام دەخاتە بەرامبەر زیانی لەناکاو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لێیان دوور کەونەوە",
+     "t": [
+      "سوودی ڕاستەقینەی دواوەکەوتوو بە پێوەرە جیاوازەکانی هەاوسەنگی (ناوەکیی PCE، هەاوسەنگیی گشتیی ناوچەی یۆرۆ، هەاوسەنگی بێ ماددە خۆراکییە تازەکانی ژاپۆن) بژمێردراوە و شیاوی بەراوردی تەواو نییە; هەڵبژاردنی پێوەر دەتوانێت نیشانەی جیاوازی بگۆڕێت. داهاتی کەری لە نموونەکەدا بێ تێچووی معاملە و بە مەرجی جێگیرمانی سوودەکان بژمێردراوە.",
+      "یەن گەیشتووەتە ئاستێک کە لە تەممووزدا بووە هۆی دەوەردانی هاوئاهەنگ لە 15 تریلیۆن یەن زیاتر; مەترسیی دەوەردان و کردنەوەی لەناکاوی پێگەکانی کەری لەم ئاستەوانەدا بەرزە. قەبارەکانی شوک لە نموونەکەدا مەملووکین و پێشبینی نیین. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نی."
+     ]
+    }
+   ],
+   "checklist": [
+    "بۆ هەر جووتدراوێک سوودی ڕاستەقینەی دواوەکەوتوو و پێشوەختەی هەردوو وڵات بژمێرن و بەراوردی بکەن.",
+    "پێوەری هەاوسەنگیی هاوجۆر بۆ وڵاتان هەڵبژێرن یان جیاوازیی پێوەرەکان لە شیکاریدا باس بکەن.",
+    "خاڵی سەرەبەسەری مانگانەی کەری بژمێرن و لەگەڵ نوسانی یەک مانگی جووتدراو بەراوردی بکەن.",
+    "رۆژژمێری دانیشتنەکانی بانکی ناوەندی و ئەگەری نرخگذاری کراو بەدواداچوون بکەن.",
+    "قەبارەی پێگە لەسەر بنەمای سیناریۆی داڕمان و مەترسیی دەوەردان دیاری بکەن."
+   ],
+   "mistakes": [
+    "یەکگرتنی جیاوازیی سوودی ناوەکی و جیاوازیی سوودی ڕاستەقینە.",
+    "پشتگوێخستنی لارێتیی نەرێنیی گەڕانەوەی کەری و دادوەری لەسەر بنەمای تێکڕای داهاتی مانگانە.",
+    "ڕاگرتنی چەند جووتدراوێکی کەری هاوشێوە بەو بیرۆکەیەی کە مەترسی هەمەجۆر بووە.",
+    "بێخەمی لە هۆشدارییەکانی دەوەردانی دراوی لە ئاستەستی هەستیاردا."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate Differential",
+     "جیاوازیی سوودی ڕاستەقینەی دوو وڵات کە لە کەمکردنەوەی هەاوسەنگی لە سوودی ناوەکیی هەر وڵاتێک بەدەست دێت."
+    ],
+    [
+     "Uncovered Interest Parity",
+     "پێشبینییەک کە دەڵێت جیاوازیی سوودی بهره دەبێت بە گۆڕانکاریی چاوەڕوانکراوی نرخی دراو پاک بکرێتەوە; داتاکان بە شێوەیەکی گشتی رەتی دەکەنەوە."
+    ],
+    [
+     "Carry Trade Crash Risk",
+     "مەترسیی زیانی لەناکاوی پێگەکانی کەری لە کاتی کەمبوونەوەی مەترسیپەژری و نوقمیدا، کە دەگاتە لارێتیی نەرێنیی گەڕانەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2064,5 +2220,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:22:23+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:22:36+00:00"
+  }
  }
 }

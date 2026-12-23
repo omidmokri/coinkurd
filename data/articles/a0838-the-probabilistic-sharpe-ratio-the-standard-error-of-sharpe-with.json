@@ -415,6 +415,172 @@
      "کشیدگی؛ گشتاور چهارم استانداردشده که برای توزیع نرمال برابر 3 است و مقدار بیشتر، دُم‌های پهن‌تر را نشان می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Probabilistic Sharpe Ratio: Sharpe Standard Error with Return Skewness and Kurtosis",
+   "dek": "Educational guide on quantifying Sharpe ratio uncertainty: Learn how negative return skewness and high kurtosis inflate the Sharpe standard error, and test a strategy's skill claim step by step using the Probabilistic Sharpe Ratio (PSR) and Minimum Track Record Length.",
+   "sections": [
+    {
+     "h": "Context: December 2026 and Fat Return Tails",
+     "t": [
+      "According to a December 10 report by The Block, Bitcoin fell nearly 30 percent over three days in the preceding week to reach $40,800, its lowest level since January 2024. Long position liquidations in Q4 reached $9.97 billion by that day, compared to $3.09 billion in the previous quarter.",
+      "According to on-chain data, Bitcoin closed at $48,033.77 on December 22; 17.73 percent above the $40,800 floor, but with a one-month change of -21.6 percent and a one-year change of -45.8 percent. Meanwhile, the S&P 500 had a one-year return of 8.48 percent on December 21, and the VIX stood at 17.0.",
+      "Such weeks deviate the return distribution from normality: a multi-day crash drives skewness negative and kurtosis high. A Sharpe ratio measured over a calm period, without accounting for these two moments, grants unjustified overconfidence in the manager's or strategy's skill."
+     ]
+    },
+    {
+     "h": "Concept: The Sharpe Ratio is an Estimate, Not a Fixed Number",
+     "t": [
+      "The estimated Sharpe Ratio (SR) is the mean excess return divided by its standard deviation, and since both components are estimated from the sample, the Sharpe ratio itself carries estimation error. With n observations, the variance of the Sharpe estimator is approximately equal to (1 − γ3·SR + (γ4 − 1)/4·SR²) / (n − 1); where γ3 is Skewness and γ4 is Kurtosis (equal to 3 for a normal distribution). With zero skewness and a kurtosis of 3, this expression reverts to the normal case (1 + SR²/2) / (n − 1).",
+      "The Probabilistic Sharpe Ratio (PSR) is the probability that the true Sharpe ratio exceeds a given threshold *SR: PSR = Z[(SR − SR*) / Standard Error], where Z is the standard normal cumulative distribution function. Minimum Track Record Length (MinTRL) is also the number of observations required to reject the hypothesis that the \"true Sharpe is below the threshold\" at a given confidence level."
+     ]
+    },
+    {
+     "h": "Research Evidence: Lo, Opdyke, Bailey, and López de Prado",
+     "t": [
+      "Lo (2002, Financial Analysts Journal) derived the statistical distribution of the Sharpe ratio for independent, identically distributed, stationary, and aggregated returns, showing that monthly Sharpe ratios cannot be annualized by multiplying by the square root of 12 except under very specific conditions. In his empirical sample, a hedge fund's annualized Sharpe ratio was overestimated by up to 65 percent due to serial correlation in monthly returns, and correcting for it significantly altered fund rankings.",
+      "Opdyke (2007, Journal of Asset Management) reminded that most usable asymptotic distributions of the Sharpe ratio relied on the assumption of normal returns, and provided a formula that remains simultaneously valid with time-varying conditional volatility, serial correlation, kurtosis, and asymmetry.",
+      "Bailey and López de Prado (2012, Journal of Risk) measured the probability of the estimated Sharpe exceeding a threshold in the presence of non-normal returns via PSR, showing that this metric determines the track record length required to reject the hypothesis and models the trade-off between track record length and undesirable features such as negative skewness coupled with positive excess kurtosis. According to López de Prado, Sharpe variance increases with negative skewness and positive excess kurtosis."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five Steps to Test a Trading Track Record",
+     "t": [
+      "Calculate the Sharpe ratio at the same return frequency (e.g., monthly) without annualization and record the number of observations.",
+      "Estimate the sample skewness and kurtosis (not excess kurtosis) and substitute them into the Sharpe variance formula.",
+      "Determine the meaningful threshold *SR; zero for the question \"Is there skill?\", or a benchmark Sharpe for the question \"Is it better than the benchmark?\".",
+      "Compute PSR and MinTRL and examine serial correlation separately; use a two-sample test robust to non-normality for comparing two strategies.",
+      "If a track record exhibits negative skewness, reporting it at the highest frequency that does not violate the independence assumption increases the observation count and reduces uncertainty."
+     ]
+    },
+    {
+     "h": "Empirical Example: López de Prado's Sample Fund",
+     "t": [
+      "Data: Two years of monthly returns, i.e., 24 observations, with a monthly Sharpe of 0.458, skewness of −2.448, and kurtosis of 10.164. The squared Sharpe is 0.2098.",
+      "Step 1, variance numerator: In the normal case, 1 plus 0.2098 multiplied by (3 − 1)/4 equals 1.1049; in the non-normal case with actual skewness and kurtosis, the expression reaches 2.6018, which is 2.35 times higher.",
+      "Step 2, standard error: Dividing by 23 and taking the square root, the Sharpe standard error is 0.219 under normality and 0.336 under non-normality; the confidence band has widened by 53 percent. These figures match the reported 0.22 and 0.34.",
+      "Step 3, PSR statistic for a zero threshold: 0.458 divided by 0.219 equals 2.09, and divided by 0.336 equals 1.36. The normal distribution values for these two are the reported PSRs of 0.982 and 0.913; meaning that under the normality assumption, skill is accepted at the 95 percent level, but not with the true moments.",
+      "Step 4, minimum track record length for 95 percent one-sided confidence (standard normal critical value of 1.645): 15.3 months are sufficient under normality, but 34.6 months are required with actual skewness and kurtosis; the available 24 months fall short."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The PSR formula relies on the assumption of independent and stationary returns; in the presence of serial correlation, according to Lo, the annualized Sharpe can be overestimated by up to 65 percent. Skewness and kurtosis themselves are estimated with high error in short samples, and a single event such as Bitcoin's nearly 30 percent three-day drop can completely alter them.",
+      "PSR only measures the statistical uncertainty of a track record and does not compensate for testing multiple strategies and selecting the best one; past performance is also no guarantee of future results. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the Sharpe ratio at the primary return frequency and with a specified number of observations.",
+    "I have estimated sample skewness and kurtosis and incorporated them into the standard error.",
+    "I have determined the *SR threshold prior to calculation and commensurate with the question.",
+    "I have reported the PSR and minimum track record length with a specified confidence level.",
+    "I have tested the serial correlation of returns prior to annualization."
+   ],
+   "mistakes": [
+    "Automatic annualization of a monthly Sharpe ratio by multiplying by the square root of 12 without checking serial correlation.",
+    "Comparing the Sharpe ratios of two strategies without standard error and statistical testing.",
+    "Using the normal standard error formula for returns with negative skewness and fat tails.",
+    "Judging skill based on a track record shorter than the minimum required length."
+   ],
+   "terms": [
+    [
+     "Probabilistic Sharpe Ratio (PSR)",
+     "Probabilistic Sharpe Ratio; the probability that the true Sharpe ratio exceeds a given threshold, accounting for skewness, kurtosis, and track record length."
+    ],
+    [
+     "Minimum Track Record Length",
+     "Minimum Track Record Length; the number of observations required to reject the hypothesis that the Sharpe ratio is below a threshold at a given confidence level."
+    ],
+    [
+     "Kurtosis",
+     "Kurtosis; the standardized fourth moment which equals 3 for a normal distribution, with higher values indicating fatter tails."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێژەی شارپی ئەگەری: هەڵەی بنەڕەتیی شارپ لەگەڵ لاریی و کشاوەیی قازانج",
+   "dek": "پەروەردەکردنی پێوانەکردنی نەبوونی دڵنیایی لە ڕێژەی شارپدا: فێر ببە کە چۆن لاریی نەرێنی و کشاوەیی بەرزی قازانج، هەڵەی بنەڕەتیی شارپ گەورە دەکات و بە ڕێژەی شارپی ئەگەری (PSR) و کەمترین ماوەی مێژوو، ادعای مهارتی ستراتیژییەک هەنگاو بە هەنگاو تاقی بکەرەوە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: کانوونی یەکەمی 2026 و کلکە پانییەکانی قازانج",
+     "t": [
+      "وەک ڕاپۆرتی 10ی کانوونی یەکەمی The Block، بیتکۆین لە هەفتەی پێش خۆیدا لە ماوەی سێ ڕۆژدا نزیکەی 30 درصد داکەوت و گەیشتە 40,800 دلار، کە نزمترین ئاستە لە کانوونی دووەمی 2024وە. یەکخستنەوەی پۆزیشنەکانی کڕین لە چواریەکی چوارەمدا تا ئەو ڕۆژە گەیشتە 9.97 میلیارد دلار، لە بەرامبەر 3.09 میلیارد دلار لە چواریەکی پێشوودا.",
+      "بەپێی داتا تۆمارکراوەکان لە ماڵپەڕەکەدا، بیتکۆین لە 22ی کانوونی یەکەمدا لەسەر 48033.77 دلار داخرا؛ 17.73 درصد بەرزتر لە بنی 40,800 دلار، بەڵام گۆڕانکاریی یەک مانگەی -21.6 درصد و یەک ساڵەی -45.8 درصد بوو. لە هەمان کاتدا S&P 500 لە 21ی کانوونی یەکەمدا قازانجی یەک ساڵەی 8.48 درصدی هەبوو و VIX لە 17.0دا بوو.",
+      "ئەو جۆرە هەفتانە دابەشبوونی قازانج لە باری ئاسایی دوور دەخەنەوە: داکەوتنێکی چەند ڕۆژە لارییەکە نەرێنی دەکات و کشاوەییەکە بەرز دەکاتەوە. ئەو ڕێژەی شارپەی کە لە ماوەیەکی ئارامدا پێوانە کراوە، بێ ئەوەی ئەم دوو گێژەڵوکەیە لەبەر چاو بگرێت، دڵنیاییەکی لە ڕادبەدەر بە شارەزایی بەڕێوەبەر یان ستراتیژی دەدات."
+     ]
+    },
+    {
+     "h": "مۆفۆلۆژی: شارپ مەزەندەیەکە، نەک ژمارەیەکی یەکجاری",
+     "t": [
+      "ڕێژەی شارپی مەزەندەکراو (SR) ناونجی قازانجی زیاتری دابەشکراو بەسەر لادانی پێوەری ئەودا و چونکە هەردوو بەشەکە لە نموونەوە مەزەندە دەکرێن، خودی شارپ هەڵەی مەزەندەی هەیە. بە n بینین، ڤاریانسی مەزەندەی شارپ نزیکەی یەکسانە بە (1 − γ3·SR + (γ4 − 1)/4·SR²) / (n − 1)؛ کە γ3 لاری (Skewness) و γ4 کشاوەیی (Kurtosis، بۆ دابەشبوونی ئاسایی یەکسانە بە 3)ە. بە لاریی سفر و کشاوەیی 3، ئەم ڕستەیە دەگەڕێتەوە بۆ دۆخی ئاسایی (1 + SR²/2) / (n − 1).",
+      "ڕێژەی شارپی ئەگەری (Probabilistic Sharpe Ratio) ئەو ئەگەرییەیە کە شارپی ڕاستەقینە لە ئاستێکی دیاریکراوی *SR زیاتر بێت: PSR = Z[(SR − SR*) / هەڵەی بنەڕەتی]، کە Z فرمانی دابەشبوونی کۆکراوەی ئاسایی بنەڕەتییە. کەمترین ماوەی مێژوو (MinTRL) هەروەها ژمارەی ئەو بینینانەیە کە بۆ ڕەتکردنەوەی گریمانەی «شارپی ڕاستەقینە کەمترە لە ئاست» لە ئاستی دڵنیایی دیاریکراودا پێویستە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لۆ، ئەپدایک، بەلی و لۆپێز دە پڕادۆ",
+     "t": [
+      "لۆ (2002، Financial Analysts Journal) دابەشبوونی ئاماریی شارپی بۆ قازانجە سەربەخۆ و هاودابەشکراوەکان، چەسپاو و کۆکراوە دەرکێشا و دەرخست کە شارپی مانگانە تەنها لە بارودۆخی زۆر تایبەتدا نابێت بە لێکهەڵسانی ڕەگی 12 ساڵانە بکرێت. لە نموونە تاقیکارییەکەی ئەودا، شارپی ساڵانەی سندوقێکی داپۆشینی مەترسی بەهۆی هاوبەستەیی بەدوای یەکی قازانجە مانگانەکانەوە تاوەکو 65 درصد زیاتر لە ڕاستی مەزەندە کرابوو و بە چاککردنی، پلەبەندیی سندوقەکان بە توندی گۆڕا.",
+      "ئەپدایک (2007، Journal of Asset Management) یادخستەوە کە زۆربەی دابەشبوونە مجانبییە کەڵک لێوەرگیراوەکانی شارپ پشتیان بە گریمانەی قازانجی ئاسایی بەستبوو و فۆرمۆلێکی خستە ڕوو کە لەگەڵ گۆڕانی ناسەقامگیریی مەرجی، هاوبەستەیی بەدوای یەک و کشاوەیی و نەبوونی هاوشێوەیی لە هەمان کاتدا بەڕەوا دەمێنێتەوە.",
+      "بەلی و لۆپێز دە پڕادۆ (2012، Journal of Risk) بە PSR ئەگەری تێپەڕبوونی شارپی مەزەندەکراو لە ئاستیان لە بوونی قازانجی نائاساییدا پێوانە کرد و نیشانیان دا ئەم پێوەرە ماوەی مێژووی پێویست بۆ ڕەتکردنەوەی گریمانە دیاری دەکات و ئاڵوگۆڕی نێوان ماوەی مێژوو و تایبەتمەندییە نەخوازراوەکان وەک لاریی نەرێنی لەگەڵ کشاوەیی زیاتری ئەرێنی مۆدێل دەکات. بە وتەی لۆپێز دە پڕادۆ، ڤاریانسی شارپ لەگەڵ لاریی نەرێنی و کشاوەیی زیاتری ئەرێنی زیاد دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاوی تاقیکردنەوەی مێژوویەکی مامەڵە",
+     "t": [
+      "شارپ لە هەمان فرەوانیدا قازانج (بۆ نموونە مانگانە) و بێ ساڵانە کردن هەژمار بکە و ژمارەی بینینەکان تۆمار بکە.",
+      "لاری و کشاوەیی (نەک کشاوەیی زیاتر) نموونە مەزەندە بکە و لە فۆرمۆلی ڤاریانسی شارپدا دایبنێ.",
+      "ئاستی مانادار *SR دیاری بکە؛ سفر بۆ پرسیاری «ئایا شارەزایییەک هەەیە؟» یان شارپی پێوەرێکی سەرچاوە بۆ پرسیاری «ئایا باشتر لە پێوەرەکەیە؟».",
+      "PSR و MinTRL هەژمار بکە و هاوبەستەیی بەدوای یەک بە جیا تاقی بکەرەوە؛ بۆ بەراوردکردنی دوو ستراتیژی لە تاقیکردنەوەی دوونموونەیی بەرگریکار بەرامبەر نائاساییبوون کەڵک وەربگرە.",
+      "ئگەر مێژوویەک لاریی نەرێنیشی هەبێت، ڕاپۆرتکردنی بە زۆرترین فرەوانی کە گریمانەی سەربەخۆیی پێشێل نەکات، ژمارەی بینینەکان زیاتر و نەبوونی دڵنیایی کەمتر دەکاتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتا: سندوقی نموونەی لۆپێز دە پڕادۆ",
+     "t": [
+      "داتا: دوو ساڵ قازانجی مانگانە، واتە 24 بینین، بە شارپی مانگانەی 0.458، لاریی −2.448 و کشاوەیی 10.164. چوارگۆشەی شارپ 0.2098ە.",
+      "هەنگاوی 1، ڕووی ڤاریانس: لە دۆخی ئاساییدا، 1 لەسەر 0.2098 لێکدراوی (3 − 1)/4 یەکسانە بە 1.1049؛ لە دۆخی نائاساییدا لەگەڵ لاری و کشاوەیی ڕاستەقینەدا، ڕستەکە دەگاتە 2.6018، واتە 2.35 هێندە.",
+      "هەنگاوی 2، هەڵەی بنەڕەتی: بە دابەشکردن بەسەر 23دا و گرتنی ڕەگ، هەڵەی بنەڕەتیی شارپ لە دۆخی ئاساییدا 0.219 و لە دۆخی نائاساییدا 0.336ە؛ باندی دڵنیایی 53 درصد فراوانتر بووە. ئەم ژمارانە لەگەڵ 0.22 و 0.34 ڕاپۆرتکراوەدا گونجاون.",
+      "هەنگاوی 3، ئاماری PSR بۆ ئاستی سفر: 0.458 دابەشکراو بەسەر 0.219 یەکسانە بە 2.09 و دابەشکراو بەسەر 0.336 یەکسانە بە 1.36. بڕی فرمانی ئاسایی بۆ ئەم دووانە، هەمان PSRی ڕاپۆرتکراوی 0.982 و 0.913ە؛ واتە بە گریمانەی ئاسایی، شارەزایی لە ئاستی 95 درصد قبووڵ دەکرێت، بەڵام بە گێژەڵووکە ڕاستەقینەکان نە.",
+      "هەنگاوی 4، کەمترین ماوەی مێژوو بۆ دڵنیایی 95 درصدی یەکلاوەیی (بڕی ڕەخنەیی ئاسایی بنەڕەتی 1.645): لە دۆخی ئاساییدا 15.3 مانگ بەسە، بەڵام بە لاری و کشاوەیی ڕاستەقینە 34.6 مانگ پێویستە؛ 24 مانگی بەردەست کەمتر لەوەیە."
+     ]
+    },
+    {
+     "h": "بەجێگەیاندنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەوینەوە",
+     "t": [
+      "فۆرمۆلی PSR پشت بە گریمانەی قازانجی سەربەخۆ و چەسپاو دەبەستێت؛ لە بوونی هاوبەستەیی بەدوای یەکدا، بە وتەی لۆ، شارپی ساڵانە دەتوانێت تاوەکو 65 درصد زیاتر لە ڕاستی بێت. خودی لاری و کشاوەیی لە نموونە کورتیشدا بە هەڵەی زۆرەوە مەزەندە دەکرێن و ڕووداوێک وەک داکەوتنی نزیکەی 30 درصدی سێ ڕۆژەی بیتکۆین دەتوانێت ئەوان بە تەواوی بگۆڕێت.",
+      "PSR تەنها نەبوونی دڵنیایی ئاماریی مێژوویەک دەپێوێت و تاقیکردنەوەی چەندین ستراتیژی و هەڵبژاردنی باشترین قەرەبوو ناکاتەوە؛ کردەوەی ڕابردووش گەرەنتی داهاتوو نییە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "شارپم لە فرەوانی سەرەکیی قازانجدا و بە ژمارەی بینینی دیاریکراوەوە هەژمار کردووە.",
+    "لاری و کشاوەیی نموونەم مەزەندە کردووە و لە هەڵەی بنەڕەتیدا تێمخستوون.",
+    "ئاستی *SRم پێش هەژمارکردن و گونجاو لەگەڵ پرسیارەکەدا دیاری کردووە.",
+    "PSR و کەمترین ماوەی مێژووم بە ئاستی دڵنیایی دیاریکراوەوە ڕاپۆرت کردووە.",
+    "هاوبەستەیی بەدوای یەکی قازانجم پێش ساڵانە کردن تاقی کردووەتەوە."
+   ],
+   "mistakes": [
+    "ساڵانە کردنی ئۆتۆماتیکیی شارپی مانگانە بە لێکهەڵسانی ڕەگی 12 بێ لێکۆڵینەوە لە هاوبەستەیی بەدوای یەک.",
+    "بەراوردکردنی شارپی دوو ستراتیژی بێ هەڵەی بنەڕەتی و تاقیکردنەوەی ئاماری.",
+    "کەڵک وەرگرتن لە فۆرمۆلی هەڵەی بنەڕەتیی ئاسایی بۆ قازانجگەلێک کە لاریی نەرێنی و کلکی پانیان هەیە.",
+    "دادوەری کردن لەسەر شارەزایی لەسەر بنەمای مێژوویەک کە کورتترە لە کەمترین ماوەی پێویست."
+   ],
+   "terms": [
+    [
+     "Probabilistic Sharpe Ratio (PSR)",
+     "ڕێژەی شارپی ئەگەری؛ ئەگەری ئەوەی کە شارپی ڕاستەقینە بە لەبەرچاوگرتنی لاری، کشاوەیی و ماوەی مێژوو لە ئاستێکی دیاریکراو زیاتر بێت."
+    ],
+    [
+     "Minimum Track Record Length",
+     "کەمترین ماوەی مێژوو؛ ژمارەی بینینی پێویست بۆ ڕەتکردنەوەی گریمانەی کەمتربوونی شارپ لە ئاست لە ئاستی دڵنیایی دیاریکراودا."
+    ],
+    [
+     "Kurtosis",
+     "کشاوەیی؛ گێژەڵووکەی چوارەمی ستانداردکراو کە بۆ دابەشبوونی ئاسایی یەکسانە بە 3 و بڕی زیاتر، کلکە پانییەکان نیشان دەدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2090,5 +2256,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:19:41+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:20:44+00:00"
+  }
  }
 }

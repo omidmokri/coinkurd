@@ -367,6 +367,87 @@
      "صرفی که سرمایه‌گذار برای نگهداری اوراق بلندمدت به‌جای تمدید اوراق کوتاه‌مدت مطالبه می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Managing Interest Rate Volatility Shocks and Central Bank Policy Shifts",
+   "dek": "Learn how to decompose an interest rate shock into a target rate surprise and a policy path surprise, and calculate DV01, shock losses, and the allowable duration of a portfolio step-by-step using the Federal Reserve's December 2026 meeting data and the 10-year yield surge.",
+   "sections": [
+    {
+     "h": "Context: The Expected Rate Hike, The Unexpected Path Shock",
+     "t": [
+      "On December 9, 2026, with a 12-to-0 vote, the Federal Reserve raised the federal funds rate target range to 4.00% to 4.25%, a hike that, according to XTB, was \"fully priced in.\" However, the median of the members' projections (the Dot Plot) shifted from 4.125% in September to 4.625%. The initial reaction was sharp: EUR/USD dropped by about 0.5% and the S&P 500 by about 1%, but the index closed the day 0.3% higher at around 7270 points, and the 10-year yield hit its lowest level in over a week.",
+      "Eight days later, the shock came from the data side: the US 10-year yield jumped from 4.90% to 4.99% on Thursday, December 17, as the market interpreted the employment data as a sign of continued rate hikes in 2027. A day later, the Bank of Japan also raised its rate from 1.25% to 1.50%. Nonetheless, equity volatility subsided: the VIX closed at 17.0 on December 21, with a weekly change of -30.92% and a monthly change of -52.63%, while the 10-year yield stood at 5.02%; the S&P 500 also reached 7349.16 points with a weekly gain of 5.22%."
+     ]
+    },
+    {
+     "h": "Concept: Rate Shock, Path Shock, and Portfolio Sensitivity",
+     "t": [
+      "An interest rate volatility shock is a sudden and large shift in the level or slope of the yield curve resulting from a change in market expectations regarding monetary policy or macroeconomic data. The key point is that the market only reacts to the \"unexpected component\"; a rate change already priced into federal funds futures contracts has virtually no effect on bond yields.",
+      "The unexpected component itself has two dimensions: the \"current target rate factor\" and the \"future policy path factor,\" which largely stems from the committee's statement and projections. In the December meeting, the first factor was near zero while the second was large. A bond portfolio's sensitivity to this shock is measured by modified duration and DV01, which is the change in value per basis point."
+     ]
+    },
+    {
+     "h": "Research Evidence: Surprises, Statements, and Long-Term Real Rates",
+     "t": [
+      "Kuttner, by separating target rate changes into anticipated and unanticipated components using federal funds futures markets, showed that the response of bond yields to anticipated changes is essentially zero, whereas response to unexpected movements is large and highly significant.",
+      "Gürkaynak, Sack, and Swanson, using intraday data from 1990, showed that a single factor is not sufficient to explain the effect of monetary policy and two factors are required: the current target rate and the future policy path; statements have a much larger impact on long-term Treasury yields.",
+      "Hanson and Stein found that a 100 basis point increase in nominal 2-year yields on a Federal Reserve announcement day is associated with a 42 basis point increase in the 10-year forward real rate; an effect that sticky-price models do not explain and attribute to changes in the term premium."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps of Shock Management",
+     "t": [
+      "Decomposing surprises: Prior to each meeting, record the expected rate and path, and subsequently calculate the rate surprise and path surprise separately.",
+      "Translating to risk: Calculate the total portfolio DV01 and assess the loss of a daily shock of recent historical magnitude.",
+      "Risk budgeting: Set a ceiling for daily losses and derive the allowable duration from it, rather than vice versa.",
+      "Intermarket review: Compare the moment-of-announcement movement with the daily close; in the December meeting, equity direction reversed on the same day."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Path Surprise and Allowable Duration",
+     "t": [
+      "Step 1, Path Surprise: The shift in the median projection from 4.125% to 4.625% equals 0.50 percentage points, or 50 basis points, while the target rate surprise is practically zero because the hike was fully anticipated.",
+      "Step 2, Inference from the Hanson and Stein coefficient: Assuming hypothetically that all of this 50 basis point increase is transmitted to the 2-year yield, the coefficient of 42 basis points per 100 basis points indicates an increase of about 21 basis points in the 10-year forward real rate. This figure is an estimate based on historical averages, not a forecast.",
+      "Step 3, Thursday Data Shock: The jump in the 10-year yield from 4.90% to 4.99% equals 0.09 percentage points. For a hypothetical $1,000,000 portfolio with a hypothetical modified duration of 8, the DV01 is $800 and the approximate loss from this shock is $7,200.",
+      "Step 4, Allowable Duration: If the hypothetical daily loss limit is 0.5% of capital, meaning $5,000, the portfolio can only withstand a shock of up to 6.25 basis points. To prevent a shock on the scale of Thursday's jump from exceeding the limit, the duration must be at most 5.56.",
+      "Step 5, Equity Reversal Range: The instantaneous drop of about 1% in the S&P 500 and the positive close of 0.3% created an intraday trading range of 1.3 percentage points; therefore, assessing the shock using the daily close conceals half of the actual risk."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Duration approximation is linear and ignores convexity; errors increase with larger shocks. The Hanson and Stein coefficient is the historical average of the relationship between 2-year yields and real forward rates, and the one-to-one transmission of the Dot Plot change to 2-year yields is purely an educational assumption.",
+      "A sharp drop in the VIX during a period when the rate path is trending upward can create a false sense of calm; equity volatility and rate volatility do not necessarily move simultaneously, and committee members' projections are not policy commitments. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the expected rate and path prior to any central bank meeting.",
+    "Calculate the target rate surprise and path surprise separately.",
+    "Update the total portfolio DV01 daily.",
+    "Establish a daily loss limit and derive the allowable duration from it.",
+    "Compare the daily close with the intraday movement range."
+   ],
+   "mistakes": [
+    "Responding to the rate hike itself when the market has already priced it in.",
+    "Ignoring the statement and Dot Plot while focusing solely on the rate decision.",
+    "Judging rate risk based on the tranquility of the VIX index.",
+    "Using duration without accounting for convexity during large shocks."
+   ],
+   "terms": [
+    [
+     "Path Factor",
+     "The component of monetary policy surprise related to changes in future rate path expectations, which largely stems from the committee's statement."
+    ],
+    [
+     "DV01",
+     "The change in the value of a bond portfolio for a one basis point change in yield."
+    ],
+    [
+     "Term Premium",
+     "The premium an investor demands for holding long-term bonds instead of rolling over short-term bonds."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2069,5 +2150,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:16:35+00:00"
+  }
  }
 }

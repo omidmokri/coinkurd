@@ -394,6 +394,180 @@
      "قاعدهٔ تیلور: قاعدهٔ واکنش نرخ سیاستی به شکاف تورم و تولید."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling the Impact of Unexpected CPI Surprises on Uncovered Interest Rate Parity Deviations",
+   "dek": "Understand why exchange rates move contrary to the Uncovered Interest Rate Parity prediction and how inflation surprises amplify this deviation through the expected central bank reaction path; with a step-by-step calculation on November 2026 CPI and the EUR/USD and USD/JPY currency pairs.",
+   "sections": [
+    {
+     "h": "Context: November CPI, Rate Differentials, and a Strong Dollar",
+     "t": [
+      "According to the December 10, 2026 report by the U.S. Bureau of Labor Statistics, the CPI-U decreased by 0.1 percent in November, and annual inflation stood at 3.7 percent; the core index (excluding food and energy) grew by 0.2 percent monthly and 2.9 percent annually.",
+      "A day prior, the Federal Reserve had brought the rate to 4 to 4-1/4 percent; the European Central Bank moved the deposit rate to 2.75 percent on December 17, and the Bank of Japan brought the policy rate to 1.50 percent on December 18. Website data shows that EUR/USD has experienced a -9.14 percent change over the past year and stands at 1.069, while USD/JPY has reached 161.684 with an annual growth of 3.41 percent."
+     ]
+    },
+    {
+     "h": "Concept: Uncovered Interest Rate Parity and Currency Risk Premium",
+     "t": [
+      "Uncovered Interest Rate Parity (UIP) states that the currency of a country with a higher interest rate should theoretically depreciate by the amount of the rate differential in order for the expected deposit return in the two currencies to be equal. The deviation from UIP is the Excess Return of holding a high-yield currency: the rate differential plus the realized change in the value of that currency.",
+      "Fama (1984) showed that most changes in future exchange rates are risk premium changes, and the premium component and the expected future spot rate component are negatively correlated; this is the Forward Premium Puzzle.",
+      "The link to inflation passes through the Taylor rule: if a central bank has an inflation target and responds to higher-than-expected inflation with a rate hike via the Taylor rule, an \"inflation bad news\" becomes \"good news\" for the currency, because it raises the expected path of the rate differential."
+     ]
+    },
+    {
+     "h": "Research Evidence: Price Jumps at the Announcement Moment and the High R-squared of Core Inflation",
+     "t": [
+      "Andersen, Bollerslev, Diebold, and Vega (2003), using six years of high-frequency U.S. dollar exchange rate data, demonstrated that surprises in macroeconomic data announcements generate \"conditional jumps in the mean\", and the impact of bad news is greater than that of good news. Methodological takeaway: the explanatory variable is the standardized surprise, not the raw figure.",
+      "Clarida and Waldman, using 10-minute window data around inflation announcements across 10 countries from July 2001 to March 2005, found that inflation bad news is good news for the nominal exchange rate, and the coefficient of determination (R-squared) for core inflation metrics exceeds 0.25; with a significant difference between inflation-targeting countries and non-inflation-targeting ones.",
+      "Engel (2016) brought two puzzles together: countries with high interest rates have higher expected returns on short-term deposits (a violation of UIP), and at the same time, the currencies of countries with high real interest rates are stronger than what the expected real rate differential would explain."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From CPI Surprise to UIP Deviation",
+     "t": [
+      "1) Construct the surprise with the unrounded figure and a specific consensus: unrounded core CPI was 0.245 percent against an expectation of 0.2 percent, and annual core was 2.9 percent against an expectation of 2.8 percent.",
+      "2) Keep the consensus source constant: for the headline CPI, one source reported an expectation of -0.1 percent and another source reported +0.1 percent; the sign of the surprise changes depending on the source chosen.",
+      "3) Translate the surprise into the expected change in the policy rate (Taylor rule coefficient) and subsequently into the expected change in the rate differential.",
+      "4) Measure the UIP deviation over a fixed horizon (e.g., one year) using the rate differential and the realized change in the currency."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: November Surprise and One-Year UIP Deviation",
+     "t": [
+      "1) Surprises: unrounded headline -0.083 percent versus an expectation of -0.1, meaning +0.017 percentage points; but against the second source's +0.1 percent forecast, it is -0.183 percentage points. Monthly core is +0.045 and annual core is +0.1 percentage points.",
+      "2) Dollar reaction: the dollar index immediately dropped from 104.90 to 104.44 (-0.44 percent) and reached 105.29 by approximately 9:45 AM (+0.37 percent compared to pre-release); a pattern consistent with the dominance of the positive core surprise over the headline.",
+      "3) Translation to the rate: assuming a Taylor rule coefficient of 1.5, a 0.1 percentage point surprise in annual core equals a 0.15 percentage point expected increase in the U.S. policy rate; if this differential persists for supposedly one year, UIP justifies an immediate jump of about 0.15 percent in the dollar.",
+      "4) One-year UIP deviation for the dollar against the euro (approximated with current policy rates): the rate differential of 4.125 minus 2.75 equals 1.375 percentage points; the -9.14 percent change in EUR/USD means the dollar has strengthened by 10.06 percent, whereas UIP expected a 1.375 percent depreciation. The total deviation is approximately 11.435 percentage points.",
+      "5) The same calculation for USD/JPY: a rate differential of 2.625 percentage points and dollar growth of 3.41 percent yields a deviation of 6.035 percentage points. Both deviations align with Fama's puzzle."
+     ]
+    },
+    {
+     "h": "Execution Risks and Pitfalls to Avoid",
+     "t": [
+      "The example calculation is performed using today's policy rates rather than the rates from a year ago; for precise measurement, the money market rate at the beginning of the period must be used. Furthermore, the 10-year U.S. Treasury yield at 5.02 percent does not match the maturity of the policy rate.",
+      "The R-squared above 0.25 in Clarida and Waldman's research applies to multi-minute windows; over longer horizons, other factors (risk aversion, capital flows) dominate.",
+      "The UIP deviation represents a risk-bearing premium and can suddenly reverse during periods of stress. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the surprise using the unrounded figure and a constant consensus source.",
+    "Evaluate headline and core CPI separately; the central bank is more sensitive to core.",
+    "Translate the surprise into the rate differential via the central bank reaction function path.",
+    "Measure the UIP deviation using the rates at the beginning of the period and a fixed horizon.",
+    "Differentiate the instantaneous reaction from the multi-day trend."
+   ],
+   "mistakes": [
+    "Comparing rounded figures with consensus while ignoring decisive decimal places.",
+    "Assuming that higher inflation always weakens the currency.",
+    "Using today's rate differential to explain past returns without mentioning limitations.",
+    "Extrapolating coefficients from minute-by-minute windows to monthly horizons."
+   ],
+   "terms": [
+    [
+     "Uncovered Interest Parity (UIP)",
+     "Uncovered Interest Rate Parity: The expected change in the exchange rate equals the interest rate differential between two countries."
+    ],
+    [
+     "Forward Premium Puzzle",
+     "Forward Premium Puzzle: High-yield currencies often strengthen rather than depreciate."
+    ],
+    [
+     "Inflation Surprise",
+     "Inflation Surprise: The difference between the published figure and forecast consensus."
+    ],
+    [
+     "Taylor Rule",
+     "Taylor Rule: The policy rate reaction function to the inflation and output gap."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکاریی کاریگەریی هەواڵە چاوەڕواننەکراوەکانی CPI لەسەر لادانەکانی یەکسانیی سوودی بێبیمە",
+   "dek": "تێبگە لەوەی کە بۆچی نرخی گۆڕینەوەی دراو پێچەوانەی پێشبینیی یەکسانیی سوودی بێبیمە دەجووڵێت و چۆن سەرسووڕمانی هەڵاوسان، لە ڕێگەی کاردانەوەی چاوەڕوانکراوی بانکی ناوەندییەوە، ئەم لادانە بەهێزتر دەکات؛ بە هەژمارکردنی هەنگاوبەهەنگاو لەسەر CPIی تشرینی دووەمی 2026 و جووتەدراوەکانی یۆرۆ/دۆلار و دۆلار/یەن.",
+   "sections": [
+    {
+     "h": "ژێرخانی بابەت: CPIی تشرینی دووەم، جیاوازیی سوودەکان و دۆلاری بەهێز",
+     "t": [
+      "بەپێی ڕاپۆرتی 10ی کانوونی یەکەمی 2026ی ئیدارەی ئاماری کار لە ئەمریکا، پێوەرەی CPI-U لە تشرینی دووەمدا 0.1 درصد دابەزی و هەڵاوسانی ساڵانە 3.7 درصد بوو؛ پێوەری ناوەکی (بێ خۆراک و ئەنێرجی) 0.2 درصد مانگانە و 2.9 درصد ساڵانە گەشەی کرد.",
+      "ڕۆژێک پێش ئەوە فیدراڵ ڕەزێڤ ڕێژەی سوودی گەیاندبووە 4 تا 4-1/4 درصد؛ بانکی ناوەندیی ئەورووپا لە 17ی کانوونی یەکەمدا ڕێژەی سوودی سپاردەی گەیاندە 2.75 درصد و بانکی ژاپۆن لە 18ی کانوونی یەکەمدا ڕێژەی سوودی سیاسیدەری برد بە 1.50 درصد. داتاکانی ماڵپەڕەکە دەردەخەن کە یۆرۆ/دۆلار لە ساڵێکدا گۆڕانکاریی -9.14 درصدی هەبووە و لەسەر 1.069یە و دۆلار/یەن بە گەشەی ساڵانەی 3.41 درصد گەیشتووەتە 161.684."
+     ]
+    },
+    {
+     "h": "واتا: یەکسانیی سوودی بێبیمە و قەرەبووی مەترسیی دراو",
+     "t": [
+      "یەکسانیی سوودی بێبیمە (UIP) دەڵێت دراوی ئەو وڵاتەی کە ڕێژەی سوودی بەرزترە، دەبێت بە شێوەیەکی چاوەڕوانکراو بە قەد جیاوازیی سوود لاواز ببێتەوە بۆ ئەوەی قازانجی چاوەڕوانکراوی سپاردە لە هەردوو دراودا یەکسان ببنەوە. لادان لە UIP هەمان قازانجی زیادە (Excess Return)ی ڕاگرتنی دراوی پرقازانجە: جیاوازیی سوود کۆی گۆڕانکاریی بەدیهاتووی بەهای ئەو دراوە.",
+      "فاما (1984) دەرخست کە زۆرینەی گۆڕانکارییەکانی نرخەکانی داهاتوو، گۆڕانکارییەکانی قەرەبووی مەترسین و توخمی قەرەبوو و توخمی چاوەڕوانیی نرخی نەقدی داهاتوو هاوکێشەیەکی نەرێنییان هەیە؛ ئەمە هەمان «پەرچەتبەی پێشوەختە» (Forward Premium Puzzle)یە.",
+      "پەیوەندی بە هەڵاوسانەوە لە یاسای تەیلوورەوە تێدەپەڕێت: ئەگەر بانکی ناوەندی ئامانجی هەڵاوسانی هەبێت و بە یاسای تەیلوور وەڵامی هەڵاوسانی سەروو چاوەڕوانی بداتەوە بە بەرزکردنەوەی سوود، «هەواڵی خراپی هەڵاوسان» بۆ دراو «هەواڵی باش»ە، چون ڕێڕەوی چاوەڕوانکراوی جیاوازیی سوود بەرز دەکاتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: هەڵفڕینی نرخ لە ساتی ڕاگەیاندن و ضریبی دیاریکردنی بەرزی هەڵاوسانی ناوەکی",
+     "t": [
+      "ئاندەرسن، بۆلەرسیلف، دیبۆلد و ڤێگا (2003) بە شەش ساڵ داتای لەدایکبووی ساتی نرخی دراوی دۆلار دەرخست کە سەرسووڕمان لە ڕاگەیاندنی داتای گەورەدا «هەڵفڕینی مەرجدار لە تێکڕا» دروست دەکات و کاریگەریی هەواڵی خراپ زیاترە لە هەواڵی باش. پەیامی ڕێبازناسی: گۆڕاوی ڕوونکەرەوە، سەرسووڕمانی پێوەردارکراوە، نەک خودی ژمارەکە.",
+      "کلاریدا و ڤاڵدمەن بە داتای پەنجەرەکانی 10 خولەکیی دەوروبەری ڕاگەیاندنی هەڵاوسان لە 10 وڵاتدا لە تەممووزی 2001 تا ئازاری 2005 بۆیان دەرکەوت کە هەواڵی خراپی هەڵاوسان بۆ نرخی فەرمیی دراو هەواڵی باشە و ضریبی دیاریکردن بۆ پێوەرە ناوەکییەکانی هەڵاوسان لە 0.25 تێپەڕ دەبێت؛ بە جیاوازییەکی ماناوەرگر لەنێوان وڵاتانی خاوەن ئامانجی هەڵاوسان و بێ ئامانج.",
+      "ئینگل (2016) دوو مەەتەڵی خستە پاڵ یەک: وڵاتانی خاوەن ڕێژەی سوودی بەرز قازانجی چاوەڕوانکراوی بەرزتریان لەسەر سپاردە کورتخایەنەکان هەیە (پێشێلکاریی UIP)، و هاوکات دراوی وڵاتانی خاوەن ڕێژەی سوودی ڕاستەقینەی بەرز بەهێزترە لەوەی کە جیاوازیی سوودی ڕاستەقینەی چاوەڕوانکراو ڕوونی دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە سەرسووڕمانی CPIەوە تا لادانی UIP",
+     "t": [
+      "1) سەرسووڕمانەکە بە ژمارەی خرتنەکراو و کۆکبوونێکی دیاریکراو دروست بکە: CPIی ناوەکی بە شێوەی خرتنەکراو 0.245 درصد بەرامبەر بە چاوەڕوانیی 0.2 درصد بوو و ناوەکیی ساڵانە 2.9 درصد بەرامبەر بە چاوەڕوانیی 2.8 درصد.",
+      "2) سەرچاوەی کۆکبوون بە نەگۆڕی بهێڵە: بۆ سەردێڕی CPI، سەرچاوەیەک چاوەڕوانیی -0.1 درصد و سەرچاوەیەکی تر +0.1 درصدی ڕاگەیاندووە; نیشانەی سەرسووڕمانەکە بە هەڵبژاردنی سەرچاوە دەگۆڕێت.",
+      "3) سەرسووڕمانەکە وەگێڕە بۆ گۆڕانکاریی چاوەڕوانکراوی ڕێژەی سیاسی (ضریبی یاسای تەیلوور) و پاشان بۆ گۆڕانکاریی چاوەڕوانکراوی جیاوازیی سوود.",
+      "4) لادانی UIP لە ئاسۆی نەگۆڕدا (بۆ نموونە ساڵێک) بە جیاوازیی سوود و گۆڕانکاریی بەدیهاتووی دراو پێوانە بکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سەرسووڕمانی تشرینی دووەم و لادانی یەکساڵەی UIP",
+     "t": [
+      "1) سەرسووڕمانەکان: سەردێڕی خرتنەکراو -0.083 درصد بەرامبەر بە چاوەڕوانیی -0.1 واتە +0.017 یەکەی درصد؛ بەڵام بەرامبەر بە پێشبینیی +0.1 درصدی سەرچاوەی دووەم، -0.183 یەکەی درصد. ناوەکیی مانگانە +0.045 و ناوەکیی ساڵانە +0.1 یەکەی درصد.",
+      "2) کاردانەوەی دۆلار: شاخصی دۆلار بە خێرایی لە 104.90وە دابەزی بۆ 104.44 (-0.44 درصد) و تاوەکو دەوروبەری کاتژمێر 9:45 گەیشتە 105.29 (+0.37 درصد بەراورد بە پێش بڵاوبوونەوە); قاڵبێک کە گونجاوە لەگەڵ زاڵبوونی سەرسووڕمانی ئەرێنیی ناوەکی بەسەر سەردێڕدا.",
+      "3) وەگێڕان بۆ سەر نرخ: بە ضریبی خەیاڵی 1.5ی یاسای تەیلوور، سەرسووڕمانی 0.1 یەکەیی ناوەکیی ساڵانە هاوتایە لەگەڵ 0.15 یەکەی درصد زیادبوونی چاوەڕوانکراوی ڕێژەی سیاسیی ئەمریکا؛ ئەگەر ئەم جیاوازییە بە خەیاڵی بۆ ماوەی ساڵێک بەردەوام بمێنێت، UIP هەڵفڕینی خێرای نزیکەی 0.15 درصدی دۆلار پاساو دەکات.",
+      "4) لادانی یەکساڵەی UIP بۆ دۆلار بەرامبەر بە یۆرۆ (نزیککردنەوە بە نرخە سیاسییە هەنووکەیییەکان): جیاوازیی سوود 4.125 کەمکردنەوەی 2.75 یەکسانە بە 1.375 یەکەی درصد؛ گۆڕانکاریی -9.14 درصدی یۆرۆ/دۆلار واتە دۆلار 10.06 درصد بەهێزتر بووە، لە کاتێکدا UIP چاوەڕوانیی لاوازبوونی 1.375 درصدی دەکرد. لادانی گشتی نزیکەی 11.435 یەکەی درصدە.",
+      "5) هەمان ژماردن بۆ دۆلار/یەن: جیاوازیی سوود 2.625 یەکەی درصد و گەشەی 3.41 درصدی دۆلار، لادانێکی یەکسان بە 6.035 یەکەی درصد دەدات. هەردوو لادانەکە هاوڕەتان لەگەڵ مەەتەڵی فامادا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "ژماردنی نموونەکە بە نرخە سیاسییەکانی ئەمڕۆ ئەنجام دراوە، نەک نرخەکانی ساڵی پێشوو؛ بۆ پێوانەکردنی ورد دەبێت لە نرخی بازاڕی پارەی سەرەتای ماوەکە کەڵک وەربگیرێت. قازانجی قەواڵەی 10 ساڵەی ئەمریکاش بە 5.02 درصد هاوسەردێڕ نییە لەگەڵ ڕێژەی سیاسیدا.",
+      "ضریبی دیاریکردنی سەروو 0.25 لە توێژینەوەی کلاریدا و ڤاڵدمەن بۆ پەنجەرە چەند خولەکییەکانە؛ لە ئاسۆ درێژترەکاندا، هۆکارەکانی تر (ترس لە مەترسی، ڕژانی سەرمایە) زاڵ دەبن.",
+      "لادانی UIP پاداشتی بەرگەگرتنی مەترسییە و لە سەردەمەکانی گرژی و شڵەژاندا دەتوانێت لەناکاو پێچەوانە ببێتەوە. ئەم بابەتە پەروەردەیییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سەرسووڕمان بە ژمارەی خرتنەکراو و سەرچاوەیەکی کۆکبوونی نەگۆڕ هەژمار بکە.",
+    "سەردێڕ و ناوەکیی CPI بە جیا هەڵسەنگێنە؛ بانکی ناوەندی هەستیارترە بەرامبەر بە ناوەکی.",
+    "سەرسووڕمان لە ڕێڕەوی یاسای وەڵامدانەوەی بانکی ناوەندییەوە بگۆڕە بۆ جیاوازیی سوود.",
+    "لادانی UIP بە نرخەکانی سەرەتای ماوە و ئاسۆی نەگۆڕ پێوانە بکە.",
+    "کاردانەوەی لەدایکبوو جیا بکەرەوە لە ڕەوتی چەند ڕۆژە."
+   ],
+   "mistakes": [
+    "بەراوردکردنی ژمارەی خرتکراو لەگەڵ کۆکبوون و پشتگوێخستنی ژمارە اعشارییە دیاریکەرەکان.",
+    "دانانی ئەو خەیاڵەی کە هەڵاوسانی بەرزتر هەمیشە دراو لاواز دەکاتەوە.",
+    "کەڵکوەرگرتن لە جیاوازیی سوودی ئەمڕۆ بۆ ڕونکردنەوەی قازانجی ڕابردوو بێ ئاماژەکردن بە سنووردارێتییەکە.",
+    "فراوانکردنەوەی ضریبەکانی پەنجەرەی خولەکی بۆ ئاسۆ مانگانەکان."
+   ],
+   "terms": [
+    [
+     "Uncovered Interest Parity (UIP)",
+     "یەکسانیی سوودی بێبیمە: گۆڕانکاریی چاوەڕوانکراوی نرخی دراو یەکسانە بە جیاوازیی سوودی دراوی دوو وڵات."
+    ],
+    [
+     "Forward Premium Puzzle",
+     "مەتەڵی پێشوەختە: دراوە پرقازانجەکان لە جیاتی لاوازبوونەوە، زۆربەی جار بەهێزتر دەبن."
+    ],
+    [
+     "Inflation Surprise",
+     "سەرسووڕمانی هەڵاوسان: جیاوازیی ژمارەی بڵاوکراوە لەگەڵ کۆکبوونی پێشبینییەکان."
+    ],
+    [
+     "Taylor Rule",
+     "یاسای تەیلوور: یاسای وەڵامدانەوەی ڕێژەی سیاسی بۆ کەلێنی هەڵاوسان و بەرهەم."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2140,5 +2314,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:13:37+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:14:51+00:00"
+  }
  }
 }

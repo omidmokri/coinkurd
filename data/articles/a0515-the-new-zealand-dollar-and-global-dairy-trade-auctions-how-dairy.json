@@ -375,6 +375,172 @@
      "حراج دوهفتگی برخط محصولات لبنی که شاخص قیمت آن معیار مرجع قیمت جهانی لبنیات است."
     ]
    ]
+  },
+  "en": {
+   "title": "New Zealand Dollar and Global Dairy Trade Auctions: The Impact of Dairy Prices on NZD",
+   "dek": "Understand how the biweekly Global Dairy Trade auctions transmit to the New Zealand dollar via the terms of trade and export earnings, why this relationship is weaker in the short term than commonly perceived, and how to step-by-step quantify the impact of two consecutive declines in the GDT index in December 2026.",
+   "sections": [
+    {
+     "h": "Context: Two Consecutive GDT Declines and the New Zealand Dollar Near 2009 Lows",
+     "t": [
+      "The Global Dairy Trade (GDT) price index dropped 3% at the December 15, 2026 auction, following a 3.6% drop in the previous auction. Concurrently, the NZD/USD currency pair retreated for the second consecutive day on December 15, trading around 0.5350, a level close to its 2009 lows.",
+      "Data from China, New Zealand's largest dairy buyer, was also weak: retail sales grew by only 0.5% year-over-year compared to a forecast of 0.7%, and industrial production grew by 4.6% against an expectation of 4.9%. On the other side, the U.S. Dollar Index stands at 106.16, up 7.85% over the past year; thus, pressure on the NZD comes from both sides of the equation."
+     ]
+    },
+    {
+     "h": "Concept: Commodity Currency, Terms of Trade, and Dairy's Export Weight",
+     "t": [
+      "The New Zealand dollar is a classic example of a \"commodity currency\". The logic is simple: when the global price of a primary export commodity rises, the terms of trade improve, foreign exchange earnings of exporters and demand for the domestic currency increase, and the real exchange rate strengthens; the reverse occurs during a price drop.",
+      "The weight of dairy in New Zealand's economy amplifies this channel: according to a Sense Partners report for DairyNZ, dairy accounts for 35.8% of merchandise exports and 25.2% of total goods and services exports, with its exports reaching NZD 28.8 billion in the year ending December 2025, while the dairy sector's share of GDP is 2.8%.",
+      "The GDT auction is held every two weeks, and its index change is published almost instantaneously; hence, it is a timed \"data event\" for NZD traders, though its weight must be gauged alongside interest rates, the U.S. dollar, and Chinese data."
+     ]
+    },
+    {
+     "h": "Research Evidence: Strong Long-Term Relationship, Weak Short-Term Forecasting",
+     "t": [
+      "Cashin, Céspedes, and Sahay, in IMF research utilizing global price data for 44 commodities and each country's export share, constructed a monthly commodity export price index for 58 countries over the 1980 to 2002 period. They found a long-term relationship between the real exchange rate and real commodity prices for about two-fifths of commodity-exporting countries and estimated the half-life of adjustment to be around eight months—much shorter than the commonly estimated three- to five-year half-life for purchasing power parity.",
+      "Chen, Rogoff, and Rossi (2010) highlighted the opposite direction: commodity currencies' exchange rates possess surprising and persistent power in forecasting global commodity prices, whereas forecasting exchange rates using commodity prices is far less durable. Their explanation is that exchange rates are highly forward-looking, whereas commodity price fluctuations are more sensitive to short-term demand imbalances.",
+      "The practical takeaway of these two findings is that a sustained trend in dairy prices over a multi-month horizon is reflected in the NZD, but a single auction typically confirms a portion of the information that the foreign exchange market has already priced in."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From Auction Result to NZD Sensitivity",
+     "t": [
+      "Track the GDT index change cumulatively across multiple consecutive auctions rather than just the latest auction result; a multi-auction trend is closer to the long-term impact of the terms of trade.",
+      "Multiply the change in dairy prices by its 35.8% weight in merchandise export prices and its 25.2% weight in total exports to derive the first-order impact on the terms of trade.",
+      "Isolate the U.S. dollar effect: compare the movement of NZD/USD with the change in the dollar index to determine whether the weakness originates from the NZD itself or from dollar strength.",
+      "Control for other commodities and China's cycle; for instance, copper showed a negative change of only 0.94% over the year, so NZD weakness cannot be attributed to a broad decline in industrial commodities."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The Impact of the Two December Auctions on the Terms of Trade",
+     "t": [
+      "1) Cumulative change: A 3.6% drop followed by a 3% drop yields a multiplier of 96.4 times 97 divided by 100, resulting in a cumulative change of -6.49%.",
+      "2) First-order impact on export prices: With dairy's 35.8% weight in merchandise exports, the approximate impact is -2.32%, and with its 25.2% weight in total exports, it is -1.64%, assuming the prices of other exports remain constant.",
+      "3) Income effect: If export volume remains constant and the price drop is applied to the total annual dairy exports of USD 28.8 billion, export earnings decrease by approximately NZD 1.87 billion.",
+      "4) NZD sensitivity scenario: Assuming an elasticity of 0.3 for NZD/USD relative to dairy prices, the approximate impact is -1.95%, and the 0.5350 rate in this scenario reaches approximately 0.5246. This figure is not a forecast; it merely illustrates what combination of elasticity and price change leads to what movement.",
+      "5) Adjustment horizon: With a half-life of about eight months, after 8 months half of the gap between the real exchange rate and the new equilibrium is closed, and after 16 months about 75% is closed; meaning the full impact of the two December auctions, if sustained, manifests over a multi-quarter horizon rather than in a single day."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The 0.3 elasticity is hypothetical and changes across different periods; when the U.S. dollar has strengthened by 7.85% in a year, a large portion of NZD weakness can stem from the dollar, and attributing all of it to dairy is an analytical error.",
+      "Auction trends have previously been protracted: on December 16, 2025, the GDT index dropped by 4.4% for the ninth consecutive auction, and whole milk powder fell 5.7% to an average of USD 3,161 per ton. Relying on a quick rebound after multiple declines, without evidence, is a high-risk assumption.",
+      "The GDT index is a composite of various products, and changes in whole milk powder, butter, or cheese can have differing impacts on farmers' incomes and milk price forecasts. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you calculated the cumulative change of the GDT index over recent auctions?",
+    "Have you adjusted the impact of dairy prices by its export weight?",
+    "Have you isolated the impact of the U.S. Dollar Index from the movement of NZD/USD?",
+    "Have you viewed China's data and other commodity prices alongside the auction result?",
+    "Have you incorporated the multi-month adjustment horizon into your expectations?"
+   ],
+   "mistakes": [
+    "Reacting to a single auction as a structural trend reversal.",
+    "Attributing all NZD weakness to dairy while ignoring U.S. dollar strength.",
+    "Treating the change in the aggregate GDT index as identical to price changes across all dairy products.",
+    "Assuming that commodity prices always lead exchange rates, whereas evidence favors the reverse direction as stronger."
+   ],
+   "terms": [
+    [
+     "Commodity Currency",
+     "A currency whose real rate moves in tandem with the global prices of a country's primary export commodities."
+    ],
+    [
+     "Terms of Trade",
+     "The ratio of a country's export prices to its import prices; its improvement increases foreign exchange earnings and demand for the domestic currency."
+    ],
+    [
+     "Global Dairy Trade (GDT)",
+     "A biweekly online dairy auction whose price index serves as the benchmark reference for global dairy prices."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دۆلاری نیوزیلەند و زۆرینەکانی Global Dairy Trade: کاریگەریی نرخی بەرهەمە شیرەمەنییەکان لەسەر NZD",
+   "dek": "تێبگەن کە چۆن زۆرینە دوو هەفتەیییەکانی Global Dairy Trade لە ڕێگەی پەیوەندیی ئاڵوگۆڕ و داهاتی هەناردەکردنەوە دەگەنە دۆلاری نیوزیلەند، بۆچی ئەم پەیوەندییە لە ماوە کورتدا لەوە لاوازترە کە بە شێوەیەکی باو وەسف دەکرێت، و چۆن هەنگاو بە هەنگاو کاریگەریی دوو دابەزینی بەدوای یەکی پێوەرەی GDT لە کانوونی یەکەمی 2026 بە شێوەی ژمارەیی هەڵسەنگێنن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دوو دابەزینی بەدوای یەکی GDT و دۆلاری نیوزیلەند لە نزیک نزمترین ئاستی ساڵی 2009",
+     "t": [
+      "پێوەرەی نرخی Global Dairy Trade (GDT) لە زۆرینەی 15ی کانوونی یەکەمی 2026 بە ڕێژەی 3% دابەزی؛ دوای دابەزینی 3.6% لە زۆرینەی پێشوودا. هاوکات، جووتپەنای دراوی NZD/USD لە 15ی کانوونی یەکەمدا بۆ دووەمین ڕۆژی بەدوای یەک پاشەکشەی کرد و بە نزیکەی 0.5350 مامەڵەی پێوە کرا؛ ئاستێک کە لە نزمترین ئاستەکانی ساڵی 2009 نزیکە.",
+      "داتاکانی چین، کە گەورەترین کڕیاری بەرهەمە شیرەمەنییەکانی نیوزیلەندە، هەروەها لاواز بوون: فرۆشتنی تاکتاکە تەنها 0.5% گەشەی ساڵانەی هەبوو بەرامبەر بە پێشبینیی 0.7%، و بەرهەمهێنانی پیشەسازی 4.6% گەشەی کرد بەرامبەر بە چاوەڕوانیی 4.9%. لە لایەکی ترەوە، پێوەرەی دۆلاری ئەمەریکا لە ئاستی 106.16 دایە و لە ماوەی ساڵێکدا 7.85% بەرز بووەوە؛ کەواتە فشار لەسەر NZD لە هەردوو لای هاوکێشەکەوە دێت."
+     ]
+    },
+    {
+     "h": "چەمک: دراوی کاڵایی، پەیوەندیی ئاڵوگۆڕ و کێشی بەرهەمە شیرەمەنییەکان لە هەناردەکردندا",
+     "t": [
+      "دۆلاری نیوزیلەند نموونەیەکی کلاسیکی «دراوی کاڵایی» (Commodity Currency)یە. لۆژیکەکە سادەیە: کاتێک نرخی جیهانیی کاڵای هەناردەکراوی سەرەکی بەرز دەبێتەوە، پەیوەندیی ئاڵوگۆڕ (Terms of Trade) باشتر دەبێت، داهاتی دراوی هەناردەکاران و خواست لەسەر پارەی نیشتمانی زیاتر دەبێت و نرخی دراوی ڕاستەقینە بەهێزتر دەبێت؛ پێچەوانەی ئەم ڕێگەیە لە دابەزینی نرخەکاندا ڕودەدات.",
+      "کێشی بەرهەمە شیرەمەنییەکان لە ئابووریی نیوزیلەنددا ئەم ڕێگەیە دیارتر دەکات: لەسەر بنەمای ڕاپۆرتی Sense Partners بۆ DairyNZ، بەرهەمە شیرەمەنییەکان 35.8%ی هەناردەی کاڵایی و 25.2%ی کۆی هەناردەی کاڵا و خزمەتگوزارییەکان پێکدەهێنن و هەناردەکەی لە ساڵی کۆتاییهاتوو لە کانوونی یەکەمی 2025 گەیشتە 28.8 ملیار دۆلاری نیوزیلەند؛ لە کاتێکدا پشکی کەرتی بەرهەمە شیرەمەنییەکان لە بەرهەمی ناوخۆیی گشتی 2.8%ە.",
+      "زۆرینەی GDT هەموو دوو هەفتە جارێک بەڕێوە دەچێت و گۆڕانی پێوەرەکەی بە نزیکەیی بێ دواکەوتن بڵاو دەبێتەوە؛ هەر بۆیە بۆ مامەڵەکارانی NZD «ڕووداوێکی داتایی» کاتدانراوە، بەڵام کێشەکەی دەبێت لە پاڵ سوودی بانکی، دۆلاری ئەمەریکا و داتاکانی چیندا هەڵسەنگێنرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: پەیوەندیی درێژخایەنی بەهێز، پێشبینیی کورتخایەنی لاواز",
+     "t": [
+      "کەشین، سێسپێدس و ساهای (Cashin, Céspedes & Sahay) لە کارنامەی توێژینەوەی سندووقی نێونەتەوەیی پارەدا بە داتاکانی نرخی جیهانیی 44 کاڵا و پشکی هەناردەیی هەر وڵاتێک، پێوەرەی مانگانەی نرخی هەناردەی کاڵاییان بۆ 58 وڵات لە ماوەی ساڵانی 1980 تا 2002 دروست کرد. ئەوان بۆ نزیکەی دوو لەسەر پێنجی وڵاتە هەناردەکارەکانی کاڵا پەیوەندییەکی درێژخایەنیان لە نێوان نرخی دراوی ڕاستەقینە و نرخی ڕاستەقینەی کاڵادا دۆزییەوە و نیوەتەمەنی ڕێکخستنەوەیان بە نزیکەی هەشت مانگ خەمڵاند؛ زۆر کورتتر لە خەمڵاندنی سێ بۆ پێنج ساڵەی باو بۆ یەکسانیی هێزی کڕین.",
+      "چێن، ڕۆگۆف و ڕۆسی (Chen, Rogoff & Rossi, 2010) ئاراستەی پێچەوانەیان ڕوون کردەوە: نرخی دراوی دراوە کاڵاییەکان هێزێکی سەرسوڕهێنەر و بەردەوامی هەیە لە پێشبینیکردنی نرخی جیهانیی کاڵاکاندا، بەڵام پێشبینیکردنی نرخی دراو بە نرخی کاڵا بە ڕێژەیەکی زۆر کەمتر بەردەوامە. ڕوونکردنەوەی ئەوان ئەوەیە که نرخی دراو بە شێوەیەکی بەهێز ئاراستەکراوە بۆ داهاتوو، لە کاتێکدا نوسانی نرخی کاڵا زیاتر هەستیارە بە هاوسەنگ نەبوونی کورتخایەنی خواست.",
+      "پەیامی کرداریی ئەم دوو دۆزینەوەیە ئەوەیە کە ڕەوتی بەردەوامی نرخی بەرهەمە شیرەمەنییەکان لە ئۆفقەی چەند مانگێکدا لە NZD دا دەداتەوە، بەڵام زۆرینەیەکی تاک بە شێوەیەکی گشتی بەشێک لەو زانیارییانە پشتڕاست دەکاتەوە کە بازاڕی دراو پێشتر نرخی بۆ داناوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە ئەنجامی زۆرینە تا هەستیاریی NZD",
+     "t": [
+      "گۆڕانی پێوەرەی GDT بە کۆکراوەیی و لە چەند زۆرینەیەکی بەدوای یەکدا بەدواداچوون بۆ بکەن، نەک تەنها ئەنجامی دوائۆتۆماتیکی زۆرینە؛ ڕەوتی چەند زۆرینەیی نزیکترە لە کاریگەریی درێژخایەنی پەیوەندیی ئاڵوگۆڕ.",
+      "گۆڕانی نرخی بەرهەمە شیرەمەنییەکان لەگەڵ کێشی 35.8% لە نرخی هەناردەی کاڵایی و 25.2% لە کۆی هەناردەدا لێکبدەن بۆ ئەوەی کاریگەریی پلەی یەکەم لەسەر پەیوەندیی ئاڵوگۆڕ دەستکەوێت.",
+      "کاریگەریی دۆلاری ئەمەریکا جیا بکەنەوە: جووڵەی NZD/USD لەگەڵ گۆڕانی پێوەرەی دۆلار بەراورد بکەن بۆ ئەوەی دیار بێت کە لاوازییەکە لە خودی NZD یە یان لە هێزی دۆلارە.",
+      "کاڵاکانی تر و سووڕی چین کۆنتڕۆڵ بکەن؛ بۆ نموونە مس لە ماوەی ساڵێکدا تەنها 0.94% گۆڕانی نەرێنی هەبووە، کەواتە لاوازیی NZD ناکرێت بدرێتە پاڵ دابەزینی بەربڵاوی کاڵاکانی پیشەسازی."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کاریگەریی دوو زۆرینەکەی کانوونی یەکەم لەسەر پەیوەندیی ئاڵوگۆڕ",
+     "t": [
+      "1) گۆڕانی کۆکراوەیی: دابەزینی 3.6% و دواتر 3% واتە ڕێژەی 96.4 لێکدراوی 97 دابەشکراوی 100، کە گۆڕانی کۆکراوەیی 6.49- درصد دەدات.",
+      "2) کاریگەریی پلەی یەکەم لەسەر نرخی هەناردە: بە کێشی 35.8%ی بەرهەمە شیرەمەنییەکان لە هەناردەی کاڵاییدا، کاریگەرییە خەمڵێنراوەکە 2.32- درصدە و بە کێشی 25.2% لە کۆی هەناردەدا، 1.64- درصدە؛ بە مەرجی نەگۆڕمانی نرخی هەناردەکانی تر.",
+      "3) کاریگەریی داهات: ئەگەر قەبارەی هەناردە نەگۆڕ بمێنێت و دابەزینی نرخ بەسەر کۆی هەناردەی ساڵانەی 28.8 ملیار دۆلاری بەرهەمە شیرەمەنییەکاندا جێبەجێ بکرێت، داهاتی هەناردەکردن بە نزیکەی 1.87 ملیار دۆلاری نیوزیلەند کەم دەبێتەوە.",
+      "4) سیناریۆی هەستیاریی NZD: بە کشانی خەمڵێنراوی 0.3 بۆ NZD/USD بەرامبەر بە نرخی بەرهەمە شیرەمەنییەکان، کاریگەرییە خەمڵێنراوەکە 1.95- درصدە و نرخی 0.5350 لەم سیناریۆیەدا دەگاتە نزیکەی 0.5246. ئەم ژمارەیە پێشبینی نییە؛ تەنها دەریدەخات کە چ تێکەڵەیەک لە کشان و گۆڕانی نرخ دەبەێتە هۆی چ جووڵەیەک.",
+      "5) ئۆفقەی ڕێکخستنەوە: بە نیوەتەمەنی نزیکەی هەشت مانگ، دوای 8 مانگ نیوەی کەلێنی نرخی دراوی ڕاستەقینە لەگەڵ هاوسەنگییە نوێیەکەدا دادەخرێت و دوای 16 مانگ نزیکەی 75%؛ واتە کاریگەریی تەواوی دوو زۆرینەکەی کانوونی یەکەم، ئەگەر بەردەوام بێت، لە ئۆفقەی چەند وەرزیدا دەردەکەوێت، نەک لە ڕۆژێکدا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "کشانی 0.3 خەمڵێنراوە و لە ماوە جیاوازەکاندا دەگۆڕێت؛ کاتێک دۆلاری ئەمەریکا لە ماوەی ساڵێکدا 7.85% بەهێزتر بووە، بەشێکی گەورەی لاوازیی NZD دەکرێت لەلایەن دۆلارەوە بێت و دانی تەمامی بەرهەمە شیرەمەنییەکان هەڵەی شیکارییە.",
+      "ڕەوتەکانی زۆرینە پێشتریش درێژ بوونەتەوە: لە 16ی کانوونی یەکەمی 2025 پێوەرەی GDT بۆ نۆیەمین زۆرینەی بەدوای یەک 4.4% دابەزی و شیرهۆرەی وشکی تەواو 5.7% دابەزی و گەیشتە تێکڕای 3161 دۆلار بۆ هەر تەنێک. پشتبەستن بە گەڕانەوەی خێرا دوای چەند دابەزینێک، بێ بوونی بەڵگە، پێشبینییەکی پڕ مەترسییە.",
+      "پێوەرەی GDT تێکەڵەیەکە لە بەرهەمی جیاواز و گۆڕانی شیرهۆرەی وشکی تەواو، کەرە یان پەنیر دەکرێت کاریگەرییەکی جیاوازی هەبێت لەسەر داهاتی جووتیاران و پێشبینیکردنی نرخی شیر. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانی کۆکراوەیی پێوەرەی GDTت لە چەند زۆرینەیەکەی دواییدا ژماردووە؟",
+    "کاریگەریی نرخی بەرهەمە شیرەمەنییەکانت لەگەڵ کێشی هەناردەییەکەیدا ڕێکخستووە؟",
+    "کاریگەریی پێوەرەی دۆلاری ئەمەریکات لە جووڵەی NZD/USD جیا کردووەتەوە؟",
+    "داتاکانی چین و نرخی کاڵاکانی تریت لە پاڵ ئەنجامی زۆرینەدا بینیوە؟",
+    "ئۆفقەی ڕێکخستنەوەی چەند مانگەییت لە چاوەڕوانییەکانتدا لەبەرچاو گرتووە؟"
+   ],
+   "mistakes": [
+    "کاردانەوە بەرامبەر بە زۆرینەیەکی تاک وەک گۆڕانی ڕەوتی درێژخایەن.",
+    "دانی تەمامی لاوازیی NZD بە بەرهەمە شیرەمەنییەکان و پشتگوێخستنی هێزی دۆلاری ئەمەریکا.",
+    "یەکدانانی گۆڕانی پێوەرەی گشتیی GDT لەگەڵ گۆڕانی نرخی هەموو بەرهەمە شیرەمەنییەکان.",
+    "دانانی ئەو خەیاڵەی کە نرخی کاڵا هەمیشە پێش-نیشاندەری نرخی دراوە، لە کاتێکدا شایەتحاڵەکان ئاراستەی پێچەوانە بە بەهێزتر دەزانن."
+   ],
+   "terms": [
+    [
+     "Commodity Currency",
+     "ئەو دراوەی کە نرخی ڕاستەقینەی لەگەڵ نرخی جیهانیی کاڵا هەناردەکراوە سەرەکییەکانی وڵاتدا هاوجووڵە."
+    ],
+    [
+     "Terms of Trade",
+     "ڕێژەی نرخی هەناردە بە نرخی هاوردەی وڵاتێک؛ باشتربوونی داهاتی دراوی و خواست لەسەر پارەی نیشتمانی زیاد دەکات."
+    ],
+    [
+     "Global Dairy Trade (GDT)",
+     "زۆرینەی دوو هەفتەییی هێڵی بەرهەمە شیرەمەنییەکان کە پێوەرەی نرخەکەی پێوەری سەرچاوەیە بۆ نرخی جیهانیی بەرهەمە شیرەمەنییەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1534,5 +1700,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:26:46+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:27:46+00:00"
+  }
  }
 }

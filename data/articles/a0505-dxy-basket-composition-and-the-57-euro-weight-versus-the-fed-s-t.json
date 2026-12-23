@@ -416,6 +416,90 @@
      "مؤلفهٔ مشترک حرکت نرخ‌های ارز در برابر دلار که بخش بزرگی از نوسان جفت‌ارزهای دوجانبه را توضیح می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "DXY basket composition and 57% euro weight: comparison with the Federal Reserve trade-weighted dollar index",
+   "dek": "Understand why the DXY index is more of a mirror to the euro than a benchmark of global dollar strength, and how to quantitatively isolate each currency's share in dollar movement by comparing it to the Federal Reserve trade-weighted index.",
+   "sections": [
+    {
+     "h": "Market context: The 106-handle dollar and the weak euro on the eve of 2027",
+     "t": [
+      "The US Dollar Index (DXY) closed at 106.16 on December 21, 2026, up 2.18% over the past month and 7.85% over the past year. Over the same period, the European Central Bank's EUR/USD reference rate was recorded at 1.069 on December 22, representing a change of -9.14% compared to a year ago. The Japanese yen also remained weak, with USD/JPY reaching 161.684.",
+      "The macro backdrop for this move is clear. November employment reports showed the US economy unexpectedly shedding jobs; nevertheless, the market continued to price in potential rate hikes, pushing the dollar index back above 105. On December 9, the Federal Reserve raised the target range for the federal funds rate by a quarter of a percentage point, bringing it to 4% to 4.25%.",
+      "Around the same time, the Federal Reserve's Nominal Broad Dollar Index stood at 125.8799 on December 18. Having two different figures for the \"value of the dollar\" raises a fundamental question: when it is said that the dollar has strengthened, exactly against which currency basket?"
+     ]
+    },
+    {
+     "h": "Concept: Fixed six-currency basket versus updating trade weights",
+     "t": [
+      "The DXY index, published by ICE, measures the dollar against only six currencies: the euro with a weight of 57.6%, the Japanese yen at 13.6%, the British pound at 11.9%, the Canadian dollar at 9.1%, the Swedish krona at 4.2%, and the Swiss franc at 3.6%. This basket has changed only once since the index's introduction in 1973: in January 1999, when the euro replaced several European currencies.",
+      "Mathematically, DXY is the weighted geometric mean of six exchange rates multiplied by a fixed coefficient of 50.14348112. The exponent of EUR/USD is negative (-0.576) because the dollar is in the denominator in this pair; thus, a decline in the euro pushes the index higher. The base value of the index at inception was 100, with its all-time high at 164.720 in February 1985 and its low at 70.698 in March 2008.",
+      "In contrast, the Fed's broad index encompasses the currencies of 26 economies, with weights calculated based on each country's share of total US bilateral trade in goods and services, updated annually. In the 2026 weights, the euro area holds a weight of 21.007, Mexico 14.801, Canada 12.769, and China 10.891, while Japan weighs 5.182, the UK 5.246, Switzerland 2.975, and Sweden only 0.624."
+     ]
+    },
+    {
+     "h": "Research evidence: Why the Federal Reserve redesigned its index and what the \"dollar factor\" is",
+     "t": [
+      "Loretan (2005) explains in the Federal Reserve Bulletin that Fed staff introduced new indices at the end of 1998 because the euro was set to replace five of the ten currencies in the previous index, and global trade patterns necessitated broader coverage and weights better aligned with US trade. DXY underwent neither of these revisions.",
+      "A 2019 Federal Reserve technical note details the next step: services were incorporated into weighting because the share of services in US exports reached 34% and in imports 19% in 2017 (compared to 28% and 16% in 1999). This weighting change reduced China's share by 5.4 percentage points, from 21.6% to 16.2%. The educational takeaway is that weights are an economic phenomenon, not a fixed contractual arrangement.",
+      "Verdelhan (2018) shows in the Journal of Finance that sorting countries by dollar beta generates a novel cross-section of currency excess returns, and two \"high-minus-low\" risk factors explain between 18% and 80% of the monthly volatility of bilateral exchange rates. This means a large portion of currency movements is common and attributes back to the \"dollar itself.\"",
+      "Lustig, Roussanov & Verdelhan (2014) introduce the \"dollar carry trade\" strategy in the Journal of Financial Economics and demonstrate that its returns compensate for bearing macroeconomic risk by shorting the dollar during bad times. Practical implication: if the goal is to measure this common factor, a basket where more than half consists of a single currency will be a noisy benchmark."
+     ]
+    },
+    {
+     "h": "Analytical framework: Separating the \"dollar story\" from the \"euro story\"",
+     "t": [
+      "Step one, approximate decomposition: For small movements, each currency's share of the DXY change is approximately equal to its weight multiplied by the percentage change of the respective currency pair (logarithmic linear approximation). With the euro's 57.6% weight, any EUR/USD movement accounts for more than half of the index change.",
+      "Step two, comparison with the broad index: If DXY rises while the Fed's broad index remains approximately flat, the driver is likely European (ECB policy or euro area data) rather than global demand for the dollar.",
+      "Step three, coverage assessment: The combined weight of the six DXY currencies in the 2026 broad index is 47.803; meaning more than half of US trade lies outside the DXY basket. Mexico and China alone account for a weight of 25.692 and hold zero share in DXY.",
+      "For analyzing assets sensitive to trade with Mexico, China, or emerging economies (such as export-oriented equities or commodities), the broad index is a more relevant benchmark; for European currency pairs, DXY is practically an inverted version of the euro."
+     ]
+    },
+    {
+     "h": "Example using current data: The euro's share in DXY's one-year growth",
+     "t": [
+      "1) Relative weight of the euro: In the broad index, the euro's weight is 21.007 out of the total 47.803 weight of those same six currencies, meaning the euro's relative share among DXY currencies is about 43.9%; in DXY itself, this share is 57.6%. Thus, DXY overweights the euro by roughly 13.7 percentage points.",
+      "2) Sensitivity to a one percent euro move: With DXY at 106.16, a 1% appreciation of EUR/USD pushes the index down by approximately 0.61 units. The same move shifts the 125.8799 broad index by only about 0.26 units given the euro's 21.007% weight. In other words, DXY's sensitivity to the euro is about 2.3 times higher.",
+      "3) One-year growth decomposition: The one-year change in EUR/USD is -9.14%; given the euro's negative exponent in the formula, its approximate share of DXY growth is 5.26%. USD/JPY has grown by 3.41%, and with a 13.6% weight, accounts for about 0.46%. Out of the total 7.85% growth, 2.13% is attributed to the pound, Canadian dollar, krona, and franc (plus approximation error). Therefore, about 67.0% of DXY's one-year growth merely reflects euro weakness.",
+      "4) One-month horizon: The one-month change in EUR/USD is -2.28%, accounting for a share of about 1.31% in DXY's 2.18% growth; meaning roughly 60.1%. In both short and long horizons, the bulk of \"dollar strength\" in DXY is a narrative about the euro."
+     ]
+    },
+    {
+     "h": "Risk execution and pitfalls to avoid",
+     "t": [
+      "Linear approximation is accurate only for small movements. DXY is a geometric mean, and in large movements, the compounding effect of currency pairs and approximation errors increases; logarithmic returns must be used for precise analysis.",
+      "Data timing is misaligned: DXY in this example corresponds to the December 21 close, the ECB reference rate to December 22, and the Fed index to December 18. In daily comparisons, price-timestamp discrepancies alone can create apparent divergence.",
+      "DXY weights reflect past decades' trade and ignore emerging economies. Drawing conclusions about the \"global dollar\" from DXY alone is a structural error. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before interpreting a DXY move, multiply the EUR/USD change by the 57.6% weight and isolate the euro's contribution.",
+    "Compare the DXY move with the Fed's broad index over the same period.",
+    "Standardize the timestamps and dates of each data point, and avoid comparing closes from different days.",
+    "For assets sensitive to Mexico, China, and emerging markets, treat the broad index as the primary benchmark.",
+    "In large movements, perform the decomposition using logarithmic changes rather than simple percentages."
+   ],
+   "mistakes": [
+    "Equating a \"stronger dollar in DXY\" with a \"stronger dollar against all trading partners.\"",
+    "Ignoring the fact that currency weights in DXY have remained fixed since 1999.",
+    "Comparing the numerical level of DXY with the level of the broad index, while the bases of these two indices differ.",
+    "Drawing causal conclusions from approximate decomposition without examining news and events specific to each currency region."
+   ],
+   "terms": [
+    [
+     "میانگین هندسی وزنی (Weighted Geometric Mean)",
+     "The method of combining exchange rates in DXY where each rate is raised to the power of its weight and multiplied by a fixed coefficient."
+    ],
+    [
+     "شاخص دلار وزنی تجاری گسترده (Broad Trade-Weighted Dollar Index)",
+     "The Federal Reserve index that measures the dollar against the currencies of 26 economies with weights proportional to goods and services trade, updated annually."
+    ],
+    [
+     "عامل دلار (Dollar Factor)",
+     "The common component of exchange rate movements against the dollar that explains a large portion of bilateral currency pair volatility."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2158,5 +2242,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:15:43+00:00"
+  }
  }
 }

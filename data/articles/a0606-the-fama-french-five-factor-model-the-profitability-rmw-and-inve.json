@@ -401,6 +401,170 @@
      "درآمد منهای بهای تمام‌شده، هزینه‌های اداری و بهره، تقسیم بر ارزش دفتری حقوق صاحبان سهام."
     ]
    ]
+  },
+  "en": {
+   "title": "The Fama-French Five-Factor Model: Profitability (RMW) and Investment (CMA) Factors in Practice",
+   "dek": "A theoretical and practical guide to the two factors of Profitability (RMW) and Investment (CMA) in the Fama-French five-factor model; from definitions and research evidence to the step-by-step calculation of operating profitability, asset growth, and the contribution of these two factors to the returns of a hypothetical portfolio in today's market environment.",
+   "sections": [
+    {
+     "h": "Context: The AI Capital Expenditure Wave and the Value Rebound",
+     "t": [
+      "The year 2026 was an exceptional year for corporate investment. According to Bloomberg, in the third quarter, for the first time since 2021, corporate capital expenditure (Capex) exceeded the sum of dividends and share buybacks, although completed buybacks for S&P 500 companies reached a record $825.4 billion in the first three quarters. Earlier that year, it was estimated that the five major U.S. cloud giants would have capital expenditures of nearly $805 billion in 2026; almost double that of 2025.",
+      "Meanwhile, according to AAII charts, the Russell 1000 Value Index is more than 28 percentage points ahead of the Growth Index, and its price-to-earnings ratio at the end of November was 17.0 compared to 17.9 for the Growth Index. According to the site's data, the S&P 500 closed at 7349.16 points on December 21 with a one-year return of 8.48%, the Nasdaq 100 with 11.51%, and the Russell 2000 with 7.49%."
+     ]
+    },
+    {
+     "h": "Concept: RMW and CMA alongside Market, Size, and Value",
+     "t": [
+      "The Fama and French (2015) five-factor model explains the excess return of a stock or portfolio using five factors: market risk premium, size (SMB), value (HML), profitability (RMW), and investment (CMA). The goal of the model, according to the authors themselves, is to capture the patterns of size, value, profitability, and investment in the average stock returns.",
+      "The RMW (Robust Minus Weak) factor is the return of a portfolio of companies with robust operating profitability minus those with weak profitability. Operating profitability is typically defined as: revenue minus cost of goods sold, general and administrative expenses, and interest expense, divided by the book value of equity. The CMA (Conservative Minus Aggressive) factor is the return of companies conservative in investment, i.e., with low asset growth, minus companies that are aggressive in investment.",
+      "The economic logic for both factors stems from the dividend discount valuation model: holding price constant, higher profitability implies higher expected returns, and higher investment (which reduces distributable earnings) implies lower expected returns."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Gross Profitability to the Redundancy of HML",
+     "t": [
+      "Novy-Marx (2013) showed that profitability, measured by gross profit to assets, has roughly the same explanatory power for returns as the book-to-market ratio, and that profitable companies significantly outperform less profitable ones. Cooper, Gulen, and Schill (2008) also found that the annual asset growth rate is a strong predictor of future abnormal returns, even in large-cap stocks.",
+      "Fama and French (2015), by adding these two dimensions, showed that the five-factor model performs better than the 1993 three-factor model, and with the inclusion of profitability and investment factors, the value factor becomes redundant in their sample. The most significant weakness of the model is its inability to explain the low returns of small stocks that behave like aggressive, low-profitability companies.",
+      "Asness, Frazzini, and Pedersen (2019) defined the quality dimension more broadly: a 'Quality Minus Junk' portfolio in a long-term U.S. sample had monthly abnormal returns of 39, 51, and 60 basis points in the CAPM, three-factor, and four-factor models, respectively, and benefited from a 'flight to quality' during crises."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Interpreting RMW and CMA Coefficients of a Portfolio",
+     "t": [
+      "Regress the monthly excess return of the portfolio against the five factors; a positive RMW coefficient means the portfolio is tilted toward profitable companies, and a negative CMA coefficient means it is tilted toward aggressive-investment companies.",
+      "Interpret the residual alpha only after controlling for these two factors; a large portion of what appears to be 'stock-picking skill' can be attributed to the profitability premium or conservative investment.",
+      "During periods of capital expenditure surges, such as the current AI wave, portfolios focused on aggressive-investment companies will have a negative CMA coefficient and, from the model's perspective, lower expected returns; this is a statistical tendency, not a definitive judgment about a specific company.",
+      "Exercise caution with small-cap stocks; this is a known weakness of the model, and the Russell 2000 is more exposed to it than the S&P 500."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Profitability, Asset Growth, and Factor Contribution",
+     "t": [
+      "Step 1, Operating Profitability of two hypothetical companies: Company A with revenue of 500, COGS of 300, administrative expenses of 80, interest of 20, and equity of 400 (all hypothetical million dollars), has an operating profit of 100 and operating profitability of 25%. Company B with revenue of 500, COGS of 380, administrative expenses of 90, interest of 15, and equity of 300, has a profit of 15 and profitability of 5%; A falls into the Robust category and B into the Weak category.",
+      "Step 2, Asset Growth: The hypothetical conservative company increased its assets from 1000 to 1040, and the aggressive company from 1000 to 1350; asset growth of 4% versus 35%.",
+      "Step 3, Today's Investment Intensity: The estimated capital expenditure of cloud giants rose from 765 to 805 billion dollars, i.e., 5.23%, and the forecast for next year is 1.1 trillion (1100 billion) dollars; meaning another 36.65% growth compared to 805. From the CMA perspective, these companies fall into the Aggressive category.",
+      "Step 4, Factor Contribution to the returns of a hypothetical portfolio: If the portfolio's RMW coefficient is 0.3 and its CMA coefficient is -0.5, and we assume the monthly RMW premium is 0.25% and the CMA premium is 0.30%, the RMW contribution is 0.075% and the CMA contribution is -0.15% per month; a total of -0.075% per month or about -0.9% per year. This means the tilt toward aggressive investment has more than neutralized the profitability advantage.",
+      "Step 5, Valuation: The price-to-earnings ratio of 17.0 for the Value Index versus 17.9 for the Growth Index means it is about 5.03% cheaper; a small gap indicating that after the value rally, the differentiation between portfolios comes more from profitability and investment than from price ratios."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Factor premiums are long-term averages and can be negative in short periods; estimated coefficients also change with the time window and variable definitions. Fama and French themselves warned that the redundancy of HML is limited to the 'sample we examined'.",
+      "Accounting data is published with a lag, and using it prematurely creates look-ahead bias; transaction costs and portfolio turnover also consume part of the paper premium. None of the hypothetical numbers in this example are actual estimates of factor premiums. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated operating profitability using a consistent definition and published accounting data.",
+    "I have measured asset growth from consecutive balance sheets without look-ahead bias.",
+    "I have regressed the portfolio return against all five factors, not just the market.",
+    "I have interpreted alpha after controlling for RMW and CMA.",
+    "I have tested the sensitivity of the results to the time window and factor definitions."
+   ],
+   "mistakes": [
+    "Equating profitability with earnings growth or revenue growth.",
+    "Interpreting a negative CMA coefficient as a prediction of loss for a specific company.",
+    "Ignoring the model's weakness in small-cap, aggressive-investment, and low-profitability stocks.",
+    "Using accounting data before its publication date."
+   ],
+   "terms": [
+    [
+     "RMW (Robust Minus Weak)",
+     "Profitability factor: Return of companies with robust operating profitability minus those with weak profitability."
+    ],
+    [
+     "CMA (Conservative Minus Aggressive)",
+     "Investment factor: Return of companies with low asset growth minus companies that are aggressive in investment."
+    ],
+    [
+     "Operating Profitability",
+     "Revenue minus cost of goods sold, administrative expenses, and interest, divided by the book value of equity."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلی پێنج فاکتەری فاما-فەرنچ: فاکتەرەکانی قازانجبەخشی (RMW) و وەبەرهێنان (CMA) لە کرداردا",
+   "dek": "ڕێبەرێکی تیۆری و کرداری بۆ دوو فاکتەری قازانجبەخشی (RMW) و وەبەرهێنان (CMA) لە مۆدێلی پێنج فاکتەری فاما-فەرنچ؛ لە پێناسە و بەڵگە توێژینەوەییەکانەوە تا هەژمارکردنی هەنگاو بە هەنگاوی قازانجبەخشیی کارگێڕی، گەشەی دارایی و پشکی ئەم دوو فاکتەرە لە قازانجی سەبەتەیەکی گریمانەیی لە بۆشایی بازاڕی ئەمڕۆدا.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: شەپۆلی تێچووی سەرمایەیی زیرەکی دەستکرد و گەڕانەوەی بەها",
+     "t": [
+      "ساڵی 2026 بۆ وەبەرهێنانی کۆمپانیاکان ساڵێکی نائاسایی بوو. بەپێی ڕاپۆرتی Bloomberg، لە چارەکی سێیەمدا بۆ یەکەمجار لە 2021 تێچووی سەرمایەیی (Capex) کۆمپانیاکان لە کۆی قازانجی دابەشکراو و کڕینەوەی پشکەکان زیاتر بوو، هەرچەندە کڕینەوەی تەواوکراو لە کۆمپانیاکانی S&P 500 لە سێ چارەکی یەکەمدا گەیشتە ڕیکۆردی 825.4 ملیار دۆلار. پێشتر لە هەمان ساڵدا مەزەندە کرابوو پێنج زەبەلاحی هەوری ئەمریکا لە 2026 نزیکەی 805 ملیار دۆلار تێچووی سەرمایەییان هەبێت؛ نزیکەی دوو هێندەی 2025.",
+      "هاوکات، بەپێی نەخشەکانی AAII، پێوەرەی بەهای ڕاسڵ 1000 زیاتر لە 28 یەکەی سەدی لە پێوەرەی گەشەیی پێشترە و ڕێژەی نرخ بە قازانجی لە کۆتایی نۆڤەمبەر 17.0 بەرامبەر 17.9 بۆ پێوەرەی گەشەیی بوو. بەپێی داتاکانی ماڵپەڕەکە، S&P 500 لە 21ی دیسەمبەر لەسەر 7349.16 یەکە بە قازانجی یەک ساڵەی 8.48٪، ناسداک 100 بە 11.51٪ و ڕاسڵ 2000 بە 7.49٪ داخراون."
+     ]
+    },
+    {
+     "h": "چەمک: RMW و CMA لە تەنیشت بازاڕ، قەبارە و بەها",
+     "t": [
+      "مۆدێلی پێنج فاکتەری فاما و فەرنچ (2015) قازانجی زیادەی پشکێک یان سەبەتەیەک بە پێنج فاکتەر ڕوون دەکاتەوە: قازانجی بازاڕ، قەبارە (SMB)، بەها (HML)، قازانجبەخشی (RMW) و وەبەرهێنان (CMA). ئامانجی مۆدێلەکە، بە وتەی خودی نووسەران، داپۆشینی نەخشەکانی قەبارە، بەها، قازانجبەخشی و وەبەرهێنانە لە تێکڕای قازانجی پشکەکاندا.",
+      "فاکتەری RMW (Robust Minus Weak) قازانجی سەبەتەی کۆمپانیاکانی خاوەن قازانجبەخشیی کارگێڕیی بەهێز کەمکردنەوەی لاوازە. قازانجبەخشیی کارگێڕی بەزۆری بەم شێوەیە پێناسە دەکرێت: داهات کەمکردنەوەی تێچووی تەواوبوو، تێچووە گشتی و کارگێڕییەکان و تێچووی سوو، دابەشکردن بەسەر بەهای دەفتەریی مافی خاوەن پشکەکان. فاکتەری CMA (Conservative Minus Aggressive) قازانجی کۆمپانیا پارێزکارەکان لە وەبەرهێناندا، واتە بە گەشەی دارایی کەم، کەمکردنەوەی کۆمپانیا زۆر وەبەرهێنەرەکانە.",
+      "لۆژیکی ئابووریی هەردوو فاکتەرەکە لە مۆدێلی هەڵسەنگاندنی داشکاندنی قازانجەوە دێت: بە جێگیربوونی نرخ، قازانجبەخشیی زیاتر واتە قازانجی چاوەڕوانکراوی بەرزتر و وەبەرهێنانی زیاتر (کە قازانجی دابەشکراو کەم دەکاتەوە) واتە قازانجی چاوەڕوانکراوی نزمتر."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: لە قازانجبەخشیی گشتی تا بێسوودبوونی HML",
+     "t": [
+      "Novy-Marx (2013) نیشانی دا قازانجبەخشی، بە پێوەری قازانجی گشتی بۆ دارایی، نزیکەی هاوکێشی ڕێژەی بەهای دەفتەری بۆ بازاڕ هێزی ڕوونکردنەوەی قازانجی هەیە و کۆمپانیا قازانجبەخشەکان بە شێوەیەکی بەرچاو قازانجی زیاتریان لە کۆمپانیا کەم قازانجەکان هەیە. Cooper، Gulen و Schill (2008)یش بۆیان دەرکەوت ڕێژەی گەشەی ساڵانەی دارایی پێشبینیکەرێکی بەهێزی قازانجی نائاسایی داهاتووە، تەنانەت لە پشکە گەورەکانیشدا.",
+      "فاما و فەرنچ (2015) بە زیادکردنی ئەم دوو ڕەهەندە نیشانیان دا مۆدێلی پێنج فاکتەری باشتر لە مۆدێلی سێ فاکتەری 1993 کار دەکات و بە هاتنەناوەوەی فاکتەرەکانی قازانجبەخشی و وەبەرهێنان، فاکتەری بەها لە نموونەکەیاندا بێسوود دەبێت. گرنگترین لاوازیی مۆدێلەکە، نەتوانینە لە ڕوونکردنەوەی قازانجی نزمی پشکە بچووکەکان کە وەک کۆمپانیا زۆر وەبەرهێنەر و کەم قازانجەکان ڕەفتار دەکەن.",
+      "Asness، Frazzini و Pedersen (2019) ڕەهەندی کوالێتییان بەرفراوانتر پێناسە کرد: سەبەتەی «کوالێتی کەمکردنەوەی نەکوالێتی» لە نموونەی درێژخایەنی ئەمریکادا قازانجی نائاسایی مانگانەی 39، 51 و 60 خاڵی بنەڕەتی لە مۆدێلەکانی CAPM، سێ فاکتەری و چوار فاکتەری هەبوو و لە قەیرانەکاندا لە «هەڵاتن بەرەو کوالێتی» سوودی وەرگرت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خوێندنەوەی کۆئێفیسیێنتەکانی RMW و CMAی سەبەتەیەک",
+     "t": [
+      "قازانجی مانگانەی زیادەی سەبەتەکە لەسەر پێنج فاکتەرەکە ڕێگرێس بکە؛ کۆئێفیسیێنتی ئەرێنیی RMW واتە سەبەتەکە بەرەو کۆمپانیا قازانجبەخشەکان لارە و کۆئێفیسیێنتی نەرێنیی CMA واتە بەرەو کۆمپانیا زۆر وەبەرهێنەرەکان.",
+      "ئەلفای ماوەتەوە تەنها دوای کۆنترۆڵکردنی ئەم دوو فاکتەرە لێک بدەرەوە؛ بەشێکی گەورەی ئەوەی وەک «شارەزایی هەڵبژاردنی پشک» دەردەکەوێت، دەکرێت قازانجی قازانجبەخشی یان وەبەرهێنانی پارێزکارانە بێت.",
+      "لە سەردەمەکانی بازدانی تێچووی سەرمایەیی، وەک شەپۆلی ئێستای زیرەکی دەستکرد، سەبەتە چڕبووەکان لەسەر کۆمپانیا زۆر وەبەرهێنەرەکان کۆئێفیسیێنتی CMAی نەرێنییان بۆ دەردەکەوێت و لە ڕوانگەی مۆدێلەکەوە، قازانجی چاوەڕوانکراوی کەمتریان هەیە؛ ئەمە لاربوونێکی ئامارییە، نەک حوکمی کۆتایی لەسەر کۆمپانیایەک.",
+      "لە پشکە بچووکەکاندا ئاگادار بن؛ لاوازیی ناسراوی مۆدێلەکە هەر لێرەدایە و ڕاسڵ 2000 زیاتر لە S&P 500 بەرکەوتەی ئەمەیە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قازانجبەخشی، گەشەی دارایی و پشکی فاکتەرەکان",
+     "t": [
+      "هەنگاوی 1، قازانجبەخشیی کارگێڕیی دوو کۆمپانیای گریمانەیی: کۆمپانیای ئەلف بە داهاتی 500، تێچووی تەواوبووی 300، تێچووی کارگێڕیی 80، سووی 20 و مافی خاوەن پشکانی 400 (هەموو ملیۆن دۆلاری گریمانەیین)، قازانجی کارگێڕیی 100 و قازانجبەخشیی کارگێڕیی 25٪ی هەیە. کۆمپانیای ب بە داهاتی 500، تێچووی تەواوبووی 380، تێچووی کارگێڕیی 90، سووی 15 و مافی خاوەن پشکانی 300، قازانجی 15 و قازانجبەخشیی 5٪ی هەیە؛ ئەلف لە لای Robust و ب لە لای Weak جێگیر دەبن.",
+      "هەنگاوی 2، گەشەی دارایی: کۆمپانیا پارێزکارە گریمانەییەکە داراییەکەی لە 1000 بۆ 1040 و کۆمپانیا زۆر وەبەرهێنەرەکە لە 1000 بۆ 1350 بەرز کردووەتەوە؛ گەشەی دارایی 4٪ بەرامبەر 35٪.",
+      "هەنگاوی 3، چڕیی وەبەرهێنانی ئەمڕۆ: مەزەندەی تێچووی سەرمایەیی زەبەلاحە هەورییەکان لە 765 بۆ 805 ملیار دۆلار، واتە 5.23٪، بەرز بووەوە و پێشبینیی ساڵی داهاتوو 1.1 تریلیۆن (1100 ملیار) دۆلارە؛ واتە 36.65٪ گەشەی تر بەراورد بە 805. لە دیدی CMA، ئەم کۆمپانیایانە لە لای Aggressive جێگیر دەبن.",
+      "هەنگاوی 4، پشکی فاکتەرەکان لە قازانجی سەبەتەیەکی گریمانەیی: ئەگەر کۆئێفیسیێنتی RMWی سەبەتەکە 0.3 و کۆئێفیسیێنتی CMAی نەرێنی 0.5 بێت و قازانجی مانگانەی RMW بە 0.25 و CMA بە 0.30٪ دابنێین، پشکی RMW یەکسانە بە 0.075 و پشکی CMA یەکسانە بە 0.15-٪ لە مانگێکدا؛ کۆی 0.075-٪ لە مانگێکدا یان نزیکەی 0.9-٪ لە ساڵێکدا. واتە لاربوون بەرەو وەبەرهێنانی هێرشبەرانە، سوودی قازانجبەخشیی زیاتر لە قەرەبووکردنەوە خەساندووە.",
+      "هەنگاوی 5، هەڵسەنگاندن: ڕێژەی نرخ بە قازانجی 17.0ی پێوەرەی بەها بەرامبەر 17.9ی پێوەرەی گەشەیی واتە نزیکەی 5.03٪ هەرزانتر؛ مەودایەکی بچووک کە نیشانی دەدات دوای بازدانی بەها، جیاوازیی سەبەتەکان زیاتر لە قازانجبەخشی و وەبەرهێنانەوە دێت تا لە ڕێژە قیمەتییەکان."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "قازانجی فاکتەرەکان تێکڕای درێژخایەنن و لە ماوە کورتەکاندا دەکرێت نەرێنی ببن؛ کۆئێفیسیێنتە مەزەندەکراوەکانیش بە پەنجەرەی کاتی و پێناسەی گۆڕاوەکان دەگۆڕێن. فاما و فەرنچ خۆیان هۆشدارییان داوە کە بێسوودبوونی HML بۆ «نموونەیەک کە لێکۆڵینەوەمان کردووە» سنووردارە.",
+      "داتای ژمێریاری بە دواکەوتنەوە بڵاو دەبێتەوە و بەکارهێنانی زووی ئەو داتایە لاریی ڕوانین بۆ داهاتوو دروست دەکات؛ تێچووی مامەڵە و گواستنەوەی سەبەتەش بەشێک لە قازانجی کاغەزی دەخوات. هیچ کام لە ژمارە گریمانەییەکانی ئەم نموونەیە مەزەندەی ڕاستەقینەی قازانجی فاکتەرەکان نییە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "قازانجبەخشیی کارگێڕیم بە پێناسەی یەکسان و داتای ژمێریاریی بڵاوکراوە هەژمار کردووە.",
+    "گەشەی داراییم لە هاوسەنگییە یەک لە دوای یەکەکان و بەبێ ڕوانین بۆ داهاتوو پێواوە.",
+    "قازانجی سەبەتەکەم لەسەر هەر پێنج فاکتەرەکە ڕێگرێس کردووە، نەک تەنها بازاڕ.",
+    "ئەلفام دوای کۆنترۆڵکردنی RMW و CMA لێک داوەتەوە.",
+    "هەستیاریی ئەنجامەکانم بۆ پەنجەرەی کاتی و پێناسەی فاکتەرەکان تاقی کردووەتەوە."
+   ],
+   "mistakes": [
+    "یەکخستنی قازانجبەخشی لەگەڵ گەشەی قازانج یان گەشەی داهات.",
+    "لێکدانەوەی کۆئێفیسیێنتی نەرێنیی CMA وەک پێشبینیکردنی زیانی کۆمپانیایەکی تایبەت.",
+    "پشتگوێخستنی لاوازیی مۆدێلەکە لە پشکە بچووکە زۆر وەبەرهێنەر و کەم قازانجەکاندا.",
+    "بەکارهێنانی داتای ژمێریاری پێش ڕێکەوتی بڵاوکردنەوەی."
+   ],
+   "terms": [
+    [
+     "RMW (Robust Minus Weak)",
+     "فاکتەری قازانجبەخشی: قازانجی کۆمپانیاکانی خاوەن قازانجبەخشیی کارگێڕیی بەهێز کەمکردنەوەی لاواز."
+    ],
+    [
+     "CMA (Conservative Minus Aggressive)",
+     "فاکتەری وەبەرهێنان: قازانجی کۆمپانیاکانی خاوەن گەشەی دارایی کەم کەمکردنەوەی کۆمپانیا زۆر وەبەرهێنەرەکان."
+    ],
+    [
+     "Operating Profitability",
+     "داهات کەمکردنەوەی تێچووی تەواوبوو، تێچووە کارگێڕییەکان و سوو، دابەشکردن بەسەر بەهای دەفتەریی مافی خاوەن پشکەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2105,5 +2269,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:27:48+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:27:54+00:00"
+  }
  }
 }

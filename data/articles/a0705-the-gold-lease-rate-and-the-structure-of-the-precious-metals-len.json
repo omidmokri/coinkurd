@@ -380,6 +380,184 @@
      "رابطه‌ای که قیمت آتی را از قیمت نقد، نرخ بهره، نرخ اجاره و مدت تا سررسید به دست می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Gold Lease Rate and the Structure of the Precious Metals Lending Market",
+   "dek": "Theoretical and Practical Guide to the Gold Lease Rate: Learn how this rate is derived from the differential between the dollar interest rate and the gold forward rate, who participates in the gold lending chain, how research demonstrates its relationship with the convenience yield and warehouse inventories, and what percentage the current implicit rate is from the spot and futures prices.",
+   "sections": [
+    {
+     "h": "Context: USD 3625 Gold, Rising Interest Rates, and Smaller Inventories",
+     "t": [
+      "According to Gulf News on December 21, 2026, spot gold fell 0.9% to USD 3625.57 per ounce, and the February futures contract in the US market traded 1.1% lower at USD 3639.30. Down over 15% year-to-date, gold is on track for its largest annual decline since 2013 and trades about 35% below its historical peak of approximately USD 5595 reached in January. Traders priced in an 85% probability of a 25 basis point rate hike in January.",
+      "On December 9, the Federal Reserve adjusted the target range for the federal funds rate to 4 to 4.25 percent, and according to website data, the US ten-year yield on December 21 stood at 5.02% with the December 22 closing futures price of gold at USD 3607.3, representing a one-year change of -17.78%.",
+      "On the physical side, according to the Metal Charts monthly report, London vault gold inventories in November fell from 316.68 to 314.14 million ounces (a -0.8% change), and registered gold in COMEX warehouses declined by 0.58 million ounces to 14.23 million ounces, which is 3.92% lower than at the beginning of the month. The lease rate is where the dollar interest rate and physical metal scarcity intersect."
+     ]
+    },
+    {
+     "h": "Concept: Lease Rate, Gold Forward Rate, and Convenience Yield",
+     "t": [
+      "The Gold Lease Rate is the interest that the holder of physical gold, typically a central bank, receives for lending the metal. The Gold Forward Offered Rate (GOFO) is the rate paid in a spot-against-gold swap. The basic relationship is: the lease rate is approximately equal to the dollar interest rate minus the gold forward rate; as expressed in the LBMA article, the lease rate is a function of the dollar interest rate and the GOFO rate.",
+      "Therefore, the fair futures price of gold is derived from the spot price using the \"cost of carry\": the spot price multiplied by one plus (the dollar interest rate minus the lease rate) multiplied by time. The higher the lease rate, the smaller the basis between futures and spot, which in a limit state can reach backwardation.",
+      "The market structure is chain-based: central banks are the primary lenders, their gold is lent to intermediaries and bullion banks who may re-lend it, while miners selling forward production, refiners, industrial consumers, and jewelers are on the loan demand side. The lease rate is the return that transforms gold from a \"zero-yielding asset\" into an interest-bearing asset."
+     ]
+    },
+    {
+     "h": "Research Evidence: Lease Rate, Warehouse Inventories, and the 1999 and 2008 Spikes",
+     "t": [
+      "Fama and French (1987) in the Journal of Business demonstrated that the Theory of Storage explains the contemporaneous differential between futures and spot prices, and this differential responds to both the interest rate and seasonal changes in the convenience yield. For 10 out of 21 commodities, they found evidence of predictive power for futures prices.",
+      "Barone-Adesi, Geman, and Theil (2014) in the International Journal of Financial Engineering and Risk Management concluded that the convenience yield of gold is better approximated by the lease rate than by the interest-rate-adjusted differential, and that lease rates have a negative relationship with warehouse inventories; meaning that metal scarcity in warehouses drives the lease rate higher.",
+      "According to Standard Chartered analysts writing in the LBMA publication Alchemist, the major 1999 lease rate spike resulted from the announcement of the Washington Agreement on Gold, and during the 2008 crisis, after peaking at 290 basis points, the lease rate returned to 160 basis points by November 7; during that period, market participants were willing to pay a substantial cost to borrow dollars against gold collateral.",
+      "The World Gold Council (2020) notes that central banks have lent out progressively less gold after 1999 due to low lease rates, and that lease rate spikes have typically been short-lived."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Extracting the Implicit Lease Rate in Four Steps",
+     "t": [
+      "Obtain spot and futures prices simultaneously from a single timestamp source; a time discrepancy of even a few minutes in a volatile market distorts the implicit rate.",
+      "Implicit Gold Forward Rate: (futures price divided by spot price minus one) multiplied by (number of base days in a year divided by remaining days to maturity).",
+      "Implicit Lease Rate: short-term dollar interest rate with the same maturity minus the implicit forward rate.",
+      "Complete the interpretation with physical data: declining registered inventories and London vaults, combined with a high lease rate, indicate a scarcity of deliverable metal.",
+      "The implicit lease rate is sensitive to maturity, the benchmark interest rate, and the selected futures contract; always report these three alongside the figure."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Implicit Lease Rate from December 21 Spot and Futures Prices",
+     "t": [
+      "Step 1 (Futures-Spot Differential): The February contract is at USD 3639.30 and the spot price is USD 3625.57; the differential is USD 13.73 or 0.3787%.",
+      "Step 2 (Annualized Forward Rate): Assuming a simplifying 67 days to delivery for the February contract and a 360-day base, the implicit gold forward rate is 2.035% per annum.",
+      "Step 3 (Implicit Lease Rate): Substituting the midpoint of the federal funds rate range, 4.125%, for the short-term dollar rate, the implicit lease rate is approximately 2.09%. This positive figure indicates that the market foregoes a portion of the dollar interest in order to hold the physical metal.",
+      "Step 4 (Lender Revenue): A hypothetical loan of one metric ton of gold (32,150.75 ounces) valued at approximately USD 116,564,795 at this rate yields about 167.99 ounces of gold as interest over a hypothetical 90-day period.",
+      "Step 5 (Impact on Miner Hedging): The hypothetical one-year forward price calculated via the cost-of-carry formula equals USD 3699.35; if the lease rate were zero, it would be USD 3775.12. Thus, a lease rate of 2.09% reduces the miner's forward-selling premium by USD 75.77 per ounce."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The implicit rate in this example is an approximation: the OTC spot price and the US exchange futures price are two different markets, the days to delivery are approximate, and the federal funds rate is a proxy rather than the exact same-maturity dollar rate. A discrepancy of just a few dollars in prices shifts the implicit rate by dozens of basis points.",
+      "A high lease rate does not necessarily signal price direction; it can stem from temporary scarcity of deliverable metal, counterparty credit costs, or bullion relocation between centers. Borrower credit risk and metal repayment risk also form part of this rate. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Spot and futures prices are obtained simultaneously from specified sources.",
+    "Days to maturity and the day-count convention are stated in the calculation.",
+    "The dollar interest rate is selected with a maturity close to that of the futures contract.",
+    "The implicit rate is interpreted alongside London and COMEX vault inventory data.",
+    "The sensitivity of the result to a few dollars of pricing error has been tested."
+   ],
+   "mistakes": [
+    "Equating the gold forward rate with the lease rate.",
+    "Using non-synchronous spot and futures prices to calculate the implicit rate.",
+    "Interpreting every lease rate spike as a directional signal for gold prices.",
+    "Ignoring credit risk in gold lending and assuming its interest is risk-free."
+   ],
+   "terms": [
+    [
+     "Gold Lease Rate",
+     "The interest received by the lender of physical gold, approximately equal to the dollar interest rate minus the gold forward rate."
+    ],
+    [
+     "GOFO (Gold Forward Offered Rate)",
+     "The spot-against-gold swap rate reflecting the annualized price differential between gold futures and spot."
+    ],
+    [
+     "Convenience Yield",
+     "The implicit yield derived from holding a physical commodity, which in gold is approximated by the lease rate."
+    ],
+    [
+     "Cost of Carry",
+     "The relationship used to derive the futures price from the spot price, interest rate, lease rate, and time to maturity."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێژەی کرێی زێڕ (Gold Lease Rate) و پێکهاتەی بازاڕی قەرزدانی کانزا گرانبەهاکان",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ ڕێژەی کرێی زێڕ: فێربن کە چۆن ئەم ڕێژەیە لە جیاوازیی نێوان ڕێژەی سوودی دۆلار و ڕێژەی فۆرواردی زێڕ بەدەست دێت، کێ لە زنجیرەی قەرزدانی زێڕدا ئامادەیە، توێژینەوەکان چۆن پەیوەندییەکەی لەگەڵ قازانجی هەڵگرتن و کۆگاکراوەکان نیشان دەدەن و ڕێژەی ناڕاستەوخۆی ئەمڕۆ لە نرخی نەقد و ئاییندە چەند لەسەدە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: زێڕی 3625 دۆلاری، ڕێژەی سوودی ڕوو لە هەڵکشان و کۆگاکانی بچووکتر",
+     "t": [
+      "بەپێی ڕاپۆرتی خەلیج تایمز لە 21ی دیسەمبەری 2026، نرخی نەقدی زێڕ بە 0.9% دابەزینەوە گەیشتە 3625.57 دۆلار بۆ هەر ئۆنسێک و گرێبەستی ئاییندەی فێبریوەری لە بازاڕی ئەمریکا بە 1.1% دابەزینەوە بە 3639.30 دۆلار مامەڵەی پێوەکرا. زێڕ بە زیاتر لە 15% دابەزین لە سەرەتای ساڵەوە، لە ڕێگادایە بۆ گەورەترین دابەزینی ساڵانە لە 2013ەوە و نزیکەی 35% لە خوار لوتکەی مێژوویی نزیکەی 5595 دۆلاریی مانگی ژانویەدا وەستاوە. مامەڵەکاران ئەگەری بەرزکردنەوەی 25 خاڵی بنەڕەتیی ڕێژەی سوود لە ژانویەدا بە 85% دەبینی.",
+      "فیدراڵ ڕیزێڤ لە 9ی دیسەمبەر مەودای ئامانجی ڕێژەی فاندسی فیدراڵی بۆ 4 تا 4.25 لەسەد بەرزکردەوە و بەپێی داتای ماڵپەڕەکە، قازانجی دە ساڵەی ئەمریکا لە 21ی دیسەمبەر 5.02% و نرخی کۆتایی ئاییندەی زێڕ لە 22ی دیسەمبەر 3607.3 دۆلار بوو لەگەڵ گۆڕانکاریی ساڵانەی -17.78%.",
+      "لە لایەنی فیزیکییەوە، بەپێی ڕاپۆرتی مانگانەی Metal Charts، کۆگاکراوی زێڕی کۆگاکانی لەندەن لە نۆڤەمبەر لە 316.68 بۆ 314.14 ملیۆن ئۆنس (گۆڕانکاری -0.8%) و زێڕی تۆمارکراو (Registered) لە کۆگاکانی COMEX بە 0.58 ملیۆن ئۆنس کەمبوونەوە گەیشتە 14.23 ملیۆن ئۆنس؛ واتە 3.92% کەمتر لە سەرەتای مانگ. ڕێژەی کرێ ئەو شوێنەیە کە ڕێژەی سوودی دۆلار و دەگمەنیی کانزای فیزیکی یەکتر دەبینن."
+     ]
+    },
+    {
+     "h": "چەمک: ڕێژەی کرێ، ڕێژەی فۆرواردی زێڕ و قازانجی هەڵگرتن",
+     "t": [
+      "ڕێژەی کرێی زێڕ (Gold Lease Rate) ئەو سوودەیە کە خاوەنی زێڕی فیزیکی، بەزۆری بانکێکی ناوەندی، بۆ قەرزدانی کانزاکە وەریدەگرێت. ڕێژەی فۆرواردی زێڕ (Gold Forward Offered Rate یان GOFO) ئەو ڕێژەیەیە کە لە ئاڵوگۆڕی نەقد بە زێڕ دەدرێت. پەیوەندییە بنەڕەتییەکە ئەوەیە: ڕێژەی کرێ نزیکەی یەکسانە بە ڕێژەی سوودی دۆلار کەمکردنەوەی ڕێژەی فۆرواردی زێڕ؛ بە وتەی وتارەکەی LBMA، ڕێژەی کرێ کارکردێکە لە ڕێژەی سوودی دۆلار و ڕێژەی GOFO.",
+      "کەواتە نرخی ئاییندەی دادپەروەرانەی زێڕ لە نرخی نەقد بە «تێچووی هەڵگرتن» (Cost of Carry) بەدەست دێت: نرخی نەقد لێکدانی یەک کۆی (ڕێژەی سوودی دۆلار کەمکردنەوەی ڕێژەی کرێ) لێکدانی ماوە. هەرچەند ڕێژەی کرێ بەرزتر بێت، جیاوازیی ئاییندە و نەقد (Basis) بچووکتر دەبێتەوە و لە دۆخی سنووریدا دەکرێت بگاتە پاشەکشە (Backwardation).",
+      "پێکهاتەی بازاڕ زنجیرەییە: بانکە ناوەندییەکان قەرزدەری سەرەکین، زێڕەکەیان بە نێوەندگیەرەکان و بانکەکانی شمش دەدرێت و ئەوان دەتوانن دووبارە قەرزی بکەنەوە؛ کانگاکاران بە فرۆشتنی پێشوەختەی بەرهەم، پاڵاوگەکان و بەکارهێنەرانی پیشەسازی و زێڕنگەران لە لایەنی داواکاریی قەرزدان. ڕێژەی کرێ ئەو قازانجەیە کە زێڕ لە «سەرمایەی بێ قازانج» دەگۆڕێت بۆ سەرمایەی سووددەر."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: ڕێژەی کرێ، کۆگاکراوی کۆگا و بازدانەکانی 1999 و 2008",
+     "t": [
+      "فاما و فرنچ (1987) لە Journal of Business نیشانیاندا تیۆریی کۆگاکردن (Theory of Storage) جیاوازیی هاوکاتی نرخی ئاییندە و نەقد ڕووندەکاتەوە و ئەم جیاوازییە هەم بە ڕێژەی سوود و هەم بە گۆڕانکارییەکانی وەرزیی قازانجی هەڵگرتن (Convenience Yield) کاردانەوەی دەبێت. ئەوان بۆ 10 کاڵا لە 21 کاڵا بەڵگەی توانای پێشبینیکردنی نرخی ئاییندەیان دۆزییەوە.",
+      "بارۆنە ئادیسی، ژەمان و تیل (2014) لە International Journal of Financial Engineering and Risk Management گەیشتنە ئەو ئەنجامەی کە قازانجی هەڵگرتنی زێڕ بە ڕێژەی کرێ باشتر لە جیاوازیی ڕێکخراو بە ڕێژەی سوود نزیک دەکرێتەوە و ڕێژەی کرێکان لەگەڵ کۆگاکراوی کۆگاکان پەیوەندیی نەرێنییان هەیە؛ واتە دەگمەنیی کانزا لە کۆگادا، ڕێژەی کرێ بەرز دەکاتەوە.",
+      "بە نووسینی شیکارانی ستاندارد چارترد لە گۆڤاری Alchemistی ئەنجومەنی LBMA، بازدانی گەورەی ڕێژەی کرێ لە 1999 ئەنجامی ڕاگەیاندنی ڕێککەوتنی واشنتۆن لەسەر زێڕ بوو و لە قەیرانی 2008 ڕێژەی کرێ دوای لوتکەی 290 خاڵی بنەڕەتی، تا 7ی نۆڤەمبەر بۆ 160 خاڵی بنەڕەتی گەڕایەوە؛ لەو سەردەمەدا چالاکانی بازاڕ ئامادەبوون بۆ قەرزکردنی دۆلار بە بارمتەی زێڕ تێچوویەکی زۆر بدەن.",
+      "ئەنجومەنی جیهانیی زێڕ (2020) بیردەخاتەوە کە بانکە ناوەندییەکان دوای 1999 بەهۆی نزمیی ڕێژەی کرێ کەمتر و کەمتر زێڕیان قەرز داوە و بازدانەکانی ڕێژەی کرێ بەزۆری کورتخایەن بوون."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دەرهێنانی ڕێژەی کرێی ناڕاستەوخۆ لە چوار هەنگاودا",
+     "t": [
+      "نرخی نەقد و ئاییندە لە یەک سات و بە یەک سەرچاوەی کاتی وەربگرن؛ جیاوازیی کاتیی چەند خولەکی لە بازاڕی پڕ لە گۆڕانکاریدا، ڕێژەی ناڕاستەوخۆ تێکدەدات.",
+      "ڕێژەی فۆرواردی ناڕاستەوخۆی زێڕ: (نرخی ئاییندە دابەشکردنی نرخی نەقد کەمکردنەوەی یەک) لێکدانی (ژمارەی ڕۆژەکانی بنەمای ساڵ دابەشکردنی ڕۆژە ماوەکان تا کاتی پێگەیشتن).",
+      "ڕێژەی کرێی ناڕاستەوخۆ: ڕێژەی سوودی کورتخایەنی دۆلار بە هەمان کاتی پێگەیشتن کەمکردنەوەی ڕێژەی فۆرواردی ناڕاستەوخۆ.",
+      "شیکردنەوەکە بە داتای فیزیکی تەواو بکەن: کەمبوونەوەی کۆگاکراوی تۆمارکراو و کۆگاکانی لەندەن، لەگەڵ ڕێژەی کرێی بەرز، نیشانەی دەگمەنیی کانزای شیاوی ڕادەستکردنە.",
+      "ڕێژەی کرێی ناڕاستەوخۆ بەرامبەر بە کاتی پێگەیشتن، ڕێژەی سوودی ڕێنمایی و گرێبەستی ئاییندەی هەڵبژێردراو هەستیارە؛ هەمیشە ئەم سێیە لە تەنیشت ژمارەی ڕاپۆرتەکە بنووسن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕێژەی کرێی ناڕاستەوخۆ لە نرخی نەقد و ئاییندەی 21ی دیسەمبەر",
+     "t": [
+      "هەنگاوی 1 (جیاوازیی ئاییندە و نەقد): گرێبەستی فێبریوەری 3639.30 و نرخی نەقد 3625.57 دۆلارە؛ جیاوازییەکە 13.73 دۆلار یان 0.3787%یە.",
+      "هەنگاوی 2 (ڕێژەی فۆرواردی ساڵانە): بە گریمانەی سادەکاریی 67 ڕۆژ تا ڕادەستکردنی گرێبەستی فێبریوەری و بنەمای 360 ڕۆژ، ڕێژەی فۆرواردی ناڕاستەوخۆی زێڕ 2.035% لە ساڵێکدایە.",
+      "هەنگاوی 3 (ڕێژەی کرێی ناڕاستەوخۆ): ئەگەر ناوەندی مەودای ڕێژەی فاندسی فیدراڵی، 4.125%، جێگەی ڕێژەی دۆلاری کورتخایەن بگرینەوە، ڕێژەی کرێی ناڕاستەوخۆ نزیکەی 2.09%یە. ئەم ژمارەیە بەرزتر لە سفر نیشان دەدات کە بازاڕ بۆ دەستخستنی کانزای فیزیکی، بەشێک لە سوودی دۆلار پشتگوێ دەخات.",
+      "هەنگاوی 4 (داهاتی قەرزدەر): قەرزی گریمانەیی یەک تەن زێڕ (32150.75 ئۆنس) بە بەهای نزیکەی 116564795 دۆلار بەم ڕێژەیە، بۆ 90 ڕۆژی گریمانەیی نزیکەی 167.99 ئۆنس سوود بە شێوەی زێڕ دەدات.",
+      "هەنگاوی 5 (کاریگەری لەسەر پۆششی کانگاکار): نرخی فۆرواردی یەک ساڵەی گریمانەیی بە فۆرمۆلی تێچووی هەڵگرتن یەکسانە بە 3699.35 دۆلار؛ ئەگەر ڕێژەی کرێ سفر بوایە، دەبوو بە 3775.12 دۆلار. کەواتە ڕێژەی کرێی 2.09% خاڵی فرۆشتنی پێشوەختەی کانگاکار 75.77 دۆلار بۆ هەر ئۆنسێک کەم دەکاتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "ڕێژەی ناڕاستەوخۆی ئەم نموونەیە نزیکەییە: نرخی نەقدی بازاڕی دەرەوەی بۆرسە و نرخی ئاییندەی بۆرسەی ئەمریکا دوو بازاڕی جیاوازن، ڕۆژەکانی تا ڕادەستکردن نزیکەییە و ڕێژەی فاندسی فیدراڵی جێگەی ڕێژەی دۆلار بە کاتی پێگەیشتنی یەکسان ناگرێتەوە. جیاوازییەکی چەند دۆلاری لە نرخەکاندا، ڕێژەی ناڕاستەوخۆ چەند دەیەیەک خاڵی بنەڕەتی دەگۆڕێت.",
+      "ڕێژەی کرێی بەرز بە مەرج نییە پەیامی ئاراستەی نرخ بێت؛ دەکرێت بەهۆی دەگمەنیی کاتیی کانزای شیاوی ڕادەستکردن، تێچووی متمانەی لایەنی بەرامبەر یان گواستنەوەی شمش لە نێوان ناوەندەکان بێت. مەترسیی متمانەی قەرزوەرگر و مەترسیی دانەوەی کانزاکەش بەشێکە لەم ڕێژەیە. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی نەقد و ئاییندە هاوکات و لە سەرچاوەی دیاریکراو وەرگیراوە.",
+    "ڕۆژەکانی تا کاتی پێگەیشتن و بنەمای ڕۆژژمێر لە ژماردنەکەدا ئاماژەی پێکراوە.",
+    "ڕێژەی دۆلار بە کاتی پێگەیشتنی نزیک لە گرێبەستی ئاییندە هەڵبژێردراوە.",
+    "ڕێژەی ناڕاستەوخۆ لە تەنیشت داتای کۆگاکراوی کۆگاکانی لەندەن و COMEX شیکراوەتەوە.",
+    "هەستیاریی ئەنجامەکە بە چەند دۆلار هەڵەی نرخ تاقیکراوەتەوە."
+   ],
+   "mistakes": [
+    "یەکزانینی ڕێژەی فۆرواردی زێڕ لەگەڵ ڕێژەی کرێ.",
+    "بەکارهێنانی نرخە ناهاوکاتەکانی نەقد و ئاییندە بۆ ژماردنی ڕێژەی ناڕاستەوخۆ.",
+    "شیکردنەوەی هەر بازدانێکی ڕێژەی کرێ وەک ئاماژەی ئاراستەی نرخی زێڕ.",
+    "پشتگوێخستنی مەترسیی متمانە لە قەرزدانی زێڕ و گریمانەی بێ مەترسیبوونی سوودەکەی."
+   ],
+   "terms": [
+    [
+     "Gold Lease Rate",
+     "ئەو سوودەی کە قەرزدەری زێڕی فیزیکی وەریدەگرێت و نزیکەی یەکسانە بە ڕێژەی سوودی دۆلار کەمکردنەوەی ڕێژەی فۆرواردی زێڕ."
+    ],
+    [
+     "GOFO (Gold Forward Offered Rate)",
+     "ڕێژەی ئاڵوگۆڕی نەقد بە زێڕ کە جیاوازیی نرخی ئاییندە و نەقدی زێڕ بەپێی ڕێژەی ساڵانە نیشان دەدات."
+    ],
+    [
+     "Convenience Yield",
+     "قازانجی ناڕاستەوخۆی بەرهەمی دەستخستنی کاڵای فیزیکی کە لە زێڕدا بە ڕێژەی کرێ نزیک دەکرێتەوە."
+    ],
+    [
+     "Cost of Carry",
+     "پەیوەندییەک کە نرخی ئاییندە لە نرخی نەقد، ڕێژەی سوود، ڕێژەی کرێ و ماوە تا کاتی پێگەیشتن بەدەست دەهێنێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1554,5 +1732,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:16:36+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:18:35+00:00"
+  }
  }
 }

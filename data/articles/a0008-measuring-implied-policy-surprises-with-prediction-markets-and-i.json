@@ -409,6 +409,180 @@
      "عامل «مسیر آیندهٔ سیاست» که بیشتر با بیانیه جابه‌جا می‌شود و بر بازده بلندمدت اثر بزرگ‌تری دارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Implied Policy Surprise via Prediction Markets and Rate Futures",
+   "dek": "Learn how to separate target-rate surprise from the policy path factor using Kalshi and FedWatch probabilities and the Kuttner method, and calculate it step-by-step for the Federal Reserve's December 9, 2026 meeting.",
+   "sections": [
+    {
+     "h": "Context: The Rate Hike That Was Already Priced In",
+     "t": [
+      "In the days leading up to the Federal Reserve's December 9, 2026 meeting, Kalshi and Polymarket traders considered a 25 basis point (bp) hike virtually certain: the \"25bp hike\" option on Kalshi stood at 97 percent, \"hold rate\" at 3 percent, and \"hike over 25bp\" at 2 percent. The CME Group's FedWatch tool, derived from Fed Funds Futures contracts, showed the probability of a quarter-point increase at around 96.3 percent.",
+      "The same source indicates that the market's outlook extended beyond this meeting: FedWatch estimated the probability of two quarter-point hikes by the January 27 meeting at roughly 69 percent. This means what drove the currency and fixed-income markets was no longer the December decision, but the subsequent monetary policy path.",
+      "In the site's data, the US Dollar Index (DXY) closed at 106.16 on December 21, rising 2.18 percent over the month; USD/JPY stood at 161.684 yen on December 22, and the 10-year US Treasury yield was at 5.02 percent on December 21. This article demonstrates how to measure \"implied policy surprise\" from these prices and probabilities."
+     ]
+    },
+    {
+     "h": "Concept: Disentangling the Anticipated Component from the Surprise Component",
+     "t": [
+      "Monetary policy surprise is the difference between the central bank's actual decision and the market expectation just prior to the announcement. To separate the anticipated and unanticipated components of the target rate change, Kuttner utilized the federal funds futures market. Because the monthly futures contract settles on the average rate of the entire month, its price change on the meeting day must be scaled by the factor D/(D−d), where D is the number of days in the month and d is the meeting day.",
+      "The prediction market is the second avenue. Each binary contract pays one dollar upon the occurrence of an outcome, making its price approximately the implied probability of that outcome. By multiplying the probability of each outcome by the magnitude of the rate change and summing them up, the \"expected change\" is obtained, and the surprise equals the actual change minus the expected change.",
+      "The key takeaway is that the surprise is not one-dimensional. Gürkaynak, Sack, and Swanson demonstrated that two factors are required to explain asset responses: the \"current target rate\" factor and the \"future policy path\" factor. The second factor is driven primarily by the statement and forward-looking messaging."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Fed Funds Futures to Kalshi",
+     "t": [
+      "Kuttner's pivotal finding was that the response of bond yields to anticipated rate changes is practically zero, whereas the response to the unanticipated component is large and highly statistically significant. He also showed that the surprising action has little effect on expectations of subsequent near-term actions, which helps explain the failure of the expectations hypothesis at the short end of the yield curve.",
+      "Gürkaynak, Sack, and Swanson showed via a high-frequency event study that both the action and the statement have important yet distinct effects on asset prices, with statements having a much larger impact on long-term Treasury yields. Practical implication: a near-zero surprise in the rate is consistent with a large movement in the 10-year yield and the currency.",
+      "Diercks, Katz, and Wright compared the accuracy of Kalshi's forecasts with survey-based forecasts and other market-based instruments in a Federal Reserve study, examining their responsiveness to economic news and policy signals. In their assessment, prediction markets provide a novel, market-based approach for gauging real-time macroeconomic expectations."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring Surprise in Four Steps",
+     "t": [
+      "Normalize probabilities: In a prediction market, the sum of outcome prices may exceed 100 due to spreads and fees; divide each probability by the grand total.",
+      "Construct the expected change: The sum of the products of each outcome's normalized probability and its rate change magnitude.",
+      "Adjust with federal funds futures: Scale the implied rate change of the current month's contract on the meeting day by the factor D/(D−d) and compare it with the prediction market figure.",
+      "Isolate the path factor: If the rate surprise is near zero yet the 10-year yield or the dollar moves noticeably, attribute the movement to the \"future path\" factor and compare the next meeting's probabilities before and after the announcement."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The December 9 Meeting Surprise",
+     "t": [
+      "Step 1, normalization: The sum of Kalshi's three outcomes equals 102. Thus, the normalized probability of a \"25bp hike\" is 95.10 percent, \"hold rate\" is 2.94 percent, and \"hike over 25bp\" is 1.96 percent.",
+      "Step 2, expected change: If we assume a hypothetical magnitude of 50bp for the \"over 25bp\" outcome, the expected change is 24.76 basis points. The Federal Reserve's actual decision was a quarter-point hike (25bp) from the 3.75 to 4 percent range with a 12 to 0 vote; hence, the prediction market implied surprise is only 0.24 basis points.",
+      "Step 3, FedWatch equivalent: With a 96.3 percent probability for a 25bp hike, the expected change is 24.08 and the surprise is 0.92 basis points. Both methods show the \"current target rate\" surprise to be less than 1 basis point.",
+      "Step 4, Kuttner factor: The meeting took place on the 9th of a 31-day month; therefore, the scaling factor is 1.41. If the implied rate of the December futures contract changes hypothetically by 0.5 basis points on the meeting day, the surprise will be 0.70 basis points, on the same order as the prediction market figure.",
+      "Step 5, path factor: The 69 percent probability of two hikes by January means that prior to the meeting, the market had priced in roughly 17.25 basis points of additional tightening for the next meeting. The 10-year yield is currently at 5.02 percent and DXY is at 106.16; any noticeable movement from these levels on the meeting day cannot be explained by a surprise of less than 1 basis point and must be attributed to a revision of January expectations, i.e., the path factor."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Prediction market prices are not pure probabilities: The 102 percent sum of outcomes in this very example demonstrates that spreads, fees, and low liquidity distort prices. FedWatch also relies on simplifying assumptions, and the two sources reported 97 and 96.3 percent on the exact same day.",
+      "Measuring only the rate surprise while ignoring the path factor turns the picture upside down; as evidence shows, the statement has a larger impact on long-term yields. Furthermore, the reaction of a currency pair like USD/JPY also depends on the monetary policy of the counterpart central bank. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Normalize the probabilities of prediction market outcomes prior to any calculation.",
+    "Compare the prediction market figure with FedWatch or federal funds futures.",
+    "Apply the D/(D−d) factor for the meeting day on monthly futures.",
+    "Record the next meeting's probability before and after the announcement to gauge the path factor.",
+    "Measure the response of the 10-year yield, DXY, and USD/JPY within the same time window."
+   ],
+   "mistakes": [
+    "Interpreting any rate hike as hawkish news, even when it is fully priced in.",
+    "Using raw contract prices without normalizing the sum of outcomes.",
+    "Forgetting the remaining days of the month factor in federal funds futures.",
+    "Attributing currency movement to the rate decision when the statement and path expectation drove it."
+   ],
+   "terms": [
+    [
+     "Monetary Policy Surprise",
+     "The difference between the actual central bank decision and the market expectation just prior to the announcement."
+    ],
+    [
+     "Fed Funds Futures",
+     "A futures contract that settles on the average effective federal funds rate for the month and reflects rate expectations."
+    ],
+    [
+     "Prediction Market",
+     "A market whose binary contract prices roughly indicate the implied probability of an outcome."
+    ],
+    [
+     "Path Factor",
+     "The \"future policy path\" factor, which is driven primarily by the statement and has a larger impact on long-term yields."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی سەرسووڕمانی سیاسەتی ناڕاستەوخۆ لە ڕێگەی بازاڕەکانی پێشبینی و داهاتووی ڕێژەی سوودەوە",
+   "dek": "فێر دەبیت کە چۆن بە ئەگەری Kalshi و FedWatch و ڕێبازی Kuttner، سەرسووڕمانی ڕێژەی ئامانج لە هۆکاری ڕێڕەوی سیاسەت جیا بکەیتەوە و هەژماری بکەیت بۆ کۆبوونەوەی 9ی کانوونی یەکەمی 2026ی فیدراڵی ڕێزێرڤ هەنگاو بە هەنگاو.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزبوونەوەی ڕێژەی سوود کە پێشوەختە نرخەکەی دیاری کرابوو",
+     "t": [
+      "لە ڕۆژانی پێش کۆبوونەوەی 9ی کانوونی یەکەمی 2026ی فیدراڵی ڕێزێرڤ، مامەڵەکارانی Kalshi و Polymarket بەرزبوونەوەی 25 خاڵی بنەڕەتی (bp) بە نزیکەیی دڵنیاکەرەوە دەزانین: بژاردەی «بەرزبوونەوەی 25bp» لە Kalshi لەسەر 97 درصد بوو، بژاردەی «پاراستنی ڕێژە» 3 درصد و «بەرزبوونەوەی زیاتر لە 25bp» 2 درصد. ئامرازی FedWatchی بۆرسەی CME کە لە گرێبەستەکانی داهاتووی پووڵی فیدراڵی (Fed Funds Futures) دەردەهێنرێت، ئەگەری بەرزبوونەوەی یەک لەسەر چواری خاڵی سەدی بە نزیکەی 96.3 درصد نیشان دەدا.",
+      "هەمان سەرچاوە نیشان دەدات کە ڕوانگەی بازاڕ لەو کۆبوونەوەیە تێپەڕیبوو: FedWatch ئەگەری دوو بەرزبوونەوەی یەک لەسەر چواری سەدی تا کۆبوونەوەی 27ی کانوونی دووەم بە نزیکەی 69 درصد مەزن دەپێوا. واتە ئەوەی بازاڕی دراو و قەرزەکانی دەجووڵاند، ئیتر بڕیاری کانوونی یەکەم نەبوو، بەڵکو ڕێڕەوی سیاسەتی دراوی دوای ئەوە بوو.",
+      "لە داتای ماڵپەڕەکەدا، پێوەرەی دراڤی ئەمریکی (DXY) لە 21ی کانوونی یەکەم لەسەر 106.16 داخرا و لە ماوەی مانگێکدا 2.18 درصد بەرز بووەوە؛ USD/JPY لە 22ی کانوونی یەکەم لەسەر 161.684 یەن بوو و قازانجی قەرزەکانی 10 ساڵەی ئەمریکا لە 21ی کانوونی یەکەم لەسەر 5.02 درصد جێگیر بوو. ئەم وتارە نیشان دەدات کە چۆن دەکرێت لەم نرخ و ئەگەراوانە، «سەرسووڕمانی سیاسەتی ناڕاستەوخۆ» بپێورێت."
+     ]
+    },
+    {
+     "h": "چەمک: جیاکردنەوەی بەشی پێشبینیکراو لە بەشی سەرسووڕهێنەر",
+     "t": [
+      "سەرسووڕمانی سیاسەت (Monetary Policy Surprise) جیاوازی بڕیاری ڕاستەقینەی بانکی ناوەندییە لەگەڵ چاوەڕوانی بازاڕ ڕێک پێش ڕاگەیاندنەکە. Kuttner بۆ جیاکردنەوەی بەشی پێشبینیکراو و پێشبینینەکراوی گۆڕانی ڕێژەی ئامانج، لە بازاڕی داهاتووی پووڵی فیدراڵی کەڵکی وەرگرت. لەبەر ئەوەی گرێبەستی داهاتووی مانگانە لەسەر تێکڕای ڕێژەی گشتی مانگەکە یەکلایی دەبێتەوە، گۆڕانی نرخەکەی لە ڕۆژی کۆبوونەوەدا دەبێت بە لێدەرەی D/(D−d) گەورە بکرێت کە D ژمارەی ڕۆژانی مانگ و d ڕۆژی کۆبوونەوەیە.",
+      "بازاڕی پێشبینی (Prediction Market) ڕێگەی دووەمە. هەر گرێبەستێکی دووانەیی (Binary Contract) لە کاتی روودانی ئەنجامەکەدا یەک دۆلار دەدات، بۆیە نرخەکەی بە نزیکەیی ئەگەری ناڕاستەوخۆی ئەو ئەنجامەیە. بە لێدانی ئەگەری هەر ئەنجامێک لە قەبارەی گۆڕانی ڕێژەکە و کۆکردنەوەیان، «گۆڕانی چاوەڕوانکراو» بە دەست دێت و سەرسووڕمانەکە یەکسانە بە گۆڕانی ڕاستەقینە کەمکردنەوەی گۆڕانی چاوەڕوانکراو.",
+      "تێبینی سەرەکی ئەوەیە کە سەرسووڕمان یەک ڕەهەندی نییە. Gürkaynak، Sack و Swanson نیشانیان دا کە بۆ ڕونکردنەوەی کاردانەوەی سامانەکان دوو هۆکار پێویستن: هۆکاری «ڕێژەی ئامانجی ئێستا» و هۆکاری «ڕێڕەوی داهاتووی سیاسەت». هۆکاری دووەم زیاتر بە ڕاگەیەندراو و پەیامە ڕووەو داهاتووەکان دەجووڵێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لە داهاتووی پووڵی فیدراڵی تاوەکو Kalshi",
+     "t": [
+      "دۆزینەوەی سەرەکی Kuttner ئەوە بوو کە کاردانەوەی قازانجی قەرزەکان بەرامبەر گۆڕانکارییە پێشبینیکراوەکانی ڕێژە بە کردەوە سفرە، بەڵام کاردانەوە بۆ بەشی پێشبینینەکراو گەورەیە و لە ڕووی ئامارییەوە زۆر ماناوەدارە. ئەو هەروەها نیشانی دا کە کردارە سەرسووڕهێنەرەکە کاریگەری کەمی لەسەر چاوەڕوانی کردارە نزیکەکانی داهاتوو هەیە و ئەمەش یارمەتی ڕونکردنەوەی شکستهێنانی گریمانەی چاوەڕوانییەکان لە سەرە کورتی چەماوەی قازانج دەدات.",
+      "Gürkaynak، Sack و Swanson بە ڕێبازی ڕووداوی خێرا (High-Frequency Event Study) نیشانیان دا کە هەردوو کردار و ڕاگەیەندراو کاریگەری گرنگ بەڵام جیاوازیان لەسەر نرخی سامانەکان هەیە و ڕاگەیەندراوەکان کاریگەری زۆر گەورەتریان لەسەر قازانجی قەرزە درێژخایەنەکانی گەنجینە هەیە. ئەنجامی پراکتیکی: سەرسووڕمانی نزیک لە سفر لە ڕێژەکەدا، لەگەڵ جووڵەی گەورە لە قازانجی 10 ساڵە و دراودا گونجاوە.",
+      "Diercks، Katz و Wright لە لێکۆڵینەوەی فیدراڵی ڕێزێرڤدا وردبینی پێشبینییەکانی Kalshiـیان لەگەڵ پێشبینی راپرسی و ئامرازەکانی تری بازاڕ بەراورد کرد و کاردانەوەکەیان بۆ سەر هەواڵە ئابوورییەکان و ئاماژە سیاسەتییەکان لێکۆڵەوە. بە هەڵسەنگاندنی ئەوان، بازاڕەکانی پێشبینی ڕێبازێکی بازاڕی و نوێ بۆ پێوانەکردنی دەستبەجێی چاوەڕوانییە گەورەکان دابین دەکەن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانەکردنی سەرسووڕمان لە چوار قۆناغدا",
+     "t": [
+      "ئەگەرەکان ئاسایی بکەنەوە: لە بازاڕی پێشبینیدا کۆی نرخی ئەنجامەکان بەهۆی جیاوازی نرخ (spread) و کرێوە ڕەنگە لە 100 تێپەڕبکات؛ هەر ئەگەرێک دابەشی سەر کۆی گشتی بکە.",
+      "گۆڕانی چاوەڕوانکراو دروست بکە: کۆی ئەنجامی لێدانی ئەگەری ئاساییکراوی هەر ئەنجامێک لە قەبارەی گۆڕانی ڕێژەکەی.",
+      "لەگەڵ داهاتووی پووڵی فیدراڵی هەڵسەنگێنە: گۆڕانی ڕێژەی ناڕاستەوخۆی گرێبەستی مانگی ئێستا لە ڕۆژی کۆبوونەوەدا بە لێدەرەی D/(D−d) قیاس بکە و لەگەڵ ژمارەی بازاڕی پێشبینی بەراورد بکە.",
+      "هۆکاری ڕێڕەو جیا بکەرەوە: ئەگەر سەرسووڕمانی ڕێژە نزیکی سفر بێت بەڵام قازانجی 10 ساڵە یاخود دراو جووڵەی بەرچاوی هەبێت، جووڵەکە بگەڕێنەوە بۆ هۆکاری «ڕێڕەوی داهاتوو» و ئەگەرەکانی کۆبوونەوەی داهاتوو پێش و پاش ڕاگەیاندنەکە بەراورد بکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سەرسووڕمانی کۆبوونەوەی 9ی کانوونی یەکەم",
+     "t": [
+      "هەنگاوی 1، ئاساییکردنەوە: کۆی سێ ئەنجامەکەی Kalshi یەکسانە بە 102. بۆیە ئەگەری ئاساییکراوی «بەرزبوونەوەی 25bp» یەکسانە بە 95.10 درصد، «پاراستنی ڕێژە» 2.94 درصد و «بەرزبوونەوەی زیاتر لە 25bp» یەکسانە بە 1.96 درصد.",
+      "هەنگاوی 2، گۆڕانی چاوەڕوانکراو: ئەگەر بۆ ئەنجامی «زیاتر لە 25bp» قەبارەیەکی خەیاڵی 50bp لەبەرچاو بگرین، گۆڕانی چاوەڕوانکراو 24.76 خاڵی بنەڕەتییە. بڕیاری ڕاستەقینەی فیدراڵی ڕێزێرڤ، بەرزبوونەوەی یەک لەسەر چواری خاڵی سەدی (25bp) لە مەودای 3.75 تا 4 درصد بە دەنگی 12 بەرامبەر 0، بوو؛ بۆیە سەرسووڕمانی ناڕاستەوخۆی بازاڕی پێشبینی تەنها 0.24 خاڵی بنەڕەتییە.",
+      "هەنگاوی 3، هاوتای FedWatch: بە ئەگەری 96.3 درصد بۆ بەرزبوونەوەی 25bp، گۆڕانی چاوەڕوانکراو 24.08 و سەرسووڕمان 0.92 خاڵی بنەڕەتییە. هەردوو ڕێبازەکە، سەرسووڕمانی «ڕێژەی ئامانجی ئێستا» بە کەمتر لە 1 خاڵی بنەڕەتی نیشان دەدەن.",
+      "هەنگاوی 4، لێدەرەی Kuttner: کۆبوونەوە لە ڕۆژی 9ی مانگێکی 31 ڕۆژیدا بوو؛ بۆیە لێدەرەی گەورەکردن 1.41ە. ئەگەر ڕێژەی ناڕاستەوخۆی گرێبەستی داهاتووی کانوونی یەکەم لە ڕۆژی کۆبوونەوەدا بە شێوازێکی گریمانەیی 0.5 خاڵی بنەڕەتی بگۆڕێت، سەرسووڕمان یەکسان دەبێت بە 0.70 خاڵی بنەڕەتی؛ هاوتای ژمارەی بازاڕی پێشبینی.",
+      "هەنگاوی 5، هۆکاری ڕێڕەو: ئەگەری 69 درصدی دوو بەرزبوونەوە تا کانوونی دووەم، واتە پێش کۆبوونەوە بازاڕ نزیکەی 17.25 خاڵی بنەڕەتی بەرزبوونەوەی زیادەی بۆ کۆبوونەوەی داهاتوو نرخ بۆ دانابوو. قازانجی 10 ساڵە ئێستا 5.02 درصد و DXY لەسەر 106.16ە؛ هەر جووڵەیەکی بەرچاو لەم ئاستانە لە ڕۆژی کۆبوونەوەدا، بە سەرسووڕمانی کەمتر لە 1 خاڵی بنەڕەتی ڕوونناکرێتەوە و دەبێت بگەڕێنرێتەوە بۆ پێداچوونەوەی چاوەڕوانی کانوونی دووەم، واتە هۆکاری ڕێڕەو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بمێنیت",
+     "t": [
+      "نرخی بازاڕی پێشبینی ئەگەری پەتی نییە: کۆی 102 درصدی ئەنجامەکان لەم نموونەیەدا نیشان دەدات کە جیاوازی نرخ، کرێ و کەمبوونی نەقدینەیی، نرخەکان تێکدەدات. FedWatchـیش گریمانەی ئاسانکارانەی هەیە و دوو سەرچاوە لە هەمان ڕۆژدا 97 و 96.3 درصدیان ڕاگەیاندووە.",
+      "پێوانەکردنی تەنها سەرسووڕمانی ڕێژە و پشتگوێخستنی هۆکاری ڕێڕەو، وێنەکە پێچەوانە دەکاتەوە؛ هەروەک چۆن بەڵگەکان نیشان دەدەن ڕاگەیەندراو کاریگەری گەورەتری لەسەر قازانجی درێژخایەن هەیە. هەروەها کاردانەوەی جووتە دراوێک وەک USD/JPY بە سیاسەتی بانکی ناوەندی لایەنی بەرامبەریشەوە دەبەسترێتەوە. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئەگەری ئەنجامەکانی بازاڕی پێشبینی پێش هەر هەژمارکردنێک ئاسایی بکەرەوە.",
+    "ژمارەی بازاڕی پێشبینی لەگەڵ FedWatch یاخود داهاتووی پووڵی فیدراڵی بەراورد بکە.",
+    "لە داهاتووی مانگانەدا، لێدەرەی D/(D−d) بۆ ڕۆژی کۆبوونەوە جێبەجێ بکە.",
+    "ئەگەری کۆبوونەوەی داهاتوو پێش و پاش ڕاگەیاندن تۆمار بکە بۆ ئەوەی هۆکاری ڕێڕەو هەڵسەنگێنرێت.",
+    "کاردانەوەی قازانجی 10 ساڵە، DXY و USD/JPY لە هەمان پەنجەرەی کاتیدا بپێوە."
+   ],
+   "mistakes": [
+    "لێکدانەوەی هەر بەرزبوونەوەیەکی ڕێژە وەک هەواڵێکی تەسککەرەوە، تەنانەت کاتێک بە تەواوی نرخەکەی بۆ دانراوە.",
+    "بەکارهێنانی نرخی خاوی گرێبەستەکە بێ ئاساییکردنەوەی کۆی ئەنجامەکان.",
+    "لەبیرکردنی لێدەرەی ڕۆژە ماوەکانی مانگ لە داهاتووی پووڵی فیدراڵیدا.",
+    "پاشکۆکردنی جووڵەی دراو بۆ بڕیاری ڕێژە، لە کاتێکدا ڕاگەیەندراو و چاوەڕوانی ڕێڕەو جووڵاندوویەتی."
+   ],
+   "terms": [
+    [
+     "Monetary Policy Surprise",
+     "جیاوازی بڕیاری ڕاستەقینەی بانکی ناوەندی لەگەڵ چاوەڕوانی بازاڕ ڕێک پێش ڕاگەیاندن."
+    ],
+    [
+     "Fed Funds Futures",
+     "گرێبەستی داهاتوویەک کە لەسەر تێکڕای ڕێژەی کاریگەری پووڵی فیدراڵی لە مانگدا یەکلایی دەبێتەوە و چاوەڕوانی ڕێژە نیشان دەدات."
+    ],
+    [
+     "Prediction Market",
+     "بازاڕێک کە نرخی گرێبەستە دووانەییەکانی بە نزیکەیی ئەگەری ناڕاستەوخۆی ئەنجامێک نیشان دەدەن."
+    ],
+    [
+     "Path Factor",
+     "هۆکاری «ڕێڕەوی داهاتووی سیاسەت» کە زیاتر بە ڕاگەیەندراو دەجووڵێت و کاریگەری گەورەتری لەسەر قازانجی درێژخایەن هەیە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2083,5 +2257,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:21:12+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:21:22+00:00"
+  }
  }
 }

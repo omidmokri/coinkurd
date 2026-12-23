@@ -379,6 +379,174 @@
      "پوزیشن خرید شلوغ؛ تمرکز بخش بزرگی از بهرهٔ باز در موقعیت خرید گروهی با رفتار مشابه که خروج هم‌زمان آن پرهزینه است."
     ]
    ]
+  },
+  "en": {
+   "title": "Managed Money positioning in the Gold and Silver COT report: The risk of exiting crowded long positions",
+   "dek": "A theoretical and practical guide to reading Managed Money positioning in the Commitments of Traders report, assessing the crowding of Gold and Silver long positions, and estimating the scale of selling pressure in a simultaneous exit scenario, using data from the December 14, 2026 report.",
+   "sections": [
+    {
+     "h": "Context: Overbought Gold and net-short Silver in the latest COT report",
+     "t": [
+      "COMEX Gold closed at $3607.3 on December 22, 2026; a one-week change of -3.5%, one-month of 2.61%, and one-year of -17.78%. Silver closed at $40.977 with a weekly change of -4.57% and a one-year change of -38.7%. The Dollar Index is at 106.16, having grown 2.18% in one month.",
+      "Based on the CFTC Futures-Only report for December 14, analyzed by GoldSilver, Managed Money held 132,002 long contracts and 24,373 short contracts in standard COMEX Gold; a net long of 107,629 contracts. In Silver, the same group held 14,078 long contracts and 18,506 short contracts, representing a net short of 4,428 contracts.",
+      "Total Open Interest for Gold in the same report was 364,820 contracts, an increase of 12,295 contracts, or 3.49%, compared to December 8. Note that COT data pertains to the report date, while the prices above correspond to one week later; this time lag is part of the interpretation risk."
+     ]
+    },
+    {
+     "h": "Concept: Managed Money, position crowding, and exit risk",
+     "t": [
+      "In the CFTC Disaggregated report, a \"Managed Money\" entity is a registered Commodity Trading Advisor (CTA), a registered Commodity Pool Operator (CPO), or an unregistered fund identified by the CFTC that executes organized futures trades on behalf of clients. This group is primarily trend-following and sensitive to capital flows, thus serving as a proxy for \"speculative money\" in the metals market.",
+      "A crowded long position is a situation where a large share of open interest is held by a group with similar behavior. The primary risk is a simultaneous exit: if a catalyst such as a strengthening dollar or an increase in margin requirements triggers position closures, the counterparty must provide liquidity, which is usually only achieved at a price discount.",
+      "Three basic metrics for crowding: the ratio of Managed Money net position to total open interest, the long-to-short ratio of the same group, and the notional value of positions. Each COMEX Gold futures contract is equivalent to 100 troy ounces; therefore, the notional value is calculated by multiplying the number of contracts by 100 and the price."
+     ]
+    },
+    {
+     "h": "Research evidence: Hedging pressure, liquidity demand, and the margin spiral",
+     "t": [
+      "Bessembinder (Review of Financial Studies, 1992) showed that the returns of currency and agricultural futures contracts vary with the net position of hedgers, and his results support \"hedging pressure\" as a determinant of the futures risk premium. Practical takeaway: The composition of positions contains information about the risk premium.",
+      "Kang, Rouwenhorst, and Tang (Journal of Finance, 2020) found that short-term position changes are primarily driven by the liquidity demand of non-commercial traders, while long-term changes stem from the hedging demand of commercials, and these two components affect expected returns with opposite signs. This means that when speculators close positions rapidly, they are essentially \"buying\" liquidity and paying for it in the price.",
+      "Brunnermeier and Pedersen (Review of Financial Studies, 2009) demonstrated that margin requirements are destabilizing under certain conditions, and that market liquidity and funding liquidity reinforce each other; a mechanism that can turn the exit of a large leveraged group into a chain reaction of forced selling."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps to assess exit risk",
+     "t": [
+      "Step one, assess crowding relatively: Divide the Managed Money net position by total open interest and compare it to the multi-year history of the same ratio, rather than an absolute number.",
+      "Step two, observe the balance between sides: A high long-to-short ratio means there are few short sellers to act as counterparties when longs exit.",
+      "Step three, convert the exit scenario into dollar value: Multiply a hypothetical percentage of long positions by the contract size and price to make the potential selling volume comparable to market depth.",
+      "Step four, monitor catalysts: A rising Dollar Index, increasing real interest rates, and changes in exchange margin requirements are common catalysts for simultaneous position closures."
+     ]
+    },
+    {
+     "h": "Example using today's data: Gold crowding and the sensitivity of a hypothetical 25% exit",
+     "t": [
+      "Step 1, share of open interest: Managed Money gross long position is 36.18% and net is 29.50% of the 364,820 Gold contracts in open interest.",
+      "Step 2, long-to-short ratio: In Gold, there are 5.42 long contracts for every short contract, and 0.76 in Silver; this means long crowding is concentrated in Gold, while Silver has a completely different structure.",
+      "Step 3, notional value: At a price of $3607.3 and 100 ounces per contract, the Managed Money long position has a notional value of approximately $47.62 billion.",
+      "Step 4, hypothetical 25% exit scenario: Closing one-quarter of longs equals 33,000.5 contracts, equivalent to 9.05% of open interest and approximately $11.90 billion in notional value that the counterparty must absorb.",
+      "Step 5, Silver: A decrease of 1,589 in longs and 561 in shorts deepened the net short by 1,028 contracts; in Silver, the dominant risk is not the exit of crowded longs, but the probability of short covering if the trend reverses."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The COT report is a snapshot of a specific day and is published with a delay; the price may have already reflected part of the position change before publication. Also, the futures-only report does not include options contracts or over-the-counter trades.",
+      "The categories of the Traditional (Non-Commercial) report and the Disaggregated (Managed Money) report are not identical; for example, the non-commercial long share in the traditional report is 59.4% of open interest, which is not interchangeable with the 36.18% share of Managed Money.",
+      "Position crowding is a necessary condition for a costly exit, not a prediction of its timing; assess it alongside macro catalysts and market depth. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you identified the reference date of the COT report and its gap to the price data?",
+    "Have you calculated the Managed Money net position as a percentage of open interest?",
+    "Have you examined the long-to-short ratio for Gold and Silver separately?",
+    "Have you estimated the notional value of the exit scenario using contract size and current price?",
+    "Have you placed macro catalysts like the Dollar Index and real rates alongside position data?"
+   ],
+   "mistakes": [
+    "Reading raw contract numbers without normalizing by open interest.",
+    "Equating the non-commercial category of the traditional report with the Managed Money of the disaggregated report.",
+    "Converting position crowding into a timing signal, while crowding can persist for a long time.",
+    "Generalizing the Gold situation to Silver without noting that the position structure of the two markets is different."
+   ],
+   "terms": [
+    [
+     "Managed Money",
+     "Managed Money; CTAs, CPOs, and identified funds that trade in futures on behalf of clients."
+    ],
+    [
+     "Open Interest",
+     "Open Interest; the number of open futures contracts that have not yet been settled or closed."
+    ],
+    [
+     "Crowded Long",
+     "Crowded long position; the concentration of a large portion of open interest in the long position of a group with similar behavior, whose simultaneous exit is costly."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پۆزیشنی Managed Money لە ڕاپۆرتی COTـی زێڕ و نقرە: مەترسیی کشاندنەوەی پۆزیشنە کڕینە قەرەباڵغەکان",
+   "dek": "ڕێنمایی زۆردار و کرداریی خوێندنەوەی پۆزیشنی بەڕێوەبەرانی پارە (Managed Money) لە ڕاپۆرتی پابەندبوونی مامەڵەکەران، پێوانەکردنی ڕادەی قەرەباڵغیی پۆزیشنە کڕینەکانی زێڕ و نقرە و مەزەندەکردنی قەبارەی فشاری فرۆشتن لە سیناریۆی کشاندنەوەی هاوکاتدا، لەگەڵ داتاکانی ڕاپۆرتی ١٤ی کانوونی یەکەمی ٢٠٢٦.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: زێڕی زۆرکڕدراو و نقرەی خاوێن فرۆشراو لە دواین ڕاپۆرتی COT",
+     "t": [
+      "زێڕی COMEX لە ڕێکەوتی ٢٢ی کانوونی یەکەمی ٢٠٢٦ لەسەر ٣٦٠٧.٣ دۆلار داخرا؛ گۆڕانی هەفتانە -٣.٥ درصد، مانگانە ٢.٦١ درصد و ساڵانە -١٧.٧٨ درصد. نقرە لەسەر ٤٠.٩٧٧ دۆلار داخرا بە گۆڕانی هەفتانەی -٤.٥٧ درصد و ساڵانەی -٣٨.٧ درصد. هەروەها نیشاندەری دۆلار لەسەر ١٠٦.١٦ یەکە جێگیرە و لە ماوەی یەک مانگدا ٢.١٨ درصد گەشەی کردووە.",
+      "لەسەر بنەمای ڕاپۆرتی تەنها-ئاتیی CFTC بۆ ١٤ی کانوونی یەکەم کە GoldSilver لێکۆڵینەوەی بۆ کردووە، بەڕێوەبەرانی پارە لە زێڕی ستانداردی COMEXـدا ١٣٢,٠٠٢ گرێبەستی کڕین و ٢٤,٣٧٣ گرێبەستی فرۆشتنیان هەبوو؛ واتە کڕینی خاوێنی ١٠٧,٦٢٩ گرێبەست. لە نقرەدا هەمان گرووپ ١٤,٠٧٨ گرێبەستی کڕین و ١٨,٥٠۶ گرێبەستی فرۆشتنی هەبوو کە کڕینی خاوێن بریتییە لە ٤,٤٢٨ گرێبەستی فرۆشتن.",
+      "سوودی کراوەی گشتیی زێڕ لە هەمان ڕاپۆرتدا ٣٦٤,٨٢٠ گرێبەست بوو کە بەراورد بە ٨ی کانوونی یەکەم ١٢,٢٩٥ گرێبەست، واتە ٣.٤٩ درصد، زیادبوونی هەبوو. سەرنج بدەن کە داتای COT پەیوەندیی بە ڕۆژی ڕاپۆرتەوە هەفتەیەکی دواترە؛ هەر ئەم مەودای کاتە بەشێکە لە مەترسیی لێکدانەوەکە."
+     ]
+    },
+    {
+     "h": "چەمک: بەڕێوەبەرانی پارە، قەرەباڵغیی پۆزیشن و مەترسیی کشاندنەوە",
+     "t": [
+      "لە ڕاپۆرتی پۆلێنکراوی CFTCـدا، «بەڕێوەبەری پارە» ڕاوێژکاری مامەڵەی کاڵاییی تۆمارکراو (CTA)، بەڕێوەبەری سندوقی کاڵاییی تۆمارکراو (CPO) یان سندوقێکی تۆمارنەکراوە کە CFTC ناسیوێتییەتی و بە نوێنەرایەتیی کڕیاران، مامەڵەی ڕێکخراوی ئاتی ئەنجام دەدات. ئەم گرووپە زۆرتر ڕەوتڕەو و هەستیارە بە ئاراستەی سەرمایە و لەبەر همین هۆکارە نوێنەری «پوولی سفتەبازانە» لە بازاری فلزاتدا پێکدێنێت.",
+      "پۆزیشنی کڕینی قەرەباڵغ (Crowded Long) دۆخێکە کە پشکێکی گەورەی سوودی کراوە لە دەستی گرووپێکدایە بە ڕفتاری هاوشێوە. مەترسییە سەرەکییەکە، کشاندنەوەی هاوکاتە: ئەگەر هاندەرێک وەکو بەهێزبوونی دۆلار یان بەرزبوونەوەی بارمتە ببێتە هۆی داخستنی پۆزیشنەکان، لایەنی بەرامبەر دەبێت نقدینگی دابین بکات و ئەم کارە بەشێوەیەکی گشتی تەنها بە پێدانی خاڵی نرخی ئەنجام دەدرێت.",
+      "سێ پێوەری بنەڕەتی بۆ قەرەباڵغی: ڕێژەی پۆزیشنی خاوێنی بەڕێوەبەرانی پارە بۆ سوودی کراوەی گشتی، ڕێژەی کڕین بۆ فرۆشتنی هەمان گرووپ، و بەهای ناوییی پۆزیشنەکان. هەر گرێبەستێکی ئاتیی زێڕی COMEX یەکسانە بە ١٠٠ ئۆنسی تروا؛ کەواتە بەهای ناویی لە ئەنجامی لێکدانی ژمارەی گرێبەستەکان لە ١٠٠ و نرخ بەدەست دێت."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: فشاری داپۆشینی مەترسی، داواکاریی نقدینگی و خولی بارمتە",
+     "t": [
+      "بەسمبیندر (Review of Financial Studies، 1992) دەرخستی کە داهاتی گرێبەستەکانی ئاتیی دراو و کشتوکاڵ لەگەڵ پۆزیشنی خاوێنی داپۆشەرەکان دەگۆڕێت و ئەنجامەکانی پشتگیری لە «فشاری داپۆشینی مەترسی» وەکو هۆکاری یەکلاکەرەوەی قازانجی ئاتی دەکەن. پەیامی کرداری: تێکەڵەی پۆزیشنەکان زانیاری لەبارەی قازانجی مەترسییەوە لەخۆ گرتووە.",
+      "کانگ، ڕۆنەوۆرست و تانگ (Journal of Finance، 2020) بۆیان دەرکەوت کە گۆڕانکارییە کورتخایەنەکانی پۆزیشن لە بنەڕەتدا لە داواکاریی نقدینگیی مامەڵەکەری ناپیشەسازییەوە سەرچاوە دەگرن، لە کاتێکدا گۆڕانکارییە درێژخایەنەکان لە داواکاریی داپۆشینی مەترسیی بازرگانەکانەوە دێن، و ئەم دوو بەشە بە نیشانەی پێچەوانە کاریگەری لەسەر داهاتی پێشبینیکراو دەکەن. واتە کاتێک سفتەبازەکان بە خێرایی پۆزیشنەکە دەبەنەوە، لە ڕاستیدا نقدینگی «دەکڕن» و تێچووەکەی لە نرخدا دەدەن.",
+      "برۆنەرمایێر و پێدەرسەن (Review of Financial Studies، 2009) دەرخستیان کە مەرجەکانی بارمتە لە بارودۆخێکی ناجێگیرکەردا هەن و شیاویی نقدینگیی بازار و شیاویی نقدینگیی دابینکردنی دارایی یەکدی بەهێز دەکەن؛ ڕێکارێک کە کشاندنەوەی گرووپێکی گەورەی قەرزاری دەتوانێت بگۆڕێت بۆ زنجیرەیەک لە فرۆشتنی زۆرەملێ."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ پێوانەکردنی مەترسیی کشاندنەوە",
+     "t": [
+      "هەنگاوی یەکەم، قەرەباڵغی بە ڕێژەیی هەڵسەنگێنن: پۆزیشنی خاوێنی بەڕێوەبەرانی پارە دابەشی سەر سوودی کراوەی گشتی بکەن و لەگەڵ پێشینەی چەندساڵەی هەمان ڕێژە بەراوردی بکەن، نەک لەگەڵ ژمارەیەکی ڕەها.",
+      "هەنگاوی دووەم، هاوسەنگیی هەردوولا ببەنین: ڕێژەی بەرزی کڕین بۆ فرۆشتن واتە فرۆشیارە کورتخایەنە کەمەکان هەن کە لە کشاندنەوەی کڕیاراندا، ببنە لایەنی بەرامبەر.",
+      "هەنگاوی سێیەم، سیناریۆی کشاندنەوە بکەن بە بەهای دۆلاری: لەسەدەیەکی گریمانەیی لە پۆزیشنە کڕینەکان لە قەبارەی گرێبەست و نرخدا بدەن تاوەکو قەبارەی فرۆشتنی ئەگەری لەگەڵ قوڵایی بازاردا گونجاو بێت.",
+      "هەنگاوی چوارەم، هاندەرەکان بەدواداچوون بکەن: گەشەی نیشاندەری دۆلار، بەرزبوونەوەی سوودی ڕاستەقینەی بانکی و گۆڕانی بارمتەی بۆرسە لە هاندەرە باوەکانی داخستنی هاوکاتی پۆزیشنەکانن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەرەباڵغیی زێڕ و هەستیاریی کشاندنەوەی ٢٥ درصدی گریمانەیی",
+     "t": [
+      "هەنگاوی ١، پشک لە سوودی کراوە: پۆزیشنی کڕینی خاوێننەبڕاوی بەڕێوەبەرانی پارە ٣٦.١٨ درصد و خاوێنەکەی ٢٩.٥٠ درصد لە سوودی کراوەی ٣٦٤,٨٢٠ گرێبەستی زێڕە.",
+      "هەنگاوی ٢، ڕێژەی کڕین بۆ فرۆشتن: لە زێڕدا ٥.٤٢ گرێبەستی کڕین بەرامبەر هەر گرێبەستی فرۆشتن و لە نقرەدا ٠.٧٦؛ واتە قەرەباڵغیی کڕین لە زێڕدا چڕ بووەتەوە و نقرە پێکهاتەیەکی تەواو جیاوازی هەیە.",
+      "هەنگاوی ٣، بەهای ناویی: بە نرخی ٣٦٠٧.٣ دۆلار و ١٠٠ ئۆنس بۆ هەر گرێبەستێک، پۆزیشنی کڕینی بەڕێوەبەرانی پارە نزیکەی ٤٧.٦٢ ملیار دۆلار بەهای ناویی هەیە.",
+      "هەنگاوی سێیەم، سیناریۆی کشاندنەوەی گریمانەیی ٢٥ درصدی: داخستنی یەک لەسەر چواری کڕینەکان یەکسانە بە ٣٣٠٠٠.٥ گرێبەست، بەرامبەر بە ٩.٠٥ درصدی سوودی کراوە و نزیکەی ١١.٩٠ ملیار دۆلار بەهای ناوییە کە دەبێت لایەنی بەرامبەر ئەوە هەڵمژێت.",
+      "هەنگاوی ٥، نقرە: کەمبوونەوەی ١,٥٨٩ گرێبەستی کڕینەکان و ٥٦١ گرێبەستی فرۆشتنەکان، فرۆشتنی خاوێنی ١,٠٢٨ گرێبەست قووڵتر کردەوە؛ لە نقرەدا مەترسیی زاڵ، نەک کشاندنەوەی کڕیارە قەرەباڵغەکان، بەڵکو ئەگەری داپۆشینی فرۆشتن (Short Covering) لە حاتی گۆڕانی ئاراستەدایە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بپارێزرێت",
+     "t": [
+      "ڕاپۆرتی COT وێنەی ڕۆژێکی دیاریکراوە و بە دواکەوتنەوە بڵاو دەبێتەوە؛ نرخ لەوانەیە پێش بڵاوکردنەوە بەشێک لە گۆڕانی پۆزیشنەکە پیشان بدات. هەروەها ڕاپۆرتی تەنها-ئاتی، گرێبەستەکانی ئاختیار و مامەڵەکانی دەرەوەی بۆرسە ناگرێتەوە.",
+      "پۆلێنکردنەکانی ڕاپۆرتی نەریتی (ناپیشەسازی) و ڕاپۆرتی پۆلێنکراو (بەڕێوەبەری پارە) وەک یەک نیین؛ بۆ نموونە پشکی کڕینی ناپیشەسازییەکان لە ڕاپۆرتی نەریتییدا ٥٩.٤ درصدی سوودی کراوەیە کە لەگەڵ پشکی ٣٦.١٨ درصدی بەڕێوەبەرانی پارەدا جێگەی گرتنەوە نییە.",
+      "قەرەباڵغیی پۆزیشن مەرجی پێویستە بۆ کشاندنەوەی تێچووزۆر، نەک پێشبینیکردنی کاتەکەی؛ ئەوە لە تەنیشت هاندەرە مەزنەکان و قوڵایی بازارەوە هەڵسەنگێنن. ئەم بابەتە پەروەردەیییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پشکە مێژووییەی ڕاپۆرتی COT و مەوداکەی تا داتای نرخ دیاری کردووە؟",
+    "پۆزیشنی خاوێنی بەڕێوەبەرانی پارەتان بە شێوەی ڕێژەی سەدەیی لە سوودی کراوە هەژمار کردووە؟",
+    "ڕێژەی کڕین بۆ فرۆشتن بۆ زێڕ و نقرە بە جیا پشکنیوە؟",
+    "بەهای ناویی سیناریۆی کشاندنەوەتان بە قەبارەی گرێبەست و نرخی ڕۆژ مەزەندە کردووە؟",
+    "هاندەرە مەزنەکان وەک نیشاندەری دۆلار و سوودی ڕاستەقینە لە تەنیشت داتاکانی پۆزیشنەوە دانراون؟"
+   ],
+   "mistakes": [
+    "خوێندنەوەی ژمارەی خاوی گرێبەستەکان بە بێ نەرمالکردن لەگەڵ سوودی کراوە.",
+    "بە یەک زانینی دەستەی ناپیشەسازیی ڕاپۆرتی نەریتی لەگەڵ بەڕێوەبەرانی پارەی ڕاپۆرتی پۆلێنکراو.",
+    "گۆڕینی قەرەباڵغیی پۆزیشن بۆ نیشاندەری کاتدانان، لە کاتێکدا قەرەباڵغی دەتوانێت بۆ ماوەیەکی درێژ بەردەوام بێت.",
+    "گشتاندنی دۆخی زێڕ بۆ سەر نقرە بە بێ سەرنجدان بەوەی کە پێکهاتەی پۆزیشنی دوو بازارەکە جیاوازە."
+   ],
+   "terms": [
+    [
+     "Managed Money",
+     "بەڕێوەبەرانی پارە؛ CTAکان، CPOکان و سندوقە ناسراوەکان کە بە نوێنەرایەتیی کڕیاران لە ئاتیدا مامەڵە دەکەن."
+    ],
+    [
+     "Open Interest",
+     "سوودی کراوە؛ ژمارەی گرێبەستە ئاتییە کراوەکان کە هێشتا یەکلا نەبوونەتەوە یان نەبەستراون."
+    ],
+    [
+     "Crowded Long",
+     "پۆزیشنی کڕینی قەرەباڵغ؛ چڕبوونەوەی بەشێکی گەورەی سوودی کراوە لە پۆزیشنی کڕینی گرووپێکدا بە ڕفتاری هاوشێوە کە کشاندنەوەی هاوکاتی تێچووی زۆری دەبێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2081,5 +2249,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:12:45+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:12:56+00:00"
+  }
  }
 }

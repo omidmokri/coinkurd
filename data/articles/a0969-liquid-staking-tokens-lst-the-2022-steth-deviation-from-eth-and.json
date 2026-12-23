@@ -425,6 +425,182 @@
      "استیکینگ اهرمی؛ وام‌گیری تکراری با وثیقهٔ stETH و استیک مجدد برای افزایش بازده."
     ]
    ]
+  },
+  "en": {
+   "title": "Liquid Staking Tokens (LST): The stETH-to-ETH Deviation in 2022 and Liquidity Risk",
+   "dek": "Learn why a liquid staking token like stETH, despite its one-to-one backing by Ether, traded up to 8 percent below ETH during the 2022 crisis, what factors fuel its basis, and how to quantify the liquidity risk of the exit queue today.",
+   "sections": [
+    {
+     "h": "Context: The 1.45 Million Ether Exit Queue and the Return of the Liquidity Question",
+     "t": [
+      "According to a December 15, 2026 report by The Block, approximately 1.45 million Ether were in the staking exit queue, while the entry queue stood at 336,825 Ether; the exit queue was more than four times the entry queue, and validators faced an estimated 26-day wait for exit, compared to about six days for entry. However, 44.5 million Ether, equivalent to 36.4 percent of the circulating supply, remained staked; compared to 29.8 percent at the beginning of the year.",
+      "Ether was trading at approximately $1,385 on that same day, with a quarterly decline of nearly 43 percent and a 55 percent year-to-date drop. According to data recorded on the site, Ether closed at $1546.79 on December 22, which is 11.68 percent higher than December 15, but still with a year-on-year change of -48.6 percent. Bitcoin was also at $48033.77 on the same day."
+     ]
+    },
+    {
+     "h": "Concept: LST, Staking Basis, and Two Paths to ETH Conversion",
+     "t": [
+      "A Liquid Staking Token (LST) is a derivative representing a share of staked tokens in a Proof-of-Stake blockchain; a user receives stETH tokens by depositing Ether into Lido, which accumulates staking rewards and can be used in the secondary market, for example, as collateral on Aave or for trading on Curve. The price difference between the LST and the underlying asset is called the \"Liquid Staking Basis.\"",
+      "An LST holder has two paths to reach ETH: withdrawal from the protocol, which depends on the exit queue and waiting time, or immediate sale in the secondary market, which depends on liquidity depth. When the first path is closed or prolonged and there are many forced sellers, the secondary market price can fall significantly below the backing value; this deviation is liquidity risk, not necessarily the credit risk of the backing."
+     ]
+    },
+    {
+     "h": "Research and Historical Evidence: The June 2022 Crisis and Determinants of the Basis",
+     "t": [
+      "In June 2022, according to FXStreet, the stETH discount reached a record 8 percent on the Monday before the June 14 report; it was usually 2 to 3 percent before that and had jumped to 5 percent on May 12. The market value of stETH dropped from about $10 billion at the beginning of May to $4 billion. Celsius held 409,260 stETH tokens worth about $470 million, Three Arrows withdrew nearly $400 million in stETH and ETH from Curve in May and then sold 38,900 stETH (about $45 million) at a 5.6 to 5.9 percent discount; Lido held about one-third of all staking deposits at that time.",
+      "According to The Block on the same day, every stETH had been issued with a one-to-one backing of staked Ether on the Beacon Chain, but staked Ether was not withdrawable until Ethereum's transition to Proof-of-Stake; meaning the withdrawal path was effectively closed. The stETH pool on Curve had reached a ratio of 20 percent ETH and 80 percent stETH, and wallets attributed to Three Arrows sold more than 56,000 stETH; stETH was trading nearly 7 percent below ETH.",
+      "Sharnofsky and Jahanshahlou (2025, Journal of Futures Markets) provided the first economic analysis of LSTs and documented the significant change in the basis over time: the basis widens when the protocol yield is low relative to direct staking, crypto returns are more volatile, and secondary market liquidity is low; and it narrows with greater investor attention and positive sentiment. They also showed that LSTs have a significant and growing share in the price discovery of the underlying asset.",
+      "Xiong et al. in a preprint (arXiv) identified 442 leveraged staking positions with stETH over 963 days with a volume of 537,123 Ether and showed in stress tests that this strategy exacerbates the risk of chain liquidations. Tzinis and Zindros (2023, WTSC workshop of Financial Cryptography) also showed that the fungibility of delegated stakes exacerbates the principal-agent problem between the depositor and the validator."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring the Liquidity Risk of an LST",
+     "t": [
+      "Track the ratio of the exit queue to the entry queue and the exit waiting time; these two determine the time cost of the withdrawal path.",
+      "Convert the secondary market discount to an equivalent annual rate to make it comparable with the staking yield and opportunity cost.",
+      "Assess holder concentration; in 2022, several large holders under pressure, such as Celsius and Three Arrows, were forced sellers.",
+      "Evaluate leveraged positions with LST collateral separately; in these, the price discount is multiplied by the leverage ratio and may lead to liquidation.",
+      "According to the findings of Sharnofsky and Jahanshahlou, high market volatility and low secondary market liquidity simultaneously widen the basis; the same combination seen in volatile weeks."
+     ]
+    },
+    {
+     "h": "Example Based on Today's Data: Exit Queue, Discount, and Leverage",
+     "t": [
+      "Step 1, Queue Imbalance: 1.45 million Ether in the exit queue versus 336,825 Ether in the entry queue gives a ratio of 4.30 and a gap of 1,113,175 Ether. The value of the exit queue at today's price of $1546.79 is approximately $2242.85 million.",
+      "Step 2, Expected Price: If an LST trades at a hypothetical 1 percent discount and the exit takes 26 days, a buyer who buys the discount and waits for withdrawal earns an equivalent annual yield of 14.18 percent. The more this number exceeds the staking yield, the greater the forced selling pressure or the lack of arbitrage capital.",
+      "Step 3, 2022 Scale: An 8 percent discount on Celsius's 409,260 stETH is equivalent to 32,740.8 Ether and about $37.6 million on its $470 million value. Selling 38,900 stETH at a 5.6 to 5.9 percent discount means foregoing 2,178.4 to 2,295.1 Ether. The market value of stETH also shrank from $10 billion to $4 billion, i.e., 60 percent.",
+      "Step 3b, Implied Rate of Actual Trades: Trading 17,780 stETH for 16,625 ETH shows a rate of 0.9350 and a 6.50 percent discount, and trading 38,900 stETH for 36,718.64 ETH shows a rate of 0.9439 and a 5.61 percent discount; both are consistent with the reported range. In a pool with 80 percent stETH, each unit of ETH was against 4 units of stETH.",
+      "Step 4, Leverage Effect: In a hypothetical leveraged staking position with 3x leverage, an 8 percent discount means a 24 percent drop in initial capital from the collateral valuation, without the price of ETH changing.",
+      "Step 5, Staking Growth: The share of staked Ether has increased from 29.8 to 36.4 percent of the supply, i.e., 6.6 percentage points; more assets have become dependent on the liquidity of the exit path."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The December 15 report provided two figures for the exit queue (about 1.45 million in the text and a peak of about 1.5 million on December 11); calculations were performed with the 1.45 million figure. The 1 percent discount and 3x leverage are hypothetical, and the source did not report today's stETH discount figure.",
+      "An LST discount can be both a sign of transient liquidity pressure and a real risk to the protocol, validator, or smart contract; distinguishing between these is not possible without examining the queues, holder concentration, and protocol governance. The finding by Tzinis and Zindros shows that delegation risk in LST is spread among all holders. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have checked the ratio of the exit queue to the entry queue and the exit waiting time.",
+    "I have converted the secondary market discount to an equivalent annual rate.",
+    "I have assessed the concentration of large holders and leveraged positions with LST collateral.",
+    "I have observed the secondary market liquidity depth before relying on immediate sales.",
+    "I have evaluated the smart contract and validator risk separately from liquidity risk."
+   ],
+   "mistakes": [
+    "Equating one-to-one backing with a one-to-one price in the secondary market.",
+    "The stETH and ETH leverage loop without stress testing for a multi-percent discount.",
+    "Ignoring the exit queue waiting time in portfolio liquidity calculations.",
+    "Interpreting every discount as a risk-free arbitrage opportunity."
+   ],
+   "terms": [
+    [
+     "Liquid Staking Token (LST)",
+     "Liquid Staking Token; a derivative that represents a share of staked assets and is tradable in the secondary market."
+    ],
+    [
+     "Liquid Staking Basis",
+     "Liquid Staking Basis; the price difference between a staking token and its underlying cryptocurrency."
+    ],
+    [
+     "Exit Queue",
+     "Exit Queue; the list of Ether waiting to exit staking, which determines the time to reach ETH."
+    ],
+    [
+     "Leverage Staking",
+     "Leveraged Staking; iterative borrowing with stETH collateral and re-staking to increase yield."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "تۆکنە ستەیکینگە نەقدشونەوەکان (LST): لادانی stETH لە ETH لە 2022 و مەترسیی نەقدینەیی",
+   "dek": "فێرببن کە بۆچی تۆکنێکی ستەیکینگەی نەقدشونەوە وەک stETH، سەرەڕای پشتیوانیی یەک بە یەکی ئەتەر، لە قەیرانی 2022 دا تاوەکو 8 درصد ژێر ETH مامەڵەی پێوە کر کرا، درزی نرخەکەی (Basis) بە دەزگای چ هۆکارێک بەڕێوە دەچێت، و چۆن مەترسیی نەقدینەی ڕیزەی دەرچوون بکەنە ژمارە.",
+   "sections": [
+    {
+     "h": "ژێرخانی بابەت: ڕیزەی دەرچونی 1.45 ملیۆن ئەتەری و گەڕانەوەی پرسیاری نەقدینە",
+     "t": [
+      "بە پێی ڕاپۆرتی 15ی کانوونی یەکەمی 2026ی The Block، نزیکەی 1.45 ملیۆن ئەتەر لە ڕیزەی دەرچوون لە ستەیکینگدا بوو، لە کاتێکدا ڕیزەی چوونەژوورەوە 336,825 ئەتەر بوو؛ ڕیزەی دەرچوون زیاتر لە چوار هێندەی ڕیزەی چوونەژوورەوە بوو و سەلمێنەرەکان ڕووبەڕووی چاوەڕوانییەکی مەزەندەکراوی 26 ڕۆژی بوونەوە بۆ دەرچوون، لە بەرامبەر نزیکەی شەش ڕۆژ بۆ چوونەژوورەوە. لەگەڵ ئەوەشدا 44.5 ملیۆن ئەتەر، بەرامبەر بە 36.4 درصدی خستنەڕووی لە گەڕاندا، هێشتا لە ستەیکینگدا بوو؛ لە بەرامبەر 29.8 درصد لە سەرەتای ساڵدا.",
+      "ئەتەر لە هەمان ڕۆژدا نزیکەی 1,385 دۆلار مامەڵەی پێوە دەکرا، لەگەڵ دابەزینی سێ مانگەی نزیکەی 43 درصد و دابەزینی 55 درصدی لە سەرەتای ساڵەوە. بە پێی داتاکانی تۆمارکراو لە ماڵپەڕەکەدا، ئەتەر لە 22ی کانوونی یەکەمدا لەسەر 1546.79 دۆلار داخرا، واتە 11.68 درصد بەرزتر لە 15ی کانوونی یەکەم، بەڵام هێشتا لەگەڵ گۆڕانی یەک ساڵەی -48.6 درصد. بیتکۆینیش لە هەمان ڕۆژدا لەسەر 48033.77 دۆلار بوو."
+     ]
+    },
+    {
+     "h": "چەمک: LST، درزی ستەیکینگ و دوو ڕێڕەوی گۆڕان بۆ ETH",
+     "t": [
+      "تۆکنەی ستەیکینگەی نەقدشونەوە (Liquid Staking Token) مشتەقێکە کە پشکێک لە تۆکنە ستەیککراوەکان لە نێو بلۆکچەینێکی سەلماندنی پشک (Proof of Stake) نوێنەرایەتی دەکات؛ بەکارهێنەر بە سپاردنی ئەتەر بە Lido تۆکنەی stETH وەردەگرێت کە پاداشتی ستەیکینگ کۆدەکاتەوە و دەتوانێت لە بازاڕی دووەمدا، بۆ نموونە وەک بارمتە لە Aave یان بۆ ئاڵوگۆڕ لە Curve، بەکار بهێنرێت. جیاوازیی نرخی LST و دارایی بنەڕەتی بە «درزی ستەیکینگەی نەقدشونەوە» (Liquid Staking Basis) دەوترێت.",
+      "خاوەنی LST بۆ گەیشتن بە ETH دوو ڕێڕەوی هەیە: دەکیشانەوە لە پرۆتۆکۆل کە بە ڕیزەی دەرچوون و کاتی چاوەڕوانی بەستراوەتەوە، یان فرۆشتنی خێرا لە بازاڕی دووەمدا کە بە قوولایی نەقدینە دەبەستێت. کاتێک ڕێڕەوی یەکەم داخراوە یان درێژە و فرۆشیارە ناچارییەکان زۆرن، نرخی بازاڕی دووەم دەتوانێت بە شێوەیەکی مانادار بچێتە ژێر بڕی پشتوانییەوە؛ ئەم لادانە مەترسیی نەقدینەیە، نەک مەرجە مەترسیی متمانەی پشتوانی."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەیی و مێژووییەکان: قەیرانی حوزەیرانی 2022 و هۆکارە دیاریکەرەکانی درز",
+     "t": [
+      "لە حوزەیرانی 2022، بە پێی ڕاپۆرتی FXStreet، داشکاندنی stETH لە دووشەممەی پێش ڕاپۆرتی 14ی حوزەیران گەیشتە پێوانەی 8 درصد؛ پێش ئەوە بە شێوەیەکی گشتی 2 بۆ 3 درصد بوو و لە 12ی ئایاردا بازی دابوو بۆ 5 درصد. قەبارەی بازاڕی stETH لە نزیکەی 10 ملیار دۆلار لە سەرەتای ئایاردا گەیشتە 4 ملیار دۆلار. سێلسۆس 409,260 تۆکنەی stETH بە بڕی نزیکەی 470 ملیۆن دۆلار هەبوو، Three Arrows لە ئایاردا نزیکەی 400 ملیۆن دۆلار stETH و ETH لە Curve کشاندەوە و پاشان 38,900 stETH (نزیکەی 45 ملیۆن دۆلار)ی بە داشکاندنی 5.6 بۆ 5.9 درصد فرۆشت؛ Lido لەو کاتەدا نزیکەی یەک لەسەر سێی هەموو سپاردەکانی ستەیکینگی هەبوو.",
+      "بە پێی ڕاپۆرتی The Block لە هەمان ڕۆژدا، هەر stETH بە پشتیوانیی یەک بە یەکی ئەتەری ستەیککراو لەسەر زنجیرەی بیکن دەرکرابوو، بەڵام ئەتەری ستەیککراو تا تێپەڕبوونی ئایتەریۆم بۆ سەلماندنی پشک قابل دەربڕین نەبوو؛ واتە ڕێڕەوی دەرکێشانەوە بە کردار داخراو بوو. حەوزی stETH لە Curve گەیشتبووە ڕێژەی 20 درصدی ETH و 80 درصدی stETH و جزدانە پەیوەندیدارەکان بە Three Arrows زیاتر لە 56,000 stETHیان فرۆشت؛ stETH نزیکەی 7 درصد ژێر ETH مامەڵەی پێوە دەکرا.",
+      "شارنۆڤسکی و جەهانشاهلو (2025، Journal of Futures Markets) یەکەم شیکاریی ئابووریی LSTەکانیان پێشکەش کرد و گۆڕانی ماناداری درزیان لە تێپەڕبوونی کاتدا تۆمار کرد: درزەکە کاتێک بازدەی پرۆتۆکۆل بەراورد بە ستەیکینگی ڕاستەوخۆ نزمە، بازدەی ڕەمزئاراوەکان ناسەقامگیرترە و نەقدشونەیی بازاڕی دووەم کەمە، فراوانتر دەبێت؛ و بە سەرنجی زیاتری وەبەرهێنەران و هەستە ئەرێنییەکان، تەسکتر دەبێتەوە. ئەوان هەروەها نیشانیان دا کە LSTەکان پشکێکی مانادار و گەشەسەندوو لە دۆزینەوەی نرخی دارایی بنەڕەتیدا هەن.",
+      "شیۆنگ و هاوکاران لە پێشچاپکراوێکی (arXiv) 442 پێگەی ستەیکینگی قەرزاری لەگەڵ stETH لە ماوەی 963 ڕۆژدا بە قەبارەی 537,123 ئەتەر دۆزییەوە و لە تاقیکردنەوەکانی فشاردا نیشانیان دا کە ئەم ڕێبازە مەترسیی یەکلاکردنەوە زنجیرەیییەکان توندتر دەکاتەوە. تێزیناس و زیندیرۆس (2023، کارگەی WTSCی کۆنفرانسی Financial Cryptography)یش نیشانیان دا کە هاوشێوەبوون (Fungibility) پشکە پێسپێردراوەکان، کێشەی بریکار و کارفرما لە نێوان سپاردەکار و سەلمێنەردا توندتر دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانەکردنی مەترسیی نەقدینەیی LSTێک",
+     "t": [
+      "ڕێژەی ڕیزەی دەرچوون بۆ ڕیزەی چوونەژوورەوە و کاتی چاوەڕوانیی دەرچوون بەدواداچوون بکەن؛ ئەم دووانە تێچووی کاتیی ڕێڕەوی دەرکێشانەوە دیاری دەکەن.",
+      "داشکاندنی بازاڕی دووەم بگۆڕن بۆ ڕێژەی ساڵانەی هاوتای تاوەکو لەگەڵ بازدەی ستەیکینگ و تێچووی دەرفەتدا بەراوردبێت.",
+      "تەرکیزی خاوەنەکان هەڵسەنگێنن؛ لە 2022دا چەند خاوەنێکی گەورە لە ژێر فشاردا، وەک سێلسۆس و Three Arrows، فرۆشیاری ناچار بوون.",
+      "پێگە قەرزارییەکان بە بارمتەی LST بە جیا هەڵسەنگێنن؛ لەوێدا داشکاندنی نرخ لە لێنەکی قەرزدا لێکدەدرێت و ڕەنگە بگاتە یەکلاکردنەوە.",
+      "بە دۆزینەوەی شارنۆڤسکی و جەهانشاهلو، ناسەقامگیریی بەرز لە بازاڕ و نەقدشونەیی نزم لە بازاڕی دووەمدا بەیەکەوە درزەکە فراوانتر دەکەن؛ هەمان تێکەڵە کە لە حەوتە مەترسیدارەکاندا دەبینرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕیزەی دەرچوون، داشکاندن و قەرز",
+     "t": [
+      "هەنگاوی 1، هاوسەنگنەبوونی ڕیزەکان: 1.45 ملیۆن ئەتەر لە ڕیزەی دەرچوون لە بەرامبەر 336,825 ئەتەر لە ڕیزەی چوونەژوورەوە، ڕێژەی 4.30 و درزی 1113175 ئەتەری دەدات. قەبارەی ڕیزەی دەرچوون بە نرخی 1546.79 دۆلاری ئەمڕۆوە نزیکەی 2242.85 ملیۆن دۆلارە.",
+      "هەنگاوی 2، نرخی چاوەڕوانی: ئەگەر LST بە داشکاندنی خەیاڵی 1 درصد مامەڵەی پێوە بکرێت و دەرچوون 26 ڕۆژ بخایەنێت، کڕیارێک کە داشکاندنەکە بکڕێت و چاوەڕێی دەرکێشانەوە بکات، بازدەی ساڵانەی هاوتای 14.18 درصد بەدەست دەهێنێت. هەرچەندە ئەم ژمارەیە لە بازدەی ستەیکینگ زیاتر بێت، فشاری فرۆشی ناچار یان کەمیی سەرمایەی ئاربیتراتژ زیاترە.",
+      "هەنگاوی 3، قەبارەی 2022: داشکاندنی 8 درصدی لەسەر 409,260 stETHی سێلسۆس بەرامبەر بە 32740.8 ئەتەر و لەسەر قەبارەی 470 ملیۆن دۆلاری نزیکەی 37.6 ملیۆن دۆلارە. فرۆشتنی 38,900 stETH بە داشکاندنی 5.6 بۆ 5.9 درصد واتە وازهێنان لە 2178.4 بۆ 2295.1 ئەتەر. قەبارەی بازاڕی stETHیش لە 10 بۆ 4 ملیار دۆلار، واتە 60 درصد، بچووک بۆوە.",
+      "هەنگاوی 3ب، ڕێژەی ناڕاستەوخۆی مامەڵە ڕاستەقینەکان: ئاڵوگۆڕی 17,780 stETH لەگەڵ 16,625 ETH ڕێژەی 0.9350 و داشکاندنی 6.50 درصد نیشان دەدات و ئاڵوگۆڕی 38,900 stETH لەگەڵ 36,718.64 ETH ڕێژەی 0.9439 و داشکاندنی 5.61 درصد؛ هەردووکیان لەگەڵ مەودای ڕاپۆرتکراوگونجاون. لە حەوزێکدا کە 80 درصدی stETHی هەیە، هەر یەکەی ETH بەرامبەر 4 یەکەی stETH بوو.",
+      "هەنگاوی 4، کاریگەریی قەرز: لە پێگەیەکی ستەیکینگی قەرزاری خەیاڵیدا بە قەرزی 3 هێندە، داشکاندنی 8 درصدی واتای دابەزینی 24 درصدی سەرمایەی سەرەتایی لە شوێنی نرخاندنی بارمتەوە، بێ ئەوەی نرخی ETH بگۆڕێت.",
+      "هەنگاوی 5، گەشەی ستەیکینگ: پشکی ئەتەری ستەیککراو لە 29.8 بۆ 36.4 درصدی خستنەڕوو، واتە 6.6 یەکەی پشک، زیادی کردووە؛ دارایی زیاتر بە نەقدشونەیی ڕێڕەوی دەرچوونەوە بەستراوەتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لە خۆیان دوور بخەینەوە",
+     "t": [
+      "ڕاپۆرتی 15ی کانوونی یەکەم بۆ ڕیزەی دەرچوون دوو ژمارەی هێناوە (نزیکەی 1.45 ملیۆن لە دەقەکەدا و لووتکەیەک لە نزیکەی 1.5 ملیۆن لە 11ی کانوونی یەکەمدا)؛ ژمێرکارییەکان بە ژمارەی 1.45 ملیۆن ئەنجام دراون. داشکاندنی 1 درصد و قەرزی 3 هێندە خەیاڵین و سەرچاوەکە ژمارەی داشکاندنی ئەمڕۆی stETHی ڕاپۆرت نەکردووە.",
+      "داشکاندنی LST هم دەتوانێت نیشانەی فشاری نەقدینەی کاتی بێت و هم مەترسیی ڕاستەقینەی پرۆتۆکۆل، سەلمێنەر یان گرێبەستی زیرەک؛ جیاکردنەوەی ئەم دووانە بێ پشکنینی ڕیزەکان، تەرکیزی خاوەنەکان و بەڕێوەبەرایەتیی پرۆتۆکۆل مومکین نییە. دۆزینەوەی تێزیناس و زیندیرۆس نیشان دەدات مەترسیی سپاردن لە LSTدا لە نێوان هەموو خاوەنەکاندا بڵاو دەبێتەوە. ئەم بابەتە پەروەردەیییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی ڕیزەی دەرچوون بۆ چوونەژوورەوە و کاتی چاوەڕوانیی دەرچوونم پشکنیوە.",
+    "داشکاندنی بازاڕی دووەمم گۆڕیوە بۆ ڕێژەی ساڵانەی هاوتا.",
+    "تەرکیزی خاوەنە گەورەکان و پێگە قەرزارییەکان بە بارمتەی LSTم هەڵسەنگاندووە.",
+    "قوولایی نەقدینەی بازاڕی دووەمم پێش پشت بەستن بە فرۆشتنی خێرا بینیوە.",
+    "مەترسیی گرێبەستی زیرەک و سەلمێنەرم بە جیا لە مەترسیی نەقدینەیی هەڵسەنگاندووە."
+   ],
+   "mistakes": [
+    "یەکزانینی پشتیوانیی یەک بە یەک لەگەڵ نرخی یەک بە یەک لە بازاڕی دووەمدا.",
+    "بازنەی قەرزاری stETH و ETH بێ تاقیکردنەوەی فشار بۆ داشکاندنی چەند لەسەدی.",
+    "پشتگوێخستنی کاتی چاوەڕوانیی ڕیزەی دەرچوون لە ژمێرکاریی نەقدشونەیی پۆرتفۆلیۆدا.",
+    "لێکدانەوەی هەموو داشکاندنێک وەک دەرفەتی ئاربیتراتژ بێ مەترسی."
+   ],
+   "terms": [
+    [
+     "Liquid Staking Token (LST)",
+     "تۆکنەی ستەیکینگەی نەقدشونەوە؛ مشتەقێک کە پشکێک لە دارایی ستەیککراو نوێنەرایەتی دەکات و لە بازاڕی دووەمدا قابل ئاڵوگۆڕە."
+    ],
+    [
+     "Liquid Staking Basis",
+     "درزی ستەیکینگەی نەقدشونەوە؛ جیاوازیی نرخی تۆکنەی ستەیکینگ و ڕەمزئاراوەی بنەڕەتییەکەی."
+    ],
+    [
+     "Exit Queue",
+     "ڕیزەی دەرچوون؛ لیستی ئەتەر لە چاوەڕوانیی دەرچوون لە ستەیکینگدا کە کاتی گەیشتن بە ETH دیاری دەکات."
+    ],
+    [
+     "Leverage Staking",
+     "ستەیکینگی قەرزاری؛ قەرزکردنی دووبارە بە بارمتەی stETH و ستەیکینگەی دووبارە بۆ زیادکردنی بازدە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1586,5 +1762,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:19:44+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:19:55+00:00"
+  }
  }
 }

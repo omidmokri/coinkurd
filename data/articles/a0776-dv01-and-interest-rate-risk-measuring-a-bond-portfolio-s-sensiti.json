@@ -373,6 +373,186 @@
      "نخستین عامل حرکت منحنی بازده که جابه‌جایی کم‌وبیش موازی همهٔ سررسیدها را نشان می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "DV01 and Interest Rate Risk: Measuring Fixed-Income Portfolio Sensitivity to One Basis Point",
+   "dek": "Educational Guide to Quantifying Interest Rate Risk with DV01: Learn how the dollar value of a basis point is calculated and aggregated for each position and the entire portfolio, why matching DV01 leaves a portfolio vulnerable to yield curve steepening/flattening, and what this calculation yields using today's Treasury auction and yield data.",
+   "sections": [
+    {
+     "h": "Context: The $39 Billion 10-Year Treasury Auction at 4.977% Yield",
+     "t": [
+      "On December 8, 2026, the U.S. Treasury sold $39 billion in 10-year notes with a 5% coupon at a high accepted yield of 4.977% and a price of 100.1699 per $100 par. The bid-to-cover ratio was 2.64, up from 2.46 in the previous auction, and indirect bidders took down 73.4% of the auction; the high yield at the previous auction was 5.02%.",
+      "One day later, the Federal Reserve voted 12-0 to lower the target range for the federal funds rate to 4.00%–4.25%. According to site data, the 10-year yield on December 21 was 5.02%, which is 4.3 basis points higher than the auction yield.",
+      "When yields fluctuate by a few basis points around the 5% level, a portfolio manager's question is not \"where are yields going?\", but rather \"how many dollars of gain or loss does each basis point of change represent for me?\". The answer to this question is DV01."
+     ]
+    },
+    {
+     "h": "Concept: DV01, Monetary Duration, and Risk Additivity",
+     "t": [
+      "DV01 (Dollar Value of 01) or PVBP is the change in the dollar value of a position for a one-basis-point (one-hundredth of a percentage point) change in yield. Its common approximation is the product of the adjusted or effective duration, the market value, and 0.0001. For bonds with embedded options or bond funds, effective duration is more appropriate.",
+      "The primary advantage of DV01 is its additivity: portfolio DV01 equals the sum of the dollar DV01s of the individual positions, with a positive sign for long positions and a negative sign for short positions, whereas portfolio duration must be weighted by market value share. This characteristic makes DV01 the common language of hedging.",
+      "Key Rate DV01 measures the same concept for a specific maturity on the yield curve. According to CFA Institute educational material, key rate duration measures a bond's sensitivity to a change in reference yield at a specific maturity, and the weighted sum of key rates yields the effective duration of the portfolio."
+     ]
+    },
+    {
+     "h": "Research Evidence: The 89.5% Share of the Level Factor and the Limitation of a Single Number",
+     "t": [
+      "Fisher and Weil (1971) in the Journal of Business compared bondholder returns in simple versus optimal strategies against interest rate volatility, laying the foundation for duration immunization and popularizing the use of a single sensitivity metric in portfolio management.",
+      "Bliss (1997) in the Federal Reserve Bank of Atlanta Economic Review reviewed and retested the findings of Litterman and Scheinkman (1991): three factors explain most rate movements across different maturities, and the first factor, namely the level shift, explains an average of 89.5% of yield changes. The second factor is interpreted as slope and the third as curvature.",
+      "The practical implication is that total DV01, which assumes a parallel shift of the curve, only captures the level factor's share, leaving approximately 10.5% of remaining changes to slope and curvature. As Bliss points out, Macaulay duration is based on the assumption of parallel movement across all maturities, whereas rates do not move this way; and multi-factor hedging outperforms Macaulay duration."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From Position DV01 to Portfolio Key Rate DV01",
+     "t": [
+      "For each position, compute DV01 by multiplying effective duration by market value divided by 10,000, ensuring duration and price data are from the same date.",
+      "Sum the position DV01s with their signs to determine total portfolio sensitivity to parallel curve shifts.",
+      "Deconstruct DV01 into maturity buckets (e.g., 2-year, 5-year, 10-year, and 30-year) to reveal slope and curvature exposure.",
+      "Hedge Ratio: The par amount of the hedging instrument equals the target DV01 divided by the DV01 of one unit of the hedging instrument.",
+      "Over time and as yields change, duration shifts; recalculate DV01 and hedge ratios periodically.",
+      "For bond exchange-traded funds (ETFs), use the fund's published effective duration and yield to maturity rather than the nominal maturity."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: DV01 of a Hypothetical Treasury Portfolio",
+     "t": [
+      "Step 1 (DV01 per IEF Share): The iShares 7-10 Year Treasury Bond ETF on December 21 had an effective duration of 6.89 years, an average yield to maturity of 4.98%, and a net asset value per share of $90.73 on December 22. The DV01 per share is $0.0625.",
+      "Step 2 (Hypothetical Portfolio): For a hypothetical $1,000,000 position in this fund, the DV01 is $689. If the fund's yield changes by the same magnitude as the 10-year yield (a simplifying assumption), a 4.3 basis-point increase from the auction to today results in approximately $2,962.7 in valuation losses.",
+      "Step 3 (Adding Short-End Maturity): A hypothetical $500,000 2-year zero-coupon bond with a 5% assumed yield is added. The Macaulay duration of a zero-coupon bond equals its maturity; its adjusted duration is 1.9512 and its DV01 is $97.56. The total portfolio DV01 becomes $786.56.",
+      "Step 4 (Parallel vs. Steepening): In a hypothetical 10 basis-point parallel jump, the loss is $7,865.6. However, in a hypothetical steepening scenario—defined as a 10 basis-point drop in the 2-year and a 10 basis-point rise in the 10-year—the result is a loss of $5,914.4; a figure that total DV01 alone fails to show.",
+      "Step 5 (DV01-Neutral Hedge): To neutralize the $689 DV01 of the fund position by shorting 2-year zero-coupon bonds, a par amount of $3,531,160 is required; 3.53 times the size of the original position. This hedge is neutral against parallel shifts, but in the aforementioned steepening scenario, both legs incur losses, bringing the total loss to $13,780."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "DV01 is a linear approximation: during large yield shocks, convexity magnifies its error, and for option-embedded bonds, duration itself changes with rate movements. The assumption that the fund's yield moves in tandem with the 10-year yield is also a simplification; in the same dataset, the fund's average yield is 4.98% and the 10-year yield is 5.02%.",
+      "Matching DV01 leaves slope and curvature risk unhedged, and the large short-end par size incurs funding costs and liquidity risk. Duration and price data must be co-dated. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "The DV01 of each position has been calculated using co-dated effective duration and market value.",
+    "Long and short position DV01s have been aggregated with the correct signs.",
+    "DV01 has been broken down into maturity buckets, and slope and curvature risks have been examined.",
+    "The hedge ratio has been derived by dividing target DV01 by the hedging instrument's DV01.",
+    "Non-parallel scenarios, at minimum steepening and flattening, have been tested.",
+    "A schedule for recalculating DV01 following significant yield shifts has been established."
+   ],
+   "mistakes": [
+    "Simple averaging of durations instead of summing the dollar DV01s of positions.",
+    "Assuming a portfolio is risk-neutral because its net DV01 is zero, while curve slope risk remains.",
+    "Using the nominal maturity of a bond fund instead of its effective duration.",
+    "Applying DV01 to large shocks without accounting for convexity."
+   ],
+   "terms": [
+    [
+     "DV01 / PVBP",
+     "The change in the dollar value of a position or portfolio for a one-basis-point change in yield."
+    ],
+    [
+     "Key Rate Duration",
+     "Bond sensitivity to a reference yield change at a specific maturity, whose weighted sum yields effective duration."
+    ],
+    [
+     "Effective Duration",
+     "Duration calculated by shifting the yield curve and revaluing at market, applied to option-embedded bonds and funds."
+    ],
+    [
+     "Level Factor",
+     "The primary factor of yield curve movement, representing a roughly parallel shift across all maturities."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "DV01 و مەترسیی ڕێژەی سوود: پێوانەکردنی هەستیاریی پۆرتفۆلیۆی قەرز بۆ یەک یەکەی بنچینەیی",
+   "dek": "فێربوونی قەبارەپێوانی مەترسیی ڕێژەی سوود بە DV01: فێر ببە کە چۆن بەهای دۆلاریی یەک یەکەی بنچینەیی بۆ هەر پێگەیەک و بۆ سەرجەم پۆرتفۆلیۆکە حیساب دەکرێت و کۆ دەکرێتەوە، بۆچی دابینکردنی سەقامگیری بە DV01ی یەکسان لە بەرامبەر گۆڕانی لێژیی چەماوەکەدا بێپارێزە، و ئەم حیساباتە لەسەر داتای مەزات و داهاتی ئەمڕۆی قەرزەکانی گەنجینە چ ژمارەیەک دەدات.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: مەزاتی ٣٩ ملیار دۆلاریی قەرزەکانی دەساڵەیی بە داهاتی 4.977%",
+     "t": [
+      "گەنجینەی ئەمریکا لە ٨ی کانوونی یەکەمی ٢٠٢٦، ٣٩ ملیار دۆلار قەرزی دەساڵەیی بە کوپۆنی 5% بە بەرزترین داهاتی پەسەندکراوی 4.977% و نرخی 100.1699 بەرامبەر بە هەر ١٠٠ دۆلاری ناوی فرۆشت. ڕێژەی پێشنیار بۆ پەسەندکردن (Bid-to-Cover) ٢.٦٤ بوو، لە ٢.٤٦ لە مەزاتی پێشوودا، و سەرمایەگوزارانی ناراستەوخۆ 73.4%ی مەزاتەکەیان هەڵمژی؛ بەرزترین داهاتی مەزاتی پێشووی 5.02% بوو.",
+      "ڕۆژێک دواتر بانکی ناوەندیی ئەمریکا (فیدڕاڵ ڕەزێڤ) بە دەنگی ١٢ بەرامبەر بە ٠ مەودای ئامانجی ڕێژەی سوودی فیدڕاڵی گەیاندە ٤ تا 4.25%. بەپێی داتای ماڵپەڕەکە، داهاتی دەساڵەیی لە ٢١ی کانوونی یەکەمدا 5.02% بوو؛ واتە 4.3 یەکەی بنچینەیی سەرووتر لە داهاتی مەزاتەکە.",
+      "کاتێک داهاتەکان لە مەودای دەوروبەری 5%دا چەند یەکەی بنچینەیی بەرز و نزم دەبنەوە، پرسیاری بەڕێوەبەری پۆرتفۆلیۆ ئەوە نییە کە «داهات بۆ کوێ دەچێت»، بەڵکو ئەوەیە کە «هەر یەکەی بنچینەیی گۆڕان، چەند دۆلاری قازانج یان زیان بۆ من هەیە». وەڵامی ئەم پرسیارە DV01ە."
+     ]
+    },
+    {
+     "h": "چەمک: DV01، ماوەی پۆلی و کۆبۆوەی مەترسی",
+     "t": [
+      "DV01 (Dollar Value of 01) یان PVBP گۆڕانی بەهای دۆلاریی پێگەیەک بەرامبەر بە یەک یەکەی بنچینەیی (سەد یەکی لەسەددا) گۆڕانی داهاتە. نزیککردنەوە باوەکەی حاصلخستەی ماوەی ڕێکخراو یان کاریگەر (Effective Duration) لەگەڵ بەهای بازاڕ و دە هەزار یەکە. بۆ قەرزەکان خاوەن هەڵبژاردەی چێنراو یان سندوقەکانی قەرز، ماوەی کاریگەر گونجاوترە.",
+      "سوودی سەرەکیی DV01 کۆبۆوەی ئەوە: DV01ی پۆرتفۆلیۆ یەکسانە بە کۆی DV01ی دۆلاریی پێگەکان، بە نیشانەی ئەرێنی بۆ کڕین و نەرێنی بۆ فرۆشتن؛ لە کاتێکدا ماوەی پۆرتفۆلیۆ دەبێت بە کێشی بەهای بازاڕ تێکڕای بۆ بکرێت. هەر ئەم تایبەتمەندییە، DV01ی کردووە بە زمانی هاوبەشی دابینکردنی سەقامگیری.",
+      "DV01ی کلیل (Key Rate DV01) هەمان چەمک بۆ ماوەیەکی دیاریکراوی چەماوەی داهات دەپێوێت. بەپێی دەقە پەروەردەییەکەی پەیمانگەی CFA، ماوەی کلیل هەستیاریی قەرزەکانە بۆ گۆڕانی داهاتی سەرچاوە لە ماوەیەکی دیاریکراودا و کۆی کێشبووی ماوەکانی کلیل، ماوەی کاریگەری پۆرتفۆلیۆ دەدات."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: پشکی 89.5 سەدیی هۆکاری ئاست و سنوورداریی یەک ژمارە",
+     "t": [
+      "فیشەر و ڤیل (1971) لە Journal of Businessدا داهاتی خاوەن قەرزەکانیان لە ستراتیژییە ساکار و باشکراوەکاندا بەرامبەر بە نوسانی ڕێژەی سوود بەراورد کرد؛ کارێک کە بوو بە بنەمای پارێزگاری (Immunization) بە ماوە و بەکارهێنانی پێوەرێکی تاجی هەستیاری لە بەڕێوەبردنی قەرزەکاندا باو کرد.",
+      "بلیس (1997) لە Economic Reviewی فیدڕاڵ ڕەزێڤی ئەتڵانتادا دۆزینەوەی لیتەرمان و شاینکمنی (1991) پێداچوونەوە و سەرلەنوێ تاقی کردەوە: سێ هۆکار زیاتر جووڵەی ڕێژەکان لە ماوە جیاوازەکاندا ڕوون دەکەنەوە و هۆکاری یەکەم، واتە گۆڕانی ئاست، بە تێکڕا 89.5%ی گۆڕانکارییەکانی داهات ڕوون دەکاتەوە. هۆکاری دووەم وەک لێژی و هۆکاری سێیەم وەک چەماوەیی لێک دەدرێنەوە.",
+      "لێکەوتەی کرداریی ئەوەیە کە DV01ی گشتی، کە فرضکردنی جووڵەی هاوتەریبی چەماوەی تێدایە، تەنیا پشکی هۆکاری ئاست دەپۆشێت و دەوروبەری 10.5%ی ماوەی گۆڕانکارییەکان لە لێژی و چەماوەییەوە دێت. وەک بلیس دەڵێت، ماوەی ماکۆلی لەسەر فرضی جووڵەی هاوتەریبی هەموو ماوەکان ڕاوەستاوە، لە کاتێکدا ڕێژەکان بەو جۆرە ناجووڵێن؛ و دابینکردنی سەقامگیریی پشتبەستوو بە سێ هۆکار، کارکردنی باشتر لە ماوەی ماکۆلی هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە DV01ی پێگە تا DV01ی کلیلی پۆرتفۆلیۆ",
+     "t": [
+      "بۆ هەر پێگەیەک، DV01 لە ماوەی کاریگەر لێکدراوی بەهای بازاڕ دابەشکراو بەسەر دە هەزار بەدەست بهێنە و مێژووی داتاکانی ماوە و نرخ یەکانگیر بکە.",
+      "DV01ی پێگەکان بە نیشانەی کۆکردنەوە کۆ بکەرەوە بۆ ئەوەی هەستیاریی گشتیی پۆرتفۆلیۆ بۆ جووڵەی هاوتەریبی چەماوە ڕوون ببێتەوە.",
+      "DV01 لە سندووقەکانی ماوەدا (بۆ نموونە دووساڵەیی، پێنج‌ساڵەیی، دەساڵەیی و سی‌ساڵەیی) جیابکەرەوە بۆ ئەوەی کەوتنەبەردەمی لێژی و چەماوەیی ببینرێت.",
+      "ڕێژەی پاراستن: بڕی ناوی ئامرازی پاراستن یەکسانە بە DV01ی ئامانج دابەشکراو بەسەر DV01ی هەر یەکەیەک لە ئامرازی پاراستن.",
+      "بە تێپەڕبوونی کات و گۆڕانی داهات، ماوە دەگۆڕێت؛ DV01 و ڕێژەی پاراستن بە شێوەی خولی سەرلەنوێ حیساب بکەرەوە.",
+      "بۆ سندووقە مامەڵەپێکراوەکانی (ETF) قەرز، ماوەی کاریگەر و داهات تا ماوەی بڵاوکراوەی سندوقەکە بەکاربهێنە، نەک ماوەی ناوی."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: DV01ی پۆرتفۆلیۆیەکی گریمانەیی قەرزەکانی گەنجینە",
+     "t": [
+      "نگاوی 1 (DV01ی هەر پشکێکی IEF): سندوقی iShares 7-10 Year Treasury لە ٢١ی کانوونی یەکەمدا ماوەی کاریگەری 6.89 ساڵ و تێکڕای داهاتی تا ماوەی 4.98% هەبوو و بەهای پاکی هەر پشکێکی لە ٢٢ی کانوونی یەکەمدا 90.73 دۆلار بوو. DV01ی هەر پشکێک 0.0625 دۆلارە.",
+      "نگاوی 2 (پۆرتفۆلیۆی گریمانەیی): بۆ پێگەی گریمانەیی 1000000 دۆلاری لەم سندوقەدا، DV01 یەکسانە بە 689 دۆلار. ئەگەر داهاتی ئەم سندوقەش قەبارەی داهاتی دەساڵەیی بگۆڕێت (فرضی ئاسانکار)، 4.3 یەکەی بنچینەیی بەرزبوونەوە لە مەزاتەوە تا ئەمڕۆ دەوروبەری 2962.7 دۆلار زیانی بەهایشێواز دەدات.",
+      "نگاوی 3 (زیادکردنی ماوەی کورتی): قەرزێکی بێ کوپۆنی دووساڵەیی گریمانەیی 500000 دۆلاری بە داهاتی گریمانەیی 5% زیاد دەبێت. ماوەی ماکۆلی قەرزی بێ کوپۆن یەکسانە بە ماوەکەی; ماوەی ڕێکخراو 1.9512 و DV01ـەکەی 97.56 دۆلارە. DV01ی گشتیی پۆرتفۆلیۆ دەبێتە 786.56 دۆلار.",
+      "نگاوی 4 (هاوتەریب بەرامبەر بە لێژی): لە بەرزبوونەوەی هاوتەریبی گریمانەیی ١٠ یەکەی بنچینەییدا، زیانەکە 7865.6 دۆلارە. بەڵام لە سیناریۆی گریمانەیی لێژبوونەوەدا، واتە دابەزینی ١٠ یەکەی بنچینەیی لە دووساڵەییدا و بەرزبوونەوەی ١٠ یەکەی بنچینەیی لە دەساڵەییدا، ئەنجامەکە زیانی 5914.4 دۆلارە؛ ژمارەیەک کە DV01ی گشتی بە تەنیا نیشانی نادات.",
+      "نگاوی 5 (پاراستنی DV01-بێلایەن): بۆ بێلایەنکردنی DV01ی 689 دۆلاریی پێگەی سندوقەکە بە فرۆشتنی قەرزی دووساڵەی بێ کوپۆن، بڕی ناوی 3531160 دۆلار پێویستە؛ 3.53 هێندەی قەبارەی پێگەی سەرەکی. ئەم پاراستنە لە بەرامبەر جووڵەی هاوتەریب بێلایەنە، بەڵام لە هەمان سیناریۆی لێژبوونەوەدا، هەردوولا زیان دەبینن و زیانی گشتی دەبێتە 13780 دۆلار."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەوینەوە",
+     "t": [
+      "DV01 نزیککردنەوەیەکی هێڵییە: لە بەرزبوونەوە گەورەکانی داهاتدا، چەماوەیی (Convexity) هەڵەکەی گەورە دەکات و لە قەرزە خاوەن هەڵبژاردەکاندا، ماوە خۆی بە ڕێژەی گۆڕان دەگۆڕێت. فرضی جووڵەی یەکسانی داهاتی سندوق و داهاتی دەساڵەییش ئاسانکارییە؛ لە هەمان داتادا تێکڕای داهاتی سندوقەکە 4.98% و داهاتی دەساڵەیی 5.02%ە.",
+      "پاراستن بە DV01ی یەکسان، مەترسیی لێژی و چەماوەیی بەجێ دیسێڵێت و قەبارەی ناوی گورجی پاڵی کورتی، تێچووی دابینکردنی دارایی و مەترسیی نەقدی هەیە. داتاکانی ماوە و نرخ دەبێت هاومێژوو بن. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "DV01ی هەر پێگەیەک بە ماوەی کاریگەر و بەهای بازاڕی هاومێژوو حیساب کراوە.",
+    "DV01ی پێگەکانی کڕین و فرۆشتن بە نیشانی ڕاستەوە کۆ کراونەتەوە.",
+    "DV01 لە سندووقەکانی ماوەدا جیا کراوەتەوە و مەترسیی لێژی و چەماوەیی لێک دراوەتەوە.",
+    "ڕێژەی پاراستن لە دابەشکردنی DV01ی ئامانج بەسەر DV01ی ئامرازی پاراستندا بەدەست هاتووە.",
+    "سیناریۆ ناهاوتەریبەکان، کەمترین لێژبوونەوە و تەختبوون، تاقی کراونەتەوە.",
+    "بەرنامەی حیسابکردنەوەی DV01 دوای گۆڕانکارییە گەورەکانی داهات دیاری کراوە."
+   ],
+   "mistakes": [
+    "تێکڕاکردنی ساکاری ماوەکان لە جیاتی کۆکردنەوەی DV01ی دۆلاریی پێگەکان.",
+    "بێلایەن زانینی پۆرتفۆلیۆ بە DV01ی سفر، لە کاتێکدا مەترسیی لێژی هەر ماوە.",
+    "بەکارهێنانی ماوەی ناوی سندوقی قەرز لە جیاتی ماوەی کاریگەری.",
+    "بەکارهێنانی DV01 بۆ بەرزبوونەوە گەورەکان بە بێ ڕەچاوکردنی چەماوەیی."
+   ],
+   "terms": [
+    [
+     "DV01 / PVBP",
+     "گۆڕانی بەهای دۆلاریی پێگەیەک یان پۆرتفۆلیۆیەک بەرامبەر بە یەک یەکەی بنچینەیی گۆڕانی داهات."
+    ],
+    [
+     "Key Rate Duration",
+     "هەستیاریی قەرزەکان بۆ گۆڕانی داهاتی سەرچاوە لە ماوەیەکی دیاریکراودا کە کۆی کێشبوویان ماوەی کاریگەر دەدات."
+    ],
+    [
+     "Effective Duration",
+     "ماوەیەک کە بە جووڵاندنی چەماوەی داهات و بەهای بازاڕ حیساب دەکرێت و بۆ قەرزە خاوەن هەڵبژاردە و سندووقەکان بەکار دەدڕێت."
+    ],
+    [
+     "Level Factor",
+     "یەکەم هۆکاری جووڵەی چەماوەی داهات کە جووڵەی کەم‌وبێش هاوتەریبی هەموو ماوەکان نیشان دەدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1019,5 +1199,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:15:51+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:16:00+00:00"
+  }
  }
 }

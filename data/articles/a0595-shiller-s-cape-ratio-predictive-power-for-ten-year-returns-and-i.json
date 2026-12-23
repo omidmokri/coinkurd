@@ -342,6 +342,178 @@
      "دقت پیش‌بینی مدل روی داده‌هایی که در برآورد آن استفاده نشده‌اند."
     ]
    ]
+  },
+  "en": {
+   "title": "Shiller CAPE Ratio: Ten-Year Return Forecasting Power and Its Limitations",
+   "dek": "Understand what the Cyclically Adjusted Price-to-Earnings (CAPE) ratio predicts regarding long-term U.S. equity returns, why its explanatory power is weak over short horizons, and how to quantitatively interpret its current level alongside bond yields and forward earnings.",
+   "sections": [
+    {
+     "h": "Market Context: CAPE Nearing 38 on the Threshold of 2027",
+     "t": [
+      "According to a report published on December 16, the Shiller CAPE ratio for the S&P 500 stood at approximately 38.3 on December 11; more than double its historical average of 17.8. This level is close to the peak of 44.2 in December 1999 and is not far from the peak of 38.6 in November 2021. Following the 1999 peak, the index peaked on March 24, 2000, and fell by about 49% through October 2002.",
+      "A CFA Institute note on November 18 reported that CAPE recently reached 40.3, which is significantly above its ten-year moving average of 32.6. Concurrently, the 10-year Treasury yield was recorded at 5.02% and the S&P 500 at 7349.16 on December 21.",
+      "On the other hand, the bottom-up consensus EPS estimate for the index for 2027 has reached 427.70 USD. This very contradiction—high valuation based on past earnings alongside expectations of much higher future earnings—forms the core question of this article: What exactly does CAPE predict today?"
+     ]
+    },
+    {
+     "h": "Concept: Price Divided by the Ten-Year Average of Real Earnings",
+     "t": [
+      "CAPE (Cyclically Adjusted P/E) divides the real index price by the ten-year average of real (inflation-adjusted) earnings. The objective is to eliminate cyclical earnings volatility: during a recession, single-year earnings temporarily drop, making a standard P/E look misleadingly high.",
+      "The inverse of CAPE, or the \"Cyclically Adjusted Earnings Yield\" (CAPE Yield), can be considered a rough approximation of the expected long-term real return of equities, provided that the valuation multiple remains constant and real earnings grow at their historical rate.",
+      "Forecasting with CAPE is typically performed by regressing future returns (ten-year or longer) on the logarithm of CAPE. Therefore, its output is a conditional mean with a large error term, rather than market timing for a peak or a trough."
+     ]
+    },
+    {
+     "h": "Research Evidence: Long-Term Explanatory Power and Out-of-Sample Instability",
+     "t": [
+      "Campbell and Shiller, using U.S. annual data from 1871 to 2000 and quarterly data from twelve countries starting in 1970, demonstrated that price-to-earnings and price-to-dividend ratios perform poorly in forecasting earnings and dividend growth, but primarily predict future stock price changes—a finding inconsistent with simple efficient market models.",
+      "Siegel (2016) in the Financial Analysts Journal confirmed that CAPE has been one of the best models for predicting long-term returns, but warned that changes in GAAP earnings calculation methodologies have made recent forecasts overly pessimistic, and substituting a consistent earnings series significantly increases projected returns.",
+      "Goyal and Welch (2008) in the Review of Financial Studies showed that common equity premium forecasting variables, including valuation ratios, have performed poorly and remained unstable both in-sample and out-of-sample over a 30-year period, failing to help investors time the market profitably.",
+      "The CFA Institute note also illustrates this duality: the coefficient of determination (R²) between CAPE and future returns ranges between 0.03 and 0.26 over short horizons, but reaches 0.86 for 16-year nominal future returns; that model's estimate for the annualized return of the next 16 years is only 1.3%."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Reading CAPE Alongside Interest Rates and Forward Earnings",
+     "t": [
+      "Step One: Calculate the CAPE Yield and compare it to its historical average to express the valuation gap in terms of yield.",
+      "Step Two: Compare it with bond yields; note that CAPE Yield is real while Treasury yields are nominal, so a direct comparison is only an approximation.",
+      "Step Three: Construct a mean-reversion scenario and estimate the cumulative impact of multiple compression on the ten-year return, without predicting the timing of the reversion.",
+      "Step Four: Compare the CAPE denominator with forward EPS; if earnings have grown rapidly over the past decade, the ten-year average underrepresents current earnings and drives CAPE up.",
+      "Regard CAPE as a tool for determining long-term return expectations and strategic allocation; its weak explanatory power over short horizons indicates it is unsuitable for entry and exit timing."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: CAPE Yield, Yield Gap, and Reversion Scenario",
+     "t": [
+      "With a CAPE of 38.3, the cyclically adjusted earnings yield is 2.61%, whereas with the historical average of 17.8 this figure becomes 5.62%. The gap between the CAPE Yield and the 10-year Treasury yield of 5.02% is -2.41 percentage points, although one is real and the other is nominal.",
+      "If CAPE reverts to its average of 17.8 over ten years, the valuation multiple compression alone creates a cumulative change of -53.52%, which in simple (non-compounded) terms equals -5.35 percentage points per year and must be deducted from earnings growth and dividend yield. This is an extreme scenario for sensitivity analysis, not a prediction.",
+      "The current CAPE is 86.65% of the 44.2 peak in 1999. Dividing the index level by CAPE yields an implied ten-year average of real earnings of approximately 191.88 USD; the dates of the two data points do not match perfectly, making this figure an approximation.",
+      "The consensus 2027 EPS of 427.70 USD is 2.23 times this average, resulting in a forward P/E of 17.18 for the index. The gap between a CAPE of 38.3 and a forward P/E of 17.18 illustrates how much of the interpretation relies on the realization of earnings growth."
+     ]
+    },
+    {
+     "h": "Execution Risk and Mistakes to Avoid",
+     "t": [
+      "After crossing its average, CAPE can remain elevated for years; a coefficient of determination of 0.03 to 0.26 over short horizons means that most short-term return volatility is not explained by this ratio.",
+      "Accounting changes, a higher share of asset-light and high-margin companies, share buybacks, and shifts in index composition distort the comparison of today's CAPE with an average spanning over a century.",
+      "Comparing the real CAPE Yield to nominal bond yields without adjusting for expected inflation makes the gap appear larger than it actually is; use inflation-adjusted bond yields for precise comparison.",
+      "CAPE is a tool for understanding long-term return expectations rather than a timing signal; none of the figures above are price targets. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the CAPE Yield and compare it to its historical average.",
+    "When comparing with bonds, determine whether each yield is real or nominal.",
+    "Express the mean-reversion scenario with a ten-year horizon presented as a range.",
+    "Compare the CAPE denominator with forward EPS and earnings growth trends.",
+    "Examine out-of-sample findings alongside in-sample results."
+   ],
+   "mistakes": [
+    "Using CAPE for short-term entry and exit timing.",
+    "Ignoring changes in earnings calculation methodologies over time.",
+    "Directly comparing real earnings yield with nominal bond yields.",
+    "Interpreting the conditional mean of the regression as a deterministic forecast."
+   ],
+   "terms": [
+    [
+     "CAPE Ratio",
+     "Real index price divided by the ten-year average of real earnings."
+    ],
+    [
+     "CAPE Yield",
+     "The inverse of CAPE, representing an approximation of the long-term real equity return assuming a constant multiple."
+    ],
+    [
+     "Out-of-sample Performance",
+     "The predictive accuracy of a model on data not used in its estimation."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێژەی CAPE ی شیلر: توانای پێشبینیکردنی گەڕانەوەی دەساڵە و سنووردارێتییەکانی",
+   "dek": "تێبگەن کە ڕێژەی نرخ بە قازانجی ڕێکخراو لەگەڵ سووڕدا (CAPE) چ شتێک لەبارەی گەڕانەوەی درێژخایەنی پشکەکانی ئەمەریکا پێشبینی دەکات، بۆچی توانیی ڕوونکردنەوەکەی لە ئاسۆ کورتخایەنەکاندا لاوازە و چۆن دەکرێت ئاستی ئێستای لە پاڵ گەڕانەوەی قەرزەکان و قازانجی داهاتوودا بە شێوەی ژمارەیی لێکدانەوەی بۆ بکرێت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: CAPE نزیک لە 38 لە ئاستانەی ساڵی 2027",
+     "t": [
+      "لەسەر بنەمای ڕاپۆرتێک کە ١٦ی کانوونی یەکەم بڵاو کرایەوە، ڕێژەی CAPE ی شیلر بۆ S&P 500 لە ١١ی کانوونی یەکەمدا نزیکەی 38.3 بوو؛ کە زیاترە لە دوو هێندەی تێفکرانی مێژوویی 17.8. ئەم ئاستە نزیکە لە لووتکەی 44.2 لە کانوونی یەکەمی 1999 و لە لووتکەی 38.6 لە تشرینی دووەمی 2021 یش دوور نییە. دوای لووتکەی 1999، پشکەکە لە ٢٤ی ئازاری 2000 گەیشتە بەرزترین خاڵ و تا تشرینی یەکەمی 2002 نزیکەی 49% دابەزی.",
+      "یادداشتێکی CFA Institute لە ١٨ی تشرینی دووەمدا ڕاگەیاند کە CAPE لەم دواییانەدا گەیشتووەتە 40.3 کە زۆر لە سەرووی تێفکرانی جووڵاوی دەساڵەی خۆیەوەیە کە بریتییە لە 32.6. هاوکات گەڕانەوەی سندۆکەکانی خەزێنەی 10 ساڵە لە ٢١ی کانوونی یەکەمدا بە 5.02% و S&P 500 بە 7349.16 یەکە تۆمار کراون.",
+      "لە لایەکی ترەوە، خەمڵاندنی خوارەوە بۆ سەرەوەی EPS ی پشکەکە بۆ ساڵی 2027 گەیشتووەتە 427.70 دۆلار. هەمان ناکۆکی، واتە بەهای بەرزی لەسەر بنەمای قازانجی ڕابردوو لە پاڵ چاوەڕوانیی قازانجی زۆر بەرزتردا، پرسیاری سەرەکیی ئەم وتارە پێکدەهێنێت: CAPE ئەمڕۆ بە وردی چ شتێک پێشبینی دەکات؟"
+     ]
+    },
+    {
+     "h": "چەمک: نرخ دابەش کراوە بەسەر تێفکرانی دەساڵەی قازانجی ڕاستەقینەدا",
+     "t": [
+      "CAPE (Cyclically Adjusted P/E) نرخی ڕاستەقینەی پشکەکە دابەش دەکات بەسەر تێفکرانی دەساڵەی قازانجی ڕاستەقینەدا (کە لەگەڵ هەڵاوساندا ڕێکخراوە). ئامانج بریتییە لە نەهێشتنی نوسانی سووڕیی قازانج: لە کاتی قەیراندا، قازانجی یەک ساڵ بە شێوەیەکی کاتی نزم دەبێتەوە و P/E ی ئاسایی بە هەڵە بە بەرز پیشان دەدات.",
+      "پێچەوانەی CAPE یان «گەڕانەوەی قازانجی ڕێکخراو لەگەڵ سووڕدا» (CAPE Yield) دەکرێت وەک نزیککراوەیەکی خاو لە گەڕانەوەی ڕاستەقینەی درێژخایەنی چاوەڕوانکراوی پشکەکان دابنرێت، بە مەرجێک ڕێژەی بەهایەکەی جێگیر بمێنێتەوە و قازانجی ڕاستەقینە بە ڕێژەی مێژوویی گەشە بکات.",
+      "پێشبینیکردن بە CAPE بە معمول بە شێوەی ڕێگرەسۆنی گەڕانەوەی داهاتوو (دەساڵە یان درێژتر) لەسەر لۆگاریتمی CAPE ئەنجام دەدرێت. کەواتە دەرچووەکەی تێفکرانێکی مەرجییە لەگەڵ هەڵەیەکی گەورەدا، نەک کاتدانانی لووتکە یان بنکەی بازاڕ."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: توانای ڕوونکردنەوەی درێژخایەن و ناسەقامگیری لە دەرەوەی نموونەدا",
+     "t": [
+      "Campbell و Shiller بە داتا ساڵانەکانی ئەمەریکا لە 1871 تا 2000 و داتا وەرزییەکانی دوانزە وڵات لە 1970 نیشانیان دا کە ڕێژەکانی نرخ بە قازانج و نرخ بە قازانجی نەقدی لە پێشبینیکردنی گەشەی قازانج و قازانجی نەقدیدا کارکردنیان لاوازە، بەڵام بە پلەی یەکەم گۆڕانکارییەکانی داهاتووی نرخی پشکەکان پێشبینی دەکەن؛ دۆزینەوەیەک کە لەگەڵ مۆدێلە سادەکانی بازاڕی کارادا هاوسەنگ نییە.",
+      "Siegel (2016) لە Financial Analysts Journal دا پشتڕاستی کردەوە کە CAPE یەکێک بووە لە باشترین مۆدێلەکانی پێشبینیکردنی گەڕانەوەی درێژخایەن، بەڵام هۆشداری دا کە گۆڕینی شێوازی ژماردنی قازانجی GAAP پێشبینییە مۆدێرنەکانی لە ڕادبەدەر بێهیواکەر کردووە و جێگۆڕکێی زنجیرە قازانجی گونجاو، گەڕانەوەی پێشبینیکراو بە شێوەیەکی بەرچاو بەرز دەکاتەوە.",
+      "Goyal و Welch (2008) لە Review of Financial Studies دا نیشانیان دا کە گۆڕاوە باوەکانی پێشبینیکردنی لایەنی مەترسیی پشک، لەوانەش ڕێژەکانی بەها، هەم لە ناو نموونەدا و هەم لە دەرەوەی نموونەدا لە ماوەی 30 ساڵدا کارکردنیان لاواز بووە و ناسەقامگیر بوون و یارمەتیی وەبەرهێنەریان نەدەدا بۆ کاتدانانی قازاتبەخشی بازاڕ.",
+      "یادداشتی CFA Institute ش هەمان دووفاقییە نیشان دەدات: ڕێژەی دیاریکردن (R²) لە نێوان CAPE و گەڕانەوەی داهاتوودا لە ئاسۆ کورتخایەنەکاندا لە نێوان 0.03 تا 0.26 دایە، بەڵام بۆ گەڕانەوەی ئاسمانی ١٦ ساڵەی داهاتوو دەگاتە 0.86؛ خەمڵاندنی ئەو مۆدێل بۆ گەڕانەوەی ساڵانەی ١٦ ساڵی داهاتوو تەنها 1.3%ە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خوێندنەوەی CAPE لە پاڵ ڕێژەی سوود و قازانجی داهاتوودا",
+     "t": [
+      "گامی یەکەم: CAPE Yield هەژمار بکەن و لەگەڵ تێفکرانی مێژوویدا بەراوردی بکەن بۆ ئەوەی مەودای بەها بە زمانی گەڕانەوە دەرببڕدرێت.",
+      "گامی دووەم: لەگەڵ گەڕانەوەی قەرزەکاندا بەراوردی بکەن؛ سەرنج بدەن کە CAPE Yield ڕاستەقینەیە و گەڕانەوەی خەزێنە ئاسمانییە، کەواتە بەراوردی ڕاستەۆخۆ تەنها نزیککراوەیە.",
+      "گامی سێیەم: سیناریۆی گەڕانەوە بۆ تێفکران دروست بکەن و کاریگەری کۆکبووی تەسکبوونەوەی ضریب لەسەر گەڕانەوەی دەساڵە بژمێرن، بێ ئەوەی کاتی گەڕانەوەکە پێشبینی بکەن.",
+      "گامی چوارەم: مەخڕەجی CAPE لەگەڵ EPS ی داهاتوودا بەراورد بکەن؛ ئەگەر قازانج لە دەیەی ڕابردوودا بە خێرایی گەشەی کردبێت، تێفکرانی دەساڵە قازانجی ئێستا کەمتر پیشان دەدات و CAPE بەرز دەکاتەوە.",
+      "CAPE بە ئامرازی دیاریکردنی چاوەڕوانیی گەڕانەوەی درێژخایەن و دابەشکردنی ستراتیژی بزانن؛ توانیی ڕوونکردنەوەی لاوازی لە ئاسۆ کورتخایەنەکاندا نیشان دەدات کە بۆ کاتدانانی هاتنەژوورەوە و دەرچوون گونجاو نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: CAPE Yield، کەلێنی لەگەڵ قەرزەکان و سیناریۆی گەڕانەوە",
+     "t": [
+      "بە CAPE ی بەرامبەر 38.3، گەڕانەوەی قازانجی ڕێکخراو لەگەڵ سووڕدا 2.61%ە، لە کاتێکدا بە تێفکرانی مێژوویی 17.8 ئەم ژمارەیە دەبێتە 5.62%. مەودای نێوان CAPE Yield و گەڕانەوەی 5.02 درەدی سندۆکە دەساڵییەکان -2.41 یەکەی سەدییە؛ هەرچەندە یەکێکیان ڕاستەقینەیە و ئەوی دیکەیان ئاسمانییە.",
+      "ئەگەر CAPE لە ماوەی دە ساڵدا بۆ تێفکرانی 17.8 بگەرێتەوە، تەنها تەسکبوونەوەی ضریبی بەهاگوزاری گۆڕانکارییەکی کۆکبووی -53.52% دروست دەکات کە بە شێوەیەکی سادە (ناڕێژەیی) یەکسانە بە -5.35 یەکەی سەدی لە ساڵێکدا و دەبێت لە گەشەی قازانج و گەڕانەوەی نەقدی کەم بکرێتەوە. ئەمە سیناریۆیەکی سنووردارە بۆ تێگەیشتن لە هەستیاری، نەک پێشبینی.",
+      "CAPE ی ئێستا 86.65%ی لووتکەی 44.2 لە 1999 دەبێت. بە دابەشکردنی ئاستی پشکەکە بەسەر CAPE دا، تێفکرانی دەساڵەی قازانجی ڕاستەقینەی لێوەشاوە نزیکەی 191.88 دۆلار بەدەست دێت؛ مێژووی دوو داتاکە یەک نین و ئەم ژمارەیە نزیککراوەیە.",
+      "EPS ی ڕێککەوتووی 2027 واتە 427.70 دۆلار 2.23 هێندەی ئەم تێفکرانەیە و Forward P/E ی پشکەکە 17.18 بەدەست دێت. مەودای نێوان CAPE ی بەرامبەر 38.3 و P/E ی داهاتووی 17.18 نیشان دەدات کە چ پشکێک لە لێکدانەوە بەستراوەتەوە بە خەمڵاندنی بەدیهاتنی گەشەی قازانج."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بپارێزرێت",
+     "t": [
+      "CAPE دوای تێپەڕبوون بەسەر تێفکراندا دەتوانێت بۆ چەندین ساڵ بە بەرزی بمێنێتەوە؛ ڕێژەی دیاریکردنی 0.03 تا 0.26 لە ئاسۆ کورتخایەنەکاندا واتە زۆربەی نوسانی کورتخایەنی گەڕانەوە بەم ڕێژەیە روونکردنەوەی بۆ ناکرێت.",
+      "گۆڕانکارییە ژمێریارییەکان، پشکی بەرزتری کۆمپانیا کەم-سامان و پڕ-حاشیەکان، کڕینەوەی پشکەکان و گۆڕینی پێکهاتەی پشکەکە، بەراوردی CAPE ی ئەمڕۆ بە تێفکرانی زیاتر لە سەدەیەک تێکدەدات.",
+      "بەراوردی CAPE Yield ڕاستەقینە لەگەڵ گەڕانەوەی ئاسمانیی قەرزەکاندا، بێ ڕێکخستنی هەڵاوسانی چاوەڕوانکراو، کەلێنەکە گەورەتر لە ڕاستی پیشان دەدات; بۆ بەراوردی ورد لە گەڕانەوەی قەرزە ڕێکخراوەکان لەگەڵ هەڵاوسان کەڵک وەربگرن.",
+      "CAPE ئامرازی تێگەیشتن لە چاوەڕوانیی گەڕانەوەی درێژخایەنە و نەک نیشانەی کاتدانان؛ هیچکام لە ژمارەکانی سەرەوە ئامانجی نرخ نیین. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "CAPE Yield هەژمار بکەن و لەگەڵ تێفکرانی مێژوویی ئەودا بەراوردی بکەن.",
+    "لە بەراورد لەگەڵ قەرزەکاندا، ڕاستەقینە یان ئاسمانیبوونی هەر گەڕانەوەیەک دیاری بکەن.",
+    "سیناریۆی گەڕانەوە بۆ تێفکران بە ئاسۆی دەساڵە و بە شێوەی مەودا دەرببڕن.",
+    "مەخڕەجی CAPE لەگەڵ EPS ی داهاتوو و ڕەوتی گەشەی قازانجدا بەراورد بکەن.",
+    "دۆزینەوەکانی دەرەوەی نموونە لە پاڵ دەرئەنجامەکانی ناو نموونەدا تاوتوێ بکەن."
+   ],
+   "mistakes": [
+    "بەکارهێنانی CAPE بۆ کاتدانانی کورتخایەنی هاتنەژوورەوە و دەرچوون.",
+    "گوێپێنەدانی گۆڕانکارییەکانی شێوازی ژماردنی قازانج بە تێپەڕبوونی کات.",
+    "بەراوردی ڕاستەۆخۆی گەڕانەوەی ڕاستەقینە لەگەڵ گەڕانەوەی ئاسمانیی قەرزەکان.",
+    "لێکدانەوەی تێفکرانی مەرجیی ڕێگرەسۆنی وەک پێشبینییەکی یەکجاری."
+   ],
+   "terms": [
+    [
+     "CAPE Ratio",
+     "نرخی ڕاستەقینەی پشکەکان دابەش کراوە بەسەر تێفکرانی دەساڵەی قازانجی ڕاستەقینەدا."
+    ],
+    [
+     "CAPE Yield",
+     "پێچەوانەی CAPE کە نزیککراوەیەکە لە گەڕانەوەی ڕاستەقینەی درێژخایەنی پشکەکان بە مەرجی جێگیریی ضریب."
+    ],
+    [
+     "Out-of-sample Performance",
+     "وردیی پێشبینیی مۆدێل لەسەر ئەو داتایانەی کە لە خەمڵاندنیدا بەکار نەهاتوون."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1507,5 +1679,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:14:00+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:14:09+00:00"
+  }
  }
 }

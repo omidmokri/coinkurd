@@ -398,6 +398,180 @@
      "همبستگی‌ای که در هر رژیم بازار مقدار متفاوتی دارد و در بازارهای نزولی پرنوسان معمولاً بالاتر است."
     ]
    ]
+  },
+  "en": {
+   "title": "Regime-Switching Models for Detecting Regime Shifts in BTC-Equity Correlation",
+   "dek": "Learn how Hamilton's Markov-switching model models the correlation between Bitcoin and equities as two distinct calm and volatile regimes instead of a single constant number, updates the probability of being in each regime with fresh data, and makes its impact on portfolio risk quantifiable.",
+   "sections": [
+    {
+     "h": "Context: One-month divergence and one-week co-movement",
+     "t": [
+      "Bitcoin closed at $48,033.77 on December 22, 2026, marking a 6.63% daily gain and an 8.41% weekly gain, but a -21.6% one-month and -45.8% one-year change. The Nasdaq 100 stood at 27,897.92 on December 21 with a 7.5% weekly and 5.21% one-month gain.",
+      "Recent weeks' trends had two faces: Bitcoin plunged below $41,000 the week prior to December 9 and rebounded above $50,000 on December 9 with a gain of nearly 8%. On December 17, it also surged about 7.4% in 24 hours, alongside a 2.9% gain in the S&P 500 and 3.8% in the Nasdaq Composite, while still sitting 27% lower than a month prior.",
+      "The analytical question is clear: Is the correlation between Bitcoin and equities a stable number, or does it shift between different states? The second answer demands a different tool: regime-switching models."
+     ]
+    },
+    {
+     "h": "Concept: The Hidden Markov Chain behind correlation",
+     "t": [
+      "Hamilton (1989) modeled discrete and occasional shifts in a time series using a hidden state variable that follows a Markov chain; a method that served as an objective benchmark for defining recessions. In our application, the hidden state determines the correlation and volatility with which Bitcoin and equity returns are generated.",
+      "Transition matrix: The probability of staying in the calm regime ($p_{11}$) and in the volatile regime ($p_{22}$); the average duration of each regime equals 1 divided by (1 minus the probability of staying).",
+      "Regime-dependent parameters: Mean, volatility, and correlation are estimated separately in each regime.",
+      "Filtered probability: Each new observation updates the probability of being in each regime using Bayes' rule; the model's output is a probability, not a definitive label."
+     ]
+    },
+    {
+     "h": "Research evidence: Correlation rises in volatile bear markets",
+     "t": [
+      "Engle and Patton (Review of Financial Studies, 2002) demonstrated using a regime-switching model that the correlation of international equity market returns increases significantly during highly volatile bear markets, though diversification remains valuable.",
+      "Corbett et al. (Economics Letters, 2018), in the time-frequency domain, found evidence of the relative isolation of cryptocurrencies from financial assets and showed that linkages change over time with external shocks; meaning the initial correlation was low but unstable.",
+      "An IMF staff note (2022) reported that the correlation between Bitcoin and S&P 500 returns jumped from 0.01 in 2017-2019 to 0.36 in 2020-2021, and spillovers increase during volatile periods; Bitcoin's volatility explained about one-sixth of S&P 500 volatility during the pandemic era.",
+      "Bitwise report (December 2026) showed the regime-dependent pattern in daily data: on 58% of sessions, QQQ moved less than 1%, and on those days Bitcoin and QQQ moved in the same direction only 54% of the time; but on every single day QQQ moved more than 5%, they moved in the same direction."
+     ]
+    },
+    {
+     "h": "Analytical framework: Estimation and tracking of two regimes",
+     "t": [
+      "Align daily log returns of Bitcoin and Nasdaq 100; remove stock exchange holidays to avoid creating artificial correlation.",
+      "Estimate the two-regime model with a separate covariance matrix for each regime using the EM algorithm or maximum likelihood estimation.",
+      "Record the filtered probability of the volatile regime daily and pre-determine the decision threshold.",
+      "Compare the result with rolling correlation; Bitwise notes that the 90-day correlation has not been \"high\" for even a single day over the past decade."
+     ]
+    },
+    {
+     "h": "Example on today's data: Regime probability and portfolio risk",
+     "t": [
+      "Step 1: The one-month return gap between Nasdaq 100 and Bitcoin is 26.81 percentage points, whereas the weekly gap is only 0.91 percentage points; a sign of transition from divergence to co-movement.",
+      "Step 2: Assuming staying probabilities of 0.95 in the calm regime and 0.90 in the volatile regime, the expected durations are 20 and 10 days, and the long-term share of the volatile regime becomes 0.3333.",
+      "Step 3: If we take the calm regime correlation as 0.01 and the volatile regime correlation as 0.36 (the two figures reported by the Fund), the combined long-term correlation is 0.1267; a figure that represents neither of the two actual states.",
+      "Step 4: If yesterday's filtered probability for the volatile regime is assumed to be 0.2, today's forecast is 0.22. With a hypothetical likelihood of 0.4 for today's observation in the volatile regime and 0.1 in the calm regime, the posterior probability reaches 0.5301.",
+      "Step 5: For a hypothetical 50/50 portfolio with an annual volatility of 60% for Bitcoin and 25% for Nasdaq, the variance in the calm regime is 1,063.75 and in the volatile regime 1,326.25; meaning 24.68% higher variance stems solely from the change in correlation."
+     ]
+    },
+    {
+     "h": "Risk execution and pitfalls to avoid",
+     "t": [
+      "Filtered probability reacts with a lag; by the time the model detects the volatile regime, part of the movement has already passed. Smoothed probability also uses future data and is not valid for real-time decision-making.",
+      "The number of regimes and parameters is sensitive to the sample; Corbett et al. showed linkages change with external shocks, so old estimates may not be valid for today's market structure.",
+      "The small share of highly volatile days, which according to Bitwise made up only 3.4% of total Bitcoin movement, introduces a large estimation error for the volatile regime correlation.",
+      "The probabilities and volatilities in the hypothetical example are for illustration and do not constitute market forecasts. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Align daily returns and remove stock non-trading days.",
+    "Report the transition matrix and expected duration of each regime.",
+    "Base real-time decisions on filtered rather than smoothed probability.",
+    "Calculate portfolio variance in each regime separately.",
+    "Re-estimate the model across rolling windows and check parameter stability."
+   ],
+   "mistakes": [
+    "Using a single average correlation for all market conditions.",
+    "Interpreting regime probability as a definitive price direction forecast.",
+    "Applying smoothed probability in backtesting and generating unrealistic results.",
+    "Ignoring the difference in trading hours between cryptocurrencies and stock exchanges."
+   ],
+   "terms": [
+    [
+     "Markov Switching Model",
+     "A model that links time-series parameters to a hidden state that changes according to a Markov chain."
+    ],
+    [
+     "Filtered Probability",
+     "The probability of being in a regime using data up to the present."
+    ],
+    [
+     "Regime-Dependent Correlation",
+     "A correlation that takes a different value in each market regime and is typically higher in volatile bear markets."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی ڕژێم-سوئیچینگ بۆ ناسینەوەی گۆڕانی ڕژێم لە هاوکێشەی BTC و پشکەکاندا",
+   "dek": "فێر ببن کە چۆن مۆدێلی مارکۆڤ سوئیچینگی هامیلتۆن، هاوکێشەی بیتکۆین و پشکەکان لە جێگەی ژمارەیەکی جێگیر، بە شێوەی دوو ڕژێمی ئارام و پڕگژوگۆڕ مۆدێل دەکات، ئەگەری ئامادەبوون لە هەر ڕژێمێکدا لەگەڵ داتای نوێدا نوێ دەکاتەوە و کاریگەرییەکەی لەسەر مەترسیی پۆرتفۆلیۆ دەستنیشانکراو دەکات.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: جیاوازیی یەک مانگ و هاوگرتنی یەک هەفتە",
+     "t": [
+      "بیتکۆین لە 22ی کانوونی یەکەمی 2026 لەسەر 48033.77 دۆلار داخرا؛ 6.63 لەسەد گەشەی ڕۆژانە و 8.41 لەسەد گەشەی هەفتانە، بەڵام گۆڕانی یەک مانگەی -21.6 لەسەد و یەک ساڵەی -45.8 لەسەد. ناسداک 100 لە 21ی کانوونی یەکەم لەسەر 27897.92 یەکە بوو لەگەڵ گەشەی هەفتانەی 7.5 لەسەد و یەک مانگەی 5.21 لەسەد.",
+      "ڕەوتی هەفتەکانی ڕابردوو دوو ڕووی هەبوو: بیتکۆین هەفتەی پێش 9ی کانوونی یەکەم لە ژێر 41000 دۆلاردا داڕما و لە 9ی کانوونی یەکەمدا بە گەشەی نزیکەی 8 لەسەد بۆ سەرووی 50000 دۆلار گەڕایەوە. لە 17ی کانوونی یەکەمیشدا نزیکەی 7.4 لەسەد لە 24 کاتژمێردا بەرز بووەوە، هاوکات لەگەڵ گەشەی 2.9 لەسەدی S&P 500 و 3.8 لەسەدی ناسداک کۆمپۆزیت، لە کاتێکدا هێشتا 27 لەسەد لە خوار مانگێکی پێش خۆیەوە بوو.",
+      "پرسیاری شیکاری ڕوونە: ئایا هاوکێشەی بیتکۆین و پشکەکان ژمارەیەکی جێگیرە یان لە نێوان دۆخە جیاوازەکاندا دەگۆڕێت؟ وەڵامی دووەم، ئامرازێکی جیاواز دەخوازێت: مۆدێلەکانی گۆڕانی ڕژێم."
+     ]
+    },
+    {
+     "h": "چەمک: زنجیرەی مارکۆڤی شاراوە لە پشت هاوکێشەوە",
+     "t": [
+      "هامیلتۆن (1989) گۆڕانکارییە پچڕاوە و جاروبارەکانی لە زنجیرەیەکی کاتیدا بە گۆڕاوی حاڵەتی شاراوە مۆدێل کرد کە پەیڕەوی لە زنجیرەی مارکۆڤ دەکات؛ ڕێبازێک کە وەک پێوەرێکی بابەتی بۆ پێناسەکردنی پاشکەوتن بەکار هات. لە بەکارهێنانی ئێمەدا، حاڵەتی شاراوە دیاری دەکات قازانجی بیتکۆین و پشکەکان بە چ هاوکێشە و گژوگۆڕێک بەرهەم بێن.",
+      "ماتریکسی گواستنەوە: ئەگەری ماوەتەوە لە ڕژێمی ئارامدا (p11) و لە ڕژێمی پڕگژوگۆڕدا (p22)؛ تێکڕای مانەوەی هەر ڕژێمێک یەکسانە بە 1 دابەشکراو بەسەر (1 کەمکردنەوەی ئەگەری مانەوە).",
+      "پێوەرە پەیوەندیدارەکان بە ڕژێم: تێکڕا، گژوگۆڕ و هاوکێشە لە هەر ڕژێمێکدا بە جیا خەمڵێنراون.",
+      "ئەگەری پاڵاوتراو: هەر بینینێکی نوێ بە ڕێسای بیز ئەگەری ئامادەبوون لە هەر ڕژێمێکدا نوێ دەکاتەوە; دەرچەی مۆدێل ئەگەرە، نەک نیشانەی یەکجاری."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: هاوکێشە لە بازاڕی دابەزینی پڕگژوگۆڕدا بەرز دەبێتەوە",
+     "t": [
+      "ئەنگ و بێکەرت (Review of Financial Studies، 2002) بە مۆدێلی ڕژێم-سوئیچینگ پیشانیان دا هاوکێشەی قازانجی بازاڕەکانی پشکە نێودەوڵەتییەکان لە بازاڕە دابەزینە پڕگژوگۆڕەکاندا بە ڕێژەیەکی زۆر بەرز دەبێتەوە، بەڵام فرەجۆرکردن هێشتا بەنرخە.",
+      "کۆربێت و هاوکاران (Economics Letters، 2018) لە بواری کات و فریکوێنسی، بەڵگەیان لەسەر دابڕانی ڕێژەیی دراوە مەجازییەکان لە داراییە داراییەکان دۆزییەوە و پیشانیان دا گرێکان بە تێپەڕبوونی کات لەگەڵ شوکە دەرەکییەکان دەگۆڕن؛ واتە هاوکێشەی سەرەتایی نزم بوو بەڵام نەجێگیر بوو.",
+      "تێبینیی شارەزایانی سندوقی دراوی نێودەوڵەتی (2022) ڕاگەیاند کە هاوکێشەی قازانجی بیتکۆین و S&P 500 لە 0.01 لە 2017 تا 2019 بۆ 0.36 لە 2020 تا 2021 بازی دا و سەرڕێژەکان لە سەردەمە پڕگژوگۆڕەکاندا زیاد دەبن; گژوگۆڕی بیتکۆین نزیکەی یەک لە شەشی گژوگۆڕی S&P 500ی لە سەردەمی پەتای جیهانیدا ڕوون دەکردەوە.",
+      "ڕاپۆرتی بیتوایز (کانونی یەکەمی 2026) نەخشەی پەیوەندیدار بە ڕژێمی لە داتای ڕۆژانەدا پیشان دا: لە 58 لەسەدی دانیشتنەکاندا QQQ کەمتر لە 1 لەسەد جووڵا و لەو ڕۆژانەدا بیتکۆین و QQQ تەنیا لە 54 لەسەدی حاڵەتەکاندا هاوڕێگا بوون; بەڵام لە هەر سێ ڕۆژێکدا کە QQQ زیاتر لە 5 لەسەد جووڵا، هاوڕێگا بوون."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خەمڵاندن و چاودێریکردنی دوو ڕژێم",
+     "t": [
+      "قازانجی لۆگاریتمی ڕۆژانەی بیتکۆین و ناسداک 100 هاوتەریب بکەن؛ ڕۆژانی پشووی بۆرسە بسڕنەوە بۆ ئەوەی هاوکێشەی دەستکرد دروست نەبێت.",
+      "مۆدێلی دوو ڕژێمی لەگەڵ ماتریکسی کۆڤاریانسی جیا بۆ هەر ڕژێمێک بە ئەلگۆریزمی EM أو بەرزترین ڕادەی ڕاستی خەمڵێنن.",
+      "ئەگەری پاڵاوتراوی ڕژێمی پڕگژوگۆڕ ڕۆژانە تۆمار بکەن و ئاستانەی بڕیار لە پێشەوە دیاری بکەن.",
+      "ئەنجامەکە لەگەڵ هاوکێشەی خلیسکاو بەروارد بکەن; بیتوایز بیرهێنایەوە کە هاوکێشەی 90 ڕۆژە لە دەیەی ڕابردوودا تەنانەت یەک ڕۆژیش «بەرز» نەبووە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئەگەری ڕژێم و مەترسیی پۆرتفۆلیۆ",
+     "t": [
+      "هەنگاوی 1: کەلێنی قازانجی یەک مانگەی ناسداک 100 و بیتکۆین 26.81 یەکەی لەسەدییە، لە کاتێکدا کەلێنی هەفتانە تەنیا 0.91 یەکەی لەسەدییە؛ نیشانەیەک لە گۆڕان لە جیاوازییەوە بۆ هاوگرتن.",
+      "هەنگاوی 2: بە ئەگەرە خەیاڵییەکانی مانەوەی 0.95 لە ڕژێمی ئارامدا و 0.90 لە ڕژێمی پڕگژوگۆڕدا، مانەوەی چاوەڕوانکراو 20 و 10 ڕۆژە و پشکی درێژخایەنی ڕژێمی پڕگژوگۆڕ دەبێتە 0.3333.",
+      "هەنگاوی 3: ئەگەر هاوکێشەی ڕژێمی ئارام 0.01 و ڕژێمی پڕگژوگۆڕ 0.36 (دوو ژمارەی ڕاگەیەندراوی سندوق) وەربگرین، هاوکێشەی درێژخایەنی تێکەڵ 0.1267ە؛ ژمارەیەک کە هیچکام لە دوو دۆخە ڕاستەقینەکەی نیشان نەدا.",
+      "هەنگاوی 4: ئەگەر ئەگەری پاڵاوتراوی دوێنێ بۆ ڕژێمی پڕگژوگۆڕ بە خەیاڵی 0.2 بێت، پێشبینیی ئەمڕۆ 0.22یە. بە ڕاستیی خەیاڵی 0.4 بۆ بینینی ئەمڕۆ لە ڕژێمی پڕگژوگۆڕدا و 0.1 لە ڕژێمی ئارامدا، ئەگەری دواسەر دەگاتە 0.5301.",
+      "هەنگاوی 5: بۆ پۆرتفۆلیۆی خەیاڵی نیوەبەنیوە بە گژوگۆڕی ساڵانەی 60 لەسەد بۆ بیتکۆین و 25 لەسەد بۆ ناسداک، ڤاریانس لە ڕژێمی ئارامدا 1063.75 و لە ڕژێمی پڕگژوگۆڕدا 1326.25ە؛ واتە 24.68 لەسەد ڤاریانسی زیاتر تەنیا لە گۆڕانی هاوکێشەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەوینەوە",
+     "t": [
+      "ئەگەری پاڵاوتراو بە دواکەوتنەوە وەڵام دەداتەوە؛ هەتا مۆدێل ڕژێمی پڕگژوگۆڕ بناسێتەوە، بەشێک لە جووڵەکە تێپەڕیوە. ئەگەری ڕوونکراوەش لە داتای داهاتوو کەڵک وەردەگرێت و بۆ بڕیاری هاوکات متمانەپێکراو نییە.",
+      "ژمارەی ڕژێمەکان و پێوەرەکان هەستیارە بە نموونە؛ کۆربێت و هاوکاران پیشانیان دا کە گرکان لەگەڵ شوکە دەرەکییەکان دەگۆڕن، کەواتە خەمڵاندنی کۆن ڕەنگە بۆ پێکهاتەی ئەمڕۆی بازاڕ متمانەپێکراو نەبێت.",
+      "پشکی بچووکی ڕۆژە پڕگژوگۆڕەکان، کە بەپێی بیتوایز تەنیا 3.4 لەسەدی تواوی جووڵەی بیتکۆینیان دروست کردووە، خەمڵاندنی هاوکێشەی ڕژێمی پڕگژوگۆڕ تووشی هەڵەیەکی گەورە دەکات.",
+      "ئەگەرەکان و گژوگۆڕەکانی نموونەی خەیاڵین و پێشبینیی بازاڕ نین. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "قازانجی ڕۆژانە هاوتەریب بکەن و ڕۆژانی بێ مامەڵەی پشکەکان بسڕنەوە.",
+    "ماتریکسی گواستنەوە و مانەوەی چاوەڕوانکراوی هەر ڕژێمێک ڕاگەیەنن.",
+    "ئەگەری پاڵاوتراو نەک ڕوونکراوە بکەنە بنەمای بڕیاری هاوکات.",
+    "ڤاریانسی پۆرتفۆلیۆ لە هەر ڕژێمێکدا بە جیاژمارە بکەن.",
+    "مۆدێلەکە لە پەنجەرە خلیسکاوەکاندا دووبارە خەمڵێنن و جێگیریی پێوەرەکان بپشکنن."
+   ],
+   "mistakes": [
+    "بەکارهێنانی هاوکێشەیەکی تێکڕا بۆ هەموو دۆخەکانی بازاڕ.",
+    "لێکدانەوەی ئەگەری ڕژێم وەک پێشبینییەکی یەکجاری بۆ ئاراستەی نرخ.",
+    "بەکارهێنانی ئەگەری ڕوونکراوە لە تاقیکردنەوەی پێشینەدا و دروستکردنی ئەنجامی ناڕاستەقینە.",
+    "گرنگیپێنەدان بە جیاوازیی کاتەکانی مامەڵەی دراوی مەجازی و بۆرسەی پشک."
+   ],
+   "terms": [
+    [
+     "Markov Switching Model",
+     "مۆدێلێک کە پێوەرەکانی زنجیرەیەکی کاتی دەبەستێتەوە بە حاڵەتێکی شاراوەوە کە بەپێی زنجیرەی مارکۆڤ دەگۆڕێت."
+    ],
+    [
+     "Filtered Probability",
+     "ئەگەری ئامادەبوون لە ڕژێمێکدا بە کەڵک وەرگرتن لە داتاکانی تا ئەمڕۆ."
+    ],
+    [
+     "Regime-Dependent Correlation",
+     "ئەو هاوکێشەیەی کە لە هەر ڕژێمێکی بازاڕدا بڕێکی جیاوازی هەیە و لە بازاڕە دابەزینە پڕگژوگۆڕەکاندا بە شێوەیەکی گشتی بەرزترە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1575,5 +1749,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:26:12+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:26:25+00:00"
+  }
  }
 }

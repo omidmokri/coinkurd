@@ -420,6 +420,184 @@
      "میانگین انحراف مطلق بازده دارایی‌ها از بازده بازار؛ پایهٔ آزمون رفتار گله‌ای در سطح قیمت."
     ]
    ]
+  },
+  "en": {
+   "title": "Herding Behavior Modeling in Institutional and Retail Order Flows",
+   "dek": "Learn how to isolate herding behavior across two order-flow layers—institutional funds and retail traders—from spurious herding caused by public news using LSV and CSAD metrics, and test the results on this week's stock and Bitcoin data.",
+   "sections": [
+    {
+     "h": "Context: Fund co-movement in technology exits and the collective liquidation of leveraged traders",
+     "t": [
+      "According to Goldman Sachs Prime Brokerage data reported by BeInCrypto on December 14, hedge funds hold approximately 18% of their net position in tech stocks, while the weight of this sector in the MSCI World index is 29%. This gap roughly matches the deepest underweighting of the past five years, even though these same funds were temporarily overweight tech in mid-2026; a collective and rapid rotation that is a classic sign of institutional herding.",
+      "Simultaneously, the PHLX Semiconductor Index recorded a 17.1% drop in November, marking the chipmakers' worst week since September 2001, and margin debt declined by $87.6 billion in that month alone; meaning leveraged capital exited a sector almost simultaneously and in the same direction.",
+      "On the retail and leveraged side of the crypto market, The Block reported on December 10 that long-position liquidations in Bitcoin reached $9.97 billion in the fourth quarter, accounting for about 72% of the total $13.77 billion in liquidations. Bitcoin dropped nearly 30% over three days, falling as low as $40,800; the concentration of positions on one side is what makes the herding nature of retail order flow observable.",
+      "According to the site's data, Bitcoin closed at $48,033.77 on December 22; its one-week change is 8.41% and its one-month change is -21.6%. The S&P 500 also closed at 7,349.16 on December 21, with a one-week change of 5.22%."
+     ]
+    },
+    {
+     "h": "Concept: True Herding, Spurious Herding, and Two Standard Metrics",
+     "t": [
+      "Herding behavior means a trader mimics the decisions of others instead of relying on their private information. Its mechanisms vary: Information Cascade, managers' concerns about falling behind competitors and preserving reputation, and shared risk constraints such as stop-loss limits and margin requirements. In contrast, there is spurious herding: the simultaneous reaction of a large group to a shared public news item, which is not imitation but appears similar in the data.",
+      "The LSV metric is used for the institutional layer: for each stock and each period, H = |p − E[p]| − AF, where p is the proportion of managers who were net buyers, E[p] is the mean of this ratio across all stocks in that period, and AF is an adjustment coefficient that removes the expected value of |p − E[p]| under a purely random, non-co-directional state. A positive H means managers have clustered on one side more than expected by chance.",
+      "The CCK metric operates at the market price level: the cross-sectional absolute deviation of returns CSAD = (1/N)Σ|Ri − Rm|. In rational pricing, as |Rm| grows, dispersion increases linearly; however, if market participants crowd their returns toward the overall market return, in the regression CSAD = α + γ₁|Rm| + γ₂Rm², the coefficient γ₂ becomes negative and statistically significant.",
+      "At the retail layer, quarterly asset data does not exist; for this reason, small-order imbalance, liquidation clustering, and perpetual contract funding rates are used as proxies for the one-sided concentration of order flow."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Pension Funds to Global Markets",
+     "t": [
+      "Lakonishok, Shleifer, and Vishny (1992) in the Journal of Financial Economics, using asset data from 769 tax-exempt funds—mostly pension funds—tested whether institutional trading destabilizes prices. The result was that pension fund managers do not strongly pursue herding behavior or positive-feedback trading.",
+      "Chang, Cheng, and Khorana (2000) in the Journal of Banking & Finance examined herding behavior in stock markets from an international perspective; the cross-sectional return dispersion framework introduced in the concepts section is known in the literature by this study's name.",
+      "Chiang and Zheng (2010), using daily data from 18 countries from May 25, 1988, to April 24, 2009, showed that herding behavior exists in developed markets (except the US) and Asian markets, and is not observed in Latin America; return dispersion in the US explains the herding behavior of other markets, and during crisis periods, evidence of herding formation in the US and Latin America also appears.",
+      "Conclusion of this evidence: Institutional herding is weak under normal conditions, but strengthens during crises and spills over from the center market to other markets; the rapid rotation of funds from overweighting to underweighting tech in 2026 is consistent with this pattern."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Separating Institutional Herding from Retail Herding in Four Steps",
+     "t": [
+      "Step One, Institutional Layer: Extract the cumulative weight change of funds in a sector from prime brokerage reports or quarterly asset changes, and construct the LSV index for each stock and its average for each sector.",
+      "Step Two, Retail Layer: Combine small-order imbalance, the share of long-position liquidations out of total liquidations, and the funding rate within a single time window.",
+      "Step Three, Price Layer: Calculate the daily CSAD for a broad set of assets and estimate the CCK regression in a rolling manner; a negative and significant γ₂ alongside one-sided concentration in the other two layers provides stronger evidence than each metric alone.",
+      "Step Four, Controlling for Spurious Herding: Isolate macro data release days and interest rate decision days; for example, the Federal Reserve's 25 basis point rate hike to a range of 4% to 4.25% in the second week of December was a public news event that could generate simultaneous reactions without any imitation taking place.",
+      "Order book depth determines the impact of a fixed-size herd: when the depth at the best price level in E-mini contracts reaches $1.5 million—while its long-term average is $13 to $18 million and the stress threshold is $7 million—moderate orders move prices by 0.4% to 0.6%."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: CSAD of Three Assets and LSV Index of a Hypothetical Stock",
+     "t": [
+      "Step 1, Average weekly return of three assets S&P 500, Nasdaq 100, and Bitcoin: (5.22 + 7.5 + 8.41) ÷ 3 = 7.0433 percent.",
+      "Step 2, Absolute deviation of each asset from the mean: 1.8233, 0.4567, and 1.3667; thus, weekly CSAD = (1.8233 + 0.4567 + 1.3667) ÷ 3 = 1.2156 percent.",
+      "Step 3, The same calculation using one-month change: mean (2.42 + 5.21 + (-21.6)) ÷ 3 = -4.6567 percent; deviations are 7.0767, 9.8667, and 16.9433, and monthly CSAD is 11.2956 percent.",
+      "Step 4, Ratio of dispersion to market movement magnitude: in the weekly horizon 1.2156 ÷ 7.0433 = 0.1726, and in the monthly horizon 11.2956 ÷ -4.6567 = 2.4257. In the recent week, the three assets have risen roughly together (high co-movement), but in the one-month horizon, Bitcoin has decoupled from stocks and dispersion is much greater than market movement; meaning no herding sign is observed among these three assets in the monthly horizon. This three-asset example is educational only, and actual testing requires dozens of assets and regression.",
+      "Step 5, LSV index for a hypothetical stock: Assume 40 managers traded it in a quarter and 28 were net buyers (hypothetical); p = 28 ÷ 40 = 0.7. With E[p] = 0.5 and AF = 0.06 (both hypothetical; AF is the approximate value for this number of managers), H = 0.7 − 0.5 − 0.06 = 0.14; meaning buyer concentration is 0.14 higher than expected by chance.",
+      "Step 6, Hedge fund tech weight gap versus the global index: 29 − 18 = 11 percentage points of collective underweighting."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "CSAD with a small number of assets or assets with vastly different volatility (such as Bitcoin alongside stock indices) reflects volatility differences rather than herding behavior; for a valid test, a broad, homogenous cross-section and temporal alignment of 24/7 markets and scheduled trading-hour markets are required.",
+      "Not every co-movement is herding: collective reaction to an interest rate decision or macro data is spurious herding, and interpreting it as imitation leads to incorrect conclusions about market psychology.",
+      "Herding indicators are descriptive and not trading timing tools; Chiang and Zheng's evidence shows that the absence of herding in calm periods does not guarantee market behavior during a crisis. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you measured one-sided concentration separately across all three layers—institutional, retail, and price?",
+    "Have you isolated macro data release days and interest rate decision days to control for spurious herding?",
+    "Have you calculated the adjustment coefficient AF proportionally to the number of managers for each stock?",
+    "Is the CSAD asset cross-section sufficiently broad and homogenous?",
+    "Have you placed order book depth alongside metrics to estimate the price impact of the herd?"
+   ],
+   "mistakes": [
+    "Equating high price co-movement with traders' conscious imitation.",
+    "Using the CSAD of a few heterogeneous assets and drawing definitive conclusions from it.",
+    "Extrapolating the absence of herding from calm periods to crisis periods.",
+    "Ignoring the share of forced liquidations in retail order flow."
+   ],
+   "terms": [
+    [
+     "Herding",
+     "Mimicking others' decisions instead of relying on private information, which leads to one-sided order concentration."
+    ],
+    [
+     "Spurious Herding",
+     "Simultaneous reaction to shared public information, which appears like herding in data but is not imitation."
+    ],
+    [
+     "CSAD",
+     "The average absolute deviation of asset returns from the market return; the basis for testing herding behavior at the price level."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێل‌سازیی ڕفتاری گۆڕی لە جۆگەکانی داواکاریی دامەزراوەیی و ورددا",
+   "dek": "فێربە کە چۆن ڕفتاری گۆڕ لە دوو توێژدا لە جۆگی داواکاری، واتە سندوقە دامەزراوەییەکان و مامەڵەکارە وردەکان، بە پێوەرەکانی LSV و CSAD لە گۆڕی درۆینەی سەرچاوەگرتوو لە هەواڵە گشتییەکان جیا بکەیتەوە و ئەنجامەکە لەسەر داتای هەفتەی ڕابردووی پشک و بیتکۆین تاقی بکەیتەوە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: هاوڕێبازیی سندوقەکان لە دەرچوون لە کەرتی تەکنەلۆجیا و شلکردنەوەی کۆمەڵەی مامەڵەکارە قەرزوەرگرەکان",
+     "t": [
+      "بەپێی داتاکانی برۆکەریی سەرەکی (Prime Brokerage) گۆڵدمەن ساکس کە BeInCrypto لە ١٤ی کانوونی یەکەمدا بڵاوی کردەوە، سندوقەکانی هەڵگرتنی مەترسی (Hedge Funds) نزیکەی ١٨٪ی خاوەندارێتیی پوختەی خۆیان لە پشکە تەکنەلۆجییەکاندا دەهێڵنەوە، لە کاتێکدا کێشی ئەم بەشە لە پێوەرەی MSCI World بەرامبەرە بە ٢٩٪. ئەم جیاوازییە نزیکە لە قووڵترین کەمکێشیی پێنج ساڵی ڕابردوو، ئەوەش لەو بارودۆخەدا کە هەمان ئەم سندوقانە لە ناوەڕاستی ٢٠٢٦دا بۆ ماوەیەک کێشی زۆریان بە تەکنەلۆجیا دا بوو؛ سووڕانەوەیەکی کۆمەڵەیی و خێرا کە نیشانەی کلاسیکی ڕفتاری گۆڕی دامەزراوەییە.",
+      "هاوکات، پێوەری نیوەگەیەنەری PHLX لە تشرینی دووەمدا بە دابەزینی ١٧.١٪ خراپترین هەفتەی دروستکەرانی چیپی لە ئەیلوولی ٢٠٠١ەوە تۆمار کرد و قەرزی مارجین تەنها لەو مانگەدا ٨٧.٦ ملیار دۆلار کەم بووەوە؛ واتە سەرمایەی قەرزوەرگر تقریباَ بەهاوکات و هاوڕێباز لە بەشێک دەرچوو.",
+      "لە لایەنی ورد و قەرزوەرگری بازاڕی دراوی دیجیتالدا، The Block لە ١٠ی کانوونی یەکەمدا بڵاوی کردەوە کە شلکردنەوەی پێگەکانی کڕینی بیتکۆین لە چواریەکی چوارەمدا گەیشتووەتە ٩.٩٧ ملیار دۆلار و نزیکەی ٧٢٪ی کۆی ١٣.٧٧ ملیار دۆلاری شلکردنەوەکانی پێکهێناوە. بیتکۆین لە ماوەی سێ ڕۆژدا نزیکەی ٣٠٪ دابەزی و تا ٤٠,٨٠٠ دۆلار دابەزی؛ چڕبوونەوەی پێگەکان لە یەک لایەنیدا، هەمان ئەو شتەیە کە گۆڕبوونی جۆگی داواکاریی ورد بەرچاو دەکات.",
+      "لە داتای ماڵپەڕەکەدا، بیتکۆین لە ٢٢ی کانوونی یەکەمدا لەسەر ٤٨,٠٣٣.٧٧ دۆلار داخرا؛ گۆڕانی هەفتانەی ٨.٤١٪ و گۆڕانی مانگانەی -٢١.٦٪یە. S&P 500ـش لە ٢١ی کانوونی یەکەمدا لەسەر ٧,٣٤٩.١٦ یەکە بە گۆڕانی هەفتانەی ٥.٢٢٪ داخرا."
+     ]
+    },
+    {
+     "h": "موشتەق: گۆڕی ڕاستەقینە، گۆڕی درۆینە و دوو پێوەری ستاندارد",
+     "t": [
+      "ڕفتاری گۆڕ (Herding) واتە مامەڵەکار لە پرۆسەکەدا لە جیاتی پشتبەستن بە زانیارییە تایبەتەکانی خۆی، بڕیاری ئەوانی تر دووپات بکاتەوە. میکانیزمەکانی جیاوازن: تاڤگەی زانیاری (Information Cascade)، نیگەرانیی بەڕێوەبەران لە دواکەوتن لە ڕکابەرەکان و پاراستنی کەسایەتیی پیشەیی، و مەرجە هاوبەشەکانی مەترسی وەک سنوری زیان و بارمتە. لە بەرامبەریدا، گۆڕی درۆینە (Spurious Herding) هەیە: کاردانەوەی هاوکاتی گرووپێکی گەورە بەرامبەر بە هەواڵێکی گشتیی هاوبەش کە دووپاتکردنەوە نییە بەڵام لە داتادا هاوشێوەی ئەو دەردەکەوێت.",
+      "پێوەری LSV بۆ توێژی دامەزراوەیی بە کار دەهێنرێت: بۆ هەر پشکێک و هەر خولێک، H = |p − E[p]| − AF، کە p پشکی ئەو بەڕێوەبەرانەیە کە کڕیاری پوختە بوون، E[p] ناوناوەندی هەمان ڕێژە لە کۆی پشکەکانی ئەو خولەیە، و AF ضریبی ڕێکخستنە کە بڕی چاوەڕوانکراوی |p − E[p]| لە حاڵەتی بێ هاوڕێبازی و تەنها هەڕەمەکیدا دەמחاتە دەرەوە. Hی ئەرێنی واتە بەڕێوەبەران زیاتر لە بڕی چاوەڕوانکراوی هەڕەمەکی لە لایەکدا کۆ بوونەتەوە.",
+      "پێوەری CCK لە ئاستی نرخی بازاڕدا کار دەکات: پەرتبوونی بڕگەییی ڕەهای گەڕانەوەکان CSAD = (1/N)Σ|Ri − Rm|. لە نرخدانانی عەقڵانیدا، بە گەورەبوونی |Rm| پەرتبوون بە شێوەیەکی هێڵی زیاتر دەبێت؛ بەڵام ئەگەر بەشداربووان گەڕانەوەکانی خۆیان نزیک بکەنەوە لە گەڕانەوەی کۆی بازاڕ، لە ڕێگرەسۆنی CSAD = α + γ₁|Rm| + γ₂Rm² ضریبی γ₂ نەرێنی و واتادار دەبێت.",
+      "لە توێژی ورددا، داتای سامانی چارەکەساڵان نییە؛ هەر لەبەر ئەمە لە هاوسەنگنەبوونی داواکارییە بچووکەکان، کۆمەڵبوونی شلکردنەوەکان و ڕێژەی دابینکردنی دارایی گرێبەستە هەمیشەیییەکان (Funding Rate) وەک نوێنەری چڕبوونەوەی یەکلایەنەی جۆگی داواکاری کەڵک وەرگیراوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە سندوقەکانی خانەنشینییەوە تا بازاڕە جیهانییەکان",
+     "t": [
+      "Lakonishok و Shleifer و Vishny (1992) لە Journal of Financial Economics دا با داتای سامانی ٧٦٩ سندوقی لێخۆشبوو لە باج، کە زۆرینەیان سندوقی خانەنشینی بوون، تاقیان کردەوە کە ئایا مامەڵە دامەزراوەییەکان نرخەکان ناگیرسێننەوە یان نە. ئەنجامەکە ئەوە بوو کە بەڕێوەبەرانی سندوقەکانی خانەنشینی بە شێوەیەکی بەهێز بەدوای ڕفتاری گۆڕ یان مامەڵەی گەڕانەوەی ئەرێنی (Positive-Feedback Trading) دا نیین.",
+      "Chang و Cheng و Khorana (2000) لە Journal of Banking & Finance دا ڕفتاری گۆڕیان لە بازاڕەکانی پشکدا بە دیدێکی نێودەوڵەتییەوە لێکۆڵەوە؛ چوارچێوەی پەرتبوونی بڕگەییی گەڕانەوە کە لە بەشی מוشتەقدا هات، لە ئەدەبیاتدا بە ناوی همین توێژینەوەوە دەناسرێت.",
+      "Chiang و Zheng (2010) بە داتای ڕۆژانەی ١٨ وڵات لە ٢٥ی ئایاری ١٩٨٨ تا ٢٤ی نیسانی ٢٠٠٩ نیشانیان دا کە ڕفتاری گۆڕ لە بازاڕە پێشکەوتووەکاندا (جگە لە ئەمەریکا) و بازاڕە ئاسیاییەکاندا بوونی هەیە و لە ئەمەریکای لاتیندا ناڕوات؛ پەرتبوونی گەڕانەوە لە ئەمەریکادا ڕفتاری گۆڕی بازاڕەکانی تر ڕوون دەکاتەوە و لە خولەکانی قەیراندا، بەڵگەی پێکهاتنی گۆڕ لە ئەمەریکا و ئەمەریکای لاتینیشدا دەردەکەون.",
+      "کۆکردنەوەی ئەم بەڵگانە: گۆڕی دامەزراوەیی لە بارودۆخی ئاساییدا لاوازە، بەڵام لە قەیراندا بەهێزتر دەبێت و لە بازاڕی چەقەوە بۆ بازاڕەکانی تر دەگوازرێتەوە؛ سووڕانەوەی خێرای سندوقەکان لە کێشی زۆرەوە بۆ کەمکێشیی تەکنەلۆجیا لە ٢٠٢٦دا لەگەڵ هەمان ئەم نموونەیەدا گونجاوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی گۆڕی دامەزراوەیی لە گۆڕی ورد لە چوار هەنگاودا",
+     "t": [
+      "هەنگی یەکەم، توێژی دامەزراوەیی: گۆڕانی کێشی کۆمەڵەی سندوقەکان لە بەشێکدا لە ڕاپۆرتەکانی برۆکەریی سەرەکی یان گۆڕانکارییە چارەکەساڵانییەکانی سامانەکان دەربهێنە و پێوەری LSV بۆ هەر پشکێک و ناوناوەندەکەی بۆ هەر بەشێک دروست بکە.",
+      "هەنگاوی دووەم، توێژی ورد: هاوسەنگنەبوونی داواکارییە بچووکەکان، پشکی شلکردنەوەی پێگەکانی کڕین لە کۆی شلکردنەوەکان و ڕێژەی دابینکردنی دارایی لە پەنجەرەیەکی کاتیی یەکاندا لە تەنیشت یەکەوە دابنێ.",
+      "هەنگاوی سێدەم، توێژی نرخ: CSADی ڕۆژانەی کۆمەڵەیەکی بەرفراوان لە سامانەکان بژمێرە و ڕێگرەسۆنی CCK بە شێوەی خولاوە مەزەندە بکە؛ γ₂ی نەرێنی و واتادار لە تەنیشت چڕبوونەوەی یەکلایەنە لە هەردوو توێژی تردا، بەڵگەیەکی بەهێزترە تاوەکو هەر پێوەرێک بە تەنیا.",
+      "هەنگاوی چوارەم، کۆنترۆڵکردنی گۆڕی درۆینە: ڕۆژانی بڵاوکردنەوەی داتای مەزن و بڕیاری ڕێژەی سوو جیا بکەرەوە؛ بۆ نموونە، بەرزبوونەوەی ٢٥ خاڵی بنەمایی ڕێژەی فیدراڵ ڕێزەو بۆ مەودای ٤٪ تا ٤.٢٥٪ لە هەفتەی دووەمی کانوونی یەکەمدا هەواڵێکی گشتی بوو کە دەتوانێت کاردانەوەی هاوڕێباز دروست بکات بێ ئەوەی دووپاتکردنەوەیەک لە کاردا بێت.",
+      "قووڵایی دفتری داواکاری، کاریگەریی گۆڕێک بە قەبارەی جێگیر دیاری دەکات: کاتێک قووڵایی باشترین ئاستی نرخ لە گرێبەستەکانی E-mini دا گەیشتووەتە ١.٥ ملیار دۆلار، لە کاتێکدا ناوناوەندی درێژخایەنی ١٣ تا ١٨ ملیار دۆلار و ئاستانەی فشار ٧ ملیار دۆلارە، داواکارییە مامناوەندەکان نرخەکە ٠.٤٪ تا ٠.٦٪ دەجووڵێنن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: CSADی سێ سامان و پێوەری LSVی پشکێکی گریمانەیی",
+     "t": [
+      "هەنگاوی ١، گەڕانەوەی ناوناوەندی هەفتانەی سێ سامانی S&P 500 و Nasdaq 100 و بیتکۆین: (5.22 + 7.5 + 8.41) ÷ 3 = 7.0433 لەسەد.",
+      "هەنگاوی ٢، لادانی ڕەهای هەر سامانێک لە ناوناوەند: 1.8233 و 0.4567 و 1.3667؛ کەواتە CSADی هەفتانە = (1.8233 + 0.4567 + 1.3667) ÷ 3 = 1.2156 لەسەد.",
+      "هەنگاوی ٣، هەمان ژماردن بە گۆڕانی مانگانە: ناوناوەندی (2.42 + 5.21 + (-21.6)) ÷ 3 = -4.6567 لەسەد؛ لادانەکان 7.0767 و 9.8667 و 16.9433 و CSADی مانگانە 11.2956 لەسەدە.",
+      "هەنگاوی ٤، ڕێژەی پەرتبوون بە قەبارەی جووڵەی بازاڕ: لە ئۆفقی هەفتانەدا 1.2156 ÷ 7.0433 = 0.1726 و لە ئۆفقی مانگانەدا 11.2956 ÷ 4.6567 = 2.4257. لە هەفتەی ڕابردوودا سێ سامانەکە بە نزیکەیی بەیەکەوە بەرز بوونەتەوە (هاوڕێبازیی بەرز)، بەڵام لە ئۆفقی مانگانەدا بیتکۆین لە پشکەکان جیا بووەوە و پەرتبوون زۆر زیاترە لە جووڵەی بازاڕ؛ واتە نیشانەی گۆڕ لە نێوان ئەم سێ سامانەدا لە ئۆفقی مانگانەدا نابینرێت. ئەم نموونەیە بە سێ سامان تەنها فێرکارییە و تاقیکردنەوەی ڕاستەقینە پێویستی بە دەیان سامان و ڕێگرەسۆن هەیە.",
+      "هەنگاوی ٥، پێوەری LSV بۆ پشکێکی گریمانەیی: گریمان ٤٠ بەڕێوەبەر لە چارەکەساڵێکدا مامەڵەیان لەسەر کردووە و ٢٨ کەس کڕیاری پوختە بوون (گریمانەیی)؛ p = 28 ÷ 40 = 0.7. بە E[p] = 0.5 و AF = 0.06 (هەردووکیان گریمانەیی؛ AF بڕی مەزەندەکراو بۆ ئەم ژمارەیەی بەڕێوەبەرانە)، H = 0.7 − 0.5 − 0.06 = 0.14؛ واتە چڕبوونەوەی کڕیاران ٠.١٤ زیاترە لە بڕی چاوەڕوانکراوی هەڕەمەکی.",
+      "هەنگاوی ٦، جیاوازیی کێشی تەکنەلۆجیای سندوقەکانی هەڵگرتنی مەترسی لەگەڵ پێوەری جیهانی: ٢٩ − ١٨ = ١١ یەکەی سەدەیی کەمکێشیی کۆمەڵەیی."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "CSAD بە ژمارەی کەمی سامانەکان یاخود ئەو سامانانەی کە نوسانی زۆر جیاوازیان هەیە (وەک بیتکۆین لە تەنیشت پێوەرەکانی پشکەوە) زیاتر جیاوازیی نوسان پیشان دەدات تاوەکو ڕفتاری گۆڕ؛ بۆ تاقیکردنەوەی باوەڕپێکراو، بڕگەی بەرفراوان و هاوگەن و هاوتەریبیی کاتیی بازاڕە شەوڕوۆژەکان و بازاڕەکانی خاوەن سەعاتی مامەڵە پێویستە.",
+      "هەر هاوڕێبازێک، گۆڕ نییە: کاردانەوەی کۆمەڵەیی بەرامبەر بە بڕیاری ڕێژەی سوو یان داتای مەزن، گۆڕی درۆینەیە و وەرگرتنی وەک دووپاتکردنەوە، دەبێتە هۆی گەیشتن بە ئەنجامی هەڵە سەبارەت بە دەروونناسیی بازاڕ.",
+      "پێوەرەکانی گۆڕ وەسفکەرن و ئامرازی کاتدانانی مامەڵە نیین؛ بەڵگەکانی Chiang و Zheng نیشان دەدەن کە نەبوونی گۆڕ لە خولی ئارامدا، ڕفتاری بازاڕ لە قەیراندا مسۆگەر ناکات. ئەم بابەتە فێرکارییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "چڕبوونەوەی یەکلایەنەت لە هەردوو توێژی دامەزراوەیی، ورد و نرخدا بە جیایی پێوانە کردووە؟",
+    "ڕۆژانی بڵاوکردنەوەی داتای مەزن و بڕیاری ڕێژەی سووت بۆ کۆنترۆڵکردنی گۆڕی درۆینە جیا کردووەتەوە؟",
+    "ضریبی ڕێکخستنی AFت گونجاو لەگەڵ ژمارەی بەڕێوەبەرانی هەر پشکێک ژماردووە؟",
+    "بڕگەی سامانەکانی CSAD بە ڕادەی پێویست بەرفراوان و هاوگەنە؟",
+    "قووڵایی دفتری داواکاریت بۆ مەزەندەکردنی کاریگەریی نرخی گۆڕ لە تەنیشت پێوەرەکانەوە داناوە؟"
+   ],
+   "mistakes": [
+    "بە یەک زانینی هاوڕێبازیی بەرز لەگەڵ نرخەکان لەگەڵ دووپاتکردنەوەی هۆشیارانەی مامەڵەکاران.",
+    "کەڵک وەرگرتن لە CSADی چەند سامانێکی ناهاوگەن و گەیشتن بە ئەنجامی یەکجاری لەو ڕووەوە.",
+    "گشتاندنی نەبوونی گۆڕ لە خولی ئارامدا بۆ خولی قەیران.",
+    "گوێنەدان بە پشکی شلکردنەوە ناچارییەکان لە جۆگی داواکاریی ورددا."
+   ],
+   "terms": [
+    [
+     "Herding",
+     "دووپاتکردنەوەی بڕیاری ئەوانی تر لە جیاتی پشتبەستن بە زانیارییە تایبەتەکان کە دەبێتە هۆی چڕبوونەوەی یەکلایەنەی داواکارییەکان."
+    ],
+    [
+     "Spurious Herding",
+     "کاردانەوەی هاوکات بەرامبەر بە زانیارییە گشتییە هاوبەشەکان کە لە داتادا هاوشێوەی گۆڕ دەردەکەوێت بەڵام دووپاتکردنەوە نییە."
+    ],
+    [
+     "CSAD",
+     "ناوناوەندی لادانی ڕەهای گەڕانەوەی سامانەکان لە گەڕانەوەی بازاڕ؛ بنەمای تاقیکردنەوەی ڕفتاری گۆڕ لە ئاستی نرخدا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2108,5 +2286,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:17:57+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:18:35+00:00"
+  }
  }
 }

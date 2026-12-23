@@ -451,6 +451,174 @@
      "میانگین بهای تمام‌شدهٔ کوین‌ها بر اساس قیمت آخرین جابه‌جایی آن‌ها روی زنجیره."
     ]
    ]
+  },
+  "en": {
+   "title": "The Effect of Anchoring on Decision-Making in High-Volatility Regimes",
+   "dek": "Understand why, in high-volatility regimes, figures such as the all-time high or entry price become mental anchors, and how the distance of the price from the anchor can be measured in units of volatility, with a step-by-step calculation on Bitcoin in December 2026.",
+   "sections": [
+    {
+     "h": "Context: A decline of approximately 65 percent in Bitcoin and a one-week volatility of 145 percent",
+     "t": [
+      "Bitcoin reached an all-time high of 126,199 USD in October 2025 and traded at around 44,700 USD on December 18, 2026, meaning it was nearly 65 percent below that peak. The same report indicates that the one-week realized volatility reached 145 percent, the highest level since the mining ban in China in 2021.",
+      "A few days prior, the price had dropped to around 40,800 USD, the lowest level since January 2024, and holders registered realized losses of 4 and 5 billion USD on two consecutive days. The same report estimates the \"long-term holder realized price\", which is their average cost basis, at around 48,000 USD.",
+      "Site data for December 22 shows Bitcoin's daily close at 48,033.77 USD: a weekly change of 8.41 percent, monthly -21.6 percent, and yearly -45.8 percent. Ethereum's one-year change at a price of 1,546.79 USD is -48.6 percent. In contrast, the US stock market VIX index stands at 17 units and its one-month change has been -52.63 percent; meaning both markets are simultaneously in completely different volatility regimes."
+     ]
+    },
+    {
+     "h": "Concept: Mental Anchoring and Insufficient Adjustment",
+     "t": [
+      "Tversky and Kahneman (1974) introduced \"adjustment from an anchor\", alongside representativeness and availability, as one of the three mental heuristics of judgment under uncertainty and showed that these heuristics, despite their efficiency, lead to \"systematic and predictable\" errors. The mechanism is simple: the mind starts from a reference figure and does not move the estimate sufficiently away from it.",
+      "In the market, anchors are usually the all-time high, personal entry price, 52-week high, round numbers, and even last week's price. The difference between an anchor and an analytical \"level\" is that a level is a hypothesis tested against fresh data and discarded if necessary, whereas an anchor is a reference that, without being reviewed, determines judgment regarding whether something is \"cheap\" or \"expensive\".",
+      "The key takeaway of this article: In a high-volatility regime, the distribution of probable prices widens, and the informational value of each fixed anchor disintegrates faster, yet the mind retains that same previous number. Therefore, the distance of the price from the anchor must be measured not by raw percentage, but by \"volatility units\"."
+     ]
+    },
+    {
+     "h": "Research Evidence: From 52-Week High to Consensus Forecasts",
+     "t": [
+      "George and Hwang (2004) showed that the proximity of a stock price to its 52-week high explains a large portion of the momentum strategy's profits, eclipsing the predictive power of past returns, and the return predicted by this variable does not reverse in the long run. Common interpretation: Traders anchor on the 52-week high and underreact to good news close to it.",
+      "Li and Yu (2012) extended this logic to the entire market level: the proximity of the Dow Jones index to its 52-week high predicts positive future market returns, while proximity to its all-time high predicts negative returns; a result that was replicated in G7 countries as well. The message for this discussion: Two different anchors can give opposing signals, and which anchor is active matters.",
+      "Campbell and Sharpe (2009) found anchoring among professionals: consensus forecasts for monthly economic data releases systematically bias toward the figures of previous months. However, bond returns reacted only to the unpredictable error component, not to the component originating from the anchor; meaning the market had priced in this bias beforehand. This evidence is predominantly from equities and bonds; generalizing it to a market with 145 percent volatility is an extrapolation, not a tested result."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring Distance from the Anchor in Volatility Units",
+     "t": [
+      "Step one: Write down your active anchors explicitly; for example, the all-time high, entry price, and long-term holder realized price. An anchor that is not written down makes decisions silently.",
+      "Step two: Convert annual volatility to the decision horizon. In a market traded every day of the year, daily volatility is approximately equal to annual volatility divided by the square root of the number of days in the year; for a weekly horizon, the square root of the number of weeks is used, and for a monthly horizon, the square root of 12 is used (assuming return independence).",
+      "Step three: Calculate the distance from the anchor in USD and divide it by a one-standard-deviation move in the same horizon. The resulting figure is the \"distance in terms of sigma\" and is comparable across regimes.",
+      "Step four: Every volatility regime shift should trigger a mandatory review of all anchors. If volatility doubles, the same percentage distance becomes half the number of sigmas."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Bitcoin, All-Time High, and Realized Price",
+     "t": [
+      "1) Distance from the all-time high: The price of 48,033.77 is 61.94 percent lower compared to 126,199 USD. To return to that peak, a 162.73 percent growth is required; a figure that the \"all-time high\" anchor usually makes appear smaller than reality.",
+      "2) Volatility unit: With an annual volatility of 145 percent and the square root of 365 being approximately 19.1, the daily volatility is 7.59 percent; meaning a one-sigma daily move is about 3,645.76 USD.",
+      "3) Distance in terms of sigma: The all-time high is 78,165.23 USD or 21.44 daily sigmas away; however, the distance to the 48,000 USD realized price is only 33.77 USD or 0.01 sigma. Thus, the statement \"the price is above the long-term holders' average cost basis\" in this regime practically falls within the noise range of a normal day.",
+      "4) The \"last week\" anchor: The price one week ago was around 44,307.51 USD. The 8.41 percent growth looks exciting, but with a weekly volatility of 20.11 percent (the square root of 52 being approximately 7.21), it is only 0.42 sigma. Similarly, the monthly change of -21.6 percent against a monthly volatility of 41.91 percent (the square root of 12 being approximately 3.46) is about -0.52 sigma.",
+      "5) Comparison with equities: The ratio of 145 to 17 means 8.53 times. Note that VIX is one-month implied volatility and the Bitcoin figure is one-week realized volatility; this ratio only shows the order of magnitude, but this is enough to show that the \"distance from anchor\" rule cannot be transferred unchanged from equities to crypto."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Stop-loss on the anchor: Assume a hypothetical 10,000 USD account with a 1 percent risk, meaning 100 USD, and entry at 48,033.77 with a stop-loss at precisely 48,000 USD. The 33.77 USD distance makes the position size 2.96 Bitcoins or 142,179.96 USD; meaning about 14 times the account. A stop-loss that is inside daily noise creates hidden leverage.",
+      "With a stop-loss equal to 1.5 daily sigmas (a hypothetical coefficient), the distance is 5,468.64 USD and the position size becomes 0.0183 Bitcoins or about 879.02 USD. This figure is not a signal; it merely shows that position size must come from volatility, not from the anchor number.",
+      "Limitations: One-week volatility is noisy, conversion via the time square root assumes return independence and underestimates the fat tails of the crypto market. Research evidence is also mostly from equities and bonds. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have written down active anchors (all-time high, entry price, realized price) before making a decision.",
+    "I have calculated the distance from each anchor in terms of the sigma of that horizon, not just raw percentage.",
+    "I have specified the type of volatility (implied or realized) and the length of its window.",
+    "I have set the stop-loss outside the daily noise range and based on volatility.",
+    "With a change in the volatility regime, I have reviewed all anchors and position sizing."
+   ],
+   "mistakes": [
+    "Considering an asset \"cheap\" merely because it is much lower than its all-time high.",
+    "Placing a stop-loss exactly on a famous or round number, ignoring daily volatility.",
+    "Transferring rules built in a low-volatility equity regime to the crypto market without scaling.",
+    "Interpreting a one-week growth or drop as a \"trend\" while it is less than one sigma."
+   ],
+   "terms": [
+    [
+     "Anchoring and Adjustment",
+     "Starting an estimate from a reference number and insufficiently adjusting away from it; one of the three mental heuristics of Tversky and Kahneman."
+    ],
+    [
+     "Realized Volatility",
+     "Annualized standard deviation of realized returns within a specified time window."
+    ],
+    [
+     "Realized Price",
+     "The average cost basis of coins based on the price of their last on-chain movement."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کاریگەریی لەنگەرگرتن (Anchoring) لەسەر بڕیاردان لە دۆخەکانی بەرزەپەلەدا",
+   "dek": "تێبگەن کە بۆچی لە دۆخەکانی بەرزەپەلەدا، ژمارەکانی وەکو لوتکەی مێژوویی یان نرخی چوونەژوورەوە دەبنە لەنگەری دەروونی و چۆن دەکرێت دووریی نرخ لە لەنگەر بە یەکەی پەلە پێوانە بکرێت؛ بە ئەژمارکردنی هەنگاو بە هەنگاو لەسەر بایتکۆین لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دابەزینی نزیکەی 65 لەسەدیی بایتکۆین و پەلەی یەک حەفتەیی 145 لەسەد",
+     "t": [
+      "بایتکۆین لە تشرینی یەکەمی 2025 گەیشتە لوتکەی مێژوویی 126,199 دۆلار و لە 18ی کانوونی یەکەمی 2026 بە نزیکەی 44,700 دۆلار مامەڵەی پێوە دەکرا؛ واتە نزیکەی 65 لەسەد لە ژێر ئەو لوتکەیەدایە. لە هەمان ڕاپۆرتدا هاتووە کە پەلەی تحقق‌یاوەری یەک حەفتەیی (Realized Volatility) گەیشتووەتە 145 لەسەد کە بەرزترین ئاستە لە کاتی قەدەغەکردنی کانگاکردن لە چین لە 2021ەوە.",
+      "چەند ڕۆژێک پێش ئەوە، نرخ تاوەکو نزیکەی 40,800 دۆلار، کە نزمترین ئاستە لە کانوونی دووەمی 2024ەوە، داڕما بوو و خاوەن داراییەکان لە دوو ڕۆژی بەدوای یەکدا 4 و 5 ملیار دۆلار زیانی تحقق‌یاوەریان تۆمار کرد. هەمان ڕاپۆرت «نرخی تحقق‌یاوەری خاوەن داراییە مەوداڕێژەکان»، واتە تێکڕای بەهای تێچوویان، بە نزیکەی 48,000 دۆلار خەمڵاندووە.",
+      "داتای ماڵپەڕەکە بۆ 22ی کانوونی یەکەم، داخستنی ڕۆژانەی بایتکۆین بە 48033.77 دۆلار نیشان دەدات: گۆڕانی حەفتەیی 8.41 لەسەد، مانگانە -21.6 لەسەد و ساڵانە -45.8 لەسەد. گۆڕانی یەک ساڵی ئێتیریۆم بە نرخی 1546.79 دۆلار، -48.6 لەسەدە. لە بەرامبەردا، پێوەری VIXـی بازاری پشکی ئەمریکا لەسەر 17 یەکەیە و گۆڕانی یەک مانگەی -52.63 لەسەد بووە؛ واتە دوو بازاڕ هاوکات لە دوو دۆخی پەلەی تەواو جیاوازدا دەژین."
+     ]
+    },
+    {
+     "h": "چەمک: لەنگەری دەروونی و ڕێکخستنی نابەسەند",
+     "t": [
+      "تۆرسکی و کانمەن (1974) «ڕێکخستن لە لەنگەرێکەوە»یان لە پاڵ نوێنەرایەتی و بەردەستبووندا، وەک یەکێک لە سێ کۆڵەکە یان مۆرکە خێرایە دەروونییەکانی دادوەریکردن لە بارودۆخی نەبوونی دڵنیاییدا ناساند و پیشانیان دا کە ئەم مۆرکە خێرایانە سەرەڕای کارایی، دەبنە هۆی هەڵەی «سیستماتیک و پێشبینیکراو». کارپێکردنەکە سادەیە: مێشک لە ژمارەیەکی سەرچاوە دەست پێ دەکات و خەمڵاندنەکە بە ئەندازەی پێویست لەو دوور بخاتەوە.",
+      "لە بازاڕدا، لەنگەرەکان بە گشتی بریتین لە لوتکەی مێژوویی، نرخی چوونەژوورەوەی کەسی، لوتکەی 52 حەفتەیی، ژمارە خنکاوەکان و تەنانەت نرخی حەفتەی ڕابردووش. جیاوازیی لەنگەر لەگەڵ «ئاست»ی شیکاریدا لەوەدایە کە ئاست، خەیاڵدانێکە کە بە داتای تازە تاقی دەکرێتەوە و لە کاتی پێویستدا فڕێ دەدرێت؛ بەڵام لەنگەر سەرچاوەیەکە کە بێ پێداچوونەوە، دادوەریکردن لەسەر «هەرزان» یان «گران» دیاری دەکات.",
+      "خاڵی سەرەکیی ئەم وتارە: لە دۆخی بەرزەپەلەدا، دابەشبوونی نرخە ئەگەردارەکان فراوانتر دەبێت و بایەخی زانیاریی هەر لەنگەرێکی جێگیر خێراتر لەناو دەچێت، بەڵام مێشک هەمان ژمارەی پێشوو دەپارێزێت. بۆیە دووریی نرخ لە لەنگەر نابێت بە لەسەدی خاو، بەڵکو بە «یەکەی پەلە» پێوانە بکرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لە لوتکەی 52 حەفتەییەوە تاوەکو پێشبینییەکانی کۆمەڵە",
+     "t": [
+      "جۆرج و هوانگ (2004) پیشانیان دا کە نزیکبوونی نرخی پشک لە لوتکەی 52 حەفتەییەوە بەشێکی گەورەی قازانجی ڕێبازی مۆمێنتۆم ڕوون دەکاتەوە، توانای پێشبینیکردنی قازانجی ڕابردوو دەخاتە ژێر کاریگەرییەوە و قازانجی پێشبینیکراو بەم گۆڕاوە لە مەودا درێژدا ناگڕێتەوە. لێکدانەوەی باو: مامەڵەکاران لوتکەی 52 حەفتەیی دەکەنە لەنگەر و کاردانەوەی کەم بۆ هەواڵی باشی نزیک لەو نیشان دەدەن.",
+      "لی و یو (2012) هەمان لۆژیکیان بۆ ئاستی گشتیی بازاڕ برد: نزیکبوونی پێوەری دۆوجۆنز لە لوتکەی 52 حەفتەییەوە، قازانجی داهاتووی بازاڕ بە ئەرێنی و نزیکبوون لە لوتکەی مێژوویی بە نەرێنی پێشبینی دەکات؛ ئەنجامێک کە لە وڵاتانی G7ـیشدا دووپات بووەوە. پەیام بۆ ئەم باسە: دوو لەنگەری جیاواز دەکرێت نیشانەی پێچەوانە بدەن و کام لەنگەر چالاکە، گرنگە.",
+      "کەمپبێل و شارپ (2009) لەنگەرگرتنیان لەنێو پسپۆڕاندا دۆزییەوە: پێشبینییەکانی کۆمەڵە بۆ بڵاوکردنەوەی مانگانەی داتای ئابووری بە شێوەیەکی سیستماتیک بەرەو بڕەکانی مانگەکانی پێشوو لاربوونیان هەوە. بەڵام قازانجی قەرزەکان تەنها کاردانەوەی بە بەشی نەپێشبینیکراوی هەڵە هەبوو، نەک بەو بەشەی کە لە لەنگەرەوە سەرچاوە دەگرێت؛ واتە بازاڕ ئەم لاربوونەی پێشوەختە نرخ بۆ دانابوو. ئەم بەڵگانە زیاتر لەسەر پشک و قەرزن؛ گشتاندنی بۆ بازاڕێک بە پەلەی 145 لەسەد دەردەچوونکردنێکە، نەک ئەنجامێکی تاقیکراوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانەکردنی دووری لە لەنگەر بە یەکەی پەلە",
+     "t": [
+      "هەنگاوی یەکەم: لەنگەرە چالاکەکانی خۆت بە ڕوونی بنووسە؛ بۆ نموونە لوتکەی مێژوویی، نرخی چوونەژوورەوە و نرخی تحقق‌یاوەری خاوەن داراییە مەوداڕێژەکان. لەنگەرێک کە نەنوسرێت، بە بێدەنگی بڕیار دەدات.",
+      "هەنگاوی دووەم: پەلەی ساڵانە بگۆڕە بۆ ئۆفقی بڕیاردان. لە بازاڕێکدا کە هەموو ڕۆژێکی ساڵ مامەڵەی تێدا دەکرێت، پەلەی ڕۆژانە نزیکەی یەکسانە بە پەلەی ساڵانە دابەشکراو بەسەر ڕەگجی ژمارەی ڕۆژەکانی ساڵدا؛ بۆ ئۆفقی حەفتەیی ڕەگجی ژمارەی حەفتەکان و بۆ مانگانە ڕەگجی 12 بەکار دێت (بە دانانی سەربەخۆیی قازانجەکان).",
+      "هەنگاوی سێیەم: دووری لە لەنگەر بە دۆلار ئەژمار بکە و دابەشی بکە بەسەر جووڵەی لادانێکی پێوانەیی لە هەمان ئۆفقدا. ژمارەی بەرهەم هاتوو، «دووری بە پێای سیگما»یە و لەنێو دۆخەکاندا قابل بەراوردە.",
+      "هەنگاوی چوارەم: هەر گۆڕانکارییەکی دۆخی پەلە، پێداچوونەوەی ناچاریی هەموو لەنگەرەکان بورووژێنێت. ئەگەر پەلە دوو هێندە بێت، هەمان دووریی لەسەدی دەبێتە نیوەی ژمارەی سیگماکان."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: بایتکۆین، لوتکەی مێژوویی و نرخی تحقق‌یاو",
+     "t": [
+      "1) دووری لە لوتکەی مێژوویی: نرخی 48033.77 بەرانبەر 126,199 دۆلار، 61.94 لەسەد نزمترە. بۆ گەڕانەوە بۆ ئەو لوتکەیە، گەشەی 162.73 لەسەدی پێویستە؛ ژمارەیەک کە لەنگەری «لوتکەی مێژوویی» بە گشتی بچووکتر لە ڕاستییەکە نیشانی دەدات.",
+      "2) یەکەی پەلە: بە پەلەی ساڵانەی 145 لەسەد و ڕەگجی 365 کە نزیکەی یەکسانە بە 19.1، پەلەی ڕۆژانە 7.59 لەسەدە؛ واتە جووڵەی یەک سیگمای ڕۆژانە نزیکەی 3645.76 دۆلارە.",
+      "3) دووری بە پێای سیگما: لوتکەی مێژوویی 78165.23 دۆلار یان 21.44 سیگمای ڕۆژانە دوورترە؛ بەڵام دووری تاوەکو نرخی تحقق‌یاوەری 48,000 دۆلاری تەنها 33.77 دۆلار یان 0.01 سیگمایە. کەواتە ڕستەی «نرخ لە سەرووی تێکڕای بەهای خاوەن داراییە مەوداڕێژەکانەوەیە» لەم دۆخەدا بە کردەوە دەکەوێتە سنووری ژاوەژاوی ڕۆژێکی ئاساییەوە.",
+      "4) لەنگەری «حەفتەی ڕابردوو»: نرخی یەک حەفتە پێشتر نزیکەی 44307.51 دۆلار بووە. گەشەی 8.41 لەسەدی سەرنجڕاکێش دەردەکەوێت، بەڵام بە پەلەی حەفتەیی 20.11 لەسەد (ڕەگجی 52 نزیکەی 7.21) تەنها 0.42 سیگمایە. بە هەمان شێوە گۆڕانی مانگانەی -21.6 لەسەد بەرانبەر پەلەی مانگانەی 41.91 لەسەد (ڕەگجی 12 نزیکەی 3.46)، نزیکەی -0.52 سیگمایە.",
+      "5) بەراورد لەگەڵ پشکەکاندا: ڕێژەی 145 بۆ 17، واتە 8.53 هێندە. ورد بن کە VIX پەلەی مەملوکی یەک مانگە و ژمارەی بایتکۆین پەلەی تحقق‌یاوەری یەک حەفتەییە؛ ئەم ڕێژەیە تەنها پلەی گەورەیی نیشان دەدات، بەڵام ئەمەش بەسە بۆ ئەوەی یاسای «دووری لە لەنگەر» نەتوانرێت بێ گۆڕانکاری لە پشکەکانەوە بگوازرێتەوە بۆ دراوی کریپتۆ."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بە دوور بگرین",
+     "t": [
+      "سنووری زیان لەسەر لەنگەر: هەژماری خەیاڵی 10,000 دۆلاری بە مەترسی 1 لەسەد، واتە 100 دۆلار، و چوونەژوورەوە لە 48033.77 لەگەڵ سنووری زیان لەسەر هەمان 48,000 دۆلار دابنە. دووریی 33.77 دۆلاری قەبارەی پێگەکە دەکاتە 2.96 بایتکۆین یان 142179.96 دۆلار؛ واتە نزیکەی 14 هێندەی هەژمارەکە. سنووری زیانێک کە لە ناو ژاوەژاوی ڕۆژانەدایە، لەنگەری شاراوە دروست دەکات.",
+      "بە سنووری زیانێکی یەکسان بە 1.5 سیگمای ڕۆژانە (هاوکۆلکەی خەیاڵی)، دووری 5468.64 دۆلار و قەبارەی پێگە دەبێتە 0.0183 بایتکۆین یان نزیکەی 879.02 دۆلار. ئەم ژمارەیە نیشانە نییە؛ تەنها ئەوە نیشان دەدات کە قەبارەی پێگە دەبێت لە پەلەوە بێت، نەک لە ژمارەی لەنگەر.",
+      "سنووردارێتییەکان: پەلەی یەک حەفتەیی پرژاوەژاوە، گۆڕینی بە ڕەگجی کات سەربەخۆیی قازانجەکان دەخەمڵێنێت و کلکی فراوانی بازاڕی کریپتۆ بە کەم دەخەمڵێنێت. بەڵگەی توێژینەوەش زیاتر لەسەر پشک و قەرزەکانە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "لەنگەرە چالاکەکان (لوتکەی مێژوویی، نرخی چوونەژوورەوە، نرخی تحقق‌یاو) پێش بڕیاردان بە نووسین خستووە.",
+    "دووری لە هەر لەنگەرێک بە پێای سیگمای هەمان ئۆفق، نەک تەنها لەسەدی خاو، ئەژمار کردووە.",
+    "جۆری پەلە (مەملووک یان تحقق‌یاو) و درێژی پەنجەرەکەی دیاری کردووە.",
+    "سنووری زیانی لە دەرەوەی سنووری ژاوەژاوی ڕۆژانە و لەسەر بنەمای پەلە دیاری کردووە.",
+    "بە گۆڕانی دۆخی پەلە، هەموو لەنگەرەکان و قەبارەی پێگەم پێداچوونەوە بۆ کردووە."
+   ],
+   "mistakes": [
+    "«هەرزان» دانانی دارایی تەنها لەبەر ئەوەی لە لوتکەی مێژوویی زۆر نزمترە.",
+    "دانانی سنووری زیان ڕێک لەسەر ژمارەیەکی بەناوبانگ یان خنکاو، بێ ئاگاداربوون لە پەلەی ڕۆژانە.",
+    "گواستنەوەی یاسا دروستکراوەکان لە دۆخی کەمپەلەی پشکەکان بۆ بازاڕی کریپتۆ بێ پێوەرکردن.",
+    "لێکدانەوەی گەشە یان دابەزینی یەک حەفتە وەک «ڕەوت» لە کاتێکدا کەمتر لە سیگماکە."
+   ],
+   "terms": [
+    [
+     "Anchoring and Adjustment",
+     "دەستپێکردنی خەمڵاندن لە ژمارەیەکی سەرچاوە و ڕێکخستنی نابەسەند لەوێوە؛ یەکێک لە سێ مۆرکە خێرایە دەروونییەکەی تۆرسکی و کانمەن."
+    ],
+    [
+     "Realized Volatility",
+     "لادانی پێوانەیی ساڵانەکراوی قازانجە تحقق‌یاوەکان لە پەنجەرەیەکی کاتیی دیاریکراودا."
+    ],
+    [
+     "Realized Price",
+     "تێکڕای بەهای تێچووی کۆینەکان لەسەر بنەمای نرخی دوایین گواستنەوەیان لەسەر زنجیرە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2143,5 +2311,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:16:43+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:16:50+00:00"
+  }
  }
 }

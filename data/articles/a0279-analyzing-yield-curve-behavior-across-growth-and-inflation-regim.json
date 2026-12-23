@@ -377,6 +377,168 @@
      "نرخ بهرهٔ کوتاه‌مدت منهای تورم؛ سنجهٔ شدت سیاست پولی."
     ]
    ]
+  },
+  "en": {
+   "title": "Yield Curve Behavior Analysis Across Different Growth and Inflation Regimes",
+   "dek": "A theoretical and practical guide to identifying growth and inflation regimes and reading the US yield curve movements, with 4.3% Q3 growth, 3.7% November inflation, and a 16 bp spread today.",
+   "sections": [
+    {
+     "h": "Context: Robust Growth, Sticky Inflation, and a Near-Flat Curve",
+     "t": [
+      "The US economy at the end of 2026 is in an unusual combination. According to the BEA's second estimate, real GDP grew at an annualized rate of 4.3% in Q3, compared to 2.2% in Q2. Simultaneously, according to the BLS, consumer inflation in the 12 months ending in November was 3.7%, core inflation was 2.9%, and the energy index rose 13.9%. The Federal Reserve hiked the rate by a quarter of a percentage point on December 9.",
+      "In the fixed income market, the 10-year yield stood at 5.02% on December 21 according to website data, and the 2-year yield stood at 4.86% according to FRED. Advisor Perspectives notes that the last time the 10-year minus 2-year spread inverted was September 5, 2024; meaning the curve has un-inverted, but its slope remains very shallow."
+     ]
+    },
+    {
+     "h": "Concept: The Four Growth and Inflation Regimes and Four Curve Movements",
+     "t": [
+      "The yield curve can be read through two drivers: the level of short-term rates, which is largely a function of the central bank's reaction function, and the slope, which reflects growth expectations and the long-term term premium. Combining high or low growth with high or low inflation yields four regimes: Reflation, Low-Inflation Expansion, Stagflation, and Disinflationary Recession.",
+      "Each regime features a dominant movement pattern. In Reflation, where the central bank hikes rates, Bear Flattening typically occurs: short-term yields rise faster than long-term yields. In Disinflationary Recession, Bull Steepening is dominant as the market prices in rate cuts. In Stagflation, inflation keeps long-term rates elevated, and the slope is less predictable. These are analytical patterns, not definitive rules."
+     ]
+    },
+    {
+     "h": "Research Evidence: Slope, Short Rate, and Forecasting Horizon",
+     "t": [
+      "Estrella and Hardouvelis (1991, Journal of Finance) demonstrated that a positive yield curve slope is associated with future increases in real economic activity, and this predictive power exceeds that of leading variables and the real short-term rate.",
+      "Estrella and Mishkin (1998, Review of Economics and Statistics), using out-of-sample testing across one- to eight-quarter horizons, showed that stock prices are useful at the one- to three-quarter horizon, but beyond one quarter, the yield curve slope is the single best predictor of recessions, outperforming combinations with other variables.",
+      "Ang, Piazzesi, and Wei (2006, Journal of Econometrics), using a model that incorporates variable endogeneity, concluded contrary to prior studies that the short-term rate possesses greater forecasting power for output growth than any term spread, confirming this through out-of-sample forecasting. Practical takeaway: in a rate-hike regime, read the level of the short rate alongside the slope."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Regime Identification and Curve Movement Reading",
+     "t": [
+      "Growth Regime: Compare real quarterly growth against the previous quarter and the long-term trend.",
+      "Inflation Regime: Assess the gap between headline and core inflation; a large gap driven by energy signals a supply shock and stagflationary risk.",
+      "Real Short-Term Rate: 3-month Treasury yield minus inflation indicates the degree of tightening; per Ang et al., this level carries its own growth information.",
+      "Movement Type: Isolate the change in 2-year and 10-year yields over a given window and classify the movement into one of four categories: flattening or steepening, bear or bull."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: The US Curve in the Week of December 15–21",
+     "t": [
+      "Step 1, Today's Slope: The 10-year minus 2-year spread on December 21 is 0.16 percentage points, or 16 basis points, compared to 0.17 on December 18. The 10-year minus 3-month spread on December 18 is 0.68 percentage points.",
+      "Step 2, Movement Type: From December 18 to 21, the 2-year yield rose by 0.05 and the 10-year yield by 0.04 percentage points, flattening the slope by 0.01; representing a bear flattening, albeit a minor one. Over the entire week, the 2-year yield rose from 4.67 to 4.86, a 0.19 percentage point increase; the primary movement occurred at the short end of the curve.",
+      "Step 3, Growth Regime: Quarterly growth advanced from 2.2% to 4.3%; a 2.1 percentage point acceleration placing the regime firmly in the high growth bracket.",
+      "Step 4, Inflation Regime: The headline-to-core inflation gap is 0.8 percentage points, and the energy index grew 13.9%; a large share of headline inflation stems from energy. The real short-term rate is 0.60 percentage points using headline inflation and 1.40 percentage points using core inflation.",
+      "Step 5, Regime Summary: High growth, inflation above target driven by an energy supply component, and bear flattening; a combination closely resembling Reflation with a rotation risk toward Stagflation. The positive yet shallow slope, per Estrella and Hardouvelis, is not yet a recession signal, but per Ang et al., the high level of the short rate must be considered separately. The S&P 500 index, with a weekly change of 5.22%, currently labels this regime an expansion."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The 3-month rate on FRED is reported on a discount basis and is not strictly on the same basis as the 10-year yield, which is bond-equivalent; the 0.68 spread is approximate. Furthermore, the data dates do not match (December 18 and 21).",
+      "Output data is the second estimate and subject to revision, and a few days of yield changes are insufficient to determine a regime. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you compared real quarterly growth to the previous quarter?",
+    "Have you assessed the headline-to-core inflation gap and the energy share?",
+    "Have you read the real short-term rate alongside the yield curve slope?",
+    "Have you isolated the 2-year and 10-year yield changes and identified the movement type?",
+    "Have you harmonized the basis of yield calculations and data dates?"
+   ],
+   "mistakes": [
+    "Reading the yield curve slope without regard to the level of short-term rates.",
+    "Drawing regime conclusions from multi-day yield movements.",
+    "Conflating energy-shock-driven inflation with demand-pull inflation.",
+    "Combining the spread with ten other variables when the slope alone is a superior predictor."
+   ],
+   "terms": [
+    [
+     "Bear Flattening",
+     "Curve flattening accompanied by rising yields, wherein short-term yields increase at a faster pace."
+    ],
+    [
+     "Term Spread",
+     "The difference between long-term and short-term yields; a metric of curve slope."
+    ],
+    [
+     "Real Short Rate",
+     "Short-term interest rate minus inflation; a metric of monetary policy stance."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکاریی ڕەفتاری چەماوەی قازانج لە ڕژێمە جیاوازەکانی گەشە و هەڵاوساندا",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ دەستنیشانکردنی ڕژێمی گەشە و هەڵاوسان و خوێندنەوەی جووڵەی چەماوەی قازانجی ئەمریکا، لەگەڵ گەشەی 4.3٪ی وەرزی سێیەم، هەڵاوسانی 3.7٪ی مانگی نۆڤەمبەر و جیاوازیی 16 خاڵی بنەڕەتی ئەمڕۆ.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: گەشەی بەهێز، هەڵاوسانی خۆنووساو و چەماوەیەکی نزیکەی تەخت",
+     "t": [
+      "ئابووری ئەمریکا لە کۆتایی 2026دا لە تێکەڵەیەکی کەم وێنەدایە. بەپێی دووەم خەمڵاندنی BEA، بەرهەمی ناوخۆیی ڕاستەقینە لە وەرزی سێیەمدا بە ڕێژەی ساڵانەی 4.3٪ گەشەی کردووە، بەرامبەر بە 2.2٪ی وەرزی دووەم. هاوکات، بەپێی BLS هەڵاوسانی بەکاربەر لە 12 مانگی کۆتاییهاتوو بە نۆڤەمبەر 3.7٪ و هەڵاوسانی بنەڕەتی 2.9٪ بووە و پێنوێنی وزە 13.9٪ بەرزبووەتەوە. فیدراڵ ڕیزێڤ لە 9ی دیسەمبەردا ڕێژەی سوودی بە چارەکێکی یەکەی سەدی بەرزکردەوە.",
+      "لە بازاڕی قەرزەکاندا، قازانجی 10 ساڵە بەپێی داتای ماڵپەڕەکە لە 21ی دیسەمبەردا لەسەر 5.02٪ و قازانجی 2 ساڵە بەپێی FRED لەسەر 4.86٪ بوو. Advisor Perspectives بیر دەخاتەوە دواین جار کە جیاوازی 10 ساڵە کەمکردنی 2 ساڵە نەرێنی بوو 5ی سێپتەمبەری 2024 بوو؛ واتە چەماوەکە لە پێچەوانەبوونەوە دەرچووە، بەڵام لێژییەکەی هێشتا زۆر کەمە."
+     ]
+    },
+    {
+     "h": "چەمک: چوار ڕژێمی گەشە و هەڵاوسان و چوار جووڵەی چەماوە",
+     "t": [
+      "چەماوەی قازانج (Yield Curve) دەکرێت بە دوو هۆکار بخوێنرێتەوە: ئاستی ڕێژەی کورتخایەن کە زیاتر سەر بە کاردانەوەی بانکی ناوەندییە و لێژییەکەی کە چاوەڕوانی گەشە و قەرەبووی مەترسی درێژخایەن نیشان دەدات. تێکەڵکردنی گەشەی بەرز یان نزم لەگەڵ هەڵاوسانی بەرز یان نزم چوار ڕژێم دروست دەکات: بووژانەوەی هەڵاوساناوی، بووژانەوەی کەم هەڵاوسان، سستی هەڵاوساناوی و سستی دژە هەڵاوسان.",
+      "هەر ڕژێمێک ئەلگۆیەکی جووڵەی زاڵی هەیە. لە بووژانەوەی هەڵاوساناویدا کە بانکی ناوەندی ڕێژەی سوود بەرز دەکاتەوە، بەزۆری «تەختبوونی ورچی» (Bear Flattening) ڕوودەدات: قازانجی کورتخایەن خێراتر لە درێژخایەن بەرز دەبێتەوە. لە سستی دژە هەڵاوساندا، «لێژبوونی گا» (Bull Steepening) زاڵە، چونکە بازاڕ دابەزینی ڕێژەی سوود پێشوەختە دەخوێنێتەوە. لە سستی هەڵاوساناویدا، هەڵاوسان ڕێژە درێژخایەنەکان بەرز ڕادەگرێت و لێژییەکە کەمتر پێشبینی دەکرێت. ئەمانە ئەلگۆی شیکارین، نەک یاسای یەکلاکەرەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لێژی، ڕێژەی کورت و ئاسۆی پێشبینی",
+     "t": [
+      "Estrella و Hardouvelis (1991، Journal of Finance) نیشانیاندا لێژی ئەرێنی چەماوەی قازانج لەگەڵ زیادبوونی داهاتووی چالاکیی ئابووری ڕاستەقینەدا هاوتەریبە و ئەم هێزی پێشبینییە لە گۆڕاوە پێشەنگەکان و ڕێژەی ڕاستەقینەی کورتخایەن تێدەپەڕێت.",
+      "Estrella و Mishkin (1998، Review of Economics and Statistics) بە تاقیکردنەوەی دەرەوەی نموونە لە ئاسۆی یەک بۆ هەشت وەرز نیشانیاندا نرخی پشکەکان لە ئاسۆی یەک بۆ سێ وەرزدا بەسوودە، بەڵام لەوە زیاتر، لێژی چەماوەی قازانج باشترین پێشبینیکەری تاکە بۆ سستی ئابووری و بە تەنیا باشتر لە تێکەڵکردن لەگەڵ گۆڕاوەکانی تر کار دەکات.",
+      "Ang، Piazzesi و Wei (2006، Journal of Econometrics) بە مۆدێلێک کە ناوخۆییبوونی گۆڕاوەکان لەبەرچاو دەگرێت، پێچەوانەی توێژینەوەکانی پێشوو گەیشتنە ئەو ئەنجامەی ڕێژەی کورتخایەن لە هەر جیاوازییەکی کاتی هێزی پێشبینی زیاتری بۆ گەشەی بەرهەم هەیە و ئەمەیان بە پێشبینی دەرەوەی نموونە پشتڕاست کردەوە. پەیامی پراکتیکی: لە ڕژێمی بەرزکردنەوەی ڕێژەی سووددا، ئاستی ڕێژەی کورت لەگەڵ لێژییەکەدا بخوێننەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دەستنیشانکردنی ڕژێم و خوێندنەوەی جووڵەی چەماوە",
+     "t": [
+      "ڕژێمی گەشە: گەشەی وەرزیی ڕاستەقینە لەگەڵ گەشەی وەرزی پێشوو و ڕەوتی درێژخایەن بەراورد بکەن.",
+      "ڕژێمی هەڵاوسان: جیاوازی هەڵاوسانی گشتی و بنەڕەتی بپێون؛ جیاوازی گەورەی بەرهەمی وزە، نیشانەی شۆکی دابینکردن و مەترسی سستی هەڵاوساناوییە.",
+      "ڕێژەی ڕاستەقینەی کورتخایەن: قازانجی قەرزی سێ مانگی کەمکردنی هەڵاوسان، توندی گرژبوونەوەکە نیشان دەدات؛ بەپێی Ang و هاوکارانی ئەم ئاستە خۆی زانیاری گەشەی تێدایە.",
+      "جۆری جووڵە: گۆڕانی قازانجی 2 و 10 ساڵە لە ماوەیەکدا جیا بکەنەوە و جووڵەکە لە یەکێک لە چوار گروپی تەختبوون یان لێژبوون، ورچی یان گا، دابنێن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: چەماوەی ئەمریکا لە هەفتەی 15 بۆ 21ی دیسەمبەر",
+     "t": [
+      "هەنگاوی 1، لێژی ئەمڕۆ: جیاوازی 10 ساڵە کەمکردنی 2 ساڵە لە 21ی دیسەمبەردا یەکسانە بە 0.16 یەکەی سەدی واتە 16 خاڵی بنەڕەتی و لە 18ی دیسەمبەردا 0.17 بوو. جیاوازی 10 ساڵە کەمکردنی سێ مانگە لە 18ی دیسەمبەردا 0.68 یەکەی سەدییە.",
+      "هەنگاوی 2، جۆری جووڵە: لە 18 بۆ 21ی دیسەمبەر قازانجی 2 ساڵە 0.05 و قازانجی 10 ساڵە 0.04 یەکەی سەدی بەرزبووەتەوە و لێژی 0.01 کەم بووەتەوە؛ واتە تەختبوونی ورچی، هەرچەندە بچووکیش بێت. بە گشتی هەفتەکە، قازانجی 2 ساڵە لە 4.67 بۆ 4.86 واتە 0.19 یەکەی سەدی بەرزبووەوە؛ جووڵەی سەرەکی لە بەشی کورتخایەنی چەماوەکەدا بوو.",
+      "هەنگاوی 3، ڕژێمی گەشە: گەشەی وەرزی لە 2.2 بۆ 4.3٪ گەیشتووە؛ خێرایی 2.1 یەکەی سەدی کە ڕژێمەکە لە نیوەی «گەشەی بەرز»دا دادەنێت.",
+      "هەنگاوی 4، ڕژێمی هەڵاوسان: جیاوازی هەڵاوسانی گشتی و بنەڕەتی 0.8 یەکەی سەدییە و پێنوێنی وزە 13.9٪ گەشەی کردووە؛ بەشێکی گەورەی هەڵاوسانی گشتی لە وزەوە دێت. ڕێژەی ڕاستەقینەی کورتخایەن لەگەڵ هەڵاوسانی گشتی 0.60 و لەگەڵ هەڵاوسانی بنەڕەتی 1.40 یەکەی سەدییە.",
+      "هەنگاوی 5، کۆتاییهێنان بە ڕژێم: گەشەی بەرز، هەڵاوسانی سەرووی ئامانج لەگەڵ پێکهاتەی دابینکردنی وزە، و تەختبوونی ورچی؛ تێکەڵەیەک کە نزیکە لە بووژانەوەی هەڵاوساناوی لەگەڵ مەترسی گۆڕان بۆ سستی هەڵاوساناوی. لێژی ئەرێنی بەڵام کەم، بەپێی Estrella و Hardouvelis هێشتا نیشانەی سستی نییە، بەڵام بەپێی Ang و هاوکارانی ئاستی بەرزی ڕێژەی کورت دەبێت بە جیا لەبەرچاو بگیرێت. پێنوێنی S&P 500 بە گۆڕانی هەفتانەی 5.22٪ کاتییە ئەم ڕژێمەی بووژانەوە ناوبردووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "ڕێژەی سێ مانگە لە FRED لەسەر بنەمای داشکاندن ڕاپۆرت دەکرێت و لەگەڵ قازانجی 10 ساڵە کە لەسەر بنەمای وەبەرهێنانە بە وردی هاوبنەما نییە؛ جیاوازی 0.68 خەمڵێنراوە. بەرواری داتاکانیش یەک نین (18 و 21ی دیسەمبەر).",
+      "داتای بەرهەم دووەم خەمڵاندنە و پێداچوونەوەی بۆ دەکرێت و چەند ڕۆژێک گۆڕانی قازانج بۆ دیاریکردنی ڕژێم بەس نییە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گەشەی وەرزیی ڕاستەقینەت لەگەڵ وەرزی پێشوو بەراورد کردووە؟",
+    "جیاوازی هەڵاوسانی گشتی و بنەڕەتی و پشکی وزەت پێواوە؟",
+    "ڕێژەی ڕاستەقینەی کورتخایەنت لەگەڵ لێژی چەماوەکەدا خوێندووەتەوە؟",
+    "گۆڕانی قازانجی 2 و 10 ساڵەت جیا کردووەتەوە و جۆری جووڵەکەت دیاری کردووە؟",
+    "بنەمای ژماردنی قازانجەکان و بەرواری داتاکانت یەکخستووە؟"
+   ],
+   "mistakes": [
+    "خوێندنەوەی لێژی چەماوە بەبێ سەرنجدان بە ئاستی ڕێژەی کورتخایەن.",
+    "دەرەنجامگیری دەربارەی ڕژێم لە جووڵەی چەند ڕۆژەی قازانج.",
+    "یەکخستنی هەڵاوسانی ناشی لە شۆکی وزە لەگەڵ هەڵاوسانی خواست.",
+    "تێکەڵکردنی جیاوازی لەگەڵ دە گۆڕاوی تر، لە کاتێکدا لێژی بە تەنیا پێشبینییەکی باشترە."
+   ],
+   "terms": [
+    [
+     "Bear Flattening",
+     "تەختبوونی چەماوە لەگەڵ بەرزبوونەوەی قازانج، کە تێیدا قازانجی کورتخایەن خێراتر بەرز دەبێتەوە."
+    ],
+    [
+     "Term Spread",
+     "جیاوازی قازانجی قەرزە درێژخایەن و کورتخایەنەکان؛ پێوانەی لێژی چەماوە."
+    ],
+    [
+     "Real Short Rate",
+     "ڕێژەی سوودی کورتخایەن کەمکردنی هەڵاوسان؛ پێوانەی توندی سیاسەتی دراویی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1577,5 +1739,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:24:55+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:24:56+00:00"
+  }
  }
 }

@@ -420,6 +420,182 @@
      "آزمون هم‌زمان فرضیه‌های متعدد که احتمال یافتن نتیجهٔ معنادار تصادفی را بالا می‌برد."
     ]
    ]
+  },
+  "en": {
+   "title": "Deflated Sharpe Ratio",
+   "dek": "A tutorial quantifying why the best Sharpe ratio among dozens of backtests is misleading without adjusting for the number of trials and the non-normality of returns, and how to calculate the Deflated Sharpe Ratio (DSR) step-by-step for a hypothetical strategy under the volatile conditions of December 2026.",
+   "sections": [
+    {
+     "h": "Context: Two contrasting weeks and the temptation of backtest optimization",
+     "t": [
+      "In the week ending December 11, 2026, following the Federal Reserve's rate hike to 4.00% to 4.25% and an annual inflation rate of 3.7%, the S&P 500 fell 3.2% and the Nasdaq Composite dropped 2.5%, while the VIX closed at 25.87 on December 10.",
+      "One week later, the picture reversed: the S&P 500 closed up 5.22% for the week at 7349.16 on December 21, the Nasdaq 100 gained 7.5% in a week, and the VIX dropped to 17.0 with a weekly change of -30.92 percent. Such regime shifts create precisely the environment where an analyst, testing dozens of parameters on recent data, arrives at a strategy with a striking Sharpe ratio.",
+      "The VIX change from 25.87 to 17.0 equals -34.29 percent; a strategy optimized on only one of these two regimes has not been tested in the other."
+     ]
+    },
+    {
+     "h": "Concept: Observed Sharpe versus expected maximum",
+     "t": [
+      "If you test N independent configurations of a strategy and they all actually have a zero Sharpe ratio, the maximum observed Sharpe will, on average, be positive. The Deflated Sharpe Ratio compares the observed Sharpe not with zero, but with the \"expected maximum\" SR0, which depends on the variance of the Sharpe ratios across trials and the number of trials, utilizing Euler-Mascheroni constant (approximately 0.5772) and the inverse cumulative distribution function of the standard normal distribution in its formula.",
+      "The second step calculates the probability that the true Sharpe exceeds SR0 using the z-statistic: z equals (SR - SR0) multiplied by the square root of (T-1) divided by (1 - γ3·SR + ((γ4-1)/4)·SR²), where T is the sample length, γ3 is skewness, and γ4 is kurtosis of returns. Negative skewness and high kurtosis enlarge the denominator and shrink z. DSR equals the cumulative distribution function of the standard normal distribution at this z.",
+      "In this formula, SR is the periodic Sharpe ratio (e.g., daily), not annualized; do not mix units."
+     ]
+    },
+    {
+     "h": "Research evidence: Multiple testing and Sharpe measurement error",
+     "t": [
+      "Bailey and López de Prado (2014) explained in the Journal of Portfolio Management that with big data and powerful computing, analysts can test millions of strategies, and backtest optimization leads to Backtest Overfitting; failing to control for the number of trials creates overly optimistic expectations. DSR corrects for two main sources of performance inflation: selection bias in multiple testing and non-normal returns.",
+      "Harvey, Liu, and Zhu (2016) showed in the Review of Financial Studies that given extensive data mining across hundreds of papers and factors, conventional significance criteria are insufficient and a new factor must pass a t-statistic threshold greater than 3.0.",
+      "Lo (2002) demonstrated in the Financial Analysts Journal that the Sharpe ratio itself is a statistical estimate subject to measurement error, and in the example of hedge funds, the annualized Sharpe can be overestimated by up to 65 percent due to serial correlation in monthly returns."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four inputs that must be logged",
+     "t": [
+      "Total number of trials (N): all configurations that have been run, not just those reported. Convert highly correlated tests into an equivalent number of independent trials.",
+      "Variance of Sharpe ratios across trials: greater dispersion means a larger expected maximum and a stricter threshold.",
+      "Sample length (T) in terms of periodic observations; Wikipedia shows in its example that approximately 3 years of daily returns are needed to reject the null hypothesis with 95% confidence.",
+      "Skewness and kurtosis of returns, especially for strategies that sell tail risk and exhibit negative skewness."
+     ]
+    },
+    {
+     "h": "Example on today's data: DSR for a 100-configuration search",
+     "t": [
+      "Assumptions (all hypothetical): 100 configurations tested; best daily Sharpe of 0.1 with 756 daily observations (approximately 3 years); standard deviation of daily Sharpe across trials of 0.03; skewness of -0.5 and kurtosis of 5. 1) The annualized Sharpe using the square root of 252 factor (approximately 15.87) is 1.59; a figure that looks attractive in reports.",
+      "2) Expected maximum: using standard normal table values of 2.3263 for (1 - 1/N) and 2.6802 for (1 - 1/(Ne)), the weighted combination is 2.5306 and SR0 is 0.03 × 2.5306, which equals 0.0759. Thus, the daily Sharpe of 0.1 is only 0.0241 higher than what pure chance would expect.",
+      "3) Non-normality denominator: 1 minus (-0.5 × 0.1) plus ((5-1)/4) × 0.01 equals 1.06. The ratio of 755 to 1.06 is 712.26, and its square root is approximately 26.69.",
+      "4) z-statistic: 0.0241 × 26.69 equals 0.643, which yields a normal probability of approximately 0.74; meaning DSR equals 0.74, which is below the 0.95 threshold. If this same Sharpe had been obtained from a single test (SR0 of zero), z would be 2.669 and the probability approximately 0.996. The number of trials alone has changed the result from \"significant\" to \"invalid\".",
+      "5) Comparison with the Harvey et al. threshold: the approximate t-statistic of the Sharpe is 0.1 multiplied by the square root of 756 (approximately 27.50), which equals 2.75, falling below the 3.0 threshold. Both methods lead to the same conclusion."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "DSR is only as valid as the honesty in counting trials; undercounting N, even unintentionally, lowers the threshold and reintroduces the very selection bias that DSR was designed to eliminate.",
+      "All inputs in the example section are hypothetical, and probability values are rounded from the normal table. The recent two-week market data are provided solely to illustrate the regime shift and are insufficient to estimate the Sharpe ratio of any strategy.",
+      "Passing the DSR threshold does not imply future profitability; market regime shifts, transaction costs, and the serial correlation of returns—which Lo showed overestimates the Sharpe by up to 65 percent—remain fully in effect. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Log the count of all tested configurations in your research log.",
+    "Calculate the variance of Sharpe ratios across trials and construct SR0 from it.",
+    "Incorporate the skewness and kurtosis of returns into the denominator of the z-statistic.",
+    "Keep periodic and annualized Sharpe ratios separate.",
+    "Compare the result against the t-statistic threshold greater than 3.0 as well."
+   ],
+   "mistakes": [
+    "Reporting the best backtest without stating the number of trials.",
+    "Comparing the observed Sharpe with zero instead of the expected maximum.",
+    "Annualizing the Sharpe by simple multiplication with the square root of time in the presence of serial correlation.",
+    "Ignoring the negative skewness of volatility-selling strategies."
+   ],
+   "terms": [
+    [
+     "Deflated Sharpe Ratio (DSR)",
+     "The probability that the true Sharpe ratio of the strategy exceeds the expected maximum Sharpe among all trials."
+    ],
+    [
+     "Backtest Overfitting",
+     "Excessive fitting of strategy parameters to historical data such that out-of-sample performance degrades."
+    ],
+    [
+     "Selection Bias",
+     "Selective reporting of positive results and discarding failed tests."
+    ],
+    [
+     "Multiple Testing",
+     "Simultaneous testing of multiple hypotheses which increases the probability of finding a spurious significant result."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێژەی شارپی ڕێکخراو بۆ ژمارەی تاقیکردنەوەکان (Deflated Sharpe Ratio)",
+   "dek": "فێرکاریی چۆنیەتیی پێوانەکردنی ئەوەی کە بۆچی باشترین ڕێژەی شارپ لە نێوان دەیان بک‌تێستدا، بەبێ ڕێکخستن بۆ ژمارەی تاقیکردنەوەکان و نائاساییبوونی قازانجەکان، چەواشەکەرە، و چۆن ڕێژەی شارپی ڕێکخراو (DSR) بە قۆناغ بۆ ستراتیژییەکی گریمانەیی لە دۆخی پڕ لە گۆڕانی کانوونی یەکەمی 2026 حیساب بکەیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دوو هەفتەی پێچەوانە و تاقیکردنەوەی بک‌تێست",
+     "t": [
+      "لە هەفتەی کۆتاییهاتوو بە 11ی کانوونی یەکەمی 2026، دوای بەرزکردنەوەی ڕێژەی سووی فیدراڵ ڕیزێڤ بۆ 4.00% بۆ 4.25% و هەڵاوسانی ساڵانەی 3.7%، پێوەرەکانی S&P 500 بە ڕێژەی 3.2% و ناسداک کۆمپۆزیت 2.5% دابەزی و پێوەری VIX لە 10ی کانوونی یەکەم لە 25.87 داخرا.",
+      "هەفتەیەک دواتر وێنەکە پێچەوانە بووەوە: S&P 500 لە 21ی کانوونی یەکەم بە گەشەی هەفتانەی 5.22% لە 7349.16 داخرا، ناسداک 100 لە هەفتەیەکدا 7.5% بەرز بووەوە و VIX بە گۆڕانی هەفتانەی -30.92 لەسەد گەیشتە 17.0. ئەم جۆرە گۆڕانکارییەی ڕژێم، هەمان ئەو دۆخەیە کە تێیدا شیکاروان بە تاقیکردنەوەی دەیان پارامێتەر لەسەر داتاکانی ئەم دواییە، دەگاتە ستراتیژییەک بە شارپێکی بەرچاو.",
+      "گۆڕانی VIX لە 25.87 بۆ 17.0 یەکسانە بە -34.29 لەسەد؛ ستراتیژییەک کە تەنیا لەسەر یەکێک لەم دوو ڕژێمە بەهێز کرابێت، لە ڕژێمەکەی تردا تاقی نەکراوەتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: شارپی بینراو بەرامبەر بە زۆرترین چاوەڕوانکراو",
+     "t": [
+      "ئەگەر N پێکهاتەی سەربەخۆی ستراتیژییەک تاقی بکەیتەوە و هەموویان لە ڕاستیدا شارپی سفریان هەبێت، زۆرترین شارپی بینراو بە تێکڕا ئەرێنی دەبێت. ڕێژەی شارپی ڕێکخراو (Deflated Sharpe Ratio) شارپی بینراو نەک لەگەڵ سفر، بەڵکو لەگەڵ «زۆرترین چاوەڕوانکراو»ی SR0 بەراورد دەکات کە بەندە بە گۆڕانی شارپ لە نێوان تاقیکردنەوەکان و ژمارەی تاقیکردنەوەکان و لە هاوکێشەکەیدا نەگۆڕی ئۆیلەر-ماسکرۆنی (نزیکەی 0.5772) و فانکشنی پێچەوانەی دابەشبوونی ئاسایی ستاندارد بەکاردێت.",
+      "قۆناغی دووەم، ئەگەری ئەوەی شارپی ڕاستەقینە لە SR0 گەورەتر بێت بە ئامارەی z حیساب دەکات: z یەکسانە بە (SR - SR0) لێکدانی ڕەگی (T-1) دابەشکردنی بە (1 - γ3·SR + ((γ4-1)/4)·SR²)، کە تێیدا T درێژیی نموونە، γ3 چەمانەوە و γ4 تیژایی قازانجەکانە. چەمانەوەی نەرێنی و تیژایی بەرز، مەخرجەکە گەورەتر و z بچووکتر دەکەن. DSR یەکسانە بە فانکشنی دابەشبوونی کۆکراوەی ئاسایی لەم z-یەدا.",
+      "لەو هاوکێشەیەدا SR شارپی خولییە (بۆ نموونە ڕۆژانە)، نەک ساڵانەکراو؛ یەکەکان تێکەڵ مەکەن."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: تاقیکردنەوەی فرەیی و هەڵەی پێوانەکردنی شارپ",
+     "t": [
+      "بیلی و لۆپێز دی پرادۆ (2014) لە Journal of Portfolio Management ڕوونیان کردەوە کە بە داتای گەورە و کۆمپیوتەری بەهێز، شیکاروانان دەتوانن ملیۆنان ستراتیژی تاقی بکەنەوە و بەهێزکردنی بک‌تێست دەبێتە هۆی تێپەڕاندنی ڕادەی پێویست (Backtest Overfitting)؛ کۆنترۆڵنەکردنی ژمارەی تاقیکردنەوەکان چاوەڕوانیی زۆر گەشبینانە دروست دەکات. DSR دوو سەرچاوەی سەرەکیی هەڵاوسانی ئەنجام ڕێک دەخات: لایەنگریی هەڵبژاردن لە تاقیکردنەوەی فرەیی و قازانجی نائاسایی.",
+      "هارڤی، لیو و ژو (2016) لە Review of Financial Studies نیشانیان دا کە بە لەبەرچاوگرتنی داتاکۆکردنەوەی بەرفراوان لە سەدان وتار و فاکتۆر، پێوەرە باوەکانی ماناداری بەس نین و فاکتۆرێکی نوێ دەبێت لە ئاستی ئامارەی t گەورەتر لە 3.0 تێپەڕێت.",
+      "لۆ (2002) لە Financial Analysts Journal نیشانی دا کە شارپ خۆی خەمڵاندنێکی ئامارییە بە هەڵەی پێوانەکردن و لە نموونەی سندوقەکانی پاراستنی مەترسی، شارپی ساڵانە بەهۆی پەیوەندیی بەردەوامی قازانجە مانگانەکان دەکرێت تا 65 لەسەد بە هەڵە بەرزتر خەمڵێنرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار دەرەنجام کە دەبێت تۆمار بکرێن",
+     "t": [
+      "ژمارەی گشتیی تاقیکردنەوەکان (N): هەموو ئەو پێکهاتانەی جێبەجێ کراون، نەک تەنیا ئەوانەی ڕاپۆرت دەکرێن. تاقیکردنەوە زۆر پەیوەندیدارەکان بکەن بە ژمارەی کاریگەری سەربەخۆ.",
+      "گۆڕانی شارپ لە نێوان تاقیکردنەوەکان: بڵاوبوونەوەی زیاتر واتە زۆرترین چاوەڕوانکراوی گەورەتر و ئاستێکی سەختتر.",
+      "درێژیی نموونە (T) بە ژمارەی بینینە خولییەکان؛ ویکپیدیا لە نموونەکەیدا نیشانی دەدات بۆ ڕەتکردنەوەی گریمانەی سفر بە دڵنیایی 95% پێویستت بە نزیکەی 3 ساڵ قازانجی ڕۆژانە هەیە.",
+      "چەمانەوە و تیژایی قازانجەکان، بەتایبەت بۆ ئەو ستراتیژییانەی مەترسیی کۆتایی دەفرۆشن و چەمانەوەی نەرێنییان هەیە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: DSR بۆ گەڕانێکی 100 پێکهاتەیی",
+     "t": [
+      "گریمانەکان (هەموویان گریمانەیین): 100 پێکهاتە تاقی کراوەتەوە؛ باشترین شارپی ڕۆژانە 0.1 بە 756 بینینی ڕۆژانە (نزیکەی 3 ساڵ)؛ لادانی پێوانەیی شارپی ڕۆژانە لە نێوان تاقیکردنەوەکان 0.03؛ چەمانەوە -0.5 و تیژایی 5. 1) شارپی ساڵانەکراو بە لێکدەری ڕەگی 252 (نزیکەی 15.87) یەکسانە بە 1.59؛ ژمارەیەک کە لە ڕاپۆرتەکاندا سەرنجڕاکێش دەردەکەوێت.",
+      "2) زۆرترین چاوەڕوانکراو: بە بەهاکانی خشتەی ئاسایی ستاندارد 2.3263 بۆ (1 - 1/N) و 2.6802 بۆ (1 - 1/(Ne))، تێکەڵەی کێشراو یەکسانە بە 2.5306 و SR0 یەکسانە بە 0.03 × 2.5306، واتە 0.0759. کەواتە شارپی ڕۆژانەی 0.1 تەنیا 0.0241 لەوەی بەخت بە تەنیا چاوەڕوانی دەکات بەرزترە.",
+      "3) مەخرجی هاتوو لە نائاساییبوون: 1 کەمکردنەوەی (-0.5 × 0.1) لەگەڵ ((5-1)/4) × 0.01 یەکسانە بە 1.06. ڕێژەی 755 بۆ 1.06 یەکسانە بە 712.26 و ڕەگەکەی نزیکەی 26.69ە.",
+      "4) ئامارەی z: 0.0241 × 26.69 یەکسانە بە 0.643 کە لە خشتەی ئاساییدا ئەگەری نزیکەی 0.74 دەدات؛ واتە DSR یەکسانە بە 0.74 و کەمتر لە ئاستی 0.95. ئەگەر هەمان شارپ لە تاقیکردنەوەیەکی تاکدا بەدەست هاتبوایە (SR0 سفر)، z یەکسان دەبوو بە 2.669 و ئەگەرەکە نزیکەی 0.996 دەبوو. ژمارەی تاقیکردنەوەکان بە تەنیا ئەنجامەکەی لە «مانادار»ەوە بۆ «نادروست» گۆڕیوە.",
+      "5) بەراورد لەگەڵ ئاستی هارڤی و هاوکاران: ئامارەی t-ی خەمڵێنراوی شارپ یەکسانە بە 0.1 لێکدانی ڕەگی 756 (نزیکەی 27.50)، واتە 2.75 کە لە ئاستی 3.0 نزمترە. هەردوو ڕێگاکە دەگەنە یەک ئەنجام."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "DSR تەنیا بە ئەندازەی ڕاستگۆیی لە ژماردنی تاقیکردنەوەکاندا دروستە؛ کەمژماردنی N، تەنانەت بەبێ ویستیش، ئاستەکە دادەبەزێنێت و هەمان لایەنگریی هەڵبژاردن دەگەڕێنێتەوە کە DSR بۆ سڕینەوەی دیزاین کراوە.",
+      "هەموو دەرەنجامەکانی بەشی نموونە گریمانەیین و بەهاکانی ئەگەر لە خشتەی ئاساییەوە خڕ کراونەتەوە. داتاکانی دوو هەفتەی ڕابردووی بازاڕ تەنیا بۆ نیشاندانی گۆڕانی ڕژێم هاتوون و بۆ خەمڵاندنی شارپی هیچ ستراتیژییەک بەس نین.",
+      "تێپەڕین لە ئاستی DSR بە مانای قازانجی داهاتوو نییە؛ گۆڕانی ڕژێمی بازاڕ، تێچووی مامەڵەکان و پەیوەندیی بەردەوامی قازانجەکان کە لۆ نیشانی دا شارپ تا 65 لەسەد بە هەڵە بەرز دەکاتەوە، هەر ماوە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ژمارەی هەموو پێکهاتە تاقی کراوەکان لە دەفتەری توێژینەوەدا تۆمار بکە.",
+    "گۆڕانی شارپ لە نێوان تاقیکردنەوەکان حیساب بکە و SR0 لێی دروست بکە.",
+    "چەمانەوە و تیژایی قازانجەکان لە مەخرجی ئامارەی z-دا دابنێ.",
+    "شارپی خولی و ساڵانەکراو لە یەکتر جیا بهێڵەرەوە.",
+    "ئەنجامەکە لەگەڵ ئاستی ئامارەی t گەورەتر لە 3.0-یش بەراورد بکە."
+   ],
+   "mistakes": [
+    "ڕاپۆرتکردنی باشترین بک‌تێست بەبێ ئاماژەدان بە ژمارەی تاقیکردنەوەکان.",
+    "بەراوردکردنی شارپی بینراو لەگەڵ سفر لە جیاتی زۆرترین چاوەڕوانکراو.",
+    "ساڵانەکردنی شارپ بە لێکدانی سادە لە ڕەگی کات لە بوونی پەیوەندیی بەردەوامدا.",
+    "پشتگوێخستنی چەمانەوەی نەرێنیی ستراتیژییەکانی فرۆشتنی گۆڕانکاری."
+   ],
+   "terms": [
+    [
+     "Deflated Sharpe Ratio (DSR)",
+     "ئەگەری ئەوەی شارپی ڕاستەقینەی ستراتیژییەکە لە زۆرترین چاوەڕوانکراوی شارپ لە نێوان هەموو تاقیکردنەوەکاندا گەورەتر بێت."
+    ],
+    [
+     "Backtest Overfitting",
+     "تەبایی زۆری پارامێتەرەکانی ستراتیژی لەگەڵ داتای مێژوویی، بە جۆرێک کە ئەنجامی دەرەوەی نموونە دابەزێت."
+    ],
+    [
+     "Selection Bias",
+     "ڕاپۆرتکردنی هەڵبژێردراوی ئەنجامە ئەرێنییەکان و فڕێدانی تاقیکردنەوە سەرنەکەوتووەکان."
+    ],
+    [
+     "Multiple Testing",
+     "تاقیکردنەوەی هاوکاتی گریمانە فرەییەکان کە ئەگەری دۆزینەوەی ئەنجامی ماناداری هەڕەمەکی بەرز دەکاتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2093,5 +2269,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:18:32+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:18:39+00:00"
+  }
  }
 }

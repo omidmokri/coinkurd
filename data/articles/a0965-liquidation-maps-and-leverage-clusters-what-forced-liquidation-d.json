@@ -448,6 +448,188 @@
      "مجموع قراردادهای آتی یا دائمی باز که هنوز بسته نشده‌اند؛ معیاری از اهرم فعال در بازار."
     ]
    ]
+  },
+  "en": {
+   "title": "Liquidation Maps and Leverage Clusters: What Forced Liquidation Data Shows and Does Not Show",
+   "dek": "Learn how liquidation maps and heatmaps are estimated from open interest and leverage assumptions, what actual forced liquidation data reveals about market leverage, and why neither map serves as a price roadmap.",
+   "sections": [
+    {
+     "h": "Market Context: $13.77 Billion in Liquidations in Q4",
+     "t": [
+      "According to ForkLog citing The Block (with Coinalyze data from Binance, Bybit, OKX, and Hyperliquid), long position liquidations in Bitcoin futures in Q4 2026 reached $9.97 billion by December 10, more than triple the $3.09 billion figure from the previous quarter. With $3.8 billion in short liquidations, the total reached $13.77 billion, of which longs accounted for 72.4%.",
+      "The pressure direction then reversed. According to CryptoQuant, the 7-day moving average of Bitcoin short liquidations on Binance reached 1,131 BTC per day by December 11, compared to about 573 BTC the previous week, representing a 1.97x increase. Shorts accounted for approximately 52% of the total 2,165 liquidated BTC.",
+      "In the platform's price data, Bitcoin closed at $48,033.77 on December 22, with a daily change of 6.63% and a weekly change of 8.41%. Ethereum gained 11.99% and Solana rose 10.06% over the same week. This combination—a deep monthly drop followed by a weekly surge—creates the environment where liquidation maps become the most viewed tools in the market."
+     ]
+    },
+    {
+     "h": "Concept: Estimated Map vs. Actual Liquidation Data",
+     "t": [
+      "Two distinct types of data must be separated. First, realized liquidation data: the volume of positions forcibly closed by exchanges, recording historical events. Second, the liquidation map or heatmap: an estimate of what volume is likely to be liquidated if the price reaches a certain level. CoinGlass itself explicitly states that liquidation prices and leverage are estimated based on the Open Interest of each exchange and common leverage settings, and the chart does not represent actual orders recorded in the order book.",
+      "The core calculation is simple: under isolated margin mode and ignoring fees and funding, the liquidation price of a long position is approximately equal to the entry price multiplied by (1 minus the inverse of leverage plus the maintenance margin rate), and vice versa for a short position. A \"leverage cluster\" is where the estimated liquidation prices of a large number of positions overlap.",
+      "The significance of these clusters stems from the feedback mechanism: forced liquidation is executed via market orders, moving the price further and potentially triggering the next layer. Brunnermeier and Pedersen modeled this loop as a \"Liquidity Spiral\": when margins themselves depend on market liquidity, they can be destabilizing."
+     ]
+    },
+    {
+     "h": "Research Evidence: Order Cascades and Predictive Limitations",
+     "t": [
+      "Asmer (2005) demonstrated in the foreign exchange market that stop-loss orders contribute to rapid, self-reinforcing price movements; the price reaction to stop-losses was larger and more persistent than the reaction to take-profit orders, but most results were meaningful on a horizon of several hours, not days. Forced liquidation is functionally a forced stop-loss; hence, the research expectation is a short-term impact rather than a trend determinant.",
+      "Cheng et al. (2021), using Bitcoin perpetual contract data on BitMEX, estimated that daily forced liquidations average 3.51% of long open interest and 1.89% of short open interest, representing a 1.857x asymmetry, with the average leverage of liquidated traders being 60x. According to their estimation, to bring the daily probability of a margin call to 1%, the margin must be increased from 1% to 33% for longs and 20% for shorts. This paper is a preprint and has not been peer-reviewed.",
+      "Realized data does not determine future direction. CryptoQuant examined three previous periods with short liquidations at this same level and reported subsequent 30-day Bitcoin returns of +58.0%, -27.3%, and +7.5%; a dispersed result from which no directional signal can be constructed.",
+      "Another crucial metric is the change in open interest. As cited by ForkLog from Glassnode, Bitcoin futures open interest (in BTC) was 9.2% higher than the week prior to the crash, whereas the median of six previous similar drops was -16.3%; meaning large liquidations do not necessarily imply a complete flush of leverage."
+     ]
+    },
+    {
+     "h": "Analytical Framework: What the Map Shows and What It Does Not",
+     "t": [
+      "What the map shows: zones where, if the price reaches them, a larger forced order flow is likely to be released; and the relative asymmetry between clusters above and below the current price.",
+      "What it does not show: the actual leverage of each account, cross margin, real-time added collateral, hedging in the options or spot markets, and shifts in trend, news, or liquidity; CoinGlass explicitly states that its model does not factor in these variables.",
+      "Data coverage: Realized liquidation figures depend on the exchanges covered by each service; for example, Coinalyze data in The Block's report covers specific exchanges. Comparing two sources with different coverage is misleading.",
+      "Hybrid methodology: Read the estimated map exclusively alongside three realized data points: liquidation volume broken down by long and short, changes in open interest, and the liquidation-to-open-interest ratio. A leverage cluster is a \"conditional scenario,\" not a price target.",
+      "If price passes through a major cluster and open interest does not decrease, leverage has most likely migrated rather than been flushed out."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Estimated Liquidation Levels Around $48,033.77",
+     "t": [
+      "Assume hypothetical positions are all opened at today's closing price of $48,033.77, with a hypothetical maintenance margin rate of 0.5%. Step 1 (Long with 10x leverage): The liquidation price is $43,470.56, which is 9.5% below the entry price. Step 2 (Long with 5x leverage): $38,667.18. Step 3 (Long with 25x leverage): $46,352.59, only 3.5% lower.",
+      "Step 4 (Short with 10x leverage): The liquidation price is $52,596.98. Thus, assuming identical entry prices, the two 10x leverage clusters on either side of the price are $9,126.42 apart.",
+      "Step 5 (Comparison with actual volatility): Bitcoin's one-month change has been -21.6%, which is more than double the 9.5% distance to the 10x leverage liquidation price. At 10x leverage, that same 9.5% adverse movement wipes out 95% of the initial margin.",
+      "Step 6 (Position sizing): For a hypothetical account valued at $10,000 with a hypothetical risk cap of 1%, the maximum allowable loss is $100. If the stop-loss is placed 4% below entry, the nominal position size becomes $2,500; meaning an effective leverage of 0.25 on the total account, regardless of the leverage permitted by the exchange.",
+      "In the real world, entry prices and position leverage are dispersed, and clusters form wide bands rather than single lines. This calculation illustrates the logic behind map construction, not the exact location of liquidations."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The \"Price Magnet\" Fallacy: The narrative that price is inevitably pulled toward the largest cluster lacks strong support from research data; Asmer's evidence points to a multi-hour effect, and the dispersed returns following large liquidations also refute it.",
+      "Model Risk: A heatmap using different leverage assumptions will yield a completely different picture. Before drawing any conclusions, understand what assumptions the provider made and which exchanges are covered.",
+      "Execution Risk: During a liquidation cascade, the bid-ask spread widens and price slippage increases, potentially causing your stop-loss to execute worse than the designated level; this is the liquidity spiral described by Brunnermeier and Pedersen.",
+      "Example figures are calculated using a hypothetical entry price and margin rate and do not constitute price predictions. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before reading the map, examine its leverage assumptions and covered exchanges.",
+    "Read long and short liquidation volumes separately and alongside changes in open interest.",
+    "Calculate your position's liquidation price using the simple formula and compare it with the stop-loss distance.",
+    "Derive position size from the account's risk budget rather than the exchange's maximum leverage limit.",
+    "On days marked by liquidation cascades, factor price slippage into your loss estimates."
+   ],
+   "mistakes": [
+    "Reading a heatmap as actual order book orders.",
+    "Extracting a directional signal from a large liquidation record.",
+    "Comparing figures from two services with differing exchange coverage.",
+    "Assuming that after heavy liquidations, market leverage has definitively been flushed out."
+   ],
+   "terms": [
+    [
+     "لیکوئیدیشن (Liquidation)",
+     "The forced closure of a leveraged position by an exchange when account collateral falls below the maintenance margin."
+    ],
+    [
+     "هیت‌مپ لیکوئیدیشن (Liquidation Heatmap)",
+     "A model-driven estimation of levels where a higher volume of positions is likely to be liquidated, based on open interest and prevalent leverage."
+    ],
+    [
+     "مارپیچ نقدشوندگی (Liquidity Spiral)",
+     "A feedback loop in which declining market liquidity and traders' margin funding constraints mutually exacerbate one another."
+    ],
+    [
+     "موقعیت‌های باز (Open Interest)",
+     "The total number of open futures or perpetual contracts that have not yet been settled; a measure of active leverage in the market."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "نەخشەکانی لیکوێدیشن و کۆمەڵە ئەرکەکان (ئەڤەرەج): ئەوەی داتاکانی تسویەی زۆرەملێ پیشانی دەدەن و پیشانی نادەن",
+   "dek": "فێرببن کە چۆن نەخشەکان و هیت‌مپەکانی لیکوێدیشن لەسەر بنەمای پۆزیشنە کراوەکان و خەملاندنەکانی ئەڤەرەج مەزەندە دەکرێن، داتای تسویەی زۆرەملێی ڕاستەقینە چ زانیارییەک لەبارەی ئەڤەرەجی بازاڕەوە دەدات، و بۆچی هیچ کام لەم دوو نەخشەی ڕێگایە پێشبینی نرخ نیین.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: 13.77 ملیار دۆلار تسویەی زۆرەملێ لە چارەکی چوارەمدا",
+     "t": [
+      "بەپێی نووسینی ForkLog بە گێڕانەوە لە The Block (بە داتای Coinalyze لە Binance، Bybit، OKX و Hyperliquid)، تسویەی زۆرەملێی پۆزیشنە کڕینەکان لە فیوچەرسی بیت‌کۆین لە چارەکی چوارەمی 2026 تا 10ی کانونی یەکەم گەیشتە 9.97 ملیار دۆلار، کە زیاترە لە سێ هێندەی ژمارەی 3.09 ملیار دۆلاری چارەکی پێشوو. بە 3.8 ملیار دۆلار تسویەی پۆزیشنە فرۆشتنەکان، کۆشتی گشتی گەیشتە 13.77 ملیار دۆلار و پشکی پۆزیشنە کڕینەکان 72.4% بوو.",
+      "دواتر ئاراستەی فشار گۆڕا. بە پێپەی ڕاپۆرتی CryptoQuant، تێکڕای حەوت ڕۆژەی تسویەی پۆزیشنە فرۆشتنەکانی بیت‌کۆین لە Binance تا 11ی کانونی یەکەم گەیشتە 1131 بیت‌کۆین لە ڕۆژێکدا، لە بەرامبەر نزیکەی 573 بیت‌کۆین لە حەوتووی پێشوودا؛ واتە 1.97 هێندە. پشکی پۆزیشنە فرۆشتنەکان لە کۆی 2165 بیت‌کۆینی تسویەکراو نزیکەی 52% بوو.",
+      "لە داتای نرخی ماڵپەڕەکەدا، بیت‌کۆین لە 22ی کانونی یەکەمدا بە 48033.77 دۆلار داخرا؛ گۆڕانی ڕۆژانە 6.63% و گۆڕانی حەوتووانە 8.41% بوو. ئێتیریۆم لە هەمان حەوتوودا 11.99% و سۆلانا 10.06% گەشەیان کرد. ئەم تێکەڵەیە، واتە دابەزینی قوڵی مانگانە و هەڵکشانی حەوتووانە، هەمان ئەو ژینگەیە کە نەخشەکانی لیکوێدیشن تێیدا دەبنە پڕبینەرترین ئامرازی بازاڕ."
+     ]
+    },
+    {
+     "h": "چەمک: نەخشەی مەزەندەکراو لە بەرامبەر داتای تسویەی ڕاستەقینە",
+     "t": [
+      "دوو جۆر داتا دەبێت لە یەکتر جیا بکرێنەوە. یەکەم، داتای تسویەی بەدیهاتوو: قەبارەی ئەو پۆزیشنانەی کە صرافییەکان بە زۆر داخستوویانە و ڕابردوو تۆمار دەکەن. دووەم، نەخشە یان هیت‌مپی لیکوێدیشن: مەزەندەیەک لەوەی کە ئەگەر نرخ بگاتە ئاستێک، چ قەبارەیەک ئەگەر هەیە تسویه بێت. CoinGlass بە خۆی جەخت دەکاتەوە کە نرخەکانی تسویه و ئەڤەرەج لەسەر بنەمای پۆزیشنە کراوەکان (Open Interest)ی هەر صرافییەک و ڕێکخستنە باوەکانی ئەڤەرەج مەزەندە دەکرێن و خشتەکە، داواکارییە ڕاستەقینەکانی تۆمارکراو لە دەفتەری داواکارییەکان نییە.",
+      "ناوکی ژمێرکاری سادەیە: لە دۆخی مارجینی ئیزۆلە و چاوپۆشین لە کرێ و فاندینگ، نرخی تسویەی پۆزیشنێکی کڕین نزیکەی یەکسانە بە نرخی هاتنەژوورەوە لێدانی (1 کەمکردنەوەی پێچەوانەی ئەڤەرەج کۆکردنەوەی لەگەڵ ڕێژەی مارجینی ڕاگرتن) و بۆ پۆزیشنی فرۆشتن، پێچەوانەکەیەتی. «کۆمەڵەی ئەڤەرەج» ئەو شوێنەیە کە نرخەکانی تسویەی مەزەندەکراوی ژمارەیەکی زۆر لە پۆزیشنەکان دەکەونە سەر یەک.",
+      "گرنگی ئەم کۆمەڵە ناوەندانە لە سیستەمی کاردانەوەوە دێت: تسویەی زۆرەملێ بە داواکاری بازاڕ جێبەجێ دەبێت، نرخ زیاتر دەجووڵێنێت و لەوانەیە چینەی داهاتوو چالاک بکات. برۆنەرمایێر و پێدەرسەن ئەم بازنەیەیان لە چوارچێوەی «گێژاوەی نەقدبوون» (Liquidity Spiral) مۆدێل کرد: کاتێک مارجینەکان بە خۆیان بە نەقدبوونی بازاڕەوە بەستراونەتەوە، دەتوانن ناسەقامگیرکنەر بن."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەی: تاڤگەی داواکارییە زۆرەملێکان و سنووردارێتییەکانی پێشبینی",
+     "t": [
+      "ئاسلێر (2005) لە بازاڕی دراودا پیشانی دا کە داواکارییەکانی هێڵی زیان (حد ضرر) یارمەتی جووڵە خێرا و خۆپێگەیەنەرەکانی نرخ دەدەن; کاردانەوەی نرخ بەرامبەر هێڵی زیانەکان گەورەتر و بەردەوامتر بوو لە کاردانەوە بەرامبەر داواکارییەکانی هێڵی سوود، بەڵام زۆرینەی ئەنجامەکان لە ماوەی چەند کاتژمێرێکدا مانادار بوون، نەک چەند ڕۆژێک. تسویەی زۆرەملێ لە ڕووی جێبەجێکردنەوە هەمان هێڵی زیانی زۆرەملێیە؛ کەواتە چاوەڕوانی توێژینەوەی، کاریگەری کورتمەودایە نەک دیاریکردنی ڕەوت.",
+      "چنگ و هاوکارانی (2021) لە داتای گرێبەستە بەردەوامەکانی بیت‌کۆین لە BitMEX مەزەندەیان کرد کە تسویەی زۆرەملێی ڕۆژانە بە تێکڕا 3.51%ی پۆزیشنە کراوەکانی کڕین و 1.89%ی پۆزیشنە کراوەکانی فرۆشتنە، واتە 1.857 هێندە ناتەبایی، و تێکڕای ئەڤەرەجی تسویەکراوەکان 60 هێندە بووە. بە مەزەندەی ئەوان، بۆ گەیاندنی ئەگەری ڕۆژانەی کال مارجین بۆ 1%، مارجین دەبێت لە 1% بۆ 33% بۆ کڕین و 20% بۆ فرۆشتن زیاد بکات. ئەم وتارە پێش‌بڵاوکراوەیە و داوەری نەکراوە.",
+      "داتای بەدیهاتوو ئاراستەی داهاتوو دیاری ناکات. CryptoQuant سێ سەردەمی پێشووی لەگەڵ تسویەی فرۆشتن لە هەمان ئاستدا لێکۆڵینەوە کردووە و قازانجی 30 ڕۆژەی داهاتووی بیت‌کۆینی بە +58.0%، -27.3% و +7.5% ڕاگەیاندووە؛ ئەنجامێکی پەرتبووی کە ناتوانرێت لێیەوە نیشانەی ئاراستە دروست بکرێت.",
+      "شاخصێکی تر کە گرنگە گۆڕانی پۆزیشنە کراوەکانە. بە گێڕانەوەی ForkLog لە Glassnode، پۆزیشنە کراوەکانی فیوچەرسی بیت‌کۆین (بە پێی بیت‌کۆین) 9.2% بەرزتر بوو لە حەوتوویەک پێش دابەزینەکە، لە کاتێکدا ناوەڕاستی شەش دابەزینی هاوشێوەی پێشوو -16.3% بووە؛ واتە تسویە گەورەکان بە مەرج نییە مانای سڕینەوەی ئەڤەرەج بن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: نەخشە چی دەڵێت و چی ناڵێت",
+     "t": [
+      "ئەوەی نەخشە پیشانی دەدات: ئەو مەودایانەی کە ئەگەر نرخ بگاتە سەریان، ئەگەری هەیە لێشاوی داواکاری زۆرەملێی گەورەتر ئازاد بێت؛ و ناتەبایی ڕێژەیی لە نێوان کۆمەڵە بەرز و نزمەکانی نرخی ئێستادا.",
+      "ئەوەی پیشانی نادات: ئەڤەرەجی ڕاستەقینەی هەر هەژمارێک، مارجینی لێکدراو، بارمتەی زیادکراوی لە کاتدا، پۆششی مەترسی لە بازاڕی بژاردە یان سپات، و گۆڕانی ڕەوت، هەواڵ یان نەقدبوون؛ CoinGlass بە ئاشکرا دەڵێت کە مۆدێلەکەی ئەم هۆکارانە لە بەر چاو ناگرێت.",
+      "پۆششی داتا: ژمارەکانی تسویەی بەدیهاتوو پەیوەستن بەو صرافییانەی کە لەلایەن هەر خزمەتگوزارییەکەوە داپۆشراون؛ بۆ نموونە داتای Coinalyze لە ڕاپۆرتی The Block دا صرافییە دیاریکراوەکان دەپۆشێت. بەراوردکردنی دوو سەرچاوە بە پۆششی جیاواز هەڵخەڵەتێنەرە.",
+      "ڕێبازی تێکەڵ: نەخشەی مەزەندەکراو تەنها لە تەنیشت سێ داتای بەدیهاتووەوە بخوێننەوە: قەبارەی تسویه بە جیاکردنەوەی کڕین و فرۆشتن، گۆڕانی پۆزیشنە کراوەکان و ڕێژەی تسویه بە پۆزیشنی کراوە. کۆمەڵەی ئەڤەرەج «سیناریۆیەکی مەرجدارە»، نەک ئامانجی نرخ.",
+      "ئەگەر نرخ لە کۆمەڵەیەکی گەورە تێپەڕێت و پۆزیشنە کراوەکان کەم نەبنەوە، ئەوا بە ئەگەری زۆرەوە ئەڤەرەج گواستراوەتەوە و نەڕەشاوەتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئاستەکانی تسویەی مەزەندەکراو دەوروبەری 48033.77 دۆلار",
+     "t": [
+      "بیسەلمێنن کە پۆزیشنە خەیاڵییەکان هەموویان بە نرخی کۆتایی ئەمڕۆ، 48033.77 دۆلار، کراونەتەوە و ڕێژەی مارجینی ڕاگرتنی خەیاڵی 0.5%ە. هەنگاوی 1 (کڕین بە ئەڤەرەجی 10): نرخی تسویه یەکسانە بە 43470.56 دۆلار، واتە 9.5% لە ژێر نرخی هاتنەژوورەوە. هەنگاوی 2 (کڕین بە ئەڤەرەجی 5): 38667.18 دۆلار. هەنگاوی 3 (کڕین بە ئەڤەرەجی 25): 46352.59 دۆلار، تەنها 3.5% نزمتر.",
+      "هەنگاوی 4 (فرۆشتن بە ئەڤەرەجی 10): نرخی تسویه 52596.98 دۆلارە. کەواتە بە مەرجی یەکسانبوونی نرخی هاتنەژوورەوە، دوو کۆمەڵەی ئەڤەرەجی 10 لە هەردوو لای نرخەوە، 9126.42 دۆلار لە یەکتر دوورن.",
+      "هەنگاوی 5 (بەراورد لەگەڵ نوسانی ڕاستەقینە): گۆڕانی یەک مانگی بیت‌کۆین -21.6% بووە، واتە زیاتر لە دوو هێندەی مەودای 9.5% تا نرخی تسویەی ئەڤەرەجی 10. لە ئەڤەرەجی 10دا، هەمان 9.5% جووڵەی پێچەوانە 95%ی مارجینی سەرەتایی لەناو دەبات.",
+      "هەنگاوی 6 (قەبارەی پۆزیشن): بۆ هەژمارێکی خەیاڵی بە بەهای 10000 دۆلار بە سەقفێکی مەترسی خەیاڵی 1%، زۆرترین زیانی ڕێگەپێدراو 100 دۆلارە. ئەگەر هێڵی زیان 4% لە ژێر هاتنەژوورەوە بێت، قەبارەی ئەسمی پۆزیشن دەبێتە 2500 دۆلار؛ واتە ئەڤەرەجی کاریگەر 0.25 لەسەر هەژمارەکە بە گشتی، بێگومان لەوەی صرافی چ ئەڤەرەجێک ڕێگە پێدەدات.",
+      "لە جیهانی ڕاستەقینەدا، نرخی هاتنەژوورەوە و ئەڤەرەجی پۆزیشنەکان پەرتبوون و کۆمەڵەکان لە شوێنی یەک هێڵ، باندهای پانیش. ئەم ژمێرکارییە لۆژیکی دروستکردنی نەخشەکە پیشان دەدات، نەک شوێنی وردی تسویەکان."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "هەڵەی «آهنربای نرخ» (مگناسی نرخ): ئەم گێڕانەوەیەی کە نرخ بە تەوژمی دەبێت بەرەو گەورەترین کۆمەڵە ڕابکێشرێت، پشتیوانی توێژینەوەی توندوتۆڵی نییە؛ بەڵگەکانی ئاسلێر ئاماژە بە کاریگەری چەند کاتژمێری دەکەن و قازانجی پەرتبووی دوای تسویە گەورەکانیش ئەوە پشتڕاست ناکەنەوە.",
+      "مەترسی مۆدێل: هیت‌مپێک بە مەرجە جیاوازەکانی ئەڤەرەجەوە، وێنەیەکی تەواو جیاواز دەدات. پێش هەر تێگەیشتنێک، بزانن پێشکەشکار چ مەرجێکی داناوە و کام صرافییەکانی داپۆشیوە.",
+      "مەترسی جێبەجێکردن: لە کاتی تاڤگەی تسویەدا، سپڕیدی کراوە و خلیسکانی نرخ زۆر دەبێت و هێڵی زیانی ئێوەش لەوانەیە خراپتر لە ئاستی دیاریکراو جێبەجێ بکرێت؛ ئەمە هەمان گێژاوەی نەقدبوونە کە برۆنەرمایێر و پێدەرسەن وەسفیان کردووە.",
+      "ژمارەکانی نموونە بە نرخی هاتنەژوورەوە و ڕێژەی مارجینی خەیاڵی ژمێرکاری کراون و پێشبینی نرخ نیین. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش خوێندنەوەی نەخشە، مەرجەکانی ئەڤەرەج و صرافییە داپۆشراوەکانی پشکنیار بکەن.",
+    "قەبارەی تسویەی کڕین و فرۆشتن بە جیا و لە تەنیشت گۆڕانی پۆزیشنە کراوەکانەوە بخوێننەوە.",
+    "نرخی تسویەی پۆزیشنی خۆتان بە هاوکێشە سادەکە ژمێرکاری بکەن و لەگەڵ مەودای هێڵی زیان بەراورد بکەن.",
+    "قەبارەی پۆزیشن لە بودجەی مەترسی هەژمارەوە دەربهێنن، نەک لە سەقفی ئەڤەرەجی صرافی.",
+    "لە ڕۆژانی تاڤگەی تسویەدا، خلیسکانی نرخ لە مەزەندەی زیاندا لە بەر چاو بگرن."
+   ],
+   "mistakes": [
+    "خوێندنەوەی هیت‌مپ وەک داواکاری ڕاستەقینەی دەفتەری داواکارییەکان.",
+    "وەرگرتنی نیشانەی ئاراستە لە تۆمارێکی تسویەی گەورەدا.",
+    "بەراوردکردنی ژمارەکانی دوو خزمەتگوزاری بە پۆششی صرافی جیاواز.",
+    "مەرجی ئەوەی کە دوای تسویە قورسەکان، ئەڤەرەجی بازاڕ بە دڵنیاییەوە سڕاوەتەوە."
+   ],
+   "terms": [
+    [
+     "لیکوئیدیشن (Liquidation)",
+     "داخستنی زۆرەملێی پۆزیشنی ئەڤەرەج لەلایەن صرافییەوە کاتێک بارمتەی هەژمار دەکەوێتە ژێر مارجینی ڕاگرتن."
+    ],
+    [
+     "هیت‌مپ لیکوئیدیشن (Liquidation Heatmap)",
+     "مەزەندەکردنی مۆدێل‌تەوەر لەو ئاستەلانەی کە تێیدا قەبارەیەکی گەورەتر لە پۆزیشنەکان ئەگەر هەیە تسویه ببن، لەسەر بنەمای پۆزیشنە کراوەکان و ئەڤەرەجە باوەکان."
+    ],
+    [
+     "مارپیچ نقدشوندگی (Liquidity Spiral)",
+     "بازنەی کاردانەوەی کە تێیدا کەمبوونەوەی نەقدبوونی بازاڕ و دابینکردنی دارایی مامەڵەکاران یەکدی توندتر دەکەن."
+    ],
+    [
+     "موقعیت‌های باز (Open Interest)",
+     "کۆی گرێبەستە ئایندەییەکان یان بەردەوامە کراوەوەکان کە هێشتا نەدراونەتەوە; پێوەرێک لە ئەڤەرەجی چالاک لە بازاڕدا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2135,5 +2317,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:15:03+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:15:12+00:00"
+  }
  }
 }

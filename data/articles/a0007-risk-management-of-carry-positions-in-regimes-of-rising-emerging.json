@@ -375,6 +375,174 @@
      "تورش ضریب همبستگی ناشی از تغییر نوسان، که جهش همبستگی در بحران را بزرگ‌تر از واقع نشان می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Carry Position Risk Management in Emerging Market Currency Correlation Surge Regimes",
+   "dek": "Understand why diversification across high-yielding emerging market currencies breaks down during volatile regimes, and learn how to quantify correlation impact on carry portfolio variance, volatility scaling, and stress testing using December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: The Weakest Emerging Market Currency Positioning Since the First Half of 2020",
+     "t": [
+      "According to BNY capital flow data published on December 9, investor positioning in emerging market currencies has reached its weakest level since the first half of 2020. As the report notes, the primary driver of pressure on the euro-funded carry portfolio—comprising the Brazilian real, the Colombian peso, and the South African rand—is high realized volatility relative to implied volatility; these currencies have moved more over the past 6 weeks than the options market had priced in.",
+      "In the same week, the Federal Reserve brought the target rate range to 4 to 4.25 percent, and its projections indicated rates might remain high into 2027 as well. The next day, the emerging market currency index fell by about 0.1 percent and the rand dropped 0.5 percent against the dollar. Website data also confirm the strong dollar picture: the dollar index stood at 106.16 units on December 21, 2.18 percent higher than a month prior, and USD/JPY, the primary carry funding currency pair, reached 161.684 on December 22."
+     ]
+    },
+    {
+     "h": "Concept: Carry, Negative Skewness, and Regime-Dependent Correlation",
+     "t": [
+      "Carry trade means borrowing in a low-yielding currency and investing in a high-yielding currency; its profit is the interest rate differential, provided the high-yielding currency does not lose value beyond this differential. The return distribution of this strategy is not symmetric: income is steady and continuous, but losses arrive suddenly and in clusters—precisely what financial literature terms negative skewness and crash risk.",
+      "A correlation regime is a state where various high-yielding currencies, which move somewhat independently during calm periods, become directionally aligned under the pressure of a shared global factor. The variance of an equal-weighted portfolio of n currencies with identical volatility σ equals σ² × (1/n + (n−1)/n × ρ); as the correlation ρ rises, this expression tends toward σ², and the diversification factored into calm-day risk calculations vanishes precisely when needed."
+     ]
+    },
+    {
+     "h": "Research Evidence: Currency Crashes, Global Volatility, and the Common Factor",
+     "t": [
+      "Brunnermeier, Nagel, and Pedersen (2008) showed that exchange rate movements between high- and low-yielding currencies exhibit negative skewness and that carry traders are exposed to crash risk. They argued that these crashes stem from the sudden unwinding of carry positions during periods of reduced risk appetite and funding liquidity. They also documented excess co-movement among currencies with similar interest rates.",
+      "Menkhoff, Sarno, Schmeling, and Schrimpf (2012) found that the returns of high-yielding currencies are negatively related to global FX volatility shocks, and their volatility measure explains over 90 percent of the cross-sectional difference in excess returns across five carry portfolios. They noted that carry, despite offering excess returns of over 5 percent per annum, performs very poorly during periods of market turmoil; liquidity risk is also impactful, but less so than volatility risk.",
+      "Lustig, Roussanov, and Verdelhan (2011) identified the slope factor in exchange rates, which explains most of the cross-sectional difference in currency excess returns and is a global factor; meaning the co-movement of high-yielding currencies reflects a shared risk. Conversely, Forbes and Rigobon (2002) warned that heteroskedasticity biases correlation-based contagion tests; part of the correlation spike during crises is a consequence of rising volatility rather than a structural change in market linkage."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Layers of Carry Risk Management",
+     "t": [
+      "Regime Detection: Monitor global volatility (such as the VIX) and the ratio of realized to implied portfolio volatility; the BNY report shows that realized volatility outpacing implied volatility is among the earliest signs of stress on carry.",
+      "Risk Budgeting Based on Critical Correlation: Calculate portfolio variance not using average correlation, but using the stressed-regime correlation, and adjust position sizing with that exact figure.",
+      "Volatility Scaling: Relying on Menkhoff and colleagues' finding on the role of global volatility, adjust gross portfolio size by the ratio of the baseline volatility level to its current level, placing a cap of 1 on the coefficient.",
+      "Linear Stress Testing: Estimate scenario losses assuming a correlation of 1 and compare them with annual carry income to clarify how many months of income a single crash day wipes out."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Volatility Regime Shift and a Three-Currency Portfolio",
+     "t": [
+      "Step 1, Regime Shift: The VIX closed at 17.0 on December 21, and its one-month change was -52.63 percent; thus, the level one month ago was approximately 35.89. With a hypothetical baseline level of 20 and the linear scaling rule, the portfolio size coefficient was 0.56 back then and becomes 1.18 today, which is capped at 1.",
+      "Step 2, Correlation Impact on Variance: Consider a hypothetical equal-weighted portfolio of the three BNY report currencies (real, peso, and rand) with a hypothetical annual volatility of 15 percent each; σ² equals 225. With a hypothetical correlation of 0.3 in the calm period, portfolio variance is 225 × (1/3 + 2/3 × 0.3), which equals 120, and reaches 195 with a hypothetical correlation of 0.8 in the stressed period. Variance has multiplied by 1.625 without any currency's volatility changing.",
+      "Step 3, Stress Testing: With a notional volume of 300000 USD and a hypothetical interest rate differential of 6 percent, annual carry income is 18000 USD. If all three currencies drop by 8 percent (hypothetically) in a full correlation regime, the loss will be 24000 USD, or 1.33 times a full year's income. Step 4, Funding Leg: USD/JPY is up 1.64 percent over a month; if the portfolio is funded with yen, an equivalent yen reversal on the same volume generates an additional 4920 USD in losses, which is the exact channel that intensifies simultaneous position unwinding."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Do not base position sizing on calm-period correlation; according to Brunnermeier and colleagues, carry losses occur precisely when funding liquidity drops and high-yielding currencies co-move, and apparent diversification disappears at that exact moment.",
+      "Do not interpret correlation spikes without adjusting for volatility; Forbes and Rigobon showed that heteroskedasticity biases the correlation coefficient, so monitor correlation and volatility separately.",
+      "Do not equate carry income with risk-free profit: in the above example, a single crash day wiped out over a year's income. The combination of high gross volume, leverage, and the lack of a stop-loss at the portfolio level is the primary execution error of this strategy. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Update the realized-to-implied volatility ratio of the carry portfolio every week.",
+    "Calculate portfolio variance using the stressed-regime correlation, not the historical average.",
+    "Adjust the portfolio size coefficient with the current global volatility level and place a cap on it.",
+    "Compare full-correlation scenario losses with annual carry income.",
+    "Stress-test the funding leg risk (yen or euro) separately."
+   ],
+   "mistakes": [
+    "Reliance on low calm-period correlations to justify high gross volume.",
+    "Equating continuous carry income with low-risk profit and ignoring negative skewness.",
+    "Interpreting correlation spikes without factoring in simultaneous volatility increases.",
+    "Neglecting shifts in the monetary policy of the funding currency's country."
+   ],
+   "terms": [
+    [
+     "Carry Trade",
+     "Borrowing in a low-yielding currency and investing in a high-yielding currency to capture the interest rate differential."
+    ],
+    [
+     "Crash Risk",
+     "The probability of sudden, large losses that skews the return distribution of carry to the left."
+    ],
+    [
+     "Global FX Volatility",
+     "Shared global FX market volatility, with which high-yielding currency returns share a negative relationship due to its shocks."
+    ],
+    [
+     "Heteroskedasticity Bias",
+     "The correlation coefficient bias caused by volatility shifts, which makes crisis-period correlation spikes appear larger than they are."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بەڕێوەبردنی مەترسیی پێگەکانی هەڵگرتن (Carry) لە دۆخەکانی بەرزبوونەوەی هاوکاتیی دراوە تازەپێگەیشتووەکان",
+   "dek": "تێبگە لەوەی کە بۆچی فرەجۆریی نێوان دراوە بەسوودە تازەپێگەیشتووەکان لە دۆخە پڕگرژییەکاندا لەناودەچێت و فێربە کە چۆن بە داتای مانگی کانوونی یەکەمی 2026، کاریگەریی هاوکاتی لەسەر ڤاریانسی سەبەتەی هەڵگرتن، پێوەرکردن بەپێی نوسان و تاقیکردنەوەی گرژی بەشێوەیەکی ژمارەیی دیاری بکەیت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: لاوازترین پێگەگرتن لە دراوە تازەپێگەیشتووەکان لە نیوەی یەکەمی 2020",
+     "t": [
+      "بەپێی داتاکانی ڕژانی سەرمایەی BNY کە لە 9ی کانوونی یەکەم بڵاوکرایەوە، پێگەی وەبەرهێنەران لە دراوە بازاڕە تازەپێگەیشتووەکاندا گەیشتووەتە لاوازترین ئاست لە نیوەی یەکەمی 2020ەوە. بەپێی ئەم ڕاپۆرتە، هۆکاری سەرەکیی فشار لەسەر سەبەتەی هەڵگرتن بە دابینکردنی دارایی یۆرۆ، کە ڕێалы بەڕازیل، پیزۆی کۆڵۆمبیا و ڕاندی ئەفریقای باشوور دەگرێتەوە، بریتییە لە بەرزبوونی نوسانی بەدیهاتوو بەراورد بە نوسانی پێشبینیکراو؛ ئەم دراوانە لە 6 هەفتەی ڕابردوودا زیاتر لەوەی بازاڕی بژاردەی کڕین و فرۆشتن نرخەکەی بۆ دانابوو، جووڵاون.",
+      "لە هەمان هەفتەدا بانکی ناوەندیی ئەمەریکا (فیدراڵ ڕەزڤ) مەودای ڕێژەی سەرەکیی گەیاندە 4 بۆ 4.25 درصد و پێشبینییەکانی دەریدەخەن کە ڕێژەکان ڕەنگە لە 2027شدا بەرز بمێننەوە. ڕۆژی پاش ئەوە، پێوەرەی دراوە تازەپێگەیشتووەکان نزیکەی 0.1 درصد و ڕاند 0.5 درصد بەرانبەر بە دۆلار دابەزین. داتاکانی ماڵپەڕەکەش وێنەی دۆلاری بەهێز پشتڕاست دەکەنەوە: پێوەرەی دۆلار لە 21ی کانوونی یەکەمدا لەسەر 106.16 یەکە و 2.18 درصد بەرزتر بوو لە مانگێکی پێش خۆی و USD/JPY، جووتەدراوی سەرەکیی دابینکردنی دارایی هەڵگرتن، لە 22ی کانوونی یەکەمدا گەیشتە 161.684."
+     ]
+    },
+    {
+     "h": "چەمک: هەڵگرتن، لاریی نەرێنی و هاوکاتیی بەستراو بە دۆخ",
+     "t": [
+      "ماملەی هەڵگرتن (Carry Trade) واتە قەرزکردن بە دراوی کەمبەسوود و وەبەرهێنان لە دراوی بەرسووددا؛ سوودەکەی جیاوازیی ڕێژەی سوودە، تا ئەو کاتەی دراوی بەرسوود زیاتر لەم جیاوازییە بەهای خۆی لەدەست نەدات. دابەشبوونی قازانجی ئەم ستراتیژە هاوسەنگ نییە: داهاتەکە هێمن و بەردەوامە، بەڵام زیانەکە لەپڕ و بە کۆمەڵ دەگات؛ هەمان ئەو شتەی کە ئەدەبیاتی مالی پێی دەڵێت لاریی نەرێنی (Negative Skewness) و مەترسیی داڕمان.",
+      "دۆخی بەرزبوونەوەی هاوکاتی (Correlation Regime) دۆخێکە کە تێیدا دراوە بەرسوودە جیاوازەکان، کە لە ماوە هێمنەکاندا تا ئاستێک سەربەخۆ دەجووڵێن، لەژێر فشاری هۆکارێکی جیهانیی هاوبەشدا ئاراستەکەیان دەبێتە یەک. ڤاریانسی سەبەتەی هاوکێش لە n دراو بە هەمان نوسانی σ یەکسانە بە σ² × (1/n + (n−1)/n × ρ)؛ بە بەرزبوونەوەی هاوکاتیی ρ ئەم دەستەواژەیە بەرەو σ² دەچێت و ئەو فرەجۆرییەی کە لە خەملاندنی مەترسیی ڕۆژە هێمنەکاندا ڕەچاو کرابوو، ڕێک لە کاتی پێویستدا لەناودەچێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: داڕمانی دراو، نوسانی جیهانی و هۆکاری هاوبەش",
+     "t": [
+      "برونەرمایەر، ناگڵ و پیدرسن (2008) پیشانیان دا کە جووڵەی نرخ لەنێوان دراوە بەرسوودەکان و کەمبەسوودەکاندا لاریی نەرێنیی هەیە و مامەڵەکارانی هەڵگرتن ڕووبەڕووی مەترسیی داڕمان دەبنەوە. بە بۆچوونی ئەوان، ئەم داڕمانانە لە کردنەوەی لەپڕی پێگەکانی هەڵگرتن لە ماوەکانی کەمبوونەوەی خواستی مەترسی و نەقدینەیی دابینکردنی داراییەوە سەرچاوە دەگرن. ئەوان هەروەها جووڵەی هاوبەشی زیادەیان لەنێوان دراوانەدا کە ڕێژەی سوودی هاوشێوەیان هەبووە، بەڵگەدار کرد.",
+      "مێنکهۆف، سارنۆ، شێملینگ و شریمپف (2012) بۆیان دەرکەوت کە قازانجی دراوە بەرسوودەکان پەیوەندییەکی نەرێنیی هەیە لەگەڵ شۆکەکانی نوسانی جیهانیی بازاڕی دراو و پێوەری نوسانی ئەوان زیاتر لە 90 درصدی جیاوازیی بڕگەیی قازانجی زیادەی پێنج سەبەتەی هەڵگرتن ڕوون دەکاتەوە. بە پێی نووسینی ئەوان، هەڵگرتن سەرەڕای قازانجی زیادەی زیاتر لە 5 درصد لە ساڵێکدا، لە ماوەکانی شێواویی بازاڕدا کارکردێکی زۆر لاوازی دەبێت؛ مەترسیی نەقدینەییش کاریگەرە، بەڵام کەمترە لە مەترسیی نوسان.",
+      "لاستیگ، ڕوسانۆڤ و ڤێردێلحان (2011) هۆکاری «لێژی» (Slope)یان لە نرخەکانی دراودا ناسییەوە کە زۆربەی جیاوازیی بڕگەیی قازانجی زیادەی دراوەکان ڕوون دەکاتەوە و هۆکارێکی جیهانییە؛ واتە جووڵەی هاوبەشی دراوە بەرسوودەکان ڕەنگدانەوەی مەترسییەکی هاوبەشە. لە بەرانبەردا، فۆربز و ڕیگۆبۆن (2002) هۆشدارییان دا کە نایەکسانیی ڤاریانس، تاقیکردنەوەکانی پەرەسەندن کە پشت بە ضریبی هاوکاتی دەبەستن، لادەر دەکات؛ بەشێک لە سەرهەڵدانی هاوکاتی لە قەیرانەکاندا دەرئەنجامی بەرزبوونەوەی نوسانە و نەک گۆڕانی پێکهاتەی پەیوەندیی بازاڕەکان."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار توێژی بەڕێوەبردنی مەترسیی هەڵگرتن",
+     "t": [
+      "دیاریکردنی دۆخ: نوسانی جیهانی (وەک VIX) و ڕێژەی نوسانی بەدیهاتوو بەراورد بە پێشبینیکراوی سەبەتە چاودێری بکەن؛ ڕاپۆرتی BNY دەریدەخات کە پێشخستنی نوسانی بەدیهاتوو بەسەر پێشبینیکراودا، یەکێکە لە یەکەمین نیشانەکانی فشار لەسەر هەڵگرتن.",
+      "بودجەی مەترسی لەسەر بنەمای هاوکاتیی بحرانی: ڤاریانسی سەبەتە نەک بە هاوکاتیی تێکڕا، بەڵکو بە هاوکاتیی دۆخی پڕگرژی هەژمار بکەن و قەبارەی پێگە بە هەمان ژمارە ڕێک بخەن.",
+      "پێوەرکردن بەپێی نوسان: بە پشتبەستن بە دۆزینەوەی مێنکهۆف و هاوکارەکانی سەبارەت بە ڕۆڵی نوسانی جیهانی، قەبارەی خامی سەبەتە بە ڕێژەی ئاستی سەرچاوەی نوسان بۆ ئاستی ئێستای ڕێک بخەن و بۆ ضریبەکە، سەقفێکی 1 دابنێن.",
+      "تاقیکردنەوەی گرژیی هێڵی: زیانی سیناریۆیی بە گریمانەی هاوکاتیی 1 هەڵسەنگێنن و لەگەڵ داهاتی ساڵانەی هەڵگرتن بەراورد بکەن تاوەکو ڕوون بێتەوە کە یەک ڕۆژی داڕمان چەند مانگ داهات لەناودەبات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: گۆڕانی دۆخی نوسان و سەبەتەی سێ دراوی",
+     "t": [
+      "نگاوە 1، گۆڕانی دۆخ: VIX لە 21ی کانوونی یەکەمدا لەسەر 17.0 داخرا و گۆڕانی یەک مانگی -52.63 درصد بوو؛ کەواتە ئاستی مانگێک پێشتر نزیکەی 35.89 بووە. بە ئاستی سەرچاوەی مەملەکەتی خەملێنراوی 20 و یاسای پێوەرکردنی هێڵی، ضریبی قەبارەی سەبەتە لەو کاتەدا 0.56 بوو و ئەمڕۆ دەبێتە 1.18 کە بە سەقفی 1 سنوردار دەکرێت.",
+      "نگاوە 2، کاریگەریی هاوکاتی لەسەر ڤاریانس: سەبەتەیەکی مەملەکەتیی هاوکێش لە سێ دراوی ڕاپۆرتی BNY (رئال، پیزۆ و ڕاند) لەبەر چاو بگرن کە نوسانی ساڵانەی مەملەکەتیی هەر یەکێکیان 15 درصدە؛ σ² دەبێتە 225. بە هاوکاتیی مەملەکەتیی 0.3 لە ماوەی هێمندا، ڤاریانسی سەبەتە 225 × (1/3 + 2/3 × 0.3) واتە 120 دەبێت و بە هاوکاتیی مەملەکەتیی 0.8 لە ماوەی گرژیدا دەگاتە 195. ڤاریانس 1.625 هێندە بووە، بێ ئەوەی نوسانی هیچ کام لە دراوەکان بگۆڕێت.",
+      "نگاوە 3، تاقیکردنەوەی گرژی: بە قەبارەی مەملەکەتیی 300000 دۆلار و جیاوازیی ڕێژەی سوودی مەملەکەتیی 6 درصد، داهاتی ساڵانەی هەڵگرتن 18000 دۆلارە. ئەگەر لە دۆخی هاوکاتیی تەواودا هەردوو سێ دراوەکە 8 درصد (مەملەکەتی) دابەزن، زیانەکە 24000 دۆلار، واتە 1.33 هێندەی داهاتی یەک ساڵ دەبێت. نگاوە 4، پایەی دابینکردنی دارایی: USD/JPY لە مانگێکدا 1.64 درصد بەرز بووەتەوە؛ ئەگەر سەبەتەکە بە یەن دابینکرابێت، گەڕانەوەی هاوشێوەی یەن لەسەر هەمان قەبارە 4920 دۆلار زیانی تر دروست دەکات و ئەمە هەمان ئەو کەناڵەیە کە کردنەوەی هاوکاتیی پێگەکان توندتر دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "هاوکاتیی ماوەی هێمن مەکە بە بنەمای قەبارەی پێگە؛ بەپێی برونەرمایەر و هاوکارەکانی، زیانی هەڵگرتن ڕێک لە کاتی کەمبوونەوەی نەقدینەیی دابینکردنی دارایی و جووڵەی هاوبەشی دراوە بەرسوودەکان ڕوودەدات و فرەجۆریی ڕواڵەتی لە هەمان ساتدا ون دەبێت.",
+      "سەرهەڵدانی هاوکاتی بێ ڕاستکردنەوە بۆ نوسان مەشێوێنە؛ فۆربز و ڕیگۆبۆن پیشانیان دا کە نایەکسانیی ڤاریانس ضریبی هاوکاتی لادەر دەکات، کەواتە هاوکاتی و نوسان بە جیا چاودێری بکەن.",
+      "داهاتی هەڵگرتن لەگەڵ سوودی بێمەترسی تێکەڵ مەکە: لە نموونەی سەرەوەدا یەک ڕۆژی داڕمان زیاتر لە داهاتی یەک ساڵ لەناوبرد. تێکەڵکردنی قەبارەی خامی بەرز، لێڤەر و نەبوونی سنوری زیان لە ئاستی سەبەتەدا، هەڵەی سەرەکیی جێبەجێکردنی ئەم ستراتیژەیە. ئەم بابەتە پەروەردەییە، ڕێنمایی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی نوسانی بەدیهاتوو بەراورد بە پێشبینیکراوی سەبەتەی هەڵگرتن هەموو هەفتەیەک نوێ بکەرەوە.",
+    "ڤاریانسی سەبەتە بە هاوکاتیی دۆخی پڕگرژی، نەک تێکڕای مێژوویی، هەژمار بکە.",
+    "ضریبی قەبارەی سەبەتە بە ئاستی ئێستای نوسانی جیهانی ڕێک بخە و سەقفێکی بۆ دابنە.",
+    "زیانی سیناریۆی هاوکاتیی تەواو لەگەڵ داهاتی ساڵانەی هەڵگرتن بەراورد بکە.",
+    "مەترسیی پایەی دابینکردنی دارایی (یەن یان یۆرۆ) بە جیا تاقیکردنەوەی گرژی بۆ بکە."
+   ],
+   "mistakes": [
+    "پشتبەستن بە هاوکاتیی نزمی ماوە هێمنەکان بۆ پاساودانی قەبارەی خامی بەرز.",
+    "بە یەک زانینی داهاتی بەردەوامی هەڵگرتن لەگەڵ سوودی کەممەترسی و پشتگوێخستنی لاریی نەرێنی.",
+    "لێکدانەوەی سەرهەڵدانی هاوکاتی بێ ڕەچاوکردنی بەرزبوونەوەی هاوکاتیی نوسان.",
+    "پشتگوێخستنی گۆڕانی سیاسەتی دراوی وڵاتی دراوی دابینکەری دارایی."
+   ],
+   "terms": [
+    [
+     "Carry Trade",
+     "قەرزکردن بە دراوی کەمبەسوود و وەبەرهێنان لە دراوی بەرسووددا بۆ بەدەستهێنانی جیاوازیی ڕێژەی سوود."
+    ],
+    [
+     "Crash Risk",
+     "ئەگەری زیانە لەپڕ و گەورەکان کە دابەشبوونی قازانجی هەڵگرتن لار دەکات بەرەو چەپ."
+    ],
+    [
+     "Global FX Volatility",
+     "نوسانی هاوبەشی بازاڕی جیهانیی دراو کە قازانجی دراوە بەرسوودەکان پەیوەندییەکی نەرێنیی هەیە لەگەڵ شۆکەکانی."
+    ],
+    [
+     "Heteroskedasticity Bias",
+     "لادانی ضریبی هاوکاتی کە لە ئەنجامی گۆڕانی نوسانەوە دروست دەبێت، کە سەرهەڵدانی هاوکاتی لە قەیراندا گەورەتر لە ڕاستی پیشان دەدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2079,5 +2247,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:19:55+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:20:36+00:00"
+  }
  }
 }

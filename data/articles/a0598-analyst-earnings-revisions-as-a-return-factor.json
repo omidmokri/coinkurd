@@ -351,6 +351,174 @@
      "تمایل سهام با غافلگیری یا بازنگری مثبت سود به ادامهٔ بازده بهتر در ماه‌های بعد."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyst Earnings Revisions as a Return Factor",
+   "dek": "Learn why the direction and breadth of analyst earnings revisions are correlated with future stock returns in empirical research, how to construct this factor, and evaluate it step-by-step using Q4 2026 data for the S&P 500 index.",
+   "sections": [
+    {
+     "h": "Context: A quarter where estimates rose against the trend",
+     "t": [
+      "According to the December 18 FactSet report, the Q4 2026 earnings estimate for S&P 500 companies has increased by 1.1% since September 30; whereas over the past five years (20 quarters), estimates have declined by an average of 2.3% during the quarter, and by 2.4% over the past ten years (40 quarters). Of the companies that have provided earnings guidance, 59 have issued positive guidance and 54 have issued negative guidance.",
+      "Analysts estimate 16.4% earnings growth for 2027, but excluding NVIDIA and Micron, this figure drops to 9.5%. Meanwhile, the S&P 500 index closed at 7349.16 on December 21, rising 5.22% in one week; the Nasdaq 100 grew 7.5% in the same week."
+     ]
+    },
+    {
+     "h": "Concept: Revision, not the level of the forecast",
+     "t": [
+      "The Earnings Revisions factor measures the change in forecasts rather than the level. There are two common metrics: the percentage change in the mean earnings per share (EPS) forecast over a specific period, and the Net Revision Ratio, which equals the number of upward revisions minus downward revisions, divided by the total number of forecasts.",
+      "The economic logic of this factor is the market's gradual reaction to information: if prices do not immediately absorb new analyst information, the direction of revisions can move ahead of price. For this reason, this factor belongs to the \"earnings momentum\" family and is distinct from price momentum.",
+      "The breadth metric (how many analysts have revised) is usually more robust against outliers than the magnitude metric (how much it has been revised)."
+     ]
+    },
+    {
+     "h": "Research evidence: Abnormal returns after revisions and slow market adjustment",
+     "t": [
+      "Givoly and Lakonishok (1979) in the Journal of Accounting and Economics showed that EPS forecast revision information is valuable to investors and the market's reaction to it is \"relatively slow.\" Significant abnormal returns were observed in the two months following the revision month and dissipated after two to three months; in the tested strategy, a 4.7% abnormal return was reported, which was equivalent to a 195 percent improvement over a buy-and-hold strategy.",
+      "Chan, Jegadeesh, and Lakonishok (1996) in the Journal of Finance found that both past returns and past earnings surprises predict large future return trends and neither absorbs the other; analyst forecasts also adjust slowly to past news. Their conclusion: the market \"reacts only gradually to new information.\"",
+      "This evidence largely pertains to previous decades; with the expansion of real-time data and quantitative funds, the magnitude of abnormal returns and the duration of the effect may have diminished."
+     ]
+    },
+    {
+     "h": "Analytical framework: Constructing the factor in four steps",
+     "t": [
+      "For each stock, aggregate the current-year and next-year EPS forecast revisions within a one-to-three-month window.",
+      "Calculate the Net Revision Ratio and the percentage change in estimates, and standardize both at the industry level to remove sector effects.",
+      "Given the finding by Givoly and Lakonishok that the effect fades after two to three months, keep the portfolio rebalancing period monthly or quarterly.",
+      "Control for concentration: If a few large stocks account for the bulk of the index's revisions, calculate the revision breadth excluding them as well."
+     ]
+    },
+    {
+     "h": "Example using today's data: Breadth, magnitude, and concentration of revisions",
+     "t": [
+      "1) Revision magnitude relative to historical benchmark: 1.1 minus (-2.3) equals 3.4 percentage points better than the five-year average, and 1.1 minus (-2.4) equals 3.5 percentage points better than the ten-year average.",
+      "2) Breadth of company earnings guidance: (59 - 54) divided by 113 published guidance equals 0.044; meaning positive breadth but very close to zero. The total magnitude of the revision is positive, but its breadth is weak.",
+      "3) Concentration: The difference in 2027 earnings growth with and without NVIDIA and Micron is 6.9 percentage points; meaning 42.1% of the index's estimated growth is dependent on two companies. In such a situation, the revision factor at the index level reflects a few stocks rather than being a broad signal.",
+      "4) Implied earnings of the index: With a 12-month forward P/E ratio of 16.9 and a level of 7349.16, the implied earnings per index unit is approximately 434.86. The P/E ratio corresponds to December 18 and the price to December 21, so this figure is approximate.",
+      "5) Score of a hypothetical stock: If out of 12 analysts, 8 have raised the estimate, 3 have lowered it, and one has not changed it, the Net Revision Ratio is 0.42. This same ratio is calculated for all stocks and ranked within each industry.",
+      "6) Discrepancy between price and signal: NVIDIA stock has risen 14.42% in one week but changed -3.11 percent in one month; Microsoft has also grown 7.14% in one week and changed -7.93 percent in one month. Such volatility shows that the revision signal should be read with a one-to-three-month horizon, not with a one-week move."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "The revision factor is vulnerable at market turning points: when revisions collectively change direction, a portfolio based on them reacts with a delay, and the transaction costs of frequent rebalancing can erode abnormal returns.",
+      "Positive revision at the index level has occurred while the breadth of company guidance is almost neutral and estimated growth is dependent on two companies; interpreting this data as a \"broad revision\" is incorrect. The numbers in the example section are taken from FactSet reports and daily site data, and their timing is not exactly identical.",
+      "The abnormal returns reported in research were obtained before deducting execution costs and in a period with slower information flow, and there is no guarantee of their repetition. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate both the magnitude and breadth of revisions.",
+    "Standardize revisions at the industry level.",
+    "Separate the contribution of a few large companies from the total index revision.",
+    "Align the signal horizon with evidence of the effect fading in two to three months.",
+    "Deduct rebalancing transaction costs before drawing conclusions from a backtest."
+   ],
+   "mistakes": [
+    "Equating an increase in total index estimates with a broad revision across most companies.",
+    "Using the level of earnings forecasts instead of their change.",
+    "Holding a portfolio for a long time based on old revisions whose effect has faded.",
+    "Ignoring the overlap of the revision factor with price momentum."
+   ],
+   "terms": [
+    [
+     "Earnings Revisions",
+     "The change in earnings per share forecasts by analysts within a specific time frame."
+    ],
+    [
+     "Net Revision Ratio",
+     "The number of upward revisions minus downward revisions, divided by total forecasts; the revision breadth metric."
+    ],
+    [
+     "Earnings Momentum",
+     "The tendency of stocks with positive earnings surprises or revisions to continue outperforming in subsequent months."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێداچوونەوەوەی پێشبینیی قازانجی شیکەرەوان (Earnings Revisions) وەک فاکتەری پاشگەوت",
+   "dek": "فێر دەبیت کە بۆچی ئاراستە و پانیی پێداچوونەوەی پێشبینیی قازانجی شیکەرەوان لە توێژینەوە ئەزموونییەکاندا پەیوەندیی بە پاشگەوتی داهاتووی پشکەکانەوە هەیە، چۆن ئەم فاکتەرە دروست بکەیت و لەسەر داتاکانی چارەکی چوارەمی 2026ـی پێوەرەی S&P 500 هەنگاو بە هەنگاو هەڵیبسەنگێنیت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: ئەو چارەکەی کە خەمڵاندنەکان پێچەوانەی نەریت بەرز بوونەوە",
+     "t": [
+      "لەسەر بنەمای ڕاپۆرتی 18ی کانوونی یەکەمی فەکت‌سێت، خەمڵاندنی قازانجی چارەکی چوارەمی 2026ـی کۆمپانیاکانی S&P 500 لە 30ی ئەیلوولەوە تاوەکو ئێستا 1.1% بەرز بووەوە؛ لە کاتێکدا لە پێنج ساڵی ڕابردوودا (20 چارەک) خەمڵاندنەکان لە ماوەی چارەکەکەدا بە تێکڕا 2.3% و لە دەیەی ڕابردوودا (40 چارەک) 2.4% دابەزیون. لەو کۆمپانیایانەی کە ڕێنمایی قازانجیان داوە، 59 ڕێنمایی ئەرێنی و 54 ڕێنمایی نەرێنییان بڵاو کردووەتەوە.",
+      "شیکەرەوان بۆ ساڵی 2027 گەشەی قازانجی 16.4% دەخەمڵێنن، بەڵام بێ ئاڤیدیا و مایکڕۆن ئەم ژمارەیە بۆ 9.5% کەم دەبێتەوە. هاوکات پێوەرەی S&P 500 لە 21ی کانوونی یەکەمدا لە 7349.16 داخرا و لە حەفتەیەکدا 5.22% بەرز بووەوە؛ ناسداک 100 لە هەمان حەفتەدا 7.5% گەشەی کرد."
+     ]
+    },
+    {
+     "h": "چەمک: پێداچوونەوە، نەک ئاستی پێشبینی",
+     "t": [
+      "فاکتەری پێداچوونەوەی قازانج (Earnings Revisions) لە جێگەی ئاستی پێشبینی، گۆڕانکارییەکەی دەپێوێت. دوو پێوەری باو هەن: درسەدی گۆڕانکاریی تێکڕای پێشبینیی قازانجی هەر پشکێک (EPS) لە ماوەیەکی دیاریکراودا، و ڕێژەی خاوێنەی پێداچوونەوە (Net Revision Ratio) کە یەکسانە بە ژمارەی پێداچوونەوە بەرەوژوورەکان کەمکردنەوەی بەرەوخوارەکان، دابەش بە کۆی پێشبینییەکان.",
+      "لۆژیکی ئابووریی ئەم فاکتەرە، کاردانەوەی پلەبەندی بازارە بە زانیارییەکان: ئەگەر نرخەکان زانیارییە نوێیەکانی شیکەرەوان دەستبەجێ هەڵنەمژن، ئاراستەی پێداچوونەوەکان دەتوانێت پێش نرخ بجووڵێت. لەبەر ئەم هۆکارە ئەم فاکتەرە سەر بە خێزانی «مۆمێنتیۆمی قازانج»ە و لە مۆمێنتیۆمی نرخ جیاوازە.",
+      "پێوەری پانی (چەند شیکەرەوەیەک پێداچوونەوەیان کردووە) بە گشتی لە بەرامبەر داتاکانی لێواریدا لە پێوەری قەبارە (چەندە پێداچوونەوە کراوە) خۆڕاگرترە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: پاشگەوتی نائاسایی دوای پێداچوونەوە و ڕێکخستنی خاوی بازار",
+     "t": [
+      "گیڤۆلی و لاکۆنیشۆک (1979) لە Journal of Accounting and Economics دەریانخست کە زانیاریی پێداچوونەوەی پێشبینیی قازانجی هەر پشکێک بۆ وەبەرهێنەران بەنرخە و کاردانەوەی بازار بۆی «تاڕادەیەک خاوە». پاشگەوتی نائاسایی واتادار لە دوو مانگی دوای مانگی پێداچوونەوەدا بینرا و دوای دوو بۆ سێ مانگ لەناو چوو؛ لەو ڕێبازە تاقیکراوەیەدا، پاشگەوتی نائاسایی 4.7% ڕاگەیەندرا کە هاوتا بوو لەگەڵ باشتربوونی 195 سەدی بەراورد بە ڕێبازی کڕین و هێشتنەوە.",
+      "چان، جەگدیش و لاکۆنیشۆک (1996) لە Journal of Finance بۆیان دەرکەوت کە هەم پاشگەوتی ڕابردوو و هەم سەرنجڕاکێشانەکانی قازانجی ڕابردوو، ڕەوتە گەورەکانی پاشگەوتی داهاتوو پێشبینی دەکەن و هیچ کامیان ئەوی تریان هەڵنامژێت؛ پێشبینییەکانی شیکەرەوان لەبەرامبەر هەواڵەکانی ڕابردووشدا بە خاوی ڕێک دەخرێنەوە. پوختەکەیان: بازار «تەنها بە پلەبەندی کاردانەوە بە زانیارییە نوێیەکان نیشان دەدات».",
+      "ئەم بەڵگانە زیاتر پەیوەستن بە دەیەکانی ڕابردووەوە؛ لەگەڵ پەرەسەندنی داتاکانی خێرای کات و سەندوقە کمییەکان، قەبارەی پاشگەوتی نائاسایی و درێژیی ماوەکەی ڕەنگە بچووکتر بووبێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی فاکتەر لە چوار هەنگاودا",
+     "t": [
+      "بۆ هەر پشکێک، پێداچوونەوەکانی پێشبینیی EPSـی ساڵی ئێستا و ساڵی داهاتوو لە پەنجەرەی یەک بۆ سێ مانگیدا کۆ بکەرەوە.",
+      "ڕێژەی خاوێنەی پێداچوونەوە و سەدیی گۆڕانکاریی خەمڵاندن بدۆزەرەوە و هەردووکیان لە ئاستی پیشەسازیدا ڕێک بخە بۆ ئەوەی کاری بەش بسڕدرێتەوە.",
+      "بە ڕەچاوکردنی دۆزینەوەی گیڤۆلی و لاکۆنیشۆک کە کاریگەرییەکە دوای دوو بۆ سێ مانگ لەناو دەچێت، ماوەی ڕێکخستنەوەی پۆرتفۆلیۆ بە مانگانە یان چارەکی ڕاگرە.",
+      "تەرکیز کۆنتڕۆڵ بکە: ئەگەر چەند پشکێکی گەورە بەشی سەرەکیی پێداچوونەوەی پێوەرەکە دروست بکەن، پانیی پێداچوونەوە بێ ئەوانیش هەژمار بکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پانی، قەبارە و تەرکیزی پێداچوونەوەکان",
+     "t": [
+      "1) قەبارەی پێداچوونەوە بەراورد بە پێوەری مێژوویی: 1.1 کەمکردنەوەی (2.3-) یەکسانە بە 3.4 یەکەی سەدی باشتر لە تێکڕای پێنج ساڵە، و 1.1 کەمکردنەوەی (2.4-) یەکسانە بە 3.5 یەکەی سەدی باشتر لە تێکڕای دەیەیی.",
+      "2) پانیی ڕێنمایی قازانجی کۆمپانیاکان: (59 - 54) دابەش بە 113 ڕێنمایی بڵاوکراوە یەکسانە بە 0.044؛ واتە پانییەکی ئەرێنی بەڵام زۆر نزیک لە سفر. قەبارەی گشتیی پێداچوونەوە ئەرێنییە، بەڵام پانییەکەی لاوازە.",
+      "3) تەرکیز: جیاوازیی گەشەی قازانجی 2027 بە ئاڤیدیا و مایکڕۆن و بێ ئەوان 6.9 یەکەی سەدییە؛ واتە 42.1% لە گەشەی خەمڵێنراوی پێوەرەکە بەستراوە بە دوو کۆمپانیاوە. فاکتەری پێداچوونەوە لە ئاستی پێوەرەکەدا لە چنین دۆخێکدا زیاتر لەوەی نیشانەیەکی بەرفراوان بێت، ڕەنگدانەوەی چەند پشکێکە.",
+      "4) قازانجی ناڕاستەوخۆی پێوەرەکە: بە ڕێژەی نرخ بە قازانجی داهاتووی 12 مانگە 16.9 و ئاستی 7349.16، قازانجی ناڕاستەوخۆی هەر یەکەیەک لە پێوەرەکە نزیکەی 434.86ـە. ڕێژەی P/E پەیوەستە بە 18ی کانوونی یەکەم و نرخەکە پەیوەستە بە 21ی کانوونی یەکەم، کەواتە ئەم ژمارەیە خەمڵێنراوە.",
+      "5) نمرەی پشکێکی خەیاڵی: ئەگەر لە 12 شیکەرەوە، 8 کەس خەمڵاندنەکەیان بەرز کردبێتەوە و 3 کەس نزم کردبێتەوە و کەسێک گۆڕانی نەکردبێت، ڕێژەی خاوێنەی پێداچوونەوە یەکسانە بە 0.42. هەمان ڕێژە بۆ هەموو پشکەکان دەهەژماردرێت و لە هەر پیشەسازیدایەکدا پلەبەندی بۆ دەکرێت.",
+      "6) ناڕێکیی نرخ و نیشانە: پشکی ئاڤیدیا لە حەفتەیەکدا 14.42% بەرز بووەوە بەڵام لە مانگێکدا -3.11 سەدی گۆڕانکاریی بەسەردا هاتووە؛ مایکڕۆسۆفتم لە حەفتەیەکدا 7.14% گەشەی کردووە و لە مانگێکدا -7.93 سەدی گۆڕانکاریی هەبووە. چنە نوسانێک دەردەخات کە نیشانەی پێداچوونەوە دەبێت بە ئاسۆی یەک بۆ سێ مانگی بخوێنرێتەوە، نەک بە جووڵەی حەفتەیەک."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "فاکتەری پێداچوونەوە لە خاڵەکانی سووڕانەوەی بازاردا لاوازە: کاتێک پێداچوونەوەکان بە کۆمەڵ ئاراستەکەیان دەگۆڕن، پۆرتفۆلیۆی بنەمادراو بەو فاکتەرە بە دواکەوتنەوە کاردانەوە نیشان دەدات و تێچووی مامەڵەکانی ڕێکخستنەوەی دووبارە دەتوانێت پاشگەوتی نائاسایی لەناو ببات.",
+      "پێداچوونەوەی ئەرێنی لە ئاستی پێوەرەکەدا لە کاتێکدا ڕووی داوە کە پانیی ڕێنمایی کۆمپانیاکان نزیکەی بێلایەنە و گەشەی خەمڵێنراو بەستراوە بە دوو کۆمپانیاوە؛ تێگەیشتنی «پێداچوونەوەی بەرفراوان» لەم داتایە هەڵەیە. ژمارەکانی بەشی نموونە لە ڕاپۆرتی فەکت‌سێت و داتای ڕۆژانەی ماڵپەڕەکە وەرگیراون و کاتەکەیان بە تەواوی یەک نین.",
+      "پاشگەوتی نائاسایی ڕاگەیەندراو لە توێژینەوەکاندا پێش کەمکردنەوەی تێچووی جێبەجێکردن و لە ماوەیەکدا بە ڕێڕەوی زانیاریی خاوتر بەدەست هاتووە و مسۆۆگەری بۆ دووبارەبوونەوەی نییە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەم قەبارە و هەم پانیی پێداچوونەوەکان دەهەژمار بکە.",
+    "پێداچوونەوەکان لە ئاستی پیشەسازیدا ڕێک بخە.",
+    "پشکی چەند کۆمپانیایەکی گەورە لە پێداچوونەوەی گشتیی پێوەرەکە جیا بکەرەوە.",
+    "ئاسۆی نیشانە لەگەڵ بەڵگەکانی لەناوچوونی کاریگەری لە دوو بۆ سێ مانگدا ڕێک بخە.",
+    "تێچووی مامەڵەکانی ڕێکخستنەوە پێش ئەنجامگیریکردن لە بەک‌تەست کەم بکەرەوە."
+   ],
+   "mistakes": [
+    "یەک دانەی بەرزبوونەوەی خەمڵاندنی گشتیی پێوەرەکە لەگەڵ پێداچوونەوەی بەرفراوان لە زۆربەی کۆمپانیاکاندا.",
+    "بەکارهێنانی ئاستی پێشبینیی قازانج لە جێگەی گۆڕانکارییەکەی.",
+    "هێشتنەوەی درێژخایەنی پۆرتفۆلیۆ لەسەر بنەمای پێداچوونەوە کۆنەکان کە کاریگەرییان لەناو چتووە.",
+    "گوێنەدان بە یەکگرتنی فاکتەری پێداچوونەوە لەگەڵ مۆمێنتیۆمی نرخ."
+   ],
+   "terms": [
+    [
+     "Earnings Revisions",
+     "گۆڕینی پێشبینیی قازانجی هەر پشکێک لەلایەن شیکەرەوانەوە لە ماوەیەکی کاتیی دیاریکراودا."
+    ],
+    [
+     "Net Revision Ratio",
+     "ژمارەی پێداچوونەوەکان بەرەوژوور کەمکردنەوەی بەرەوخوار، دابەش بە کۆی پێشبینییەکان؛ پێوەری پانیی پێداچوونەوە."
+    ],
+    [
+     "Earnings Momentum",
+     "ئارەزووی پشکەکان بە سەرنجڕاکێشان یان پێداچوونەوەی ئەرێنیی قازانجەوە بۆ بەردەوامبوون لە پاشگەوتی باشتر لە مانگەکانی داهاتوودا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2025,5 +2193,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:18:16+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:18:24+00:00"
+  }
  }
 }

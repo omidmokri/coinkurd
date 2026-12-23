@@ -398,6 +398,186 @@
      "عملکرد شبیه‌سازی‌شدهٔ بالا که از آزمودن پیکربندی‌های متعدد ناشی شده و در دادهٔ جدید تکرار نمی‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Walk-Forward Testing: Separating In-Sample and Out-of-Sample Data with a Numerical Example",
+   "dek": "Theoretical and Practical Guide to Walk-Forward Testing Design: Learn how to divide data into in-sample and out-of-sample windows, calculate walk-forward efficiency, and quantitatively assess data-snooping risk and backtest overfitting.",
+   "sections": [
+    {
+     "h": "Context: VIX Halving in a Month and Parameters That Were Optimized Yesterday",
+     "t": [
+      "The VIX volatility index closed at 17.0 on December 21, 2026; its one-month change is -52.63 percent and its one-week change is -30.92 percent. During the same week, the S&P 500 index rose by 5.22 percent to 7349.16. Such a shift means the market has transitioned from a high-volatility regime to a calm regime in less than a month.",
+      "Simultaneously, the Federal Reserve raised the federal funds rate to 4 to 4.25 percent on December 9. This shift in the volatility and interest rate regime represents precisely the conditions under which strategies that looked 'great' on past data fail on fresh data.",
+      "The practical question of this article is: How should we split data into In-Sample and Out-of-Sample sections so that, before deploying capital, we know whether the optimization has captured the true market structure or merely memorized past noise?"
+     ]
+    },
+    {
+     "h": "Concept: The Rolling Optimization and Testing Window",
+     "t": [
+      "Walk-Forward Optimization is a method for determining the optimal parameters of a trading strategy and assessing its robustness. The strategy is optimized on an in-sample time window, then tested on the subsequent period that the optimizer has never seen; the in-sample window is then advanced by the length of the test period, and the process is repeated. This method was introduced by Robert Pardo in 1992.",
+      "Classical Example: Optimization over 1000 price bars, testing over the next 200 bars, and then rolling the entire window forward by 200 bars. The result is a chain of out-of-sample results that together construct a 'truer' performance record for the strategy.",
+      "The primary metric is Walk-Forward Efficiency: out-of-sample profit per month divided by in-sample profit per month. Many traders consider an efficiency of half or more to be acceptable. Practical guides suggest that the out-of-sample window should be about one-third to one-fifth of the in-sample window, there should be at least four or five out-of-sample windows, and each in-sample window should contain at least 30 to 50 trades."
+     ]
+    },
+    {
+     "h": "Research Evidence: Data Snooping and Backtest Overfitting",
+     "t": [
+      "White (2000) in Econometrica defined Data Snooping as the repeated use of a single dataset for inference or model selection, and showed that in time series—where typically only a single history is available—this problem is practically unavoidable. He proposed a test to evaluate whether the best model found in a search truly outperforms a benchmark model.",
+      "Sullivan, Timmermann, and White (1999) in the Journal of Finance applied this same methodology to expand the set of 26 trading rules from the study by Brock et al., testing them on 100 years of daily Dow Jones index data to measure the impact of data-snooping bias across the entire universe of tested rules.",
+      "Bailey, Borwein, López de Prado, and Zhu (2014) in the Notices of the AMS demonstrated that high simulated performance is easily achieved by testing a relatively small number of configurations, and that the more configurations are tested, the higher the probability of overfitting; in the presence of memory effects, overfitting leads to negative expected out-of-sample returns rather than zero.",
+      "These same authors showed in the Journal of Computational Finance that standard methods such as simple hold-out splitting are unreliable in investment backtesting and proposed the Combinatorially Symmetric Cross-Validation (CSCV) framework to estimate the probability of overfitting. Practical takeaway: walk-forward testing is necessary, but not sufficient."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Designing a Walk-Forward Test in Five Steps",
+     "t": [
+      "Record the total number of configurations you are testing before you begin; without this number, the degree of overfitting cannot be evaluated.",
+      "Determine window lengths in advance based on the number of trades rather than which length yields a better result; choosing the window length is itself a hidden optimization parameter.",
+      "Concatenate the results of all out-of-sample windows and report the walk-forward efficiency, maximum drawdown, and dispersion of results across windows.",
+      "Compare the best parameter against a simple benchmark (e.g., buy-and-hold) in each window; outperforming zero is not enough.",
+      "Parameter stability is more important than peak performance: if the optimal parameter jumps from one window to the next, the strategy has likely fitted to noise."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Five Years of Data, 24-Month and 6-Month Windows",
+     "t": [
+      "1) Window Structure: With 60 months of hypothetical data, an in-sample window of 24 months, and an out-of-sample window of 6 months, the number of out-of-sample windows is 6, which exceeds the minimum of four or five. The out-of-sample to in-sample ratio is 0.25, falling within the one-third to one-fifth range. A total of 36 months—representing 60 percent of the data—is dedicated to out-of-sample testing.",
+      "2) Walk-Forward Efficiency: Assume the average profit of each in-sample window is $3,600 and of each out-of-sample window is $270. Monthly profit is $150 in the in-sample and $45 in the out-of-sample, yielding a walk-forward efficiency of 0.30 or 30 percent; this is below the threshold of one-half that many consider acceptable.",
+      "3) The Cost of Extensive Testing: If you test 200 parameter combinations (hypothetically) at a 5 percent significance level, even if none possess a genuine edge, an average of 10 combinations will appear 'significant' purely by chance.",
+      "4) Regime Shift in Real Data: Today's VIX is 17.0, and with a -52.63 percent change over the month, its level one month ago was approximately 35.89, and one week ago, with a -30.92 percent change, it was approximately 24.61. A strategy whose volatility threshold was optimized on the past month is now trading in a regime with less than half that volatility."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "Out-of-sample data is out-of-sample only once. If you modify parameters or window lengths after seeing the walk-forward test result and test again, that data effectively becomes in-sample, repeating the data snooping.",
+      "Walk-forward testing does not automatically account for transaction costs, slippage, and liquidity constraints; incorporate these costs into both the in-sample and out-of-sample sections, otherwise efficiency will appear overstated.",
+      "High past efficiency is no guarantee for the next regime; changes in interest rates and volatility can break statistical relationships. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the number of tested configurations before starting.",
+    "Choose the out-of-sample window length to be about one-third to one-fifth of the in-sample window.",
+    "Maintain at least four or five out-of-sample windows.",
+    "Calculate walk-forward efficiency using monthly profit rather than total profit.",
+    "Incorporate transaction costs and slippage across all windows.",
+    "Examine the stability of the optimal parameter across windows."
+   ],
+   "mistakes": [
+    "Readjusting parameters after viewing the out-of-sample result and re-running the test.",
+    "Reporting only the best configuration without stating the total number of tests.",
+    "Comparing total in-sample profit with total out-of-sample profit without normalizing by window length.",
+    "Using a simple in-sample/out-of-sample split and drawing conclusions from a single window."
+   ],
+   "terms": [
+    [
+     "بهینه‌سازی پیش‌رونده (Walk-Forward Optimization)",
+     "Optimizing parameters on the in-sample window, testing on the subsequent period, and repeatedly rolling the windows forward."
+    ],
+    [
+     "کارایی پیش‌رونده (Walk-Forward Efficiency)",
+     "The ratio of out-of-sample monthly profit to in-sample monthly profit."
+    ],
+    [
+     "داده‌کاوی (Data Snooping)",
+     "The repeated use of a single dataset for inference or model selection, making random results appear like genuine findings."
+    ],
+    [
+     "بیش‌برازش بک‌تست (Backtest Overfitting)",
+     "High simulated performance resulting from testing multiple configurations that fails to replicate in new data."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "تاقیکردنەوەی پێشڕەو (Walk-Forward): جیاکردنەوەی داتای ناوخۆیی-نموونە و دەرەکی-نموونە بە نموونەی ژمارەیی",
+   "dek": "ڕێنمایی تیۆری و کرداریی دیزاینکردنی تاقیکردنەوەی پێشڕەو: فێر ببە چۆن داتا دابەش بکەیت بەسەر پەنجەرەکانی ناوخۆیی-نموونە و دەرەکی-نموونەدا، کاراییی پێشڕەو بژمێرە و مەترسیی داتاکۆکردنەوە و زۆرڕێکیی بەکتێست بە شێوەیەکی چەندایەتی هەڵسەنگێنە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: نیوەبونەوەی VIX لە ماوەی مانگێکدا و ئەو پێوانەیانەی کە دوێنێ باشترین بوون",
+     "t": [
+      "پێوەرەی هەواسنجیی VIX لە 21ی کانوونی یەکەمی 2026 لەسەر 17.0 داخرا؛ گۆڕانکاریی مانگانەکەی -52.63 درصد و گۆڕانکاریی هەفتانەکەی -30.92 درصدە. لە هەمان هەفتەدا، پێوەرەی S&P 500 بە گەشەی 5.22 درصدی گەیشتە 7349.16. ئەم جۆرە جووڵەیە واتە بازار لە ماوەی کەمتر لە مانگێکدا لە دۆخێکی پرهەواسنجییەوە بۆ دۆخێکی هێمن گواستراوەتەوە.",
+      "لە هەمان کاتدا، فیدراڵی ڕێژەی سوودی فیدراڵی لە 9ی کانوونی یەکەمدا بەرزکردەوە بۆ 4 تا 4.25 درصد. گۆڕانکاریی دۆخی هەواسنجی و ڕێژەی سوود بە ακριبی ئەو بارودۆخانەن کە تێیاندا ئەو ستراتیژییانەی لەسەر داتای ڕابردوو «ناوازە» دەردەکەون، لەسەر داتای نوێ شکست دەخۆن.",
+      "پرسیاری ئەم وتارە کردارییە: چۆن داتا دابەش بکەین بەسەر بەشی ناوخۆیی-نموونە (In-Sample) و دەرەکی-نموونە (Out-of-Sample) بۆ ئەوەی پێش هاتنەژوورەوەی سەرمایە بزانین ئایا باشکردنەکە پێکهاتەی ڕاستەقینەی بازاری دۆزیوەتەوە یان تەنها ژاوەژاوی ڕابردووی پاراستووە؟"
+     ]
+    },
+    {
+     "h": "چەمک: پەنجەرەی خولاوەی باشکردن و تاقیکردنەوە",
+     "t": [
+      "باشکردنی پێشڕەو (Walk-Forward Optimization) ڕێگەیەکە بۆ دیاریکردنی پێوانە باشترینەکانی ستراتیژییەکی معاملاتی و هەڵسەنگاندنی سەقامگیرییەکەی. ستراتیژی لەسەر پەنجەرەیەکی کاتیی ناوخۆیی-نموونەدا باش دەکرێت، پاشان لەسەر ماوەی داهاتوو کە باشکەرەکە هەرگیز بینیویەتی تاقی دەکرێتەوە؛ لەو کاتەدا پەنجەرەی ناوخۆیی-نموونە بە قەدەر ماوەی تاقیکردنەوە دێتە پێشەوە و پرۆسەکە دووبارە دەبێتەوە. ئەم ڕێگەیە لە ساڵی 1992 لەلایەن رابرت پاردووەوە ناسێنرا.",
+      "نموونەی کلاسیک: باشکردن لەسەر 1000 دارۆکەی نرخ، تاقیکردنەوە لەسەر 200 دارۆکەی دواتر و پاشان خولانەوەی تەواوی پەنجەرەکە بە قەدەر 200 دارۆکە. ئەنجام، زنجیرەیەکە لە دەرئەنجامەکانی دەرەکی-نموونە کە پاڵ یەکتر کارنامەیەکی «ڕاستەقینەتر»ی ستراتیژییەکە دروست دەکەن.",
+      "پێوەری سەرەکی، کاراییی پێشڕەو (Walk-Forward Efficiency)یە: قازانجی دەرەکی-نموونە بەرامبەر هەر مانگێک دابەش بە قازانجی ناوخۆیی-نموونە بەرامبەر هەر مانگێک. زۆرێک لە مامەڵەکاران کاراییی نیوە یان زیاتر بە قبووڵکراو دەزانن. ڕێنماییە کردارییەکان پێشنیار دەکەن پەنجەرەی دەرەکی-نموونە نزیکەی یەک لەسەر سێ تا یەک لەسەر پێنجی پەنجەرەی ناوخۆیی-نموونە بێت، بە کەمترینەوە چوار یان پێنج پەنجەرەی دەرەکی-نموونە بوونی هەبێت و هەر پەنجەرەیەکی ناوخۆیی-نموونە بە کەمترینەوە 30 تا 50 معاملەی هەبێت."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: داتاکۆکردنەوە و زۆرڕێکیی بەکتێست",
+     "t": [
+      "وایت (White, 2000) لە Econometricaدا داتاکۆکردنەوە (Data Snooping) وەک بەکارهێنانی چەندبارەی کۆمەڵە داتایەک بۆ گەیشتن بە ئەنجام یان هەڵبژاردنی مۆدێل پێناسە دەکات و دەریدەخات کە لە زنجیرە کاتییەکاندا، کە بە زۆری تەنها مێژوویەک لەبەردەستدایە، ئەم کێشەیە لە کردەوەدا ناچارییە. ئەو تاقیکردنەوەیەکی پێشنیار کرد کە هەڵدەسەنگێنێت ئایا باشترین مۆدێلی دۆزراوە لە گەڕانێکدا بەڕاستی لە مۆدێلی پێوەر باڵاترە یان نە.",
+      "سالیڤان، تیمەرمان و وایت (Sullivan, Timmermann & White, 1999) لە Journal of Financeدا بە هەمان ڕێگە، کۆمەڵەی 26 ڕێسای معاملاتیی لێکۆڵینەوەی بروک و هاوکارانیان فراوان کرد و لەسەر 100 ساڵ داتای ڕۆژانەی پێوەرەی داوجونز تاقیکردەوە بۆ ئەوەی کاریگەریی لادانی داتاکۆکردنەوە لە هەموو جیهانی ڕێسا تاقیکراوەکاندا هەڵسەنگێنن.",
+      "بەلی، بۆروین، لوپز د پرادو و ژو (Bailey et al., 2014) لە Notices of the AMSدا سەلماندیان کە کاراییی شێوەکاریکراوی بەرز بە تاقیکردنەوەی ژمارەیەکی کەمی ڕێکوپێکییەکان بە ئاسانی بەدەست دەێت و هەرچەندە ڕێکوپێکیی زیاتر تاقی بکرێتەوە، ئەگەری زۆرڕێکی زیاترە؛ لە بوونی کاریگەریی یادگادا، زۆرڕێکی دەبێتە هۆی گەڕانەوەی چاوەڕوانکراوی نەرێنی لە دەرەکی-نموونەدا، نەک سفر.",
+      "هەمان نووسەران لە Journal of Computational Financeدا دەریانخست کە ڕێگە ستانداردەکان وەک فڕێدانی سادە (Hold-out) لە بەکتێستی سەرمایەگذاریدا جێگەی متمانە نین و چوارچێوەی سەلماندنی خاچپەڕی تێکەڵەی هاوسەنگ (CSCV)یان بۆ خەمڵاندنی ئەگەری زۆرڕێکی پێشنیار کرد. پەیامی کرداری: تاقیکردنەوەی پێشڕەو پێویستە، بەڵام بەس نییە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دیزاینکردنی تاقیکردنەوەی پێشڕەو لە پێنج هەنگاودا",
+     "t": [
+      "ژمارەی هەموو ئەو ڕێکوپێکییانەی کە تاقیان دەکەیتەوە پێش دەستپێکردن تۆمار بکە؛ بێ ئەم ژمارەیە، پلەی زۆرڕێکی شایەتی هەڵسەنگاندن نییە.",
+      "درێژیی پەنجەرەکان لە پێشوەوە و لەسەر بنەمای ژمارەی معاملە دیاری بکە، نەک لەسەر بنەمای ئەوەی کام درێژی ئەنجامێکی باشتر دەدات؛ هەڵبژاردنی درێژیی پەنجەرە خۆی پێوەرێکی شاردراوەی باشکردنە.",
+      "دەرئەنجامەکانی هەموو پەنجەرەکانی دەرەکی-نموونە پێکەوە بچەقێنە و کاراییی پێشڕەو، زۆرترین داڕمانی سەرمایە و بڵاوبوونەوەی ئەنجامەکان لەنێوان پەنجەرەکاندا ڕاپۆرت بکە.",
+      "باشترین پێوەر بە پێوەرێکی سادە (بۆ نموونە کڕین و ڕاگرتن) لە هەر پەنجەرەیەکدا بەراورد بکە؛ باڵابوون بەسەر سفردا بەس نییە.",
+      "سەقامگیریی پێوانەکان گرنگترە لە لووتکەی کارایی: ئەگەر پێوەری باش لە پەنجەرەیەکەوە بۆ پەنجەرەی دواتر باز بدات، ستراتیژییەکە ئەگەری زۆرە ژاوەژاوی ڕێکخستبێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێنج ساڵ داتا، پەنجەرەی 24 و 6 مانگی",
+     "t": [
+      "1) پێکهاتەی پەنجەرەکان: بە 60 مانگ داتای خەیاڵی، پەنجەرەی ناوخۆیی-نموونەی 24 مانگی و دەرەکی-نموونەی 6 مانگی، ژمارەی پەنجەرەکانی دەرەکی-نموونە 6ە کە لە کەمترینەوە چوار یان پێنج پەنجەرە زیاترە. ڕێژەی دەرەکی-نموونە بۆ ناوخۆیی-نموونە 0.25ە، واتە لە ناو مەودای یەک لەسەر سێ تا یەک لەسەر پێنجدایە. بە گشتی 36 مانگ، واتە 60 درصدی داتا، بۆ تاقیکردنەوەی دەرەکی-نموونە خەرج دەکرێت.",
+      "2) کاراییی پێشڕەو: وا دانێ تێکڕای قازانجی هەر پەنجەرەیەکی ناوخۆیی-نموونە 3600 دۆلار و هەر پەنجەرەیەکی دەرەکی-نموونە 270 دۆلار بێت. قازانجی مانگانە لە ناوخۆیی-نموونەدا 150 و لە دەرەکی-نموونەدا 45 دۆلار و کاراییی پێشڕەو 0.30 یان 30 درصدە؛ کەمتر لە ئاستانەی نیوە کە زۆرێک قبووڵکراوی دەزانن.",
+      "3) تێچووی زۆر تاقیکردنەوە: ئەگەر 200 تێکەڵەی پێوەر (خەیاڵی) لە ئاستی ماناوەڕی 5 درصددا تاقی بکەیتەوە، تەنانەت ئەگەر هیچ کامێکیان باڵایی ڕاستەقینەیان نەبێت، بە تێکڕا 10 تێکەڵە تەنها بەهۆی بەختەوەرییەوە بە «مانادار» دەردەکەون.",
+      "4) گۆڕانکاریی دۆخ لە داتای ڕاستەقینەدا: VIXی ئەمڕۆ 17.0ە و بە گۆڕانکاریی -52.63 درصدی لە ماوەی مانگێکدا، ئاستی مانگێکی پێشووی نزیکەی 35.89 و ئاستی هەفتەیەکی پێشووی، بە گۆڕانکاریی -30.92 درصدی، نزیکەی 24.61 بووە. ئەو ستراتیژییەی کە ئاستانەی هەواسنجییەکەی لەسەر مانگی ڕابردوو باش کراوە، ئێستا لە دۆخێکی هەواسنجیدا کە کەمترە لە نیوەی ئەوە مامەڵە دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەوینەوە",
+     "t": [
+      "داتای دەرەکی-نموونە تەنها یەک جار دەرەکی-نموونەیە. ئەگەر دوای بینینی دەرئەنجامی تاقیکردنەوەی پێشڕەو، پێوانەکان یان درێژیی پەنجەرەکان بگۆڕیت و دووبارە تاقی بکەیتەوە، ئەوا ئەو داتایە لە کردەوەدا دەبێتە ناوخۆیی-نموونە و داتاکۆکردنەوە دووبارە دەبێتەوە.",
+      "تاقیکردنەوەی پێشڕەو تێچووی معاملە، خلیسکانی نرخ و سنوورداربوونی نەقدیبوون بەخۆڕسکی ڕەچاو ناکات؛ ئەم تێچووانە لە هەردوو بەشی ناوخۆیی-نموونە و دەرەکی-نموونەدا داخل بکە، ئەگەرنا کاراییەکە زیاتر لە راستی دەردەکەوێت.",
+      "تەنانەت کاراییی بەرز لە ڕابردوودا، گەرەنتییەک نییە بۆ دۆخی داهاتوو؛ گۆڕانکاریی ڕێژەی سوود و هەواسنجی دەتوانێت پەیوەندییە ئامارییەکان بشکێنێت. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ژمارەی ڕێکوپێکییە تاقیکراوەکان پێش دەستپێکردن تۆمار بکە.",
+    "درێژیی پەنجەرەی دەرەکی-نموونە بە نزیکەیی یەک لەسەر سێ تا یەک لەسەر پێنجی پەنجەرەی ناوخۆیی-نموونە هەڵبژێرە.",
+    "بە کەمترینەوە چوار یان پێنج پەنجەرەی دەرەکی-نموونەت هەبێت.",
+    "کاراییی پێشڕەو بە قازانجی مانگانە، نەک قازانجی گشتی، بژمێرە.",
+    "تێچووی معاملە و خلیسکانی نرخ لە هەموو پەنجەرەکاندا داخل بکە.",
+    "سەقامگیریی پێوەری باش لەنێوان پەنجەرەکاندا پشکنە."
+   ],
+   "mistakes": [
+    "ڕێکخستنەوەی پێوانەکان دوای بینینی دەرئەنجامی دەرەکی-نموونە و دووبارەکردنەوەی تاقیکردنەوە.",
+    "ڕاپۆرتکردنی تەنها باشترین ڕێکوپێکی بێ ئاماژەدان بە ژمارەی گشتیی تاقیکردنەوەکان.",
+    "بەراوردکردنی قازانجی گشتیی ناوخۆیی-نموونە بە قازانجی گشتیی دەرەکی-نموونە بێ پێوەرکردن بە درێژیی پەنجەرە.",
+    "بەکارهێنانی دابەشکردنێکی سادەی ناوخۆیی-نموونە/دەرەکی-نموونە و دەرئەنجاموەرگرتن لە یەک پەنجەرە."
+   ],
+   "terms": [
+    [
+     "بهینه‌سازی پیش‌رونده (Walk-Forward Optimization)",
+     "باشکردنی پێوانەکان لەسەر پەنجەرەی ناوخۆیی-نموونە، تاقیکردنەوە لەسەر ماوەی داهاتوو و خولاندنەوەی دووبارەی پەنجەرەکان بەرەو پێشەوە."
+    ],
+    [
+     "کارایی پیش‌رونده (Walk-Forward Efficiency)",
+     "ڕێژەی قازانجی مانگانەی دەرەکی-نموونە بۆ قازانجی مانگانەی ناوخۆیی-نموونە."
+    ],
+    [
+     "داده‌کاوی (Data Snooping)",
+     "بەکارهێنانی چەندبارەی کۆمەڵە داتایەک بۆ گەیشتن بە ئەنجام یان هەڵبژاردنی مۆدێل کە دەرئەنجامە هەڕەمەکییەکان وەک دەرئەنجامی ڕاستەقینە نیشان دەدات."
+    ],
+    [
+     "بیش‌برازش بک‌تست (Backtest Overfitting)",
+     "کاراییی شێوەکاریکراوی بەرز کە لە تاقیکردنەوەی ڕێکوپێکییە جۆراوجۆرەکانەوە سەرچاوەی گرتووە و لە داتای نوێدا دووبارە نابێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1570,5 +1750,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:14:55+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:16:11+00:00"
+  }
  }
 }

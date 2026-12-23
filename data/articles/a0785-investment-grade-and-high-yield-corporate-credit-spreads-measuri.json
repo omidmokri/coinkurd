@@ -419,6 +419,172 @@
      "شدت نکولی که از قیمت اوراق استخراج می‌شود و علاوه بر احتمال واقعی، صرف ریسک را نیز در بر دارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Investment-Grade and High-Yield Corporate Bond Credit Spreads: Measuring Default Risk Pricing",
+   "dek": "Credit Spread Quantification Training: Learn what components make up investment-grade and high-yield spreads, how to extract implied default probability and spread widening break-even points, and why the 71-basis-point widening of high-yield spreads since late October should not be attributed solely to defaults.",
+   "sections": [
+    {
+     "h": "Market Context: High-Yield Spread Widening Amid Rising Equities",
+     "t": [
+      "According to Reuters on December 16, U.S. high-yield bond spreads have widened by 71 basis points since late October to 385, while investment-grade spreads have increased by 15 basis points to 101. Stress is concentrated in the lowest rating tier: the CCC-to-BB yield spread reached 1,150 basis points, the highest in three years of data, while BB bonds still trade at a spread of around 230 basis points.",
+      "Simultaneously, the S&P 500 closed at 7,349.16 on December 21, gaining 5.22% in a week, while the VIX dropped 52.63% over a month to 17.0. The 10-year Treasury yield stands at 5.02%, and the Federal Reserve lowered its target range to 4.00%–4.25% in December. The divergence between equity market calm and stress in CCC bonds forms the core question of this article: What exactly do spreads price?"
+     ]
+    },
+    {
+     "h": "Concepts: Expected Default, Taxes, Risk Premium, and Liquidity",
+     "t": [
+      "The Option-Adjusted Spread (OAS) is the yield difference between a corporate bond and the Treasury curve after removing the effect of embedded options. The simplest theoretical approximation is Spread ≈ Default Intensity × (1 − Recovery Rate); however, the intensity derived from prices is a \"risk-neutral\" intensity and incorporates the risk premium in addition to the true default probability.",
+      "Elton, Gruber, Agrawal, and Mann (Elton et al., 2001) showed that expected default accounts for only a small fraction of the yield spread of corporate bonds over Treasuries; state taxes explain a significant portion of the difference, and the remainder of the spread is related to the same factors that explain the equity risk premium.",
+      "View the spread as having four components: expected default loss, systematic risk premium, liquidity premium, and the tax effect. Spread widening without an increase in default rates typically stems from the second and third components."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Unidentified Common Factor and Excess Bond Premium",
+     "t": [
+      "Collin-Dufresne, Goldstein, and Martin (Collin-Dufresne, Goldstein & Martin, 2001), using industrial bond data, found that variables theoretically designated to determine spread changes have limited explanatory power. Regression residuals are highly correlated and largely follow a single common factor that is not explained by macroeconomic and financial variables; they suggest that monthly changes stem primarily from local supply and demand shocks.",
+      "Gilchrist and Zakrajšek (Gilchrist & Zakrajšek, 2012) decomposed spreads into a component capturing each firm's expected default information and a residual component termed the Excess Bond Premium. Shocks to this excess premium lead to declines in economic activity and asset prices, appearing to reflect reductions in the risk-bearing capacity of the financial sector.",
+      "The shared message of these three studies for today is clear: high-yield spread widening does not necessarily imply a proportional increase in the probability of default, and a large portion of it can represent the price of risk and the balance-sheet capacity of intermediaries."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From Spread to Implied Default Probability and Break-Even",
+     "t": [
+      "Monitor the spread of each tier separately: investment grade, BB, and CCC. Dispersion across tiers provides more information than the market-wide aggregate level.",
+      "Calculate the implied default intensity by dividing the spread by (1 − assumed recovery rate) and compare it with historical default rates of the same rating; the gap between the two is the risk premium.",
+      "Decompose spread changes into a default component and an excess premium component; an increase in the second component is a more critical macroeconomic signal.",
+      "Assess the spread widening break-even point by dividing the annualized spread by the spread duration to understand how much widening erodes one year of carry income."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Spreads of 385 and 101 Basis Points",
+     "t": [
+      "1) Market Differential: The high-yield spread minus the investment-grade spread equals 284 basis points. Prior to the recent widening, the high-yield spread was 314 and the investment-grade spread was 86 basis points; thus, the relative widening was 22.6% for high yield and 17.4% for investment grade.",
+      "2) Approximate Yield: Adding the spread to the 10-year Treasury yield of 5.02%, the approximate yield is 6.03% for investment grade and 8.87% for high yield. This is an approximation because index durations do not match a 10-year maturity.",
+      "3) Implied Default Intensity: Assuming a 40% recovery rate, the annualized risk-neutral default intensity is about 6.42% for high yield and about 1.68% for investment grade. The CCC spread, derived from the sum of 230 and 1,150, is estimated at approximately 1,380 basis points, yielding an implied intensity of 23.0%.",
+      "4) Widening Break-Even: For a hypothetical $100,000 high-yield bond portfolio with an assumed spread duration of 4, the annual spread income is about $3,850. The recent 71-basis-point widening creates a loss of about $2,840, and the one-year break-even point is a widening of 96.25 basis points.",
+      "5) Interpretation: An implied intensity of 6.42% represents the true default probability only if the entire spread constitutes expected losses; however, Elton et al.'s evidence shows that expected default constitutes a small share, so the true default probability is generally lower than this figure, with the difference representing risk and liquidity premia."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The assumed 40% recovery rate and assumed duration of 4 are for educational purposes only; recovery rates are typically lower during recessions, and this single assumption can shift the implied default intensity by several percentage points.",
+      "The high-yield market-wide average can mask concentrated stress: while BB trades around 230 basis points, only a small fraction of the market trades at spreads above 1,000 basis points. Reuters notes that companies that appeared healthy at a 2% funding cost appear more leveraged when refinancing at rates near 10%.",
+      "Monthly spread changes contain a large unexplainable common factor component; therefore, any model that forecasts spreads using only fundamental variables will exhibit significant error. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you recorded investment-grade, BB, and CCC spreads separately?",
+    "Have you calculated implied default intensity using multiple different recovery rates?",
+    "Have you compared implied intensity with the historical default rate of the same rating?",
+    "Have you assessed the spread widening break-even point against the portfolio's actual duration?",
+    "Have you analyzed changes in Treasury yields and spread changes separately?"
+   ],
+   "mistakes": [
+    "Equating risk-neutral default intensity with the true default probability.",
+    "Evaluating the entire high-yield market using only the average spread and ignoring dispersion between BB and CCC.",
+    "Comparing spreads to 10-year yields without duration matching.",
+    "Interpreting equity market calm as a sign of credit market health."
+   ],
+   "terms": [
+    [
+     "Option-Adjusted Spread (OAS)",
+     "The yield spread of corporate bonds over the Treasury curve after stripping out the effect of embedded options."
+    ],
+    [
+     "Excess Bond Premium",
+     "The portion of the credit spread not explained by expected defaults, reflecting the risk-bearing capacity of the financial sector."
+    ],
+    [
+     "Risk-Neutral Default Intensity",
+     "The default intensity extracted from bond prices, incorporating the risk premium alongside the true probability."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئەسپردی متمانەی قەرزە کۆمپانزایییە پلە وەبەرهێنەرەکان و پرترسەکان: پێوانەکردنی نرخدانانی مەترسیی سستبوون",
+   "dek": "فێرکاریی جەردەکردنی ئەسپردی متمانە: فێر ببە کە چۆن ئەسپردی قەرزە پلە وەبەرهێنەرەکان و پرترسەکان لە چ پێکهاتەیەک دروست دەبن، چۆن ئەگەری سستبوونی شاراوە و خاڵی سێربەسەریی فراوانبوونی ئەسپردەکەی لێ دەرهێنیت و بۆچی فراوانبوونی 71 خاڵی بنەماییی ئەسپردە پرترسەکە لە کۆتایییەکانی تشرینی یەکەمەوە تەنیا دەبێتە خاوەندارێتیی سستبوون.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: فراوانبوونی ئەسپردەی پرترس لەو کاتەی کە پشکەکان بەرز دەبنەوە",
+     "t": [
+      "بە پێی ڕاپۆرتی ڕۆیتەرز لە 16ی کانوونی یەکەم، ئەسپردەی قەرزە پرترسەکانی (High Yield) ئەمەریکا لە کۆتایییەکانی تشرینی یەکەمەوە 71 خاڵی بنەمایی فراوان بووە و گەیشتووەتە 385، لە کاتێکدا ئەسپردەی قەرزە پلە وەبەرهێنەرەکان (Investment Grade) بە بەرزبوونەوەی 15 خاڵی بنەمایی گەیشتووەتە 101. فشارەکە لە نزمترین چینەی ڕێزبەندیدا چڕ بووەتەوە: قەرەبووی قەرزەکانی CCC بەراورد بە BB گەیشتە 1,150 خاڵی بنەمایی کە بەرزترین ژمارەیە لە ماوەی سێ ساڵدا، لە کاتێکدا قەرزەکانی BB هێشتا بە ئەسپردەی نزیکەی 230 خاڵی بنەمایی مامەڵەیان پێوە دەکرێت.",
+      "هاوکات، پشکی S&P 500 لە 21ی کانوونی یەکەمدا لە 7349.16 یەکە داخرا و لە ماوەی یەک هەفتەدا 5.22% گەشەی کرد؛ VIXیش لە ماوەی یەک مانگدا 52.63% دابەزی و گەیشتە 17.0. سوودی قەرزە 10 ساڵییەکانی خەزێنە لە 5.02%دایە و بانکی ناوەندیی فیدراڵی لە کانوونی یەکەمدا مەودای ئامانجی گەیاندە 4.00% بۆ 4.25%. لادان لە یەکتر لە نێوان ئارامیی پشکەکان و گرژیی قەرزەکانی CCCدا، پرسیاری سەرەکیی ئەم وتارە پێک دێنێت: ئەسپردە بە وردی چی نرخ بۆ دەنێت؟"
+     ]
+    },
+    {
+     "h": "چەمک: سستبوونی چاوەڕوانکراو، باج، قەرەبووی مەترسی و شلەیی",
+     "t": [
+      "ئەسپردەی ڕێکخراو لەگەڵ هەڵبژاردەدا (OAS) دووریی نێوان سوودی قەرزە کۆمپانزایییەکان و چەماوەی خەزێنە پاش لابردنی کاریگەریی هەڵبژاردە چێنراوەکانە. سادەترین نزیککردنەوەی تیۆری، پەیوەندیی ئەسپردە ≈ تینی سستبوون × (1 − ڕێژەی وەرگرتنەوە)یە؛ بەڵام ئەو تینەی کە لە نرخەوە دەردەچێت تینی «بێلایەن لە مەترسی»یە و سەرەڕای ئەگەری ڕاستەقینەی سستبوون، قەرەبووی مەترسیش لە خۆ دەگرێت.",
+      "ئێڵتۆن، گروبەر، ئاگراوال و مان (Elton et al., 2001) دەرخستن کە سستبوونی چاوەڕوانکراو تەنیا بەشێکی بچووکی قەرەبووی ڕێژەی قەرزە کۆمپانزایییەکان بەراورد بە خەزێنە ڕوون دەکاتەوە؛ باجی ویلایەتی بەشێکی بەرچاو لە جیاوازییەکە ڕوون دەکاتەوە و ماوەی ئەسپردەکە پەیوەندیدارە بەو هۆکارانەی کە قەرەبووی مەترسیی پشکەکان ڕوون دەکەنەوە.",
+      "ئەسپردە بە چوار پێکهاتە ببەن: زیانی چاوەڕوانکراوی سستبوون، قەرەبووی مەترسیی سیستەماتیک، قەرەبووی شلەیی و کاریگەریی باج. فراوانبوونی ئەسپردە بێ بەرزبوونەوەی ڕێژەی سستبوون بە شێوەیەکی گشتی لە پێکهاتەی دووەم و سێیەمەوە دێت."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: هۆکاری هاوبەشی نەناسراو و قەرەبووی زیادەی قەرزەکان",
+     "t": [
+      "کۆلین-دوفڕێن، گۆڵدستین و مارتین (Collin-Dufresne, Goldstein & Martin, 2001) بە داتاکانی قەرزە پیشەسازییەکان بۆیان دەرکەوت ئەو گۆڕاوانەی کە لە تیۆردا دەبێت گۆڕانکارییەکانی ئەسپردە دیاری بکەن، هێزی ڕوونکردنەوەی سنوورداریان هەیە. پاشماوەکانی ڕێگرەسیۆن بە توندی پێکەوە گرێ دراون و بە شێوەیەکی سەرەکی لە هۆکارێکی هاوبەشی تاوانبار پەیڕەوی دەکەن کە بە گۆڕاوە مەزن و دارایییەکان ڕوون ناکرێتەوە؛ بە بڕوای ئەوان گۆڕانکارییە مانگانەکان بە شێوەیەکی سەرەکی لە شۆکە ناوخۆیییەکانی خستنەڕوو و داواکارییەوە دێت.",
+      "گیلکریست و زاکڕایشک (Gilchrist & Zakrajšek, 2012) ئەسپردەیان جیا کردەوە بۆ ئەو پێکهاتەیەی کە زانیاریی سستبوونی چاوەڕوانکراوی هەر کۆمپانیایەک لە خۆ دەگرێت و پێکهاتەیەکی پاشماوە بە ناوی قەرەبووی زیادەی قەرزەکان (Excess Bond Premium). شۆکەکانی ئەم قەرەبووە زیادەیە دەبێتە هۆی دابەزینی چالاکیی ئابووری و نرخی سامانەکان و وا دیارە کاردانەوەی کەمبوونەوەی توانای مەترسیپەژیرکردنی بەشی دارایی بێت.",
+      "پەیامی هاوبەشی ئەم سێ توێژینەوەیە بۆ ئەمڕۆ ڕوونە: فراوانبوونی ئەسپردەی پرترس بە مەرج نییە بە مانای بەرزبوونەوەی هاوشێوەی ئەگەری سستبوون بێت و بەشێکی گەورەی دەکرێت نرخی مەترسی و توانای هاوسەنگیی نێوەندگیرەکان بێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە ئەسپردەوە بۆ ئەگەری سستبوونی شاراوە و سێربەسەر",
+     "t": [
+      "ئەسپردەی هەر چینێک بە جیا چاودێر بکەن: پلە وەبەرهێنەر، BB و CCC. پەرشوبڵاوی لە نێوان چینەکاندا زانیاریی زیاتری لە ئاستی گشتیی بازاڕ هەیە.",
+      "تینی سستبوونی شاراوە بە دابەشکردنی ئەسپردە لەسەر (1 − ڕێژەی وەرگرتنەوەی خەیاڵی) هەژمار بکەن و بەراوردی بکەن لەگەڵ ڕێژەکانی سستبوونی مێژوویی هەمان ڕێزبەندی؛ دووریی نێوان ئەم دووانە قەرەبووی مەترسییە.",
+      "گۆڕانکاریی ئەسپردە جیا بکەنەوە بۆ پێکهاتەی سستبوون و پێکهاتەی قەرەبووی زیادە؛ بەرزبوونەوەی پێکهاتەی دووەم نیشانەیەکی مەزنی مەزنی گرنگترە.",
+      "خاڵی سێربەسەریی فراوانبوونی ئەسپردە لە دابەشکردنی ئەسپردەی ساڵانە لەسەر درێژخایەنیی ئەسپردە هەڵسەنگێنن بۆ ئەوەی بزانن چ ڕێژەیەکی فراوانبوون، داهاتی یەک ساڵی هەڵگرتن (Carry) لە ناو دەبات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئەسپردەی 385 و 101 خاڵی بنەمایی",
+     "t": [
+      "1) دووریی نێوان دوو بازاڕەکە: ئەسپردەی پرترس کەمکردنەوەی پلە وەبەرهێنەر یەکسانە بە 284 خاڵی بنەمایی. پێش فراوانبوونی ئەم دوایییە، ئەسپردەی پرترس 314 و پلە وەبەرهێنەر 86 خاڵی بنەمایی بووە؛ واتە فراوانبوونی ڕێژەییی پرترس 22.6% و پلە وەبەرهێنەر 17.4% بووە.",
+      "2) سوودی نزیکەیی: بە زیادکردنی ئەسپردە بۆ سوودی 5.02%ی قەرزە 10 ساڵییەکان، سوودی نزیکەیی پلە وەبەرهێنەر 6.03% و پرترس 8.87%ە. ئەمە نزیککردنەوەیە، چونکە درێژخایەنیی پێوەرەکان لەگەڵ مێژووی پێگەیشتنی 10 ساڵیدا یەکسان نییە.",
+      "3) تینی سستبوونی شاراوە: بە ڕێژەی وەرگرتنەوەی خەیاڵی 40%، تینی سستبوونی بێلایەن لە مەترسیی ساڵانە بۆ پرترس نزیکەی 6.42% و بۆ پلە وەبەرهێنەر نزیکەی 1.68%ە. ئەسپردەی CCCش لە کۆکردنەوەی 230 و 1,150 بە نزیکەیی 1380 خاڵی بنەمایی مەزن دەکرێت کە تینی شاراوەی 23.0% دەدات.",
+      "4) سێربەسەریی فراوانبوون: بۆ سەبەتەی خەیاڵی 100,000 دۆلاریی قەرزە پرترسەکان بە درێژخایەنیی ئەسپردەی خەیاڵی 4، داهاتی ئەسپردەی ساڵانە نزیکەی 3850 دۆلارە. فراوانبوونی 71 خاڵی بنەماییی ئەم دوایییە زیانێکی نزیکەی 2840 دۆلار دروست دەکات و خاڵی سێربەسەریی یەک ساڵە، فراوانبوونی 96.25 خاڵی بنەمایییە.",
+      "5) شیکردنەوە: تینی شاراوەی 6.42% تەنیا لەو کاتەدا بە مانای ئەگەری ڕاستەقینەی سستبوون دەتێت کە تەواوی ئەسپردەکە زیانی چاوەڕوانکراو بێت؛ بەڵام بەڵگەکانی ئێڵتۆن و هاوکارانی دەردەخەن کە سستبوونی چاوەڕوانکراو پشکێکی بچووکی هەیە، کەواتە ئەگەری ڕاستەقینەی سستبوون بە شێوەیەکی سەرەکی لەم ژمارەیە نزمترە و جیاوازییەکە، قەرەبووی مەترسی و شلەییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بە دوور بگرین",
+     "t": [
+      "ڕێژەی وەرگرتنەوەی خەیاڵی 40% و درێژخایەنیی خەیاڵی 4 تەنیا بۆ فێرکاریین؛ وەرگرتنەوە لە قەیرانەکاندا بە شێوەیەکی گشتی نزمترە و هەر ئەم یەک خاڵە دەکرێت تینی سستبوونی شاراوە چەند یەکەیەکی ڕێژەیی بگوازێتەوە.",
+      "تێکڕای گشتیی بازاڕی پرترس دەکرێت گرژیی چڕ شاردەوە: لە کاتێکدا BB نزیکەی 230 خاڵی بنەمایییە، تەنیا بەشێکی بچووکی بازاڕ بە ئەسپردەی سەروو 1,000 خاڵی بنەمایی مامەڵەی پێوە دەکرێت. ڕۆیتەرز بیر دێنێتەوە کە ئەو کۆمپانیایانەی کە بە تێچووی دابینکردنی مالیی 2% تەندروست دەردەکەوتن، لە کاتی دابینکردنی مالیی دووبارەدا بە ڕێژەکانی نزیکەی 10% قەرزەکیاتریان پێوە دیارە.",
+      "گۆڕانکارییە مانگانەکانی ئەسپردە بەشێکی گەورەی هۆکاری هاوبەشی بێڕوونکردنەوەی هەیە؛ کەواتە هەر مۆدێلێک کە ئەسپردە تەنیا بە گۆڕاوە بنەمایییەکان پێشبینی بکات، هەڵەیەکی بەرچاوی دەبێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئەسپردەی پلە وەبەرهێنەر، BB و CCCت بە جیا تۆمار کردووە؟",
+    "تینی سستبوونی شاراوەت بە چەند ڕێژەیەکی جیاوازی وەرگرتنەوە هەژمار کردووە؟",
+    "تینی شاراوەت بە ڕێژەی سستبوونی مێژوویی هەمان ڕێزبەندی بەراورد کردووە؟",
+    "خاڵی سێربەسەریی فراوانبوونی ئەسپردەت بە درێژخایەنیی ڕاستەقینەی سەبەتەکە هەڵسەنگاندووە؟",
+    "گۆڕانکاریی سوودی خەزێنە و گۆڕانکاریی ئەسپردەت بە جیا لە یەکدی شیکردووەتەوە؟"
+   ],
+   "mistakes": [
+    "یەکسان دانانی تینی سستبوونی بێلایەن لە مەترسی لەگەڵ ئەگەری ڕاستەقینەی سستبووندا.",
+    "دادوەری کردن لەسەر تەواوی بازاڕی پرترس تەنیا بە تێکڕای ئەسپردە و پشتگوێخستنی پەرشوبڵاوی لە نێوان BB و CCCدا.",
+    "بەراوردکردنی ئەسپردە لەگەڵ سوودی 10 ساڵیدا بێ هاوتاییی درێژخایەن.",
+    "شیکردنەوەی ئارامیی بازاڕی پشکەکان وەکوو نیشانەی تەندروستیی بازاڕی متمانە."
+   ],
+   "terms": [
+    [
+     "Option-Adjusted Spread (OAS)",
+     "ئەسپردەی قەرزە کۆمپانزایییەکان بەراورد بە چەماوەی خەزێنە پاش لابردنی کاریگەریی هەڵبژاردە چێنراوەکان لە قەرزەکاندا."
+    ],
+    [
+     "Excess Bond Premium",
+     "بەشێک لە ئەسپردەی متمانە کە بە سستبوونی چاوەڕوانکراو ڕوون ناکرێتەوە و توانای مەترسیپەژیرکردنی بەشی دارایی دەخاتە ڕوو."
+    ],
+    [
+     "Risk-Neutral Default Intensity",
+     "تینی سستبوون کە لە نرخی قەرزەکانەوە دەردەهێنرێت و سەرەڕای ئەگەری ڕاستەقینە، قەرەبووی مەترسیش لە خۆ دەگرێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2093,5 +2259,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:26:56+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:28:09+00:00"
+  }
  }
 }

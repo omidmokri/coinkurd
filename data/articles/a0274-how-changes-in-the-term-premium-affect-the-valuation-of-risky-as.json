@@ -391,6 +391,176 @@
      "دیرش؛ حساسیت تقریبی قیمت یک دارایی به تغییر نرخ تنزیل."
     ]
    ]
+  },
+  "en": {
+   "title": "The Impact of Term Premium Shifts on Risky Asset Valuation",
+   "dek": "Understand how term premium transmits through the discount rate to the valuation of equities and other risky assets, and how to estimate the magnitude of this effect step-by-step and transparently using this week's data.",
+   "sections": [
+    {
+     "h": "Context: Yield Near 5 Percent and Term Premium Above One Percentage Point",
+     "t": [
+      "At its December 9, 2026 meeting, the Federal Reserve raised the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, a decision approved by a 12 to 0 vote. The yield on the 10-year U.S. Treasury note closed at 5.02 percent on December 21; its one-month change was only -0.02 percentage point.",
+      "The core question is where this yield originates. According to the San Francisco Fed's daily estimate for December 21, out of the observed yield of 5.06 percent, 3.74 percentage points are attributed to the expected average short-term overnight rate over the next ten years, and 1.32 percentage points to the term premium; meaning approximately 26.1 percent of the yield is compensation for holding long-term maturity rather than interest rate expectations. The discrepancy between 5.06 and 5.02 stems from differences in data sources and curve-fitting methodology.",
+      "The same model showed a term premium of 1.15 percentage points on December 2, 2025; thus, approximately 0.17 percentage point has been added to this component over the year. Concurrently, in the week ending December 18, the 10-year yield rose 10 basis points to reach 4.98 percent, yet the S&P 500 gained about 3.3 percent and the Nasdaq 100 rose about 5.8 percent. Website data also recorded the weekly change of the S&P 500 at 5.22 percent and the Nasdaq 100 at 7.5 percent. This simultaneity indicates that without decomposing yield components, the relationship between rates and equities is misread as misleading."
+     ]
+    },
+    {
+     "h": "Concept: Long-Term Yield = Expected Short Rate + Term Premium",
+     "t": [
+      "The yield on a long-term bond can be decomposed into two components: the average short-term rates expected by the market over the life of the bond, and the term premium; that is, the extra compensation demanded by an investor for holding a long-term bond instead of continuously rolling over short-term bonds. This premium depends on inflation risk, monetary policy uncertainty, bond supply, and institutional demand, and is not directly observable.",
+      "Because the term premium is not observable, models yield varying estimates. The ACM model is a five-factor arbitrage-free model, the Kim-Wright model is a three-factor model fitted to yields since 1990, and the Christensen-Rudebusch model is a three-factor model re-estimated daily. Across various dates, these three models have indicated this concept at approximately 0.6, 0.9, and 1.3 percentage points.",
+      "The transmission mechanism to risky assets passes through the discount rate: the equity discount rate equals the long-term risk-free rate plus the equity risk premium. If the term premium rises while the equity risk premium remains constant, the discount rate increases, and the value of distant cash flows (such as growth stock earnings) declines more than near-term cash flows. Consequently, indices with higher duration, such as the Nasdaq, are more sensitive to this component."
+     ]
+    },
+    {
+     "h": "Research Evidence: Common Stock and Bond Premia Across the Business Cycle",
+     "t": [
+      "Adrian, Crump, and Moench (2013) in the Journal of Financial Economics proposed a regression methodology for the time-series and cross-sectional pricing of the term structure of interest rates, which forms the basis of the ACM estimate published by the Federal Reserve Bank of New York.",
+      "Kim and Wright (2005), using the Federal Reserve's three-factor model, demonstrated that a large portion of the decline in long-term yields after mid-2004 stemmed from falling term premia, and about two-thirds of the drop in the nominal term premium came from a decline in the real term premium. This means movements in long-term yields can occur without changes in monetary policy expectations.",
+      "Fama and French (1989) showed that expected stock and long-term bond returns both share a term or maturity premium exhibiting a clear cyclical pattern: low near peaks and high near troughs. Furthermore, risk premium variations are stronger in equities than in bonds. The takeaway of this research for us is that the term premium and the equity risk premium generally move in the same direction, and assuming one remains constant while the other changes is an oversimplification.",
+      "Policy evidence also demonstrates the magnitude of this effect: the Federal Reserve's $1.725 trillion in purchases between December 2008 and March 2010 reduced the 10-year term premium by between 38 and 82 basis points, and in 2023 when the 10-year yield rose by over 100 basis points, various models attributed a significant portion of it to the increase in the term premium."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From Yield Decomposition to P/E Multiple Sensitivity",
+     "t": [
+      "Step one, decomposition: Break down the 10-year yield change into expected short rates and term premium. An increase stemming from the term premium, unlike one driven by economic growth, is typically not offset by improved corporate earnings.",
+      "Step two, earnings yield gap: Subtract the 10-year yield from the index earnings yield (the inverse of the forward P/E). This gap serves as a simple proxy for the equity risk premium.",
+      "Step three, scenario analysis: Shift the term premium by a hypothetical amount, hold the gap constant, and calculate the implied P/E. The resulting sensitivity represents the mechanical ceiling of the effect, not a forecast.",
+      "Step four, duration: For bonds, price sensitivity is approximately equal to duration multiplied by the yield change; for instance, a bond suffering roughly a 4 percent decline from a 0.5 percentage point yield increase has a duration close to 8.",
+      "Step five, model alignment: Compare ACM, Kim-Wright, and San Francisco estimates side by side; if their directions of change do not align, rely definitively on none of the figures."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Implied P/E of the S&P 500 Under Term Premium Scenarios",
+     "t": [
+      "The 12-month forward P/E of the S&P 500 according to the December 18 report is 16.9; thus, the index earnings yield is approximately 5.92 percent. With a 10-year yield of 5.02 percent, the earnings yield gap is roughly 0.90 percentage point. (Note: The P/E and yield dates are separated by three days.)",
+      "Reduction scenario: Assume the term premium decreases by a hypothetical 0.5 percentage point and expected short rates remain unchanged. The 10-year yield drops to 4.52 percent and the required earnings yield with a constant gap reaches 5.42 percent; the implied P/E is 18.45 and the valuation change is approximately 9.17 percent.",
+      "Increase scenario: With a hypothetical 0.5 percentage point increase, the yield rises to 5.52 and the required earnings yield to 6.42 percent; the implied P/E is 15.58 and the valuation change is approximately -7.81 percent. The asymmetry between the two figures stems from the convexity of the inverse relationship between the P/E ratio and earnings yield.",
+      "Interpretation: Every 0.5 percentage point change in the term premium, holding the gap constant, shifts index valuation by roughly 8 to 9 percent. However, the week ending December 18 showed that the index rose despite a 10-basis-point yield increase; meaning the earnings yield gap did not remain constant in practice and earnings expectations (particularly in technology) offset the rate effect."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "Model risk: Term premium is an estimated figure, and Federal Reserve models have produced figures ranging between 0.6 and 1.3 percentage points for the same concept. A scenario built on one model must be tested against the other two.",
+      "Constant gap assumption: According to Fama and French evidence, the equity risk premium and term premium move together across the business cycle; hence, the constant-gap scenario underestimates or overestimates the actual effect.",
+      "Data asynchronousness, changes in expected earnings, and institutional flows can also alter the outcome; these calculations are tools for understanding sensitivity, not price forecasting. This article is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you separated the 10-year yield change into expected short rates and term premium?",
+    "Have you compared estimates from at least two term premium models?",
+    "Have you synchronized the dates of P/E data and bond yields?",
+    "Have you calculated the earnings yield gap before and after the scenario?",
+    "Have you assessed the sensitivity of high-duration assets separately?"
+   ],
+   "mistakes": [
+    "Equating a rise in long-term yields with expectations of central bank rate hikes.",
+    "Relying on a single term premium model's figure as an absolute value.",
+    "Assuming the equity risk premium remains constant across all scenarios.",
+    "Converting sensitivity analysis into market direction forecasting."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "Term risk premium; the extra return demanded by a long-term bondholder compared to continuously rolling over short-term bonds."
+    ],
+    [
+     "Earnings Yield",
+     "Earnings yield; the inverse of the price-to-earnings ratio used to compare equity valuations with bond yields."
+    ],
+    [
+     "Duration",
+     "Duration; the approximate price sensitivity of an asset to changes in the discount rate."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کاریگەریی گۆڕانکارییەکانی Term Premium لەسەر هەڵسەنگاندنی بەهای داراییە مەترسیدارەکان",
+   "dek": "تێبگەن کە چۆن سەیری مەترسیی کاتی (Term Premium) لە ڕێگەی ڕێژەی بەهای ڕەهایی (نرخی تەنزیل) بۆ سەر بەهاکانی پشک و داراییە مەترسیدارەکانی دیکە دەگوازرێتەوە، و چۆن بە یارمەتیی داتاکانی ئەم هەفتەیە قەبارەی ئەم کاریگەرییە هەنگاو بە هەنگاو و بە ڕوونی بخەمڵێنن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: قازانجی نزیکەی 5 درصد و سەیری کاتیی سەروی یەک یەکەی درصد",
+     "t": [
+      "فیدڕاڵ ڕیزۆڤ لە کۆبوونەوەی 9ی کانوونی یەکەمی 2026 مەودای ئامانجی ڕێژەی سوودی فیدڕاڵی 1/4 یەکەی درصد بەرز کردەوە و گەیاندە 4 بۆ 4-1/4 درصد؛ بڕیارێک کە بە دەنگی 12 بەرامبەر 0 پەسەند کرا. قازانجی قەبالەکانی 10 ساڵەی خەزێنەی ئەمریکا لە 21ی کانوونی یەکەم لەسەر 5.02 درصد داخرا؛ گۆڕانکاریی یەک مانگی تەنها -0.02 یەکەی درصد بوو.",
+      "پرسیاری سەرەکی ئەوەیە کە ئەم قازانجە لە کوێوە سەرچاوە دەگرێت. بە پێی خەمڵاندنی ڕۆژانەی فیدڕاڵ ڕیزۆڤی سانفرانسیسکو بۆ 21ی کانوونی یەکەم، لە قازانجی بینراوی 5.06 درصد، 3.74 یەکەی درصد دەگەڕێتەوە بۆ تێکڕای ڕێژەی شەوانەی چاوەڕوانکراوی دە ساڵی داهاتوو و 1.32 یەکەی درصد بۆ سەیری مەترسیی کاتی؛ واتە نزیکەی 26.1 درصدی قازانجەکە پاداشتی هێشتنەوەی کاتی پێگەیشتنی درێژخایەنە، نەک چاوەڕوانیی ڕێژەی سوود. جیاوازیی 5.06 لەگەڵ 5.02 دەگەڕێتەوە بۆ جیاوازیی سەرچاوەی داتا و شێوازی شیکاریی چەماوەکە.",
+      "هەمان مۆدێل لە 2ی کانوونی یەکەمی 2025 سەیری کاتی بە 1.15 یەکەی درصد نیشان دەدا؛ کەواتە لە ماوەی ساڵێکدا نزیکەی 0.17 یەکەی درصد بۆ ئەم پێکهاتەیە زیاد بووە. هاوکات، لە هەفتەی کۆتایی هاتوو بە 18ی کانوونی یەکەم قازانجی 10 ساڵە 10 خاڵی بنچینە بەرز بووەوە و گەیاندە 4.98 درصد، بەڵام S&P 500 نزیکەی 3.3 درصد و نەسداک 100 نزیکەی 5.8 درصد گەشەیان کرد. داتای ماڵپەڕەکەش گۆڕانکاریی هەفتانەی S&P 500ی بە 5.22 درصد و نەسداک 100ی بە 7.5 درصد تۆمار کردووە. ئەم هاوکاتییە ئەوە دەردەخات کە بێ جیاکردنەوەی پێکهاتەکانی قازانج، پەیوەندیی نێوان ڕێژەی سوود و پشک هەڵخەڵەتێنەر دەبێت."
+     ]
+    },
+    {
+     "h": "چەمک: قازانجی درێژخایەن = چاوەڕوانیی ڕێژەی کورتخایەن + سەیری مەترسیی کاتی",
+     "t": [
+      "قازانجی قەبالەیەکی درێژخایەن دەکرێت دابەش بکرێت بۆ دوو بەش: تێکڕای ڕێژە کورتخایەنەکان کە بازار لە ماوەی تەمەنی قەبالەکەدا چاوەڕێی دەکات، و سەیری مەترسیی کاتی؛ واتە قەرەبووی زیادە کە وەبەرهێنەر بۆ هێشتنەوەی قەبالەیەکی درێژخایەن لە جیاتی نوێکردنەوەی بەردەوامی قەبالە کورتخایەنەکان داوای دەکات. ئەم سەیرە بەستراوەتەوە بە مەترسیی هەوساو (هەڵاوسان)، نەبوونی دڵنیایی لە سیاسەتی نەقدی، خستنەڕوی قەبالەکان و داواکاریی دامەزراوەیی و ڕاستەوخۆ نابینرێت.",
+      "لەبەر ئەوەی سەیری کاتی بینراو نییە، مۆدێلەکان خەمڵاندنی جیاواز دەدەن. مۆدێلی ACM مۆدێلێکی پێنج فاکتەرییە بێ ئاربیتراتژ، مۆدێلی Kim-Wright سێ فاکتەرییە و لەسەر قازانجی ساڵانی لە 1990 بەملاوە ڕێکخراوە و مۆدێلی Christensen-Rudebusch سێ فاکتەرییە و ڕۆژانە دووبارە دەخەمڵێنرێت. ئەم سێ مۆدێلە لە ڕێکەوتە جیاوازগুলোতে، هەمان چەمکیان بە نزیکەی 0.6، 0.9 و 1.3 یەکەی درصد نیشان داوە.",
+      "ڕێڕەوی گواستنەوە بۆ سەر داراییە مەترسیدارەکان بە ڕێژەی بەهای ڕەهایی (نرخی تەنزیل)دا تێپەڕ دەبێت: نرخی تەنزیلی پشک یەکسانە بە قازانجی بێ مەترسیی درێژخایەن کۆی سەیری مەترسیی پشک. ئەگەر سەیری کاتی بەرز ببێتەوە و سەیری مەترسیی پشک نەگۆڕ بمێنێت، نرخی تەنزیل بەرز دەبێتەوە و بەهای پارەی هاتووی دوور (وەک قازانجی پشکی گەشەسەندوو) زیاتر لە پارەی هاتووی نزیک کەم دەبێتەوە. هەر لەبەر ئەم هۆکارە پێوەرەکان بە ماوەی بەردەوامیی (Duration) بەرزتر وەک نەسداک هەستیارترن بەرامبەر بەم پێکهاتەیە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: سەیرە هاوبەشەکانی پشک و قەبالەکان لە خولگەی بازرگانیدا",
+     "t": [
+      "Adrian، Crump و Moench (2013) لە Journal of Financial Economics شێوازێکی ڕەگرسیۆنی بۆ نرخدانانی زنجیرەی کاتی و کاتیی پێکهاتەی کاتیی ڕێژەی سوود پێشکەش کرد کە بنەمای خەمڵاندنی ACMـە و فیدڕاڵ ڕیزۆڤی نیویۆرک بڵاوی دەکاتەوە.",
+      "Kim و Wright (2005) بە مۆدێلی سێ فاکتەریی فیدڕاڵ ڕیزۆڤ پیشانیان دا کە بەشێکی گەورەی دابەزینی قازانجە درێژخایەنەکان لە دوای ناوەڕاستی 2004وە دەگەڕایەوە بۆ دابەزینی سەیرە کاتییەکان، و نزیکەی دوو لەسەر سێی دابەزینی سەیری کاتیی ناوی لە دابەزینی سەیری کاتیی ڕاستەقینەوە دەهات. واتە جووڵەی قازانجی درێژ دەکرێت بێ گۆڕانکاری لە چاوەڕوانیی سیاسەتی نەقیدا ڕوو بدات.",
+      "Fama و French (1989) پیشانیان دا کە قازانجی چاوەڕوانکراوی پشک و قەبالە درێژخایەنەکان هەردووکیان سەیری کاتی یان پێگەیشتنیان هەیە کە شێوازێکی خولگەیی ڕوونی هەیە: نزیکەی لوتکەکان نزمە و نزیکەی بنکەکان بەرزە. هەروەها گۆڕانکارییەکانی سەیری مەترسی لە پشکدا بەهێزترە لە قەبالەکان. پەیامی ئەم توێژینەوەیە بۆ ئێمە ئەوەیە کە سەیری کاتی و سەیری مەترسیی پشک بە معمول هاوڕێبازی جووڵە دەکەن و دانانی گریمانەی نەگۆڕی یەکێکیان لە کاتی گۆڕانی ئەوی تردا سادەکردنەوەیە.",
+      "بەڵگەی سیاسیش قەبارەی ئەم کاریگەرییە دەردەخات: کڕینەکانی 1.725 ترلیۆن دۆلاریی فیدڕاڵ ڕیزۆڤ لە نێوان کانوونی یەکەمی 2008 و ئازاری 2010 سەیری کاتیی 10 ساڵەی نێوان 38 تا 82 خاڵی بنچینە کەم کردەوە، و لە ساڵی 2023دا کە قازانجی 10 ساڵە زیاتر لە 100 خاڵی بنچینە بەرز بووەوە، مۆدێلە جۆراوجۆرەکان بەشێکی گرنگی ئەوەیان بۆ زیادبوونی سەیری کاتی گەڕاندەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە دابەشکردنی قازانجەوە تا هەستیاریی ڕێژەی P/E",
+     "t": [
+      "هەنگاوی یەکەم، دابەشکردن: گۆڕانکاریی قازانجی 10 ساڵە دابەش بکەن بۆ دوو بەشی چاوەڕوانیی ڕێژەی کورتخایەن و سەیری کاتی. ئەو زیادبوونەی کە لە سەیری کاتیوە دێت، پێچەوانەی زیادبوونی بەهۆی گەشەی ئابوورییەوە، بە معمول بە باشبوونی قازانجی کۆمپانیاکان قەرەبوو ناکرێتەوە.",
+      "هەنگاوی دووەم، کەلێنی قازانجی قازانج: قازانجی قازانجی پێوەر (پێچەوانەی P/E داهاتوو) کەم بکەنەوە لە قازانجی 10 ساڵە. ئەم کەلێنە، نوێنەرێکی سادەی سەیری مەترسیی پشکە.",
+      "هەنگاوی سێیەم، سیناریۆ: سەیری کاتی بە بڕێکی خەیاڵی بجووڵێنن، کەلێنەکە بە نەگۆڕی ڕاگرن و P/E ی نادیار هەژمار بکەن. ئەو هەستیارییەی بەدەست دێت سەقفێکی میکانیکیی کاریگەرییەکەیە، نەک پێشبینی.",
+      "هەنگاوی چوارەم، ماوەی بەردەوامیی (Duration): بۆ قەبالەکان، هەستیاریی نرخ بە نزیکەیی یەکسانە بە ماوەی بەردەوامیی لێکتێکدراوی گۆڕانکاریی قازانج; بۆ نموونە قەبالەیەک کە بە 0.5 یەکەی درصد زیادبوونی قازانج نزیکەی 4 درصد دادەبەزێت، ماوەی بەردەوامیی نزیکەی 8ی هەیە.",
+      "هەنگاوی پێنجەم، ڕێکخستنی مۆدێلەکان: خەمڵاندنەکانی ACM، Kim-Wright و سانفرانسیسکو لە تەنیشت یەک دانێن; ئەگەر ئاراستەی گۆڕانکارییەکەیان یەک نەبوو، پشت بە ژمارەی هیچ کامێکیان نەبەستن بە یەکجاری."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: P/E ی نادیاری S&P 500 لە سیناریۆکانی سەیری کاتیدا",
+     "t": [
+      "ڕێژەی P/E ی داهاتووی 12 مانگەی S&P 500 بە پێی ڕاپۆرتی 18ی کانوونی یەکەم یەکسانە بە 16.9؛ کەواتە قازانجی قازانجی پێوەرەکە نزیکەی 5.92 درصدە. بە قازانجی 10 ساڵەی 5.02 درصد، کەلێنی قازانجی قازانج دەبێتە نزیکەی 0.90 یەکەی درصد. (تێبینی: ڕێکەوتی P/E و قازانج سێ ڕۆژ جیاوازییان هەیە.)",
+      "سیناریۆی دابەزین: گریمان سەیری کاتی 0.5 یەکەی درصد (خەیاڵی) کەم بێتەوە و چاوەڕوانیی ڕێژەی کورتخایەن نەگۆڕێت. قازانجی 10 ساڵە دەگاتە 4.52 درصد و قازانجی قازانجی پێویست بە کەلێنی نەگۆڕ دەگاتە 5.42 درصد؛ P/E ی نادیار 18.45 و گۆڕانکاریی هەڵسەنگاندنی بەها نزیکەی 9.17 درصدە.",
+      "سیناریۆی زیادبوون: بە زیادبوونی 0.5 یەکەی درصدی (خەیاڵی)، قازانج دەگاتە 5.52 و قازانجی قازانجی پێویست دەگاتە 6.42 درصد؛ P/E ی نادیار 15.58 و گۆڕانکاریی هەڵسەنگاندنی بەها نزیکەی -7.81 درصدە. ناهاوسەنگ بوونی دوو ژمارەکە لە چەماوەیی پەیوەندیی پێچەوانەی P/E و قازانجی قازانجەوە دێت.",
+      "شرۆڤە: هەموو 0.5 یەکەی درصد گۆڕانکاری لە سەیری کاتیدا، بە کەلێنی نەگۆڕەوە، نزیکەی 8 تا 9 درصد هەڵسەنگاندنی بەهای پێوەرەکە دەجووڵێنێت. بەڵام هەفتەی کۆتایی هاتوو بە 18ی کانوونی یەکەم نیشانی دا کە پێوەرەکە سەرەڕای 10 خاڵی بنچینە زیادبوونی قازانج گەشەی کرد؛ واتە کەلێنی قازانجی قازانج لە پراکتیکدا نەگۆڕ نەبوو و چاوەڕوانیی قازانج (بە تایبەت لە تەکنۆلۆژیادا) کاریگەریی ڕێژەی سوودی پووچەڵ کردەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لەوان خۆ بە دوور بگرن",
+     "t": [
+      "مەترسیی مۆدێل: سەیری کاتی ژمارەیەکی خەمڵێنراوە و مۆدێلەکانی فیدڕاڵ ڕیزۆڤ بۆ چەمکێک ژمارەیان لە نێوان 0.6 تا 1.3 یەکەی درصد داوە. سیناریۆی دروستکراو لەسەر مۆدێلێک دەبێت لەگەڵ دوو مۆدێلی تریشدا تاقی بکرێتەوە.",
+      "گریمانەی کەلێنی نەگۆڕ: بە پێی بەڵگەکانی Fama و French، سەیری مەترسیی پشک و سەیری کاتی لە خولگەی بازرگانیدا لەگەڵ یەک دەگۆڕێن؛ کەواتە سیناریۆی کەلێنی نەگۆڕ، کاریگەرییە ڕاستەقینەکە کەمتر یان زیاتر لە قەبارەی خۆی پیشان دەدات.",
+      "ناهماهەنگیی داتا، گۆڕانکارییەکانی قازانجی چاوەڕوانکراو و تەوژمە دامەزراوەییەکانیش دەتوانن ئەنجامەکە بگۆڕن؛ ئەم ژمارەکردنانە ئامرازن بۆ تێگەیشتن لە هەستیاری، نەک پێشبینیی نرخ. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانکاریی قازانجی 10 ساڵەتان دابەش کردووە بۆ چاوەڕوانیی ڕێژەی کورتخایەن و سەیری کاتی؟",
+    "خەمڵاندنی کەمتر لە دوو مۆدێلی سەیری کاتیتان بەراورد کردووە؟",
+    "ڕێکەوتی داتاکانی P/E و قازانجی قەبالەکانتان هاوکات کردووە؟",
+    "کەلێنی قازانجی قازانجی پێش و دوای سیناریۆتان هەژمار کردووە؟",
+    "هەستیاریی داراییەکانی خاوەن ماوەی بەردەوامیی (Duration) بەرزتان بە جیا هەڵسەنگاندووە؟"
+   ],
+   "mistakes": [
+    "یەک زانینی زیادبوونی قازانجی درێژخایەن لەگەڵ چاوەڕوانیی زیادبوونی ڕێژەی سوودی بانکی ناوەندی.",
+    "پشتبەستن بە ژمارەی یەک مۆدێلی سەیری کاتی وەکو بڕی بڕڕاو و یەکجاری.",
+    "گریمانەی نەگۆڕی سەیری مەترسیی پشک لە هەموو سیناریۆکاندا.",
+    "گۆڕینی شیکاریی هەستیاری بۆ پێشبینیی ئاراستەی بازار."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "سەیری مەترسیی کاتی؛ قازانجی زیادە کە هەڵگری قەبالەی درێژخایەن بەراورد بە نوێکردنەوەی بەردەوامی قەبالە کورتخایەنەکان داوای دەکات."
+    ],
+    [
+     "Earnings Yield",
+     "قازانجی قازانج؛ پێچەوانەی ڕێژەی نرخ بە قازانج کە بۆ بەراوردکردنی هەڵسەنگاندنی بەهای پشک لەگەڵ قازانجی قەبالەکان بە کار دەدەن."
+    ],
+    [
+     "Duration",
+     "ماوەی بەردەوامیی (Duration)؛ هەستیاریی نزیکی نرخی داراییەک بۆ گۆڕانکاریی نرخی تەنزیل."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2107,5 +2277,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:18:56+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:19:04+00:00"
+  }
  }
 }

@@ -367,6 +367,176 @@
      "تخصیص وزن برابر به همهٔ دارایی‌ها؛ معیاری ساده که مدل‌های بهینه‌سازی در آزمون خارج از نمونه به‌سختی از آن پیشی می‌گیرند."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Concentration Risk and Its Impact on Portfolio Drawdown",
+   "dek": "Education on Quantifying Concentration Risk: Learn how to measure the impact of concentration on portfolio drawdown using the Herfindahl index, the effective number of assets, and loss-share decomposition, with S&P 500 data and the tech drawdown week of December 2026.",
+   "sections": [
+    {
+     "h": "Context: The Tech Drawdown Week and an Index Dependent on a Few Stocks",
+     "t": [
+      "In the week ending December 11, the S&P 500 closed down 3.16 percent at 7066.17, but the Technology Select Sector SPDR Fund (XLK) dropped 6.60 percent in the same week; meaning the tech sector's decline was more than twice that of the overall index. One week later, the trend reversed: site data shows that on December 21, the S&P 500 closed with a weekly gain of 5.22 percent at 7349.16, and Nvidia shares closed with a weekly gain of 14.42 percent at 141.44 USD; the Nasdaq 100 also rose 7.5 percent in the same week to reach 27897.92.",
+      "These correlated fluctuations reflect the structural concentration of the index. According to data from The Kobeissi Letter published by Yahoo Finance in May 2026, the ten largest stocks account for a record 41 percent of the S&P 500 market capitalization; 14 percentage points higher than the peak of the dot-com bubble in 2000. Roughly 35 cents of every dollar invested in the index goes to the seven stocks known as the Magnificent 7."
+     ]
+    },
+    {
+     "h": "Concept: The Herfindahl Index and the Effective Number of Holdings",
+     "t": [
+      "Concentration risk refers to the dependence of a portfolio's return and drawdown on a small number of assets or a common factor. The simplest metric for this is the Herfindahl-Hirschman Index (HHI): the sum of squared weights. Its inverse, the Effective Number of Holdings, indicates how many equal-weighted assets the portfolio's diversification is equivalent to; a portfolio with 1/N equal weights has exactly N effective assets.",
+      "The relationship between concentration and drawdown is linear and direct: each asset's share of the portfolio's loss equals its weight multiplied by its drawdown. When a large weight is placed in assets that are sensitive to a single factor—such as the artificial intelligence theme—these assets turn negative simultaneously, and the nominal diversification of the portfolio is not reflected in its actual drawdown."
+     ]
+    },
+    {
+     "h": "Research Evidence: Stock Return Skewness and the Cost of Inadequate Diversification",
+     "t": [
+      "Bessembinder (2018) showed that most common stocks in the CRSP database since 1926 have had a lifetime buy-and-hold return lower than one-month Treasury bills, and only the top 4 percent of companies account for the entire net wealth creation of the U.S. stock market. As he notes, this positive skewness explains why poorly diversified active strategies frequently lag the market average.",
+      "This finding cuts both ways: index concentration is partly a natural result of this skewness, because major winners receive larger weights; but a portfolio holding only a few stocks is likely to miss future winners and concentrates its losses if those exact few stocks decline.",
+      "DeMiguel, Garlappi, and Uppal (2009) tested 14 optimization models across seven datasets, and none consistently outperformed the simple 1/N rule in terms of Sharpe ratio, certainty-equivalent return, or turnover. By their estimation, for a mean-variance model to surpass 1/N, it requires an estimation window of about 3000 months for 25 assets and about 6000 months for 50 assets; meaning estimation error drives \"optimal\" weights toward unintended concentration."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring Concentration in Four Layers",
+     "t": [
+      "Weight Layer: Calculate HHI and the effective number of holdings and set a floor for it; the nominal number of stocks is not a measure of diversification.",
+      "Factor Layer: Treat assets sensitive to a single theme or common factor (such as technology and artificial intelligence) as a single cluster and measure the aggregate cluster weight.",
+      "Loss-Share Layer: In each drawdown week, calculate each cluster's share of the portfolio loss as weight multiplied by drawdown; a loss share exceeding the weight indicates risk concentration.",
+      "Rule Layer: Given the findings of DeMiguel et al., instead of relying on optimized weights, set weight caps for each asset and each cluster."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Index and Hypothetical Portfolio Concentration in the Tech Drawdown Week",
+     "t": [
+      "Step 1, Index Concentration Bounds: At the end of 2025, the weights of Nvidia, Alphabet, and Apple were 7.17, 6.39, and 5.86 percent, respectively; their sum is 19.42 percent, nearly one-fifth of the index. The HHI of just these three stocks (7.17 × 7.17 + 6.39 × 6.39 + 5.86 × 5.86) ÷ 100 ÷ 100 equals 0.01266, so the effective number of S&P 500 stocks is at most 79; meaning the 500-stock index, in terms of weighted diversification, is no more than 79 equal-weighted stocks.",
+      "Step 2, A Single Stock's Share of Index Return: Nvidia's one-year change was -18.78 percent; with a 7.17 percent weight, its contribution to the index return was approximately 1.35 percentage points negative, while the S&P 500 grew 8.48 percent over the same period. Other stocks offset this loss.",
+      "Step 3, Hypothetical 100,000 USD Portfolio: Portfolio A has 40 percent in technology and 60 percent in the rest of the market; Portfolio B has 10 percent in technology and 90 percent in the rest of the market. With a 6.60 percent tech decline and assuming a drawdown equal to the index drawdown (3.16 percent) for the rest, the loss for Portfolio A is 4.536 percent or 4536 USD, and the loss for Portfolio B is 3.504 percent or 3504 USD. Technology's share of Portfolio A's loss is about 58.2 percent, whereas its weight was 40 percent.",
+      "Step 4, Index Stress Test: If the ten largest stocks with a 41 percent weight suffer a hypothetical 30 percent decline while the rest of the index remains flat, the S&P 500 drops 12.3 percent from this channel alone. An investor who considers the index \"diversified\" is effectively carrying a large portion of the risk of a single cluster."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Do not confuse nominal diversification with effective diversification: a portfolio with dozens of stocks may have a low effective number if weights are unequal or stocks are sensitive to a single factor. Measure HHI alongside cluster correlations.",
+      "Reducing concentration also has a cost: according to Bessembinder, a large share of wealth creation comes from a small number of companies; heavily underweighting large stocks may deprive the portfolio of these very winners. Weight caps should be determined based on drawdown tolerance, not return forecasts.",
+      "Do not blindly accept optimization-derived weights; estimation error, as DeMiguel et al. showed, can drive the portfolio into unintended concentration. Replace reliance on a numerical output with weight caps, periodic reviews, and cluster stress testing. This content is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate HHI and the portfolio's effective number of holdings at least monthly.",
+    "Treat assets sensitive to a common factor as a single cluster and measure its aggregate weight.",
+    "After every drawdown week, compare each cluster's share of the loss with its weight.",
+    "Pre-determine weight caps for each asset and each cluster.",
+    "Stress-test the scenario of a simultaneous drawdown in the portfolio's largest cluster."
+   ],
+   "mistakes": [
+    "Equating the number of stocks with the degree of portfolio diversification.",
+    "Assuming a market-cap-weighted index is diversified without regard to the concentration of the ten largest stocks.",
+    "Placing full trust in the output weights of an optimization model with limited data.",
+    "Measuring concentration based solely on asset names while ignoring the common factor."
+   ],
+   "terms": [
+    [
+     "Herfindahl-Hirschman Index (HHI)",
+     "The sum of squared portfolio weights; the larger it is, the greater the concentration."
+    ],
+    [
+     "Effective Number of Holdings",
+     "The inverse of HHI; the number of equal-weighted assets that produce the same level of diversification."
+    ],
+    [
+     "Drawdown",
+     "The decline in portfolio value from a previous peak to the subsequent trough."
+    ],
+    [
+     "1/N Rule",
+     "Allocating equal weights to all assets; a simple metric that optimization models struggle to outperform in out-of-sample testing."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی مەترسیی چڕبوونەوە و کاریگەرییەکەی لەسەر دابەزینی سەرمایەی پۆرتفۆلیۆ",
+   "dek": "پەروەردەی قیاسیکردنی مەترسیی چڕبوونەوە: فێر بە کە چۆن بە بەکارهێنانی پێوەرەی هەرفیندال، ژمارەی کاریگەری داراییەکان و شیکردنەوەی پشکی زیان، کاریگەریی چڕبوونەوە لەسەر دابەزینی سەبەتە بە داتاکانی S&P 500 و هەفتەی دابەزینی تەکنەلۆجیا لە کانوونی یەکەمی 2026 بسەنگێنیت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: هەفتەی دابەزینی تەکنەلۆجیا و ئەو پێوەرەی کە پاشکۆی چەند پشکێکە",
+     "t": [
+      "لەو هەفتەیەی کە لە 11ی کانوونی یەکەم کۆتایی هات، S&P 500 بە دابەزینی 3.16 لە سەد لە 7066.17 داخرا، بەڵام سندوقی کەرتەی تەکنەلۆجیا (XLK) لە هەمان هەفتەدا 6.60 لە سەد دابەزی؛ واتە دابەزینی کەرتەی تەکنەلۆجیا زیاتر بوو لە دوو ئەوەندەی دابەزینی کۆی پێوەرەکە. هەفتەیەک دواتر ئاراستەکە گۆڕا: داتاکانی ماڵپەڕەکە دەردەخەن کە S&P 500 لە 21ی کانوونی یەکەم بە گەشەی هەفتانەی 5.22 لە سەد لە 7349.16 و پشکی Nvidia بە گەشەی هەفتانەی 14.42 لە سەد لە 141.44 دۆلار داخرا؛ نادزاکی 100یش لە هەمان هەفتەدا 7.5 لە سەد بەرز بووەوە و گەیشتە 27897.92.",
+      "ئەم گۆڕانکارییە هاوئاراستانە ڕەنگدانەوەی چڕبوونەوەی پێکهاتەیی پێوەرەکەن. لەسەر بنەمای داتای The Kobeissi Letter کە Yahoo Finance لە ئایاری 2026 بڵاوی کردەوە، دە پشکی گەورە ڕیکۆردی 41 لە سەدی بەهای بازاڕی S&P 500یان لە دەستدایە؛ 14 خاڵی سەدی زیاتر لە لوتکەی بابوڵەی دات-کۆم لە ساڵی 2000دا. نزیکەی 35 سەنت لە هەر دۆلارێکی سەرمایەگوزاریکراو لە پێوەرەکەدا بۆ حەوت پشک دەچێت کە بە Magnificent 7 ناسراون."
+     ]
+    },
+    {
+     "h": "تێگەیشتن: پێوەرەی هەرفیندال و ژمارەی کاریگەری داراییەکان",
+     "t": [
+      "مەترسیی چڕبوونەوە (Concentration Risk) واتە پاشکۆبوونی قازانج و دابەزینی سەرمایەی سەبەتە بۆ سەر چەند پشکێکی کەم یان هۆکارێکی هاوبەش. ئاسانترین پێوەری بۆی پێوەرەی هەرفیندال–هیرشمن (HHI)ە: کۆمەڵەی توانی دووی کێشەکان. پێچەوانەکەی، واتە ژمارەی کاریگەری داراییەکان (Effective Number of Holdings)، دەردەخات کە سەبەتەکە لە ڕوانگەی فرەچەشنییەوە هاوتای چەند داراییەکی هاوکێشە؛ سەبەتەیەک کە 1/Nی کێشی یەکسانی هەوبێت بە شێوەیەکی ورد N دارایی کاریگەری هەیە.",
+      "پەیوەندیی چڕبوونەوە بە دابەزینی سەرمایە (Drawdown) هێڵییە و ڕاستەوخۆیە: پشکی هەر داراییەک لە زیانی سەبەتە یەکسانە بە کێشەکەی لێکدراوی دابەزینەکەی. کاتێک کێشی گەورە لەو داراییانەدا دەبێت کە هەستیارن بۆ هۆکارێکی تاوەکو تاو، بۆ نموونە بابەتی هۆشی دەستکرد، ئەم پشکانە بەیەکەوە نەرێنی دەبن و فرەچەشنیی ناوەکیی سەبەتەکە لە دابەزینی ڕاستەقینەکەیدا دەرناەکەوێت."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: لاربوونی قازانجی پشکەکان و تێچووی فرەچەشنیی نەگونجاو",
+     "t": [
+      "Bessembinder (2018) دەرخست کە زۆربەی پشکە ئاساییەکانی ناو بنکەدراوەی CRSP لە ساڵی 1926ەوە قازانجی کڕین و هێشتنەوەی ماوەی ژیانیان کەمتر بووە لە قەبالەکانی خەزێنەی یەک مانگی و تەنها 4 لە سەدی سەرکەوتووترین کۆمپانیاکان کۆی پوختەی سەروەت دروستکردنی بازاڕی پشکی ئەمەریکا ڕوون دەکەنەوە. بە پێی نووسینەکەی، ئەم لاربوونەوە ئەرێنییە ڕوون دەکاتەوە کە بۆچی ڕێبازە چالاکەکان بە فرەچەشنییەکی لاوازەوە زۆربەی کات لە تێکڕای بازاڕ دوا دەکەون.",
+      "ئەم دۆزینەوەیە دوو لای هەیە: چڕبوونەوەی پێوەرەکە تا ڕادەیەک ئەنجامی سروشتیی هەمان لاربوونەوەیە، چونکە براوە گەورەکان کێشی زیاتر وەردەگرن؛ بەڵام سەبەتەیەک کە تەنها چەند پشکێک هەڵدەگرێت، بە ئەگەری زۆرەوە براوە داهاتووەکان لەدەست دەدات و لە کاتی دابەزینی هەمان ئەو چەند پشکەدا، زیانەکەی چڕ دەبێتەوە.",
+      "DeMiguel و Garlappi و Uppal (2009) 14 مۆدێلی باشکردنیان لە حەوت کۆمەڵە داتادا تاقی کردەوە و هیچ کامێکیان بە بەردەوامی لە یاسای سادەی 1/N لە ڕوانگەی ڕێژەی شارپ، قازانجی هاوتای مسۆگەر یان سووڕانەوەی مامەڵەکانەوە باشتر نەبوون. بە خەمڵاندنی ئەوان، بۆ ئەوەی مۆدێلی تێکڕا–ڤاریانس لە 1/N پێش بکەوێت، پێویستی بە پەنجەرەی خەمڵاندنی نزیکەی 3000 مانگ بۆ 25 دارایی و نزیکەی 6000 مانگ بۆ 50 دارایی هەیە؛ واتە هەڵەی خەمڵاندن، کێشە «باشکراوەکان» بەرەو چڕبوونەوەیەکی نەخواستراو دەبات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانەکردنی چڕبوونەوە لە چوار چیندا",
+     "t": [
+      "چینی کێش: HHI و ژمارەی کاریگەری داراییەکان هەژمار بکە و بنکەی بۆ دیاری بکە؛ ژمارەی ناوەکیی پشکەکان، پێوەری فرەچەشنی نییە.",
+      "چینی هۆکار: ئەو داراییانەی کە هەستیارن بۆ بابەتێک یان هۆکارێکی هاوبەش (وەک تەکنەلۆجیا و هۆشی دەستکرد) بە کۆمەڵە دابنێ و کێشی کۆکراوەی کۆمەڵەکە بسەنگێنە.",
+      "چینی پشکی زیان: لە هەر هەفتەیەکی دابەزیندا، پشکی هەر کۆمەڵەیەک لە زیانی سەبەتە بە شێوەی کێش لەگەڵ دابەزیندا هەژمار بکە؛ پشکی زیاتر لە کێش، نیشانەی مەترسیی چڕبوونەوەیە.",
+      "چینی یاسا: بە ڕەچاوکردنی ئەنجامەکانی DeMiguel و هاوکاران، لە جیاتی پشتبەستن بە کێشە باشکراوەکان، سەقفەی کێش بۆ هەر داراییەک و هەر کۆمەڵەیەک دیاری بکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: چڕبوونەوەی پێوەر و سەبەتەی خەیاڵی لە هەفتەی دابەزینی تەکنەلۆجیادا",
+     "t": [
+      "هەنگاوی 1، سنووری چڕبوونەوەی پێوەر: لە کۆتایی 2025دا کێشی Nvidia و Alphabet و Apple بە ترتیب 7.17 و 6.39 و 5.86 لە سەد بوو؛ کۆی ئەوان 19.42 لە سەد، نزیکەی یەک لەسەر پێنجی پێوەرەکەیە. HHI تەنها بۆ ئەم سێ پشکە (7.17 × 7.17 + 6.39 × 6.39 + 5.86 × 5.86) ÷ 100 ÷ 100 یەکسانە بە 0.01266، کەواتە ژمارەی کاریگەری پشکەکانی S&P 500 زۆرینەی 79یە؛ واتە پێوەری 500 پشکی لە ڕوانگەی فرەچەشنیی کێشییەوە، زیاتر لە 79 پشکی هاوکێش نییە.",
+      "هەنگاوی 2، پشکی یەک پشک لە قازانجی پێوەر: گۆڕانکاریی یەک ساڵەی Nvidia -18.78 لە سەد بووە؛ بە کێشی 7.17 لە سەدی، پشکەکەی لە قازانجی پێوەر نزیکەی 1.35 خاڵی سەدی نەرێنی بووە، لە کاتێکدا S&P 500 لە هەمان ماوەدا 8.48 لە سەد گەشەی کرد. پشکەکانی تر ئەم زیانەیان قەرەبوو کردەوە.",
+      "هەنگاوی 3، سەبەتەی خەیاڵی 100000 دۆلاری: سەبەتەی A، 40 لە سەد لە تەکنەلۆجیا و 60 لە سەد لە بەشەکەی تری بازاڕ؛ سەبەتەی B، 10 لە سەد لە تەکنەلۆجیا و 90 لە سەد لە بەشەکەی تری بازاڕ. بە دابەزینی 6.60 لە سەدی تەکنەلۆجیا و دانانی دابەزینێکی یەکسان بە دابەزینی پێوەر (3.16 لە سەد) بۆ بەشەکەی تر، زیانی سەبەتەی A یەکسانە بە 4.536 لە سەد یان 4536 دۆلار و زیانی سەبەتەی B یەکسانە بە 3.504 لە سەد یان 3504 دۆلار. پشکی تەکنەلۆجیا لە زیانی سەبەتەی A نزیکەی 58.2 لە سەدە، لە کاتێکدا کێشەکەی 40 لە سەد بوو.",
+      "هەنگاوی 4، تاقیکردنەوەی پەستانی پێوەر: ئەگەر دە پشکی گەورە بە کێشی 41 لە سەد لە سیناریۆیەکی خەیاڵیدا 30 لە سەد دابەزن و بەشەکەی تری پێوەر نەگۆڕ بمێنێت، S&P 500 تەنها لەم کەناڵەوە 12.3 لە سەد دابەزین بەخۆیەوە دەبینێت. ئەو سەرمایەگوزارەی کە پێوەرەکە بە «فرەچەشن» دەزانێت، لە کرداردا بەشێکی گەورەی مەترسیی کۆمەڵەیەکی تاوەکو تاو هەڵدەگرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بە دوور بن",
+     "t": [
+      "فرەچەشنیی ناوەکی لەگەڵ فرەچەشنیی کاریگەردا تێکەڵ مەکە: سەبەتەیەک کە چەندین پشکی هەیە لەوانەیە ژمارەی کاریگەری کەمی هەبێت ئەگەر کێشەکان یەکسان نەبن یان پشکەکان هەستیار بن بۆ هۆکارێکی هاوبەش. HHI لە تەنیشت هاوکۆلکەی کۆمەڵەکانەوە بسەنگێنە.",
+      "کەمکردنەوەی چڕبوونەوە تێچووشی هەیە: بە پێی Bessembinder، بەشێکی گەورەی سەروەت دروستکردن لە چەند کۆمپانیایەکی کەمەوە سەرچاوە دەگرێت؛ کەمکردنەوەی زۆری کێشی پشکە گەورەکان لەوانەیە سەبەتەکە لەم براوانە بێبەش بکات. سەقفەی کێش دەبێت لەسەر بنەمای توانای بەرگەگرتنی دابەزین دیاری بکرێت، نەک پێشبینیی قازانج.",
+      "کێشە بەرهەمهاتووەکانی باشکردن بە بێ هیچ مەرجێک قبووڵ مەکە؛ هەڵەی خەمڵاندن، هەروەک چۆن DeMiguel و هاوکاران دەرخست ئەتوانێت سەبەتەکە بەرەو چڕبوونەوەیەکی نەخواستراو ڕابکێشێت. سەقفەی کێش، پێداچوونەوەی خولی و تاقیکردنەوەی پەستانی کۆمەڵەیی جێگەی متمانەبوون بە ئەنجامێکی ژمارەیی بکەرەوە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "HHI و ژمارەی کاریگەری داراییەکانی سەبەتە بە کەمترین ئاست هەموو مانگێک هەژمار بکە.",
+    "داراییە هەستیارەکان بۆ هۆکارێکی هاوبەش بە کۆمەڵە دابنە و کێشی کۆکراوەی ئەو کۆمەڵەیە بسەنگێنە.",
+    "دوای هەر هەفتەیەکی دابەزین، پشکی هەر کۆمەڵەیەک لە زیان لەگەڵ کێشەکەی بەراورد بکە.",
+    "بۆ هەر داراییەک و هەر کۆمەڵەیەک سەقفەی کێش لە پێشوەختەوە دیاری بکە.",
+    "سیناریۆی دابەزینی هاوکاتی گەورەترین کۆمەڵەی سەبەتە تاقیکردنەوەی پەستان بکە."
+   ],
+   "mistakes": [
+    "یەکسان دانانی ژمارەی پشکەکان لەگەڵ قەبارەی فرەچەشنیی سەبەتە.",
+    "فرەچەشن زانینی پێوەری کێشی بێ ڕەچاوکردنی چڕبوونەوەی دە پشکی گەورە.",
+    "متمانەی تەواو بە کێشە بەرهەمهاتووەکانی مۆدێلی باشکردن بە داتای سنووردار.",
+    "پێوانەکردنی چڕبوونەوە تەنها لەسەر بنەمای ناوی داراییەکان و پشتگوێخستنی هۆکارە هاوبەشەکە."
+   ],
+   "terms": [
+    [
+     "Herfindahl-Hirschman Index (HHI)",
+     "کۆمەڵەی توانی دووی کێشەکانی سەبەتە؛ هەرچەندە گەورەتر بێت، چڕبوونەوەکە زیاترە."
+    ],
+    [
+     "Effective Number of Holdings",
+     "پێچەوانەی HHI؛ ژمارەی ئەو داراییە هاوکێشانەی کە هەمان ئاستی فرەچەشنی پێکدەهێنن."
+    ],
+    [
+     "Drawdown",
+     "دابەزینی بهای سەبەتە لە لوتکەی پێشوو تا بنکەی داهاتوو."
+    ],
+    [
+     "1/N Rule",
+     "تەرخانکردنی کێشی یەکسان بۆ هەموو داراییەکان؛ پێوەرێکی سادە کە مۆدێلە باشکراوەکان لە تاقیکردنەوەی دەرەوەی نموونەدا بە سەختی تیایدا پێش دەکەون."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2039,5 +2209,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:20:39+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:20:48+00:00"
+  }
  }
 }

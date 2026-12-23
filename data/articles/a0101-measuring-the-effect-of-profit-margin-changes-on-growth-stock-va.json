@@ -453,6 +453,182 @@
      "سنجهٔ دیرش سهام که نشان می‌دهد ارزش سهم تا چه حد به جریان‌های نقدی دور وابسته است."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the impact of margin changes on growth stock valuation",
+   "dek": "A guide to quantifying the impact of profit margins on growth stock valuation: how to decompose earnings growth into revenue growth and margin change, model margin mean reversion with research evidence, and assess valuation sensitivity to the record margins in the technology sector today.",
+   "sections": [
+    {
+     "h": "Context: The 33.3% technology profit margin and the Micron margin jump",
+     "t": [
+      "According to FactSet on December 18, 2026, the estimated S&P 500 net profit margin for Q4 2026 is 14.9%; slightly lower than the 15.1% of the previous quarter, but higher than the 13.3% a year ago and the five-year average of 12.6%. In the information technology sector, this figure is 33.3%, compared to 28.9% a year ago and a five-year average of 25.9%.",
+      "The same report states the 12-month forward P/E ratio of the S&P 500 is 16.9, which is below the five-year average of 19.7 and the ten-year average of 19.1. If the 16.4% margin estimate for 2027 is realized, it will be the highest annual margin since 2008; meaning a large portion of earnings expectations relies on margins, not just revenue.",
+      "An extreme example this week was Micron: revenue for the quarter ending December 3 grew 366% to $63.61 billion, and the adjusted gross margin jumped from 56.8% to 87.0%; however, the stock fell 4.3% in after-hours trading after a 7.6% gain in the regular session. The Nasdaq 100 closed at 27897.92 on December 21, and NVIDIA had a one-year change of -18.78% at $141.44."
+     ]
+    },
+    {
+     "h": "Concept: Decomposing value into revenue, margin, and multiple",
+     "t": [
+      "Stock value can be seen as the product of three components: Revenue × Profit Margin × P/E Multiple. Nissim and Penman (Review of Accounting Studies, 2001) define financial statement analysis as \"prospective analysis\" where forecasted ratios, such as margins, are the building blocks of stock return forecasts, and the long-term sustainable level of each ratio must be estimated separately.",
+      "Earnings growth ≈ Revenue growth + Margin change effect; in growth stocks, a few units of margin change can offset several quarters of revenue growth.",
+      "Level vs. Change: Fairfield and Yohn (Review of Accounting Studies, 2001) showed that decomposing return on assets into asset turnover and margin provides no incremental information for predicting the following year, but decomposing the change in return on assets into the change in turnover and the change in margin is useful.",
+      "Stock Duration: Dechow, Sloan, and Soliman (Review of Accounting Studies, 2004) showed that price volatility and stock beta are positively correlated with their implied duration; growth stocks, whose value is mostly in distant earnings, are more sensitive to margin persistence assumptions."
+     ]
+    },
+    {
+     "h": "Research Evidence: Margins mean-revert",
+     "t": [
+      "Fama and French (Journal of Business, 2000) provided evidence that profitability in a competitive environment reverts to the mean; in a simple partial adjustment model, the speed of reversion was estimated at about 38% per year. This reversion is non-linear: it occurs faster when profitability is below the mean and when its distance from the mean is greater in either direction.",
+      "The same research showed that profitability mean reversion creates predictable changes in earnings; meaning a margin that is significantly higher than the historical average statistically carries an expectation of decline, unless structural evidence suggests otherwise.",
+      "Dechow et al. also showed that the book-to-market ratio is a crude measure of stock duration and their duration measure encompasses the Fama and French book-to-market factor; the result is that shocks to distant earnings expectations move growth stock prices more than value stocks."
+     ]
+    },
+    {
+     "h": "Analytical Framework: A margin scenario model for growth stocks",
+     "t": [
+      "List the current margin, five-year average, and peer group margins side-by-side; the distance of the current margin from the average indicates the magnitude of the reversion risk.",
+      "Construct the margin path using a partial adjustment model: Next year's margin = Current margin − Speed of reversion × (Current margin − Average).",
+      "Monitor margin change separately from its level; according to Fairfield and Yohn's evidence, it is this change that contains information for predicting next year's profitability.",
+      "Build three scenarios: margin persistence, base-speed reversion, and full mean reversion; for each scenario, calculate earnings and value with a constant multiple to isolate the net margin effect.",
+      "Do not confuse gross margin with net margin: Micron's gross margin jump from 56.8% to 87.0% does not necessarily create the same change in net margin."
+     ]
+    },
+    {
+     "h": "Example using today's data: Valuation sensitivity to technology margin reversion",
+     "t": [
+      "Step 1: The distance of the technology sector margin from the five-year average is 7.4 percentage points; meaning today's margin is 28.57% above the average.",
+      "Step 2: If revenue remains constant and the margin reverts to the mean instantly, earnings decrease by 22.22%; with a constant multiple, the value also drops by the same amount.",
+      "Step 3: With a reversion speed of 38% per year, the expected margin for the first year is 30.49% and for the second year is 28.75%; the first-year impact on earnings with constant revenue is -8.44%.",
+      "Step 4: A hypothetical growth company with $10 billion in revenue and 20% hypothetical growth has $12 billion in revenue the following year. With a persistent 33.3% margin, earnings are $3.996 billion, and with a 30.49% margin, earnings are $3.6588 billion; with a hypothetical P/E of 30, the value is $119.88 billion versus $109.76 billion, a difference of $10.12 billion.",
+      "Step 5: The hypothetical company's earnings this year with a 33.3% margin are $3.33 billion; earnings growth in the base reversion scenario is only 9.87% instead of 20%, and the margin change consumes nearly half of the revenue growth.",
+      "Step 6: Margin leverage at Micron: Revenue increased 4.66 times, but gross profit grew from $7.75 billion to $55.34 billion, i.e., 7.14 times. The margin multiplier is 1.53 (a 30.2 percentage point jump), and the product of 4.66 and 1.53, which is 7.13, reconstructs almost the same gross profit growth."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Do not assume record margins are permanent: Fama and French's evidence shows that profitability far from the mean reverts faster. The negative after-hours reaction of Micron stock, despite the margin jump, shows the market prices margin persistence separately.",
+      "Keeping the P/E multiple constant while margins decline underestimates risk; Dechow et al. showed that price volatility and beta increase with stock duration, and if margin compression is accompanied by multiple contraction, the two effects compound.",
+      "The five-year average may not be an appropriate benchmark for an industry whose structure has changed; assess the long-term sustainable level using peer groups and historical ratio patterns, as suggested by Nissim and Penman.",
+      "The hypothetical company numbers in the example are for mechanism demonstration only. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you decomposed earnings growth into revenue growth and margin change?",
+    "Have you calculated the distance of the current margin from the five-year average and peer groups?",
+    "Have you modeled the margin path with a specific reversion speed, rather than assuming it remains constant?",
+    "Have you examined gross, operating, and net margins separately?",
+    "Have you included the simultaneous effect of margin compression and multiple contraction in the downside scenario?"
+   ],
+   "mistakes": [
+    "Extrapolating record margins to future years.",
+    "Attributing all earnings growth to revenue growth.",
+    "Comparing a company's gross margin with an index's net margin.",
+    "Ignoring the high duration of growth stocks in sensitivity to changing expectations."
+   ],
+   "terms": [
+    [
+     "Net Profit Margin",
+     "The ratio of net income to revenue."
+    ],
+    [
+     "Mean Reversion in Profitability",
+     "The tendency of profitability to revert to the mean in a competitive environment."
+    ],
+    [
+     "Implied Equity Duration",
+     "A stock duration measure that shows how dependent a stock's value is on distant cash flows."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی گۆڕانکارییەکانی پەراوێزی قازانج لەسەر هەڵسەنگاندنی پشکی گەشەسەندوو",
+   "dek": "فێرکاریی چەندێتی‌کردنی کاریگەریی پەراوێزی قازانج لەسەر بەهای پشکی گەشەسەندوو: چۆن گەشەی قازانج بۆ گەشەی داهات و گۆڕانکاریی پەراوێز جیا بکەینەوە، گەڕانەوەی پەراوێز بۆ ئاستی ناوەند بە بەڵگەی توێژینەوەیی مۆدێل بکەین و هەستیاریی بەها لەسەر پەراوێزی پێوانەیی ئەمڕۆی کەرتی تەکنەلۆژیا بپێوین.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: پەراوێزی قازانجی ٣٣.٣ لەسەدیی تەکنەلۆژیا و بازدانی پەراوێزی مایکڕۆن",
+     "t": [
+      "بەپێی ڕاپۆرتی FactSet لە ١٨ی کانوونی یەکەمی ٢٠٢٦، پەراوێزی قازانجی پوختی پێشبینیکراوی S&P 500 بۆ وەرزی چوارەمی ٢٠٢٦ یەکسانە بە ١٤.٩ لەسەد؛ کەمێک نزمتر لە ١٥.١ لەسەدی وەرزی پێشوو، بەڵام بەرزتر لە ١٣.٣ لەسەدی ساڵێک لەمەوبەر و ناوەندی پێنج ساڵەی ١٢.٦ لەسەد. لە کەرتی تەکنەلۆژیای زانیاریدا ئەم ژمارەیە ٣٣.٣ لەسەد بوو، بەرامبەر بە ٢٨.٩ لەسەدی ساڵێک لەمەوبەر و ناوەندی پێنج ساڵەی ٢٥.٩ لەسەد.",
+      "هەمان ڕاپۆرت ڕێژەی P/Eی داهاتووی ١٢ مانگەی S&P 500ی بە ١٦.٩ ڕاگەیاندووە کە لە خوار ناوەندی پێنج ساڵەی ١٩.٧ و دە ساڵەی ١٩.١دایە. ئەگەر پێشبینیی پەراوێزی ١٦.٤ لەسەدی بۆ ٢٠٢٧ بێتە دی، بەرزترین پەراوێزی ساڵانە دەبێت لە ٢٠٠٨ەوە؛ واتە بەشێکی گەورەی چاوەڕوانییەکانی قازانج لەسەر پەراوێز وەستاوە، نەک تەنیا داهات.",
+      "نموونەی توندڕەوی ئەم هەفتەیە مایکڕۆن بوو: داهاتی وەرزی کۆتاییهاتوو لە ٣ی کانوونی یەکەم بە گەشەی ٣٦٦ لەسەد گەیشتە ٦٣.٦١ ملیار دۆلار و پەراوێزی پوختی ڕێکخراو لە ٥٦.٨ بۆ ٨٧.٠ لەسەد بازیدا؛ لەگەڵ ئەوەشدا پشکەکە دوای ٧.٦ لەسەد گەشە لە دانیشتنی ئاساییدا، لە مامەڵەکانی دوای بازاڕدا ٤.٣ لەسەد دابەزی. ناسداک ١٠٠ لە ٢١ی کانوونی یەکەم لەسەر ٢٧٨٩٧.٩٢ داخرا و ئێنڤیدیا بە ١٤١.٤٤ دۆلار گۆڕانکاریی ساڵانەی -١٨.٧٨ لەسەدی هەبوو."
+     ]
+    },
+    {
+     "h": "چەمک: جیاکردنەوەی بەها بۆ داهات، پەراوێز و لێکدەر",
+     "t": [
+      "بەهای پشک دەکرێت وەک ئەنجامی لێکدانی سێ بەش ببینرێت: داهات × پەراوێزی قازانج × لێکدەری نرخ بۆ قازانج. نیسیم و پەنمەن (Review of Accounting Studies, 2001) شیکاریی دارایی بە «شیکاریی پێشبینیکەری داهاتوو» دەزانن کە تێیدا ڕێژە پێشبینیکراوەکان، وەک پەراوێز، پێکهێنەرەکانی پێشبینیکردنی گەڕانەوەی پشکن و ئاستی درێژخایەن و جێگیری هەر ڕێژەیەک دەبێت بە جیا مەزەندە بکرێت.",
+      "گەشەی قازانج ≈ گەشەی داهات + کاریگەریی گۆڕانکاریی پەراوێز؛ لە پشکە گەشەسەندووەکاندا، گۆڕانکاریی چەند یەکەیەک لە پەراوێز دەتوانێت کاریگەریی چەند وەرزی گەشەی داهات پووچەڵ بکاتەوە.",
+      "ئاست بەرامبەر بە گۆڕانکاری: فێرفێڵد و یان (Review of Accounting Studies, 2001) نیشانیان دا جیاکردنەوەی گەڕانەوەی دارایی بۆ سووڕی دارایی و پەراوێز بۆ پێشبینیکردنی ساڵی داهاتوو زانیاریی زیادەی نییە، بەڵام جیاکردنەوەی گۆڕانکاریی گەڕانەوەی دارایی بۆ گۆڕانکاریی سووڕ و گۆڕانکاریی پەراوێز بەسوودە.",
+      "ماوەی پشک: دەچۆ، سلۆن و سولەیمان (Review of Accounting Studies, 2004) نیشانیان دا نوسانی نرخ و بێتای پشک لەگەڵ ماوەی ناڕاستەوخۆی پشکەکە پەیوەندیی ئەرێنیی هەیە؛ پشکە گەشەسەندووەکان کە زۆربەی بەهاکەیان لە قازانجەکانی دوورمەودادایە، بەرامبەر بە گریمانەی مانەوەی پەراوێز هەستیارترن."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: پەراوێزەکان بۆ ئاستی ناوەند دەگەڕێنەوە",
+     "t": [
+      "فاما و فڕێنچ (Journal of Business, 2000) بەڵگەیان خستە ڕوو کە قازانجکردن لە ژینگەی کێبڕکێکاردا بۆ ئاستی ناوەند دەگەڕێتەوە؛ لە مۆدێلێکی ڕێکخستنی بەشەکیی سادەدا، خێرایی گەڕانەوەکە بە نزیکەی ٣٨ لەسەد لە ساڵێکدا مەزەندە کرا. ئەم گەڕانەوەیە ناڕاستەوخۆیە: کاتێک قازانجکردن لە خوار ناوەندە و کاتێک مەوداکەی لە ناوەند لە هەر ئاراستەیەکدا زیاترە، خێراتر ڕوودەدات.",
+      "هەمان توێژینەوە نیشانی دا گەڕانەوەی قازانجکردن بۆ ناوەند، گۆڕانکاریی پێشبینیکراو لە قازانجدا دروست دەکات؛ واتە پەراوێزێک کە زۆر بەرزتر لە ناوەندی مێژووییە، بە شێوەی ئاماری هەڵگری چاوەڕوانیی دابەزینە، مەگەر بەڵگەی پێکهاتەیی پێچەوانەی ئەوە بسەلمێنێت.",
+      "دەچۆ و هاوکارانی هەروەها نیشانیان دا ڕێژەی بەهای دەفتەری بۆ بازاڕ پێوەرێکی خاوی ماوەی پشکە و پێوەری ماوەکەی ئەوان هۆکاری بەهای دەفتەری بۆ بازاڕی فاما و فڕێنچ لەخۆ دەگرێت؛ ئەنجامەکە ئەوەیە کە شۆک بۆ چاوەڕوانیی قازانجە دوورمەوداکان، نرخی پشکی گەشەسەندوو زیاتر لە پشکی بەهای جێبەجێ دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: مۆدێلی سیناریۆیی پەراوێز بۆ پشکی گەشەسەندوو",
+     "t": [
+      "پەراوێزی ئێستا، ناوەندی پێنج ساڵە و پەراوێزی هاوپۆلەکان لە تەنیشت یەک بنووسن؛ مەودای پەراوێزی ئێستا لە ناوەند، قەبارەی مەترسیی گەڕانەوە نیشان دەدات.",
+      "ڕێڕەوی پەراوێز بە مۆدێلی ڕێکخستنی بەشەکی دروست بکەن: پەراوێزی ساڵی داهاتوو = پەراوێزی ئێستا − خێرایی گەڕانەوە × (پەراوێزی ئێستا − ناوەند).",
+      "گۆڕانکاریی پەراوێز بە جیا لە ئاستەکەی چاودێری بکەن؛ بەپێی بەڵگەی فێرفێڵد و یان، هەر ئەم گۆڕانکارییەیە کە بۆ پێشبینیکردنی قازانجکردنی ساڵی داهاتوو زانیاریی هەیە.",
+      "سێ سیناریۆ دروست بکەن: مانەوەی پەراوێز، گەڕانەوە بە خێرایی بنەڕەتی و گەڕانەوەی تەواو بۆ ناوەند؛ بۆ هەر سیناریۆیەک قازانج و بەها بە لێکدەری جێگیر حیساب بکەن تا کاریگەریی پوختی پەراوێز جیا بکرێتەوە.",
+      "پەراوێزی پوخت و پەراوێزی ناپوخت تێکەڵ مەکەن: بازدانی پەراوێزی ناپوختی مایکڕۆن لە ٥٦.٨ بۆ ٨٧.٠ لەسەد بە مەرج نییە هەمان گۆڕانکاری لە پەراوێزی پوختدا دروست بکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەستیاریی بەها بەرامبەر بە گەڕانەوەی پەراوێزی تەکنەلۆژیا",
+     "t": [
+      "هەنگاوی ١: مەودای پەراوێزی کەرتی تەکنەلۆژیا لە ناوەندی پێنج ساڵە ٧.٤ یەکەی لەسەدییە؛ واتە پەراوێزی ئەمڕۆ ٢٨.٥٧ لەسەد بەرزتر لە ناوەندە.",
+      "هەنگاوی ٢: ئەگەر داهات جێگیر بمێنێتەوە و پەراوێز بە جارێک بۆ ناوەند بگەڕێتەوە، قازانج ٢٢.٢٢ لەسەد کەمدەبێتەوە؛ بە لێکدەری جێگیر، بەهاش بە هەمان ئەندازە دادەبەزێت.",
+      "هەنگاوی ٣: بە خێرایی گەڕانەوەی ٣٨ لەسەد لە ساڵێکدا، پەراوێزی چاوەڕوانکراوی ساڵی یەکەم ٣٠.٤٩ لەسەد و ساڵی دووەم ٢٨.٧٥ لەسەد دەبێت؛ کاریگەریی ساڵی یەکەم لەسەر قازانج بە داهاتی جێگیر -٨.٤٤ لەسەد دەبێت.",
+      "هەنگاوی ٤: کۆمپانیای گەشەسەندووی گریمانەیی بە داهاتی ١٠ ملیار دۆلار و گەشەی گریمانەیی ٢٠ لەسەد، ساڵی داهاتوو ١٢ ملیار داهاتی دەبێت. بە پەراوێزی جێگیری ٣٣.٣ لەسەد قازانج ٣.٩٩٦ ملیار و بە پەراوێزی ٣٠.٤٩ لەسەد قازانج ٣.٦٥٨٨ ملیارە؛ بە P/Eی گریمانەیی ٣٠، بەها ١١٩.٨٨ بەرامبەر بە ١٠٩.٧٦ ملیار دۆلار و جیاوازیی ١٠.١٢ ملیار دۆلارە.",
+      "هەنگاوی ٥: قازانجی ئەمساڵی کۆمپانیا گریمانەییەکە بە پەراوێزی ٣٣.٣ لەسەد ٣.٣٣ ملیار دۆلارە؛ گەشەی قازانج لە سیناریۆی گەڕانەوەی بنەڕەتیدا لە جیاتی ٢٠ لەسەد تەنیا ٩.٨٧ لەسەد دەبێت و گۆڕانکاریی پەراوێز نزیکەی نیوەی گەشەی داهات دەخوات.",
+      "هەنگاوی ٦: هێزی پەراوێز لە مایکڕۆندا: داهات ٤.٦٦ هێندە بوو، بەڵام قازانجی ناپوخت لە ٧.٧٥ بۆ ٥٥.٣٤ ملیار دۆلار، واتە ٧.١٤ هێندە، گەیشت. لێکدەری پەراوێز ١.٥٣یە (بازدانی ٣٠.٢ یەکە) و ئەنجامی لێکدانی ٤.٦٦ لە ١.٥٣، واتە ٧.١٣، نزیکەی هەمان گەشەی قازانجی ناپوخت دووبارە دەکاتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "پەراوێزی پێوانەیی بە هەمیشەیی مەزانن: بەڵگەی فاما و فڕێنچ نیشانی دەدات قازانجکردنی دوور لە ناوەند خێراتر دەگەڕێتەوە. کاردانەوەی نەرێنیی دوای بازاڕی پشکی مایکڕۆن، لەگەڵ بوونی بازدانی پەراوێز، نیشانی دەدات بازاڕ مانەوەی پەراوێز بە جیا نرخاندن دەکات.",
+      "جێگیر ڕاگرتنی لێکدەری P/E هاوکات لەگەڵ دابەزینی پەراوێز، مەترسییەکە کەم مەزەندە دەکات؛ دەچۆ و هاوکارانی نیشانیان دا نوسانی نرخ و بێتا لەگەڵ ماوەی پشک زیاد دەکات، و ئەگەر دابەزینی پەراوێز لەگەڵ پەستانی لێکدەردا بێت، دوو کاریگەرییەکە لەسەر یەک کۆ دەبنەوە.",
+      "ناوەندی پێنج ساڵە ڕەنگە بۆ پیشەسازییەک کە پێکهاتەکەی گۆڕاوە، پێوەرێکی گونجاو نەبێت؛ ئاستی جێگیری درێژخایەن لەگەڵ هاوپۆلەکان و نەخشی مێژوویی ڕێژەکان، بەو شێوەیەی نیسیم و پەنمەن پێشنیاری دەکەن، بپێون.",
+      "ژمارەکانی کۆمپانیا گریمانەییەکەی نموونەکە تەنیا بۆ نیشاندانی میکانیزمەکەیە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گەشەی قازانجتان بۆ گەشەی داهات و گۆڕانکاریی پەراوێز جیا کردووەتەوە؟",
+    "مەودای پەراوێزی ئێستا لە ناوەندی پێنج ساڵە و هاوپۆلەکانتان حیساب کردووە؟",
+    "ڕێڕەوی پەراوێزتان بە خێرایی گەڕانەوەی دیاریکراو، نەک جێگیر مانەوە، مۆدێل کردووە؟",
+    "پەراوێزی ناپوخت، کارگێڕی و پوختتان بە جیا لە یەک لێک داوەتەوە؟",
+    "کاریگەریی هاوکاتی دابەزینی پەراوێز و پەستانی لێکدەرتان لە سیناریۆی خراپدا لەبەرچاو گرتووە؟"
+   ],
+   "mistakes": [
+    "پێشبینیکردنی پەراوێزی پێوانەیی بۆ ساڵانی داهاتوو.",
+    "پاڵدانی هەموو گەشەی قازانج بۆ گەشەی داهات.",
+    "بەراوردکردنی پەراوێزی ناپوختی کۆمپانیایەک لەگەڵ پەراوێزی پوختی پێوەر.",
+    "پشتگوێخستنی ماوەی بەرزی پشکی گەشەسەندوو لە هەستیاری بەرامبەر بە گۆڕانکاریی چاوەڕوانییەکان."
+   ],
+   "terms": [
+    [
+     "Net Profit Margin",
+     "ڕێژەی قازانجی پوخت بۆ داهات."
+    ],
+    [
+     "Mean Reversion in Profitability",
+     "ئاراستەی قازانجکردن بۆ گەڕانەوە بۆ ناوەند لە ژینگەی کێبڕکێکاردا."
+    ],
+    [
+     "Implied Equity Duration",
+     "پێوەری ماوەی پشک کە نیشان دەدات بەهای پشک تا چ ڕادەیەک بەستراوەتەوە بە ڕۆیشتنی پارەی دوورمەودا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1616,5 +1792,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:25:50+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:26:05+00:00"
+  }
  }
 }

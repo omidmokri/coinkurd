@@ -441,6 +441,94 @@
      "آزمودن چندین فرضیه یا نسخه که احتمال یافتن نتیجهٔ معنادار تصادفی را بالا می‌برد و آستانهٔ سخت‌تری می‌طلبد."
     ]
    ]
+  },
+  "en": {
+   "title": "Minimum number of trades required to trust the result: Confidence interval of the expected value of a system",
+   "dek": "An educational guide on quantifying uncertainty in the expected value of a trading system: Learn how the standard error of the R-mean shrinks with the number of trades, how a confidence interval is constructed, and the minimum number of trades required for its lower bound to exceed zero.",
+   "sections": [
+    {
+     "h": "Context: One season, two completely different regimes",
+     "t": [
+      "The S&P 500 index fell 11.6% from its October 6, 2026 record through November 20, and was still 9.5% below that record on December 10. Trefis research shows that since 1928, this index has pulled back at least 10% from its record 27 times; 26 cases have concluded, and all 26 reached a new record.",
+      "Only a few weeks later, the picture changed: The S&P 500 closed at 7349.16 on December 21 with a one-week return of 5.22%, and the VIX index recorded a one-month change of -52.63% with a 17.0 unit shift. Bitcoin, however, recorded a one-month return of -21.6% and a one-year return of -45.8% at $48033.77 on December 22.",
+      "The message of these data for evaluating a trading system is clear: A few dozen trades, all recorded within a single market regime, can provide a highly optimistic or pessimistic picture of the system. The main question is with what precision the estimated expected value has been measured."
+     ]
+    },
+    {
+     "h": "Concept: Expected value is an estimate, not a definitive number",
+     "t": [
+      "Expectancy is the average profit or loss per trade in terms of R; R represents the initial risk amount of each trade. When calculating the mean of n trades, we have only seen one sample of the distribution of possible outcomes. The standard error of this mean is equal to σ/√n, where σ is the standard deviation of the trade results.",
+      "The 95% confidence interval for the expected value is E ± z·σ/√n. The value of z in the standard normal distribution is approximately 1.96, meaning 95% of the area under the normal curve lies within 1.96 standard deviations of the mean. If the lower bound of this interval is above zero, it can be said that the system is statistically positive with confidence.",
+      "By solving the inequality E − z·σ/√n > 0 for n, the minimum number of trades is obtained: n > (z·σ/E)². This means the required sample size grows with the square of the \"volatility-to-edge\" ratio; half the edge requires four times the trades."
+     ]
+    },
+    {
+     "h": "Research evidence: Stricter thresholds, correlation, and unseen events",
+     "t": [
+      "Harvey, Liu, and Zhu (Review of Financial Studies, 2016) showed that due to extensive data mining, common significance criteria are no longer sufficient, and a new factor must cross a t-statistic threshold greater than 3.0. They argue that most claimed findings in financial economics are likely false. A trader who has tested dozens of versions of a system is in this exact multiple-testing situation.",
+      "Andrew Lo (Financial Analysts Journal, 2002) showed that the presence of serial correlation in monthly returns can inflate the annual Sharpe ratio of a hedge fund by more than 65%. The same logic applies to the consecutive trades of a system: when results are dependent, the number of independent observations is fewer than the number of trades, and the true standard error is larger.",
+      "Tuyl, Gerlach, and Mengersen (International Statistical Review, 2009) examined the \"Rule of Three\": when no event has occurred in n trials, 3/n is the approximate 95% upper bound for the probability of that event. This rule is an important reminder for systems that have not yet shown a large loss or failure: the absence of failure in a small sample is not a sign of zero risk."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps to a reliable number",
+     "t": [
+      "Step one: Record the result of each trade in terms of R, after deducting commissions and slippage, and calculate the mean and standard deviation from this series.",
+      "Step two: Construct the confidence interval with z equal to 1.96; using the shortcut of 2 instead, according to the same reference, actually gives a 95.4% interval.",
+      "Step three: If you have tested multiple versions of the system, use a t-threshold greater than 3.0 instead of 1.96.",
+      "Step four: Check the correlation of consecutive results; if trades occur in clusters of the same direction, assume the effective sample size is smaller than the number of trades."
+     ]
+    },
+    {
+     "h": "Example on today's data: A hypothetical system with a 50% win rate and 1.5R profit",
+     "t": [
+      "Step 1, expected value and volatility: Consider a hypothetical system with a win probability of 0.5, a profit of 1.5R on a winning trade, and a loss of 1R on a losing trade. The expected value is 0.25R. For a Bernoulli distribution, the variance is p(1−p)(W+L)² which is 1.5625, and the standard deviation, the square root of that, is 1.25R: the square root of p(1−p) is 0.5, and multiplying it by 2.5 gives 1.25, and 1.25 squared is 1.5625.",
+      "Step 2, confidence interval with 25 trades: The standard error is 1.25 divided by 5, which is 0.25, and the half-width of the interval is 0.49. The 95% interval is from -0.24R to 0.74R; meaning with 25 trades, one cannot even claim the system is positive.",
+      "Step 3, with 100 trades: The standard error becomes 0.125 and the half-width 0.245; the interval is from 0.005R to 0.495R, and the lower bound barely crosses zero. The t-statistic in this case is 2, which is lower than the 3.0 threshold of Harvey et al.",
+      "Step 4, minimum number of trades: With z equal to 1.96, the z·σ/E ratio is 9.8 and its square is 96.04; meaning about 96 trades just for the significance boundary. With a 3.0 threshold, this ratio is 15 and requires 225 trades. If we consider the effect of correlation as in Lo's example, an apparent t-statistic of 3.0 might actually be about 1.82.",
+      "Step 5, Rule of Three on market data: In the 26 concluded S&P 500 corrections, no case remained without returning to the record. With the Rule of Three, the 95% upper bound for the probability of a \"correction that does not return\" is still 11.54%, not zero."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The formulas above assume trade results are independent and come from a constant distribution. The data in this very chapter shows that the market regime can change in a few weeks; therefore, 100 trades recorded in one regime do not replace 100 trades across various regimes.",
+      "The R-distribution in most systems is skewed: a few large trades make up the bulk of the profit. In this case, the normal approximation is not accurate with a small sample, and it is better to check the confidence interval using resampling methods as well.",
+      "No number in this article is about the profitability of a specific system or market, and all inputs are hypothetical. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record results in terms of R and after deducting costs.",
+    "Report the mean, standard deviation, and standard error together.",
+    "Use the lower bound of the confidence interval as the criterion, not the mean itself.",
+    "If you have tested multiple versions, use a t-threshold higher than 3.0.",
+    "Check the correlation of consecutive results and the diversity of the market regime in the sample."
+   ],
+   "mistakes": [
+    "Judging a system with 20 or 30 trades and without a confidence interval.",
+    "Interpreting the absence of failure in a small sample as the absence of risk.",
+    "Counting simultaneous and same-direction trades as independent observations.",
+    "Using 1.96 after testing dozens of versions of the system."
+   ],
+   "terms": [
+    [
+     "Expectancy",
+     "The average result of each trade in terms of R, i.e., a multiple of the initial risk."
+    ],
+    [
+     "Standard Error",
+     "The standard deviation of the mean estimate, calculated as σ/√n, which decreases as the sample increases."
+    ],
+    [
+     "Rule of Three",
+     "If no event has occurred in n trials, 3/n is the approximate 95% upper bound of its probability."
+    ],
+    [
+     "Multiple Testing",
+     "Testing multiple hypotheses or versions, which increases the probability of finding a random significant result and requires a stricter threshold."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2127,5 +2215,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:23:28+00:00"
+  }
  }
 }

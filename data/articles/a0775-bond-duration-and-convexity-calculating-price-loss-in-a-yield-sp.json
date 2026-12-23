@@ -441,6 +441,176 @@
      "اوراق بدون کوپن؛ اوراقی که تنها یک پرداخت در سررسید دارند و دیرش مکالی آن‌ها برابر سررسید است."
     ]
    ]
+  },
+  "en": {
+   "title": "Bond Duration and Convexity: Calculating Price Loss in a Yield Spike with a Numerical Example",
+   "dek": "Educational Guide on Quantifying Bond Price Loss in a Yield Spike: Calculate Modified Duration and Convexity step-by-step on today's 10-year and 2-year Treasury yields and measure the approximation error against the exact price.",
+   "sections": [
+    {
+     "h": "Market Context: Yields Near 5 Percent and the Rate-Hike Cycle",
+     "t": [
+      "On December 9, 2026, the Federal Reserve raised the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent. In this environment, the 10-year Treasury yield stood at 4.98 percent and the 2-year yield at 4.81 percent on December 18, and according to data recorded on the website, the 10-year yield reached 5.02 percent on December 21.",
+      "Intraday volatility has also been significant: on December 1, following the release of economic data, the 10-year yield rose from 5.007 to 5.031 percent and the 2-year yield from 4.802 to 4.832 percent, while the 30-year bond yield stood at 5.31 percent a day earlier. The Dollar Index also closed at 106.16 on December 21, with a one-year return of 7.85 percent."
+     ]
+    },
+    {
+     "h": "Concept: Duration as a Linear Approximation and Convexity as a Curvature Correction",
+     "t": [
+      "Macaulay Duration is the weighted average time to receive a bond's cash flows. Ingersoll, Skelton, and Weil in their classic review (1978, JFQA) note that the most significant source of government bond risk is price volatility arising from interest rate changes, and longer-term bonds typically experience larger price changes; duration is an attempt to quantify this qualitative proposition.",
+      "Modified Duration equals Macaulay Duration divided by one plus the period yield, giving the percentage price change per one percentage point change in yield. Because the price-yield relationship is curved, this linear approximation incurs errors during large shocks; convexity, the second derivative of price with respect to yield, corrects this error: the percentage price change is approximately equal to the negative modified duration multiplied by the yield change plus half of convexity multiplied by the squared yield change.",
+      "The root of this idea traces back to Redington (1952), who described a portfolio as \"immunized\" if the first derivative of its value with respect to the interest rate is zero, and measured the stability of this immunization with the second derivative—precisely what we call convexity today."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Contribution of Convexity to Bond Price Changes",
+     "t": [
+      "Brooks and Livingston (1992, Financial Practice and Education) showed that the relative importance of convexity increases as rates fall and decreases as rates rise. In their terms, convexity is small compared to duration for short-term bonds, but can be large relative to duration for long-term bonds.",
+      "The implication of this finding for today's market is clear: at a yield level near 5 percent, convexity explains a smaller share of price changes than in low-rate periods; yet for long maturities and large shocks, omitting it still introduces a noticeable error.",
+      "Ingersoll and colleagues also note that high-coupon bonds, due to the receipt of intermediate cash flows, exhibit lower volatility than low-coupon bonds of the same maturity; thus, maturity alone is not a measure of interest rate risk."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Steps to Estimate Loss in a Yield-Spike Scenario",
+     "t": [
+      "Convert the annual yield to a per-period yield (for Treasury bonds with semi-annual payments, divide by two).",
+      "Calculate modified duration and convexity; for zero-coupon bonds, Macaulay duration equals maturity, making the calculation simpler.",
+      "Estimate the approximate loss using the duration term and the convexity term, and for large shocks, compare it against exact repricing."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: A 100 Basis Point Spike on the 5.02 Percent Yield",
+     "t": [
+      "Step 1, per-period yield: For a 10-year zero-coupon bond with a 5.02 percent yield and semi-annual compounding, the per-period yield is 0.0251 and the per-period discount factor is 1.0251.",
+      "Step 2, duration and convexity: Modified duration equals 10 divided by 1.0251, which is 9.755. The convexity of a zero-coupon bond equals maturity multiplied by maturity plus half a year, divided by the squared discount factor, yielding 99.92.",
+      "Step 3, approximate loss in a hypothetical 1 percentage point shock: The duration term gives a 9.755 percent loss and the convexity term offsets it by 0.4996 percent; the approximate loss is 9.255 percent. In the opposite direction, a 1 percentage point drop in yield generates a gain of about 10.25 percent; this asymmetry is the benefit of convexity.",
+      "Step 4, exact price: With the new yield of 6.02 percent, the per-period yield becomes 0.0301. With 20 semi-annual periods, the ratio of the new price to the old price equals the 20th power of the ratio of 1.0251 to 1.0301. Through successive squaring, this ratio is 0.90727071 and the exact loss is 9.27 percent; the duration-only approximation error is about 0.48 percentage points and the approximation error with convexity is only about 0.02 percentage points.",
+      "Step 5, comparison with the 2-year bond: With a yield of 4.81 percent, the modified duration of a 2-year zero-coupon bond is 1.953 and its convexity is 4.768; the approximate loss in the same shock is only 1.929 percent. On a hypothetical 100,000 USD position, the 10-year loss is about 9270 USD and the 2-year loss is about 1929 USD."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Both duration and convexity assume that the yield curve shifts in a parallel manner. In practice, on December 1, the 2-year yield rose by 0.03 percentage points and the 10-year yield by 0.024 percentage points; differences that, in large shocks, turn yield curve slope changes into a distinct risk.",
+      "The above example is for zero-coupon bonds; coupon bonds have a shorter duration than their maturity, and callable bonds may exhibit negative convexity. Furthermore, the effects of the passage of time and coupon income are not factored into this calculation. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have converted the annual yield to a per-period yield matching the payment frequency.",
+    "I have used modified duration, not Macaulay duration, to estimate the percentage price change.",
+    "For shocks larger than several tens of basis points, I have included the convexity term.",
+    "I have compared the approximation result with exact repricing at least once.",
+    "I have measured yield curve slope risk separately from parallel shift risk."
+   ],
+   "mistakes": [
+    "Equating maturity with duration for coupon-bearing bonds.",
+    "Using the linear duration approximation for large yield shocks while ignoring convexity.",
+    "Forgetting to divide the annual yield by the number of payment periods per year.",
+    "Assuming a parallel shift of the curve during a period when short and long yields move differently."
+   ],
+   "terms": [
+    [
+     "Modified Duration",
+     "Modified duration; the approximate percentage price change per one percentage point change in yield."
+    ],
+    [
+     "Convexity",
+     "Convexity; the second derivative of price with respect to yield that measures the curvature of the price-yield relationship."
+    ],
+    [
+     "Immunization",
+     "Immunization; matching the duration of assets and liabilities such that the first derivative of net worth with respect to the interest rate becomes zero."
+    ],
+    [
+     "Zero-Coupon Bond",
+     "Zero-coupon bonds; bonds that have only a single payment at maturity and whose Macaulay duration equals their maturity."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دیرش (Duration) و تحدب (Convexity)ی قەرزەکان: ژمێرکاریی زیانی نرخ لە بازدانی سووددا بە نموونەی ژمارەیی",
+   "dek": "فێرکاریی پێوانەکردنی زیانی نرخی قەرزەکان لە بازدانی سووددا: دیرشی ڕاستکراوە و تحدب لەسەر سوودی ئەمڕۆی قەرزە ١٠ ساڵییەکان و ٢ ساڵییەی خەزێنە هەنگاو بە هەنگاو ژمێرە بکەن و هەڵەی نزیککردنەوەکە بە نرخی ورد بپێون.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتەکە: سوودی نزیکەی ٥ درصد و سووڕی بەرزکردنەوەی ڕێژەکان",
+     "t": [
+      "فیدڕال ڕەزەڤ لە ٩ی کانوونی یەکەمی ٢٠٢٦ مەودای ئامانجی ڕێژەی سوودی فیدڕالی ١/٤ یەکەدی درصد بەرز کردەوە و گەیاندە ٤ تا ٤-١/٤ درصد. لە هەمان فەزادا سوودی قەرزە ١٠ ساڵییەکانی خەزێنە لە ١٨ی کانوونی یەکەمدا ٤.٩٨ درصد و سوودی قەرزە ٢ ساڵییەکە ٤.٨١ درصد بوو، و بەپێی داتاکانی تۆمارکراو لە ماڵپەڕەکەدا، سوودی ١٠ ساڵیی لە ٢١ی کانوونی یەکەمدا گەیشتە ٥.٠٢ درصد.",
+      "نوسانی ناو ڕۆژیش بەرچاو بووە: لە ١ی کانوونی یەکەمدا سوودی ١٠ ساڵیی دوای بڵاوبوونەوەی داتا ئابوورییەکان لە ٥.٠٠٧ بۆ ٥.٠٣١ درصد و سوودی ٢ ساڵیی لە ٤.٨٠٢ بۆ ٤.٨٣٢ درصد بەرز بووەوە، لە کاتێکدا سوودی قەرزە ٣٠ ساڵییەکان یەک ڕۆژ پێش ئەوە ٥.٣١ درصد بوو. هەروەها نیشاندەری دۆلار لە ٢١ی کانوونی یەکەمدا لە ١٠٦.١٦ داخرا و سوودی یەک ساڵیی ئەوە ٧.٨٥ درصدە."
+     ]
+    },
+    {
+     "h": "موشتەق: دیرش وەک نزیککردنەوەی هێڵی و تحدب وەک ڕاستکردنەوەی چەماوەیی",
+     "t": [
+      "دیرشی مکالی (Macaulay Duration) تێکڕای کێشکراوی کاتی وەرگرتنی قەبارە پارەی نەختینەی قەرزەکانە. ئینگەرصول، ئێسکڵتۆن و ویل لە پێداچوونەوە کلاسیکییەکەی خۆیاندا (١٩٧٨، JFQA) بیرخستنەوە دەکەن کە گرنگترین سەرچاوەی مەترسیی قەرزە دەوڵەتییەکان نوسانی نرخە کە لە گۆڕانی ڕێژەی سوودەوە سەرچاوە دەگرێت و قەرزە ماوەدرێژەکان بە گشتی گۆڕانی نرخی گەورەتریان هەیە؛ دیرش هەوڵێکە بۆ پێوانەکردنی هەمان دەستەواژەی ڕێژەیی.",
+      "دیرشی ڕاستکراوە (Modified Duration) یەکسانە بە دیرشی مکالی دابەش کراو بەسەر یەک کۆکردنەوەی سوودی هەر خولێکدا و سەدی گۆڕانی نرخ بە بەرامبەر هەر یەک یەکەدی درصدی گۆڕانی سوود دەدات. لەبەر ئەوەی پەیوەندیی نێوان نرخ و سوود چەماوەیییە، ئەم نزیککردنەوە هێڵییە لە بازدانە گەورەکاندا هەڵەی هەیە؛ تحدب، واتە مشتی دووەمی نرخ بەراورد بە سوود، ئەم هەڵەیە ڕاست دەکاتەوە: سەدی گۆڕانی نرخ بە نزیکەیی یەکسانە بە نێگەتیوی دیرشی ڕاستکراوە لێکدراوی گۆڕانی سوود کۆکردنەوەی نیوەی تحدب لێکدراوی دووجای گۆڕانی سوود.",
+      "بنەمای ئەم بیرۆکەیە دەگەڕێتەوە بۆ ڕێدینگتۆن (١٩٥٢) کە صندوقێکی بە «پارێزراو» (Immunized) وەسف کرد ئەگەر مشتی یەکەمی بەهای ئەو صندوقە بەرامبەر ڕێژەی سفر بێت و سەقامگیریی ئەم پارێزراوییەی بە مشتی دووەم پێوا؛ هەمان ئەو شتەی کە ئەمڕۆ پێی دەڵێین تحدب."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: پشکی تحدب لە گۆڕانی نرخی قەرزەکاندا",
+     "t": [
+      "بروکس و لیڤینگستۆن (١٩٩٢، Financial Practice and Education) نیشانیان دا کە گرنگیی ڕێژەییی تحدب لەگەڵ دابەزینی ڕێژەی سوودەکان زیاد دەکات و لەگەڵ بەرزبوونەوەیان کەم دەکاتەوە. بە پێناسەی ئەوان، بۆ قەرزە کورتخایەنەکان تحدب لە بەراورد لەگەڵ دیرش بچووکە، بەڵام بۆ قەرزە ماوەدرێژەکان دەتوانێت لە بەراورد لەگەڵ دیرش گەورە بێت.",
+      "دەرئەنجامی ئەم دۆزینەوەیە بۆ بازاڕی ئەمڕۆ ڕوونە: لە ئاستی سوودی نزیکەی ٥ درصددا، تحدب پشکی کەمتر لە گۆڕانی نرخ ڕوون دەکاتەوە بەراورد بە سەردەمەکانی کاتی سوودی نزم؛ بەڵام بۆ ماوەکانی پێگەیشتنی درێژ و بازدانە گەورەکان، لابردنی هێشتا هەڵەیەکی بەرچاو دروست دەکات.",
+      "ئینگەرصول و هاوکارانیشی بیرخستنەوە دەکەن کە قەرزەکانی خاوەن کوپۆنی بەرز بەهۆی وەرگرتنی قەبارە پارەی نەختینەی ناوەندییەوە، نوسانی کەمتر لە قەرزە کوپۆننزمەکانی خاوەن ماوەی پێگەیشتنی یەکترسان هەن؛ کەواتە ماوەی پێگەیشتن بە تەنها پێوەری مەترسیی سوود نییە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ هەنگاوی مەزەندەکردنی زیان لە سیناریۆی بازدانی سووددا",
+     "t": [
+      "سوودی ساڵانە بگۆڕن بۆ سوودی هەر خولێک (بۆ قەرزە خەزێنەییەکان بە پێدانی شەش مانگی، دابەشکردن بەسەر دوودا).",
+      "دیرشی ڕاستکراوە و تحدب ژمێرە بکەن؛ بۆ قەرزە بێ‌کوپۆنەکان (Zero-Coupon) دیرشی مکالی یەکسانە بە ماوەی پێگەیشتن و ژمێرکارییەکە ئاسانتر دەبێت.",
+      "زیانی نزیکەیی بە بڕگەی دیرش و بڕگەی تحدب مەزەندە بکەن و بۆ بازدانە گەورەکان، ئەو بەراورد بکەن لەگەڵ نرخدانەوەی ورد."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: بازدانی ١٠٠ یەکەدی بنەڕەتی لەسەر سوودی ٥.٠٢ درصد",
+     "t": [
+      "هەنگاوی ١، سوودی هەر خولێک: بۆ قەرزە بێ‌کوپۆنە ١٠ ساڵییەکان بە سوودی ٥.٠٢ درصد و تێکەڵکردنی شەش مانگی، سوودی هەر خولێک ٠.٠٢٥١ و ضریبی داشکانی هەر خولێک ١.٠٢٥١ە.",
+      "هەنگاوی ٢، دیرش و تحدب: دیرشی ڕاستکراوە یەکسانە بە ١٠ دابەش کراو بەسەر ١.٠٢٥١ واتە ٩.٧٥٥. تحدبی قەرزە بێ‌کوپۆنەکان یەکسانە بە ماوەی پێگەیشتن لێکدراوی ماوەی پێگەیشتن کۆکردنەوەی نیوە ساڵ، دابەش کراو بەسەر دووجای ضریبی داشکاندا کە ٩٩.٩٢ بەدەست دێت.",
+      "هەنگاوی ٣، زیانی نزیکەیی لە بازدانی خەیاڵیی ١ یەکەدی درصیدا: بڕگەی دیرش زیانێکی ٩.٧٥٥ درصدی دەدات و بڕگەی تحدب ٠.٤٩٩٦ درصد لەو زیانە قەرەبوو دەکاتەوە؛ زیانی نزیکەیی ٩.٢٥٥ درصدە. لە ئاڕاستەی پێچەوانەدا، دابەزینی ١ یەکەدی درصدی سوود سوودێکی نزیکەی ١٠.٢٥ درصد دروست دەکات؛ ئەم نەبوونی هاوسەنگییە هەمان سوودی تحدبە.",
+      "هەنگاوی ٤، نرخی ورد: لەگەڵ سوودی نوێی ٦.٠٢ درصد، سوودی هەر خولێک دەبێتە ٠.٠٣٠١. بە ٢٠ خولی شەش مانگی، ڕێژەی نرخی نوێ بۆ کۆن یەکسانە بە توانی ٢٠ی ڕێژەی ١.٠٢٥١ بۆ ١.٠٣٠١. بە دووجاگریی بەدوای یەکدا، ئەم ڕێژەیە ٠.٩٠٧٢٧٠٧١ و زیانی ورد ٩.٢٧ درصدە؛ هەڵەی نزیککردنەوەی دیرش بە تەنها نزیکەی ٠.٤٨ یەکەدی درصد و هەڵەی نزیککردنەوە لەگەڵ تحدب تەنها نزیکەی ٠.٠٢ یەکەدی درصدە.",
+      "هەنگاوی ٥، بەراورد لەگەڵ ٢ ساڵییەکان: لەگەڵ سوودی ٤.٨١ درصد، دیرشی ڕاستکراوەی قەرزە بێ‌کوپۆنە ٢ ساڵییەکان ١.٩٥٣ و تحدبەکەی ٤.٧٦٨ە؛ زیانی نزیکەیی لە هەمان بازداندا تەنها ١.٩٢٩ درصدە. لەسەر پێگەی خەیاڵیی ١٠٠,٠٠٠ دۆلاری، زیانی ١٠ ساڵیی نزیکەی ٩٢٧٠ دۆلار و زیانی ٢ ساڵیی نزیکەی ١٩٢٩ دۆلارە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بەدور بگرین",
+     "t": [
+      "دیرش و تحدب هەردوکیان پێشبینی دەکەن کە چەماوەی سوود بە شێوەیەکی هاوتەریب جووڵە بکات. لە کردوودا، لە ١ی کانوونی یەکەمدا سوودی ٢ ساڵیی ٠.٠٣ یەکەدی درصد و سوودی ١٠ ساڵیی ٠.٠٢٤ یەکەدی درصد بەرز بووەوە؛ ئەو جیاوازییانەی کە لە بازدانە گەورەکاندا، گۆڕانی لارایی چەماوەکە دەگۆڕێت بۆ مەترسییەکی جیاواز.",
+      "نموونەی سەرەوە بۆ قەرزە بێ‌کوپۆنەکانە؛ قەرزە کوپۆندارەکان دیرشی کەمتر لە ماوەی پێگەیشتنیان هەیە و قەرزەکانی خاوەن بژاردەی گەڕاندنەوە ڕەنگە تحدبی نێگەتیویان هەبێت. هەروەها کاریگەریی تێپەڕبوونی کات و داهاتی کوپۆن لەم ژمێرکارییەدا لەبەر نەگیراوە. ئەم بابەتە فێرکارییە، ئامۆژگاریی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سوودی ساڵانەم گۆڕیوە بۆ سوودی هەر خولێک بەپێی خشتەی پێدان.",
+    "دیرشی ڕاستکراوە، نەک دیرشی مکالی، بەکار هێناوە بۆ مەزەندەکردنی سەدی گۆڕانی نرخ.",
+    "بۆ بازدانە گەورەتر لە چەند دەیەیەک یەکەدی بنەڕەتی، بڕگەی تحدبم زیاد کردوە.",
+    "ئەنجامی نزیککردنەوەکەم بە کەمترین یەک جار لەگەڵ نرخدانەوەی ورددا بەراورد کردوە.",
+    "مەترسیی گۆڕانی لارایی چەماوەم بە جیا لە مەترسیی جووڵەی هاوتەریب پێواوە."
+   ],
+   "mistakes": [
+    "بە یەکگرتنی ماوەی پێگەیشتن لەگەڵ دیرش بۆ قەرزە کوپۆندارەکان.",
+    "بەکارهێنانی نزیککردنەوەی هێڵیی دیرش بۆ بازدانە گەورەکانی سوود و لەبەرنەگرتنی تحدب.",
+    "لەبیرکردنی دابەشکردنی سوودی ساڵانە بەسەر ژمارەی خولی پێدانەکاندا لە ساڵدا.",
+    "گریمانەی جووڵەی هاوتەریبی چەماوە لەو خولەی کە سوودە کورتخایەن و درێژخایەنەکان بە جیاواز جووڵە دەکەن."
+   ],
+   "terms": [
+    [
+     "Modified Duration",
+     "دیرشی ڕاستکراوە؛ سەدی گۆڕانی نزیکەیی نرخ بەرامبەر هەر یەک یەکەدی درصدی گۆڕانی سوود."
+    ],
+    [
+     "Convexity",
+     "تحدب؛ مشتی دووەمی نرخ بەراورد بە سوود کە چەماوەییی پەیوەندیی نرخ و سوود دەتنرخێنێت."
+    ],
+    [
+     "Immunization",
+     "پارێزگاریکردن؛ گونجاندنی دیرشی دارایی و قەرز بە جۆرێک کە مشتی یەکەمی بهای پاک بەرامبەر ڕێژەی سفر ببێتەوە."
+    ],
+    [
+     "Zero-Coupon Bond",
+     "قەرزە بێ‌کوپۆنەکان؛ ئەو قەرزانەی کە تەنها یەک پێدانیان لە کاتی پێگەیشتن هەیە و دیرشی مکالیی ئەوان یەکسانە بە ماوەی پێگەیشتن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1602,5 +1772,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:12:24+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:12:33+00:00"
+  }
  }
 }

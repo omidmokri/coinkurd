@@ -380,6 +380,90 @@
      "تفاوت نرخ بهرهٔ واقعی دو کشور که انگیزهٔ جابه‌جایی سرمایه را پس از تعدیل تورم نشان می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of US Real Interest Rate Changes on Order Flow in Yen",
+   "dek": "An educational guide on quantifying the chain of \"US real interest rate -> real rate differential with Japan -> order flow -> USD/JPY\" using data from the Bank of Japan rate hike week, research coefficients of order flow, and step-by-step calculation of carry trade cost.",
+   "sections": [
+    {
+     "h": "Context: Bank of Japan's Rate Hike to 1.5 Percent and a Yen That Did Not Strengthen",
+     "t": [
+      "On December 18, 2026, the Bank of Japan raised its policy rate by 25 basis points to 1.50% with a 7-2 vote, marking the highest level since 1995. However, after touching approximately 160.916, USD/JPY rebounded to around 161.40, and the Japanese 10-year bond yield reached 2.6939%.",
+      "Two days prior, the yen had dropped below 162 against the dollar, near levels that prompted Japan and the US in July to coordinate purchases of over 15 trillion yen (approximately 96 billion USD). The Federal Reserve also lowered the rate to 4 to 4.25 percent on December 9, and analysts estimate the US-Japan rate gap to be around 2.75 points.",
+      "Site data shows USD/JPY closed at 161.684 on December 22, gaining 1.64% over the month; the US Dollar Index stands at 106.16 and the US 10-year yield is at 5.02%."
+     ]
+    },
+    {
+     "h": "Concept: Why Real Rates, and Why Order Flow",
+     "t": [
+      "The real interest rate is the yield adjusted for expected inflation. For a Japanese investor choosing between domestic and US bonds, the real rate differential is a better indicator than the nominal differential because it neutralizes the differing inflation rates of the two countries.",
+      "Engle showed that the currencies of countries with high real interest rates are stronger than what can be explained by rate expectations; meaning that currency risk premia and rate differentials have a complex relationship, and the real rate differential alone does not determine the exchange rate level.",
+      "The missing link is order flow: net purchases initiated by traders. Evans and Lyons showed that order flow determines the exchange rate because it transmits information. A change in the real rate first alters investor behavior and then reaches prices through the channel of order flow."
+     ]
+    },
+    {
+     "h": "Research Evidence: Order Flow Price Coefficient and Carry Unwind Risk",
+     "t": [
+      "In the Evans and Lyons model for daily changes of the German mark/dollar, the coefficient of determination was over 60 percent, and every 1 billion USD of net dollar buying pushed the dollar price up by about 0.5%. This coefficient was estimated for the mark and its sample period, and for today's yen, it only indicates an order of magnitude.",
+      "Brunnermeier, Nagel, and Pedersen showed that currency movement between high-yield and low-yield currencies exhibits negative skewness, carry traders are exposed to crash risk, and funding liquidity indicators predict exchange rate movements. The yen, as a classical funding currency, surges during the sudden unwinding of these trades.",
+      "Evidence from 2026 demonstrates the same. According to LSEG, USD/JPY exceeded 163 in July and rebounded toward 155 following intervention, but a policy rate differential of 250 to 275 basis points continued to maintain demand for dollar assets."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Figures for Weekly Monitoring",
+     "t": [
+      "10-year real rate differential: US inflation-linked bond yield minus (Japanese nominal yield minus Japan's core inflation).",
+      "Carry cost or income: The policy rate differential, which indicates the profit of holding a long USD/JPY position if the exchange rate remains unchanged.",
+      "Price sensitivity to flow: The percentage change in the exchange rate per billion dollars of net flow, for which official interventions provide estimates.",
+      "Dividing the price impact of a known intervention by its volume gives an empirical estimate of market depth at that moment; however, because the intervention is accompanied by a public announcement, part of the effect operates through the expectations channel rather than volume."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: From Real Rate to Carry Break-Even Level",
+     "t": [
+      "Step 1: The US 10-year real yield on December 18 was 2.84%. Japan's approximate real rate, calculated from the 2.6939% nominal yield minus November's core inflation of 2.6%, is 0.09%; thus the real rate differential is about 2.75 percentage points, while the 10-year nominal differential is 2.33 points.",
+      "Step 2: The midpoint of the Fed rate range is 4.125%, and after subtracting the Bank of Japan's 1.50% rate, the annualized carry income is 2.625% and about 0.22% monthly.",
+      "Step 3: The one-year carry break-even level, meaning the point where yen appreciation neutralizes all rate income, is 157.55 from 161.684.",
+      "Step 4: Market depth during the July intervention: the approximate drop from 163 to 155 was 4.91%, and dividing it by approximately 96 billion USD yields about 0.05% per billion dollars; roughly one-tenth of the Evans and Lyons 0.5% coefficient.",
+      "Step 5: Hypothetical scenario: If a decline in US real rates generates 3 billion USD in net selling flow of USD/JPY, using the 0.5% coefficient the impact is 1.5% and the level is 159.26; using the empirical 0.05% coefficient, the impact is only 0.15%. The distance between these two figures shows that choosing the coefficient is more important than the direction itself."
+     ]
+    },
+    {
+     "h": "Execution Risk and Mistakes to Avoid",
+     "t": [
+      "Data is not contemporaneous: US real yields correspond to December 18 and nominal yields to December 21, and Japan's core inflation is a retrospective approximation of expected inflation.",
+      "Intervention risk and sudden carry unwinding make the return distribution asymmetric; analysts have pointed to the mid-160s as a red line for Japanese authorities' operations.",
+      "Order flow coefficients are estimated from a different market and period and should not be used directly for trading. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the real rate differential using contemporaneous data and a clearly specified source.",
+    "Update carry income based on updated policy rate differentials.",
+    "Calculate the carry break-even level for your specific holding horizon.",
+    "Record the levels to which Japanese authorities have reacted.",
+    "Evaluate the order flow price coefficient using multiple scenarios rather than a single number."
+   ],
+   "mistakes": [
+    "Using the nominal rate differential instead of the real rate when comparing the US and Japan.",
+    "Directly transferring the 1990s mark/dollar coefficient to today's yen.",
+    "Expecting immediate yen appreciation following every Bank of Japan rate hike.",
+    "Ignoring negative skewness and crash risk in carry trades."
+   ],
+   "terms": [
+    [
+     "Order Flow",
+     "Net purchases minus sales initiated by traders; carries information and determines exchange rates in the short term."
+    ],
+    [
+     "Carry Trade",
+     "Borrowing in a low-yield currency and investing in a high-yield currency; profitable in calm periods and vulnerable during sudden unwinding."
+    ],
+    [
+     "Real Rate Differential",
+     "The real interest rate differential between two countries that indicates the incentive for capital movement after adjusting for inflation."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2096,5 +2180,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:12:29+00:00"
+  }
  }
 }

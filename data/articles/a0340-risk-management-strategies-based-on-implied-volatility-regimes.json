@@ -438,6 +438,180 @@
      "اختلاف واریانس ضمنی و واریانس تحقق‌یافته؛ هزینه‌ای که بازار برای بیمه در برابر نوسان می‌پردازد."
     ]
    ]
+  },
+  "en": {
+   "title": "Risk Management Strategies Based on Implied Volatility Regimes",
+   "dek": "A theoretical and practical guide to defining implied volatility regimes using the VIX index and converting them into objective rules for position sizing, stop-loss distance, and leverage caps; with a step-by-step calculation based on the VIX's drop from 25.40 to 17 last week.",
+   "sections": [
+    {
+     "h": "Context: The one-week 30.92% decline in the Fear Index",
+     "t": [
+      "The VIX volatility index closed at 17.0 on December 21, 2026; its one-week change was -30.92% and its one-month change was -52.63%, while it remains 21.43% higher than a year ago. The S&P 500 index closed at 7349.16 on the same day, gaining 5.22% in one week.",
+      "The daily path according to the FRED series was as follows: 25.40 on December 15, 23.77 on December 16, 20.38 on December 17, 17.39 on December 18, and 17.00 on December 21. Just a few days earlier, as reported by 24/7 Wall St, the VIX had jumped 26.5% to reach approximately 26 on December 10; the recent peak was near 36 on November 20, and the 12-month average was around 18.5.",
+      "Trading structure has also changed: according to the Cboe head of derivatives in a Traders Magazine report, zero-days-to-expiration (0DTE) contracts have accounted for an average of about 64% of SPX option trades this year. Such rapid shifts demonstrate why risk rules must be tied to the volatility regime, not market sentiment."
+     ]
+    },
+    {
+     "h": "Concept: Implied Volatility Regime and Three Risk Control Levers",
+     "t": [
+      "The VIX extracts the market's expectation of short-term volatility from index option prices and is expressed as annualized volatility. An implied volatility regime is a range of this index within which risk behavior is relatively stable; for example, 24/7 Wall St historically considers the 25 to 30 range as a sign of high fear.",
+      "Lever 1, Volatility Targeting: The market exposure ratio equals the target volatility divided by the implied volatility; as the VIX rises, the volume is automatically reduced.",
+      "Lever 2, Stop-Loss Distance: The expected daily move is approximately equal to the VIX divided by the square root of the number of trading days in a year; a fixed stop-loss in all regimes is either too far in a calm regime or too close in a high-volatility regime.",
+      "Lever 3, Variance Risk Premium: The difference between implied volatility and realized volatility. A high premium means the market is paying a high cost for insurance against volatility."
+     ]
+    },
+    {
+     "h": "Research Evidence: Volatility Timing and the Price of Aggregate Market Volatility Risk",
+     "t": [
+      "Moreira and Muir (Journal of Finance, 2017) showed that managed portfolios that take less risk during high volatility generate significant alpha; this result was replicated for market, value, momentum, profitability, and return on equity factors. Volatility timing increases the Sharpe ratio because the change in factor volatility is not compensated by a proportional change in expected returns; and contrary to common intuition, this strategy takes less risk during recessions and crises.",
+      "Bollerslev, Tauchen, and Zhou (Review of Financial Studies, 2009) showed that the variance risk premium explains a significant portion of aggregate market return variations after 1990: a high premium predicts higher future returns and a low premium predicts lower future returns. This predictive power was stronger at the quarterly horizon than the P/E ratio and default spreads.",
+      "Ang, Hodrick, Xing, and Zhang (Journal of Finance, 2006) found that stocks with high sensitivity to aggregate market volatility innovations have low average returns; meaning investors are willing to accept lower returns for assets that perform well during volatility spikes. Volatility regime risk is a priced risk."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Regime Table and Pre-written Rules",
+     "t": [
+      "Calm Regime: VIX below the 12-month average (approx. 18.5); exposure up to the full target volatility, stop-loss based on the expected daily move.",
+      "Warning Regime: VIX between the 12-month average and 25; reduce leverage based on the volatility targeting formula and prohibit adding to losing positions.",
+      "High Fear Regime: VIX in the 25 to 30 range or higher; minimum exposure, wider stop-loss with smaller volume, and separate assessment of gap risk.",
+      "Transition Rule: Regime shifts should only be executed after the daily close and confirmed by two consecutive days so that one-day spikes, such as the 26.5% on December 10, do not cause unnecessary portfolio adjustments.",
+      "View the variance risk premium alongside the VIX level: A low VIX with a negative premium (realized volatility higher than implied) is not a sign of true calm."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: From VIX to Position Sizing",
+     "t": [
+      "Step 1: The VIX change from December 15 to 21 is -8.40 units or -33.07%; according to the table above, the market has moved from a high fear regime to a calm regime in four sessions.",
+      "Step 2: The expected daily move with the square root of 252 trading days is approximately 15.87: at a VIX of 17.0, it is about 1.07% or 78.64 index points; at a VIX of 25.40, it is about 1.60% or 117.59 points.",
+      "Step 3: With a hypothetical target volatility of 12%, the exposure ratio at a VIX of 17.0 is about 0.7059 and at a VIX of 25.40 it is about 0.4724; for a hypothetical $100,000 portfolio, this means $70,590 versus $47,240. At the peak near 36, this ratio would reach 0.3333.",
+      "Step 4: With a hypothetical risk of $1,000 per trade and a stop-loss of 1.5 times the daily move, the stop-loss distance in today's regime is 117.96 points or 1.61%, and the allowed nominal value is $62,112; with a VIX of 25.40, the distance becomes 176.39 points or 2.40% and the nominal value becomes $41,667.",
+      "Step 5: If the hypothetical realized volatility of the last month is 14%, the variance risk premium in terms of volatility is 3 units; positive but small, indicating that the market is still paying for insurance."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Regimes change quickly: The VIX rose 26.5% in just one day and fell 33.07% in the next four sessions. A rule that is updated with a delay may have the highest leverage at the worst possible moment.",
+      "The VIX measures expected volatility over a short-term horizon from option prices; when the 0DTE share is about 64% of SPX option trades, intraday risk can rise without a simultaneous VIX spike.",
+      "Reducing volume during high volatility may cause one to miss part of the rapid recoveries; the Moreira and Muir evidence shows long-term averages, not a guarantee for every period.",
+      "The hypothetical numbers in the example are provided only to demonstrate the mechanism. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you written the regime boundaries in advance with specific numbers?",
+    "Is the exposure ratio and stop-loss distance formula tied to the previous day's VIX?",
+    "Is the regime transition confirmation rule (e.g., two consecutive closes) defined?",
+    "Do you monitor the variance risk premium alongside the VIX level?",
+    "Have you assessed gap risk and intraday risk separately?"
+   ],
+   "mistakes": [
+    "Using a fixed stop-loss distance across all volatility regimes.",
+    "Increasing leverage just because the VIX has fallen sharply in one week.",
+    "Equating a low VIX with low risk, without looking at realized volatility.",
+    "Changing the rule in the middle of a high-volatility regime due to loss pressure."
+   ],
+   "terms": [
+    [
+     "Implied Volatility",
+     "Volatility extracted from option prices that indicates the market's expectation of future volatility."
+    ],
+    [
+     "Volatility Targeting",
+     "Adjusting portfolio volume so that its expected volatility remains near a constant number."
+    ],
+    [
+     "Variance Risk Premium",
+     "The difference between implied variance and realized variance; the cost the market pays for insurance against volatility."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پۆلێنەکانی بەڕێوەبردنی مەترسیی لەسەر بنەمای ڕێژیمەکانی نوسانی شاراوە",
+   "dek": "ڕێنمایی تیۆری و کرداریی پێناسەکردنی ڕێژیمەکانی نوسانی شاراوە بە پێوەر وەک VIX و گۆڕینیان بۆ بنەمای ڕەقی قەبارەی پێگەکە، مەودای ستۆپ لۆس و سەقفەکانی لێوەرێج؛ بە ژماردنی قۆناغ بە قۆناغ لەسەر داڕمانی ھەفتەی ڕابردووی VIX لە 25.40 بۆ 17.",
+   "sections": [
+    {
+     "h": "بەرەی بابەت: دابەزینی ٣٠.٩٢ لە سەدیی یەک ھەفتەیی پێوەری ترس",
+     "t": [
+      "پێوەری نوسانی VIX لە ٢١ی کانوونی یەکەمی ٢٠٢٦ لەسەر ١٧.٠ داخرا؛ گۆڕانی یەک ھەفتەیی -٣٠.٩٢ سەد و گۆڕانی یەک مانگی -٥٢.٦٣ سەد بوو، لە کاتێکدا بەراورد بە ساڵێک پێش ھێشتا ٢١.٤٣ سەد بەرزترە. پێوەری S&P 500 ھەمان ڕۆژ لەسەر ٧٣٤٩.١٦ داخرا و لە یەک ھەفتەدا ٥.٢٢ سەد گەشەی کرد.",
+      "ڕێڕەوی ڕۆژانە بەپێی زنجیرەی FRED بەم شێوەیە بوو: ٢٥.٤٠ لە ١٥ی کانوونی یەکەم، ٢٣.٧٧ لە ١٦ی کانوونی یەکەم، ٢٠.٣٨ لە ١٧ی کانوونی یەکەم، ١٧.٣٩ لە ١٨ی کانوونی یەکەم و ١٧.٠٠ لە ٢١ی کانوونی یەکەم. تەنها چەند ڕۆژ پێشتر، بە پێگەیاندنی 24/7 Wall St، VIX لە ١٠ی کانوونی یەکەم بە ھەڵفڕینی ٢٦.٥ سەدی گەیشتبوو بە نزیکەی ٢٦؛ لوتکەی تازە نزیک ٣٦ لە ٢٠ی تشرینی دووەم و ناوەندی ١٢ مانگە نزیک ١٨.٥ بوو.",
+      "پێکھاتەی مامەڵەکانیش گۆڕاوە: بە وتەی بەڕێوەبەری دراوسێکانی Cboe لە ڕاپۆرتی Traders Magazine، گرێبەستەکانی خاوەن بەسەرچوونی ھەمان ڕۆژ (0DTE) ئەمساڵ بە تێکڕا نزیکەی ٦٤ سەدی مامەڵەکانی بژاردەی SPXیان پێکھێناوە. ئەم جۆرە جووڵە خێرایانە دەردەخەن بۆچی بنەماکانی مەترسی دەبێت ببەسترێنەوە بە ڕێژیمی نوسان، نە ھەستی بازاڕ."
+     ]
+    },
+    {
+     "h": "چەمک: ڕێژیمی نوسانی شاراوە و سێ لێوەرێجی کۆنتڕۆڵی مەترسی",
+     "t": [
+      "VIX چاوەڕوانی بازاڕ بۆ نوسانی کورتخایەن لە نرخی بژاردەکانی پێوەر دەردەھێنێت و بە شێوەی نوسانی ساڵانە دەردەبڕدرێت. ڕێژیمی نوسانی شاراوە مەودایەکە لەم پێوەرە کە ڕفتاری مەترسی تێیدا تا ڕادەیەک جێگیرە؛ بۆ نموونە، 24/7 Wall St مەودای ٢٥ بۆ ٣٠ لە ڕوانگەی مێژووییەوە بە نیشانەی ترسی بەرز دەزانێت.",
+      "لێوەرێجی یەکەم، ئامانجگرتنی نوسان (Volatility Targeting): ڕێژەی ئامادەبوون لە بازاڕدا یەکسانە بە نوسانی ئامانج دابەشکراو بەسەر نوسانی شاراوەدا؛ بە بەرزبوونەوەی VIX، قەبارە بە شێوەی خۆکار کەم دەبێتەوە.",
+      "لێوەرێجی دووەم، مەودای ستۆپ لۆس: جووڵەی ڕۆژانەی چاوەڕوانکراو نزیکەی یەکسانە بە VIX دابەشکراو بەسەر ڕەگی ژمارەی ڕۆژەکانی مامەڵەی ساڵدا؛ ستۆپ لۆسی جێگیر لە ھەموو ڕێژیمەکاندا یاخود لە ڕێژیمی ئارامدا دوورە یاخود لە ڕێژیمی پرنوساندا زیاتر لە پێویست نزیکە.",
+      "لێوەرێجی سێیەم، قازانجی مەترسی ڤاریانس (Variance Risk Premium): جیاوازی نوسانی شاراوە و نوسانی وەدیھاتوو. قازانجی بەرز واتە بازاڕ بۆ بیمە دژ بە نوسان تێچوویەکی زۆر دەدات."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: کاتدانانی نوسان و نرخی مەترسی نوسانی تەواوی بازاڕ",
+     "t": [
+      "مۆریرا و مۆیر (Journal of Finance، ٢٠١٧) دەرخستن کە پۆرتفۆلیۆ بەڕێوەبراوەکان کە لە کاتی نوسانی بەرزدا مەترسیی کەمتر دەگرنە ئەستۆ، ئەلفای گەورە بەرھەم دەھێنن؛ ئەم دەرئەنجامە بۆ فاکتەرەکانی بازاڕ، بەھا، مۆمێنتۆم، قازانج پیتێنراوی و داھاتی خاوەن پشکەکان دووبارە بۆوە. کاتدانانی نوسان ڕێژەی شارپ بەرز دەکاتەوە، چون گۆڕانی نوسانی فاکتەرەکان بە گۆڕانی گونجاوی داھاتی چاوەڕوانکراو قەرەبوو ناکرێتەوە؛ و پێچەوانەی تێگەیشتنی باو، ئەم ڕێبازە لە پاشکەوت و قەیراندا مەترسیی کەمتر دەگرێت.",
+      "بۆلێرسێلف، تاچێن و ژو (Review of Financial Studies، ٢٠٠٩) دەرخستن کە قازانجی مەترسی ڤاریانس بەشێکی بەرچاو لە گۆڕانکارییەکانی داھاتی تەواوی بازاڕ دوای ساڵی ١٩٩٠ ڕوون دەکاتەوە: قازانجی بەرز داھاتی داھاتووی بەرزتر و قازانجی نزم داھاتی داھاتووی نزمتر پێشبینی دەکات. ئەم ھێزە پێشبینیکردنە لە ئۆفقی وەرزیدا بەھێزترە لە ڕێژەی P/E و بڵاوبوونەوەی پێشێلکاری.",
+      "ئەنگ، ھۆدریک، شینگ و ژانگ (Journal of Finance، ٢٠٠٦) بۆیان دەرکەوت ئەو پشکانەی ھەستیارییان بەرزە بۆ داھێنانی نوسانی تەواوی بازاڕ، داھاتی تێکڕای نزمیان ھەیە؛ واتە وەبەرهێنەران بۆ ئەو سامانانەی لە ھەڵفڕینی نوساندا کارکردنیان باشە، ئامادەن داھاتی کەمتر قەبووڵ بکەن. مەترسیی ڕێژیمی نوسان، مەترسییەکی نرخ بۆ دانراوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خشتەی ڕێژیم و بنەما پێشوەختە نووسراوەکان",
+     "t": [
+      "ڕێژیمی ئارام: VIX لە ژێر ناوەندی ١٢ مانگەدا (نزیک ١٨.٥)؛ ئامادەبوون تا سەقفی تەواوی نوسانی ئامانج، ستۆپ لۆس لەسەر بنەمای جووڵەی ڕۆژانەی چاوەڕوانکراو.",
+      "ڕێژیمی ئاگاداری: VIX لە نێوان ناوەندی ١٢ مانگە و ٢٥دا؛ کەمکردنەوەی لێوەرێج لەسەر بنەمای ფორمولەی ئامانجگرتنی نوسان و قەدەغەکردنی زیادکردن بۆ سەر پێگە زیانلێکەوتووەکان.",
+      "ڕێژیمی ترسی بەرز: VIX لە مەودای ٢٥ بۆ ٣٠ یاخود بەرزتر؛ کەمترین ئامادەبوون، ستۆپ لۆسی کراوەتر بە قەبارەی بچووکتر، و لێکۆڵینەوەی جیاواز لە مەترسیی کشانەوەی نرخی.",
+      "بنەمای گواستنەوە: گواستنەوەی ڕێژیم تەنها دوای داخستنی ڕۆژ و بە پەسەندکردنی دوو ڕۆژی بەدوای یەک جێبەجێ بێت بۆ ئەوەی ھەڵفڕینە یەک ڕۆژییەکان وەک ٢٦.٥ سەد لە ١٠ی کانوونی یەکەمدا، سەبەتەکە بەبێ ھۆ نەجووڵێنێت.",
+      "قازانجی مەترسی ڤاریانس لە تەنیشت ئاستی VIX ببەین: VIXی نزم بە قازانجی نەرێنی (نوسانی وەدیھاتوو بەرزتر لە شاراوە) نیشانەی ئارامی ڕاستەقینە نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر دراوەی ئەمڕۆ: لە VIXەوە بۆ قەبارەی پێگە",
+     "t": [
+      "قۆناغی ١: گۆڕانی VIX لە ١٥ بۆ ٢١ی کانوونی یەکەم یەکسانە بە -٨.٤٠ یەکە یاخود -٣٣.٠٧ سەد؛ بەپێی خشتەی سەرەوە، بازاڕ لە چوار دانیشتندا لە ڕێژیمی ترسی بەرزەوە گەیشتووە بە ڕێژیمی ئارام.",
+      "قۆناغی ٢: جووڵەی ڕۆژانەی چاوەڕوانکراو بە ڕەگی ٢٥٢ ڕۆژی مامەڵە، نزیکەی ١٥.٨٧: لە VIXی یەکسان بە ١٧.٠، نزیکەی ١.٠٧ سەد یاخود ٧٨.٦٤ یەکەی پێوەر؛ لە VIXی یەکسان بە ٢٥.٤٠، نزیکەی ١.٦٠ سەد یاخود ١١٧.٥٩ یەکە.",
+      "قۆناغی ٣: بە نوسانی ئامانجی گریمانەیی ١٢ سەد، ڕێژەی ئامادەبوون لە VIXی یەکسان بە ١٧.٠ نزیکەی ٠.٧٠٥٩ و لە VIXی یەکسان بە ٢٥.٤٠ نزیکەی ٠.٤٧٢٤ە؛ بۆ سەبەتەی گریمانەیی ١٠٠٠٠٠ دۆلاری واتە ٧٠٥٩٠ دۆلار بەرامبەر ٤٧٢٤٠ دۆلار. لە لوتکەی نزیک ٣٦دا، ئەم ڕێژەیە دەگەیشت بە ٠.٣٣٣٣.",
+      "قۆناغی ٤: بە مەترسی گریمانەیی ١٠٠٠ دۆلار لە ھەر مامەڵەیەکدا و ستۆپ لۆسی ١.٥ هێندەی جووڵەی ڕۆژانە، مەودای ستۆپ لۆس لە ڕێژیمی ئەمڕۆدا ١١٧.٩٦ یەکە یاخود ١.٦١ سەدە و بەهای ئەسمیی ڕێگەپێدراو ٦٢١١٢ دۆلار؛ لەگەڵ VIXی یەکسان بە ٢٥.٤٠ مەوداکە دەبێتە ١٧٦.٣٩ یەکە یاخود ٢.٤٠ سەد و بەهای ئەسمی ٤١٦٦٧ دۆلار.",
+      "قۆناغی ٥: ئەگەر نوسانی وەدیھاتووی گریمانەیی مانگی ڕابردوو ١٤ سەد بێت، قازانجی مەترسی ڤاریانس بە پێی نوسان ٣ یەکە؛ ئەرێنی بەڵام بچووک، و نیشانەی ئەوەی کە بازاڕ ھێشتا بۆ بیمە تێچوو دەدات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو ھەڵانەی کە دەبێت لێیان بەدوور ببن",
+     "t": [
+      "ڕێژیمەکان بە خێرایی دەگۆڕێن: VIX تەنها لە یەک ڕۆژدا ٢٦.٥ سەد بەرز بووەوە و لە چوار دانیشتنی دواتردا ٣٣.٠٧ سەد دابەزی. ئەو بنەمایەی بە دواکەوتن نوێ بێتەوە، ڕەنگە لە خراپترین کاتدا زۆرترین لێوەرێجی ھەبێت.",
+      "VIX چاوەڕوانی نوسان لە ئۆفقی کورتخایەن لە نرخی بژاردەکان دەپێوێت؛ کاتێک پشکی 0DTE نزیکەی ٦٤ سەدی مامەڵەکانی بژاردەی SPXە، مەترسی ناوخۆیی ڕۆژ دەتوانێت بەبێ ھەڵفڕینی هاوکاتی VIX بەرز ببێتەوە.",
+      "کەمکردنەوەی قەبارە لە نوسانی بەرزدا ڕەنگە بەشێک لە گەڕانەوە خێراکان لە دەست بدات؛ بەڵگەکانی مۆریرا و مۆیر ناوەندی درێژخایەن دەردەخەن، نە دڵنیایی ھەر ماوەیەک.",
+      "ژمارە گریمانەیییەکانی نموونە تەنها بۆ نیشاندانی کاروکردارەکە هاتوون. ئەم بابەتە پەروەردەیییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سنوورەکانی ڕێژیمت لە پیش و بە ژمارەی دیاریکراو نووسیوە؟",
+    "فورمولەی ڕێژەی ئامادەبوون و مەودای ستۆپ لۆس بە VIXی ڕۆژی پێشوو بەستراوەتەوە؟",
+    "بنەمای پەسەندکردنی گواستنەوەی ڕێژیم (بۆ نموونە دوو داخستنی بەدوای یەک) پێناسە کراوە؟",
+    "قازانجی مەترسی ڤاریانس لە تەنیشت ئاستی VIX دەپشکنیت؟",
+    "مەترسیی کشانەوەی نرخی و مەترسیی ناوخۆیی ڕۆژت بە جیا هەڵسەنگاندووە؟"
+   ],
+   "mistakes": [
+    "بەکارھێنانی مەودایەکی ستۆپ لۆسی جێگیر لە ھەموو ڕێژیمەکانی نوساندا.",
+    "زیادکردنی لێوەرێج تەنها لەبەر ئەوەی VIX لە یەک ھەفتەدا بە توندی دابەزیوە.",
+    "یەکزانینی VIXی نزم لەگەڵ مەترسیی نزمدا، بەبێ ڕوانین بە نوسانی وەدیھاتوو.",
+    "گۆڕینی بنەما لە ناوەڕاستی ڕێژیمی پرنوساندا بەھۆی فشاری زیانەوە."
+   ],
+   "terms": [
+    [
+     "Implied Volatility",
+     "ئەو نوسانەی لە نرخی بژاردەکان دەردەهێنرێت و چاوەڕوانی بازاڕ بۆ نوسانی داھاتوو دەردەخات."
+    ],
+    [
+     "Volatility Targeting",
+     "ڕێکخستنی قەبارەی سەبەتە بە شێوەیەک کە نوسانی چاوەڕوانکراوی نزیک ژمارەیەکی جێگیر بمێنێتەوە."
+    ],
+    [
+     "Variance Risk Premium",
+     "جیاوازی ڤاریانسی شاراوە و ڤاریانسی وەدیھاتوو؛ ئەو تێچوویەی بازاڕ بۆ بیمە دژ بە نوسان دەیدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1601,5 +1775,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:26:10+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:26:24+00:00"
+  }
  }
 }

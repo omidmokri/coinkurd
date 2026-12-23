@@ -410,6 +410,188 @@
      "معکوس P/E بر حسب درصد؛ برای مقایسهٔ ارزش‌گذاری سهام با بازده اوراق."
     ]
    ]
+  },
+  "en": {
+   "title": "Forward vs. Trailing P/E: The Systematic Bias of Analyst Earnings Forecasts",
+   "dek": "Understand that the forward P/E relies on earnings that have not yet been realized, and research has shown that analyst forecasts are systematically optimistic; using FactSet data from this week, measure the impact of this bias on the valuation of the S&P 500 step by step.",
+   "sections": [
+    {
+     "h": "Context: Forward P/E of 16.9 vs. Trailing P/E of 22.6",
+     "t": [
+      "According to the FactSet report on December 18, 2026, the 12-month forward price-to-earnings (Forward P/E) ratio of the S&P 500 index is 16.9; lower than the 5-year average (19.7) and the 10-year average (19.1). In the same report, the 12-month trailing price-to-earnings (Trailing P/E) ratio is 22.6, which is lower than the 5-year average (24.4) and the 10-year average (23.7).",
+      "Analysts forecast earnings growth of 16.4% and revenue growth of 9.9% for 2027. The fourth-quarter earnings per share (EPS) estimate has also risen by 1.1% since September 30, from $93.52 to $94.56; whereas, according to FactSet, in a typical quarter, analysts lower their estimates.",
+      "The S&P 500 index closed at 7349.16 points and the Nasdaq 100 at 27897.92 points on December 21, and the 10-year Treasury yield was 5.02%. The question is how much the apparent cheapness of the market in terms of forward P/E depends on the quality of earnings forecasts."
+     ]
+    },
+    {
+     "h": "Concept: Two Different Denominators for One Price",
+     "t": [
+      "The trailing P/E divides the price by the realized earnings of the last 12 months, and the forward P/E by the estimated earnings of the next 12 months. The former relies on definitive but stale data; the latter on up-to-date but uncertain data produced by analysts.",
+      "If estimates are on average higher than actual earnings, the denominator of the forward P/E is larger than reality, and the ratio shows the market to be cheaper than it actually is. This is the systematic bias: an error whose mean is not zero and does not disappear as the number of observations increases.",
+      "The second mechanism is the \"walk-down\": Richardson, Teoh, and Wysocki (2004) examined the \"earnings guidance game\" hypothesis, in which analysts initially provide an optimistic estimate and then lower it to a level that the company can beat in the official announcement. Consequence: A high rate of \"positive surprise\" is not necessarily a sign of earnings strength."
+     ]
+    },
+    {
+     "h": "Research Evidence: Optimism, Asymmetric Reaction, and Extreme Expectations",
+     "t": [
+      "Easterwood and Nutt (1999) distinguished between the three hypotheses of underreaction, overreaction, and optimism. Evidence showed that analysts underreact to negative information and overreact to positive information; a pattern consistent with systematic optimism.",
+      "La Porta (1996), using analyst forecast survey data, showed that strategies that exploit the error in these forecasts have superior returns because earnings growth expectations are excessively extreme. That is, the error is larger in stocks for which the highest growth is forecast.",
+      "Richardson et al. found that the walk-down of estimates to a beatable level is more severe when the company or executives are net sellers of stock after the earnings announcement; meaning that capital market incentives play a role in shaping the trajectory of estimates.",
+      "Current data also show the same pattern: according to FactSet, in the last 20 quarters, earnings estimates have decreased by an average of 2.3% during each quarter, and by 2.4% in the last 40 quarters. The fourth quarter of 2026, with an increase of 1.1%, is an exception to this trend."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Bias-Adjusted Forward P/E",
+     "t": [
+      "The first step is the bias-adjusted forward P/E: price divided by (estimated EPS multiplied by one minus the expected bias). Estimate the bias from the history of that same market or sector, for example, the average decrease in estimates during the quarter.",
+      "The gap between the two ratios: The ratio of trailing P/E to forward P/E indicates implied earnings growth. Compare it with the official forecasted growth; a large difference means a discrepancy in the definition of earnings, the time period, or aggressive expectations.",
+      "Segmentation by growth: According to La Porta's findings, stocks with high forecasted growth have a larger bias; apply a heavier adjustment for them.",
+      "Revision trend: Follow the direction of estimate revisions during the quarter; a positive revision in a quarter that is usually negative contains more information than the P/E level.",
+      "Before interpreting, compare the high rate of beating estimates with the walk-down path of the same company."
+     ]
+    },
+    {
+     "h": "Example with today's data: S&P 500 with bias adjustment",
+     "t": [
+      "Step 1 (implied growth): The ratio of 22.6 to 16.9 is 1.337; meaning the estimated earnings for the next 12 months are assumed to be about 33.7% higher than the earnings of the past 12 months, while the forecasted growth for 2027 is 16.4%. This gap should not be directly read as expected growth, because the periods and the definition of earnings are not the same in the two ratios; but its magnitude shows the sensitivity of valuation to the quality of the estimate.",
+      "Step 2 (decomposition of P/E decline since the beginning of the year): The forward P/E started at 22.0 at the end of 2025; the price rose by 7.4% and the estimated EPS by 33.6%. The result is 17.69, which aligns with the figure of 17.7 reported on November 5. Thus, the cheapening of the ratio has come mainly from the expansion of the denominator, i.e., from the very estimates that are the subject of this article.",
+      "Step 3 (one-quarter adjustment): If estimates decrease by 2.3% during a quarter like the FactSet 5-year average and the price remains constant, the forward P/E reaches 17.30 from 16.9.",
+      "Step 4 (hypothetical four-quarter scenario): If this same rate of decrease is repeated over four consecutive quarters (hypothetical and for sensitivity testing), the adjusted P/E reaches 18.55; still below the 5-year average of 19.7, but the distance decreases from 2.8 units to 1.15 units.",
+      "Step 5 (earnings yield): The inverse of the forward P/E is 5.92%, and after the step 4 adjustment, it reaches 5.39%; against the 5.02% yield of the 10-year bond, the difference decreases from 0.90 to 0.37 percentage points."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Bias is not constant: The fourth quarter of 2026 moved against the historical average with a 1.1% increase in estimates. Mechanically applying a historical coefficient creates a new systematic error of its own.",
+      "The 5- and 10-year averages were formed in different interest rate regimes; comparing today's P/E with them, when the 10-year bond yield is 5.02%, is misleading without adjusting the discount rate.",
+      "The index P/E is a weighted average; a few large companies with high forecasted growth can determine the total bias, and that is exactly where La Porta found the largest error in expectations.",
+      "The four-quarter scenario is hypothetical, and none of the example figures are price or earnings forecasts. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Always report the forward and trailing P/E together and with the same date.",
+    "Compare the ratio of these two with forecasted earnings growth.",
+    "Measure the historical bias of estimates for the same market or sector and build an adjusted P/E.",
+    "Follow the direction of estimate revisions during the quarter.",
+    "Compare the adjusted earnings yield with the yield of government bonds of the same maturity."
+   ],
+   "mistakes": [
+    "Considering the market cheap just because the forward P/E is below the average.",
+    "Interpreting a high rate of positive surprise as true earnings strength.",
+    "Treating bias as the same for growth and value stocks.",
+    "Comparing today's P/E with the historical average without regard to the level of interest rates."
+   ],
+   "terms": [
+    [
+     "P/E آینده‌نگر (Forward P/E)",
+     "Price divided by the estimated earnings of the next 12 months, which is usually obtained from the mean or median of analyst forecasts."
+    ],
+    [
+     "P/E گذشته‌نگر (Trailing P/E)",
+     "Price divided by the realized earnings of the last 12 months."
+    ],
+    [
+     "پایین‌آمدن برآورد (Walk-down)",
+     "The gradual decrease of analyst earnings estimates before the official announcement, to a level that the company can beat."
+    ],
+    [
+     "بازده سود (Earnings Yield)",
+     "The inverse of P/E in percentage terms; for comparing stock valuation with bond yields."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "P/Eی ئایەندەنگەر لە بەرامبەر ڕابردوودەنگەر: هەڵەی سیستماتیکی پێشبینیکردنی قازانجی شیکاران",
+   "dek": "تێبگەن کە P/Eی ئایەندەنگەر پشت بە قازانجێک دەبەستێت کە هێشتا بەدەست نەهاتووە و توێژینەوەکان پیشانیان داوە کە پێشبینیی شیکاران بە شێوازێکی سیستماتیک گەشبینانەیە؛ بە داتاکانی FactSet لەم هەفتەیەدا، کاریگەریی ئەم هەڵەیە لەسەر بەهای S&P 500 هەنگاو بە هەنگاو پێوانە بکەن.",
+   "sections": [
+    {
+     "h": "ژێرخانی بابەتی: P/Eی ئایەندەنگەر 16.9 لە بەرامبەر ڕابردوودەنگەر 22.6",
+     "t": [
+      "لەسەر بنەمای ڕاپۆرتی FactSet لە 18ی کانوونی یەکەمی 2026، ڕێژەی نرخ بە قازانجی ئایەندەنگەری 12 مانگە (Forward P/E)ی پێوەرەی S&P 500 یەکسانە بە 16.9؛ کە نزمترە لە تێکڕای 5 ساڵە (19.7) و 10 ساڵە (19.1). لە هەمان ڕاپۆرتدا، ڕێژەی ڕابردوودەنگەری 12 مانگە (Trailing P/E) یەکسانە بە 22.6 کە لە تێکڕای 5 ساڵە (24.4) و 10 ساڵە (23.7) نزمترە.",
+      "شیکاران بۆ ساڵی 2027 گەشەی قازانجی 16.4% و گەشەی داهاتی 9.9% پێشبینی دەکەن. خەمڵاندنی قازانجی هەر پشکێک (EPS)ی سێیەکی چوارەمیش لە 30ی ئەیلوولەوە 1.1% بەرز بووەتەوە و لە 93.52 دۆلارەوە گەیشتووەتە 94.56 دۆلار؛ لە کاتێکدا بە پێی نووسینی FactSet لە سێیەکییەکی ئاساییدا شیکاران خەمڵاندنەکان کەم دەکەنەوە.",
+      "پێوەرەی S&P 500 لە 21ی کانوونی یەکەمدا بە 7349.16 یەکە و ناسداک 100 بە 27897.92 یەکە داخران و بەدەستهاتنی قەرزەمۆرە 10 ساڵەیەکانی گەنجینە 5.02% بوو. پرسیارەکە ئەوەیە کە هەرزانبوونی ڕواڵەتیی بازوک بە پێی P/Eی ئایەندەنگەر تا چ ڕادەیەک بە کوالێتیی پێشبینیکردنی قازانجەوە بەستراوەتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: دوو کەرتەبەشی جیاواز بۆ یەک نرخ",
+     "t": [
+      "P/Eی ڕابردوودەنگەر نرخەکە دابەشی سەر قازانجی بەدیهاتووی 12 مانگی ڕابردوو دەکات و P/Eی ئایەندەنگەر دابەشی سەر قازانجی خەمڵێنراوی 12 مانگی داهاتوو. ئەوەی یەکەم پشت بە داتایەکی یەکلاکەرەوە بەڵام کۆن دەبەستێت؛ ئەوەی دووەم پشت بە داتایەکی نوێ بەڵام نەدڵنیا دەبەستێت کە لەلایەن شیکارانەوە بەرهەم دەهێنرێت.",
+      "ئەگەر خەمڵاندنەکان بە تێکڕا زیاتر لە قازانجی ڕاستەقینە بن، کەرتەبەشی P/Eی ئایەندەنگەر لە ڕاستی گەورەترە و ڕێژەکە، بازاڕەکە لەوە هەرزانتر پیشان دەدات کە هەیە. ئەمە هەمان هەڵەی سیستماتیکە: هەڵەیەک کە تێکڕاکەی سفر نییە و بە زیادبوونی ژمارەی چاودێرییەکان لەناوناچێت.",
+      "کردکارەکی دووەم بریتییە لە «دابەزینی پلەبەندیی خەمڵاندن» (Walk-down): ڕیچاردسون، تیۆ و ڤیسۆکی (2004) گریمانەی «یاریی ڕێنماییکردنی قازانج»یان لێکۆڵینەوە تێیدا شیکاران سەرەتا خەمڵاندنی گەشبینانە دەدەن و پاشان دایبەزێنن بۆ ئاستێک کە کۆمپانیا بتوانێت لە ڕاگەیاندنی فەرمیدا تێپەڕی بکات. لێکەوتە: ڕێژەی بەرزی «سوپرایزی ئەرێنی» مەرج نییە نیشانەی هێزی قازانج بێت."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: گەشبینی، کاردانەوەی ناهاوسەنگ و چاوەڕوانییە توندڕەوەکان",
+     "t": [
+      "ایسترود و نات (1999) سێ گریمانەی کەم-کاردانەوە، تێپەڕ-کاردانەوە و گەشبینییان لە یەک جیا کردەوە. بەڵگەکان پیشانیان دا کە شیکاران بەرامبەر بە زانیارییە نەرێنییەکان کەم-کاردانەوە و بەرامبەر بە زانیارییە ئەرێنییەکان تێپەڕ-کاردانەوە؛ شێوازێک کە لەگەڵ گەشبینیی سیستماتیکدا گونجاوە.",
+      "لاپۆرتا (1996) بە داتای ڕاپرسیی پێشبینیی شیکاران پیشانی دا کە ئەو ڕێچکانەی لە هەڵەی ئەم پێشبینییانە کەڵک وەردەگرن بەدەستهاتنی باڵاتریان هەیە، چونکە چاوەڕوانییەکانی گەشەی قازانج لە حد زیاتر توندڕەون. واتە هەڵە لەو پشکانەی کە زۆرترین گەشەیان بۆ پێشبینی کراوە گەورەترە.",
+      "ریچاردسون و هاوکارانی دۆزییانەوە کە دابەزینی خەمڵاندن تا ئاستی شیاوی تێپەڕبوون کاتێک توندترە کە کۆمپانیا یان بەڕێوەبەران دوای ڕاگەیاندنی قازانج فرۆشیاری پەتیی پشکن؛ واتە هێزە هاندەرەکانی بازاڕی سەرمایە لە شێوەگرتنی ڕێڕەوی خەمڵاندندا ڕۆڵیان هەیە.",
+      "داتای ئێستاش هەمان شێواز پیشان دەدات: بە پێی ڕاپۆرتی FactSet، لە 20 سێیەکیی ڕابردوودا خەمڵاندنی قازانج بە تێکڕا 2.3% لە درێژایی هەر سێیەکییەکدا دابەزیوە و لە 40 سێیەکیی ڕابردوودا 2.4%. سێیەکی چوارەمی 2026 بە زیادبوونی 1.1% جیاوازە لەم ڕەوتە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: P/Eی ئایەندەنگەری ڕێکخراو بۆ لایەنگری",
+     "t": [
+      "هەنگاوی یەکەم، P/Eی ئایەندەنگەری ڕێکخراوە: نرخ دابەشی سەر (EPSی خەمڵێنراو لێکدراوی یەک کەمکردنەوەی لایەنگریی چاوەڕوانکراو). لایەنگرییەکە لە مێژووی هەمان بازاڕ یان کەرتەوە بخەمڵێنن، بۆ نموونە تێکڕای دابەزینی خەمڵاندنەکان لە درێژایی سێیەکییەکەدا.",
+      "درزیدانی دوو ڕێژەکە: ڕێژەی P/Eی ڕابردوودەنگەر بۆ ئایەندەنگەر گەشەی تێوەگلاوی قازانج پیشان دەدات. ئەوە لەگەڵ گەشەی پێشبینیکراوی فەرمی بەراورد بکەن؛ جیاوازیی گەورە واتە جیاوازی لە پێناسەی قازانج، ماوەی کاتی یان چاوەڕوانییە دەستدرێژکارەکان.",
+      "جیاکردنەوە لەسەر بنەمای گەشە: بە پێی دۆزینەوەی لاپۆرتا، پشکەکانی خاوەن گەشەی پێشبینیکراوی بەرز لایەنگریی گەورەتریان هەیە؛ بۆ ئەوان ڕێکخستنێکی قورستر لەبەرچاو بگرن.",
+      "ڕەوتی پێداچوونەوە: ئاراستەی پێداچوونەوەی خەمڵاندنەکان لە درێژایی سێیەکییەکەدا بەدواداچوون بکەن؛ پێداچوونەوەی ئەرێنی لە سێیەکییەکدا کە بە شێوەیەکی گشتی نەرێنییە، زانیاریی زیاتری هەیە لە ئاستی P/E.",
+      "ڕێژەی بەرزی تێپەڕبوون لە خەمڵاندن پێش لێکدانەوە، لەگەڵ ڕێڕەوی دابەزینی خەمڵاندنی هەمان کۆمپانیا بەراورد بکەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: S&P 500 لەگەڵ ڕێکخستنی لایەنگری",
+     "t": [
+      "هەنگاوی 1 (گەشەی تێوەگلاو): ڕێژەی 22.6 بۆ 16.9 یەکسانە بە 1.337؛ واتە قازانجی خەمڵێنراوی 12 مانگی داهاتوو نزیکەی 33.7% سەرووتر لە قازانجی 12 مانگی ڕابردوو دانراوە، لە کاتێکدا گەشەی پێشبینیکراوی ساڵی 2027 یەکسانە بە 16.4%. ئەم درزیدانە نابێت ڕاستەوخۆ بە گەشەی چاوەڕوانکراو ناو بنرێت، چونکە ماوەکان و پێناسەی قازانج لە دوو ڕێژەکەدا یەکسان نین؛ بەڵام گەورەیییەکەی هەستیاریی بەهای بە کوالێتیی خەمڵاندن پیشان دەدات.",
+      "هەنگاوی 2 (لێکدابەشکردنی دابەزینی P/E لە سەرەتای ساڵەوە): P/Eی ئایەندەنگەر لە 22.0 لە کۆتایی 2025 دەست پێ کرد؛ نرخ 7.4% و EPSی خەمڵێنراو 33.6% بەرز بووەوە. ئەنجامەکە 17.69ە کە لەگەڵ ژمارە 17.7ی ڕاگەیەندراو لە 5ی تشرینی دووەمدا دەخوێنێتەوە. کەواتە هەرزانبوونی ڕێژەکە بە پلەی یەکەم لە گەورەبوونی کەرتەبەشەکەوە هاتووە، واتە لە هەمان ئەو خەمڵاندنانەی کە بابەتی ئەم وتارەن.",
+      "هەنگاوی 3 (ڕێکخستنی یەک-سێیەکییەک): ئەگەر خەمڵاندنەکان وەک تێکڕای 5 ساڵەی FactSet لە درێژایی یەک سێیەکییدا 2.3% دابەزن و نرخ جێگیر بمێنێت، P/Eی ئایەندەنگەر لە 16.9ەوە دەگاتە 17.30.",
+      "هەنگاوی 4 (سیناریۆی گریمانەیی چوار سێیەکی): ئەگەر هەمان ڕێژەی دابەزین لە چوار سێیەکیی بەدوای یەکدا دووبارە ببێتەوە (گریمانەیی و بۆ پێوانەکردنی هەستیاری)، P/Eی ڕێکخراو دەگاتە 18.55؛ هێشتا لە ژێر تێکڕای 5 ساڵەی 19.7دایە، بەڵام مەوداکە لە 2.8 یەکەوە بۆ 1.15 یەکە کەم دەبێتەوە.",
+      "هەنگاوی 5 (بەدەستهاتنی قازانج): پێچەوانەکەی P/Eی ئایەندەنگەر 5.92%ە و دوای ڕێکخستنی هەنگاوی 4 دەگاتە 5.39%؛ لە بەرامبەر بەدەستهاتنی 5.02%ی قەرزەمۆرەکانی 10 ساڵەدا، جیاوازییەکە لە 0.90ەوە بۆ 0.37 یەکەی سەدی کەم دەبێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەونەوە",
+     "t": [
+      "لایەنگری جێگیر نییە: سێیەکی چوارەمی 2026 بە زیادبوونی 1.1%ی خەمڵاندنەکان پێچەوانەی تێکڕای مێژوویی جووڵا. جێبەجێکردنی میکانیکییانەی ڕێژەیەکی مێژوویی، خۆی هەڵەیەکی سیستماتیکی نوێ دروست دەکات.",
+      "تێکڕاکانی 5 و 10 ساڵە لە ڕژێمە جیاوازەکانی ڕێژەی سووددا شێوەیان گرتووە؛ بەراوردکردنی P/Eی ئەمڕۆ لەگەڵیاندا، کاتێک بەدەستهاتنی قەرزەمۆرەکانی 10 ساڵە 5.02%ە، بێ ڕێکخستنی ڕێژەی دابەزین هەڵخەڵەتێنەرە.",
+      "P/Eی پێوەرەکە تێکڕایەکی کێشکراوە؛ چەند کۆمپانیایەکی گەورە بە گەشەی پێشبینیکراوی بەرزەوە دەتوانن لایەنگریی گشتی دیاری بکەن و ئەوە هەمان ئەو شوێنەیە کە لاپۆرتا گەورەترین هەڵەی چاوەڕوانییەکانی تێدا دۆزییەوە.",
+      "سیناریۆی چوار سێیەکی گریمانەیییە و هیچ کام لە ژمارەکانی نموونەکە پێشبینیی نرخ یان قازانج نییە. ئەم بابەتە پەروەردەیییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەمیشە P/Eی ئایەندەنگەر و ڕابردوودەنگەر بەیەکەوە و بە بەرواری یەکسان ڕاگەیەنن.",
+    "ڕێژەی ئەم دووانە لەگەڵ گەشەی قازانجی پێشبینیکراو بەراورد بکەن.",
+    "لایەنگریی مێژوویی خەمڵاندنەکان بۆ هەمان بازاڕ یان کەرت پێوانە بکەن و P/Eی ڕێکخراو دروست بکەن.",
+    "ئاراستەی پێداچوونەوەی خەمڵاندنەکان لە درێژایی سێیەکییەکەدا بەدواداچوون بۆ بکەن.",
+    "بەدەستهاتنی قازانجی ڕێکخراو لەگەڵ بەدەستهاتنی قەرزەمۆرە دەوڵەتییە هاوماوەکان بەراورد بکەن."
+   ],
+   "mistakes": [
+    "بازاڕ بە هەرزان دانەنێن تەنها لەبەر ئەوەی P/Eی ئایەندەنگەر لە ژێر تێکڕادایە.",
+    "لێکدانەوەی ڕێژەی بەرزی سوپرایزی ئەرێنی وەک هێزی ڕاستەقینەی قازانج.",
+    "یەکسان دانانی لایەنگری بۆ پشکەکانی گەشە و بەها.",
+    "بەراوردکردنی P/Eی ئەمڕۆ لەگەڵ تێکڕای مێژوویی بێ گرنگیدان بە ئاستی ڕێژەی سوود."
+   ],
+   "terms": [
+    [
+     "P/E آینده‌نگر (Forward P/E)",
+     "نرخ دابەشی سەر قازانجی خەمڵێنراوی 12 مانگی داهاتوو کە بە شێوەیەکی گشتی لە تێکڕا یان ناوەڕاستی پێشبینیی شیکارانەوە بەدەست دێت."
+    ],
+    [
+     "P/E گذشته‌نگر (Trailing P/E)",
+     "نرخ دابەشی سەر قازانجی بەدیهاتووی 12 مانگی ڕابردوو."
+    ],
+    [
+     "پایین‌آمدن برآورد (Walk-down)",
+     "دابەزینی پلەبەندیی خەمڵاندنی قازانجی شیکاران پێش ڕاگەیاندنی فەرمی، تا ئاستێک کە کۆمپانیا بتوانێت تێپەڕی بکات."
+    ],
+    [
+     "بازده سود (Earnings Yield)",
+     "پێچەوانەکەی P/E بە پێی سەدی؛ بۆ بەراوردکردنی بەهای پشک لەگەڵ بەدەستهاتنی قەرزەمۆرەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2098,5 +2280,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:15:23+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:15:27+00:00"
+  }
  }
 }

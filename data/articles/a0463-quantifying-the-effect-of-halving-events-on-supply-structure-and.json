@@ -417,6 +417,176 @@
      "تعدیل دوره‌ای سختی استخراج هر 2,016 بلوک برای نزدیک نگه‌داشتن فاصلهٔ بلوک‌ها به مقدار هدف."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Halving Events on Supply Structure and Price Behavior",
+   "dek": "Educational guide on quantifying the impact of the Bitcoin halving on circulating supply, monetary inflation, and mining revenue; learn why a pre-announced event cannot explain price behavior on its own and assess its true channels of impact on today's data.",
+   "sections": [
+    {
+     "h": "Market Context: Historical Low in Mining Revenue, Two Years Post-Fourth Halving",
+     "t": [
+      "The Block reported on December 11 that daily mining revenue per petahash (Hashprice) reached a record low of approximately $21, which is roughly 63% lower than the 2022 bear market trough; miners now receive only 3.125 bitcoins per block as a reward.",
+      "According to Crypto Briefing, the difficulty adjustment on December 12, 2026, at block 979,776 lowered network difficulty by 7.18% to 134.68 trillion; during the preceding 2,016-block period, the average block interval was about 10.8 minutes, the post-adjustment hashrate was estimated at about 963 exahashes per second, and transaction fees accounted for only about 1.1% of mining revenue. This year, five difficulty reductions of 7% or more have been recorded, setting an annual record.",
+      "In site data, Bitcoin closed on December 22 at $48,033.77 with a one-year change of -45.8%; Ethereum, with a different supply structure, closed at $1,546.79 with a one-year change of -48.6%. The Block had previously reported that Bitcoin dropped nearly 30% over three days, falling to $40,800, its lowest level since January 2024."
+     ]
+    },
+    {
+     "h": "Concept: The Halving as a Pre-Announced Supply Shock",
+     "t": [
+      "In the Bitcoin protocol, the block reward halves every 210,000 blocks, approximately every 4 years, and the supply cap is 21,000,000 units. The reward went from 50 bitcoins at inception to 25, 12.5, 6.25, and following the April 20, 2024 halving to 3.125, while the next halving in April 2028 will bring it to 1.5625.",
+      "The halving has two separate effects. Flow effect: The fresh supply that miners sell to the market to cover costs is halved. Security effect: Mining revenue per unit of computing power is halved, and if price or fees do not compensate, a portion of the hashrate leaves the network.",
+      "The key point in an efficient market is that the timing of the halving is known years in advance; therefore, the event itself is not new information, and any price effect must be explained through channels such as changes in miner selling behavior, capital constraints, or investor narratives, rather than through \"scarcity\" alone."
+     ]
+    },
+    {
+     "h": "Research Evidence: Block Reward, Transaction Fees, and Price-Security Feedback",
+     "t": [
+      "Easley, O'Hara, and Basu (2019) in the Journal of Financial Economics explained through a game theory model why transaction fees emerge and emphasized the role of mining rewards, fees, prices, and waiting times; as rewards decline across successive halvings, fees must supply a larger share of the mining incentive.",
+      "Pagnotta (2022) in the Review of Financial Studies showed that miners expend resources to protect against attackers and compete for block rewards; Bitcoin's design leads to multiple equilibria, and price-security feedback amplifies the impact of fundamental shocks on volatility.",
+      "Today's data illustrates this mechanism: the roughly 1.1% fee share means Easley et al.'s prediction regarding the replacement of rewards with fees has not yet materialized, and successive difficulty reductions signal the exit of computing power in response to price drops; precisely the price-security linkage in Pagnotta's model."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Quantifying the Halving Impact in Four Metrics",
+     "t": [
+      "Supply inflation rate: Divide the fresh annual supply by the circulating supply; the circulating supply can be reconstructed from the block height and the reward schedule.",
+      "Miner selling pressure: Compare the dollar value of daily supply with daily trading volume; the smaller this ratio, the weaker the halving's flow effect on price.",
+      "Mining margin: Simulate the Hashprice with and without the reward halving, treating the fee share separately.",
+      "Event study: Assess abnormal returns in windows before and after the halving relative to a benchmark, such as Ethereum or a tech equity index, keeping in mind that with only four events, statistical power is very low."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Circulating Supply, Inflation, and Mining Revenue Post-Fifth Halving",
+     "t": [
+      "Step 1, mined supply up to the end of the fourth halving: 210,000 × (50 + 25 + 12.5 + 6.25) = 19,687,500 bitcoins.",
+      "Step 2, blocks of the current period up to block 979,776: 979,776 − 4 × 210,000 = 139,776 blocks, with a reward of 3.125 yielding 436,800 bitcoins; approximate circulating supply is 20,124,300 bitcoins (ignoring unclaimed rewards).",
+      "Step 3, distance to the fifth halving at block 5 × 210,000 = 1,050,000: 70,224 blocks remaining; at a nominal 10-minute interval this is 487.67 days, and at the recent 10.8-minute interval it is 526.68 days, which aligns with the April 2028 projection.",
+      "Step 4, annual supply inflation: at 144 blocks per day, daily supply is 450 and annual supply is 164,250 bitcoins; 164,250 ÷ 20,124,300 = 0.816%. At the fifth halving, circulating supply reaches 20,343,750 and annual supply becomes 82,125 bitcoins, dropping inflation to 0.404%.",
+      "Step 5, dollar value of daily supply at today's price: 450 × 48,033.77 = $21,615,196.50; post-halving at the same price, $10,807,598.25.",
+      "Step 6, post-halving Hashprice assuming constant price, hashrate, and fees: fee share is 1.1 ÷ 100 = 0.011; 21.54 × (1 − 0.011) ÷ 2 + 21.54 × 0.011 = $10.89 per petahash per day, meaning roughly half of the current historical low."
+     ]
+    },
+    {
+     "h": "Execution Risks and Pitfalls to Avoid",
+     "t": [
+      "With only four halvings in history, any \"four-year cycle\" pattern rests on a very small sample and has coincided with macroeconomic shocks, interest rate shifts, and the entry of new instruments; attributing returns causally to the halving is not possible from this data.",
+      "Calculating circulating supply from the reward schedule ignores lost coins and unclaimed rewards; effective tradable supply is lower than the calculated figure.",
+      "The Hashprice scenario assuming constant price and hashrate is a simplification; according to price-security feedback, both variables are endogenous and change simultaneously. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you reconstructed the circulating supply from the block height and reward schedule?",
+    "Have you calculated the annual supply inflation before and after the halving?",
+    "Have you compared the dollar value of daily supply with trading volume?",
+    "Do you monitor the fee share in mining revenue separately?",
+    "In the event study, have you accounted for the benchmark comparison and the low number of events?"
+   ],
+   "mistakes": [
+    "Treating the halving as a surprise news item when its timing is known in advance.",
+    "Extrapolating the four-event pattern into a definitive pricing rule.",
+    "Ignoring the halving's impact on network security and hashrate.",
+    "Equating calculated supply with effective tradable supply."
+   ],
+   "terms": [
+    [
+     "Halving",
+     "The halving of the Bitcoin block reward every 210,000 blocks, which reduces the issuance rate of new units."
+    ],
+    [
+     "Hashprice",
+     "Expected daily mining revenue per unit of computing power, usually expressed in dollars per petahash."
+    ],
+    [
+     "Difficulty Adjustment",
+     "The periodic adjustment of mining difficulty every 2,016 blocks to keep block intervals close to the target value."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەریی ڕووداوەکانی هاڵڤینگ (Halving) لەسەر پێکهاتەی دابینکردن و ڕەفتاری نرخ",
+   "dek": "فێربوونی کەمکردنەوەی کاریگەریی هاڵڤینگی بیتکۆین لەسەر دابینکردنی سووڕاوە، هەڵاوسانی دراو و داهاتی کانزاکردن؛ فێرببن بۆچی ڕووداوێکی پێشوەختە ڕاگەیەندراو ناتوانێت بە تەنیا ڕەفتاری نرخ ڕوون بکاتەوە و کەناڵە ڕاستەقینەکانی کاریگەرییەکەی لەسەر داتای ئەمڕۆ هەڵبسەنگێنن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: نزمترین ئاستی مێژوویی داهاتی کانزاکردن، دوو ساڵ دوای هاڵڤینگی چوارەم",
+     "t": [
+      "The Block لە ١١ی کانوونی یەکەم ڕایگەیاند داهاتی ڕۆژانەی کانزاکردن بۆ هەر پێتەهاش (Hashprice) گەیشتووەتە نزمترین ئاستی تۆمارکراو کە نزیکەی ٢١ دۆلارە، ئەمەش نزیکەی ٦٣٪ نزمترە لە نزمترین ئاستی بازاڕی دابەزینی ٢٠٢٢؛ کانزاکاران ئێستا بۆ هەر بلۆکێک تەنیا ٣.١٢٥ بیتکۆین پاداشت وەردەگرن.",
+      "بەپێی ڕاپۆرتی Crypto Briefing، ڕێکخستنی سەختی لە ١٢ی کانوونی یەکەمی ٢٠٢٦ لە بلۆکی ٩٧٩,٧٧٦ سەختی تۆڕەکەی ٧.١٨٪ کەمکردەوە و گەیاندیە ١٣٤.٦٨ تریلیۆن؛ لە ماوەی ٢,٠١٦ بلۆکی پێشوودا، مەودای ناوەندی بلۆکەکان نزیکەی ١٠.٨ خولەک بوو، ڕێژەی هاش دوای ڕێکخستنەکە بە نزیکەی ٩٦٣ ئێگزەهاش لە چرکەیەکدا خەمڵێنرا و کرێی مامەڵەکان تەنیا نزیکەی ١.١٪ی داهاتی کانزاکردنی پێکدەهێنا. ئەمساڵ پێنج جار کەمبوونەوەی سەختی بە ڕێژەی ٧٪ یان زیاتر تۆمار کراوە کە ڕیکۆردی ساڵانەیە.",
+      "لە داتای ماڵپەڕەکەدا، بیتکۆین لە ٢٢ی کانوونی یەکەم لە ٤٨٠٣٣.٧٧ دۆلار داخرا و گۆڕانکاریی ساڵانەکەی -٤٥.٨٪ بوو؛ ئیثێریەم بە پێکهاتەیەکی جیاوازی دابینکردن لە ١٥٤٦.٧٩ دۆلار بە گۆڕانکاریی ساڵانەی -٤٨.٦٪ داخرا. The Block پێشتر ڕایگەیاندبوو بیتکۆین لە سێ ڕۆژدا نزیکەی ٣٠٪ دابەزی و گەیشتە ٤٠,٨٠٠ دۆلار، کە نزمترین ئاستە لە کانوونی دووەمی ٢٠٢٤ەوە."
+     ]
+    },
+    {
+     "h": "چەمک: هاڵڤینگ وەک شۆکی دابینکردنی پێشوەختە ڕاگەیەندراو",
+     "t": [
+      "لە پڕۆتۆکۆڵی بیتکۆیندا، پاداشتی بلۆک هەر ٢١٠,٠٠٠ بلۆک جارێک، نزیکەی هەر ٤ ساڵ جارێک، نیوە دەبێتەوە و سەقفی دابینکردن ٢١,٠٠٠,٠٠٠ یەکەیە. پاداشت لە ٥٠ بیتکۆین لە سەرەتادا گەیشتە ٢٥، ١٢.٥، ٦.٢٥ و دوای هاڵڤینگی ٢٠ی نیسانی ٢٠٢٤ بوو بە ٣.١٢٥ و هاڵڤینگی داهاتوو لە نیسانی ٢٠٢٨ دەیگەیەنێتە ١.٥٦٢٥.",
+      "هاڵڤینگ دوو کاریگەریی جیاوازی هەیە. کاریگەریی ڕۆیشتن: ئەو دابینکردنە تازەیەی کە کانزاکاران بۆ دابینکردنی تێچووەکان دەیفرۆشنە بازاڕ، نیوە دەبێتەوە. کاریگەریی ئەمنی: داهاتی کانزاکردن بۆ هەر یەکەیەکی توانای ژمێریاری نیوە دەبێتەوە و ئەگەر نرخ یان کرێ قەرەبووی نەکاتەوە، بەشێک لە ڕێژەی هاش لە تۆڕەکە دەردەچێت.",
+      "خاڵی سەرەکی لە بازاڕی کارادا ئەوەیە کە کاتی هاڵڤینگ لە ساڵان پێشتر دیارە؛ بۆیە خودی ڕووداوەکە زانیارییەکی نوێ نییە و هەر کاریگەرییەکی نرخ دەبێت لە ڕێگەی کەناڵەکانی وەک گۆڕانی ڕەفتاری فرۆشتنی کانزاکاران، سنوورداربوونی سەرمایە یان گێڕانەوەکانی وەبەرهێنەران ڕوون بکرێتەوە، نەک تەنیا لە «کەمی»یەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: پاداشتی بلۆک، کرێ و کاردانەوەی نرخ–ئەمنی",
+     "t": [
+      "Easley، O'Hara و Basu (٢٠١٩) لە Journal of Financial Economics بە مۆدێلێکی تیۆریی یارییەکان ڕوونیان کردەوە بۆچی کرێی مامەڵە دروست دەبێت و جەختیان لەسەر ڕۆڵی پاداشتی کانزاکردن، کرێ، نرخ و کاتی چاوەڕوانی کردەوە؛ بە کەمبوونەوەی پاداشت لە هاڵڤینگەکانی بەدوای یەکدا، کرێ دەبێت بەشێکی گەورەتری هاندەری کانزاکردن دابین بکات.",
+      "Pagnotta (٢٠٢٢) لە Review of Financial Studies نیشانی دا کانزاکاران بۆ پاراستن لە بەرامبەر هێرشبەران سەرچاوە خەرج دەکەن و بۆ پاداشتی بلۆک کێبڕکێ دەکەن؛ دیزاینی بیتکۆین دەبێتە هۆی هاوسەنگییەکی فرەیی و کاردانەوەی نرخ–ئەمنی کاریگەریی شۆکە بنەڕەتییەکان لەسەر ناجێگیری توندتر دەکات.",
+      "داتای ئەمڕۆ ئەم میکانیزمە نیشان دەدات: پشکی نزیکەی ١.١٪ی کرێ واتە پێشبینییەکەی Easley و هاوکارانی دەربارەی جێگرتنەوەی پاداشت بە کرێ هێشتا نەهاتووەتە دی، و کەمبوونەوەکانی بەدوای یەکی سەختی نیشانەی دەرچوونی توانای ژمێریارییە لە وەڵامی دابەزینی نرخدا؛ هەمان پەیوەندیی نرخ–ئەمنی لە مۆدێلی Pagnotta."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: کەمکردنەوەی کاریگەریی هاڵڤینگ لە چوار پێوەردا",
+     "t": [
+      "ڕێژەی هەڵاوسانی دابینکردن: دابینکردنی ساڵانەی تازە دابەش بکە بەسەر دابینکردنی سووڕاوەدا؛ دابینکردنی سووڕاوە دەکرێت لە بەرزیی بلۆک و خشتەی پاداشتەکانەوە دووبارە دروست بکرێتەوە.",
+      "فشاری فرۆشتنی کانزاکاران: بەهای دۆلاریی دابینکردنی ڕۆژانە بەراورد بکە بە قەبارەی مامەڵەکانی ڕۆژانە؛ هەرچەندە ئەم ڕێژەیە بچووکتر بێت، کاریگەریی ڕۆیشتنی هاڵڤینگ لەسەر نرخ لاوازترە.",
+      "حاشییەی کانزاکردن: Hashprice بە بوونی نیوەبوونی پاداشت و بەبێ ئەو شێوەیە شێوەکاری بکە و پشکی کرێ بە جیا لەبەرچاو بگرە.",
+      "تاقیکردنەوەی ڕووداو: قازانجی نائاسایی لە پەنجەرەکانی پێش و دوای هاڵڤینگ بەراورد بە پێوەرێک، بۆ نموونە ئیثێریەم یان پێوەری پشکەکانی تەکنەلۆژیا، هەڵبسەنگێنە و لەبیرت بێت کە بە تەنیا چوار ڕووداو، توانای ئاماری زۆر نزمە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دابینکردنی سووڕاوە، هەڵاوسان و داهاتی کانزاکردن دوای هاڵڤینگی پێنجەم",
+     "t": [
+      "هەنگاوی ١، دابینکردنی کانزاکراو تا کۆتایی هاڵڤینگی چوارەم: ٢١٠٠٠٠ × (٥٠ + ٢٥ + ١٢.٥ + ٦.٢٥) = ١٩,٦٨٧,٥٠٠ بیتکۆین.",
+      "هەنگاوی ٢، بلۆکەکانی ماوەی ئێستا تا بلۆکی ٩٧٩,٧٧٦: ٩٧٩٧٧٦ − ٤ × ٢١٠٠٠٠ = ١٣٩,٧٧٦ بلۆک، بە پاداشتی ٣.١٢٥ واتە ٤٣٦,٨٠٠ بیتکۆین؛ دابینکردنی خەمڵێنراوی سووڕاوە ٢٠,١٢٤,٣٠٠ بیتکۆین (بە پشتگوێخستنی پاداشتە وەرنەگیراوەکان).",
+      "هەنگاوی ٣، مەودای تا هاڵڤینگی پێنجەم لە بلۆکی ٥ × ٢١٠٠٠٠ = ١,٠٥٠,٠٠٠: ژمارەی ٧٠,٢٢٤ بلۆک؛ بە مەودای ئەسمیی ١٠ خولەک ٤٨٧.٦٧ ڕۆژ و بە مەودای ئەم دواییەی ١٠.٨ خولەک ٥٢٦.٦٨ ڕۆژ، کە لەگەڵ خەمڵاندنی نیسانی ٢٠٢٨ گونجاوە.",
+      "هەنگاوی ٤، هەڵاوسانی ساڵانەی دابینکردن: بە ١٤٤ بلۆک لە ڕۆژێکدا، دابینکردنی ڕۆژانە ٤٥٠ و ساڵانە ١٦٤,٢٥٠ بیتکۆینە؛ ١٦٤٢٥٠ ÷ ٢٠١٢٤٣٠٠ = ٠.٨١٦٪. لە هاڵڤینگی پێنجەمدا دابینکردنی سووڕاوە دەبێتە ٢٠,٣٤٣,٧٥٠ و دابینکردنی ساڵانە ٨٢,١٢٥ بیتکۆین و هەڵاوسان دەگاتە ٠.٤٠٤٪.",
+      "هەنگاوی ٥، بەهای دۆلاریی دابینکردنی ڕۆژانە بە نرخی ئەمڕۆ: ٤٥٠ × ٤٨٠٣٣.٧٧ = ٢١,٦١٥,١٩٦.٥٠ دۆلار؛ دوای هاڵڤینگ بە هەمان نرخ ١٠,٨٠٧,٥٩٨.٢٥ دۆلار.",
+      "هەنگاوی ٦، Hashprice دوای هاڵڤینگ بە گریمانەی جێگیربوونی نرخ، ڕێژەی هاش و کرێ: پشکی کرێ ١.١ ÷ ١٠٠ = ٠.٠١١؛ ٢١.٥٤ × (١ − ٠.٠١١) ÷ ٢ + ٢١.٥٤ × ٠.٠١١ = ١٠.٨٩ دۆلار بۆ هەر پێتەهاش لە ڕۆژێکدا، واتە نزیکەی نیوەی نزمترین ئاستی مێژوویی ئێستا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "بە تەنیا چوار هاڵڤینگ لە مێژوودا، هەر نەخشەی «سوڕی چوار ساڵە» لەسەر نموونەیەکی زۆر بچووک وەستاوە و هاوکات بووە لەگەڵ شۆکە گەورەکان، ڕێژەی سوود و هاتنی ئامرازە نوێیەکان؛ پەیوەستکردنی هۆکاریی قازانج بە هاڵڤینگەوە لەم داتایەدا ناکرێت.",
+      "ژماردنی دابینکردنی سووڕاوە لە خشتەی پاداشت، کۆینە ونبووەکان و پاداشتە وەرنەگیراوەکان لەبەرچاو ناگرێت؛ دابینکردنی کاریگەری مامەڵەکراو کەمترە لەو ژمارەیەی ژمێردراوە.",
+      "سیناریۆی Hashprice بە گریمانەی جێگیربوونی نرخ و ڕێژەی هاش ئاسانکارییە؛ بەپێی کاردانەوەی نرخ–ئەمنی، هەردوو گۆڕاوەکە ناوخۆیین و هاوکات دەگۆڕێن. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "دابینکردنی سووڕاوەت لە بەرزیی بلۆک و خشتەی پاداشتەوە دووبارە دروست کردووەتەوە؟",
+    "هەڵاوسانی ساڵانەی دابینکردنت پێش و دوای هاڵڤینگ ژماردووە؟",
+    "بەهای دۆلاریی دابینکردنی ڕۆژانەت بە قەبارەی مامەڵەکان بەراورد کردووە؟",
+    "پشکی کرێ لە داهاتی کانزاکردن بە جیا چاودێری دەکەیت؟",
+    "لە تاقیکردنەوەی ڕووداودا، پێوەری بەراورد و کەمیی ژمارەی ڕووداوەکانت لەبەرچاو گرتووە؟"
+   ],
+   "mistakes": [
+    "تێگەیشتن لە هاڵڤینگ وەک هەواڵێکی چاوەڕواننەکراو، لە کاتێکدا کاتەکەی لە پێشەوە دیارە.",
+    "گشتاندنی نەخشەی چوار ڕووداوەکە بۆ یاسایەکی یەکلاکەرەوەی نرخ.",
+    "پشتگوێخستنی کاریگەریی هاڵڤینگ لەسەر ئەمنیی تۆڕ و ڕێژەی هاش.",
+    "بەرامبەر دانانی دابینکردنی ژمێریاری لەگەڵ دابینکردنی کاریگەری مامەڵەکراو."
+   ],
+   "terms": [
+    [
+     "Halving",
+     "نیوەبوونی پاداشتی بلۆکی بیتکۆین لە هەر ٢١٠,٠٠٠ بلۆکدا کە ڕێژەی بڵاوکردنەوەی یەکە تازەکان کەمدەکاتەوە."
+    ],
+    [
+     "Hashprice",
+     "داهاتی ڕۆژانەی چاوەڕوانکراوی کانزاکردن بۆ هەر یەکەیەکی توانای ژمێریاری، بەزۆری بە دۆلار بۆ پێتەهاش."
+    ],
+    [
+     "Difficulty Adjustment",
+     "ڕێکخستنی خولیی سەختیی کانزاکردن هەر ٢,٠١٦ بلۆک جارێک بۆ نزیک ڕاگرتنی مەودای بلۆکەکان لە بڕی ئامانج."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1576,5 +1746,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:18:08+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:18:12+00:00"
+  }
  }
 }

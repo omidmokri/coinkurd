@@ -417,6 +417,98 @@
      "نسبت شارپ تعدیل‌شده برای آزمون‌های چندگانه که میزان کسر آن به اندازهٔ شارپ و تعداد آزمون‌ها بستگی دارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Backtest Overfitting: Probability of Backtest Overfitting (PBO) by Bailey and López de Prado",
+   "dek": "Learn how the Probability of Backtest Overfitting (PBO) is estimated using Combinatorially Symmetric Cross-Validation (CSCV), what thresholds have been suggested in research, and why the number of tests behind a brilliant backtest is more important than the result itself.",
+   "sections": [
+    {
+     "h": "Context: An 8.38 Percentage Point Reversal in the S&P 500 in Two Consecutive Weeks",
+     "t": [
+      "In the week ending December 11, 2026, the S&P 500 closed down 3.16% weekly at 7066.17, and the VIX volatility index rose 7.29% to 23.25; all major U.S. stock indices ended that week with losses.",
+      "One week later, the picture reversed. According to site data, the S&P 500 closed on December 21 with a 5.22% weekly gain at 7349.16, and the VIX reached 17.0 with a weekly change of -30.92% and a monthly change of -52.63%. The return gap between the two consecutive weeks is 8.38 percentage points.",
+      "Such reversals are the ultimate test for any trading rule optimized on historical data. A rule whose parameters are tuned for the drop week may perform the worst in the following week. The question of this article is: what is the probability that the best backtest result is merely a product of searching through numerous configurations?"
+     ]
+    },
+    {
+     "h": "Concept: PBO and Combinatorially Symmetric Cross-Validation (CSCV)",
+     "t": [
+      "Bailey, Borwein, López de Prado, and Zhu (2017) in the Journal of Computational Finance introduced a general framework for estimating the Probability of Backtest Overfitting (PBO). PBO is the probability that the in-sample best configuration falls below the median of ranks out-of-sample. Simply put, if choosing the best option in the past provides no information about the future, PBO approaches approximately one-half.",
+      "Its implementation method is CSCV: a return matrix is constructed with T rows (temporal observations) and N columns (tested configurations); the rows are divided into S equal-sized, disjoint submatrices (S is even); all S/2 combinations are selected as the training set, and the complement of each combination is the test set. In each combination, the best in-sample configuration (e.g., based on the Sharpe ratio) is determined, and its relative rank out-of-sample is calculated.",
+      "The out-of-sample relative rank equals the rank divided by (N+1) and is converted to a logit: the natural logarithm of the ratio of the relative rank to its complement. A positive logit implies consistency between in-sample and out-of-sample performance; the share of negative logits is the PBO itself. For S equal to 16, the number of combinations is 12870, and since the complement of each combination is also utilized, each observation is present equally in training and testing; the term \"symmetric\" originates from here."
+     ]
+    },
+    {
+     "h": "Research Evidence: From a Cap of 45 Configurations to a t-Statistic Threshold of 3",
+     "t": [
+      "The same authors in the paper \"Pseudomathematics and Financial Charlatanism\" in the Notices of the American Mathematical Society (2014) demonstrated that if only 5 years of data are available, no more than 45 independent configurations should be tested; and a researcher trying 10 configurations is expected to arrive at a strategy with an in-sample Sharpe ratio of 1.57, even when none of the configurations possess true skill. According to the same paper, in a two-year backtest, only 7 independent configurations are sufficient for the expected maximum in-sample Sharpe ratio to reach 1.",
+      "In the PBO paper, for a seasonal strategy built on a random walk searching a grid of 8800 parameter combinations over 1000 daily prices (about 4 years), the PBO rose to 55%; however, when a genuine monthly effect was planted in the data, the PBO dropped to 13%. The authors recommend rejecting models whose estimated PBO exceeds 0.05.",
+      "Harvey and Liu (2015) in the Journal of Portfolio Management showed that a fixed 50% haircut of the backtest Sharpe ratio, common in the industry, is a serious error: multiple testing adjustment is nonlinear; it is too lenient for Sharpe ratios smaller than 0.4 and too stringent for Sharpe ratios greater than 1.0. In their example using the BHY method, the adjusted Sharpe ratio was 0.438 and the haircut was 52.0%; meaning the initial Sharpe ratio was approximately 0.91.",
+      "Harvey, Liu, and Zhu (2016) in the Review of Financial Studies concluded that given the number of tests performed (reported by Harvey and Liu as at least 316 factors), a new factor must pass a t-statistic threshold greater than 3.0, and most claimed findings in financial economics are likely false."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Workflow for Evaluating a Backtest Before Trusting It",
+     "t": [
+      "Test Ledger: Record the total number of configurations (N), including those discarded. Without a true N, any adjustment is meaningless.",
+      "Return Matrix: Construct the returns of all configurations at the same frequency and over a common time horizon so that the columns are comparable.",
+      "CSCV Execution: Choose an even S (16 in the paper), report the PBO and the distribution of logits, and pre-specify the rejection criterion; the authors consider a 0.05 threshold standard.",
+      "Sharpe Adjustment: Adjust the reported Sharpe ratio according to N and consider a t-statistic threshold above 3.0 to declare significance.",
+      "Data Length: Evaluate the ratio of the number of tests to the years of data using the Minimum Backtest Length (MinBTL) criterion.",
+      "CSCV assumes data is relatively stationary across the entire horizon. In periods with regime shifts, such as the recent two weeks in the U.S. stock market, read PBO alongside the Walk-Forward test, not instead of it."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: PBO of a Hypothetical VIX-Based Rule",
+     "t": [
+      "Step 1 (Data Regime): Today's VIX is 17.0. With a weekly change of -30.92%, the level one week ago was approximately 24.61, and with a monthly change of -52.63%, the level one month ago was approximately 35.89. Any rule that optimizes the VIX threshold has seen three completely different regimes in this single month.",
+      "Step 2 (Test Design): A hypothetical researcher has tested 4 configurations of the rule \"enter the S&P 500 after the VIX drops below a threshold\" and divided the data into S equal to 4 blocks. The number of training combinations is 6.",
+      "Step 3 (Rank and Logit): If in a combination, the best in-sample configuration ranks 1st (worst) out-of-sample, its relative rank is 0.2 and its ratio to its complement is 0.25; because this ratio is less than 1, the logit is negative and the combination is considered \"overfitted.\" If it ranks 4th (best), the relative rank is 0.8, the ratio is 4, and the logit is positive.",
+      "Step 4 (PBO Estimation): Assume that in 4 out of 6 combinations, the logit is negative. The PBO is 0.67, which is 13.3 times the 0.05 threshold; this rule is rejected by the paper's criterion, no matter how aesthetic its backtest equity curve may be.",
+      "Step 5 (Minimum Backtest Length): If the same researcher has practically tested 200 hypothetical configurations on 5 years of data, the number of tests is 4.44 times the cap of 45 configurations that the 2014 paper permits for this data length."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "A low PBO does not imply profitability; this metric only states how much the selection process among N configurations transfers out-of-sample. A strategy with a low PBO may still be unprofitable after transaction costs and price slippage.",
+      "Excessive data splitting is dangerous: with 1000 daily observations and S equal to 16, each block has only 62.5 observations, and the Sharpe ratio estimate in each block becomes extremely volatile. On the other hand, a small S reduces the number of combinations and makes the PBO estimate unstable.",
+      "Hiding unsuccessful tests, re-running after seeing the out-of-sample result, and altering the data window until reaching the desired PBO is itself a new form of overfitting. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "The total number of tested configurations, including discarded versions, has been recorded.",
+    "The selection criterion (e.g., Sharpe) and the PBO rejection threshold were determined prior to running the test.",
+    "PBO has been reported using CSCV and the full distribution of logits, rather than just a single number.",
+    "The reported Sharpe ratio has been adjusted for the number of tests.",
+    "The ratio of the number of tests to the years of data has been evaluated using the MinBTL criterion.",
+    "The result has been examined alongside the Walk-Forward test and actual transaction costs."
+   ],
+   "mistakes": [
+    "Reporting the best backtest without mentioning the number of configurations tested prior to it.",
+    "Using a fixed 50% haircut for the Sharpe ratio, while the correct adjustment is nonlinear.",
+    "Splitting data into training and testing only once and trusting that single result instead of the distribution of combinations.",
+    "Interpreting a low PBO as a guarantee of future profits."
+   ],
+   "terms": [
+    [
+     "Probability of Backtest Overfitting (PBO)",
+     "The probability that the in-sample best configuration falls below the median of ranks out-of-sample."
+    ],
+    [
+     "Combinatorially Symmetric Cross-Validation (CSCV)",
+     "A method that divides data into equal-sized blocks and uses all combinations of half the blocks as training and their complement as testing."
+    ],
+    [
+     "Minimum Backtest Length (MinBTL)",
+     "The minimum data length required to avoid selecting an unskilled strategy with a high in-sample Sharpe ratio, given the number of tests."
+    ],
+    [
+     "Haircut Sharpe Ratio",
+     "The adjusted Sharpe ratio for multiple testing whose haircut magnitude depends on the Sharpe ratio value and the number of tests."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1582,5 +1674,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:16:05+00:00"
+  }
  }
 }

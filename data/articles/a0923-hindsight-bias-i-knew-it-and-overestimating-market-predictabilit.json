@@ -386,6 +386,168 @@
      "میانگین مجذور فاصلهٔ احتمال پیش‌بینی‌شده از نتیجهٔ واقعی؛ عدد کمتر یعنی پیش‌بینی دقیق‌تر."
     ]
    ]
+  },
+  "en": {
+   "title": "Hindsight Bias: \"I Knew It All Along\" and the Overestimation of Market Predictability",
+   "dek": "Understand why everyone \"knew it from the start\" after a major Bitcoin crash, how this bias underestimates volatility and inflates position sizing, and how to quantify it using a prediction log and the Brier score.",
+   "sections": [
+    {
+     "h": "Context: A 65%+ Bitcoin Drop and the \"It Was Obvious\" Wave",
+     "t": [
+      "According to FXStreet on December 18, 2026, after reaching an all-time high of $126,199 in October 2025, Bitcoin dropped to an annual low of $40,832 by December 5. The same report noted that investors entered 2026 expecting further monetary easing, but persistent inflation derailed this expectation. One-week realized volatility also surged to 145%, the highest since the mining ban in China in 2021.",
+      "The Block also reported that Bitcoin dropped nearly 30% in three days. According to their data, Bitcoin closed on December 22 at $48,033.77 with a year-over-year change of -45.8%, while the S&P 500 stood at 7,349.16 on December 21 with an annual gain of 8.48%. Following such a year, \"it was obvious from the start\" narratives quickly replace the genuine uncertainty of the early year."
+     ]
+    },
+    {
+     "h": "Concept: The Three Layers of Hindsight Bias",
+     "t": [
+      "Hindsight bias is the tendency to believe, after knowing an outcome, that it was more predictable than it was before it occurred. Roese and Vohs (2012) outline three layers for it: memory distortion (\"I said that exact thing\"), the belief in the inevitability of the event (\"It had to happen this way\"), and the belief in one's predictive ability (\"I knew it\").",
+      "The primary mechanism is the myopic focus on a single causal narrative of the past; the mind constructs a coherent cause-and-effect chain and discards alternative scenarios that were equally probable at the time of the decision. The ultimate consequence is a generalized overconfidence in the certainty of one's judgments."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Fischhoff's Experiments to Investment Bankers",
+     "t": [
+      "Fischhoff, in a 1974 research report that formed the basis of his famous 1975 paper in the Journal of Experimental Psychology, showed that knowing an outcome increases judges' perception of its inevitability, and awareness of an event's occurrence approximately doubles its perceived probability of occurrence, while judges are largely unaware of this shift in their perception.",
+      "Biais and Weber (2009, Management Science) modeled the link between this bias and risk: an agent who \"knew it all along\" underestimates volatility when learning about it, because they remember past surprises as less surprising than they actually were. In an experiment on 85 investment bankers in London and Frankfurt, more biased agents performed worse, and these results were robust across workplaces, information sets, overconfidence, and experience.",
+      "Roese and Vohs also introduce an effective intervention: forcing oneself to consider alternative causal explanations. This is precisely what a prediction log recorded at the time of the decision structurally provides."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Evaluating Predictions Before Knowing the Outcome",
+     "t": [
+      "Record predictions with a numerical probability and a date; qualitative statements like \"it will likely drop\" can later be bent to fit any outcome.",
+      "Evaluate prediction quality using the Brier score: the squared difference between the stated probability and the outcome (1 for occurrence and 0 for non-occurrence); a lower number indicates a better prediction.",
+      "Write down at least two alternative causal narratives for any major event that could have been equally plausible at the time.",
+      "Derive volatility estimates from recorded data, not memory; biased memory underestimates volatility."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The Prediction Log and the Cost of Volatility Underestimation",
+     "t": [
+      "Step 1, Event Dimensions: The drop from the $126,199 peak to the $40,832 trough is equivalent to 67.64%, and today's price of $48,033.77 is still 61.94% below the peak.",
+      "Step 2, Recorded Prediction: Suppose a trader at the beginning of the year assigned a hypothetical 20% probability to the event \"Bitcoin below $50,000 by year-end\" and the event occurred. Their Brier score is 0.64.",
+      "Step 3, Hindsight Memory: If, per Fischhoff's findings, the perceived chance doubles, a chance of 0.25 becomes 0.5 and the remembered probability becomes 0.3333, and the Brier score seemingly improves to 0.4445; meaning memory has \"gifted\" 0.1955 points to their skill.",
+      "Step 4, The Cost of Volatility Underestimation: Consider a hypothetical $20,000 account with a daily risk limit of 1%, i.e., $200. If annual volatility is mistakenly estimated at 50%, divided by the square root of 365 days equaling 19.10, the daily volatility is 2.62% and the position size is $7,633.59.",
+      "Step 5, Market Reality: With a realized volatility of 145%, the daily volatility is 7.59% and the daily risk of that same position becomes $579.39, which is 2.9 times the established limit."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The main danger of hindsight is not just ego; it is the systematic underestimation of volatility, which directly leads to position sizes exceeding risk capacity. The simple volatility model in this example ignores the fat tails of the cryptocurrency market and understates the real risk even further.",
+      "Learning from the past is different from rewriting the past; a trading rule that \"worked\" only on a single known event is likely overfitted. Probability numbers and accounts in the hypothetical example are for illustration. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Do you record your predictions with a numerical probability and a date before they occur?",
+    "Do you calculate your log's Brier score to assess skill rather than relying on your memory?",
+    "Have you written alternative causal narratives for every major event?",
+    "Have you estimated volatility from realized data rather than post-event sentiment?",
+    "Have you resized your positions against current market volatility?"
+   ],
+   "mistakes": [
+    "Saying \"I knew it\" without any pre-recorded predictions.",
+    "Constructing a trading rule from a prominent event explained only after its occurrence.",
+    "Underestimating volatility because past shocks appear \"predictable.\"",
+    "Judging the quality of a decision solely based on its outcome."
+   ],
+   "terms": [
+    [
+     "Hindsight Bias",
+     "The belief that an event was more predictable after its occurrence than before it."
+    ],
+    [
+     "Creeping Determinism",
+     "The tendency to view a reported outcome as inevitable after knowing it."
+    ],
+    [
+     "Brier Score",
+     "The mean squared difference between predicted probabilities and actual outcomes; a lower number indicates a more accurate prediction."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "سوگیریی پاشنگری: «دەمزانی» و زیانلێدانی توانای پێشبینیکردنی بازاڕ",
+   "dek": "تێبگە لەوەی کە بۆچی پاش دابەزینە گەورەکەی بیتکۆین هەمووان «لە سەرەتاوە دەمزانین»، ئەم سوگیرییە چۆن لێدانی هەوسا بە کەم دەخەمڵێنێت و قەبارەی پۆزیشن گەورە دەکات و چۆن بە دەفتەرچەی پێشبینی و نمرەی Brier بە شێوەیەکی ژمارەیی هەڵیبسەنگێنیت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: دابەزینی زیاتر لە 65 در سەدیی بیتکۆین و شەپۆلی «دیار بوو»",
+     "t": [
+      "وەک لە راپۆرتی FXStreet دا لە 18ی کانوونی یەکەمی 2026 هاتووە، بیتکۆین پاش بەرزترین خاڵی مێژوویی خۆی کە 126,199 دۆلار بوو لە تشرینی یەکەمی 2025، تا 5ی کانوونی یەکەم گەیشتە نزمیی ساڵانەی 40,832 دۆلار. هەمان راپۆرت دەڵێت وەبەرهێنەران بە چاوەڕوانیی ئاسانکاریی زیاتری دراوی هاتنە ناو ساڵی 2026ەوە، بەڵام هەڵاوسانی بەردەوام ئەم چاوەڕوانییەی لە رێڕەوی خۆی دەرکرد. هەوسای بەدیهاتووی یەک هەفتەییش گەیشتە 145 در سەد کە بەرزترین ژمارەیە لە قەدەغەکردنی مەعدەنکاری لە چین لە 2021ەوە.",
+      "The Blockیش راپۆرتی کرد کە بیتکۆین لە سێ رۆژدا نزیکەی 30 در سەد دابەزی. بە پێی داتاکانی ماڵپەڕەکە، بیتکۆین لە 22ی کانوونی یەکەم لەسەر 48033.77 دۆلار بە گۆڕانکاریی ساڵانەی 45.8- در سەد داخرا، لە کاتێکدا S&P 500 لە 21ی کانوونی یەکەم لەسەر 7349.16 یەکە و بە گەشەی ساڵانەی 8.48 در سەد وەستا. پاش ساڵێکی لەو جۆرە، گێڕانەوەکانی «دیار بوو لە سەرەتاوە» بە خێرایی جێگەی نائەمنی راستەقینەی سەرەتای ساڵ دەگرنەوە."
+     ]
+    },
+    {
+     "h": "چەمک: سێ چینەکەی سوگیریی پاشنگری",
+     "t": [
+      "سوگیریی پاشنگری (Hindsight Bias) ئەو ئاراستەیەیە کە پاش زانینی ئەنجام، ئەوە بە زیاتر پێشبینیکراو بزانین لەوەی پێش ڕوودانی بوو. Roese و Vohs (2012) سێ چینیان بۆ دیاری کردووە: شێواندنی بیرگە («هەر ئەمم وتبوو»)، باوەڕ بە حەتمییەتی ڕووداوەکە («دەبوو بەو شێوەیە بێت») و باوەڕ بە توانای پێشبینیکردنی خۆ («دەمزانی»).",
+      "سازوکاری سەرەکی، سەرنجی کورتخایەنانە لەسەر گێڕانەوەیەکی هۆکاریی تاکەکان لە ڕابردوو؛ مێشک زنجیرەیەکی هۆکار و دەرئەنجامی ڕێکخراو دروست دەکات و سیناریۆ جێگرەوەکان کە لە کاتی بڕیاردا بە هەمان ڕادە ئەگەریان هەبوو دەמחڕێنێت. دەرئەنجامی کۆتایی، متمانەبەخۆبوونی گشتییە بە دڵنیایی بڕیارەکانی خۆ."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: لە تاقیکردنەوەی فیشهۆفەوە تا بانکدارانی وەبەرهێنان",
+     "t": [
+      "Fischhoff لە راپۆرتی توێژینەوەی 1974دا کە بوو بە بنەمای وتارە بەناوبانگەکەی 1975ی لە Journal of Experimental Psychology دا، نیشانی دا کە زانینی ئەنجام، حەتمییەتی ئەو لە بەرچاوی دادوەرەکاندا زیاد دەکات و ئاگاداری لە ڕوودانی ڕووداوێک، ئەگەری تێگەیشتووی ڕوودانی نزیکەی دوو بەرانبەر دەکات؛ لە کاتێکدا دادوەرەکان بە پلەیەکی زۆر لەم گۆڕانکارییە لە تێگەیشتنی خۆیان ئاگادار نین.",
+      "Biais و Weber (2009، Management Science) بەستەرەوەی ئەم سوگیرییەیان لەگەڵ مەترسیدا مۆدێل کرد: کارگێڕێک کە «لە سەرەتاوە دەیزانی»، کاتێک لە هەوسا دەزانێت ئەوە کەم دەخەمڵێنێت، چونکە سەرسوڕمانەکانی ڕابردوو کەمتر لە ڕاستی بە سەرسوڕهێنەر دەهێنێتەوە یاد. لە تاقیکردنەوە لەسەر 85 بانکداری وەبەرهێنان لە لەندەن و فرانکتفۆرت، کارگێڕە سوگیرترەکان کارکردی نزمتران هەبوو و ئەم ئەنجامانە بەرانبەر شوێنی کار، زانیاری، متمانەبەخۆبوونی زۆر و ئەزموون سەقامگیر بوون.",
+      "Roese و Vohs دەستێوەردانی کاریگەریش دەناسێنن: ناچارکردنی تاک بۆ لێکۆڵینەوە لە ڕونکردنەوە هۆکارییە جێگرەوەکان. ئەمە هەمان ئەو شتەیە کە دەفتەرچەی پێشبینی تۆمارکراو لە کاتی بڕیاردا، بە شێوەیەکی پێکهاتەیی دابینی دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: هەڵسەنگاندنی پێشبینی پێش زانینی ئەنجام",
+     "t": [
+      "پێشبینییەکە بە ئەگەری ژمارەیی و ڕێکەوت تۆمار بکە؛ ڕستەی ڕووکەش وەک «ئەگەری دابەزینی هەیە» دواتر بۆ هەر ئەنجامێک دەگونجێت.",
+      "کوالێتیی پێشبینی بە نمرەی Brier هەڵسەنگێنە: چوارگۆشەی دووریی ئەگەری ڕاگەیەندراو لە ئەنجام (1 بۆ ڕوودان و 0 بۆ نەبوونی ڕووداو)؛ ژمارەی کەمتر واتە پێشبینیی باشتر.",
+      "بۆ هەر ڕووداوێکی گەورە لانیکەم دوو گێڕانەوەی هۆکاریی جێگرەوە بنووسە کە لە هەمان کاتدا دەیاتوانی ڕاست بێت.",
+      "خەمڵاندنی هەوسا لە داتای تۆمارکراو وەرگرە، نەک لە بیرگە؛ بیرگەی سوگیر، هەوسا کەم دەخەمڵێنێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دەفتەرچەی پێشبینی و تێچووی کەمخەمڵاندنی هەوسا",
+     "t": [
+      "نگاوی 1، قەبارەکانی ڕووداو: دابەزین لە بەرزترین خاڵی 126,199 بۆ نزمترین خاڵی 40,832 دۆلار یەکسانە بە 67.64 در سەد و نرخی ئەمڕۆی 48033.77 دۆلار هێشتا 61.94 در سەد لە ژێر بەرزترین خاڵدا دەبێت.",
+      "نگاوی 2، پێشبینیی تۆمارکراو: مەملەکە کە بازرگانێک لە سەرەتای ساڵدا بە ڕووداوی «بیتکۆین لە ژێر 50,000 دۆلار تا کۆتایی ساڵ» ئەگەری فرەزی 20 در سەدی دابێت و ڕووداوەکە رووی داوە. نمرەی Brierی ئەو 0.64ە.",
+      "نگاوی 3، بیرگەی پاشنگر: ئەگەر بە پێی دۆزینەوەکەی فیشهۆف ئەگەری تێگەیشتوو دوو بەرانبەر بێت، ئەگەری 0.25 بۆ 0.5 و ئەگەری بەیادهاتوو بۆ 0.3333 دەبێت و نمرەی Brier بەڕووکەش بۆ 0.4445 باشتر دەبێت؛ واتە بیرگە 0.1955 نمرەی بە لێهاتوویی ئەو «بەخشیوە».",
+      "نگاوی 4، تێچووی کەمخەمڵاندنی هەوسا: هەژماری فرەزی 20,000 دۆلاری لەگەڵ سەقفی مەترسیی ڕۆژانەی 1 در سەد واتە 200 دۆلار لە بەرچاو بگرە. ئەگەر هەوسای ساڵانە بە هەڵە 50 در سەد بخەمڵێنرێت، لەگەڵ ڕیشەی 365 ڕۆژ یەکسانە بە 19.10، هەوسای ڕۆژانە 2.62 در سەد و قەبارەی پۆزیشن 7633.59 دۆلار دەبێت.",
+      "نگاوی 5، ڕاستیی بازاڕ: لەگەڵ هەوسای بەدیهاتووی 145 در سەد، هەوسای ڕۆژانە 7.59 در سەد دەبێت و مەترسیی ڕۆژانەی هەمان پۆزیشن 579.39 دۆلار، واتە 2.9 بەرانبەری سەقفی دیاریکراو دەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆتیان لێ بپارێزیت",
+     "t": [
+      "مەترسیی سەرەکیی پاشنگری تەنها لوتبەرز نەبوون؛ کەمخەمڵاندنی ڕێکوپێکی هەوسا کە ڕاستەوخۆ دەبێتە هۆی پۆزیشنی گەورەتر لە توانای مەترسی. مۆدێلی هەوسای سادە لەم نموونەیەدا پاشکۆ پانییەکانی بازاڕی دراوی مەجازی پشتگوێ دەخات و مەترسیی ڕاستەقینە کەمتر نیشان دەدات.",
+      "فێربوون لە ڕابردوو لەگەڵ نوسینەوەی ڕابردوو جیاوازە؛ بنەمای بازرگانی کە تەنها لەسەر ڕووداوێکی ناسراو «وەڵامی دەدایەوە»، ئەگەر زۆرە زێدەشیدان بن. ژمارەکانی ئەگەریش و هەژمار لە نموونەی فرەزیدا هەن. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێشبینییەکانی خۆت بە ئەگەری ژمارەیی و ڕێکەوت، پێش ڕووداو تۆمار دەکەیت؟",
+    "بۆ هەڵسەنگاندنی لێهاتوویی، نمرەی Brierی دەفتەرچە هەژمار دەکەیت، نەک بیرەوەریی خۆت؟",
+    "بۆ هەر ڕووداوێکی گرنگ، گێڕانەوە هۆکارییە جێگرەوەکانت نووسیوە؟",
+    "هەوسات لە داتای بەدیهاتوو خەمڵاندووە، نەک لە هەستی پاش ڕووداو؟",
+    "قەبارەی پۆزیشنت بە هەوسای ئێستای بازاڕ دیسان هەڵسەنگاندووەتەوە؟"
+   ],
+   "mistakes": [
+    "گوتنی «دەمزانی» بێ هیچ پێشبینییەکی تۆمارکراو لە پێشەوە.",
+    "دروستکردنی بنەمای بازرگانی لە ڕووداوێکی دیار کە پاش ڕووداو ڕوون کراوەتەوە.",
+    "کەمخەمڵاندنی هەوسا بەو هۆیە کە شۆکەکانی ڕابردوو «پێشبینیکراو» دەردەکەون.",
+    "دادگاییکردن لەسەر کوالێتیی بڕیار تەنها لەسەر بنەمای ئەنجامەکەی."
+   ],
+   "terms": [
+    [
+     "Hindsight Bias",
+     "باوەڕ بەوەی کە ڕووداوێک پاش ڕووداو، زیاتر پێشبینیکراو بووە لە پێش ڕووداو."
+    ],
+    [
+     "Creeping Determinism",
+     "ئاراستە بۆ بە حەتمی بینینی ئەنجامی ڕاگەیەندراو پاش زانینی."
+    ],
+    [
+     "Brier Score",
+     "ناوەندی چوارگۆشەی دووریی ئەگەری پێشبینیکراو لە ئەنجامی ڕاستەقینە؛ ژمارەی کەمتر واتە پێشبینیی وردتر."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1548,5 +1710,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:26:59+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:27:12+00:00"
+  }
  }
 }

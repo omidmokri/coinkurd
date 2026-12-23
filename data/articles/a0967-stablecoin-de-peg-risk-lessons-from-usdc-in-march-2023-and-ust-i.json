@@ -369,6 +369,174 @@
      "ماژولی در DAI که تبدیل مستقیم با یک استیبل‌کوین دیگر را با سقف روزانه ممکن می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "The Risk of Stablecoin De-pegging: Lessons from USDC in March 2023 and UST in 2022",
+   "dek": "Understand why a stablecoin with real reserves fell to 86 cents and why an algorithmic stablecoin collapsed within three days, and learn how to calculate the gap between 'fundamental loss' and 'market fear' during a de-pegging event.",
+   "sections": [
+    {
+     "h": "Context: $282 billion supply in a market experiencing capital outflows",
+     "t": [
+      "The total supply of stablecoins reached $282.86 billion in the week ending December 14; USDT with $172.30 billion and USDC with $69.72 billion together hold 85.6% of the market. This supply has decreased by 11% from the peak of approximately $312 billion in May, and in November, the supply of USD1 shrank by about 46% and USDG by about 35%.",
+      "Simultaneously, the Federal Reserve raised rates again on December 9, and Bitcoin closed at $48,033.77 on December 22, with a 45.8% annual decline; Ethereum has also fallen by 48.6% in one year. In such an environment, stablecoins serve as temporary havens for capital, and the integrity of their peg to the dollar becomes a pillar for the entire market.",
+      "Important Reminder: The USDC crisis in March 2023 began with the bankruptcy of a bank during a period of rising interest rates. For this reason, the two experiences of USDC and UST are not merely history today; they are a framework for assessing the risk of an asset that most traders consider 'cash'."
+     ]
+    },
+    {
+     "h": "Concept: Two types of de-pegging, two different mechanisms",
+     "t": [
+      "A backed stablecoin (like USDC) promises that every token will be redeemed in the primary market for one dollar of reserves. De-pegging in this model occurs when the market doubts the quality or availability of the reserves, or when the redemption path is temporarily closed; the secondary market price then trades below the fundamental value.",
+      "An algorithmic stablecoin (like UST) has no external backing and maintains stability by burning and minting another token (LUNA). Under sell pressure, the supply of the supporting token rises and its price crashes; a feedback loop (Reflexivity) that can destroy the value of both simultaneously. In both models, the logic of a 'bank run' prevails: whoever exits first incurs less loss.",
+      "The key question is always: If all holders want to exit simultaneously, what asset, at what speed, and through what path will satisfy them?"
+     ]
+    },
+    {
+     "h": "Research Evidence: Coordinated runs, limited arbitrage, and contagion",
+     "t": [
+      "Liu, Makarov & Schoar (2023) showed that Terra, the third-largest crypto ecosystem after Bitcoin and Ethereum, collapsed in May 2022 within three days and wiped out $50 billion in value. The run began with the repositioning of several large UST holders on May 7, and other large traders followed them.",
+      "According to a Federal Reserve research note, Circle could not withdraw $3.3 billion of USDC reserves from SVB, which was about 8% of its reserves, while total reserves exceeded $40 billion. SVB was placed into receivership on Friday, March 10, at 11:37 AM ET; USDC reached a floor of 86 cents and only fully recovered after redemptions began on Monday, March 13. Contagion also spread to DAI: the daily cap of 950 million USDC in its Peg Stability Module was quickly filled.",
+      "Lyons & Viswanath-Natraj (2023) in the Journal of International Money and Finance showed that better access to arbitrage after Tether's entry onto Ethereum in 2019 reduced the arbitrage spread from 70 to 30 basis points, and during the COVID crisis of March 2020, spreads above 100 basis points were observed. This means the dollar peg depends on the arbitrage mechanism, and this mechanism is constrained during a crisis."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The De-pegging Risk Scorecard",
+     "t": [
+      "Reserve composition: The share of bank deposits versus short-term Treasury bills, and the concentration of deposits in a few limited banks.",
+      "Redemption path: Who, at what hours, and with what minimum amount can redeem; the USDC crisis occurred on a weekend when the banking path was closed.",
+      "Mechanism: External backing or algorithmic; in the algorithmic model, assess the feedback loop of the supporting token separately.",
+      "Dependency chain: Which stablecoins and protocols rely on this token as collateral; the DAI experience showed that protective caps can be filled in a few hours.",
+      "Holder concentration and supply trends: Rapid supply shrinkage, such as the approximately 46% drop in USD1 in one month, is itself data regarding capital flight."
+     ]
+    },
+    {
+     "h": "Example using today's data: The gap between fundamental loss and market fear",
+     "t": [
+      "Step 1, Today's risk size: USDC's share of total supply is 24.65%, and USDT has a 60.9% share; meaning two issuers hold more than four-fifths of on-chain dollar liquidity.",
+      "Step 2, Worst-case fundamental scenario of March 2023: If the entire $3.3 billion deposit at SVB were lost, with $40 billion in reserves, the loss per token would be 8.25 cents, and its fundamental value would be $0.9175. Since reserves were actually over $40 billion, this figure is the ceiling of the loss.",
+      "Step 3, Market fear: The floor price was 86 cents or $0.86; therefore, about $0.0575, or 5.75 cents of the drop, could not be explained by fundamental loss even under the worst assumption and was related to the run and the closed redemption path. Circle's shareholder equity also covered only 10.30% of that deposit.",
+      "Step 4, Hypothetical holder: Selling 10,000 USDC at the floor price would yield $8,600; meaning a $1,400 definitive loss, whereas redeeming or holding until Monday, March 13, would have reduced this loss to zero. In contrast, such a recovery did not occur in UST: the $50 billion in destroyed value is equivalent to 17.68% of today's total stablecoin supply."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "USDC's return to one dollar was the result of quick access to reserves and the reopening of the redemption path; generalizing this to any stablecoin trading below one dollar is survivorship bias. UST never returned.",
+      "Retail user access to direct redemption is usually limited, and they are forced to trade in the secondary market; therefore, the fundamental value and the price you can receive are not the same.",
+      "Keeping all liquidity in one stablecoin is concentration risk. Read the reserve information from the issuer's official report and check its date. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have checked the composition and location of the stablecoin's reserves from the latest official report.",
+    "I know how the redemption path works on weekends and bank holidays.",
+    "I have identified the type of mechanism (backed or algorithmic).",
+    "I have identified the dependency of other protocols and stablecoins on this token.",
+    "I have divided liquidity between more than one stablecoin or form of holding."
+   ],
+   "mistakes": [
+    "Equating a 'stablecoin' with 'cash dollars' and ignoring issuer risk.",
+    "Panic selling at the floor without calculating the fundamental value of the reserves.",
+    "Assuming that every de-pegging will recover like USDC.",
+    "Ignoring the on-chain risk of protocols whose collateral is another stablecoin."
+   ],
+   "terms": [
+    [
+     "De-Peg",
+     "The deviation of a stablecoin's market price from the target value of one dollar."
+    ],
+    [
+     "Run",
+     "A simultaneous run by holders to exit, where exiting earlier results in less loss."
+    ],
+    [
+     "Peg Stability Module (PSM)",
+     "A module in DAI that enables direct conversion with another stablecoin with a daily cap."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مەترسیی لێکجودابوونەوەی ستەیبڵکۆین لە دۆلار: دەرسەکانی USDC لە ئازاری 2023 و UST لە 2022",
+   "dek": "تێبگە لەوەی کە بۆچی ستەیبڵکۆینێک بە پاڵپشتیی ڕاستەقینە تاوەکو 86 سەنت دابەزی و بۆچی ستەیبڵکۆینێکی ئەلگۆریتمی لە ماوەی سێ ڕۆژدا هەڵوەشا، و فێر بە کە بە چ ژمێرکارییەک مەودای نێوان «زیانی بنەڕەتی» و «ترسی بازاڕ» لە لێکجودابوونەوەیەک لە دۆلار هەڵسەنگێنیت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: خستنەڕووی 282 ملیار دۆلاری لە بازاڕێکدا کە سەرمایەی لێ دەردەچێت",
+     "t": [
+      "کۆی خستنەڕووی ستەیبڵکۆینەکان لەو هەفتەیەی کە لە 14ی کانوونی یەکەم کۆتایی هات گەیشتە 282.86 ملیار دۆلار؛ USDT بە 172.30 ملیار و USDC بە 69.72 ملیار دۆلار، بەیەکەوە 85.6 کەرتی بازاڕ پێک دەهێنن. ئەم خستنەڕووە لە لووتکەی نزیکەی 312 ملیار دۆلاریی ئایار 11 لەسەد کەم بووەتەوە و لە کانوونی دووەمدا خستنەڕووی USD1 نزیکەی 46 لەسەد و USDG نزیکەی 35 لەسەد بچووک بوونەوە.",
+      "هاوکات، فیدڕاڵ ڕەزێڤ لە 9ی کانوونی یەکەمدا دیسان ڕێژەی سوودی بەرز کردەوە و بیتکۆین لە 22ی کانوونی یەکەمدا لەسەر 48033.77 دۆلار داخرا، لەگەڵ 45.8 لەسەد دابەزینی ساڵانەدا؛ ئەتەریۆمیش لە ماوەی یەک ساڵدا 48.6 لەسەد دابەزیوە. لەم هاوکێشەیەدا، ستەیبڵکۆینەکان پەناگەی کاتیی سەرمایەن و تەندروستیی مێخەکردنیان بە دۆلار (Peg) دەبێتە کۆڵەکەی هەموو بازاڕەکە.",
+      "بیرخستنەوەی گرنگ: قەیرانی USDC لە ئازاری 2023 لە داڕمانی بانکییەک لە سەردەمی بەرزبوونەوەی ڕێژەی سووددا دەستی پێ کرد. لەبەر ئەمە، هەردوو ئەزموونی USDC و UST ئەمڕۆ تەنها مێژوو نیین؛ بەڵکو چوارچێوەیەکن بۆ هەڵسەنگاندنی مەترسیی ئەو سامانەی کە زۆربەی مامەڵەکاران بە «نەقد»ی دەزانن."
+     ]
+    },
+    {
+     "h": "چەمک: دوو جۆر لە لێکجودابوونەوە، دوو سازوکاری جیاواز",
+     "t": [
+      "ستەیبڵکۆینی خاوەن پاڵپشتی (وەک USDC) بەڵێن دەدات کە هەر تۆکنێک لە بازاڕی سەرەتاییدا بە یەک دۆلاری یەدەگ بکڕدرێتەوە. لێکجودابوونەوە لەم مۆدێلەدا کاتێک ڕوۇ دەدات کە بازاڕ گومانی لە کوالێتی یان دەستکەوتنی یەدەگەکان هەبێت یان ڕێڕەوی کڕینەوە بە شێوەیەکی کاتی داخرابێت؛ ئەوا نرخی بازاڕی لاوەکی نزمتر لە بەهای بنەڕەتی مامەڵەی پێ دەکرێت.",
+      "ستەیبڵکۆینی ئەلگۆریتمی (وەک UST) هیچ پاڵپشتییەکی دەرەکی نییە و سەقامگیری بە سووتاندن و دروستکردنی تۆکنێکی تر (LUNA) دەپارێزێت. لە گوشاری فرۆشتندا، خستنەڕووی تۆکنی پاڵپشت بەرز دەبێتەوە و نرخەکەی تێک دەشکێت؛ خولگەیەکی کارلێکدەر (Reflexivity) کە دەتوانێت بەهای هەردوکیان لە یەک کاتدا لەناوببات. لە هەردوو مۆدێلدا، لۆژیکی «شاڵاوی بانکی» (Run) باڵادەستە: ئەو کەسەی زووتر دەردەچێت کەمتر زیان دەکات.",
+      "پرسە سەرەکییەکە هەمیشە ئەمەیە: ئەگەر هەموو خاوەن پشکەکان لە یەک کاتدا دەیانەوێت دەردەچن، چ سامانێک، بە چ خێراییەک و لە چ ڕێڕەوێکەوە وەڵامدەریان دەبێت؟"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: شاڵاوی هاوئاهەنگ، ئاربیترایژی سنووردار و بڵاوبوونەوە",
+     "t": [
+      "لیو، ماکارۆڤ و شوار (Liu, Makarov & Schoar, 2023) پیشانیان دا کە تێرا، سێیەم گەورەترین ئایکۆسستەمی دراوی کریپتۆ لە دوای بیتکۆین و ئەتەریۆم، لە ئایاری 2022دا لە ماوەی سێ ڕۆژدا هەڵوەشا و 50 ملیار دۆلار بەهای لەناوبرد. شاڵاوەکە بە گۆڕینی پێگەی چەند خاوەنێکی گەورەی UST لە 7ی ئایارەوە دەستی پێ کرد و مامەڵەکارە گەورەکانی تریش دوای ئەوان کەوتن.",
+      "بەپێی تێبینییە توێژینەوەییەکەی فیدڕاڵ ڕەزێڤ، کۆمپانیای Circle نەیتوانی 3.3 ملیار دۆلار لە یەدەگەکانی USDC لە بانکی SVB دەربکات، واتە نزیکەی 8 لەسەدی یەدەگەکان، لە کاتێکدا کۆی یەدەگەکان زیاتر لە 40 ملیار دۆلار بوو. بانکی SVB لە ڕۆژی هەینی 10ی ئازار لە کاتژمێر 11:37 بە کاتی ڕۆژهەڵاتی ئەمریکا خستە ژێر چاودێرییەوە، USDC لە نزمترین خاڵیدا گەیشتە 86 سەنت و تەنها لە دوای دەستپێکردنی کڕینەوەکان لە ڕۆژی دووشەممە 13ی ئازاردا بە تەواوی گەڕایەوە. بڵاوبوونەوە بۆ سەر DAI ـش ڕووی دا: بنکەی ڕۆژانەی 950 ملیۆن USDC لە مۆدیۆڵی سەقامگیری نرخەکەیدا بە خێرایی پڕ بوو.",
+      "لیۆنز و ڤیسواناث-ناتراج (Lyons & Viswanath-Natraj, 2023) لە گۆڤاری (Journal of International Money and Finance) پیشانیان دا کە دەستگەیشتنی باشتر بە ئاربیترایژ لە دوای هاتنی تێتەر بۆ سەر ئەتەریۆم لە 2019دا، جیاوازیی ئاربیترایژی (Spread) لە 70 بۆ 30 خاڵی بنکەی کەم کردەوە و لە قەیرانی کۆڤید لە ئازاری 2020دا جیاوازییەکی سەروو 100 خاڵی بنکەی بینرا. واتە مێخەکردن بە دۆلار پەیوەستە بە سازوکاری ئاربیترایژەوە و ئەم سازوکارە لە قەیراندا سنووردار دەبێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: کارتی هەڵسەنگاندنی مەترسیی لێکجودابوونەوە",
+     "t": [
+      "تێکەڵەی یەدەگ: پشکی سپاردەی بانکی بەرامبەر بە قەبالەی کورتخایەنی خەزێنە، و چڕبوونەوەی سپاردەکان لە چەند بانکێکی سنوورداردا.",
+      "ڕێڕەوی کڕینەوە: کێ، لە چ کاتژمێرێکدا و بە چ کەمترین بڕێک دەتوانێت بکڕێتەوە؛ قەیرانی USDC لە کۆتایی هەفتەیەکدا ڕووی دا کە ڕێڕەوی بانکی داخرابوو.",
+      "سازوکار: پاڵپشتیی دەرەکی یان ئەلگۆریتمی؛ لە مۆدێلی ئەلگۆریتمیدا، خولگەی کارلێکی تۆکنی پاڵپشت بە جیا هەڵسەنگێنە.",
+      "زنجیرەی پاشکۆیی: کام ستەیبڵکۆین و پرۆتۆکۆڵ پشت بەم تۆکنە دەبەستن وەک بارمتە؛ ئەزموونی DAI پیشانی دا کە بنکە پارێزەرییەکان لەوانەیە لە چەند کاتژمێرێکدا پڕ ببنەوە.",
+      "چڕبوونەوەی خاوەن پشکەکان و ڕەوتی خستنەڕوو: بچووکبوونەوەی خێرای خستنەڕوو وەک دابەزینی نزیکەی 46 لەسەدیی USD1 لە مانگێکدا، خۆی داتایەکە دەربارەی دەرچوونی سەرمایە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: مەودای نێوان زیانی بنەڕەتی و ترسی بازاڕ",
+     "t": [
+      "هەنگاوی 1، قەبارەی مەترسیی ئەمڕۆ: پشکی USDC لە کۆی خستنەڕوو 24.65 لەسەدە و USDT پشکی 60.9 لەسەدی هەیە؛ واتە دوو دەرکەر زیاتر لە چوار لەسەکی نەقدی دۆلاریی زنجیرەیی بە دەستەوە دەگرن.",
+      "هەنگاوی 2، خراپترین سیناریۆی بنەڕەتیی ئازاری 2023: ئەگەر کۆی 3.3 ملیار دۆلاری سپاردە لە SVB لەدەستچووبا، بە یەدەگی 40 ملیار دۆلارییەوە زیانی هەر تۆکنێک 8.25 سەنت و بەهای بنەڕەتییەکەی 0.9175 دۆلار دەبوو. لەبەر ئەوەی یەدەگەکان لە ڕاستیدا زیاتر لە 40 ملیار بوون، ئەم ژمارەیە بنکەی زیانە.",
+      "هەنگاوی 3، ترسی بازاڕ: نرخی نزمترین خاڵ 86 سەنت یان 0.86 دۆلار بوو؛ کەواتە نزیکەی 0.0575 دۆلار، واتە 5.75 سەنت لە دابەزینەکە، تەنانەت لەگەڵ خراپترین مەفرضیشدا بە زیانی بنەڕەتی ڕوون نەدەکرایەوە و پەیوەندی بە شاڵاو و داخراویی ڕێڕەوی کڕینەوەوە هەبوو. سەرمایەی خاوەن پشکەکانیش لە کۆمپانیای Circle تەنها 10.30 لەسەدی ئەو سپاردەیەی داپۆشی.",
+      "هەنگاوی 4، خاوەن پشکی خەیاڵی: فرۆشتنی 10,000 USDC لە نزمترین خاڵی نرخدا، 8,600 دۆلاری دەستەبەر دەکرد؛ واتە 1,400 دۆلار زیانی یەکجاری، لە کاتێکدا کڕینەوە یان ڕاگرتنی تاوەکو ڕۆژی دووشەممە 13ی ئازار ئەم زیانەی بۆ سفر دەگۆڕی. لە بەرامبەردا، لە UST دا هێندە گەڕانەوەیەک ڕووی نەدا: 50 ملیار دۆلار بەهای لەناوبراو بەرامبەرە بە 17.68 لەسەدی کۆی خستنەڕووی ئەمڕۆی ستەیبڵکۆینەکان."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "گەڕانەوەی USDC بۆ یەک دۆلار ئەنجامی دەستگەیشتنی خێرا بە یەدەگەکان و کردنەوەی ڕێڕەوی کڕینەوە بوو؛ گشتاندنی بۆ هەر ستەیبڵکۆینێک کە بە کەمتر لە یەک دۆلار مامەڵەی پێ دەکرێت، هەڵەی مانەوە (Survivorship) یە. UST هەرگیز نەگەڕایەوە.",
+      "دەستگەیشتنی بەکارهێنەری بچووک بە کڕینەوەی ڕاستەوخۆ بە شێوەیەکی گشتی سنووردارە و ئەو ناچار لە بازاڕی لاوەکیدا مامەڵە دەکات؛ کەواتە بەهای بنەڕەتی و ئەو نرخەی تۆ دەیستێنی یەک نیین.",
+      "ڕاگرتنی هەموو نەقدییەک لە ستەیبڵکۆینێکدا، مەترسیی چڕبوونەوەیە. زانیاریی یەدەگەکان لە ڕاپۆرتی فەرمیی دەرکەر بخوێنەوە و مێژووەکەی بپشکنە. ئەم بابەتە پەروەردەیییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "تێکەڵە و شوێنی ڕاگرتنی یەدەگەکانی ستەیبڵکۆینم لە دواین ڕاپۆرتی فەرمییەوە پشکنیوە.",
+    "دەزانم ڕێڕەوی کڕینەوە لە کۆتایی هەفتە و پشووە بانکییەکاندا چۆن کار دەکات.",
+    "جۆری سازوکار (خاوەن پاڵپشتی یان ئەلگۆریتمی) دیاری کردووە.",
+    "پاشکۆیی پرۆتۆکۆڵەکان و ستەیبڵکۆینەکانی تری بۆ سەر ئەم تۆکنە ناسیوە.",
+    "نەقدییەکەم لە نێوان زیاتر لە ستەیبڵکۆینێک یان شێوازی ڕاگرتندا دابەش کردووە."
+   ],
+   "mistakes": [
+    "یەکخستنی «ستەیبڵکۆین» لەگەڵ «دۆلاری نەقد» و پشتگوێخستنی مەترسیی دەرکەر.",
+    "فرۆشتنی هەستیارانە لە نزمترین خاڵدا بێ ژمێرکردنی بەهای بنەڕەتیی یەدەگەکان.",
+    "دانانی ئەم مەفرضەیەی کە هەر لێکجودابوونەوەیەک وەک USDC دەگەڕێتەوە.",
+    "پشتگوێخستنی مەترسیی زنجیرەییی ئەو پرۆتۆکۆڵانەی کە بارمتەکەیان ستەیبڵکۆینێکی ترە."
+   ],
+   "terms": [
+    [
+     "De-Peg",
+     "دوورکەوتنەوەی نرخی بازاڕی ستەیبڵکۆین لە بەهای ئامانجی یەک دۆلار."
+    ],
+    [
+     "Run",
+     "شاڵاوی هاوئاهەنگی خاوەن پشکەکان بۆ دەرچوون کە لەوێدا دەرچوونی زووتر زیانی کەمتر دەبێت."
+    ],
+    [
+     "Peg Stability Module (PSM)",
+     "مۆدیۆڵێک لە DAI دا کە گۆڕینی ڕاستەوخۆ لەگەڵ ستەیبڵکۆینێکی تردا بە بنکەی ڕۆژانە دەگونجێنێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1530,5 +1698,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:17:48+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:18:45+00:00"
+  }
  }
 }

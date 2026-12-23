@@ -411,6 +411,188 @@
      "ارزشی که تولیدکنندهٔ بلوک از ترتیب‌دهی، افزودن یا حذف تراکنش‌ها به دست می‌آورد؛ بخشی از بازده استیکینگ."
     ]
    ]
+  },
+  "en": {
+   "title": "Ethereum Staking Yield as a Reference Rate: Comparison with the Dollar Risk-Free Rate",
+   "dek": "Learn why Ethereum staking yield cannot be directly compared to the dollar risk-free rate, how to decompose it into issuance and fee components and adjust for supply dilution, and how to calculate the price growth rate required for parity with the Federal funds rate using today's data.",
+   "sections": [
+    {
+     "h": "Context: 2.63% Staking Yield vs. 4% to 4.25% Federal Funds Rate",
+     "t": [
+      "Ethereum closed at 1,546.79 USD (Tether) on December 22, 2026; its one-month change was -10.3% and its one-year change was -48.6%. During those same days, the 10-year U.S. Treasury yield was 5.02%, and on December 9, the Federal Reserve raised the target range for the federal funds rate by a quarter percentage point to 4% to 4.25%.",
+      "On the other hand, the average annual Ethereum staking yield in the third quarter of 2026 reached 2.63%, down from 2.81%, while 35.9% of the total supply is locked. More than 96% of this yield was paid in the form of newly issued Ether, with the remainder coming from MEV and priority fees.",
+      "This gap is not new: in September, the 10-year yield was 5.17% and the staking yield was reported at approximately 2.8%, and the same report noted that Ether had fallen 35.2% in one year. The question this article poses is whether these two numbers can be placed on the same axis at all."
+     ]
+    },
+    {
+     "h": "Concept: Endogenous Reference Rate and Different Units of Account",
+     "t": [
+      "A reference rate is a rate against which the returns of other assets in the same currency are measured; for the dollar, the policy rate and Treasury yields serve this role. Staking yield is paid in Ether units, so at best, it is the \"Ether risk-free rate,\" not the dollar one.",
+      "Comparing two rates with different units of account follows the logic of interest rate parity: the difference in rates must be compensated by the expected change in the relative price of the two units and a risk premium. Fama (1984) showed that most changes in forward exchange rates are changes in the risk premium rather than forecasts of the future rate; therefore, the rate gap is not a reliable predictor of price.",
+      "Issuance Component: Consensus rewards funded by increasing supply, which is dilutive to all holders.",
+      "Fee and MEV Component: The network's actual revenue from transaction demand, which is not a transfer from other holders.",
+      "Endogeneity: The reward rate is dependent on the staking ratio; as more Ether enters staking, the reward per unit decreases."
+     ]
+    },
+    {
+     "h": "Research Evidence: Reward Rate, Carry Premium, and Crypto-Specific Factors",
+     "t": [
+      "Cong, He, and Tang (NBER, 2025) show in a continuous-time model that the total staking ratio is tied to the reward rate and price dynamics. Their empirical evidence has three findings: the correlation between the staking ratio and the reward rate is positive in the cross-section but negative in the time series; the staking ratio positively predicts future excess returns; and the \"Convenience Wedge\" leads to violations of uncovered interest parity and significant carry premiums in cryptocurrencies.",
+      "John, Rivera, and Saleh show that block rewards are an inflationary transfer from short-term to long-term investors, and their increase, contrary to popular belief, does not always raise the level of staking and can even reduce the equilibrium value of staked Ether. Practical takeaway: the issuance portion of the yield is not new wealth.",
+      "Liu and Tsyvinski (Review of Financial Studies, 2021) show that cryptocurrency returns are explained by factors specific to this market, including network factors and user adoption, time-series momentum, and investor attention, rather than production cost factors. This means that Ether's price risk is not of the same nature as risks in the dollar bond market."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps for a Fair Comparison",
+     "t": [
+      "Unit Standardization: Convert the staking rate into the price growth rate required for parity with the dollar rate; this is a threshold, not a forecast.",
+      "Yield Decomposition: Separate the issuance share from the fee and MEV share; only the latter component is comparable to network operating income.",
+      "Dilution Adjustment: Net the rate based on the supply growth that issuance creates to measure your actual share of the network.",
+      "Liquidity Risk: Consider the exit queue; in 2026, the expected entry time reached about 25 days from about 70 days in February, and the exit queue rose to 850,736 Ether. Treasury bonds have no such limitation.",
+      "Risk Premium: Compare the remaining gap with price volatility and slashing risk, not with zero."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Parity Threshold and Adjusted Yield",
+     "t": [
+      "Step 1: The midpoint of the Federal funds rate range is 4.125%. Its gap with the staking yield is 1.495 percentage points, and the gap between the 10-year yield and staking is 2.39 percentage points.",
+      "Step 2: The one-year parity threshold using the interest parity formula: the price of Ether must rise from 1,546.79 to approximately 1,569.32 USD for staking to equal the Federal rate; that is, growth of about 1.46%.",
+      "Step 3: Decomposition: 96% of 2.63%, which is 2.52%, comes from issuance, and about 0.11% comes from fees and MEV.",
+      "Step 4: Because this issuance is paid only to 35.9% of the staked supply, the approximate supply growth from this source is 0.905% (excluding fee burn). The staking yield net of dilution becomes about 1.725%, and the non-staking holder loses about 0.905% of their network share annually.",
+      "Step 5: Hypothetical 10,000 USD scenario: At the Federal rate, the one-year income is 412.5 USD. If the price of Ether repeats the same -48.6% change as last year, the principal capital reaches 5,140 USD, and with staking rewards, it only reaches 5,275.18 USD. Price risk is many times the difference in rates."
+     ]
+    },
+    {
+     "h": "Execution Risk and Mistakes to Avoid",
+     "t": [
+      "Staking yield is not \"risk-free\": there is validator slashing risk, smart contract risk in liquid staking, and exit queue risk during market stress.",
+      "Do not read the parity threshold as a price forecast; Fama's evidence shows that the rate gap is primarily a variable risk premium.",
+      "Staking rates change over time and between providers, and the third-quarter figure may differ from the spot rate. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Identify the payment unit of each yield (Ether or USD) before comparing.",
+    "Record the issuance share and the fee and MEV share separately.",
+    "Update the staking ratio to adjust for dilution.",
+    "Recalculate the price growth parity threshold with the current policy rate.",
+    "Check the length of the entry and exit queues before making liquidity decisions."
+   ],
+   "mistakes": [
+    "Directly comparing the staking percentage with Treasury bond yields without unit standardization.",
+    "Counting the total issuance reward as actual profit, while part of it is the dilution of others.",
+    "Ignoring the exit queue and assuming immediate liquidity.",
+    "Extrapolating one quarter's rate to the entire coming year."
+   ],
+   "terms": [
+    [
+     "Staking Ratio",
+     "The ratio of Ether locked in consensus to the total supply; the determinant of the reward rate per unit."
+    ],
+    [
+     "Uncovered Interest Parity",
+     "The condition stating that the interest rate difference between two currencies is compensated by the expected change in their exchange rate; in practice, it is often violated."
+    ],
+    [
+     "Issuance Dilution",
+     "The reduction in the relative share of holders who do not receive new issuance rewards."
+    ],
+    [
+     "MEV",
+     "The value that a block producer gains from ordering, adding, or removing transactions; part of the staking yield."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بازدەی ستەیکینگی ئێسەریۆم وەک ڕێژەی مەرجەع: بەراوردکردن لەگەڵ بازدەی بێمەترسیی دۆلاری",
+   "dek": "فێر دەبن کە بۆچی بازدەی ستەیکینگی ئێسەریۆم ناتوانرێت ڕاستەوخۆ لەگەڵ ڕێژەی بێمەترسیی دۆلاری بەراورد بکرێت، چۆن دەکرێت ئەو بازدەیە بۆ پێکهاتەکانی بڵاوکردنەوە و کرێ شیکار بکرێت و بۆ کەمبوونەوەی بەهای بڕی دراوی خستنەڕوو ڕێک بخورێت، و لەگەڵ داتای ئەمڕۆدا ڕێژەی گەشەی پێویستی نرخ بۆ هاوتایی لەگەڵ ڕێژەی فیدراڵی هەژمار بکەن.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: بازدەی ٢.٦٣ لەسەدی ستەیکینگ بەرامبەر بە ڕێژەی ٤ بۆ ٤.٢٥ لەسەدی فیدراڵی",
+     "t": [
+      "ئێسەریۆم لە ٢٢ی کانوونی یەکەمی ٢٠٢٦ لەسەر ١٥٤٦.٧٩ دۆلار (تێتەر) داخرا؛ گۆڕانکاریی یەک مانگی -١٠.٣ درصد و گۆڕانکاریی یەک ساڵەی -٤٨.٦ درصد بوو. لەو ڕۆژانەدا بازدەی قەبالەی ١٠ ساڵەی خەزێنەی ئەمەریکا ٥.٠٢ درصد بوو و بانکی ناوەندیی فیدراڵی لە ٩ی کانوونی یەکەمدا مەودای ئامانجی ڕێژەی پارەی فیدراڵی یەک لە چواری یەکەی لەسەدی بەرز کردەوە و گەیاندە ٤ بۆ ٤.٢٥ درصد.",
+      "لە لایەکی ترەوە، تێکڕای بازدەی ساڵانەی ستەیکینگی ئێسەریۆم لە سێ مەنگی سێیەمی ٢٠٢٦دا گەیشتە ٢.٦٣ درصد کە لە ٢.٨١ درصدەوە دابەزیبوو، لە کاتێکدا ٣٥.٩ لەسەدی تواوی دراوی خستنەڕوو قفڵ کرابوو. زیاتر لە ٩٦ لەسەدی ئەم بازدەیە بە شێوەی ئێسەریۆمی تازە بڵاوکراوەوە درا و ئەوی تری لە MEV و کرێی لەپێشینە هات.",
+      "ئەم کەلێنە تازە نییە: لە ئەیلوولیشدا بازدەی ١٠ ساڵە ٥.١٧ درصد و بازدەی ستەیکینگ نزیکەی ٢.٨ درصد ڕاگەیەندرا و هەمان ڕاپۆرت یادخستنەوەی ئەوەی کرد کە ئێسەریۆم لە ماوەی یەک ساڵدا ٣٥.٢ درصد دابەزیبوو. پرسیاری ئەم وتارە ئەوەیە کە ئایا بە گشتی دەکرێت ئەم دوو ژمارەیە لەسەر یەک تەوەر دابنرێن."
+     ]
+    },
+    {
+     "h": "چەمک: ڕێژەی مەرجەعی ناوەکی و یەکەی ژماردنی جیاواز",
+     "t": [
+      "ڕێژەی مەرجەع (Reference Rate) ئەو ڕێژەیە کە بازدەی داراییەکانی تری هەمان یەکەی دراوی پێ دەپێورێت؛ بۆ دۆلار، ڕێژەی سیاسەتی و بازدەی قەبالەکانی خەزێنە ئەم ڕۆڵە دەبینن. بازدەی ستەیکینگ بە یەکەی ئێسەریۆم دەدرێت، کەواتە لە باشترین حالتدا «ڕێژەی بێمەترسیی ئێسەریۆم»ە، نەک دۆلاری.",
+      "بەراوردکردنی دوو ڕێژە بە یەکەی ژماردنی جیاوازەوە هەمان لۆژیکی یەکسانیی ڕێژەی سوودە: جیاوازیی ڕێژەکان دەبێت بە گۆڕانی چاوەڕوانکراوی نرخی ڕێژەیی دوو یەکە و قەرەبووی مەترسی پڕ بکرێتەوە. فاما (١٩٨٤) پیشانی دا زۆربەی گۆڕانکارییەکانی ڕێژەکانی ئاییندەی دراو، گۆڕانکارییە لە قەرەبووی مەترسیدا و نەک پێشبینیی نرخی ئاییندە؛ کەواتە کەلێنی ڕێژەکان پێشبینیکەرێکی جێی متمانە نییە بۆ نرخ.",
+      "پێکهاتەی بڵاوکردنەوە (Issuance): پاداسشتی هاودەنگی کە لە زیادبوونی دراوی خستنەڕوو دابین دەبێت و بۆ گشت خاوەن پشکەکان کەمکەرەوەی بەها (رقیق‌کننده)یە.",
+      "پێکهاتەی کرێ و MEV: داهاتی ڕاستەقینەی تۆڕ لە داواکاریی مامەڵە کە گواستنەوە نییە لە خاوەن پشکەکانی ترەوە.",
+      "ناوەکیبوون: ڕێژەی پاداشت بە ڕێژەی ستەیکینگ بەستراوەتەوە; بە هاتنی ئێسەریۆمی زیاتر بۆ ستەیکینگ، پاداشتی هەر یەکەیەک کەم دەبێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: ڕێژەی پاداشت، قەرەبووی کڕین (Carry) و هۆکارە تایبەتەکانی دراوی کریپتۆ",
+     "t": [
+      "کۆنگ، هی و تانگ (NBER، ٢٠٢٥) لە مۆدێلێکی کات-بەردەوامدا پیشانی دەدەن ڕێژەی کۆی ستەیکینگ بە ڕێژەی پاداشت و جووڵەی نرخەوە گرێ دراوە. بەڵگە تاقیکارییەکانیان سێ دۆزینەوەیان هەیە: هاوکۆکیی ڕێژەی ستەیکینگ و ڕێژەی پاداشت لە بڕگەدا ئەرێنییە بەڵام لە زنجیرەی کاتیدا نەرێنییە; ڕێژەی ستەیکینگ بازدەی زیادەی ئاییندەی بە شێوەیەکی ئەرێنی پێشبینی دەکات; و «کەلێنی ئاسانکاری» (Convenience Wedge) دەبێتە هۆی پێشێلکردنی یەکسانیی سوودی داپۆشراونەکراو و قەرەبووی کڕینی مانادار لە دراوە کریپتۆکاندا.",
+      "جان، ڕیۆرا و ساڵح پیشانی دەدەن کە پاداشتی بلۆک کە بە شێوازی هەڵاوسان دەگوازرێتەوە لە وەبەرهێنەرانی کورتخایەنەوە بۆ درێژخایەن، و زیادبوونی، پێچەوانەی تێڕوانینی باو، هەمیشە ئاستی ستەیکینگ بەرز ناکاتەوە و تەنانەت دەتوانێت بەهای هاوسەنگیی ئێسەریۆمی ستەیککراو کەم بکاتەوە. پەیامی پراکتیکی: بەشی بڵاوکردنەوەی بازدە، سەروەتێکی تازە نییە.",
+      "لیو و تسیڤینستکی (Review of Financial Studies، ٢٠٢١) پیشانی دەدەن کە بازدەی دراوە کریپتۆکان لەلایەن هۆکارە تایبەتەکانی هەمان ئەم بازاڕەوە، لەوانە هۆکارەکانی تۆڕ و قبووڵکردنی بەکارهێنەر، مۆمێنتۆمی زنجیرەی کاتی و سەرنجی وەبەرهێنەرانەوە ڕوون دەکرێنەوە و نەک هۆکارەکانی تێچووی بەرهەمهان. واتە مەترسیی نرخی ئێسەریۆم لە جۆری مەترسییەکانی بازاڕی قەبالەی دۆلاری نییە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ بەراوردکردنێکی دادپەروەرانە",
+     "t": [
+      "یەکخستنی یەکە: ڕێژەی ستەیکینگ بگۆڕە بۆ ڕێژەی گەشەی پێویستی نرخ بۆ هاوتایی لەگەڵ ڕێژەی دۆلاری؛ ئەمە ئاستانەیە، نەک پێشبینی.",
+      "شیکردنەوەی بازدە: پشکی بڵاوکردنەوە لە پشکی کرێ و MEV جیا بکەرەوە؛ تەنها پێکهاتەی دووەم دەکرێت لەگەڵ داهاتی کارپێکەریی تۆڕدا بەراورد بکرێت.",
+      "ڕێکخستنی کەمبوونەوەی بەها (رقیق‌کردن): ڕێژەکە خاوێن بکەرەوە لەسەر بنەمای گەشەی خستنەڕوو کە بڵاوکردنەوە دروستی دەکات بۆ ئەوەی پشکی ڕاستەقینەت لە تۆڕەکەدا بپێورێت.",
+      "مەترسیی شلایی (نقدشوندگی): ڕیزی دەرچوون لە بەرچاو بگرە؛ لە ٢٠٢٦دا چاوەڕوانیی هاتنە ژوورەوە لە نزیکەی ٧٠ ڕۆژەوە لە شوباتدا گەیشتە نزیکەی ٢٥ ڕۆژ و ڕیزی دەرچوون بەرز بووەوە بۆ ٨٥٠٧٣٦ ئێسەریۆم. قەبالەکانی خەزێنە چنین سنوورداربوونێکیان نییە.",
+      "قەرەبووی مەترسی: کەلێنی ماوەوە بەراورد بکە لەگەڵ نوسانی نرخ و مەترسیی سزادان (Slashing)، نەک لەگەڵ سفر."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئاستانەی هاوتایی و بازدەی ڕێکخراو",
+     "t": [
+      "هەنگاوی ١: ناوەڕاستی مەودای ڕێژەی فیدراڵی ٤.١٢٥ درصدە. کەلێنەکەی لەگەڵ بازدەی ستەیکینگ ١.٤٩٥ یەکەی لەسەد و کەلێنی بازدەی ١٠ ساڵە لەگەڵ ستەیکینگ ٢.٣٩ یەکەی لەسەدەتایە.",
+      "هەنگاوی ٢: ئاستانەی هاوتایی یەک ساڵە بە هاوکێشەی یەکسانیی سوود: نرخی ئێسەریۆم دەبێت لە ١٥٤٦.٧٩وە بگاتە نزیکەی ١٥٦٩.٣٢ دۆلار بۆ ئەوەی ستەیکینگ لەگەڵ ڕێژەی فیدراڵی یەکسان بێت؛ واتە گەشەیەک نزیکەی ١.٤٦ درصد.",
+      "هەنگاوی ٣: شیکارکردن: ٩٦ لەسەد لە ٢.٦٣ درصد، واتە ٢.٥٢ درصد، لە بڵاوکردنەوەوەیە و نزیکەی ٠.١١ درصد لە کرێ و MEVوە.",
+      "هەنگاوی ٤: لەبەر ئەوەی ئەم بڵاوکردنەوەیە تەنها بە ٣٥.٩ لەسەدی خستنەڕووی ستەیککراو دەدرێت، گەشەی خەمڵێنراوی خستنەڕوو لەم سەرچاوەیەوە ٠.٩٠٥ درصدە (بە بێ هەژمارکردنی سووتاندنی کرێ). بازدەی ستەیکینگی خاوێن لە کەمبوونەوەی بەها دەبێتە نزیکەی ١.٧٢٥ درصد و خاوەن پشکی نەسەتەیککراو ساڵانە نزیکەی ٠.٩٠٥ لەسەدی پشکی تۆڕەکە لەدەست دەدات.",
+      "هەنگاوی ٥: سیناریۆی خەیاڵی ١٠٠٠٠ دۆلار: بە ڕێژەی فیدراڵی داهاتی یەک ساڵ ٤١٢.٥ دۆلارە. ئەگەر نرخی ئێسەریۆم هەمان گۆڕانکاریی -٤٨.٦ درصدی ساڵی ڕابردوو دووبارە بکاتەوە، سەرمایەی سەرەکی دەگاتە ٥١٤٠ دۆلار و بە پاداشتی ستەیکینگەوە تەنها دەگاتە ٥٢٧٥.١٨ دۆلار. مەترسیی نرخ چەند قات جیاوازیی ڕێژەکانە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەوینەوە",
+     "t": [
+      "بازدەی ستەیکینگ «بێ مەترسی» نییە: مەترسیی سزادانی پەسەندکەر (اعتبارسنج)، مەترسیی گرێبەستی هۆشمەند لە ستەیکینگی شلدا (নقدشونده) و مەترسیی ڕیزی دەرچوون لە کاتی فشاری بازاڕدا بوونیان هەیە.",
+      "ئاستانەی هاوتایی بە پێشبینیی نرخ مەتخوێنە؛ بەڵگەکانی فاما پیشانی دەدەن کەلێنی ڕێژەکان بە پلەی یەکەم قەرەبووی مەترسیی گۆڕاون.",
+      "ڕێژەکانی ستەیکینگ لە کاتدا و لە نێوان پێشکەشکارەکاندا دەگۆڕێن و ژمارەی سێ مەنگی سێیەم ڕەنگە لەگەڵ ڕێژەی لەحظەییدا جیاواز بێت. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "یەکەی دابەشکردنی هەر بازدەیەک (ئێسەریۆم یان دۆلار) پێش بەراوردکردن دیاری بکە.",
+    "پشکی بڵاوکردنەوە و پشکی کرێ و MEV بە جیا تۆمار بکە.",
+    "ڕێژەی ستەیکینگ نوێ بکەرەوە بۆ ڕێکخستنی کەمبوونەوەی بەها (رقیق‌کردن).",
+    "ئاستانەی گەشەی نرخی هاوتایی لەگەڵ ڕێژەی ئێستای سیاسەتی دووبارە هەژمار بکە.",
+    "درێژیی ڕیزی هاتنە ژوورەوە و دەرچوون پێش بڕیاردان لەسەر شلایی (نقدشوندگی) پشکنین بکە."
+   ],
+   "mistakes": [
+    "بەراوردکردنی ڕاستەوخۆی ڕێژەی سەدیی ستەیکینگ لەگەڵ بازدەی قەبالەی خەزێنە بە بێ یەکخستنی یەکە.",
+    "ژماردنی کۆی پاداشتی بڵاوکردنەوە وەک سودی ڕاستەقینە، لە کاتێکدا بەشێکی کەمبوونەوەی بەهای کەسانی ترە.",
+    "پشتگوێخستنی ڕیزی دەرچوون و گریمانەی شلایی خێرا.",
+    "گشتاندنی ڕێژەی یەک سێ مەنگ بۆ تُواوی ساڵی ئاییندە."
+   ],
+   "terms": [
+    [
+     "Staking Ratio",
+     "ڕێژەی ئێسەریۆمی قفڵکراو لە هاودەنگیدا بەراورد بە کۆی خستنەڕوو؛ دیاریکەری ڕێژەی پاداشتی هەر یەکەیەک."
+    ],
+    [
+     "Uncovered Interest Parity",
+     "ئەو مەرجەی کە دەڵێت جیاوازیی ڕێژەی سوودی دوو یەکەی دراوی بە گۆڕانی چاوەڕوانکراوی نرخی هاوتاییان قەرەبوو دەبێتەوە؛ لە پراکتیکدا زۆر جار پێشێل دەبێت."
+    ],
+    [
+     "Issuance Dilution",
+     "کەمبوونەوەی پشکی ڕێژەیی ئەو خاوەن پشکانەی کە پاداشتی بڵاوکردنەوەی تازە وەگرناگرن."
+    ],
+    [
+     "MEV",
+     "ئەو بەهایەی کە بەرهەمهێنەری بلۆک لە ڕیزکردن، زیادکردن یان سڕینەوەی مامەڵەکانەوە دەستی دەکەوێت؛ بەشێک لە بازدەی ستەیکینگ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1587,5 +1769,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:18:40+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:18:53+00:00"
+  }
  }
 }

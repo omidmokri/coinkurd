@@ -387,6 +387,176 @@
      "بتایی که با جریان اطلاعات تغییر می‌کند و در روز اعلام سود بالا می‌رود."
     ]
    ]
+  },
+  "en": {
+   "title": "Event Risk Modeling Around Big Tech Quarterly Earnings Reports",
+   "dek": "Educational guide on earnings event risk quantification: decomposing variance into normal-day volatility and announcement-day jump, transferring it to the index via weight and rolling beta, and calculating it step-by-step using Micron's report and today's Nasdaq 100 data.",
+   "sections": [
+    {
+     "h": "Context: Micron, Prelude to the Tech Giants' Earnings Season",
+     "t": [
+      "On December 17, 2026, Micron reported quarterly revenue of 63.61 billion USD with a 366 percent year-over-year growth and adjusted earnings per share of 39.93 USD against the forecast of 38.44 USD; however, the revenue guidance ceiling of 68.0 billion USD versus expectations of 67.38 percent [Note: transcribed literally from Persian; usually reads 67.38 billion USD] failed to convince the market. The stock, which had risen by over 7 percent during the day, dropped by about 8 percent after the market closed.",
+      "The options market had priced in an implied move of ±7.8 percent prior to the report, close to the 10-year average of ±8.8 percent. Simultaneously, according to site data, the Nasdaq 100 closed at 27897.92 on December 21 with a weekly growth of 7.5 percent and Nvidia closed at 141.44 USD with a weekly growth of 14.42 percent. As the January earnings season approaches, the question is: how should the risk of an earnings event be modeled in both the stock and the index?"
+     ]
+    },
+    {
+     "h": "Concept: Event Risk as a Predictable Jump in Time",
+     "t": [
+      "Unlike random shocks, event risk in an earnings report has a known timing but an unknown direction and magnitude. Its standard model combines two components: continuous normal-day volatility and a jump on the reporting day. Because variances are additive, the variance of a period equals the sum of normal-day variances plus the square of the expected jump size.",
+      "The implied move of the options market is an estimate of this exact jump size. The key takeaway for big tech stocks is that the jump is not company-specific alone: due to high weight in the index and the information the report provides about the entire industry, part of it transforms into systematic risk."
+     ]
+    },
+    {
+     "h": "Research Evidence: Rolling Beta and the Earnings Announcement Premium",
+     "t": [
+      "Patton and Verardo (2012, Review of Financial Studies), using daily betas estimated from intraday data, demonstrated that a stock's beta increases on the announcement day and returns to its average level two to five days later. This increase is larger for reports with large positive or negative surprises, reports that contain more information about other firms, and reports that resolve greater prior uncertainty.",
+      "Savor and Wilson showed that firms have higher returns during scheduled earnings announcement times, and this \"earnings announcement premium\" is concentrated among highly stable stocks. Announcement betas explain 37 percent of the cross-sectional difference in average returns of test portfolios, and with the addition of this factor, none of the 40 test portfolios exhibits abnormal returns; meaning that earnings announcement risk is at least partially undiversifiable.",
+      "The synthesis of these two findings for tech giants is clear: a major company's report drives up its own beta, and because it contains information about other firms and overall market profitability, it spills over into the valuations of industry peers. Therefore, a tech giant's event risk cannot be eliminated solely through diversification."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Three-Layer Event Risk Model",
+     "t": [
+      "Stock Layer: Extract the expected jump from the implied move and compare it with the historical average of report moves; a wide gap between the two signals expensive or cheap pricing of event risk.",
+      "Period Layer: Calculate the reporting day's share of the total period's variance to understand how many normal days of risk a single day represents.",
+      "Index Layer: Multiply the stock's weight by the jump size, and for companies reporting within the same time window, construct the co-directional scenario separately, as beta rises on the announcement day.",
+      "Extend the risk time horizon up to two to five days post-report, not just the announcement day."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: From Micron's Jump to Nasdaq 100 Cluster Risk",
+     "t": [
+      "Step 1, Realized versus Implied Move: Micron's approximate 8 percent drop was 1.03 times the implied move of ±7.8 percent; meaning the options market priced the jump size fairly accurately while its direction remained unknown.",
+      "Step 2, The Reporting Day's Share of Monthly Variance: Assuming an annualized volatility of 48 percent and the square root of 252 days equal to 15.87, the normal day volatility is 3.02 percent and its variance is 9.1204. In a month with 20 normal days and 1 reporting day with a 7.8 percent jump, the total variance is 243.248 and the reporting day's share is 25.01 percent; equivalent to 6.67 normal days.",
+      "Step 3, Transfer to the Index: Nvidia's weight in the Nasdaq 100 is 7.94 percent. With a hypothetical 7 percent move for Nvidia on its reporting day, its contribution to the index move is 0.5558 percent, or approximately 155.06 points from the 27897.92 level.",
+      "Step 4, Cluster Risk: The top four index companies—Apple at 12.17, Microsoft at 8.36, Nvidia at 7.94, and Amazon at 7.24 percent—together hold a weight of 35.71 percent. If their reports coincide within a single window accompanied by a hypothetical co-directional 5 percent move, the index moves by 1.79 percent; equivalent to 498.12 points.",
+      "Step 5, Portfolio Impact: For a hypothetical 100,000 USD position tracking the index, this scenario results in a 1785.5 USD change in value; a figure arising from pre-scheduled events themselves rather than a random shock."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "After-hours movement may be accompanied by a price gap at the open, and stop-loss orders may not execute at the specified price; Micron's report demonstrated that even higher-than-expected earnings can lead to a sharp decline because the market prices future guidance.",
+      "The assumption of a constant jump and constant volatility in the simplified example is for illustration; actual correlation on reporting days is variable, and the co-directional scenario is a stress test, not a forecast. Index weights also change with prices. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you compared the implied move with the historical average of report moves?",
+    "Have you calculated the reporting day's share of the holding period variance?",
+    "Do you know the weights of reporting companies in your index or portfolio?",
+    "Have you tested the co-directional scenario for simultaneous reports by multiple tech giants?",
+    "Do you extend risk management up to several days post-report, rather than just the announcement day?"
+   ],
+   "mistakes": [
+    "Assuming that holding the index eliminates big-stock event risk.",
+    "Judging price reaction solely based on reported earnings while ignoring future guidance.",
+    "Calculating risk using normal-day volatility while omitting the reporting day's jump.",
+    "Ignoring the elevation in beta and information spillovers to industry peers."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "A risk with a known time of occurrence and unknown direction and magnitude, such as a quarterly earnings report."
+    ],
+    [
+     "Implied Move",
+     "The expected price movement on the event day extracted from options pricing."
+    ],
+    [
+     "Earnings Announcement Premium",
+     "Higher stock returns during scheduled earnings announcement periods."
+    ],
+    [
+     "Time-varying Beta",
+     "A beta that changes with the flow of information and increases on the earnings announcement day."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێل‌سازیکردنی مەترسیی ڕووداو لە دەوروبەری ڕاپۆرتەکانی قازانجی وەرزیی کۆمپانیا گەورەکانی تەکنەلۆجیا",
+   "dek": "پەروەردەی ژمارەییکردنی مەترسیی ڕووداوی ڕاپۆرتی قازانج: دابەشکردنی گۆڕاوەیی بۆ ناسەقامگیریی ڕۆژانی ئاسایی و بازدانی ڕۆژی ڕاگەیاندن، گواستنەوەی بۆ سەر پشک لە ڕێگەی کێش و بێتای جووڵاوەوە، و هەژمارکردنی هەنگاوبەهەنگاو لەسەر ڕاپۆرتی مایکرۆن و داتای ئەمڕۆی نادزاق 100.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: مایکرۆن، پێشەکیی وەرزی ڕاپۆرتدانی زەبەلاحەکانی تەکنەلۆجیا",
+     "t": [
+      "مایکرۆن (Micron) لە ١٧ی کانوونی یەکەمی ٢٠٢٦دا قازانجی وەرزیی ٦٣.٦١ ملیار دۆلار بە گەشەی ساڵانەی ٣٦٦ سەد و قازانجی ڕێکخراوی ٣٩.٩٣ دۆلار بۆ هەر پشکێک لە بەرامبەر پێشبینیی ٣٨.٤٤ دۆلار ڕاگەیاند؛ بەڵام ჭەمی ڕێنمایی داهات ٦٨.٠ ملیار دۆلار لە بەرامبەر چاوەڕوانیی ٦٧.٣٨ ملیار دۆلاردا، بازاڕی قایل نەکرد. پشکەکە کە لە هەمان ڕۆژدا زیاتر لە ٧ سەد بەرز بووبووەوە، دوای داخستنی بازاڕ نزیکەی ٨ سەد دابەزی.",
+      "بازاڕی بژاردەی کڕین و فرۆشتن پێش ڕاپۆرتەکە، جووڵەی ضمنیی ±٧.٨ سەدی نرخבاندبوو؛ نزیک بە تێکڕای ١٠ ساڵەی ±٨.٨ سەد. هاوکات، بەپێی داتاکانی ماڵپەڕەکە، نادزاق 100 لە ٢١ی کانوونی یەکەمی لەسەر ٢٧٨٩٧.٩٢ یەکە بە گەشەی حەفتانەی ٧.٥ سەد و ئێنڤیدیا لەسەر ١٤١.٤٤ دۆلار بە گەشەی حەفتانەی ١٤.٤٢ سەد داخرا. لەگەڵ نزیکبوونەوەی وەرزی ڕاپۆرتدانی کانوونی دووەم، پرسیارەکە ئەوەیە: مەترسیی ڕووداوێکی قازانج لە پشکدا و لە پشکێنەدا چۆن دەبێت مۆدێل بکرێت؟"
+     ]
+    },
+    {
+     "h": "تێگەیشتن: مەترسیی ڕووداو وەک بازدانێکی پێشبینیکراو لە کاتدا",
+     "t": [
+      "مەترسیی ڕووداو (Event Risk) لە ڕاپۆرتی قازانجدا، پێچەوانەی شۆکە هەڕەمەکییەکان، کاتێکی دیاریکراوی هەیە بەڵام ئاراستە و قەبارەکەی نەزانراوە. مۆدێلە باوەکەی تێکەڵەی دوو بەشە: ناسەقامگیریی بەردەوامی ڕۆژانی ئاسایی و بازدانێک (Jump) لە ڕۆژی ڕاپۆرتدا. لەبەر ئەوەی گۆڕاوەکان کۆبونەوەن، گۆڕاوەی ماوەیەک یەکسانە بە کۆی گۆڕاوەی ڕۆژانی ئاسایی سەرەڕای دووجای قەبارەی بازدانی چاوەڕوانکراو.",
+      "جووڵەی ضمنی (Implied Move)ی بازاڕی بژاردە بریتییە لە خەمڵاندنێک بۆ قەبارەی هەم وەک بازدانە. خاڵی سەرەکی بۆ پشکە گەورەکانی تەکنەلۆجیا ئەوەیە کە بازدانەکە تەنها تایبەت بە کۆمپانیا نییە: بەهۆی کێشی بەرز لە پشکێنەدا و ئەو زانیارییانەی کە ڕاپۆرتەکە دەربارەی تەواوی پیشەسازییەکە دەیدات، بەشێکی دەبێتە مەترسیی سیستەماتیک."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: بێتای جووڵاو و خەڵاتی ڕاگەیاندنی قازانج",
+     "t": [
+      "پاتۆن (Patton) و ڤێراردۆ (Verardo) (٢٠١٢، Review of Financial Studies) بە بێتای ڕۆژانەی خەمڵێنراو لە داتای ناوخۆیی ڕۆژدا پیشانیان دا کە بێتای پشک لە ڕۆژی ڕاگەیاندنی قازانجدا بەرز دەبێتەوە و دوای دوو بۆ پێنج ڕۆژ دەگەڕێتەوە ئاستی تێکڕا. ئەم بەرزبوونەوەیە بۆ ڕاپۆرتەکان بە سوپرایزی ئەرێنی یان نەرێنیی گەورەتر، ئەو ڕاپۆرتانەی زانیاریی زیاتر لەسەر کۆمپانیاکانی تر دەدەن و ئەو ڕاپۆرتانەی نادڵنیایی پێشوەختەی زیاتر پاک دەکەنەوە، گەورەترە.",
+      "سەیڤۆر (Savor) و ویڵسن (Wilson) پیشانیان دا کە کۆمپانیاکان لەو کاتانەی بۆ ڕاگەیاندنی قازانج دانراون، بەرهەمی بەرزیان هەیە و ئەم «خەڵاتەی ڕاگەیاندنی قازانج» لەنێوان پشکە زۆر جێگیرەکاندا هەیە. بێتای ڕاگەیاندنی قازانج ٣٧ سەدی جیاوازیی بڕگەیی بەرهەمی تێکڕای پۆرتفۆلیۆکانی تاقیکردنەوە ڕوون دەکاتەوە و بە زیادکردنی ئەم هۆکارە، هیچ یەک لە ٤٠ پۆرتفۆلیۆی تاقیکردنەوە بەرهەمی نائاسایی نییە؛ واتە مەترسیی ڕاگەیاندنی قازانج کەمتر تا ڕادەیەک جۆراوجۆر نابێت.",
+      "تێکەڵکردنی ئەم دوو دۆزینەوەیە بۆ زەبەلاحەکانی تەکنەلۆجیا ڕوونە: ڕاپۆرتی کۆمپانیایەکی گەورە، بێتای خۆی بەرز دەکاتەوە و لەبەر ئەوەی زانیاریی لەسەر کۆمپانیاکانی تر و قازانجکاریی تەواوی بازاڕ لەخۆ دەگرێت، بۆ نرخنانی هاوپیشەکانیش سەرڕێژ دەکات. کەواتە مەترسیی ڕووداوی زەبەلاحێکی تەکنەلۆجیا ناتوانرێت تەنها بە فرەجۆرکردن لاببرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: مۆدێلی سێ توێژی مەترسیی ڕووداو",
+     "t": [
+      "توێژی پشک: بازدانی چاوەڕوانکراو لە جووڵەی ضمنی وەربگرە و لەگەڵ تێکڕای مێژوویی جووڵەکانی ڕاپۆرت بەراورد بکە؛ مەودای زۆری ئەم دووانە، نیشانەی نرخنانی گران یان هەرزانی مەترسیی ڕووداوە.",
+      "توێژی ماوە: پشکی ڕۆژی ڕاپۆرت لە گۆڕاوەی تەواوی ماوە هەژمار بکە بۆ ئەوەی بزانیت ڕۆژێک چەند ڕۆژی ئاسایی مەترسیی هەیە.",
+      "توێژی پشکێنە: کێشی پشکەکە لە قەبارەی بازدانەکە بدە و بۆ ئەو کۆمپانیایانەی لە پەنجەرەیەکی کاتیدا ڕاپۆرت دەدەن، سیناریۆی هاوئاراستە جیاواز دروست بکە؛ چونکە بێتا لە ڕۆژی ڕاگەیاندندا بەرز دەبێتەوە.",
+      "ماوەی کاتیی مەترسی درێژ بکەرەوە بۆ دوو تا پێنج ڕۆژ دوای ڕاپۆرت، نەک تەنها ڕۆژی ڕاگەیاندن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە بازدانی مایکرۆنەوە تا مەترسیی پۆلەیی نادزاق 100",
+     "t": [
+      "هەنگاوی ١، جووڵەی ئەنجامدراو لە بەرامبەر ضمنیدا: دابەزینی نزیکەی ٨ سەدیی مایکرۆن ١.٠٣ هێندەی جووڵەی ضمنیی ±٧.٨ سەد بوو؛ واتە بازاڕی بژاردە قەبارەی بازدانەکەی بە نزیکەیی بە ڕاستی نرخاندبوو و ئاراستەکەی نەزانراو بوو.",
+      "هەنگاوی ٢، پشکی ڕۆژی ڕاپۆرت لە گۆڕاوەی مانگ: بە ناسەقامگیریی ساڵانەی خەمڵێنراوی ٤٨ سەد و ڕەگی ٢٥٢ ڕۆژ یەکسانە بە ١٥.٨٧، ناسەقامگیریی ڕۆژی ئاسایی ٣.٠٢ سەد و گۆڕاوەکەی ٩.١٢٠٤ە. لە مانگێکدا بە ٢٠ ڕۆژی ئاسایی و ڕۆژێکی ڕاپۆرت بە بازدانی ٧.٨ سەد، گۆڕاوەی گشتی ٢٤٣.٢٤٨ و پشکی ڕۆژی ڕاپۆرت ٢٥.٠١ سەدە؛ بەرامبەر بە ٦.٦٧ ڕۆژی ئاسایی.",
+      "هەنگاوی ٣، گواستنەوە بۆ پشکێنە: کێشی ئێنڤیدیا لە نادزاق 100دا یەکسانە بە ٧.٩٤ سەد. بە جووڵەی خەمڵێنراوی ٧ سەدیی ئێنڤیدیا لە ڕۆژی ڕاپۆرتدا، پشکی لە جووڵەی پشکێنەدا ٠.٥٥٥٨ سەد واتە نزیکەی ١٥٥.٠٦ یەکە لە ئاستی ٢٧٨٩٧.٩٢.",
+      "هەنگاوی ٤، مەترسیی پۆلەیی: چوار کۆمپانیای یەکەمی پشکێنە، ئەپڵ ١٢.١٧، مایکرۆسۆفت ٨.٣٦، ئێنڤیدیا ٧.٩٤ و ئەمازۆن ٧.٢٤ سەد، بە هەموویانەوە ٣٥.٧١ سەد کێشیان هەیە. ئەگەر ڕاپۆرتەکانیان لە پەنجەرەیەکدا لەگەڵ جووڵەی خەمڵێنراوی هاوئاراستەی ٥ سەدییەوە بێت، پشکێنەکە ١.٧٩ سەد دەجووڵێت؛ بەرامبەر بە ٤٩٨.١٢ یەکە.",
+      "هەنگاوی ٥، کاریگەری لەسەر پۆرتفۆلیۆ: بۆ شوێنی خەمڵێنراوی ١٠٠,٠٠٠ دۆلاری کە بەدوای پشکێنەکەدا دەگەڕێت، ئەم سیناریۆیە ١٧٨٥.٥ دۆلار گۆڕانی بەهایە؛ ئەو ژمارەیەی لە خودی ڕووداوە پێشوەختە کاتبەندکراوەکانەوە دێت، نەک لە شۆکی هەڕەمەکی."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "جووڵەی دوای داخستنی بازاڕ ڕەنگە لەگەڵ درزێکی نرخ لە کردنەوەدا بێت و ڕێگریی زیان لە نرخی دیاریکراودا جێبەجێ نەبێت؛ ڕاپۆرتی مایکرۆن پیشانی دا کە تەنانەت قازانجی بەرزتریش لە چاوەڕوانی دەتوانێت ببێتە هۆی دابەزینی توند، چونکە بازاڕ ڕێنمایی داهاتوو نرخدەبێت.",
+      "فەرزی بازدانی نەگۆڕ و ناسەقامگیریی نەگۆڕ لە نموونەکەدا ئاسانکارییە؛ هاوکۆکیی ڕاستەقینە لە ڕۆژانی ڕاپۆرتدا گۆڕاوە و سیناریۆی هاوئاراستە تاقیکردنەوەیەکی پەستانە، نەک پێشبینی. کێشەکانی پشکێنەش بە نرخەکان دەگۆڕێن. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جووڵەی ضمنیت لەگەڵ تێکڕای مێژوویی جووڵەکانی ڕاپۆرت بەراورد کردووە؟",
+    "پشکی ڕۆژی ڕاپۆرت لە گۆڕاوەی ماوەی هەڵگرتندا هەژمار کردووە؟",
+    "کێشی کۆمپانیا ڕاپۆرتدەرەکان لە پشکێنە یان پۆرتفۆلیۆکەتدا دەزانیت؟",
+    "سیناریۆی هاوئاراستەت بۆ ڕاپۆرتە هاوکاتەکانی چەند زەبەلاحێکی تەکنەلۆجیا تاقی کردووەتەوە؟",
+    "مەترسی تا چەند ڕۆژ دوای ڕاپۆرت درێژ دەبێتەوە، نەک تەنها ڕۆژی ڕاگەیاندن؟"
+   ],
+   "mistakes": [
+    "فەرزی ئەوەی کە هەڵگرتنی پشکێنە، مەترسیی ڕووداوی پشکە گەورەکان لادەبات.",
+    "دادگاییکردنی کاردانەوەی نرخ تەنها لەسەر بنەمای قازانجی ڕاگەیەندراو و پشتگوێخستنی ڕێنمایی داهاتوو.",
+    "هەژمارکردنی مەترسی بە ناسەقامگیریی ڕۆژانی ئاسایی و لابردنی بازدانی ڕۆژی ڕاپۆرت.",
+    "پشتگوێخستنی بەرزبوونەوەی بێتا و سەرڕێژی زانیاری بۆ هاوپیشەکان."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "مەترسییەک بە کاتی ڕوودانی دیاریکراو و ئاراستە و قەبارەی نەزانراو، وەک ڕاپۆرتی قازانجی وەرزی."
+    ],
+    [
+     "Implied Move",
+     "جووڵەی چاوەڕوانکراوی نرخ لە ڕۆژی ڕووداوەکەدا کە لە نرخی بژاردە دەرهێنراوە."
+    ],
+    [
+     "Earnings Announcement Premium",
+     "بەرهەمی بەرزی پشکەکان لە کاتە بەرنامەبۆکراوەکانی ڕاگەیاندنی قازانجدا."
+    ],
+    [
+     "Time-varying Beta",
+     "ئەو بێتایەی کە لەگەڵ لافاوی زانیاریدا دەگۆڕێت و لە ڕۆژی ڕاگەیاندنی قازانجدا بەرز دەبێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1546,5 +1716,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:27:19+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:27:41+00:00"
+  }
  }
 }

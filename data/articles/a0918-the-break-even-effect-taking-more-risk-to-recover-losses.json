@@ -428,6 +428,93 @@
      "حساسیت بیشتر به زیان نسبت به سود هم‌اندازه."
     ]
    ]
+  },
+  "en": {
+   "title": "The Break-Even Effect: Taking Higher Risks to Recover Losses",
+   "dek": "Understand why traders take on higher risks after losses in the hope of returning to break-even, what research evidence says, and calculate the mathematics of loss recovery step by step using Bitcoin's December 2026 drawdown data.",
+   "sections": [
+    {
+     "h": "Context: A Season of Liquidation Records and Rapid Leverage Recovery",
+     "t": [
+      "Bitcoin closed at $48,033.77 on December 22, 2026. Despite a 6.63% one-day gain and an 8.41% one-week gain, its one-month change stands at -21.6%, its one-year change at -45.8%, and Ethereum's one-year change at -48.6%. Over the same period, the Nasdaq 100 recorded an 11.51% one-year gain; a trader comparing crypto assets against this benchmark feels a much greater psychological distance to \"recovery\".",
+      "According to ForkLog, citing The Block, liquidations of long positions in Bitcoin futures reached $9.97 billion in Q4 2026, more than triple the previous quarter's $3.09 billion; of the total $13.77 billion in liquidations, 72.4% belonged to longs. The psychological insight lies in Glassnode's finding: prior to the drop, Bitcoin open interest was 9.2% higher than a week earlier, meaning leverage had been rebuilt following previous losses. Cointribune also reported that despite this historical flush, open interest increased by 9% after the latest drop.",
+      "This behavior—scaling up risk after a loss in the hope of \"breaking even\"—has a specific name in behavioral finance literature: the break-even effect."
+     ]
+    },
+    {
+     "h": "Concept: The Reference Point, Paper Loss, and the Allure of Recovery",
+     "t": [
+      "Thaler and Johnson documented two patterns in experiments with real money: the \"House Money Effect,\" which is increased risk-taking following prior gains, and the \"break-even effect,\" whereby following a prior loss, options that offer a chance to return to the break-even point become uniquely attractive.",
+      "The mechanism is that a trader evaluates outcomes relative to a reference point, usually the entry price or starting balance of the day. As long as they remain below this point, they view themselves in the \"domain of losses,\" and a risky option that might bring them back to zero appears more attractive than a safe option, even if its expected mathematical value is negative.",
+      "Imas demonstrated that the key difference lies in the \"realization\" of losses: following a realized loss, individuals become risk-averse, but if that same loss is unrealized and constitutes a paper loss, they take on more risk. Thus, the open losing position is the primary environment for the break-even effect."
+     ]
+    },
+    {
+     "h": "Research Evidence: From the Laboratory to the Chicago Trading Floor",
+     "t": [
+      "Coval and Shumway examined the behavior of proprietary traders on the Chicago Board of Trade (CBOT) and found that these traders are intensely loss-averse and systematically take above-average risks in the afternoon following morning losses in order to recover those losses.",
+      "The same study showed that losing traders buy contracts at higher prices and sell them at lower prices, meaning they pay higher execution costs; and the prices they set revert significantly faster than the prices set by unbiased traders. Therefore, risk-taking to break even incurs both execution costs and carries less information.",
+      "Imas's finding refines this evidence: if the loss is a paper loss, risk-taking increases, whereas if it is realized, the individual becomes more cautious. The practical takeaway for the trader is that the method of recording and closing a loss directly affects the subsequent decision."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Separating Decisions from Loss History",
+     "t": [
+      "Write down the mathematics of recovery: following an L percent drawdown, returning to the break-even point requires a gain equal to $L/(100-L) \\times 100$, which is always greater than L.",
+      "Determine risk based on current capital rather than initial capital or the magnitude of the loss; a fixed risk percentage automatically reduces position size following a loss.",
+      "Treat increased leverage after a loss as a \"behavioral flag\" and compare it against a pre-written rule; the question is whether you would open this exact same position without the prior loss.",
+      "Convert paper losses into realized losses using a clear stop-loss rule to reset the mental reference point."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The Cost of Breaking Even After the Bitcoin Drawdown",
+     "t": [
+      "Step 1, the mathematics of recovery: with a 45.8% one-year drawdown, Bitcoin requires an 84.50% gain to return to the level of one year ago; for a 21.6% one-month drawdown, the required gain is 27.55%, and for Ethereum's 48.6% one-year drawdown, it is 94.55%.",
+      "Step 2, hypothetical account balance: a trader with a hypothetical $10,000 account who has lost 21.6% in line with Bitcoin's one-month drawdown now holds $7,840 and needs a $2,160 profit—namely 27.55%—to break even.",
+      "Step 3, the temptation to break even: if they wish to break even in a single trade with a move equal to the recent one-week gain of 8.41%, they must take on 3.28x leverage.",
+      "Step 4, the reverse scenario: if the market moves against them by that 8.41% instead, the position loss amounts to 27.58% of the remaining capital, and the account drops to $5,677.73; the total drawdown increases from 21.6% to 43.22%, and the required gain to break even surges to 76.13%.",
+      "Step 5, the alternative rule: assuming a fixed risk of 1% of current capital, the maximum allowable risk for the next trade is $78.40, compared to $100 before the loss. This automatic shrinkage is the exact opposite of the break-even behavior."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "High leverage following a loss increases the probability of liquidation; the record $9.97 billion in long liquidations in Q4 illustrates how rapidly rebuilding leverage after a drawdown translates into forced selling in practice.",
+      "The numbers in steps 2 through 5 are hypothetical and merely illustrate the mechanism; the future direction of the market is not predicted in this example. Research evidence reflects average group behavior, and the degree of this bias varies among individuals. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the required gain to break even before entering any trade following a loss.",
+    "Determine the risk of each trade as a percentage of current capital.",
+    "Compare the trade leverage with the average leverage prior to the loss.",
+    "Set a defined stop-loss for every position so that paper losses do not remain open-ended.",
+    "Implement a pre-determined trading pause after several consecutive losses."
+   ],
+   "mistakes": [
+    "Keeping a losing position open solely to reach the entry price.",
+    "Doubling down on size after a loss for quick recovery.",
+    "Rushing trades in the next session to recover the losses of the previous session.",
+    "Conflating a \"market opportunity\" with a \"need for recovery.\""
+   ],
+   "terms": [
+    [
+     "Break-Even Effect",
+     "The unique attractiveness of options that offer a chance to return to the break-even point following a prior loss."
+    ],
+    [
+     "House Money Effect",
+     "Increased risk-taking following prior gains because the previous profit is treated as \"house money.\""
+    ],
+    [
+     "Paper Loss",
+     "Unrealized losses in a position that remains open."
+    ],
+    [
+     "Loss Aversion",
+     "Greater sensitivity to losses than to equivalent gains."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2102,5 +2189,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:21:11+00:00"
+  }
  }
 }

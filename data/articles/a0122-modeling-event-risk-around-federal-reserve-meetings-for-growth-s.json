@@ -384,6 +384,174 @@
      "غافلگیری سیاست پولی؛ تفاوت تصمیم اعلام‌شده با قیمت‌گذاری بازار پیش از اعلام."
     ]
    ]
+  },
+  "en": {
+   "title": "Event Risk Modeling Around Federal Reserve Meetings for Growth Stocks",
+   "dek": "Educational guide on quantifying FOMC event risk for growth stocks: from equity cash flow duration and historical market response to interest rate surprises, to position sizing based on implied volatility.",
+   "sections": [
+    {
+     "h": "Context: December Rate Hike and Nasdaq Reaction",
+     "t": [
+      "The Federal Open Market Committee (FOMC), at its December 9, 2026 meeting, voted 12-0 to raise the target range for the federal funds rate by 1/4 of a percentage point to 4 to 4-1/4 percent. This decision came during a week when annual CPI inflation for November was reported at 3.7 percent, and the market was pricing in a total of 50 basis points of additional tightening for 2027.",
+      "The reaction of growth stocks was pronounced: the Nasdaq Composite Index fell 598.82 points, or 2.5 percent, in that same week. However, ten days later, according to recorded site data, the Nasdaq 100 closed at 27897.92 on December 21 with a weekly return of 7.5 percent; the VIX stood at 17.0 and the 10-year Treasury yield at 5.02 percent."
+     ]
+    },
+    {
+     "h": "Concept: Why Growth Stocks Have \"High Duration\" Relative to Interest Rates",
+     "t": [
+      "The value of growth stocks largely stems from distant cash flows. The same logic that determines bond duration applies to equities: the further away the center of gravity of cash flows, the greater the price sensitivity to changes in the discount rate. In the simplified Gordon model, price equals the dividend divided by the difference between the discount rate and the growth rate, and its duration is approximately equal to one divided by this same difference.",
+      "FOMC event risk has two components: the anticipated component priced into markets, and the surprise component that moves the market. Proper modeling treats only the second component as a shock and translates it into price via equity duration."
+     ]
+    },
+    {
+     "h": "Research Evidence: Pre-Meeting Drift, Announcement Day Premium, and Equity Duration",
+     "t": [
+      "Bernanke and Kuttner (2005, Journal of Finance) showed that a hypothetical unanticipated 25 basis point cut in the federal funds target rate is associated with an average increase of about one percent in broad equity indexes, and the large part of this reaction stems from changes in expected excess returns.",
+      "Lucca and Moench (2015, Journal of Finance) documented a large excess return in US equities ahead of monetary policy decisions, known as the \"FOMC pre-meeting drift.\" Savor and Wilson (2013, JFQA) also showed that the average excess return on macroeconomic data announcement days from 1958 to 2009 was 11.4 basis points versus 1.1 basis points on other days, with more than 60 percent of the annual risk premium earned on announcement days.",
+      "Weber (2018, Journal of Financial Economics) measured cash flow duration directly in equities: high-duration stocks yielded 1.10 percent less per month than low-duration stocks, factor models explain only 50 percent of this difference, and this gap is three times larger after periods of high investor sentiment."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Three Layers of the Event Risk Model",
+     "t": [
+      "Layer 1, Expected Move Range: Convert annualized implied volatility into a single-day move by dividing by the square root of the number of trading days in a year.",
+      "Layer 2, Surprise Sensitivity: Multiply the size of the rate surprise (the difference between the decision and market pricing) by the historical equity response coefficient, adjusting it upward with a higher sensitivity factor for growth stocks.",
+      "Layer 3, Position Sizing: Divide the allowable event loss by the stress scenario (e.g., twice the implied single-day move) to derive the pre-meeting position cap.",
+      "Evidence of pre-meeting drift and the announcement day premium indicates that event-day returns are not identically distributed to other days; therefore, historical volatility estimation must assess event days separately."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Nasdaq 100 with VIX at 17.0",
+     "t": [
+      "Step 1, Implied Single-Day Move: VIX of 17.0 divided by the square root of 252 trading days (approximately 15.87) yields a 1.071 percent move for a single day. On the Nasdaq 100 at 27897.92, this implies a range of approximately 298.79 points. The VIX measures the implied volatility of the broad US equity index and here serves merely as an approximation for the technology-driven index.",
+      "Step 2, Surprise Translation: If the next meeting's decision differs by 10 basis points from market pricing (hypothetically) and the hypothetical sensitivity coefficient of growth stocks is 1.5 times the market, using the rule of \"25 basis points equals roughly one percent,\" the estimated reaction is 0.6 percent or about 167.39 points on the Nasdaq 100.",
+      "Step 3, Equity Duration: With a hypothetical discount rate of 9 percent and a hypothetical growth rate of 6 percent, the duration of the growth stock is approximately 33.33 years, and a 0.25 percentage point increase in the discount rate reduces the price by about 8.33 percent. For a value stock with a hypothetical growth rate of 4 percent, the duration is 20 and the drop is only 5 percent.",
+      "Step 4, Position Cap: Consider a stress scenario equal to twice the implied move with the same 1.5 coefficient, which equals 3.213 percent. With a hypothetical allowable event loss of 100 USD (1 percent of a hypothetical 10,000 USD account), the pre-meeting position cap is approximately 3112.36 USD."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The coefficient of \"roughly one percent for every 25 basis points\" is a historical average and does not remain constant at every meeting; market reaction to the statement's tone and members' projections can be larger than the decision itself, just as the Nasdaq fell 2.5 percent during the week of December 9.",
+      "The Gordon model is merely a linear approximation and becomes highly unstable at small differences between the discount rate and growth rate; pre-meeting drift is also an average phenomenon, not a reliable rule for every meeting. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have checked the date of the next FOMC meeting and its market pricing prior to determining position sizing.",
+    "I have calculated the implied single-day move from the annualized implied volatility.",
+    "I have assigned a higher-than-market sensitivity coefficient for growth stocks.",
+    "I have predetermined the allowable event loss in USD.",
+    "I have measured the historical volatility of event days separately from all other days."
+   ],
+   "mistakes": [
+    "Equating the entire rate decision with the shock; only the unanticipated portion moves the market.",
+    "Using all-day average volatility for the meeting day, which underestimates event risk.",
+    "Ignoring the difference in duration between growth and value stocks within a single portfolio.",
+    "Relying on pre-meeting drift as a guaranteed profit."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "Event risk; the probability of sudden price movement following a scheduled announcement such as an FOMC decision."
+    ],
+    [
+     "Equity Duration",
+     "Equity duration; the weighted average time of receiving a stock's cash flows, indicating its sensitivity to the discount rate."
+    ],
+    [
+     "Pre-FOMC Drift",
+     "Pre-meeting drift; the excess return of US equities ahead of monetary policy decisions."
+    ],
+    [
+     "Monetary Policy Surprise",
+     "Monetary policy surprise; the difference between the announced decision and market pricing prior to the announcement."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێل‌سازیی مەترسیی ڕووداو لە دەوروبەری دانیشتنەکانی فیدراڵ ڕەزڤ بۆ پشکە گەشەکردووەکان",
+   "dek": "فێربوونی پێوانەکردنی مەترسیی ڕووداوی FOMC بۆ پشکە گەشەکردووەکان: لە ماوەی لێشاوی نەخاوێنی پشک و کاردانەوەی مێژوویی بازڕ بۆ سەرسوڕمانی ڕێژەی سوودەوە تاوەکو دیاریکردنی قەبارەی پۆزیشن لەسەر بنەمای هەڵاوسانی ناچارەکی.",
+   "sections": [
+    {
+     "h": "ژێرخانی بابەتی: بەرزکردنەوەی ڕێژەی سوود لە دانیشتنی کانوونی یەکەم و کاردانەوەی نەسداق",
+     "t": [
+      "کۆمیتەی بازاڕی کراوەی فیدراڵی (FOMC) لە دانیشتنی 9ی کانوونی یەکەمی 2026 بە دەنگی 12 بەرامبەر 0 مەودای ئامانجی ڕێژەی فەندی فیدراڵی 1/4 یەکەی لە سەدا بەرزکردەوە و گەیاندیە 4 تاوەکو 4-1/4 لە سەدا. ئەم بڕارە لەو هەفتەیەدا درا کە هەڵاوسانی ساڵانەی CPI لە تشرینی دووەمدا 3.7 لە سەدا ڕاگەیەندرا و بازاڕ بۆ ساڵی 2027 بە کۆی گشتی 50 خاڵی بنەمای لەخۆگرتنی زیاتری بەندکردبوو.",
+      "کاردانەوەی پشکە گەشەکردووەکان دیار بوو: پشکوگی نەسداق کۆمۆزیف لە هەمان هەفتەدا 598.82 خاڵ یان 2.5 لە سەدا دابەزی. بەڵام دە ڕۆژ دواتر، بەپێی داتا تۆمارکراوەکانی سەر وێبسایتەکە، نەسداق 100 لە 21ی کانوونی یەکەم لە 27897.92 داخرا و سوودی هەفتانەی 7.5 لە سەدا بوو؛ VIX لە 17.0 و سوودی خەزێنەی 10 ساڵە لە 5.02 لە سەدا بوون."
+     ]
+    },
+    {
+     "h": "چەمک: بۆچی پشکە گەشەکردووەکان بەرانبەر ڕێژەی سوود «ماوەی درێژ»یان هەیە",
+     "t": [
+      "بەهای پشکە گەشەکردووەکان زیاتر لە لێشاوە نەخاوەنە دوورەکانەوە دێت. هەمان لۆژیک کە ماوەی (Duration)ی قەرزەکان دیاری دەکات، سەبارەت بە پشکەکانیش ڕاستە: هەرچەندە ناوەندی قورسیی لێشاوە نەخاوەنەکان دوورتر بێت، هەستیاریی نرخ بەرانبەر گۆڕانی ڕێژەی داشکاندن زیاترە. لە مۆدێلە سادەکراوەکەی گۆردۆندا، نرخ یەکسانە بە سوودی دابەشکرداو دابەشکراو بەسەر جیاوازیی ڕێژەی داشکاندن و ڕێژەی گەشەدا و ماوەکەی بە نزیکەیی یەکسانە بە یەک دابەشکراو بەسەر هەمان ئەم جیاوازییەدا.",
+      "مەترسیی ڕووداوی FOMC دوو بەشی هەیە: بەشی پێشبینیکراو کە لە نرخەکاندا ڕەنگدانەوەی هەبووە، و بەشی سەرسوڕمان کە بازاڕ دەجووڵێنێت. مۆدێل‌سازیی دروست، تەنیا بەشی دووەم وەک شۆک لەبەرچاو دەگرێت و لە ڕێگەی ماوەی پشکەوە دەیگۆڕێت بۆ نرخ."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: لادانی پێش دانیشتن، خەڵاتی ڕۆژی ڕاگەیاندن و ماوەی پشک",
+     "t": [
+      "بێرنانکی و کاتنەر (2005، Journal of Finance) پیشانیان دا کە کەمکردنەوەیەکی خەیاڵیی پێشبینینەکراوی 25 خاڵی بنەما لە ڕێژەی ئامانجی فەندی فیدراڵی، بە تێکڕا لەگەڵ نزیکەی یەک لە سەدا بەرزبوونەوە لە پشکوگە فراوانەکانی پشکدا هاوڕێیە و بەشی زۆری ئەم کاردانەوەیە لە گۆڕانی سوودی زیادەی چاوەڕوانکراو سەرچاوە دەگرێت.",
+      "لووکا و مۆنش (2015، Journal of Finance) سوودی زیادەی گەورەیان لە پشکەکانی ئەمریکادا لە لێواری بڕیارەکانی سیاسەتی پۆلیدا بەڵگەدار کرد کە بە «لادانی پێش FOMC» ناسرا. ساڤوور و وێڵسۆن (2013، JFQA)یش پیشانیان دا کە تێکڕای سوودی زیادەی ڕۆژانی ڕاگەیاندنی داتا مەزنەکان لە 1958 تاوەکو 2009 یەکسان بووە بە 11.4 خاڵی بنەما بەرانبەر 1.1 خاڵی بنەما لە ڕۆژانی تردا و زیاتر لە 60 لە سەدای خەڵاتی مەترسیی ساڵانە لە ڕۆژانی ڕاگەیاندندا بەدەست هاتووە.",
+      "وێبەر (2018، Journal of Financial Economics) ماوەی لێشاوی نەخاوەنی لە پشکەکاندا ڕاستەوخۆ پێوانە کرد: پشکە خاوەن ماوە درێژەکان مانگانە 1.10 لە سەدا سوودی کەمتریان لە پشکە ماوە کورتییەکان هەبووە، مۆدێلە فاکتۆرییەکان تەنیا 50 لە سەدای ئەم جیاوازییە دەگێڕنەوە و ئەم کەلێنە دوای قۆناغەکانی هەستی بەرزی وەبەرهێنەران سێ هێندە گەورەترە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ توێخی مۆدێلی مەترسیی ڕووداو",
+     "t": [
+      "توێخی یەکەم، مەودای جووڵەی چاوەڕوانکراو: هەڵاوسانی ناچارەکیی ساڵانە بە دابەشکردنی بەسەر ڕەگوجمڵی ژمارەی ڕۆژانی مامەڵەی ساڵدا بگۆڕە بۆ جووڵەی یەک ڕۆژ.",
+      "توێخی دووەم، هەستیاری بەرانبەر سەرسوڕمان: قەبارەی سەرسوڕمانی ڕێژە (جیاوازیی بڕیار لەگەڵ نرخدانانی بازاڕ) لە ضریبی مێژوویی کاردانەوەی پشک بدە و بۆ پشکە گەشەکردووەکان بە ضریبی هەستیاریی زیاتر ڕێکی بخە.",
+      "توێخی سێیەم، قەبارەی پۆزیشن: زیانی ڕێگەپێدراوی ڕووداو دابەش بکە بەسەر سیناریۆی قەیران (بۆ نموونە دوو هێندەی جووڵەی یەک ڕۆژەی ناچارەکی) تاوەکو بنکەی پۆزیشنی پێش دانیشتن بەدەست بێت.",
+      "بەڵگەکانی لادانی پێش دانیشتن و خەڵاتی ڕۆژی ڕاگەیاندن پیشان دەدەن کە سوودی ڕۆژانی ڕووداو لەگەڵ ڕۆژانی تردا هاوبەش نین؛ کەواتە خەمڵاندنی هەڵاوسانی مێژوویی دەبێت ڕۆژانی ڕووداو بە جیا بپێوێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: نەسداق 100 بە VIX لە 17.0",
+     "t": [
+      "هەنگاوی 1، جووڵەی یەک ڕۆژەی ناچارەکی: VIX یەکسانە بە 17.0 دابەشراو بەسەر ڕەگوجمڵی 252 ڕۆژی مامەڵەدا (نزیکەی 15.87) جووڵەیەکی 1.071 لە سەدایی بۆ یەک ڕۆژ دەدات. لەسەر نەسداق 100 لە 27897.92، ئەمە واتای مەودایەکی نزیکەی 298.79 خاڵ دەدات. VIX هەڵاوسانی ناچارەکیی پشکوگی فراوانی پشکەکانی ئەمریکا دەپێوێت و لێرەدا تەنیا خەمڵاندنێکە بۆ پشکوگی تەکنەلۆژیا-تەوەرمەند.",
+      "هەنگاوی 2، وەرگێڕانی سەرسوڕمان: ئەگەر بڕیاری دانیشتنی داهاتوو 10 خاڵی بنەما دوور بێت لە نرخدانانی بازاڕەوە (خەیاڵی) و ضریبی هەستیاریی خیالیی پشکە گەشەکردووەکان 1.5 هێندەی بازاڕ بێت، بە ڕێسای «25 خاڵی بنەما یەکسانە بە نزیکەی یەک لە سەدا»، کاردانەوەی خەمڵێنراو 0.6 لە سەدا یان نزیکەی 167.39 خاڵی نەسداق 100ە.",
+      "هەنگاوی 3، ماوەی پشک: بە ڕێژەی داشکاندنی خەیاڵی 9 لە سەدا و گەشەی خەیاڵی 6 لە سەدا، ماوەی پشکی گەشە نزیکەی 33.33 ساڵە و بەرزکردنەوەی 0.25 یەکەی لە سەدایی ڕێژەی داشکاندن، نرخ نزیکەی 8.33 لە سەدا کەم دەکاتەوە. بۆ پشکێکی بەدیھاتوو بە گەشەی خەیاڵی 4 لە سەدا، ماوەکەی 20 و دابەزینەکەی تەنیا 5 لە سەدایە.",
+      "هەنگاوی 4، بنکەی پۆزیشن: سیناریۆی قەیران دوو هێندەی جووڵەی ناچارەکی و بە هەمان ضریبی 1.5 لە بەرچاو بگرە کە دەبێتە 3.213 لە سەدا. بە زیانی ڕێگەپێدراوی خەیاڵی 100 دۆلار بۆ ڕووداو (1 لە سەدای هەژماری خەیاڵی 10,000 دۆلاری)، بنکەی پۆزیشنی پێش دانیشتن نزیکەی 3112.36 دۆلارە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆت لێیان بەدوور بگریت",
+     "t": [
+      "ضریبی «نزیکەی یەک لە سەدا بۆ هەر 25 خاڵی بنەما» تێکڕایەکی مێژووییە و لە هیچ دانیشتنێکدا جێگیر نییە; کاردانەوەی بازاڕ بەرانبەر شێوازی بەیاننامە و پێشبینیی ئەندامان دەکرێت لە خودی بڕیارەکە گەورەتر بێت، هەروەک چۆن لە هەفتەی 9ی کانوونی یەکەمدا نەسداق 2.5 لە سەدا دابەزی.",
+      "مۆدێلی گۆردۆن تەنیا خەمڵاندنێکی هێڵییە و لە جیاوازییە بچووکەکانی نێوان ڕێژەی داشکاندن و گەشەدا بە توندی ناسەقامگیر دەبێت؛ لادانی پێش دانیشتنیش دیاردەیەکی تێکڕاییە، نەک ڕێسایەکی جێگەی متمانە بۆ هەموو دانیشتنێک. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مێژووی داهاتووی دانیشتنی FOMC و نرخدانانی بازاڕ بۆی پێش دیاریکردنی قەبارەی پۆزیشن تاوتوێ کردووە.",
+    "جووڵەی یەک ڕۆژەی ناچارەکی لە هەڵاوسانی ناچارەکیی ساڵانە هەژمار کردووە.",
+    "بۆ پشکە گەشەکردووەکان، ضریبی هەستیاریی سەروو بازاڕم لە بەرچاو گرتووە.",
+    "زیانی ڕێگەپێدراوی ڕووداوم لە پێشەوە بە دۆلار دیاری کردووە.",
+    "هەڵاوسانی مێژوویی ڕۆژانی ڕووداو بە جیا لە ڕۆژانی تر پشکنیوە."
+   ],
+   "mistakes": [
+    "بەرامبەر دانانی تەواوی بڕیاری ڕێژە لەگەڵ شۆک؛ تەنیا بەشی پێشبینینەکراو بازاڕ دەجووڵێنێت.",
+    "بەکارهێنانی هەڵاوسانی تێکڕای هەموو ڕۆژەکان بۆ ڕۆژی دانیشتن کە مەترسیی ڕووداو کەم دەخەمڵێنێت.",
+    "پشتگوێخستنی جیاوازیی ماوەی پشکە گەشەکردووەکان و بەدیهاتووەکان لە سەبەتەیەکی تاکدا.",
+    "پشتبەستن بە لادانی پێش دانیشتن وەک سوودی مسۆگەرکراو."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "مەترسیی ڕووداو؛ ئەگەری جووڵەی لەپڕی نرخ لە دوای ڕاگەیاندنێکی خشتەبۆکراو وەک بڕیاری FOMC."
+    ],
+    [
+     "Equity Duration",
+     "ماوەی پشک؛ کێشی تێکڕای کاتی وەرگرتنی لێشاوە نەخاوەنەکانی پشک کە هەستیارییەکەی بەرانبەر ڕێژەی داشکاندن دەردەخات."
+    ],
+    [
+     "Pre-FOMC Drift",
+     "لادانی پێش دانیشتن؛ سوودی زیادەی پشکەکانی ئەمریکا لە لێواری بڕیارەکانی سیاسەتی پۆلیدا."
+    ],
+    [
+     "Monetary Policy Surprise",
+     "سەرسوڕمانی سیاسەتی پۆلی؛ جیاوازیی بڕیاری ڕاگەیەندراو لەگەڵ نرخدانانی بازاڕ پێش ڕاگەیاندن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2074,5 +2242,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:12:10+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:12:38+00:00"
+  }
  }
 }

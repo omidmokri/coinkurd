@@ -363,6 +363,172 @@
      "تفاضل بازده اسمی و واقعی هم‌سررسید؛ تقریبی از تورم انتظاری بازار به‌علاوهٔ صرف ریسک."
     ]
    ]
+  },
+  "en": {
+   "title": "Analysis of Technology Stock Behavior During Periods of 10-Year Bond Yield Rises",
+   "dek": "Understand why tech stocks, as \"long-duration\" assets, are sensitive to 10-year bond yields, how to quantify this sensitivity using the concept of equity duration, and why the earnings channel occasionally overpowered the discount rate channel in 2026.",
+   "sections": [
+    {
+     "h": "Context: Yields Near 5% and the Week Nasdaq Defied Expectations",
+     "t": [
+      "The 10-year US Treasury yield was recorded at 5.02% on December 21, 2026, and remained nearly unchanged for a month. However, the third week of December presented an interesting case: the 10-year yield jumped from 4.90% to 4.99% on Thursday, yet the Nasdaq Composite closed the week up 5.51% at 24,888.18, and the S&P 500 rose 3.33% to 7,301.33.",
+      "The main driver was earnings news from chip and AI companies; Nvidia gained 11.9% in a single session. According to Business Today, this was the fourth weekly gain of over 5% for the Nasdaq in 2026, while the 10-year yield hovered around 4.98% late in the week.",
+      "This picture contradicts a common belief: \"rising bond yields are bad for tech stocks.\" The more precise question is why the yield rose and what news regarding corporate cash flows arrived at the same time."
+     ]
+    },
+    {
+     "h": "Concept: Equity Duration and the Two Channels of Interest Rate Impact",
+     "t": [
+      "A stock's price equals the present value of its future cash flows. A company with a large portion of its earnings located far in the future, like many growth tech companies, behaves similar to a long-term bond. Dechow, Sloan, and Soliman termed this characteristic \"Implied Equity Duration\" and showed that price volatility and stock beta are positively correlated with its duration.",
+      "A simple approximation for the constant growth Gordon model gives the duration as (1 + r) divided by (r − g), where r is the discount rate and g is the long-term growth rate. The closer g is to r, the greater the duration and consequently the price sensitivity to changes in the discount rate.",
+      "The second channel is the cash flow channel. If yields rise due to stronger economic growth or higher earnings, good news about profits can offset the negative effect of the discount rate. Bernanke and Kuttner showed that most of the stock market's reaction to monetary shocks comes from changes in expected excess returns, not simply from the risk-free rate."
+     ]
+    },
+    {
+     "h": "Research Evidence: Duration Premium and Stock Reaction to Monetary Policy",
+     "t": [
+      "In a study published in the Journal of Financial Economics, Weber showed that high cash-flow duration stocks underperformed low-duration stocks by an average of 1.10% per month, and factor models explain only about half of this difference.",
+      "Bernanke and Kuttner estimated that an unexpected 25-basis-point cut in the federal funds target rate is associated with roughly a 1% increase in broad equity indices. This coefficient is for the overall market, and the theoretical expectation is that longer-duration stocks exhibit higher sensitivity.",
+      "Dechow and colleagues also demonstrated that the book-to-market ratio is merely a crude measure of duration and that their more precise measure absorbs the Fama-French value factor; meaning part of the \"growth versus value\" trade-off is actually a long versus short duration trade-off."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Decomposing Nominal Yield into Real Rate and Expected Inflation",
+     "t": [
+      "The first step is breaking down the 10-year nominal yield into the real yield (TIPS yield) and break-even inflation. For long-duration stocks, a rise in the real yield generally has a more direct negative effect because it raises the real discount rate without necessarily increasing nominal earnings.",
+      "On December 18, 2026, the 10-year real yield was 2.84%. In September as well, this yield had risen from 2.44% to 2.85%, yet QQQ had a year-to-date return of 20.64% at that time; evidence that in 2026 the earnings channel was stronger than the rate channel.",
+      "Alongside yield changes, track revisions to 12-month forward earnings estimates. If yields rise while earnings estimates simultaneously increase, the picture is entirely different from a scenario where yields rise and earnings remain flat."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Theoretical Sensitivity Versus Actual Behavior",
+     "t": [
+      "Step 1: The change in the 10-year yield on Thursday of that week was 0.09 percentage points. Today's approximate break-even inflation is also obtained from the difference between the 5.02% nominal yield and the 2.84% real yield, equaling 2.18% (keeping in mind that the dates of the two data points are not identical).",
+      "Step 2: Consider two hypothetical stocks with an assumed discount rate of 9%; a tech stock with an assumed long-term growth rate of 6% and a value stock with an assumed growth rate of 2%. The approximate duration of the former is 36.33 years and of the latter 15.57 years.",
+      "Step 3: If the discount rate rises by the same 0.09 percentage points and earnings remain unchanged, the approximate impact on the price of the hypothetical tech stock is −3.27% and on the value stock is −1.40%; meaning the tech stock should lag by about 1.87 percentage points.",
+      "Step 4: In reality, the Nasdaq Composite outperformed the S&P 500 by 2.18 percentage points that week. The sign discrepancy with the model's prediction indicates that earnings news (the cash flow channel) overpowered the rate channel.",
+      "Step 5: Observe the dispersion within the tech sector as well. Over one year, the Nasdaq 100 grew about 11.51% and the S&P 500 about 8.48% (a difference of 3.03 percentage points), but Nvidia's one-year return was −18.78% and Microsoft's was −5.21%; Nvidia's gap with the index is 30.29 percentage points. Weber's monthly 1.10% premium also simply equates to 13.2% per year."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The constant growth duration model is highly sensitive to g; if the assumed growth shifts from 6% to a figure closer to the discount rate, the duration expands massively. This figure is an educational reference point, not a fair value estimate.",
+      "The Nasdaq Composite index cited in the example is not identical to the Nasdaq 100; for accurate comparison, use data from a single index over a single time horizon.",
+      "Historical relationships between interest rates and tech stocks shift across different inflationary and earnings regimes, and none of them constitute a mechanical trading rule. This material is educational and is not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Decompose nominal yield changes into real yields and break-even inflation.",
+    "Examine shifts in corporate earnings estimates simultaneously with yield changes.",
+    "Calculate and record the approximate duration of the stock or index using explicit assumptions.",
+    "Assess intra-sector dispersion within technology separately from index performance.",
+    "Check the date and source of each data point for simultaneous comparison."
+   ],
+   "mistakes": [
+    "Assuming that every rise in bond yields necessarily leads to a decline in tech stocks.",
+    "Treating the Nasdaq Composite, the Nasdaq 100, and large tech single-stocks as interchangeable.",
+    "Ignoring the fact that rising real yields and rising expected inflation have differing impacts.",
+    "Using the Gordon model with g close to r without sensitivity analysis."
+   ],
+   "terms": [
+    [
+     "Implied Equity Duration",
+     "The weighted average time of receiving a stock's cash flows; a measure of a stock price's sensitivity to the discount rate."
+    ],
+    [
+     "Real Yield",
+     "Treasury Inflation-Protected Securities yield; the long-term real interest rate after deducting expected inflation."
+    ],
+    [
+     "Breakeven Inflation",
+     "The difference between nominal and real yields of matching maturity; a proxy for market expected inflation plus the risk premium."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێداچوونەوەی ڕفتاری پشکەکانی تەکنەلۆجیا لە ماوەکانی بەرزبوونەوەی سوودی قەبالەکانی ١٠ ساڵەدا",
+   "dek": "تێبگەن لەوەی کە بۆچی پشکەکانی تەکنەلۆجیا وەک سامانێکی «درێژخایەن» هەستیارن بەرامبەر بە سوودی قەبالەکانی ١٠ ساڵە، چۆن ئەم هەستیارییە بە چەمکی ماوەی پشک (Duration) پێوانە بکەن و بۆچی لە ساڵی ٢٠٢٦دا کەناڵی قازانج هەندێک جار بەسەر کەناڵی ڕێژەی داشکاندندا سەرکەوتووە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: سوودی نزیکەی لەسەدا ٥ و ئەو هەفتەیەی کە ناسداک پێچەوانەی چاوەڕوانییەکان گەشەی کرد",
+     "t": [
+      "سوودی قەبالەکانی ١٠ ساڵەی خەزێنەی ئەمریکا لە ٢١ی کانوونی یەکەمی ٢٠٢٦دا لە ئاستی ٥.٠٢٪ تۆمار کرا و بۆ ماوەی مانگێک نزیکەی نەگۆڕ ماوەوە. لەگەڵ ئەوەشدا، هەفتەی سێیەمی کانوونی یەکەم نموونەیەکی سەرنجڕاکێش بوو: سوودی ١٠ ساڵە لە ڕۆژی پێنجشەممەدا لە ٤.٩٠٪وە بازی دا بۆ ٤.٩٩٪، بەڵام پێوەرەی تێکەڵەی ناسداک هەفتەکەی بە گەشەی ٥.٥١٪ لەسەر ٢٤٨٨٨.١٨ خاڵ کۆتایی پێ هێنا و ئێس پێ ٥٠٠ (S&P 500) بە گەشەی ٣.٣٣٪ گەیشتە ٧٣٠١.٣٣.",
+      "هۆکاری سەرەکی، هەواڵی قازانجی کۆمپانیاکانی چیپ و ژیریی دەستکرد بوو؛ ئێنڤیدیا لە یەک دانیشتندا ١١.٩٪ گەشەی کرد. بە پێی ڕاپۆرتی بیزینس تودی، ئەمە چوارەم گەشەی هەفتانەی زیاتر لە ٥٪ی ناسداک بوو لە ساڵی ٢٠٢٦دا، لە کاتێکدا سوودی ١٠ ساڵە لە کۆتایی هەفتەکەدا لە دەوروبەری ٤.٩٨٪دا مەلەنی دەکرد.",
+      "ئەم وێنەیە پێچەوانەی باوەڕێکی باوە: «بەرزبوونەوەی سوودی قەبالەکان بۆ پشکەکانی تەکنەلۆجیا خراپە». پرسیارە وردترەکە ئەوەیە کە سوود بە چ هۆکارێک بەرز بووەوە و لە هەمان کاتدا چ هەواڵێک دەربارەی نەقدی کۆمپانیاکان گەیشت."
+     ]
+    },
+    {
+     "h": "چەمک: ماوەی پشک و دوو کەناڵی کاریگەریی ڕێژەی سوود",
+     "t": [
+      "نرخی هەر پشکێک یەکسانە بە بەهای ئێستای دراوە نەقدییەکانی داهاتووی. کۆمپانیایەک کە بەشێکی گەورەی قازانجەکەی لە ساڵانی دووردا هەبێت، وەک زۆرێک لە کۆمپانیا تەکنەلۆجیا گەشەسەندوەکان، وەک قەبالەیەک بە ماوەی پێگەیشتنی درێژ ڕەفتار دەکات. دەچۆ، ئێسلۆن و سولەیمان ئەم تایبەتمەندییەیان ناو نا «ماوەی ناڕاستەوخۆی پشک» (Implied Equity Duration) و پیشانیان دا کە نوسانی نرخ و بێتای پشک هاوکێشەی ئەرێنیی هەیە لەگەڵ ماوەکەی.",
+      "نزیککردنەوەیەکی ئاسان بۆ مۆدەلی گەشەی نەگۆڕی گۆردۆن، ماوەی پشکەکە بە یەکسان بە (1 + r) دابەشکراو بە (r - g) دەدات کە تێیدا r ڕێژەی داشکاندنە و g ڕێژەی گەشەی درێژخایەنە. چەندە g نزیکتر بێت لە r، ماوەی پشک و لە ئەنجامدا هەستیاریی نرخ بەرامبەر بە گۆڕانی ڕێژەی داشکاندن زیاتر دەبێت.",
+      "کەناڵی دووەم، کەناڵی دراوی نەقدییە. ئەگەر سوود بەهۆی گەشەی بەهێزتری ئابووری یان قازانجی بەرزترەوە بەرز ببێتەوە، هەواڵی باش دەربارەی قازانج دەتوانێت کاریگەرییە نەرێنییەکەی ڕێژەی داشکاندن بێلایەن بکاتەوە. بێرنانکی و کاتنەر پیشانیان دا کە زۆربەی کاردانەوەی پشکەکان بەرامبەر بە شوکە دراوییەکان لە گۆڕانی سوودی زیادەی چاوەڕوانکراوەوە دێت، نەک تەنها لە ڕێژەی بێ مەترسی."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: قازانجی ماوە و کاردانەوەی پشکەکان بەرامبەر بە سیاسەتی دراوی",
+     "t": [
+      "ڤۆبەر لە لێکۆڵینەوەیەکی بڵاوکراوەدا لە Journal of Financial Economics پیشانی دا کە پشکەکانی خاوەن ماوەی دراوی نزیکی بەرز بە تێکڕا ١.١٠٪ لە مانگێکدا قازانجی کەمتریان لە پشکە کورت ماوەکان هەبووە و مۆدێلە فاکتۆرییەکان تەنها نزیکەی نیوەی ئەم جیاوازییە ڕوون دەکەنەوە.",
+      "بێرنانکی و کاتنەر خەمڵاندویانە کە کەمبوونەوەیەکی چاوەڕواننەکراوی ٢٥ خاڵی بنچینەیی لە ڕێژەی ئامانجی فیدڕاڵ فۆندز هاوڕێیە لەگەڵ نزیکەی ١٪ بەرزبوونەوە لە پێوەرە فراوانەکانی پشکەکاندا. ئەم ڕێژەیە بۆ هەموو بازاڕەکەیە و چاوەڕوانی تیۆری ئەوەیە کە پشکە درێژخایەنەکان هەستیاریی زیاتریان هەبێت.",
+      "دەچۆ و هاوکارانیشیان پیشانیان دا کە ڕێژەی بەهای دەفتەری بە بازاڕ تەنها پێوەرێکی خاوە لە ماوەی پشک و پێوەرە وردترەکەیان فاکتۆری بەهای فاما و فرەنچ دەخاتە ناو خۆیەوە؛ واتە بەشێک لە ڕکابەریی «گەشە بەرامبەر بە بەها» لە ڕاستیدا ڕکابەریی ماوەی درێژ و کورتە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی سوودی ئەسمی بۆ ڕێژەی ڕاستەقینە و هەاوسانی چاوەڕوانکراو",
+     "t": [
+      "گنگەی یەکەم، شیکردنەوەی سوودی ئەسمی ١٠ ساڵەیە بۆ سوودی ڕاستەقینە (سوودی قەبالە هەاوسانییەکان) و هەاوسانی سەرەبەسر. بۆ پشکە درێژخایەنەکان، بەرزبوونەوەی سوودی ڕاستەقینە ئاکامێکی نەرێنی ڕاستەوخۆتری هەیە، چونکە ڕێژەی داشکاندنی ڕاستەقینە بەرز دەکاتەوە بێ ئەوەی بە ناچاری قازانجی ئەسمی زیاد بکات.",
+      "لە ١٨ی کانوونی یەکەمی ٢٠٢٦دا سوودی ڕاستەقینەی ١٠ ساڵە ٢.٨٤٪ بوو. لە ئەیلوولیشدا هەمان سوود لە ٢.٤٤٪وە گەیشتبوو بە ٢.٨٥٪، بەڵام QQQ لە هەمان کاتدا ٢٠.٦٤٪ قازانجی لە سەرەتای ساڵەوە هەبوو؛ شاهیدێک لەسەر ئەوەی کە لە ٢٠٢٦دا کەناڵی قازانج بەهێزتر بووە لە کەناڵی ڕێژەی سوود.",
+      "لە پاڵ گۆڕانی سووددا، گۆڕانی خەمڵاندنی قازانجی ١٢ مانگی داهاتووش بەدواداچوون بۆ بکەن. ئەگەر سوود بەرز ببێتەوە و خەمڵاندنی قازانجیش هاوکات بەرز بێتەوە، وێنەکە لەگەڵ دۆخێکدا کە سوود بەرز دەبێتەوە و قازانج نەگۆڕ دەمێنێتەوە بە تەواوی جیاوازە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەستیاریی تیۆری بەرامبەر بە ڕفتاری ڕاستەقینە",
+     "t": [
+      "گنگەی ١: گۆڕانی سوودی ١٠ ساڵە لە ڕۆژی پێنجشەممەی هەمان هەفتەدا یەکسان بوو بە ٠.٠٩ خاڵی سەدی. هەاوسانی سەرەبەسری نزیکەی ئەمڕۆش لە جیاوازی نێوان سوودی ئەسمی ٥.٠٢٪ و سوودی ڕاستەقینەی ٢.٨٤٪ یەکسانە بە ٢.١٨٪ بەدەست دێت (بەو سەرنجەی کە مێژووی دوو داتا یەک نییە).",
+      "گنگەی ٢: دوو پشکی خەیاڵی بە ڕێژەی داشکاندنی خەیاڵی ٩٪ لە بەرچاو بگرن؛ پشکی تەکنەلۆجیا بە گەشەی درێژخایەنی خەیاڵی ٦٪ و پشکی بەهایی بە گەشەی خەیاڵی ٢٪. ماوەی نزیکەی ئەوەی یەکەم ٣٦.٣٣ ساڵە و ئەوەی دووەم ١٥.٥٧ ساڵە.",
+      "گنگەی ٣: ئەگەر ڕێژەی داشکاندن بە قەدەر هەمان ٠.٠٩ خاڵی سەدی بەرز ببێتەوە و قازانج نەگۆڕێت، کاریگەریی نزیکەی لەسەر نرخی پشکی تەکنەلۆجیا خەیاڵی -٣.٢٧٪یە و لەسەر پشکی بەهایی -١.٤٠٪یە؛ واتە پشکی تەکنەلۆجیا دەبێت نزیکەی ١.٨٧ خاڵی سەدی دوا بکەوێت.",
+      "گنگەی ٤: لە ڕاستیدا، ناسداکی تێکەڵ لەو هەفتەیەدا ٢.١٨ خاڵی سەدی باشتر لە S&P 500 کار کرد. جیاوازی نیشانەکە لەگەڵ پێشبینی مۆدێلەکەدا دەریدەخات کە هەواڵی قازانج (کەناڵی دراوی نەقدی) بەسەر کەناڵی ڕێژەی سووددا سەرکەوتووە.",
+      "گنگەی ٥: پەرشوبڵاوی لە ناو بەشی تەکنەلۆجیادا ببینن. لە ساڵێکدا، ناسداک ١٠٠ نزیکەی ١١.٥١٪ و S&P 500 نزیکەی ٨.٤٨٪ گەشەیان کردووە (جیاوازی ٣.٠٣ خاڵی سەدی)، بەڵام قازانجی یەک ساڵی ئێنڤیدیا -١٨.٧٨٪ و مایکرۆسۆفت -٥.٢١٪ بووە؛ مەودای نێوان ئێنڤیدیا و پێوەرەکە ٣٠.٢٩ خاڵی سەدییە. قازانجی ١.١٠ درۆدی مانگانەی ڤۆبەریش بە شێوازێکی ئاسان بەرامبەرە بە ١٣.٢٪ لە ساڵێکدا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەونەوە",
+     "t": [
+      "مۆدێلی ماوەی گەشەی نەگۆڕ زۆر هەستیارە بە g؛ ئەگەر گەشەی خەیاڵی لە ٦٪وە بگاتە ژمارەیەک کە نزیکتر بێت لە ڕێژەی داشکاندن، ماوەی پشکەکە بە توندی گەورە دەبێتەوە. ئەم ژمارەیە خاڵێکی سەرچاوەی پەروەردەییە، نەک خەمڵاندنی بەهای دادپەروەرانە.",
+      "پێوەرەی ناسداکی تێکەڵ کە لە نموونەکەدا هاتووە یەکسان نییە بە ناسداک ١٠٠؛ بۆ بەراوردکردنی ورد، داتای پێوەرێکی تاک لە مەودایەکی تاکدا بەکار بهێنن.",
+      "پەیوەندییە مێژووییەکانی نێوان ڕێژەی سوود و پشکەکانی تەکنەلۆجیا لە رژێمە جیاوازەکانی هەاوسانی و قازانجدا دەگۆڕێن و هیچ کامیان بنەمایەکی میکانیکی بۆ مامەڵەکردن نیین. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانی سوودی ئەسمی جیا بکەنەوە بۆ سوودی ڕاستەقینە و هەاوسانی سەرەبەسر.",
+    "هاوکات لەگەڵ گۆڕانی سووددا، گۆڕانی خەمڵاندنی قازانجی کۆمپانیاکان بپشکنن.",
+    "ماوەی نزیکەی پشک یان پێوەرەکە بە مەرجە ڕوونەکانەوە هەژمار بکەن و تۆماری بکەن.",
+    "پەرشوبڵاوی لەناو بەشی تەکنەلۆجیادا بە جیا لە کارکردی پێوەرەکە هەڵسەنگێنن.",
+    "مێژوو و سەرچاوەی هەر داتایەک بۆ بەراوردکردنی هاوکات کۆنتڕۆڵ بکەن."
+   ],
+   "mistakes": [
+    "ئەو خەمڵاندنەی کە هەر بەرزبوونەوەیەکی سوودی قەبالەکان بە ناچاری دەبێتە هۆی دابەزینی پشکەکانی تەکنەلۆجیا.",
+    "یەکزانینی ناسداکی تێکەڵ، ناسداک ١٠٠ و پشکە تاکە گەورەکانی تەکنەلۆجیا.",
+    "گوێنەدان بەوەی کە بەرزبوونەوەی سوودی ڕاستەقینە و بەرزبوونەوەی هەاوسانی چاوەڕوانکراو کاریگەریی جیاوازیان هەیە.",
+    "بەکارهێنانی مۆدێلی گۆردۆن لەگەڵ g کە نزیک بێت لە r بێ شیکاریی هەستیاری."
+   ],
+   "terms": [
+    [
+     "Implied Equity Duration",
+     "تێکڕای کێشکراوی کاتی وەرگرتنی دراوە نەقدییەکانی پشک؛ پێوەرێک بۆ هەستیاریی نرخی پشک بەرامبەر بە ڕێژەی داشکاندن."
+    ],
+    [
+     "Real Yield",
+     "سوودی قەبالە هەاوسانییەکانی خەزێنە؛ ڕێژەی سوودی درێژخایەن دوای کەمکردنەوەی هەاوسانی چاوەڕوانکراو."
+    ],
+    [
+     "Breakeven Inflation",
+     "جیاوازی نێوان سوودی ئەسمی و ڕاستەقینەی هاوپێگەیشتوو؛ نزیککردنەوەیەک لە هەاوسانی چاوەڕوانکراوی بازاڕ لەگەڵ سوودی مەترسی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2093,5 +2259,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:12:33+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:12:44+00:00"
+  }
  }
 }

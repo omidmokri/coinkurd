@@ -381,6 +381,166 @@
      "احتمال بقا؛ احتمالی که بازار برای ادامهٔ یک رژیم سیاستی تا افق معین قیمت‌گذاری می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "The Swiss National Bank and the Franc: Lessons from the Removal of the 1.20 Floor in EUR/CHF in January 2015",
+   "dek": "Understand why the 1.20 franc floor created years of calm markets and collapsed in a single morning with a jump of approximately 30%, and learn how to convert the survival probability of a currency regime from option prices into exit probability and expected loss.",
+   "sections": [
+    {
+     "h": "The December 10 SNB Meeting and the Still-Strong Franc",
+     "t": [
+      "The Swiss National Bank (SNB) kept the policy rate at 0% at its December 10, 2026, meeting. Swiss inflation reached 1.4% in November, up from 0.8% in August, but still within the bank's price stability range of 0% to 2%. The 2027 and 2028 inflation forecasts were raised from 0.8% to 0.9%, and the 2026 forecast remained at 0.7%. The bank reiterated once again that it would be active in the foreign exchange market if necessary.",
+      "The market reaction was small: USD/CHF moved from 0.8529 before the announcement to about 0.8586, meaning the franc weakened by about 0.67% against the dollar, and EUR/CHF rose to about 0.9340. However, this same 0.9340 level is about 22.17% lower than the 1.20 franc floor that the bank defended until January 2015. Recalling that day is essential for any trader who hears the phrase \"readiness to intervene\" today."
+     ]
+    },
+    {
+     "h": "The one-sided exchange rate floor and the exit option held by the central bank",
+     "t": [
+      "An exchange rate floor is a one-sided commitment by a central bank: the bank announces that it will buy as much euro as necessary to keep the rate from falling below a certain level. Switzerland established this floor at 1.20 francs per euro during a period of exceptional overvaluation of the franc. As long as the commitment is credible, the price remains \"stuck\" near the floor and realized volatility is artificially low.",
+      "The key point is that the floor is not a risk-free asset for the market, but a situation in which the central bank holds an exit option. The profit from buying EUR/CHF near the floor is small and gradual, but the loss on the day of the exit is sudden and large; the return distribution has extreme negative skewness. Any risk model that relies solely on past volatility fails to see this jump risk."
+     ]
+    },
+    {
+     "h": "Survival probability of the floor in option prices and liquidity behavior on the removal day",
+     "t": [
+      "Jermann (2017), using a model that links exchange rates and option prices to the market's view on the exchange rate target, showed that the implied probability of the floor's survival over a three-month horizon was usually less than 75%, but this probability reached 95% in August 2014. In other words, just five months before the removal of the floor, the market was pricing in the lowest probability of exit, i.e., 5%.",
+      "On January 15, 2015, the SNB both removed the floor and moved the sight deposit rate to -0.75% and the three-month Libor target range 0.5 percentage points lower, to -1.25% to -0.25%. According to the World Economic Forum, the franc appreciated by about 30% against the euro in less than five minutes, traded at 0.75 francs per euro for a moment, and then settled around 1.02; the Swiss stock index also fell by more than 10%.",
+      "Breedon, Chen, Ranaldo, and Vause showed that this event was a complete surprise to market participants and that algorithmic traders pulled liquidity from franc currency pairs and created volatility without information content, while human traders acted in the opposite direction. At the same time, they found no evidence that algorithmic trading had transmitted this damage to market quality to other currency pairs."
+     ]
+    },
+    {
+     "h": "Measuring jump risk in managed currency regimes",
+     "t": [
+      "Convert the survival probability to your horizon: if the three-month survival probability is p, the one-year survival probability, assuming stability, is approximately p to the power of four, and the one-year exit probability is equal to one minus that.",
+      "Determine position size by the jump scenario loss, not by recent volatility; low volatility near the floor is a product of the bank's commitment, not market calm.",
+      "Consider the liquidity gap: on the day of removal, algorithms pulled liquidity and a stop-loss order may be filled much further than the set level.",
+      "Rate the central bank's language: an unlimited commitment to a specific number is not equivalent in terms of exit risk to a conditional phrase like \"we will be active in the foreign exchange market if necessary.\""
+     ]
+    },
+    {
+     "h": "Example on today's data: jump loss of a leveraged position and conversion of survival probability",
+     "t": [
+      "Consider a hypothetical long position of 100,000 euros in EUR/CHF at the 1.20 floor level with a hypothetical 2% margin. The margin is 2,400 francs. If the exit is filled at 1.02, the loss is 18,000 francs, which is 7.5 times the margin; if it were filled at the momentary floor of 0.75, the loss would reach 45,000 francs, or 18.75 times the margin.",
+      "A three-month survival probability of 75% (0.75), assuming stability, gives a one-year survival probability of 0.316 and a one-year exit probability of 68.4%. With a 95% probability (0.95) in August 2014, the one-year survival probability was 0.815 and the exit probability was 18.5%. The expected three-month loss for the above position with a 5% exit probability is 900 francs, but with a 25% exit probability, it reaches 4,500 francs.",
+      "Comparison with today: from the 1.20 floor to the 0.9340 level, the franc has appreciated by about 28.48% against the euro. The move on the December decision day, i.e., 0.67% in USD/CHF, was approximately 44.78 times smaller than the 30% jump of 2015. At the same time, the dollar has been strong: the dollar index has risen 7.85% over a year and the one-year change in EUR/USD is -9.14%, with this pair closing at 1.069; meaning the strong franc against the euro is a phenomenon separate from general dollar weakness."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "A stop-loss is not guaranteed in the foreign exchange market. On the day the floor was removed, the rate moved from 1.20 to 0.75 without sufficient liquidity and many orders were filled at a price much worse than the set level.",
+      "Do not equate low volatility under an official commitment with low risk; high leverage on an asset with suppressed volatility is the same combination that led to losses several times the margin in January 2015.",
+      "A central bank can change interest rates simultaneously with a change in the currency regime; in 2015, the removal of the floor was accompanied by a rate cut to -0.75%. Always assess the exit scenario as a package of currency shock, rate shock, and liquidity shock. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you identified the type of central bank commitment: unlimited and numerical or conditional and qualitative?",
+    "Have you converted the regime survival probability from option prices or skew to your trading horizon?",
+    "Have you calculated the jump scenario loss in terms of multiples of the margin?",
+    "Have you factored the probability of a stop-loss being filled with severe slippage into your position size?",
+    "Have you checked the calendar of central bank meetings and events of neighboring central banks?"
+   ],
+   "mistakes": [
+    "Mistaking low volatility near the floor for low risk.",
+    "Full reliance on a stop-loss in a regime where the exit is accompanied by a price gap.",
+    "Ignoring that the market prices in the lowest exit probability at the peak of confidence.",
+    "Viewing the currency shock separately from the simultaneous change in interest rates."
+   ],
+   "terms": [
+    [
+     "Exchange Rate Floor",
+     "Exchange rate floor; a one-sided commitment by a central bank to prevent the rate from crossing a certain level by unlimited purchase of foreign currency."
+    ],
+    [
+     "Jump Risk",
+     "Jump risk; the probability of a discontinuous price change that is not seen in historical volatility and renders a stop-loss ineffective."
+    ],
+    [
+     "Survival Probability",
+     "Survival probability; the probability that the market prices in for the continuation of a policy regime until a certain horizon."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بانکی نیشتمانیی سویسرا و فرانک: وانەکانی هەڵوەشاندنەوەی بنەوانی 1.20 لە EUR/CHF لە کانوونی دووەمی 2015",
+   "dek": "تێبگە کە بۆچی بنەوانی 1.20ی فرانک بۆ چەندین ساڵ بازاڕێکی ئارامی دروست کرد و لە بەیانییەکدا بە بازدانێکی نزیکەی 30 لەسەدی داڕما، و فێربە چۆن ئەگەری مانەوەی ڕژێمێکی دراو لە نرخی بژاردەکانەوە (options) بگۆڕیت بۆ ئەگەری دەرچوون و زیانی چاوەڕوانکراو.",
+   "sections": [
+    {
+     "h": "کۆبوونەوەی 10ی کانوونی یەکەمی بانکی نیشتمانیی سویسرا و فرانکێک کە هێشتا بەهێزە",
+     "t": [
+      "بانکی نیشتمانیی سویسرا (SNB) لە کۆبوونەوەی 10ی کانوونی یەکەمی 2026 ڕێژەی سوودی سیاسەتی لە 0 لەسەد هێشتەوە. هەڵاوسانی سویسرا لە تشرینی دووەم گەیشتە 1.4 لەسەد کە لە 0.8 لەسەدی مانگی ئاب بەرزترە بەڵام هێشتا لەناو مەودای سەقامگیری نرخی 0 بۆ 2 لەسەدی بانکەکەدایە. پێشبینی هەڵاوسانی 2027 و 2028 لە 0.8 بۆ 0.9 لەسەد بەرزبووەوە و پێشبینی 2026 لە 0.7 لەسەد مایەوە. بانکەکە جارێکی تر دووپاتی کردەوە کە لە ئەگەری پێویستدا لە بازاڕی دراودا چالاک دەبێت.",
+      "کاردانەوەی بازاڕ بچووک بوو: USD/CHF لە 0.8529 پێش ڕاگەیاندنەکە گەیشتە نزیکەی 0.8586، واتە فرانک نزیکەی 0.67 لەسەد بەرامبەر دۆلار لاواز بوو، و EUR/CHF بۆ نزیکەی 0.9340 بەرزبووەوە. لەگەڵ ئەوەشدا، هەمان ئاستی 0.9340 نزیکەی 22.17 لەسەد نزمترە لە بنەوانی 1.20ی فرانک کە بانکەکە تا کانوونی دووەمی 2015 بەرگری لێ دەکرد. بیرهێنانەوەی ئەو ڕۆژە بۆ هەر بازرگانێک کە ئەمڕۆ ڕستەی «ئامادەیی بۆ دەستێوەردان» دەبیستێت، پێویستە."
+     ]
+    },
+    {
+     "h": "بنەوانی یەک-لایەنەی نرخی دراو و بژاردەی دەرچوون کە لە دەستی بانکی ناوەندیدایە",
+     "t": [
+      "بنەوانی نرخی دراو (Exchange Rate Floor) بەڵێنی یەک-لایەنەی بانکی ناوەندییە: بانکەکە ڕایدەگەیەنێت هەر بڕە یۆرۆیەک کە بۆ هێشتنەوەی نرخ پێویست بێت دەکڕێت بۆ ئەوەی EUR/CHF لە ئاستێکی دیاریکراو نزمتر نەبێت. سویسرا ئەم بنەوانەی لە 1.20 فرانک بۆ هەر یۆرۆیەک و لە ماوەیەکدا کە فرانک بە شێوەیەکی نائاسایی بەرز نرخێنرابوو، دانا. تا کاتێک بەڵێنەکە متمانەپێکراوە، نرخەکە لە نزیک بنەوانەکە «نووساو» دەمێنێتەوە و گۆڕانکاری بەدیهاتوو بە شێوەیەکی دەستکرد نزمە.",
+      "خاڵی سەرەکی ئەوەیە کە بنەوانەکە بۆ بازاڕ داراییەکی بێ مەترسی نییە، بەڵکو دۆخێکە کە تێیدا بانکی ناوەندی بژاردەی دەرچوونێکی لە دەستدایە. قازانجی کڕینی EUR/CHF لە نزیک بنەوانەکە بچووک و هێواشە، بەڵام زیانەکەی لە ڕۆژی دەرچووندا لەناکاو و گەورەیە؛ دابەشبوونی قازانج چەماوەییەکی نەرێنیی توندی هەیە. هەر مۆدێلێکی مەترسی کە تەنها پشت بە گۆڕانکاری ڕابردوو ببەستێت، ئەم مەترسیی بازدانە (Jump Risk) نابینێت."
+     ]
+    },
+    {
+     "h": "ئەگەری مانەوەی بنەوانەکە لە نرخی بژاردەکان و ڕەفتاری نەختینەیی لە ڕۆژی هەڵوەشاندنەوەدا",
+     "t": [
+      "Jermann (2017) بە مۆدێلێک کە نرخی دراو و نرخی بژاردەکان بە تێڕوانینی بازاڕ بۆ ئامانجی نرخی دراو دەبەستێتەوە، نیشانی دا کە ئەگەری گریمانەیی مانەوەی بنەوانەکە لە ئاسۆی سێ مانگدا بەزۆری کەمتر لە 75 لەسەد بوو، بەڵام ئەم ئەگەرە لە ئابی 2014 گەیشتە 95 لەسەد. بە واتایەکی تر، تەنها پێنج مانگ پێش هەڵوەشاندنەوەی بنەوانەکە، بازاڕ کەمترین ئەگەری دەرچوون، واتە 5 لەسەد، نرخاندبوو.",
+      "ڕۆژی 15ی کانوونی دووەمی 2015، SNB هەم بنەوانەکەی هەڵوەشاندەوە و هەم ڕێژەی سوودی سپاردە بینراوەکانی بۆ -0.75 لەسەد و مەودای ئامانجی لایبۆری سێ مانگەی بە 0.5 یەکەی سەدی نزمتر، بۆ -1.25 بۆ -0.25 لەسەد، برد. بەپێی ڕاپۆرتی کۆڕبەندی ئابووری جیهانی، فرانک لە کەمتر لە پێنج خولەکدا نزیکەی 30 لەسەد بەرامبەر یۆرۆ بەهێز بوو، لە ساتێکدا تا 0.75 فرانک بۆ هەر یۆرۆیەک مامەڵەی پێوە کرا و دواتر لە دەوروبەری 1.02 ئارام بووەوە؛ پێنوێنی پشکەکانی سویسراش زیاتر لە 10 لەسەد دابەزی.",
+      "Breedon، Chen، Ranaldo و Vause نیشانیان دا کە ئەم ڕووداوە بۆ چالاکانی بازاڕ بەتەواوی چاوەڕواننەکراو بوو و بازرگانانی ئەلگۆریتمی نەختینەیان لە جووتە دراوەکانی فرانک کشاندەوە و گۆڕانکارییان بەبێ ناوەڕۆکی زانیاری دروست کرد، لە کاتێکدا بازرگانانی مرۆیی بە پێچەوانەوە کاریان کرد. لە هەمان کاتدا هیچ بەڵگەیەکیان نەدۆزییەوە کە مامەڵە ئەلگۆریتمییەکان ئەم زیانەیان بە کوالێتی بازاڕ بۆ جووتە دراوەکانی تر گواستبێتەوە."
+     ]
+    },
+    {
+     "h": "پێوانی مەترسی بازدان لە ڕژێمە دراوییە بەڕێوەبراوەکاندا",
+     "t": [
+      "ئەگەری مانەوە بکە بە ئاسۆی خۆت: ئەگەر ئەگەری مانەوەی سێ مانگە p بێت، ئەگەری مانەوەی یەک ساڵە بە گریمانەی سەقامگیری نزیکەی p بە توانای چوارە و ئەگەری دەرچوونی یەک ساڵە یەکسانە بە یەک کەمکردنەوەی ئەو.",
+      "قەبارەی پۆزیسیۆن بە زیانی سیناریۆی بازدان دیاری بکە، نەک بە گۆڕانکاری ئەم دواییە؛ گۆڕانکاری نزم لە نزیک بنەوانەکە بەرهەمی بەڵێنی بانکەکەیە، نەک ئارامی بازاڕ.",
+      "کەلێنی نەختینەیی لەبەرچاو بگرە: لە ڕۆژی هەڵوەشاندنەوەدا، ئەلگۆریتمەکان نەختینەیان کشاندەوە و فەرمانی سنووری زیان (stop-loss) ڕەنگە زۆر دوورتر لە ئاستی دیاریکراو جێبەجێ بکرێت.",
+      "زمانی بانکی ناوەندی ڕیزبەندی بکە: بەڵێنی بێ سنوور بۆ ژمارەیەکی دیاریکراو لەگەڵ دەستەواژەیەکی مەرجدار وەک «لە ئەگەری پێویستدا لە بازاڕی دراودا چالاک دەبین» لە ڕووی مەترسی دەرچوونەوە یەکسان نین."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: زیانی بازدانی پۆزیسیۆنێکی قەرزکراو (leverage) و گۆڕینی ئەگەری مانەوە",
+     "t": [
+      "پۆزیسیۆنی گریمانەیی کڕینی 100000 یۆرۆ لە EUR/CHF لە ئاستی بنەوانی 1.20 لەگەڵ بارمتەی گریمانەیی 2 لەسەد لەبەرچاو بگرە. بارمتەکە یەکسانە بە 2400 فرانک. ئەگەر دەرچوون لە 1.02 جێبەجێ بکرێت، زیانەکە 18000 فرانک واتە 7.5 هێندەی بارمتەکەیە؛ ئەگەر لە بنەوانی ساتەوەختی 0.75 جێبەجێ ببوایە، زیانەکە دەگەیشتە 45000 فرانک واتە 18.75 هێندەی بارمتەکە.",
+      "ئەگەری مانەوەی سێ مانگەی 75 لەسەد (0.75) بە گریمانەی سەقامگیری، ئەگەری مانەوەی یەک ساڵەی 0.316 و ئەگەری دەرچوونی یەک ساڵەی 68.4 لەسەد دەدات. بە ئەگەری 95 لەسەد (0.95) لە ئابی 2014، ئەگەری مانەوەی یەک ساڵە 0.815 و ئەگەری دەرچوون 18.5 لەسەد بوو. زیانی چاوەڕوانکراوی سێ مانگە بۆ پۆزیسیۆنی سەرەوە بە ئەگەری دەرچوونی 5 لەسەد یەکسانە بە 900 فرانک، بەڵام بە ئەگەری دەرچوونی 25 لەسەد دەگاتە 4500 فرانک.",
+      "بەراورد لەگەڵ ئەمڕۆ: لە بنەوانی 1.20 تا ئاستی 0.9340 فرانک بەرامبەر یۆرۆ نزیکەی 28.48 لەسەد بەهێز بووە. جووڵەی ڕۆژی بڕیاری کانوونی یەکەم، واتە 0.67 لەسەد لە USD/CHF، نزیکەی 44.78 جار بچووکتر بوو لە بازدانی 30 لەسەدی 2015. لە هەمان کاتدا دۆلار بەهێز بووە: پێنوێنی دۆلار لە ماوەی یەک ساڵدا 7.85 لەسەد بەرز بووەتەوە و گۆڕانکاری یەک ساڵەی EUR/USD یەکسانە بە -9.14 لەسەد و ئەم جووتە دراوە لە 1.069 داخراوە؛ واتە فرانک بەهێز بەرامبەر یۆرۆ دیاردەیەکە جیاواز لە لاوازی گشتی دۆلار."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "سنووری زیان لە بازاڕی دراودا مسۆگەر نییە. لە ڕۆژی هەڵوەشاندنەوەی بنەوانەکەدا، نرخ لە 1.20 تا 0.75 بەبێ نەختینەی پێویست جووڵا و زۆرێک لە فەرمانەکان لە نرخێکدا زۆر خراپتر لە ئاستی دیاریکراو جێبەجێ بوون.",
+      "گۆڕانکاری نزم لەژێر بەڵێنێکی فەرمیدا بە مەترسی نزم مەزانە؛ قەرزی زۆر لەسەر داراییەک کە گۆڕانکارییەکەی سەرکوت کراوە، هەمان ئەو تێکەڵەیەیە کە لە کانوونی دووەمی 2015 بووە هۆی زیانگەلێک چەند هێندەی بارمتەکە.",
+      "بانکی ناوەندی دەتوانێت هاوکات لەگەڵ گۆڕینی ڕژێمی دراو، ڕێژەی سوودیش بگۆڕێت؛ لە 2015 هەڵوەشاندنەوەی بنەوانەکە لەگەڵ کەمکردنەوەی ڕێژەی سوود بۆ -0.75 لەسەد بوو. سیناریۆی دەرچوون هەمیشە وەک پاکێجێک لە شۆکی دراو، شۆکی سوود و شۆکی نەختینەیی هەڵبسەنگێنە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە. ئومێد دەباغچی مکری."
+     ]
+    }
+   ],
+   "checklist": [
+    "جۆری بەڵێنی بانکی ناوەندیت دیاری کردووە: بێ سنوور و ژمارەیی یان مەرجدار و کوالێتی؟",
+    "ئەگەری مانەوەی ڕژێمەکەت لە نرخی بژاردەکان یان سکێوەوە (skew) بۆ ئاسۆی مامەڵەکەت گۆڕیوە؟",
+    "زیانی سیناریۆی بازدانت بەپێی چەند هێندەی بارمتە حیساب کردووە؟",
+    "ئەگەری جێبەجێبوونی سنووری زیان بە خلیسکانی توند لە قەبارەی پۆزیسیۆنەکەتدا لەبەرچاو گرتووە؟",
+    "خشتەی کۆبوونەوەکانی بانکی ناوەندی و ڕووداوەکانی بانکە ناوەندییە دراوسێکانت پشکنیوە؟"
+   ],
+   "mistakes": [
+    "تێگەیشتن لە گۆڕانکاری نزم لە نزیک بنەوانەکە وەک مەترسی نزم.",
+    "پشت بەستنی تەواو بە سنووری زیان لە ڕژێمێکدا کە دەرچوونەکەی لەگەڵ کەلێنی نرخیدایە.",
+    "پشتگوێخستنی ئەوەی کە بازاڕ لە لووتکەی متمانەدا کەمترین ئەگەری دەرچوون نرخاندن دەکات.",
+    "بە جیا بینینی شۆکی دراو لە گۆڕانی هاوکاتی ڕێژەی سوود."
+   ],
+   "terms": [
+    [
+     "Exchange Rate Floor",
+     "بنەوانی نرخی دراو؛ بەڵێنی یەک-لایەنەی بانکی ناوەندی بۆ ڕێگریکردن لە تێپەڕبوونی نرخ لە ئاستێکی دیاریکراو بە کڕینی بێ سنووری دراوی بیانی."
+    ],
+    [
+     "Jump Risk",
+     "مەترسی بازدان؛ ئەگەری گۆڕانی پچڕپچڕی نرخ کە لە گۆڕانکاری مێژووییدا نابینرێت و سنووری زیان بێ کاریگەر دەکات."
+    ],
+    [
+     "Survival Probability",
+     "ئەگەری مانەوە؛ ئەگەرێک کە بازاڕ بۆ بەردەوامی ڕژێمێکی سیاسەتی تا ئاسۆیەکی دیاریکراو نرخاندن دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1539,5 +1699,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:20:36+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:20:44+00:00"
+  }
  }
 }

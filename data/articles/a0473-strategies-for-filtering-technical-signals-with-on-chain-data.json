@@ -402,6 +402,182 @@
      "میانگین قیمتی که یک گروه از دارندگان کوین‌هایشان را با آن به دست آورده‌اند."
     ]
    ]
+  },
+  "en": {
+   "title": "Strategies for Filtering Technical Signals with On-Chain Data",
+   "dek": "A theoretical and practical guide on combining technical signals with on-chain data: which on-chain metric makes sense as a filter, how to convert it into a \"pass or fail\" rule, and its effect on position sizing, using this week's Bitcoin data.",
+   "sections": [
+    {
+     "h": "Context: Weekly Price Surge vs. Dual On-Chain Signals",
+     "t": [
+      "Bitcoin closed at $48,033.77 on December 22; a weekly gain of 8.41% but a one-month change of −21.6%. Ethereum shows a similar dual picture: an 11.99% weekly gain and a −10.3% one-month change. A short-term momentum rule gives a positive signal, and a medium-term rule gives a negative one.",
+      "On-chain data are not uniform either. According to Glassnode, long-term holders transferred nearly 99,000 bitcoins to exchanges between December 3 and 5, and the price hit an annual low of $40,832 on December 5. Since that low, net exchange outflows have been about 28,000 bitcoins; meaning only 28.28% of that inflow has returned.",
+      "Simultaneously, short-term holders registered $14.48 billion in realized losses over three days, and their paper losses reached 23.5% of their cost basis; selling at a loss has also continued for 45 consecutive days (record: 58 days). Question: How should these data filter the technical signal?"
+     ]
+    },
+    {
+     "h": "Concept: The On-Chain Filter as a Confirmation Layer",
+     "t": [
+      "Filtering means a technical signal (e.g., price crossing a moving average) is executed only when an independent condition from another dataset also holds. The value of a filter comes from its informational independence: on-chain data records the actual behavior of holders, not just the price path.",
+      "Three common families of on-chain filters:",
+      "Exchange Netflow: Net inflows to exchanges usually indicate readiness to sell, and net outflows indicate transfer to custody.",
+      "Cohort Cost Basis: The distance of the price from the short-term holders' cost basis indicates a level where many holders break even.",
+      "Realized Profit and Loss: The continuation of selling at a loss indicates that forced or emotional selling pressure has not yet ended."
+     ]
+    },
+    {
+     "h": "Research Evidence: Why Technical Analysis Works in Bitcoin and Where the Filter Comes From",
+     "t": [
+      "Detzel et al. (2021) presented an equilibrium model in which technical analysis arises from rational learning about assets with \"hard-to-value\" fundamentals. They showed that the price-to-moving-average ratio predicts daily Bitcoin returns both in-sample and out-of-sample, and strategies based on it have meaningful economic alpha and Sharpe ratio improvements over buy-and-hold.",
+      "Brock, Lakonishok, and LeBaron (1992) on the Dow Jones index from 1897 to 1986, using the bootstrap method, showed that moving average buy signals have higher returns and lower volatility than sell signals, and returns following sell signals are negative. This finding is the reason why buy and sell signals should not be assumed symmetrical in filtering.",
+      "Liu and Tsyvinski (2021) showed that cryptocurrency returns are exposed to network factors (user adoption), not production factors, and time-series momentum and investor attention predict future returns. This is the theoretical backing for using network data as a second layer alongside price momentum. Of course, none of these studies directly tested exchange flow or cost basis metrics; the validity of these filters must be assessed separately."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three-Step Filter Design",
+     "t": [
+      "Define the base signal: a simple, tested technical rule, such as the price-to-moving-average ratio.",
+      "Write a predetermined, numerical \"pass or fail\" rule for each filter; for example, \"the exchange netflow from the recent low must be negative.\"",
+      "Instead of completely dropping the signal, scale the position size proportionally to the number of passed filters.",
+      "Calibrate filters separately for buy and sell signals, because return behavior after these two is not symmetrical.",
+      "Keep the number of filters small; every extra filter reduces the number of signals and increases the risk of overfitting."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Bitcoin Weekly Momentum Signal with Three Filters",
+     "t": [
+      "Step 1 (Base signal): The price was about $44,307.51 one week ago and about $61,267.56 one month ago. The current price is higher than the former and lower than the latter; the short-term momentum signal is positive.",
+      "Step 2 (Exchange flow filter): The net outflow of 28,000 bitcoins from the December 5 low holds; the filter passes, although only 28.28% of the pre-low inflow has been recovered.",
+      "Step 3 (Cost basis filter): If paper losses are 23.5% of the cost basis and the price on December 18 is about $44,700, the short-term holders' cost basis is approximately $58,431.37. The ratio of the current price to it is 0.822; the price is below this level and the filter fails.",
+      "Step 4 (Realized loss filter): Selling at a loss has continued for 45 consecutive days and has not ended; the filter fails. Result: 1 out of 3 filters passed.",
+      "Step 5 (Position sizing): A hypothetical $10,000 account with a 1% base risk, i.e., $100. With 1 out of 3 filters passing, the allowed risk is $33.33. With a hypothetical stop-loss at the $40,832 low, the stop-loss distance is $7,201.77 or 14.99%; thus the position size becomes $222.35, compared to $667.11 without the filter."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The labeling of exchange addresses by data providers is approximate and subject to revision; exchange flow is an estimate, not an exact count.",
+      "The cohort cost basis in the example is approximated from two sources with close but not identical dates; for practical use, direct and contemporaneous data are required.",
+      "The heavy loss pattern is consistent with capitulation, but as CryptoQuant states, it does not confirm a bottom formation on its own; do not take the filter as a definitive sign.",
+      "The account, base risk, and stop-loss in the hypothetical example are arbitrary, and none of the calculations are price predictions. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Select the base signal from a tested rule.",
+    "Write a predetermined numerical threshold for each filter.",
+    "Scale the position size by the number of passed filters.",
+    "Align the date and source of each on-chain data point with the price data.",
+    "Evaluate filter performance separately for buys and sells."
+   ],
+   "mistakes": [
+    "Adding multiple filters until the backtest looks \"great\".",
+    "Equating exchange outflows with definitive buying demand.",
+    "Assuming that academic evidence of technical analysis also proves the validity of every on-chain metric.",
+    "Using revised on-chain data in a backtest without regard to the data available on that day."
+   ],
+   "terms": [
+    [
+     "On-chain Data",
+     "Data recorded on the blockchain ledger, such as transfers, exchange flows, and realized profit and loss."
+    ],
+    [
+     "Exchange Netflow",
+     "The difference between coin inflows and outflows to known exchange addresses over a period."
+    ],
+    [
+     "Cost Basis",
+     "The average price at which a cohort of holders acquired their coins."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "سترانژییەکانی پااوتوکردنی نیشاندەرە تەکنیکییەکان بە داتای سەر زنجیرە",
+   "dek": "ڕێنوێنی تیۆری و کرداری تێکەڵکردنی نیشاندەرە تەکنیکییەکان لەگەڵ داتای سەر زنجیرە (On-chain): کام ئاماژەی سەر زنجیرە وەک پاڵاوتەیەک مانا دەبەخشێت، چۆن بیکەینە بنەمای «تێپەڕین یان ڕەتکردنەوە» و کاریگەرییەکەی لەسەر قەبارەی پێگەکە چۆنە، لەسەر داتای ئەم حەفتەیەی بیتکۆین.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: بازدانی حەفتانەی نرخ بەرانبەر ئاماژە دووانەیییەکانی سەر زنجیرە",
+     "t": [
+      "بیتکۆین لە ٢٢ی کانوونی یەکەمدا لەسەر 48,033.77 دۆلار داخرا؛ گەشەی حەفتانە 8.41 درصد بەڵام گۆڕانی یەک مانگە −21.6 درصد. ئێتیریۆمیش هەمان وێنەی دووانەیی هەیە: گەشەی حەفتانە 11.99 درصد و گۆڕانی یەک مانگە −10.3 درصد. بنەمایەکی مۆمێنتۆمی کورتماوە ئاماژەی ئەرێنی دەدات و بنەمای میانماوە ئاماژەی نەرێنی.",
+      "داتاکانی سەر زنجیرەش یەکدەست نیین. بە پێی ڕاپۆرتی Glassnode، خاوەنە درێژماوەکان لە نێوان ٣ و ٥ی کانوونی یەکەمدا نزیکەی 99,000 بیتکۆینیان بۆ صرافییەکان گواستەوە و نرخ لە ٥ی کانوونی یەکەمدا گەیشتە نزمترین ئاستی ساڵانەی 40,832 دۆلار. لەو نزمترین ئاستەوە تا ئێستا دەرچوونی پووختە لە صرافییەکان نزیکەی 28,000 بیتکۆین بووە؛ واتە تەنها 28.28 درصد لەو هاتنە ژوورەوەیە گەڕاوەتەوە.",
+      "هاوکات، خاوەنە کورتماوەکان لە ماوەی سێ ڕۆژدا 14.48 ملیار دۆلار زیانی تحقق‌یافتەیان تۆمار کرد و زیانی کاغەزییان گەیشتە 23.5%ی بەهای تەواوکراو؛ فرۆشتن بە زیانمەندیش 45 ڕۆژی بەردەوام بەردەوام بووە (تۆمار: 58 ڕۆژ). پرسیار: ئەم داتایانە چۆن دەبێت ئاماژە تەکنیکییەکە پاڵاوتن بکەن؟"
+     ]
+    },
+    {
+     "h": "چەمک: پاڵاوتەی سەر زنجیرە وەک چینی پەسەندکردن",
+     "t": [
+      "پاڵاوتوکردن واتە نیشاندەرە تەکنیکییەکە (بۆ نموونە تێپەڕبوونی نرخ لە تێکڕای جووڵاو) تەنها کاتێک جێبەجێ بێت کە مەرجێکی سەربەخۆ لە داتایەکی تریشدا بەرقەرار بێت. بەهای پاڵاوتە لە سەربەخۆیی زانیارییەکەیەوە دەبێت: داتای سەر زنجیرە ڕفتاری ڕاستەقینەی خاوەنەکان تۆمار دەکات، نەک تەنها ڕێڕەوی نرخ.",
+      "سێ خێزانی باوی پاڵاوتەی سەر زنجیرە:",
+      "رێڕەوی صرافییەکان (Exchange Netflow): هاتنە ژووری پووختە بۆ صرافییەکان بە گشتی ئامادەیی بۆ فرۆشتن و دەرچوونی پووختە بۆ گواستنەوە بۆ هەڵگرتن پیشان دەدات.",
+      "بەهای تەواوکراوی گرووپەکان (Cost Basis): مەودای نرخ لە بەهای تەواوکراوی خاوەنە کورتماوەکان، ئاستێک پیشان دەدات کە تیایدا زۆرێک لە خاوەنەکان دەگەنە خاڵی سەرەبەسر.",
+      "سوود و زیانی تحقق‌یافتە: بەردەوامیی فرۆشتن بە زیان پیشان دەدات کە پەستانی فرۆشتنی زۆرەملێ یان هەستەکی هێشتا کۆتایی نەهاتووە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: بۆچی شیکاریی تەکنیکی لە بیتکۆیندا کار دەکات و پاڵاوتە لە کوێوە سەرچاوە دەگرێت",
+     "t": [
+      "دێتزێل و هاوکاران (2021) مۆدێلێکی هاوسەنگییان پێشکەش کرد کە تیایدا شیکاریی تەکنیکی لە فێربوونی عەقڵانییەوە دەربارەی داراییەکان لەگەڵ بنەمای «سەختی هەڵسەنگاندن» سەر هەڵدەدات. ئەوان پیشانیان دا کە ڕێژەی نرخ بۆ تێکڕای جووڵاو، بەرهەمی ڕۆژانەی بیتکۆین لە ناوەوە و دەرەوەی نموونەکە پێشبینی دەکات و ستراتیژییەکانی سەرچاوەگرتوو لەو، ئالفای ماناداری ئابووری و باشتربوونی ڕێژەی شارپیان بەراورد بە کڕین و هەڵگرتن هەیە.",
+      "برۆک، لاکۆنیشۆک و لۆبارۆن (1992) لەسەر نیشاندەری داوجۆنز لە 1897 تا 1986 و بە ڕێگەی بۆتستراپ پیشانیان دا کە ئاماژەکانی کڕینی تێکڕای جووڵاو بەرهەمی بەرزتر و ناسەقامگیریی کەمتریان لە ئاماژەکانی فرۆشتن هەیە و بەرهەم دوای ئاماژەکانی فرۆشتن نەرێنییە. ئەم دۆزینەوەیە هۆکاری ئەوەیە کە لە پاڵاوتەداناندا، ئاماژەکانی کڕین و فرۆشتن نابێت بە هاوسەنگ سەیر بکرێن.",
+      "لیۆ و تسیڤینسکی (2021) پیشانیان دا کە بەرهەمی دراوە کریپتۆییەکان لە بەر پەیوەندییە تۆڕییەکان (وەرگرتنی بەکارهێنەران) دایە، نەک هۆکارەکانی بەرهەمهێنان، و مۆمێنتۆمی زنجیرەی کاتی و سەرنجی سەرمایەگذارەکان بەرهەمی داهاتوو پێشبینی دەکەن. ئەمە پشتگیریی تیۆریی بەکارهێنانی داتای تۆڕە وەک چینی دووەم لە پاڵ مۆمێنتۆمی نرخدا. بێگومان هیچ کام لەم لێکۆڵینەوەیانە نیشاندەرەکانی ڕێڕەوی صرافی یان بەهای تەواوکراویان ڕاستەوخۆ تاقی نەکردووەتەوە؛ متمانەی ئەم پاڵاوتانە دەبێت بە جیا هەڵسەنگێندرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: داڕشتنی پاڵاوتەی سێ هەنگاوی",
+     "t": [
+      "ئاماژەی بنەڕەتی دیاری بکەن: بنەمایەکی تەکنیکیی سادە و تاقیکراوە، وەک ڕێژەی نرخ بۆ تێکڕای جووڵاو.",
+      "بۆ هەر پاڵاوتەیەک بنەمای «تێپەڕین یان ڕەتکردنەوە»ی ژمارەیی و پێشوەختە دیاریکراو بنووسن؛ بۆ نموونە «ڕێڕەوی پووختەی صرافی لە نزمترین ئاستی نزیکەوە نەرێنی بێت».",
+      "لە جیاتی لابردنی تەواوی ئاماژەکە، قەبارەی پێگەکە هاوسەنگ لەگەڵ ژمارەی پاڵاوتە تێپەڕیوەکان پێوانە بکەن.",
+      "پاڵاوتەکان بۆ ئاماژەکانی کڕین و ئاماژەکانی فرۆشتن بە جیا کالیبڕە بکەن، چونکە ڕفتاری بەرهەم دوای ئەم دووانە هاوسەنگ نییە.",
+      "ژمارەی پاڵاوتەکان کەم بهێڵنەوە؛ هەر پاڵاوتەیەکی زیادە، ژمارەی ئاماژەکان کەم دەکاتەوە و مەترسیی زۆرپاڵاوتن زیاد دەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئاماژەی مۆمێنتۆمی حەفتانەی بیتکۆین لەگەڵ سێ پاڵاوتە",
+     "t": [
+      "هەنگاوی 1 (ئاماژەی بنەڕەتی): نرخی یەک هەفتە لەمەوبەر نزیکەی 44,307.51 دۆلار و یەک مانگ لەمەوبەر نزیکەی 61,267.56 دۆلار بووە. نرخی ئێستا لە یەکەمیان بەرزترە و لە دووەمیان نزمترە؛ ئاماژەی مۆمێنتۆمی کورتماوە ئەرێنییە.",
+      "هەنگاوی 2 (پاڵاوتەی ڕێڕەوی صرافی): دەرچوونی پووختەی 28,000 بیتکۆینی لە نزمترین ئاستی ٥ی کانوونی یەکەمەوە بەرقەرارە؛ پاڵاوتەکە تێدەپەڕێت، هەرچەندە تەنها 28.28 درصد لەو هاتنە ژوورەی پێش نزمترین ئاست قەرەبوو کراوەتەوە.",
+      "هەنگاوی 3 (پاڵاوتەی بەهای تەواوکراو): ئەگەر زیانی کاغەزی 23.5%ی بەهای تەواوکراو بێت و نرخ لە ١٨ی کانوونی یەکەمدا نزیکەی 44,700 دۆلار بێت، بەهای تەواوکراوی خاوەنە کورتماوەکان بە نزیکەیی 58,431.37 دۆلارە. ڕێژەی نرخی ئێستا بۆ ئەو 0.822یە؛ نرخ لە خوار ئەم ئاستەوەیە و پاڵاوتەکە ڕەت دەکرێتەوە.",
+      "هەنگاوی 4 (پاڵاوتەی زیانی تحقق‌یافتە): فرۆشتن بە زیان 45 ڕۆژی بەردەوام بەردەوامە و کۆتایی نەهاتووە؛ پاڵاوتەکە ڕەت دەکرێتەوە. ئەنجام: 1 پاڵاوتە لە 3 پاڵاوتە تێپەڕیوە.",
+      "هەنگاوی 5 (قەبارەی پێگە): هەژماری خەیاڵی 10,000 دۆلاری بە مەترسیی بنەڕەتی 1 درصد، واتە 100 دۆلار. بە تێپەڕبوونی 1 لە 3 پاڵاوتە، مەترسییە ڕێگەپێدراوەکە 33.33 دۆلارە. بە خاڵی وەستاندنی زیانی خەیاڵی لە نزمترین ئاستی 40,832 دۆلار، مەودای وەستاندنی زیان 7,201.77 دۆلار یان 14.99 درصدە؛ کەواتە قەبارەی پێگە دەبێتە 222.35 دۆلار، بەرانبەر 667.11 دۆلار بێ پاڵاوتە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لێیان دوور کەوینەوە",
+     "t": [
+      "نیشانەدارکردنی ناونیشانی صرافییەکان لەلایەن دابینکەرانی داتاوە نزیکەییە و لەوانەیە پێداچوونەوەی بۆ بکرێت؛ ڕێڕەوی صرافی مەزەندەیەکە، نەک ژماردنی ورد.",
+      "بەهای تەواوکراوی گرووپ لە نموونەکەدا لە دوو سەرچاوە بە مێژووی نزیک بەڵام نەک یەکتر خەمڵێنراوە؛ بۆ کەڵکەڵەی کرداری، داتای ڕاستەوخۆ و هاومێژوو پێویستە.",
+      "شێوازی زیانە قورسەکان لەگەڵ تەسلیمبووندا گونجاوە، بەڵام بە پێی ڕاگەیاندنی CryptoQuant بە تەنها دروستبوونی نزمترین ئاست پەسەند ناکات؛ پاڵاوتەکە وەک نیشانەی یەکجاری وەرمەگرن.",
+      "هەژمار، مەترسیی بنەڕەتی و وەستاندنی زیان لە نموونەکەدا خەیاڵین و هیچ کام لە ژمێرکارییەکان پێشبینیی نرخ نیین. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئاماژەی بنەڕەتی لە بنەمایەکی تاقیکراوەوە هەڵبژێرن.",
+    "بۆ هەر پاڵاوتەیەک ئاستی ژمارەیی پێشوەختە دیاریکراو بنووسن.",
+    "قەبارەی پێگە لەگەڵ ژمارەی پاڵاوتە تێپەڕیوەکاندا پێوانە بکەن.",
+    "مێژووی و سەرچاوەی هەر داتایەکی سەر زنجیرە لەگەڵ داتای نرخدا هاوتەریب بکەن.",
+    "ئەنجامی پاڵاوتەکان بە جیا بۆ کڕین و فرۆشتن هەڵسەنگێنن."
+   ],
+   "mistakes": [
+    "زیادکردنی پاڵاوتەی فرە تا کاتی تاقیکردنەوەی ڕابردوو «نایاب» دەبێت.",
+    "یەکزانینی دەرچوون لە صرافی لەگەڵ خواستنی کڕینی یەکجاری.",
+    "دابنانی ئەوەی کە بەڵگە زانکۆییەکانی شیکاریی تەکنیکی، متمانەی هەر نیشاندەرێکی سەر زنجیرەش جێگیر دەکات.",
+    "بەکارهێنانی داتای سەر زنجیرەی پێداچوونەوە بۆکراو لە تاقیکردنەوەی ڕابردوودا بەبێ سەرنجدان بە داتای بەردەست لە هەمان ڕۆژدا."
+   ],
+   "terms": [
+    [
+     "On-chain Data",
+     "داتای تۆمارکراو لەسەر دەفتەری گشتیی بلاکچەین، وەکو گواستنەوەکان، ڕێڕەوی صرافییەکان و سوود و زیانی تحقق‌یافتە."
+    ],
+    [
+     "Exchange Netflow",
+     "جیاوازیی هاتنە ژوور و دەرچوونی کۆین بۆ ناونیشانە ناسراوەکانی صرافییەکان لە ماوەیەکی کاتیدا."
+    ],
+    [
+     "Cost Basis",
+     "تێکڕای نرخێک کە گرووپێک لە خاوەنەکان کۆینەکانیان پێ دەستکەوتووە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1579,5 +1755,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:28:03+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:28:04+00:00"
+  }
  }
 }

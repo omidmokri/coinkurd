@@ -411,6 +411,180 @@
      "وثیقه گذاشتن توکن، قرض گرفتن دارایی پایه و استیک دوبارهٔ آن برای ساختن اهرم."
     ]
    ]
+  },
+  "en": {
+   "title": "Restaking: Slashing Risk Layers and Hidden Leverage",
+   "dek": "Understand how restaking simultaneously exposes a single collateral to multiple slashing risks, how looping liquid restaked tokens creates hidden leverage, and calculate the distance to liquidation step-by-step using December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: EigenLayer's Pullback and the Large Withdrawal Queue",
+     "t": [
+      "According to The Block on December 17, 2026, the Total Value Locked (TVL) of the EigenLayer protocol, which had surpassed 20 billion USD in June 2024, now stands at approximately 3 billion USD. The same report states that 32,600 ether has been restaked in EigenLayer but delegated to no operator, and another 1.69 million ether is in the withdrawal queue.",
+      "Eigen Labs has proposed reducing the annual issuance of the EIGEN token, currently at 122.9 million tokens or about 6.6% of the supply, to zero, with only 17.6 million of this amount reaching stakers and operators. Concurrently, ether closed at 1546.79 USD on December 22, and its one-year change is -48.6%; bitcoin's one-year change was -45.8% and solana's was -52.03%. Consequently, the dollar value of each restaked collateral, apart from slashing risk, has also shrunk with the broader market decline.",
+      "This situation presents a good opportunity to review the risk structure of restaking: the slashing layers that pile on top of each other, and the leverage created by looping liquid restaked tokens in decentralized lending."
+     ]
+    },
+    {
+     "h": "Concept: One Collateral, Multiple Security Commitments",
+     "t": [
+      "In standard staking, locked ether secures the network's security. Restaking allows staked tokens, liquid staking tokens (LSTs), or even bitcoin to also secure the security of other protocols and Proof-of-Stake chains and earn additional yields. Liquid restaked tokens (LRTs) unlock the liquidity of these assets.",
+      "The first layer of risk is slashing: if the operator commits a violation in any of the services, a portion of that shared collateral is deducted. Durvasula and Roughgarden examined the risk of reusing a validator across multiple services and showed that a small sudden loss can trigger a cascading chain of attacks, unless overcollateralization conditions are maintained.",
+      "The second layer is hidden leverage: an LRT can be deposited as collateral in a lending protocol, ether borrowed, restaked again, and this looping repeated. As a result, a one percent decline in the base layer is multiplied in the investor's account."
+     ]
+    },
+    {
+     "h": "Research Evidence: Attack Chains and Interconnected Risks",
+     "t": [
+      "Durvasula and Roughgarden formulated overcollateralization conditions; for example, a scenario where the cost of an attack is always 10% higher than the attack profit, and analyzed the consequence of a sudden loss on the order of a tenth of a percent of the total stake under this condition. They also provided local versions of these conditions and set upper bounds for the length of attack chains. The message for the investor is that restaking security depends on the collateral-to-attack-profit ratio across the entire network, not just a single operator.",
+      "Gogol, Velner, Kraner, and Tessone, in a Systematic Literature Review (SoK) of liquid staking tokens, categorized recent developments in restaking and its associated risks and security implications. Sevim and Ferreira Torres also showed that liquid restaked token yields are predominantly predicted by the Total Value Locked in the EigenLayer ecosystem, and the multichain expansion of these tokens is a double-edged sword that increases adoption but adds bridge risk.",
+      "In practice, lending risk managers have reached the same conclusion: in Aave governance discussions, LlamaRisk identified slashing as the primary risk of ezETH and recommended that if slashing occurs, markets should be halted as quickly as possible."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Risk Layers in an LRT Position",
+     "t": [
+      "Slashing Layer: List the total services for which your operator has posted collateral; each service is an independent collateral deduction path.",
+      "Leverage Layer: Calculate the maximum loop leverage using the formula 1/(1−LTV) and the distance to liquidation using the Liquidation Threshold (LT).",
+      "Liquidity Layer: Compare the withdrawal queue with the Total Value Locked; a long queue means exiting through the protocol is slow and the LRT secondary market price may deviate from ether.",
+      "Contractual and Bridge Layer: Each chain and each additional bridge adds a smart contract point of failure."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Loop Leverage and Distance to Liquidation",
+     "t": [
+      "Step 1, Scale of the Pullback: The TVL drop from 20 to about 3 billion USD represents an 85% reduction. The value of the 1.69 million ether withdrawal queue at a price of 1546.79 USD is approximately 2614.08 million USD, or 2.61 billion USD; a figure on the same order of magnitude as the entire current TVL.",
+      "Step 2, Maximum Leverage: With an LTV of 93% in E-Mode, the theoretical loop leverage is 14.29x.",
+      "Step 3, Hypothetical Position: An investor with a hypothetical capital of 10 ether loops up to 10x leverage: 100 ether of LRT collateral and 90 ether of debt. With a Liquidation Threshold of 95%, the Health Factor is 1.0556.",
+      "Step 4, Distance to Liquidation: Liquidation occurs when the collateral value drops to 94.74 ether; meaning it is sufficient for the LRT to drop by just 5.26% relative to ether, whether through slashing or market price divergence from ether.",
+      "Step 5, Effect of a Hypothetical 1% Slashing: Deducting 1% from 100 ether of collateral equals 1 ether of loss, which is 10% of the 10 ether capital; 10x leverage has multiplied the loss by 10. If a 1% liquidation penalty is also added, a bad event's loss can wipe out a large portion of the capital."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Lending parameters are not static and change via governance votes; the LTV and LT numbers in this example come from a specific Aave proposal and must be evaluated separately for each market and chain. In the event of slashing, the market may be paused, temporarily removing the ability to exit or add collateral.",
+      "The extra yield of restaking depends on protocol revenue and token incentives, which can decrease; just as EIGEN issuance is trending toward zero. Position numbers are hypothetical. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Count the number of services in which your collateral is exposed to slashing.",
+    "Calculate the effective leverage of the looped position using 1/(1−LTV) and the debt-to-collateral ratio.",
+    "Express the price distance to liquidation in terms of the percentage drop of the LRT relative to ether.",
+    "Compare the length of the withdrawal queue with the Total Value Locked.",
+    "List the chains and bridges through which the token passes."
+   ],
+   "mistakes": [
+    "Viewing LRT yield as risk-free ether yield.",
+    "Looping close to the maximum LTV and ignoring the small distance to liquidation.",
+    "Assuming the LRT price always equals ether.",
+    "Ignoring simultaneous slashing across multiple services utilizing a single collateral."
+   ],
+   "terms": [
+    [
+     "Restaking",
+     "Reusing staked assets to secure other protocols or chains in exchange for additional rewards."
+    ],
+    [
+     "Slashing",
+     "Deducting a portion of a validator's or operator's collateral due to a violation or error."
+    ],
+    [
+     "Liquid Restaking Token (LRT)",
+     "A token that represents ownership of restaked assets and unlocks their liquidity."
+    ],
+    [
+     "Looping",
+     "Depositing a token as collateral, borrowing the base asset, and restaking it to build leverage."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بازاستیکینگ (Restaking): چیندارەکانی مەترسیی کەمکردنەوە (Slashing) و کێشکردنی شاردراوە",
+   "dek": "تێبگە لەوەی کە چۆن بازاستیکینگ یەک بارمتە لە یەک کاتدا دەخاتە بەر چەند مەترسییەکی کەمکردنەوە و چۆن خولانەوەی تۆکنە بازاستیککراوە شلەمەنییەکان کێشکردنێکی شاردراوە دروست دەکات، و مەودای گەیشتن بە شلەبوون (لیکوێدیشن) بە پشتبەستن بە داتاکانی کانوونی یەکەمی 2026 هەنگاو بە هەنگاو هەژمار بکە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: پاشەکشەی EigenLayer و ڕیزە گەورەکەی کشاندنەوە",
+     "t": [
+      "وەک لە ڕاپۆرتی The Block دا لە 17ی کانوونی یەکەمی 2026 هاتووە، بەهای قفڵدراوی (TVL) پرۆتۆکۆڵی EigenLayer کە لە حوزەیرانی 2024 لە 20 ملیار دۆلار تێپەڕیبوو، ئێستا نزیکەی 3 ملیار دۆلارە. هەمان ڕاپۆرت دەڵێت 32,600 ئێثەر لە EigenLayer دا بازاستیک کراون بەڵام بە هیچ ئۆپەراتۆرێک نەدراون و 1.69 ملیۆن ئێثەری دیکە لە ڕیزی کشاندنەوەدان.",
+      "Eigen Labs پێشنیاری کردووە بڵاوکردنەوەی ساڵانەی تۆکنی EIGEN، کە ئێستا 122.9 ملیۆن تۆکن یان نزیکەی 6.6 لەسەدی کۆی گشتییە، بگاتە سفر؛ لەم بڕە تەنها 17.6 ملیۆن دەگاتە دەست ستیکەرەکان و ئۆپەراتۆرەکان. لە هەمان کاتدا، ئێثەر لە 22ی کانوونی یەکەمدا لەسەر 1,546.79 دۆلار داخرا و گۆڕانکاریی ساڵانەی -48.6 لەسەد بوو؛ گۆڕانکاریی ساڵانەی بیتکۆین -45.8 لەسەد و سولانا -52.03 لەسەد بووە. بۆیە بەهای دۆلاریی هەر بارمتەیەکی بازاستیککراو، سەرباری مەترسیی کەمکردنەوە، لەگەڵ دابەزینی گشتیی بازاڕیشدا بچوוק بووەتەوە.",
+      "ئەم دۆخە دەرفەتێکی باشە بۆ پێداچوونەوە بە پێکهاتەی مەترسیی بازاستیکینگدا: چینەکانی کەمکردنەوە (Slashing) کە لەسەر یەک کەڵەکە دەبن، و ئەو کێشکردنەی کە لە خولانەوەی تۆکنە بازاستیککراوە شلەمەنییەکان لە قەرزدانی ناپێکهاتەییدا دروست دەبێت."
+     ]
+    },
+    {
+     "h": "چەمک: یەک بارمتە، چەندین ئەرکی ئەمنی",
+     "t": [
+      "لە ستیکینگ ئاساییدا، ئێثەری قفڵکراو ئەمنییەتی تۆڕێک مسۆگەر دەکات. بازاستیکینگ (Restaking) ڕێگە بە تۆکنە ستیککراوەکان، تۆکنەکانی ستیکینگی شلەمەنی (LST) یان تەنانەت بیتکۆین دەدات کە ئەمنییەتی پرۆتۆکۆڵەکان و زنجیرەکانی تری سەلماندنی پشکیش دابین بکەن و پاداشتی زیادە وەربگرن. تۆکنەکانی بازاستیکینگی شلەمەنی (LRT) شلەمەنیی ئەم سامانانە ئازاد دەکەن.",
+      "چینی یەکەمی مەترسی، کەمکردنەوەیە: ئەگەر ئۆپەراتۆر لە هەر یەکێک لە خزمەتگوزارییەکاندا سەرپێچی بکات، بەشێک لە هەمان بارمتەی هاوبەش دەبڕدرێت. دورڤاسولا و ڕاوفگاردن مەترسیی دووبارە بەکارهێنانی سەلمێنەرێک لە چەند خزمەتگوزاریدا لێکۆڵینەوەیان لەسەر کرد و پیشانیان دا کە زیانێکی لەپڕ و بچوוק دەکرێت زنجیرەیەک هێرش کارا بکات، مەگەر مەرجەکانی بارمتەدانانی زیادە (Overcollateralization) دابین کرابن.",
+      "چینی دووەم، کێشکردنی شاردراوەیە: دەکرێت LRT لە پرۆتۆکۆڵی قەرزداندا بە بارمتە دابنرێت، ئێثەر قەرز بکرێت، دووبارە بازاستیک بکرێت و ئەم خولانەوەیە (Looping) دووبارە بکرێتەوە. لە ئەنجامدا یەک لەسەد دابەزین لە چینی بنەڕەتیدا، لە هەژماری وەبەرهێنەردا بە چەندین قات دەردەکەوێت."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: زنجیرەی هێرشەکان و مەترسییە بەیەکەوەبەستراوەکان",
+     "t": [
+      "دورڤاسولا و ڕاوفگاردن مەرجەکانی بارمتەدانانی زیادەیان داڕشت؛ بۆ نموونە ئەو حاڵەتەی کە تێچووی هێرش هەمیشە 10 لەسەد لە سود و قازانجی هێرشەکە زیاتر بێت، و لێکەوتەی زیانێکی لەپڕ بە قەبارەی یەک لە سەدی دەیی کۆی ستیکینگ لەژێر ئەم مەرجەدا شیکردەوە. ئەوان وەشانە خۆجێییەکانی ئەم مەرجەشیان پێشکەش کرد و بۆ درێژیی زنجیرەی هێرشەکان سنووری سەرەوەیان دیاری کرد. پەیام بۆ وەبەرهێنەر ئەوەیە کە ئەمنییەتی بازاستیکینگ بە ڕێژەی بارمتە بە قازانجی هێرش لە سەرانسەری تۆڕەکەدا دەبەسترێتەوە، نه تەنها بە یەک ئۆپەراتۆر.",
+      "گوگۆڵ، ڤێڵنەر، کرانەر و تێسۆن لە پێداچوونەوەی سیستماتیکدا (SoK) بۆ تۆکنەکانی ستیکینگی شلەمەنی، گۆڕانکارییە دواکەوتووەکانی بازاستیکینگ و مەترسییەکان و لێکەوتە ئەمنییەکانیان پۆلێن کرد. سەڤیم و فێرێرا تۆرێسیش پیشانیان دا کە داهاتی تۆکنەکانی بازاستیکینگی شلەمەنی بە پلەی یەکەم بە بەهای قفڵدراو لە ژینگەی EigenLayer پێشبینی دەکرێت و فراوانبوونی چەند زنجیرەیی ئەم تۆکنانە شمشێرێکی دوو سەڕەیە کە قبوڵکردن بەرز دەکاتەوە بەڵام مەترسیی پردەکان زیاد دەکات.",
+      "لە کرداریشدا بەڕێوەبەرانی مەترسیی قەرزدان بە هەمان ئەنجام گەیشتوون: لە باسی حوکمڕانیی Aave دا، لاماڕیسک (LlamaRisk) کەمکردنەوەی بە مەترسیی سەرەکیی ezETH زانی و ڕێنمایی دا کە ئەگەر کەمکردنەوە ڕووی دا، بازاڕەکان لە خێراترین کاتدا ڕابگیرێن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار چینی مەترسی لە پێگەیەکی LRT دا",
+     "t": [
+      "چینی کەمکردنەوە: ئەو خزمەتگوزارییانە بژمێرە کە ئۆپەراتۆرەکەت بۆیان بارمتەی داناوە; هەر خزمەتگوزارییەک ڕێڕەوێکی سەربەخۆی بڕینی بارمتەیە.",
+      "چینی کێشکردن: زۆرترین کێشکردنی خولانەوە بە هاوکێشەی 1/(1−LTV) و مەودای گەیشتن بە شلەبوون بە ئاراستەی شلەبوون (LT) هەژمار بکە.",
+      "چینی شلەمەنی: ڕیزی کشاندنەوە لەگەڵ بەهای قفڵدراو بەراورد بکە؛ ڕیزی درێژ واتە دەرچوون لە ڕێگەی پرۆتۆکۆڵەوە خاوە و نرخی LRT لە بازاڕی دووەمدا ڕەنگە لە ئێثەر دوور بکەوێتەوە.",
+      "چینی گرێبەست و پرد: هەر زنجیرەیەک و هەر پردێکی زیادە، خاڵێکی تێکشکانی گرێبەستی زیرەک زیاد دەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کێشکردنی خول و مەودای گەیشتن بە شلەبوون",
+     "t": [
+      "هەنگاوی 1، قەبارەی پاشەکشە: دابەزینی TVL لە 20 بۆ نزیکەی 3 ملیار دۆلار، واتە 85 لەسەد دابەزین. بەهای 1.69 ملیۆن ئێثەری ڕیزی کشاندنەوە بە نرخی 1,546.79 دۆلار نزیکەی 2,614.08 ملیۆن دۆلارە، واتە 2.61 ملیار دۆلار؛ ژمارەیەکە هاوتەریب لەگەڵ کۆی TVLی ئێستا.",
+      "هەنگاوی 2، زۆرترین کێشکردن: بە LTVی یەکسان لەگەڵ 93 لەسەد لە دۆخی E-Mode دا، کێشکردنی تیۆریی خول 14.29 قاتە.",
+      "هەنگاوی 3، پێگەی خەیاڵی: وەبەرهێنەرێک بە سەرمایەی خەیاڵی 10 ئێثەر تا کێشکردنی 10 قات خول دەکاتەوە: 100 ئێثەر LRT بارمتە و 90 ئێثەر قەرز. لەگەڵ ئاراستەی شلەبوونی 95 لەسەد، هاوکێشەی تەندروستی (Health Factor) یەکسانە بە 1.0556.",
+      "هەنگاوی 4، مەودای گەیشتن بە شلەبوون: شلەبوون کاتێک ڕوودەدات کە بەهای بارمتە بگاتە 94.74 ئێثەر؛ واتە بەسە کە LRT تەنها 5.26 لەسەد بەرامبەر ئێثەر دابەزێت، چ بە کەمکردنەوە و چ بە دوورکەوتنەوەی نرخی بازاڕ لە ئێثەر.",
+      "هەنگاوی 5، کاریگەریی کەمکردنەوەی خەیاڵی 1 لەسەد: بڕینی 1 لەسەد لە 100 ئێثەر بارمتە واتە 1 ئێثەر زیان، کە 10 لەسەدی سەرمایەی 10 ئێثەرییە؛ کێشکردنی 10 قات، دابەزینەکەی 10 قات کردووەتەوە. ئەگەر سزای شلەبوونی 1 لەسەدییش زیاد بکرێت، زیانی ڕووداوێکی خراپ دەتوانێت بەشێکی گەورەی سەرمایە ببات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بەدور بگیری",
+     "t": [
+      "پێوەرەکانی قەرزدان جێگیر نیین و بە دەنگی حوکمڕانی دەگۆڕدرێن؛ ژمارەکانی LTV و LT لەم نموونەیەدا لە پێشنیارێکی دیاریکراوی Aave هاتوون و بۆ هەر بازاڕێک و زنجیرەیەک دەبێت بە جیا لێکۆڵینەوەیان لەسەر بکرێت. لە حاەتی کەمکردنەوەدا، ڕەنگە بازاڕ ڕابگیرێت و دەرفەتی دەرچوون یان زیادکردنی بارمتە بە شێوەیەکی کاتی لەناو بڕوات.",
+      "داهاتی زیادەی بازاستیکینگ بە داهاتی پرۆتۆکۆڵ و هاندەرە تۆکنییەکان دەبەسترێتەوە کە دەکرێت کەم ببنەوە؛ هەروەک چۆن بڵاوکردنەوەی EIGEN بەرەو سفر دەچێت. ژمارەکانی پێگە لە نموونە خەیاڵییەکاندا هەن. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ژمارەی ئەو خزمەتگوزارییانە بشمێرە کە بارمتەکەت تیایاندا لە مەترسیی کەمکردنەوەدان.",
+    "کێشکردنی کاریگەری پێگەی خولاوە بە 1/(1−LTV) و ڕێژەی قەرز بە بارمتە هەژمار بکە.",
+    "مەودای نرخی تا گەیشتن بە شلەبوون بە پێی ڕێژەی دابەزینی LRT بەرامبەر ئێثەر بنووسە.",
+    "درێژیی ڕیزی کشاندنەوە لەگەڵ بەهای قفڵدراو بەراورد بکە.",
+    "ئەو زنجیرە و پردانە بژمێرە کە تۆکنەکە پێیاندا تێپەڕ دەبێت."
+   ],
+   "mistakes": [
+    "بینینی داهاتی LRT وەکو داهاتی بێ مەترسیی ئێثەر.",
+    "خولانەوە تا نزیکەی زۆرترین LTV و فەرامۆشکردنی مەودای کەم تا شلەبوون.",
+    "دانانی ئەم مەرجەی کە نرخی LRT هەمیشە یەکسان دەمێنێتەوە لەگەڵ ئێثەر.",
+    "فەرامۆشکردنی کەمکردنەوەی هاوکات لە چەند خزمەتگوزارییەکدا کە لە یەک بارمتە کەڵک دەوەرێن."
+   ],
+   "terms": [
+    [
+     "Restaking",
+     "دووبارە بەکارهێنانی سامانی ستیککراو بۆ دابینکردنی ئەمنییەتی پرۆتۆکۆڵەکان یاخود زنجیرەکانی تر لە بەرامبەر پاداشتی زیادەدا."
+    ],
+    [
+     "Slashing",
+     "بڕینی بەشێک لە بارمتەی سەلمێنەر یاخود ئۆپەراتۆر بەهۆی سەرپێچی یاخود هەڵەوە."
+    ],
+    [
+     "Liquid Restaking Token (LRT)",
+     "تۆکنێک کە خاوەندارێتی سامانی بازاستیککراو نیشان دەدات و شلەمەنییەکەی ئازاد دەکات."
+    ],
+    [
+     "Looping",
+     "بارمتەدانانی تۆکن، قەرزکردنی سامانی بنەڕەتی و ستیککردنەوەی بۆ دروستکردنی کێشکردن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2085,5 +2259,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:21:07+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:21:36+00:00"
+  }
  }
 }

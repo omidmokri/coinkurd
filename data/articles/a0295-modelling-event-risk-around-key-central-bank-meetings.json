@@ -382,6 +382,180 @@
      "هدایت آینده‌نگر: پیام بانک مرکزی دربارهٔ مسیر آتی نرخ."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling event risk around key central bank meetings",
+   "dek": "A theoretical and practical guide to modeling event risk in central bank meetings: from isolating the anticipated and surprise components of a decision to constructing probability-weighted scenarios and adjusting position sizing, applied to the Federal Reserve, European Central Bank, and Bank of Japan decisions in December 2026.",
+   "sections": [
+    {
+     "h": "Context: Three rate hikes in ten days and muted market reaction",
+     "t": [
+      "In December 2026, three major central banks raised rates in succession: the Federal Reserve, on December 9, voted 12-0 to raise the federal funds rate range to 4% to 4-1/4%; the European Central Bank, on December 17, raised the deposit facility rate from 2.50% to 2.75%; and the Bank of Japan, on December 18, voted 7-2 to increase the policy rate from 1.25% to 1.50%.",
+      "Both the European and Japanese decisions were \"in line with economists' expectations,\" and site data shows that USD/JPY changed by -0.22% in the week following the Bank of Japan's decision, settling at 161.684; a negligible reaction to a rate hike to the highest level in decades."
+     ]
+    },
+    {
+     "h": "Concept: Event risk = the surprise component of the decision, not the decision itself",
+     "t": [
+      "Prices incorporate the probability of scenarios prior to the meeting. What moves prices after the announcement is the deviation of the actual decision from the priced-in decision (Policy Surprise). Bernanke and Kuttner based their analysis on this distinction, showing that a hypothetical unexpected 25 bp cut in the target rate is associated with an average increase of approximately 1% in broad equity indices.",
+      "Event risk has three components: (1) surprise in the rate decision; (2) surprise in forward guidance and staff projections; (3) the vote count. For example, the ECB staff projected 2026 and 2027 inflation at 3.1%, and the two dissenting votes at the Bank of Japan provide a message regarding the pace of future steps."
+     ]
+    },
+    {
+     "h": "Research evidence: Risk premium on announcement days and pre-FOMC drift",
+     "t": [
+      "Savor and Wilson (2013) showed that the average excess stock return on scheduled macroeconomic announcement days from 1958 to 2009 was 11.4 bp, compared to 1.1 bp on other days; that is, about 10.36 times higher. They estimate that over 60% of the annual equity risk premium is earned on these days, with a Sharpe ratio 10 times higher.",
+      "Lucca and Moench (2015) documented large excess returns in U.S. stocks \"in anticipation\" of FOMC decisions; these returns were not observed in Treasury bonds or money market futures and did not occur for other U.S. macro announcements. Thus, event risk is not just post-announcement; price behavior prior to the meeting is also part of it.",
+      "Summary of evidence: Meeting days widen the return distribution and shift the mean, and the post-announcement reaction is primarily a function of the size of the surprise, not the direction of the decision."
+     ]
+    },
+    {
+     "h": "Analytical framework: Probability-weighted scenario for the next meeting",
+     "t": [
+      "1) Extract the priced-in probability of each decision from the rate futures market. Before the November CPI release, the market had priced in a 75% probability of a rate hike in January and 59 bp of hikes through September 2027.",
+      "2) Calculate the surprise size for each scenario: actual decision minus the weighted average of what was priced in.",
+      "3) Convert the surprise into price movement using an empirical coefficient (such as approximately 1% equity reaction per 25 bp).",
+      "4) Adjust position size based on the loss of the unfavorable scenario for your position's direction, not the average.",
+      "5) Explicitly define the event time window: a pre-meeting window for potential price drift, the statement announcement window, and the central bank chair's press conference window. Each window is a separate source of risk, and if a position spans all three, the risk budget must cover their sum. In practice, many professional traders reduce position size before the meeting to make decisions with more complete information after the decision is clarified."
+     ]
+    },
+    {
+     "h": "Example using today's data: Federal Reserve January meeting with a 75% probability of a hike",
+     "t": [
+      "1) If a 25 bp hike is priced in with a 0.75 probability, the occurrence of a hike is only a 6.25 bp hawkish surprise, and no hike is an 18.75 bp dovish surprise.",
+      "2) Using the Bernanke-Kuttner coefficient (approx. 1% per 25 bp), the approximate equity reaction is -0.25% in the hike scenario and +0.75% in the pause scenario.",
+      "3) At the S&P 500 level of 7349.16, these two scenarios are equivalent to approximately 18.37 points of decline or 55.12 points of growth. The mathematical expectation of the reaction is 0 (efficient pricing), but the event variance is 0.1875% squared, and its distribution is asymmetric.",
+      "4) Position sizing: With a hypothetical $10,000 account and a 1% risk budget ($100) for the event, a short position that loses in the 0.75% scenario takes a maximum nominal value of $13,333.33, whereas a long position that loses in the 0.25% scenario takes up to $40,000. This asymmetry comes directly from the priced-in probabilities.",
+      "5) The same logic applied to the Bank of Japan: because the hike to 1.50% was fully priced in, the rate surprise was almost zero, and the limited USD/JPY reaction (-0.22% weekly change) is consistent with this framework; the main part of the risk for that meeting lay in the two dissenting votes and the message regarding the pace of future steps."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The reaction coefficient is not constant: the Bernanke-Kuttner estimate is an average of a historical period and can be larger or smaller in the current inflationary regime; and surprise in forward guidance is not captured in this single-factor model.",
+      "Price slippage and liquidity gaps in the minutes of the announcement can cause actual losses to exceed the stop-loss; 10-year bond yields at 5.02% are at a level that keeps market sensitivity to any hawkish message high.",
+      "Market probabilities change before every data release; reconstruct the scenario after every important release. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the priced-in probability of the decision before the meeting.",
+    "Calculate the surprise of each scenario separately and with its sign.",
+    "View forward guidance, projections, and the vote count as separate components of risk.",
+    "Determine position size based on the unfavorable scenario for your direction.",
+    "Include price slippage at the moment of announcement in the risk budget."
+   ],
+   "mistakes": [
+    "Reacting to the direction of the decision instead of the size of the surprise.",
+    "Using the average reaction instead of the asymmetric distribution of scenarios.",
+    "Ignoring price behavior prior to the meeting.",
+    "Not updating probabilities after inflation and employment data."
+   ],
+   "terms": [
+    [
+     "Policy Surprise",
+     "Policy surprise: The difference between the announced decision and the decision the market had priced in before the meeting."
+    ],
+    [
+     "Event Risk",
+     "Event risk: A sudden change in the return distribution around a scheduled announcement."
+    ],
+    [
+     "Pre-FOMC Drift",
+     "Pre-FOMC drift: Excess stock returns in the hours leading up to the Federal Reserve's decision announcement."
+    ],
+    [
+     "Forward Guidance",
+     "Forward guidance: The central bank's message regarding the future path of rates."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی مەترسیی ڕووداو لە دەوروبەری کۆبوونەوە سەرەکییەکانی بانکە ناوەندییەکان",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ مۆدێلکردنی مەترسیی ڕووداو لە کۆبوونەوەکانی بانکی ناوەندیدا: لە جیاکردنەوەی بەشی پێشبینیکراو و بەشی چاوەڕواننەکراوی بڕیارەکە، تا دروستکردنی سیناریۆی کێش-هەڵگرتوو (probability-weighted) و ڕێکخستنی قەبارەی پۆزیسیۆن، لەسەر بڕیارەکانی فیدراڵ ڕیزێرڤ، بانکی ناوەندیی ئەورووپا و بانکی ناوەندیی ژاپۆن لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: سێ بەرزکردنەوەی سوود لە دە ڕۆژدا و کاردانەوەی لاوازی بازاڕ",
+     "t": [
+      "لە کانوونی یەکەمی 2026 سێ بانکی ناوەندیی گەورە لەدوای یەک ڕێژەی سوودیان بەرز کردەوە: فیدراڵ ڕیزێرڤ لە 9ی کانوونی یەکەم بە دەنگی 12 بەرامبەر 0 مەودای ڕێژەی سوودی فیدراڵی گەیاندە 4 بۆ 4-1/4 لەسەد؛ بانکی ناوەندیی ئەورووپا لە 17ی کانوونی یەکەم ڕێژەی سوودی خستنەگەری سپاردەی لە 2.50 بۆ 2.75 لەسەد بەرز کردەوە؛ و بانکی ناوەندیی ژاپۆن لە 18ی کانوونی یەکەم بە دەنگی 7 بەرامبەر 2 ڕێژەی سوودی سیاسەتی لە 1.25 بۆ 1.50 لەسەد بەرز کردەوە.",
+      "هەردوو بڕیارەکەی ئەورووپا و ژاپۆن «بەپێی پێشبینیی ئابووریناسان» بوو و داتاکانی ماڵپەڕەکە نیشان دەدەن دۆلار/یەن لە هەفتەی دوای بڕیارەکەی بانکی ناوەندیی ژاپۆن گۆڕانکاریی -0.22 لەسەدی هەبوو و لەسەر 161.684 وەستا؛ کاردانەوەیەکی کەم بوو بەرامبەر بەرزکردنەوەی ڕێژەی سوود بۆ بەرزترین ئاستی چەند دەیەی ڕابردوو."
+     ]
+    },
+    {
+     "h": "چەمک: مەترسیی ڕووداو = بەشی چاوەڕواننەکراوی بڕیارەکە، نەک خودی بڕیارەکە",
+     "t": [
+      "نرخەکان پێش کۆبوونەوەکە، ئەگەری سیناریۆکان لەخۆ دەگرن. ئەوەی دوای ڕاگەیاندنەکە نرخەکان دەجووڵێنێت، جیاوازیی بڕیاری ڕاستەقینە لە بڕیاری نرخ-دانراوە (Policy Surprise). بێرنانکی و کاتنەر هەر ئەم جیاکارییەیان کردە بنەما و نیشانیان دا کەمکردنەوەی چاوەڕواننەکراوی گریمانەیی 25 خاڵی بنەڕەتی لە ڕێژەی سوودی ئامانج، بە تێکڕا لەگەڵ نزیکەی 1 لەسەد بەرزبوونەوەی پێوەرە گشتییەکانی پشکەکاندا دەبێت.",
+      "مەترسیی ڕووداو سێ پێکهاتەی هەیە: (1) چاوەڕواننەکراوی لە بڕیاری ڕێژەی سوود؛ (2) چاوەڕواننەکراوی لە ڕێنمایی داهاتوو (Forward Guidance) و پێشبینییەکانی کارمەندان؛ (3) تێکەڵەی دەنگەکان. بۆ نموونە کارمەندانی بانکی ناوەندیی ئەورووپا هەڵاوسانی 2026 و 2027-یان 3.1 لەسەد پێشبینی کرد و دوو دەنگی دژ لە بانکی ناوەندیی ژاپۆن، پەیامێکە دەربارەی خێرایی هەنگاوەکانی داهاتوو."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: قازانجی مەترسی لە ڕۆژانی ڕاگەیاندن و جووڵەی پێش FOMC",
+     "t": [
+      "ساوەر و ویڵسن (2013) نیشانیان دا تێکڕای قازانجی زیادەی پشکەکان لە ڕۆژانی ڕاگەیاندنی پلاندانراوی داتاکانی ئابووریی گشتی لە 1958 تا 2009 بەرامبەر 11.4 خاڵی بنەڕەتییە بەرامبەر 1.1 خاڵی بنەڕەتی لە ڕۆژانی تردا؛ واتە نزیکەی 10.36 هێندە. بە خەمڵاندنی ئەوان زیاتر لە 60 لەسەدی قازانجی مەترسیی ساڵانەی پشکەکان لەم ڕۆژانەدا بەدەست دێت و ڕێژەی شارپ 10 هێندەیە.",
+      "لوکا و مۆنچ (2015) قازانجی زیادەی گەورەیان لە پشکەکانی ئەمریکا «بە چاوەڕوانیی» بڕیارەکانی FOMC بەڵگەدار کرد؛ ئەم قازانجانە لە قەواڵەی خەزێنە و گرێبەستەکانی داهاتووی بازاڕی پارەدا نەبینران و بۆ ڕاگەیاندنە گشتییەکانی تری ئەمریکاش ڕوویان نەدا. کەواتە مەترسیی ڕووداو تەنیا دوای ڕاگەیاندن نییە؛ ڕەفتاری نرخ پێش کۆبوونەوەش بەشێکە لەو.",
+      "کۆتاییهێنان بە بەڵگەکان: ڕۆژانی کۆبوونەوە، دابەشبوونی قازانج فراوانتر دەکەن و تێکڕاکە دەجووڵێنن و کاردانەوەی دوای ڕاگەیاندن بە پلەی یەکەم سەر بە قەبارەی چاوەڕواننەکراوی بڕیارەکەیە، نەک ئاراستەی بڕیارەکە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سیناریۆی کێش-هەڵگرتوو بۆ کۆبوونەوەی داهاتوو",
+     "t": [
+      "1) ئەگەری نرخ-دانراوی هەر بڕیارێک لە بازاڕی داهاتووی سوود دەربهێنە. پێش بڵاوبوونەوەی CPIی تشرینی دووەم، بازاڕ 75 لەسەد ئەگەری بەرزکردنەوەی سوود لە کانوونی دووەم و 59 خاڵی بنەڕەتی بەرزبوونەوە تا ئەیلوولی 2027-ی نرخ-دانرابوو.",
+      "2) بۆ هەر سیناریۆیەک قەبارەی چاوەڕواننەکراوی بڕیارەکە حیساب بکە: بڕیاری ڕاستەقینە کەمکردنەوەی تێکڕای کێش-هەڵگرتووی نرخ-دانراو.",
+      "3) چاوەڕواننەکراوییەکە بە کۆئێفیسیێنتی ئەزموونی (وەک نزیکەی 1 لەسەد کاردانەوەی پشکەکان بەرامبەر 25 خاڵی بنەڕەتی) بگۆڕە بۆ جووڵەی نرخ.",
+      "4) قەبارەی پۆزیسیۆن بە زیانی سیناریۆی نەخوازراو بۆ ئاراستەی پۆزیسیۆنەکە ڕێک بخە، نەک بە تێکڕاکە.",
+      "5) پەنجەرەی کاتیی ڕووداوەکە بە ڕوونی دیاری بکە: پەنجەرەیەکی پێش کۆبوونەوە بۆ جووڵەی ئەگەریی نرخ، پەنجەرەی ڕاگەیاندنی بەیاننامە، و پەنجەرەی کۆنگرەی ڕۆژنامەوانیی سەرۆکی بانکی ناوەندی. هەر پەنجەرەیەک سەرچاوەی مەترسیی جیاوازە و ئەگەر پۆزیسیۆنێک بە هەرسێکیاندا تێپەڕ دەبێت، بودجەی مەترسی دەبێت کۆی ئەوانە داپۆشێت. لە پراکتیکدا، زۆرێک لە بازرگانە پیشەییەکان قەبارەی پۆزیسیۆن پێش کۆبوونەوە بچووک دەکەنەوە تا دوای ڕوونبوونەوەی بڕیارەکە، بە زانیاریی تەواوتر بڕیار بدەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کۆبوونەوەی کانوونی دووەمی فیدراڵ ڕیزێرڤ بە ئەگەری 75 لەسەدی بەرزکردنەوە",
+     "t": [
+      "1) ئەگەر بەرزکردنەوەی 25 خاڵی بنەڕەتی بە ئەگەری 0.75 نرخ-دانرابێت، ڕوودانی بەرزکردنەوە تەنیا 6.25 خاڵی بنەڕەتی چاوەڕواننەکراوی توندکردنەوەیە و ڕوونەدانی بەرزکردنەوە، 18.75 خاڵی بنەڕەتی چاوەڕواننەکراوی نەرمکردنەوەیە.",
+      "2) بە کۆئێفیسیێنتی بێرنانکی-کاتنەر (نزیکەی 1 لەسەد بەرامبەر 25 خاڵی بنەڕەتی)، کاردانەوەی خەمڵێنراوی پشکەکان لە سیناریۆی بەرزکردنەوە -0.25 لەسەد و لە سیناریۆی وەستان +0.75 لەسەد دەبێت.",
+      "3) لەسەر ئاستی 7349.16ی پێوەری S&P 500، ئەم دوو سیناریۆیە بەرامبەر نزیکەی 18.37 خاڵ دابەزین یان 55.12 خاڵ گەشەکردنە. ئومێدی بیرکاریی کاردانەوەکە بەرامبەر 0-ە (نرخ-دانانی کارا)، بەڵام ڤاریانسی ڕووداوەکە 0.1875 لەسەد چوارگۆشەیە و دابەشبوونەکەی نایەکسانە.",
+      "4) قەبارەی پۆزیسیۆن: بە حیسابێکی گریمانەیی 10000 دۆلاری و بودجەی مەترسیی 1 لەسەد (100 دۆلار) بۆ ڕووداوەکە، پۆزیسیۆنی فرۆشتن کە لە سیناریۆی 0.75 لەسەدیدا زیان دەکات، بەرزترین 13333.33 دۆلار بەهای ئەسمیی وەردەگرێت، بەڵام پۆزیسیۆنی کڕین کە لە سیناریۆی 0.25 لەسەدیدا زیان دەکات تا 40000 دۆلار. ئەم نایەکسانییە، ڕاستەوخۆ لە ئەگەرە نرخ-دانراوەکانەوە دێت.",
+      "5) هەمان لۆژیک دەربارەی بانکی ناوەندیی ژاپۆنیش ڕاست بوو: چونکە بەرزکردنەوە بۆ 1.50 لەسەد بەتەواوی نرخ-دانرابوو، چاوەڕواننەکراوی ڕێژەی سوود نزیکەی سفر بوو و کاردانەوەی سنوورداری دۆلار/یەن (گۆڕانکاریی هەفتانەی -0.22 لەسەد) لەگەڵ ئەم چوارچێوەیەدا گونجاوە؛ بەشی سەرەکیی مەترسیی ئەو کۆبوونەوەیە لە دوو دەنگی دژ و پەیام دەربارەی خێرایی هەنگاوەکانی داهاتوو بوو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "کۆئێفیسیێنتی کاردانەوە جێگیر نییە: خەمڵاندنی بێرنانکی-کاتنەر تێکڕای قۆناغێکی مێژووییە و لە ڕژێمی هەڵاوسانی ئێستادا دەکرێت گەورەتر یان بچووکتر بێت؛ و چاوەڕواننەکراوی لە ڕێنمایی داهاتوو، لەم مۆدێلە تاک-هۆکارەدا نابینرێت.",
+      "خلیسکانی نرخ و کەلێنی نەختینەیی لە خولەکەکانی ڕاگەیاندندا دەکرێت زیانی ڕاستەقینە لە ئاستی زیان زیاتر بکات؛ قازانجی قەواڵەی 10 ساڵە بە 5.02 لەسەد لە ئاستێکدایە کە هەستیاریی بازاڕ بەرامبەر هەر پەیامێکی توندکردنەوە بەرز ڕادەگرێت.",
+      "ئەگەرەکانی بازاڕ پێش هەر داتایەک دەگۆڕێن؛ سیناریۆکە دوای هەر بڵاوبوونەوەیەکی گرنگ دووبارە دروست بکەرەوە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئەگەری نرخ-دانراوی بڕیارەکە پێش کۆبوونەوە تۆمار بکە.",
+    "چاوەڕواننەکراوی هەر سیناریۆیەک بە جیا و بە نیشانەوە حیساب بکە.",
+    "ڕێنمایی داهاتوو، پێشبینییەکان و تێکەڵەی دەنگەکان وەک پێکهاتەی جیاوازی مەترسی ببینە.",
+    "قەبارەی پۆزیسیۆن بە سیناریۆی نەخوازراو بۆ ئاراستەی خۆت دیاری بکە.",
+    "خلیسکانی نرخ لە کاتی ڕاگەیاندندا لە بودجەی مەترسیدا لەبەرچاو بگرە."
+   ],
+   "mistakes": [
+    "کاردانەوە بەرامبەر ئاراستەی بڕیارەکە لەجیاتی قەبارەی چاوەڕواننەکراوی بڕیارەکە.",
+    "بەکارهێنانی تێکڕای کاردانەوە لەجیاتی دابەشبوونی نایەکسانی سیناریۆکان.",
+    "پشتگوێخستنی ڕەفتاری نرخ پێش کۆبوونەوە.",
+    "نوێ نەکردنەوەی ئەگەرەکان دوای داتاکانی هەڵاوسان و کار."
+   ],
+   "terms": [
+    [
+     "Policy Surprise",
+     "چاوەڕواننەکراوی سیاسەتی: جیاوازیی بڕیاری ڕاگەیەندراو لەگەڵ ئەو بڕیارەی بازاڕ پێش کۆبوونەوە نرخ-دانرابووی."
+    ],
+    [
+     "Event Risk",
+     "مەترسیی ڕووداو: گۆڕانی لەناکاوی دابەشبوونی قازانج لە دەوروبەری ڕاگەیاندنێکی پلاندانراو."
+    ],
+    [
+     "Pre-FOMC Drift",
+     "جووڵەی پێش FOMC: قازانجی زیادەی پشکەکان لە کاتژمێرەکانی کۆتایی پێش ڕاگەیاندنی بڕیاری فیدراڵ ڕیزێرڤ."
+    ],
+    [
+     "Forward Guidance",
+     "ڕێنمایی داهاتوو: پەیامی بانکی ناوەندی دەربارەی ڕێڕەوی داهاتووی ڕێژەی سوود."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2084,5 +2258,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:13:12+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:13:22+00:00"
+  }
  }
 }

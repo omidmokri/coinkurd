@@ -438,6 +438,180 @@
      "زنجیره‌ای که در آن فروش وثیقه قیمت را پایین می‌برد و موقعیت‌های بیشتری را زیر آستانه می‌برد."
     ]
    ]
+  },
+  "en": {
+   "title": "Aave and Compound Lending Protocols: Health Factor and Liquidation Cascades",
+   "dek": "Learn how the Health Factor, Close Factor, and Liquidation Bonus work in Aave and Compound, and why a small price drop can turn into a liquidation cascade, with a step-by-step calculation based on the December 2026 liquidation record.",
+   "sections": [
+    {
+     "h": "Context: The $511 million liquidation record on December 4 and 5",
+     "t": [
+      "During the massive sell-off on December 4 and 5, 2026, the Aave protocol recorded $511 million in liquidated collateral: $488 million in debt was settled across 9,200 liquidations by 600 liquidators on 14 networks. This figure surpassed the $180 million record of October 10, 2025, and the $429 million record of February 2026, coinciding with Ethereum reaching its lowest level since 2023.",
+      "According to LlamaRisk, liquidators repaid a total of $399.1 million in debt on V3 and V4 versions, with a realized deficit of only $0.22 on V3; 91% of V3 liquidation volume occurred on the Ethereum mainnet. In the site's data, Ether closed at $1546.79 on December 22, with a one-month change of -10.3% and a one-year change of -48.6%; Bitcoin was also recorded at $48033.77 with a one-year change of -45.8%."
+     ]
+    },
+    {
+     "h": "Concept: Health Factor, Close Factor, and Liquidation Bonus",
+     "t": [
+      "The Health Factor in Aave is the ratio of the collateral value multiplied by the weighted average Liquidation Threshold to the total debt value. Aave's own example: a $10,000 Ether deposit with an 80% threshold and a $6,000 loan yields a Health Factor of 1.333. When this factor drops below 1, the position becomes liquidatable.",
+      "The Close Factor is the cap on the debt that can be settled in each call: up to 50% of the debt when the Health Factor is above 0.95 and both the collateral and debt values are at least $2,000; and up to 100% when the Health Factor is 0.95 or lower, or one of the two is below $2,000. The liquidator pays the debt and takes an equivalent amount plus the Liquidation Bonus from the collateral; the bonus for each asset is determined based on its liquidity risk.",
+      "In Compound III, the mechanism is different: anyone can call the absorb function on an underwater account; the protocol moves the collateral to its balance sheet and then sells it to buyers at a discount relative to the oracle price. Liquidation collateral factors in Compound are separate from and higher than borrowing collateral factors, and this gap is the safety margin between the loan ceiling and the liquidation point."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Knife's Edge and Systemic Fragility",
+     "t": [
+      "Perez, Werner, Xu, and Livshits (2021) in a study of Compound showed that a mere 3% change in the dollar price of an asset could make over $10 million in positions liquidatable, and during the study period, over 70% of liquidatable positions were settled immediately. This means the distribution of Health Factors is concentrated near 1, and a small price shock creates a large wave of settlements.",
+      "Qin et al. (2021), by examining Aave, Compound, MakerDAO, and dYdX, which held over 85% of the Ethereum lending market, concluded that existing designs incentivize liquidators well but sell too much discounted collateral at the borrower's expense.",
+      "Lahar and Parlour (2022, BIS working paper) documented the price impact of frequent liquidated collateral sales on nine decentralized exchanges and concluded that these markets have systemic fragility: selling collateral lowers the price, and a lower price pushes subsequent positions below the threshold. This is the mechanism of a Liquidation Cascade."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Distance-to-Liquidation Map",
+     "t": [
+      "Calculate the liquidation price of each single-collateral position using the relationship of debt divided by (collateral amount × threshold) and measure its percentage distance to the current price.",
+      "In addition to the 1 threshold, also calculate the 0.95 threshold; below that, the entire debt is settleable in one transaction, and sudden selling pressure increases.",
+      "Track the ratio of liquidated collateral to settled debt as an approximation of the average actual bonus; this ratio shows the borrower's real cost.",
+      "Assess the concentration of Health Factor distribution in the range near 1; high concentration means greater sensitivity to small price shocks.",
+      "Place the liquidity depth of the collateral asset on decentralized exchanges alongside the volume of collateral exposed to liquidation to estimate the risk of a cascade."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Hypothetical ETH Position with Dollar Loan",
+     "t": [
+      "Step 1, Current Health Factor: A hypothetical borrower has deposited 10 Ether with a hypothetical liquidation threshold of 80% and borrowed $9,000 in stablecoins. At a price of $1546.79, the collateral value is $15467.9 and the Health Factor is 1.375.",
+      "Step 2, Critical Prices: A Health Factor of 1 occurs at $1125 and a factor of 0.95 at $1068.75; meaning the distance from the current price to liquidation is 27.27%. If the -10.3% change of the last month repeats, the price reaches $1387.47 and the Health Factor reaches 1.233; this scenario is not a prediction.",
+      "Step 3, Partial Liquidation at $1125: A Close Factor of 50% allows for the repayment of $4500. With a hypothetical 5% bonus, the liquidator takes $4725 in collateral, i.e., 4.2 Ether. The borrower is left with 5.8 Ether and $4500 in debt, and the Health Factor returns to 1.16; their cost is the $225 bonus.",
+      "Step 4, Comparison with Actual Event: The ratio of $511 million in collateral to $488 million in settled debt is 1.047, meaning an implied average of about 4.7% excess collateral for every dollar of debt. The average debt per liquidation was also about $53.04 thousand, and the protocol's $6.3 million revenue was about 1.58% of the $399.1 million in repaid debt."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Cascade Risk: The sale of 4.2 Ether in the example is repeated thousands of times at the market level; according to the finding of Lahar and Parlour, the price impact of these sales on decentralized exchanges pushes subsequent positions below the threshold. A Health Factor of 1.375 in a market with a -10.3% one-month change is not a large safety margin.",
+      "Oracle and Parameter Risk: The threshold and bonus for each asset change by governance vote, and the base price comes from an oracle, not the exchange you see; read the actual parameters from the documentation of that same market before any calculation.",
+      "Stable Collateral Risk: Perez et al. showed that the misconception of the stability of non-custodial stablecoins has increased liquidation risk; do not underestimate the correlation between collateral and debt. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the Health Factor using the actual liquidation threshold of the same asset and the same market.",
+    "Note the prices equivalent to a Health Factor of 1 and 0.95 separately.",
+    "Compare the percentage distance to the liquidation price with the asset's recent monthly volatility.",
+    "Consider the Liquidation Bonus as the definitive cost of each settlement.",
+    "Do not confuse the different absorb mechanism in Compound with Aave's direct settlement."
+   ],
+   "mistakes": [
+    "The assumption that liquidation takes the entire collateral; in normal conditions, a 50% debt cap is applied.",
+    "Ignoring the effect of collective collateral selling on price and chain reaction.",
+    "Considering stablecoin collateral safe without checking its stability mechanism.",
+    "Using an exchange price instead of the protocol's oracle price."
+   ],
+   "terms": [
+    [
+     "Health Factor",
+     "The ratio of collateral value multiplied by the liquidation threshold to debt value; below 1, the position is liquidatable."
+    ],
+    [
+     "Close Factor",
+     "The cap on the share of debt settled in a single liquidation call."
+    ],
+    [
+     "Liquidation Bonus",
+     "The discounted collateral that the liquidator receives in exchange for repaying the debt."
+    ],
+    [
+     "Liquidation Cascade",
+     "A chain in which selling collateral lowers the price and pushes more positions below the threshold."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پڕۆتۆکۆڵەکانی قەرزدانی Aave و Compound: هاوکۆلکەی تەندروستی و زنجیرەی داڕمانی لیکویدییشن",
+   "dek": "فێربن کە هاوکۆلکەی تەندروستی، هاوکۆلکەی داخستن و پاداشتی لیکویدییشن لە Aave و Compound چۆن کار دەکەن و بۆچی دابەزینێکی بچووکی نرخ دەتوانێت ببێتە هۆی زنجیرەی داڕمانی لیکویدییشن، بە ئەنجامدانی ژمێریاری بە شێوەی هەنگاو بە هەنگاو لەسەر تۆماری لیکویدییشنی کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: تۆماری 511 ملیۆن دۆلاری لیکویدییشن لە 4 و 5ی کانوونی یەکەم",
+     "t": [
+      "لە فرۆشتنی بەرفراوانی 4 و 5ی کانوونی یەکەمی 2026، پڕۆتۆکۆڵی Aave تۆماری 511 ملیۆن دۆلار بارمتەی لیکویدییدکراوی تۆمار کرد: 488 ملیۆن دۆلار قەرز لە 9,200 لیکویدییشن، لەلایەن 600 لیکویدییدکەر و لەسەر 14 تۆڕ یەکلایی کرایەوە. ئەم ژمارەیە لە تۆماری 180 ملیۆن دۆلاری 10ی تشرینی یەکەمی 2025 و تۆماری 429 ملیۆن دۆلاری شوباتی 2026 بەرزتر بوو و هاوکات ئیثریەم گەیشتە نزمترین ئاستی خۆی لە 2023ەوە.",
+      "بەپێی ژماردنی LlamaRisk، لیکویدییدکەران لەسەر وەشانی V3 و V4 بە کۆی گشتی 399.1 ملیۆن دۆلار قەرزیان گەڕاندەوە و کورتهێنانی بەدیهاتوو تەنها 0.22 دۆلار بوو لەسەر V3؛ 91 لەسەدی قەبارەی لیکویدییشنی V3 لەسەر تۆڕی سەرەکیی ئیثریەم ڕوویدا. لە داتای ماڵپەڕەکەدا، ئیثەر لە 22ی کانوونی یەکەم بە 1546.79 دۆلار داخرا، بە گۆڕانکاریی مانگانەی -10.3 لەسەد و ساڵانەی -48.6 لەسەد؛ بیتکۆینیش بە 48033.77 دۆلار بە گۆڕانکاریی ساڵانەی -45.8 لەسەد تۆمار کراوە."
+     ]
+    },
+    {
+     "h": "چەمک: هاوکۆلکەی تەندروستی، هاوکۆلکەی داخستن و پاداشتی لیکویدییشن",
+     "t": [
+      "هاوکۆلکەی تەندروستی (Health Factor) لە Aave بریتییە لە ڕێژەی بەهای بارمتە لێکدانی تێکڕای کێشراوی ئاستی لیکویدییشن (Liquidation Threshold) بەسەر کۆی بەهای قەرزدا. نموونەی خودی Aave: بارمتەی 10,000 دۆلار ئیثەر بە ئاستی 80 لەسەد و قەرزی 6,000 دۆلاری، هاوکۆلکەی تەندروستی 1.333 دەدات. کاتێک ئەم هاوکۆلکەیە دەگاتە خوار 1، پێگەکە دەبێتە جێگەی لیکویدییشن.",
+      "هاوکۆلکەی داخستن (Close Factor) سەقفی قەرزی شیاوی یەکلاییکردنەوەیە لە هەر بانگهێشتێکدا: تا 50 لەسەدی قەرز کاتێک هاوکۆلکەی تەندروستی سەرووی 0.95 بێت و بەهای بارمتە و قەرز هەردووکیان لانیکەم 2,000 دۆلار بن؛ و تا 100 لەسەد کاتێک هاوکۆلکەی تەندروستی 0.95 یان کەمتر بێت یان یەکێک لەم دووانە لە خوار 2,000 دۆلار بێت. لیکویدییدکەر قەرزەکە دەدات و هاوتایەکەی لەگەڵ پاداشتی لیکویدییشن (Liquidation Bonus) لە بارمتەکە وەردەگرێت؛ پاداشتی هەر داراییەک بەپێی مەترسیی شلێتییەکەی دیاری دەکرێت.",
+      "لە Compound III میکانیزمەکە جیاوازە: هەر کەسێک دەتوانێت فرمانی absorb لەسەر هەژماری ژێر ئاو کەوتوو بانگهێشت بکات؛ پڕۆتۆکۆڵەکە بارمتەکە دەگوازێتەوە بۆ باڵانسی خۆی و پاشان بە داشکاندنەوە بەراورد بە نرخی ئۆراکڵ بە کڕیاران دەیفرۆشێت. هۆکارەکانی بارمتەی لیکویدییشن لە Compound جیاواز و بەرزترن لە هۆکارەکانی بارمتەی قەرزکردن و هەر ئەم مەودایەیە کە حاشییەی سەلامەتیی نێوان سەقفی قەرز و خاڵی لیکویدییشنە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لێواری چەقۆ و ناسکیی سیستەم",
+     "t": [
+      "پێرێز، وێرنەر، شۆ و لیوشیتس (2021) لە توێژینەوەی Compound نیشانیاندا گۆڕانکاریی تەنها 3 لەسەدی نرخی دۆلاریی داراییەک دەتوانێت زیاتر لە 10 ملیۆن دۆلار پێگە بکاتە جێگەی لیکویدییشن و لە ماوەی توێژینەوەکەدا زیاتر لە 70 لەسەدی پێگە شیاوەکانی لیکویدییشن دەستبەجێ یەکلایی دەکرانەوە. واتە دابەشبوونی هاوکۆلکەکانی تەندروستی لە نزیک 1 چڕ بووەتەوە و جوڵەیەکی بچووکی نرخ، شەپۆلێکی گەورەی یەکلاییکردنەوە دروست دەکات.",
+      "کین (Qin) و هاوکاران (2021) بە لێکۆڵینەوە لە Aave، Compound، MakerDAO و dYdX کە زیاتر لە 85 لەسەدی بازاڕی قەرزدانی ئیثریەمیان لە دەستدا بوو، گەیشتنە ئەو ئەنجامەی دیزاینە هەبووەکان لیکویدییدکەر بە باشی هان دەدەن بەڵام زیاتر لە پێویست بارمتەی داشکێنراو بە تێچووی قەرزوەرگر دەفرۆشن.",
+      "لێهار و پارلۆر (2022، وتاری کاری BIS) کاریگەریی نرخی دووبارەی فرۆشتنی بارمتەی لیکویدییدکراویان لەسەر نۆ بۆرسەی دیجیتاڵی تۆمار کرد و گەیشتنە ئەو ئەنجامەی ئەم بازاڕانە ناسکیی سیستەمیان هەیە: فرۆشتنی بارمتە نرخەکە دادەبەزێنێت و نرخی نزمتر، پێگە داهاتووەکان دەباتە ژێر ئاستەکە. ئەمە هەمان میکانیزمی زنجیرەی داڕمانی لیکویدییشن (Liquidation Cascade)ە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: نەخشەی مەودای تا لیکویدییشن",
+     "t": [
+      "نرخی لیکویدییشنی هەر پێگەیەکی تاک-بارمتە لە پەیوەندیی قەرز دابەشکردن بەسەر (بڕی بارمتە × ئاست) بەدەست بهێنە و مەودای ڕێژەیییەکەی تا نرخی ئێستا بپێوە.",
+      "جگە لە ئاستی 1، ئاستی 0.95یش حیساب بکە؛ لە خوار ئەوەوە کۆی قەرز لە یەک مامەڵەدا شیاوی یەکلاییکردنەوەیە و پەستانی فرۆشتنی لەناکاو زیاتر دەبێت.",
+      "ڕێژەی بارمتەی لیکویدییدکراو بەسەر قەرزی یەکلاییکراوە وەک نزیککراوەی تێکڕای پاداشتی ڕاستەقینە بەدواداچوون بکە؛ ئەم ڕێژەیە تێچووی ڕاستەقینەی قەرزوەرگر نیشان دەدات.",
+      "چڕیی دابەشبوونی هاوکۆلکەکانی تەندروستی لە مەودای نزیک 1 بپێوە؛ چڕیی بەرز واتە هەستیاریی زیاتر بەرامبەر جوڵە بچووکەکانی نرخ.",
+      "قووڵایی شلێتیی دارایی بارمتە لە بۆرسە دیجیتاڵەکاندا لە تەنیشت قەبارەی بارمتەی لەبەر مەترسیی لیکویدییشن دابنێ تا مەترسیی داڕمانەکە خەمڵێنرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێگەی گریمانەیی ETH بە قەرزی دۆلاری",
+     "t": [
+      "هەنگاوی 1، هاوکۆلکەی تەندروستیی ئێستا: قەرزوەرگرێکی گریمانەیی 10 ئیثەری بە ئاستی لیکویدییشنی گریمانەیی 80 لەسەد بارمتە کردووە و 9,000 دۆلار ستییبڵکۆینی قەرز کردووە. بە نرخی 1546.79 دۆلار، بەهای بارمتە 15467.9 دۆلار و هاوکۆلکەی تەندروستی 1.375ە.",
+      "هەنگاوی 2، نرخە مەترسیدارەکان: هاوکۆلکەی تەندروستی 1 لە نرخی 1125 دۆلار و هاوکۆلکەی 0.95 لە نرخی 1068.75 دۆلار ڕوودەدات؛ واتە مەودای نرخی ئێستا تا لیکویدییشن 27.27 لەسەد بوو. ئەگەر گۆڕانکاریی -10.3 لەسەدی مانگی ڕابردوو دووبارە ببێتەوە، نرخ دەگاتە 1387.47 و هاوکۆلکەی تەندروستی دەگاتە 1.233؛ ئەم سیناریۆیە پێشبینی نییە.",
+      "هەنگاوی 3، لیکویدییشنی بەشەکی لە 1125 دۆلار: هاوکۆلکەی داخستنی 50 لەسەد ڕێگە بە گەڕاندنەوەی 4500 دۆلار دەدات. بە پاداشتی گریمانەیی 5 لەسەد، لیکویدییدکەر 4725 دۆلار بارمتە، واتە 4.2 ئیثەر، وەردەگرێت. قەرزوەرگر 5.8 ئیثەر و 4500 دۆلار قەرزی بۆ دەمێنێتەوە و هاوکۆلکەی تەندروستی دەگەڕێتەوە بۆ 1.16؛ تێچووی ئەو 225 دۆلار پاداشتە.",
+      "هەنگاوی 4، بەراورد لەگەڵ ڕووداوی ڕاستەقینە: ڕێژەی 511 ملیۆن دۆلار بارمتە بەسەر 488 ملیۆن دۆلار قەرزی یەکلاییکراوە 1.047ە، واتە تێکڕای تێگەیشتراوی نزیکەی 4.7 لەسەد زیادەی بارمتە بۆ هەر دۆلارێک قەرز. تێکڕای قەرزی هەر لیکویدییشنێکیش نزیکەی 53.04 هەزار دۆلار بووە و داهاتی 6.3 ملیۆن دۆلاری پڕۆتۆکۆڵەکە نزیکەی 1.58 لەسەد لە 399.1 ملیۆن دۆلار قەرزی گەڕێنراوەتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مەترسیی داڕمان: فرۆشتنی 4.2 ئیثەری نموونەکە، لە ئاستی بازاڕدا هەزاران جار دووبارە دەبێتەوە؛ بەپێی دۆزینەوەی لێهار و پارلۆر، کاریگەریی نرخی ئەم فرۆشتنانە لە بۆرسە دیجیتاڵەکاندا خۆی پێگە داهاتووەکان دەباتە ژێر ئاستەکە. هاوکۆلکەی تەندروستی 1.375 لە بازاڕێکدا بە گۆڕانکاریی مانگانەی -10.3 لەسەد، حاشییەیەکی ئەمنی گەورە نییە.",
+      "مەترسیی ئۆراکڵ و پارامەتر: ئاست و پاداشتی هەر داراییەک بە دەنگی حاکمییەت دەگۆڕێت و نرخی بنەما لە ئۆراکڵەوە دێت، نەک لەو بۆرسەیەی دەیبینیت؛ پارامەترە ڕاستەقینەکان پێش هەر ژمێریارییەک لە بەڵگەنامەکانی هەمان بازاڕ بخوێنەرەوە.",
+      "مەترسیی بارمتەی «جێگیر»: پێرێز و هاوکاران نیشانیاندا تێگەیشتنی هەڵە لە جێگیریی ستییبڵکۆینە نا-ئەمانەتییەکان، مەترسیی لیکویدییشنی زیاتر کردووە؛ هاوئاراستەیی بارمتە و قەرز بە کەم مەزانە. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هاوکۆلکەی تەندروستی بە ئاستی لیکویدییشنی ڕاستەقینەی هەمان دارایی و هەمان بازاڕ حیساب بکە.",
+    "نرخی هاوتای هاوکۆلکەی تەندروستی 1 و 0.95 بە جیا بنووسە.",
+    "مەودای ڕێژەییی تا نرخی لیکویدییشن لەگەڵ نوسانی مانگانەی ئەم دواییەی داراییەکە بەراورد بکە.",
+    "پاداشتی لیکویدییشن بە تێچووی کۆتایی هەر یەکلاییکردنەوەیەک بزانە.",
+    "میکانیزمی جیاوازی absorb لە Compound لەگەڵ یەکلاییکردنەوەی ڕاستەوخۆی Aave تێکەڵ مەکە."
+   ],
+   "mistakes": [
+    "خەیاڵی ئەوەی لیکویدییشن کۆی بارمتەکە دەبات؛ لە دۆخی ئاساییدا سەقفی 50 لەسەدی قەرز جێبەجێ دەکرێت.",
+    "گوێنەدان بە کاریگەریی فرۆشتنی بەکۆمەڵی بارمتە لەسەر نرخ و توندبوونی زنجیرەیی.",
+    "بێمەترسی زانینی بارمتەی ستییبڵکۆین بەبێ پشکنینی میکانیزمی جێگیرییەکەی.",
+    "بەکارهێنانی نرخی بۆرسە لە جیاتی نرخی ئۆراکڵی پڕۆتۆکۆڵ."
+   ],
+   "terms": [
+    [
+     "Health Factor",
+     "ڕێژەی بەهای بارمتە لێکدانی ئاستی لیکویدییشن بەسەر بەهای قەرزدا؛ لە خوار 1 پێگەکە شیاوی لیکویدییشنە."
+    ],
+    [
+     "Close Factor",
+     "سەقفی پشکی قەرز کە لە یەک بانگهێشتی لیکویدییشن یەکلایی دەکرێتەوە."
+    ],
+    [
+     "Liquidation Bonus",
+     "بارمتەی داشکێنراو کە لیکویدییدکەر لە بەرامبەر گەڕاندنەوەی قەرز وەریدەگرێت."
+    ],
+    [
+     "Liquidation Cascade",
+     "زنجیرەیەک کە تێیدا فرۆشتنی بارمتە نرخەکە دادەبەزێنێت و پێگەی زیاتر دەباتە ژێر ئاستەکە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1627,5 +1801,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:24:38+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:24:38+00:00"
+  }
  }
 }

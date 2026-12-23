@@ -425,6 +425,180 @@
      "ارزی که نرخ آن به قیمت کالای صادراتی اصلی کشور حساس است."
     ]
    ]
+  },
+  "en": {
+   "title": "The Bank of Canada and USD/CAD: The Role of the WCS Heavy Oil Spread and the Policy Rate Path",
+   "dek": "Understand why the Bank of Canada's rate hike and the oil rally in December 2026 did not strengthen the Canadian dollar, and how to quantitatively isolate the impact of the Western Canadian Select (WCS) oil discount, interest rate differentials, and general US dollar strength on USD/CAD.",
+   "sections": [
+    {
+     "h": "Context: Rate hikes, slower inflation, and a weak Loonie",
+     "t": [
+      "On December 9, 2026, the Bank of Canada raised the overnight target rate by 25 bp to 2.75%; the Bank Rate became 3% and the deposit rate 2.70%. The Bank's rationale was high inflation: the Consumer Price Index in October was 3.1%, and 2.2% excluding gasoline. In the same statement, the Bank noted that the Canadian dollar and most currencies had weakened against the strong US dollar.",
+      "A week later, inflation for November fell to 2.4%. According to Reuters, the Loonie was trading at 1.4415 CAD per USD on December 18, equivalent to 69.37 US cents, marking its second consecutive weekly decline, while US crude oil was at $81.85. The yield on the two-year Canadian bond was 3.263%, about 156 bp lower than its US equivalent.",
+      "According to FXStreet, USD/CAD reached a 21-month high near 1.4500 mid-week, and a 5% weekly gain in crude oil, contrary to expectations, did not help the Loonie. Simultaneously, the WCS heavy oil discount for January delivery settled at $22.40 below WTI, and the S&P/TSX index closed at 34956.6 points with a one-year return of 11.18%."
+     ]
+    },
+    {
+     "h": "Concept: A commodity currency with a price the market does not see",
+     "t": [
+      "The Canadian dollar is a classic example of a \"Commodity Currency\": its real exchange rate is cointegrated with the Terms of Trade, i.e., the ratio of export prices to import prices, and the direction of causality is from the Terms of Trade to the exchange rate. However, the price that determines the Canadian exporter's revenue is not WTI, but WTI minus the WCS discount.",
+      "Terms of Trade Channel: Improving export prices increases demand for the Canadian dollar; but any change in the WCS discount shifts Canada's actual Terms of Trade even with a constant WTI.",
+      "Interest Rate Channel: The differential between Canadian and US two-year yields represents the cost of holding the Loonie and reflects the market's expectation of the policy rate path; investors expect a pause in the tightening cycle in January.",
+      "Global Dollar Channel: The US Dollar Index is at 106.16 points with a one-year gain of 7.85%; part of the Loonie's weakness is the general strength of the dollar, not specific Canadian weakness."
+     ]
+    },
+    {
+     "h": "Research Evidence: Unstable elasticities and contemporaneous relationships",
+     "t": [
+      "Amano and van Norden (Bank of Canada WP 93-3; published version in Journal of International Money and Finance, 1995) showed for the period 1973M1 to 1992M2 that a large portion of the volatility in the real Canadian exchange rate was due to the Terms of Trade and that monetary factors played a secondary role. Surprising result: a 1% improvement in the energy Terms of Trade led to a 0.233% depreciation of the real exchange rate; contrary to the \"petro-currency\" view.",
+      "Chen and Rogoff, whose paper \"Commodity Currencies\" was published in the Journal of International Economics (2003), reported in a 2006 presentation for the Bank of Canada that the contemporaneous elasticity of the exchange rate to commodity prices was mainly between 0.2 and 1; for the USD/CAD pair, the full-sample coefficient was 0.312 with a t-statistic of 10.69, and 0.546 after inflation targeting, but they found no identifiable dynamic response.",
+      "Ferraro, Rogoff, and Rossi (Journal of International Money and Finance, 2015) found a short-term relationship in daily data between changes in the price of the main export commodity and the nominal exchange rate, which is consistent with contemporaneous changes in oil prices; however, the predictive power with lags is \"transient\" and appears mainly after accounting for instabilities.",
+      "Last week showed this same instability: a 5% rise in oil and a gap of about 156 bp in two-year yields were simultaneous, and the interest rate channel dominated the oil channel."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The three-pillar decomposition of USD/CAD",
+     "t": [
+      "Price Pillar: Take the realized price of Canadian oil as WTI minus the WCS discount and record the change in the discount separately from the change in WTI; WTI in FRED data on December 15 was $77.73 with a one-month change of -15.47%, so both components can move simultaneously.",
+      "Rate Pillar: Update the real policy rate (nominal rate minus inflation) and the two-year yield differential weekly; inflation data can change the expected path without a rate change.",
+      "Dollar Pillar: Compare the movement of USD/CAD with the US Dollar Index; if both are in the same direction, the common factor is the dollar.",
+      "Instability Test: Estimate elasticities in rolling windows and do not confuse the contemporaneous relationship with predictive power."
+     ]
+    },
+    {
+     "h": "Example on today's data: From WCS discount to exchange rate sensitivity",
+     "t": [
+      "Step 1: With US oil at $81.85 and a $22.40 discount, the approximate WCS price is $59.45, and the discount consumes 27.37% of the WTI price (the discount date is December 14 and the WTI price is for December 18).",
+      "Step 2: At a rate of 1.4415, each barrel of WCS earns about 85.70 CAD; the implied rate from 69.37 cents is also 1.4415, which confirms the consistency of the two figures.",
+      "Step 3: If the discount hypothetically decreases by $5, the realized Canadian price rises by 8.41%; the same $5 for WTI is only 6.11%. Thus, the WCS discount is a lever on Canada's Terms of Trade.",
+      "Step 4: With Chen and Rogoff's elasticity of 0.312, a hypothetical 10% rise in commodity prices provides a 3.12% real strengthening of the Loonie and takes USD/CAD to about 1.3965; but with Amano and van Norden's elasticity of 0.233 for energy, the same 10% leads to a 2.33% depreciation. The difference in sign means elasticities are period-dependent.",
+      "Step 5: The real policy rate with November inflation is 0.35%, while with October inflation it was -0.35%. The US two-year yield is estimated at about 4.823% from the 156 bp gap; for a hypothetical amount of $100,000, this gap is about $1,560 in opportunity cost of holding the Loonie in one year."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "WCS in Hardisty and WTI futures have different locations and delivery times; combining numbers from two different dates only provides an approximate estimate.",
+      "Published elasticities come from historical samples and change with shifts in the monetary regime or export structure; Ferraro et al. showed that predictive power with lags is unstable.",
+      "The market's expectation of a rate pause in January shifts with every inflation data release; do not generalize one week of analysis to a trend.",
+      "The numbers in this example are for demonstrating the mechanism and are not an exchange rate forecast. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the realized price of Canadian oil by subtracting the WCS discount from WTI.",
+    "Update the real policy rate after every inflation release.",
+    "Record the Canadian-US two-year yield differential weekly.",
+    "Compare the movement of USD/CAD with the US Dollar Index.",
+    "Re-estimate the exchange rate elasticity to oil in a rolling window."
+   ],
+   "mistakes": [
+    "Equating the WTI price with the actual revenue of the Canadian exporter.",
+    "Assuming that oil growth always strengthens the Loonie.",
+    "Using the contemporaneous relationship as a forecasting tool.",
+    "Ignoring the role of general US dollar strength in the currency pair's movement."
+   ],
+   "terms": [
+    [
+     "Terms of Trade",
+     "The ratio of a country's export prices to import prices; in Canada, it is cointegrated with the real exchange rate."
+    ],
+    [
+     "WCS Differential",
+     "The discount of Western Canadian Select oil relative to WTI, which determines the realized price of Canadian oil exports."
+    ],
+    [
+     "Commodity Currency",
+     "A currency whose rate is sensitive to the price of the country's main export commodity."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بانکی ناوەندیی کەنەدا و USD/CAD: ڕۆڵی جیاوازی نرخی نەوتی قورسی WCS و ڕێڕەوی نرخی سیاسەتی نەختینەیی",
+   "dek": "تێبگە لەوەی بۆچی بەرزکردنەوەی نرخی بانکی ناوەندیی کەنەدا و هەڵکشانی نەوت لە کانوونی یەکەمی 2026 دۆلاری کەنەدای بەهێز نەکرد، و چۆن دەکرێت کاریگەریی داشکاندنی نەوتی قورسی کەنەدا (WCS)، جیاوازیی نرخی سوود و هێزی گشتیی دۆلاری ئەمریکا لەسەر USD/CAD بە شێوەیەکی چەندێتی لە یەکتر جیا بکرێتەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزکردنەوەی نرخ، هەڵاوسانی خاوتر و لۆنیی لاواز",
+     "t": [
+      "بانکی ناوەندیی کەنەدا لە 9ی کانوونی یەکەمی 2026 نرخی ئامانجی شەوانەی بە 25 خاڵی بنەڕەتی بەرز کردەوە و گەیاندیە 2.75٪؛ نرخی بانک بوو بە 3٪ و نرخی سپاردەش بوو بە 2.70٪. پاساوی بانکەکە هەڵاوسانی بەرز بوو: پێوەرەی نرخی بەکاربەر لە تشرینی یەکەمدا 3.1٪ و بەبێ بەنزین 2.2٪ تۆمار کرابوو. بانکەکە لە هەمان بەیاننامەدا ڕوونی کردەوە کە دۆلاری کەنەدا و زۆربەی دراوەکان بەرامبەر بە دۆلاری بەهێزی ئەمریکا لاواز بوون.",
+      "هەفتەیەک دواتر، هەڵاوسانی تشرینی دووەم بۆ 2.4٪ دابەزی. بەپێی ڕاپۆرتی ڕۆیتەرز، لۆنی لە 18ی کانوونی یەکەمدا لەسەر 1.4415 دۆلاری کەنەدا بەرامبەر بە هەر دۆلارێکی ئەمریکی، کە دەکاتە 69.37 سەنتی ئەمریکی، مامەڵەی پێوە دەکرا و دووەم دابەزینی هەفتانەی بەدوای یەکی تۆمار کرد؛ لە کاتێکدا نەوتی خاوی ئەمریکا 81.85 دۆلار بوو. قازانجی قەواڵەی دووساڵەی کەنەدا 3.263٪ بوو، نزیکەی 156 خاڵی بنەڕەتی کەمتر لە هاوتا ئەمریکییەکەی.",
+      "بەپێی نووسینی FXStreet، USD/CAD لە ناوەڕاستی هەفتەدا نزیک 1.4500 گەیشتە بەرزترین ئاستی 21 مانگی و گەشەی 5٪ی هەفتانەی نەوتی خاو، بە پێچەوانەی باو، یارمەتی لۆنی نەدا. هاوکات داشکاندنی نەوتی قورسی WCS بۆ ڕادەستکردنی کانوونی دووەم لە هاردیستی ئەلبێرتا 22.40 دۆلار کەمتر لە WTI یەکلایی بووەوە و پێوەرەی S&P/TSX لەسەر 34956.6 خاڵ بە قازانجی ساڵانەی 11.18٪ داخرا."
+     ]
+    },
+    {
+     "h": "چەمک: دراوی کاڵایی بە نرخێک کە بازاڕ نایبینێت",
+     "t": [
+      "دۆلاری کەنەدا نموونەیەکی کلاسیکی «دراوی کاڵایی» (Commodity Currency)یە: نرخی دراوی ڕاستەقینەی ئەو لەگەڵ پەیوەندیی ئاڵوگۆڕ (Terms of Trade)، واتە ڕێژەی نرخی هەناردە بۆ هاوردە، هاوئاراستەیە و ئاراستەی هۆکارێتی لە پەیوەندیی ئاڵوگۆڕەوە بۆ نرخی دراوە. بەڵام ئەو نرخەی داهاتی هەناردەکاری کەنەدی دیاری دەکات WTI نییە، بەڵکو WTI کەمکردنەوەی داشکاندنی WCSە.",
+      "کەناڵی پەیوەندیی ئاڵوگۆڕ: باشتربوونی نرخی هەناردە، داواکاری بۆ دۆلاری کەنەدا بەرز دەکاتەوە؛ بەڵام هەر گۆڕانکارییەک لە داشکاندنی WCSدا، پەیوەندیی ئاڵوگۆڕی ڕاستەقینەی کەنەدا تەنانەت بە WTIی جێگیرەوە دەجوڵێنێت.",
+      "کەناڵی نرخی سوود: جیاوازیی قازانجی دووساڵەی کەنەدا و ئەمریکا، تێچووی ڕاگرتنی لۆنی نیشان دەدات و چاوەڕوانیی بازاڕ لە ڕێڕەوی نرخی سیاسەتی نەختینەیی دەردەخات؛ وەبەرهێنەران چاوەڕوانی ڕاگرتنی سووڕی توندکردنەوەی نەختینەیی لە کانوونی دووەمدا دەکەن.",
+      "کەناڵی دۆلاری جیهانی: پێوەرەی دۆلاری ئەمریکا 106.16 خاڵە بە گەشەی ساڵانەی 7.85٪؛ بەشێک لە لاوازیی لۆنی، هێزی گشتیی دۆلارە، نەک لاوازیی تایبەتی کەنەدا."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: کێشراوییە ناجێگیرەکان و پەیوەندیی هاوکات",
+     "t": [
+      "ئیمانو و ڤێن نۆردن (Bank of Canada WP 93-3؛ وەشانی بڵاوکراوە لە Journal of International Money and Finance، 1995) بۆ ماوەی 1973M1 تا 1992M2 نیشانیان دا بەشێکی گەورەی ناجێگیریی نرخی دراوی ڕاستەقینەی کەنەدا دەگەڕێتەوە بۆ پەیوەندیی ئاڵوگۆڕ و هۆکارە نەختینەییەکان ڕۆڵی لاوەکییان هەیە. ئەنجامی سەرسوڕهێنەر: 1٪ باشتربوونی پەیوەندیی ئاڵوگۆڕی وزە بووە هۆی 0.233٪ لاوازبوونی نرخی دراوی ڕاستەقینە؛ پێچەوانەی تێڕوانینی «پێترۆ-دراو».",
+      "چێن و ڕاگۆف، کە وتارەکەیان «Commodity Currencies» لە Journal of International Economics (2003) بڵاو کرایەوە، لە پێشکەشکردنی 2006 بۆ بانکی ناوەندیی کەنەدا کێشراویی هاوکاتی نرخی دراو بۆ نرخی کاڵایان بەگشتی لە نێوان 0.2 بۆ 1 ڕاگەیاند؛ بۆ جووتە دۆلاری ئەمریکا و کەنەدا کۆنیشانەی کۆی نموونە 0.312 بوو بە ئامارەی t یەکسان بە 10.69 و دوای ئامانجگرتنی هەڵاوسان 0.546 بوو، بەڵام وەڵامێکی دینامیکیی ناسراویان دەست نەکەوت.",
+      "فەرارۆ، ڕاگۆف و ڕۆسی (Journal of International Money and Finance، 2015) لە داتای ڕۆژانەدا پەیوەندییەکی کورتخایەنیان لە نێوان گۆڕانی نرخی کاڵای هەناردەی سەرەکی و نرخی دراوی ناوییدا دۆزییەوە کە لەگەڵ گۆڕانکارییە هاوکاتەکانی نرخی نەوتدا جێگیرە؛ بەڵام توانای پێشبینیکردن بە دواکەوتن «کاتی»یە و بەگشتی دوای لەبەرچاوگرتنی ناجێگیرییەکان دەردەکەوێت.",
+      "هەفتەی ڕابردوو هەمان ناجێگیریی نیشان دا: گەشەی 5٪ی نەوت و کەلێنی نزیکەی 156 خاڵی بنەڕەتیی قازانجی دووساڵە هاوکات بوون و کەناڵی نرخی سوود بەسەر کەناڵی نەوتدا زاڵ بوو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: شیکردنەوەی سێ پایەیی USD/CAD",
+     "t": [
+      "پایەی نرخ: نرخی بەدیهاتووی نەوتی کەنەدا بە WTI کەمکردنەوەی داشکاندنی WCS وەربگرە و گۆڕانی داشکاندنەکە جیا لە گۆڕانی WTI تۆمار بکە؛ WTI لە داتای FRED لە 15ی کانوونی یەکەمدا 77.73 دۆلار بوو بە گۆڕانی مانگانەی -15.47٪، کەواتە هەردوو بەشەکە دەتوانن هاوکات بجووڵێن.",
+      "پایەی نرخ: نرخی سیاسەتی نەختینەیی ڕاستەقینە (نرخی ناویی کەمکردنەوەی هەڵاوسان) و جیاوازیی قازانجی دووساڵە هەفتانە نوێ بکەرەوە؛ داتای هەڵاوسان دەتوانێت بەبێ گۆڕانی نرخ، ڕێڕەوی چاوەڕوانکراو بگۆڕێت.",
+      "پایەی دۆلار: جووڵەی USD/CAD لەگەڵ پێوەرەی دۆلاری ئەمریکا بەراورد بکە؛ ئەگەر هەردووکیان هاوئاراستەن، هۆکاری هاوبەش دۆلارە.",
+      "تاقیکردنەوەی ناجێگیری: کێشراوییەکان لە پەنجەرە خولاوەکاندا مەزەندە بکە و پەیوەندیی هاوکات لەگەڵ توانای پێشبینیکردندا تێکەڵ مەکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە داشکاندنی WCSەوە تا هەستیاریی نرخی دراو",
+     "t": [
+      "هەنگاوی 1: بە نەوتی ئەمریکا 81.85 دۆلار و داشکاندنی 22.40 دۆلاری، نرخی خەمڵێنراوی WCS یەکسانە بە 59.45 دۆلار و داشکاندنەکە 27.37٪ی نرخی WTI دەخوات (مێژووی داشکاندن 14ی کانوونی یەکەمە و نرخی WTI پەیوەستە بە 18ی کانوونی یەکەم).",
+      "هەنگاوی 2: بە نرخی 1.4415، هەر بەرمیل WCS نزیکەی 85.70 دۆلاری کەنەدا داهاتی هەیە؛ نرخی ناڕاستەوخۆ لە 69.37 سەنتەوە هەمان 1.4415ە کە گونجاویی هەردوو ژمارەکە پشتڕاست دەکاتەوە.",
+      "هەنگاوی 3: ئەگەر داشکاندنەکە بە شێوەیەکی گریمانەیی 5 دۆلار کەم بێتەوە، نرخی بەدیهاتووی کەنەدا 8.41٪ بەرز دەبێتەوە؛ هەمان 5 دۆلار بۆ WTI تەنها 6.11٪ە. کەواتە داشکاندنی WCS هێزێکە لەسەر پەیوەندیی ئاڵوگۆڕی کەنەدا.",
+      "هەنگاوی 4: بە کێشراویی 0.312ی چێن و ڕاگۆف، گەشەی گریمانەیی 10٪ی نرخی کاڵا 3.12٪ بەهێزبوونی ڕاستەقینەی لۆنی دەدات و USD/CAD دەباتە نزیک 1.3965؛ بەڵام بە کێشراویی 0.233ی ئیمانو و ڤێن نۆردن بۆ وزە، هەمان 10٪ دەبێتە 2.33٪ لاوازبوون. جیاوازیی نیشانەکە واتە کێشراوییەکان بەستراون بە ماوەکانەوە.",
+      "هەنگاوی 5: نرخی سیاسەتی نەختینەیی ڕاستەقینە بە هەڵاوسانی تشرینی دووەم 0.35٪ە، لە کاتێکدا بە هەڵاوسانی تشرینی یەکەم نێگەتیڤ 0.35٪ بوو. قازانجی دووساڵەی ئەمریکا لە کەلێنی 156 خاڵی بنەڕەتی نزیکەی 4.823٪ مەزەندە دەکرێت؛ بۆ بڕی گریمانەیی 100000 دۆلار، ئەم کەلێنە لە ساڵێکدا نزیکەی 1560 دۆلار تێچووی دەرفەتی ڕاگرتنی لۆنییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "WCS لە هاردیستی و WTIی داهاتوو شوێن و کاتی ڕادەستکردنی جیاوازیان هەیە؛ تێکەڵکردنی ژمارەی دوو مێژووی جیاواز تەنها خەمڵاندنی نزیک دەدات.",
+      "کێشراوییە بڵاوکراوەکان لە نموونە مێژووییەکانەوە دێن و بە گۆڕانی ڕژێمی نەختینەیی یان پێکهاتەی هەناردە دەگۆڕێن؛ فەرارۆ و هاوکاران نیشانیان دا توانای پێشبینیکردن بە دواکەوتن ناجێگیرە.",
+      "چاوەڕوانیی بازاڕ لە ڕاگرتنی نرخ لە کانوونی دووەمدا بە هەر داتایەکی هەڵاوسان دەجوڵێت؛ شیکاریی یەک هەفتە مەخەرە سەر ڕەوتەکە.",
+      "ژمارەکانی ئەم نموونەیە بۆ نیشاندانی میکانیزمەکەیە و پێشبینیکردنی نرخی دراو نییە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی بەدیهاتووی نەوتی کەنەدا بە کەمکردنەوەی داشکاندنی WCS لە WTI هەژمار بکە.",
+    "نرخی سیاسەتی نەختینەیی ڕاستەقینە دوای هەر بڵاوکردنەوەیەکی هەڵاوسان نوێ بکەرەوە.",
+    "جیاوازیی قازانجی دووساڵەی کەنەدا و ئەمریکا هەفتانە تۆمار بکە.",
+    "جووڵەی USD/CAD لەگەڵ پێوەرەی دۆلاری ئەمریکا بەراورد بکە.",
+    "کێشراویی نرخی دراو بۆ نەوت لە پەنجەرەی خولاوەدا دووبارە مەزەندە بکە."
+   ],
+   "mistakes": [
+    "یەکگرتنی نرخی WTI لەگەڵ داهاتی ڕاستەقینەی هەناردەکاری کەنەدی.",
+    "گریمانەی ئەوەی گەشەی نەوت هەمیشە لۆنی بەهێز دەکات.",
+    "بەکارهێنانی پەیوەندیی هاوکات وەک ئامرازێکی پێشبینیکردن.",
+    "پشتگوێخستنی ڕۆڵی هێزی گشتیی دۆلاری ئەمریکا لە جووڵەی جووتە دراوەکەدا."
+   ],
+   "terms": [
+    [
+     "Terms of Trade",
+     "ڕێژەی نرخی هەناردە بۆ هاوردەی وڵاتێک؛ لە کەنەدا لەگەڵ نرخی دراوی ڕاستەقینەدا هاوئاراستەیە."
+    ],
+    [
+     "WCS Differential",
+     "داشکاندنی نەوتی قورسی وێستێرن کەنەدا سێلێکت بەرامبەر بە WTI کە نرخی بەدیهاتووی هەناردەی نەوتی کەنەدا دیاری دەکات."
+    ],
+    [
+     "Commodity Currency",
+     "دراوێک کە نرخەکەی هەستیارە بە نرخی کاڵای هەناردەی سەرەکیی وڵاتەکە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2127,5 +2301,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:25:03+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:25:12+00:00"
+  }
  }
 }

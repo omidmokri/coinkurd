@@ -387,6 +387,176 @@
      "میزان هم‌حرکتی بازده یک سهم با بازار؛ هم‌حرکتی بالا یعنی محتوای اطلاعاتی خاص شرکت کمتر در قیمت است."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the Effect of Passive ETF Flows on Momentum Anomalies in the S&P 500",
+   "dek": "A tutorial on quantifying the impact of index fund flows: Learn how the inflow of approximately $2 trillion into U.S. ETFs in 2026 affects volatility, synchronicity, and momentum returns of index stocks, and how to measure this effect using double sorting and current data.",
+   "sections": [
+    {
+     "h": "Context: The $2 Trillion ETF Year and Flow Concentration in Large-Cap Companies",
+     "t": [
+      "According to InvestmentNews on December 17, investors poured approximately $2 trillion into U.S. exchange-traded funds (ETFs) and products in 2026; nearly 40% more than in 2025. Equity funds attracted about $1.3 trillion, compared to $921.4 billion the previous year; a growth of 41.09%.",
+      "The distribution of this flow was highly imbalanced: for every $1 of inflow into small-cap funds, $41 went into large-cap funds; meaning 97.62% of the flow for these two groups belonged to large-cap companies. Small-cap funds attracted only $20.8 billion, while technology funds set a record with about $91 billion.",
+      "According to site data, the S&P 500 closed at 7349.16 points on December 21 with an annual growth of 8.48%, and the Nasdaq 100 stood at 27897.92 points with an 11.51% annual growth. The VIX fear index closed at 17.0, with a one-month change of -52.63%. As reported by Journal Arta, the index grew 3.33% in the week ending December 19, and the VIX stood at 17.39 on that day with a 14.67% drop; a sign of a rapid transition from a tense state to relative calm."
+     ]
+    },
+    {
+     "h": "Concept: Three Channels of Passive Flow Transmission to Momentum Returns",
+     "t": [
+      "The momentum anomaly implies that stocks that have had higher returns over the past 3 to 12 months will, on average, perform better in subsequent months. Chan, Jegadeesh, and Lakonishok (1996) identified this phenomenon as a sign of a market that \"only gradually reacts to new information.\"",
+      "The first channel, non-fundamental demand: A market-cap-weighted index fund buys stocks based on current weight, not news. If the inflow itself reacts to past returns, buying pressure concentrates on recent winners that have gained more weight, reinforcing the momentum of large-cap companies.",
+      "The second channel, creation and redemption arbitrage: Any flow shock is transmitted to all index stocks through the purchase and sale of the underlying basket, and the subsequent price reversal creates negative autocorrelation, which weakens short-term momentum. The third channel, reduced information content: When a larger portion of stocks is held by funds that do not require analysis, prices absorb firm-specific information more slowly; which can prolong momentum caused by underreaction."
+     ]
+    },
+    {
+     "h": "Research Evidence: Higher Volatility, Higher Synchronicity, and Momentum Crash Risk",
+     "t": [
+      "Ben-David, Franzoni, and Moussawi (2018) in the Journal of Finance showed that stocks with higher ETF ownership exhibit significantly higher volatility, and ETF ownership increases negative price autocorrelation. These stocks earn a risk premium of up to 56 bp per month; a simplified equivalent of 6.72% per year.",
+      "Israeli, Lee, and Sridharan (2017) in the Review of Accounting Studies showed that higher ETF ownership is associated with higher transaction costs, greater stock return synchronicity with the market, a weaker response coefficient to future earnings, and less analyst coverage; meaning prices become less informed.",
+      "Daniel and Moskowitz (2016) in the Journal of Financial Economics showed that momentum strategies, despite positive average returns, sometimes experience a string of consecutive negative returns. These crashes are somewhat predictable: they occur in panic states, after market declines, and during high volatility, and coincide with market rebounds. The dynamic version, which adjusts position size by forecasting mean and variance, nearly doubles the alpha and Sharpe ratio."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Double Sorting Based on ETF Ownership and Past Returns",
+     "t": [
+      "For each index stock, calculate the ETF ownership share from fund asset reports: total shares held by ETFs divided by free float.",
+      "Divide stocks first into three ETF ownership groups (low, medium, high) and then into five portfolios within each group based on 12-month returns excluding the last month.",
+      "Calculate the winner-minus-loser portfolio return in each ownership group and assess the difference between the high and low groups using a t-test and robust standard errors. A positive difference means passive flow reinforces momentum, and a negative difference means negative autocorrelation due to arbitrage is dominant.",
+      "Control for firm size; because flows are concentrated in large-cap companies, without this control, the size effect is mistaken for the ETF effect.",
+      "To measure crash risk, report momentum returns separately for months where the VIX has dropped rapidly after a spike; the same situation that Daniel and Moskowitz consider the most dangerous period for momentum."
+     ]
+    },
+    {
+     "h": "Example on Current Data: The Momentum Gap of Two Indices and the VIX Reversal Footprint",
+     "t": [
+      "Step 1 (Relative momentum of the tech-heavy index): The one-year return of the Nasdaq 100 is 11.51% and the S&P 500 is 8.48%; a gap of 3.03 percentage points. In the one-week horizon, the gap is 2.28 percentage points; meaning even in the recent jump, heavy-weight tech stocks that have received the most flow have been ahead.",
+      "Step 2 (VIX level one month ago): If the VIX has reached 17.0 with a one-month change of -52.63%, its level one month ago was approximately 35.89. Such a rapid reversal from high volatility, accompanied by a 5.22% weekly index growth, is exactly the \"panic, then market rebound\" pattern.",
+      "Step 3 (Dynamic adjustment): In a hypothetical $100,000 momentum portfolio whose size is adjusted with a volatility target, if the forecasted volatility changes in a ratio of 35.89 to 17.0, the position size returns from 47.37% to 100% of capital; meaning at the peak of panic, only $47,370 was exposed.",
+      "Step 4 (Hypothetical double sorting): Assume the monthly winner-minus-loser return in the low ETF ownership group is 1.0% and in the high group is 0.6% (hypothetical numbers). A negative difference of 0.4 percentage points per month, meaning about 4.8 percentage points per year, is consistent with the hypothesis of the dominance of negative autocorrelation caused by ETFs and should be compared with the 56 bp premium of the Ben-David study."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "ETF ownership is correlated with size, liquidity, and index membership; without controlling for these variables, any result regarding the effect of ETFs on momentum may be a size effect. The concentration of flows in large-cap companies increases this risk.",
+      "The 56 bp premium in the study by Ben-David et al. is a reward for additional volatility risk, not a free return; simple annualization ignores compounding effects and transaction costs.",
+      "The return gap of two indices in one year is not a cross-sectional momentum test; concluding requires stock-by-stock data and a long period.",
+      "Momentum strategies are most vulnerable precisely in sharp rebounds after panic, and the current VIX state resembles these periods; this analysis is not a market direction forecast. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the ETF ownership share of each stock using fund asset data and free float.",
+    "I have performed the double sorting by controlling for firm size.",
+    "I have excluded the last month from the momentum formation period so as not to contaminate its short-term reversal.",
+    "I have reported momentum returns separately for periods following VIX spikes.",
+    "I have tested the significance of group differences using robust standard errors."
+   ],
+   "mistakes": [
+    "Equating large-cap growth with the ETF effect without controlling for size.",
+    "Ignoring momentum crash risk in rapid rebounds after panic.",
+    "Interpreting the risk premium of high-ETF-ownership stocks as risk-free alpha.",
+    "Using the return of two indices instead of stock-by-stock data to test the anomaly."
+   ],
+   "terms": [
+    [
+     "Momentum Crash",
+     "A string of consecutive negative returns of a momentum strategy that occurs mostly in a market rebound after panic."
+    ],
+    [
+     "ETF Ownership",
+     "The portion of a company's free float that is held by exchange-traded funds."
+    ],
+    [
+     "Return Synchronicity",
+     "The degree of synchronicity of a stock's return with the market; high synchronicity means less firm-specific information is in the price."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی تەوژمی ETFی نائەکتیڤ لەسەر ئەنۆمالییەکانی مۆمێنتۆم لە S&P 500",
+   "dek": "فێرکاریی بەکۆمەڵکردنی کاریگەریی تەوژمی سندوقە پێوەرەییەکان: فێر ببە کە چۆن هاتنەژوورەوەی نزیکەی 2 ترلیۆن دۆلار بۆ ETFەکانی ئەمەریکا لە 2026 لەڕێگەی چ سازوکارێکەوە کاریگەری دەخاتە سەر مۆمێنتۆمی پشکە پێوەرەییەکانەوە لەسەر لەرزین، هاوکاتی و پشکەکان، و چۆن ئەم کاریگەرییە بە ڕیزبەندیی دووانە و داتای ئەمڕۆوە بپێوین.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: ساڵی 2 ترلیۆن دۆلاری ETFەکان و چڕبوونەوەی تەوژم لە کۆمپانیا گەورەکاندا",
+     "t": [
+      "وەک لە ڕاپۆرتی InvestmentNews لە 17ی کانوونی یەکەمدا هاتووە، لە ساڵی 2026دا وبەرهەمە قابیلەکان بۆ مەعاملە لە بۆرسەدا (ETF) نزیکەی 2 ترلیۆن دۆلاریان خستە ناو سندوقەکان و بەرهەمەکانەوە؛ نزیکەی 40% زیاتر لە ساڵی 2025. سندوقە پشکییەکان نزیکەی 1.3 ترلیۆن دۆلاریان ڕاکێشا، بەرامبەر بە 921.4 ملیار دۆلاری ساڵی پێشوو؛ گەشەیەک بە ڕێژەی 41.09%.",
+      "دابەشبوونی ئەم تەوژمە بە توندی ناهاوسەنگ بوو: بەرامبەر بە هەر 1 دۆلارێک کە چوە ناو سندوقی کۆمپانیا بچووکەکانەوە، 41 دۆلار بۆ سندوقی کۆمپانیا گەورەکان ڕۆیشت؛ واتە 97.62%ی تەوژمی ئەم دوو گرووپە پشکی کۆمپانیا گەورەکان بوون. سندوقە بچووکەکان تەنها 20.8 ملیار دۆلاریان ڕاکێشا و سندوقە تەکنەلۆژییەکان بە نزیکەی 91 ملیار دۆلار ڕیکۆریان شکاند.",
+      "بەپێی داتای ماڵپەڕەکە، پێوەری S&P 500 لە 21ی کانوونی یەکەمدا لەسەر 7349.16 خاڵ بە گەشەی ساڵانەی 8.48% داخرا و Nasdaq 100 بە گەشەی ساڵانەی 11.51% لەسەر 27897.92 خاڵ وەستا. پێوەری ترسی VIX لە 17.0 داخرا و گۆڕانکاریی مانگانەکەی -52.63% بوو. بەپێی ڕاپۆرتی Journal Arta، پێوەرەکە لە هەفتەی کۆتاییهاتوو لە 19ی کانوونی یەکەمدا 3.33% گەشەی کرد و VIX لەو ڕۆژەدا بە دابەزینی 14.67% لەسەر 17.39 وەستا؛ نیشانەی تێپەڕبوونی خێرا لە دۆخی پڕ لە گرژییەوە بۆ ئارامییەکی ڕێژەیی."
+     ]
+    },
+    {
+     "h": "مۆدێل: سێ کەناڵی گواستنەوەی تەوژمی نائەکتیڤ بۆ سەر بازدەهـ (بازدە)ی مۆمێنتۆم",
+     "t": [
+      "ئەنۆمالیی مۆمێنتۆم (Momentum) واتە ئەو پشکانەی کە لە 3 بۆ 12 مانگی ڕابردوودا بازدەهـی بەرزتریان هەبووە، لە مانگەکانی داهاتووشدا بە تێکڕا باشتر کار دەکەن. Chan، Jegadeesh و Lakonishok (1996) ئەم دیاردەیەیان بە نیشانەی بازاڕێک زانی کە «تەنها بە هەنگاو بە هەنگاو کاردانەوەی بۆ زانیارییە نوێیەکان دەبێت».",
+      "کەناڵی یەکەم، داواکاریی نات بنەڕەتی: سندوقە پێوەرەییەکی کێشکرداو بە بەهای بازاڕ، پشکەکان لەسەر بنەمای کێشی ئێستا دەکڕێت، نەک لەسەر بنەمای هەواڵ. ئەگەر تەوژمی هاتوو خۆی کاردانەوەی بۆ بازدەهـی ڕابردوو هەبێت، پەستانی کڕین لەسەر بردەوەکانی دوایی کە کێشی زیاتریان پێدراوە چڕ دەبێتەوە و مۆمێنتۆمی کۆمپانیا گەورەکان بەهێزتر دەکات.",
+      "کەناڵی دووەم، ئاربیتراژی دەرکردن و هەڵوەشاندنەوە: هەر شۆکێکی تەوژم لەڕێگەی کڕین و فرۆشتنی سەبەتەی بنەڕەتییەوە دەگوازرێتەوە بۆ هەموو پشکە پێوەرەییەکان و گەڕانەوەی نرخی دواتری، خۆهاوکاتیی نەرێنی دروست دەکات کە مۆمێنتۆمی کورتخایەن لاواز دەکاتەوە. کەناڵی سێیەم، کەمبوونەوەی ناوەڕۆکی زانیاری: کاتێک بەشێکی گەورەتری پشکەکان لەژێر دەسەڵاتی سندوقە بێپێویستەکان بۆ شیکارییە، نرخەکان بە خاوی زیاتر زانیارییە تایبەتەکانی کۆمپانیا وەردەگرن؛ کە دەتوانێت مۆمێنتۆمی بەرهەمهاتوو لە کەم-کاروکردن درێژتر بکاتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: لەرزینی زیاتر، هاوکاتیی زیاتر و مەترسیی داڕمانی مۆمێنتۆم",
+     "t": [
+      "Ben-David، Franzoni و Moussawi (2018) لە Journal of Finance پیشانیان دا کە ئەو پشکانەی خاوەندارێتیی ETFی زیاتریان هەیە، لەرزینێکی بەرچاو بەرزتر پیشان دەدەن و خاوەندارێتیی ETF خۆهاوکاتیی نەرێنیی نرخەکان زیاد دەکات. ئەم پشکانە قازانجی مەترسی تا 56 بنکە خاڵ لە مانگێکدا بەدەست دەهێنن؛ یەکسانە بە ئاسانکراوی 6.72% لە ساڵێکدا.",
+      "Israeli، Lee و Sridharan (2017) لە Review of Accounting Studies پیشانیان دا کە خاوەندارێتیی بەرزی ETF لەگەڵ تێچووی معاملەی بەرزتر، هاوکاتیی (Synchronicity) زیاتری بازدەهـی پشکەکان لەگەڵ بازاڕ، ضریبی کاردانەوەی لاوازتر بۆ قازانجی داهاتوو و پۆششی کەمتری شیکارکارەکاندا هاوڕێیە؛ واتە نرخەکان کەمتر زانیاری دەبن.",
+      "Daniel و Moskowitz (2016) لە Journal of Financial Economics پیشانیان دا کە ستراتیژییەکانی مۆمێنتۆم سەرەڕای بازدەهـی مامناوەندی ئەرێنی، هەندێک جار ڕیزەیەک لە بازدەهـی نەرێنیی بەدوای یەکدا ئەزموون دەکەن. ئەم داڕمانانە تا ڕادەیەک پێشبینیکراون: لە دۆخەکانی ترسدا، پاش دابەزینی بازاڕ و لە لەرزینی بەرزدا ڕوودەدەن و لەگەڵ گەڕانەوەی بەرزبوونەوەی بازاڕیشدا هاوکاتن. وەشانی پووک کە قەبارەی پێگە بە پێشبینیکردنی تێکڕا و ڤاریانس ڕێک دەخات، ئەلفا و ڕێژەی شارپ نزیکەی دوو قات دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: ڕیزبەندیی دووانە لەسەر بنەمای خاوەندارێتیی ETF و بازدەهـی ڕابردوو",
+     "t": [
+      "بۆ هەر پشکێکی پێوەرەیی، پشکی خاوەندارێتیی ETF لە ڕاپۆرتی دارایی سندوقەکانەوە بژمێرە: کۆی پشکەکانی پارێزراو لەلایەن ETFەکانەوە دابەش بە پشکە ئازادەکان.",
+      "پشکەکان سەرەتا دابەش بکە بەسەر سێ گرووپی خاوەندارێتیی ETFدا (کەم، مامناوەند، زۆر) و پاشان لە هەر گرووپێکدا لەسەر بنەمای بازدەهـی 12 مانگی ڕابردوو بەبێ مانگی کۆتایی دابەشی پێنج سەبەتەی بکە.",
+      "بازدەهـی سەبەتەی بردەوە کەمی براوە لە هەر گرووپێکی خاوەندارێتیدا بژمێرە و جیاوازیی گرووپی زۆر و کەم بە تاقیکردنەوەی t و هەڵەی پێوانەیی بەرگری بپێوە. جیاوازیی ئەرێنی واتە تەوژمی نائەکتیڤ مۆمێنتۆم بەهێزتر دەکات و جیاوازیی نەرێنی واتە خۆهاوکاتیی نەرێنیی بەرهەمهاتوو لە ئاربیتراژ باڵادەستە.",
+      "قەبارەی کۆمپانیا کۆنتڕۆڵ بکە؛ چونکە تەوژمەکان لە کۆمپانیا گەورەکاندا چڕ بوونەتەوە، بێ ئەم کۆنتڕۆڵە کاریگەریی قەبارە لەگەڵ کاریگەریی ETFدا تێکەڵ دەبێت.",
+      "بۆ پێوانەکردنی مەترسیی داڕمان، بازدەهـی مۆمێنتۆم لەو مانگانەی کە VIX پاش هەڵچوونێک بە خێرایی دابەزیوە بە جیا ڕاپۆرت بکە؛ هەمان ئەو دۆخەی کە Daniel و Moskowitz بە مەترسیترین ماوە بۆ مۆمێنتۆمی دەزانن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کەلێنیشی مۆمێنتۆمی دوو پێوەرەکە و شوێنپێی گەڕانەوەی VIX",
+     "t": [
+      "هەنگاوی 1 (مۆمێنتۆمی نسبەتیی پێوەری قورس لە تەکنەلۆژیا): بازدەهـی ساڵانەی Nasdaq 100 یەکسانە بە 11.51% و S&P 500 یەکسانە بە 8.48%؛ کەلێنیشەکە 3.03 یەکەی سەدییە. لە ئاسۆی یەک هەفتەدا، کەلێنیشەکە 2.28 یەکەی سەدییە؛ واتە لە هەڵچوونی ئەم دواییەشدا، پشکە قورساییەکانی تەکنەلۆژیا کە زۆرترین تەوژمیان وەرگرتووە لە پێشەوە بوون.",
+      "هەنگاوی 2 (ئاستی VIXی مانگێک لەمەوبەر): ئەگەر VIX بە گۆڕانکاریی مانگانەی -52.63% گەیشتبێتە 17.0، ئاستەکەی مانگێک لەمەوبەر نزیکەی 35.89 بووە. ئەم جۆرە گەڕانەوە خێرایە لە لەرزینی بەرزەوە لەگەڵ گەشەی هەفتانەی 5.22%ی پێوەرەکەدا، بە وردی مۆدێلی «ترس، پاشان گەڕانەوەی بازاڕ»ە.",
+      "هەنگاوی 3 (ڕێکخستنی پووک): لە سەبەتەیەکی مۆمێنتۆمی خەیاڵی 100000 دۆلاریدا کە قەبارەکەی بە ئامانجی لەرزین ڕێک دەخرێت، ئەگەر لەرزینی پێشبینیکراو بە ڕێژەی 35.89 بۆ 17.0 بگۆڕێت، قەبارەی پێگە لە 47.37% بۆ 100%ی سەرمایە دەگەڕێتەوە؛ واتە لە لووتکەی ترسدا تەنها 47370 دۆلار لە مەترسیدا بووە.",
+      "هەنگاوی 4 (ڕیزبەندیی دووانەی خەیاڵی): وا دابنێ بازدەهـی مانگانەی بردەوە کەمی براوە لە گرووپی خاوەندارێتیی کەمدا ETF یەکسان بێت بە 1.0% و لە گرووپی زۆردا 0.6% بێت (ژمارەی خەیاڵی). جیاوازیی نەرێنیی 0.4 یەکەی سەدی لە مانگێکدا، واتە نزیکەی 4.8 یەکەی سەدی لە ساڵێکدا، لەگەڵ فەرەزەی باڵادەستیی خۆهاوکاتیی نەرێنیی بەرهەمهاتوو لە ETF گونجاوە و دەبێت لەگەڵ قازانجی 56 بنکە خاڵی توێژینەوەکەی Ben-Davidدا بەراورد بکرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەوینەوە",
+     "t": [
+      "خاوەندارێتیی ETF لەگەڵ قەبارە، نەقدیبوون و ئەندامبوون لە پێوەردا هاوکاتە؛ بێ کۆنتڕۆڵکردنی ئەم گۆڕاوانە، هەر ئەنجامێک لەسەر کاریگەریی ETF لەسەر مۆمێنتۆم ڕەنگە کاریگەریی قەبارە بێت. چڕبوونەوەی تەوژم لە کۆمپانیا گەورەکاندا ئەم مەترسییە زیاتر دەکات.",
+      "قازانجی 56 بنکە خاڵی لە توێژینەوەی Ben-David و هاوکارانیدا پاداشتی مەترسیی لەرزینی زیاترە، نەک بازدەهـی بێرامبەر؛ گۆڕینی ئاسان بۆ ساڵانە، کاریگەریی لێکدانی و تێچووی معاملە پشتگوێ دەخات.",
+      "کەلێنیشی بازدەهـی دوو پێوەرەکە لە ساڵێکدا، تاقیکردنەوەی مۆمێنتۆمی مقطعی نییە؛ بۆ ئەنجامگیرە داتای پشک بە پشک و ماوەیەکی درێژ پێویستە.",
+      "ستراتیژییەکانی مۆمێنتۆم بە وردی لە گەڕانەوە توندەکاندا پاش ترس زیاتر بەرەو مەترسین و دۆخی ئێستای VIX لەم ماوانە دەچێت؛ ئەم شیکارییە پێشبینیی ئاڕاستەی بازاڕ نییە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پشکی خاوەندارێتیی ETFی هەر پشکێکم بە داتای دارایی سندوقەکان و پشکە ئازادەکانژمێرە.",
+    "ڕیزبەندیی دووانەم بە کۆنتڕۆڵکردنی قەبارەی کۆمپانیا ئەنجام داوە.",
+    "مانگی کۆتاییم لە ماوەی پێکهاتنی مۆمێنتۆم لابردووە بۆ ئەوەی گەڕانەوە کورتخایەنەکەی ژەهراوی نەکات.",
+    "بازدەهـی مۆمێنتۆمم لە ماوەکانی پاش هەڵچوونی VIXدا بە جیا ڕاپۆرت کردووە.",
+    "معناداریی جیاوازیی گرووپەکانم بە هەڵەی پێوانەیی بەرگری تاقی کردووەتەوە."
+   ],
+   "mistakes": [
+    "یەکخستنی گەشەی کۆمپانیا گەورەکان لەگەڵ کاریگەریی ETF بێ کۆنتڕۆڵکردنی قەبارە.",
+    "پشتگوێخستنی مەترسیی داڕمانی مۆمێنتۆم لە گەڕانەوە خێراکاندا پاش ترس.",
+    "شیکردنەوەی قازانجی مەترسیی پشکە خاوەندارێتییە بەرزەکانی ETF وەک ئەلفای بێ مەترسی.",
+    "بەکارهێنانی بازدەهـی دوو پێوەرەکە لە جێگەی داتای پشک بە پشک بۆ تاقیکردنەوەی ئەنۆمالی."
+   ],
+   "terms": [
+    [
+     "Momentum Crash",
+     "ڕیزەیەک لە بازدەهـی نەرێنیی بەدوای یەکی ستراتیژیی مۆمێنتۆم کە زۆرتر لە گەڕانەوەی بازاڕدا پاش ترس ڕوودەدات."
+    ],
+    [
+     "ETF Ownership",
+     "پشکێک لە پشکە ئازادەکانی کۆمپانیایەک کە لەژێر دەسەڵاتی سندوقە قابیلەکان بۆ مەعاملە لە بۆرسەدایە."
+    ],
+    [
+     "Return Synchronicity",
+     "ڕێژەی هاوکاتیی بازدەهـی پشکێک لەگەڵ بازاڕدا؛ هاوکاتیی بەرز واتە ناوەڕۆکی زانیاریی تایبەت بە کۆمپانیا لە نرخدا کەمترە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2077,5 +2247,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:21:16+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:21:27+00:00"
+  }
  }
 }

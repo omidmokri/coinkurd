@@ -364,6 +364,176 @@
      "بخشی از بازده مورد انتظار دارایی که بدون تغییر قیمت و فقط از ساختار آن به دست می‌آید."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading Strategies Based on Futures Curve Structure in the Brent and WTI Oil Markets",
+   "dek": "Theoretical and Practical Guide to the Oil Futures Curve Structure: Learn how to quantify backwardation, contango, and roll yield using December 2026 Brent and WTI data, and separate the curve carry component from spot price risk.",
+   "sections": [
+    {
+     "h": "Context: Tanker Attacks, Brent Surge, and the Inverted Futures Curve",
+     "t": [
+      "February Brent rose 6.2% in the week ending December 18 to close at 90.02 USD; this surge followed a four-month low of 82.61 USD earlier that week and reports of attacks on at least eight tankers in the Middle East. January West Texas Intermediate (WTI) also closed at 81.25 USD, posting a weekly gain of 5.2%. Website data shows Brent reached 93.9 USD on December 22 with a 12.9% weekly gain, standing 55.28% higher than a year ago; by contrast, the WTI spot price based on FRED data on December 15 was 77.73 USD, with a one-month change of -15.47%.",
+      "The curve structure was telling even before this surge: on November 30, the expiration day of the January contract, January Brent traded at 94.94 USD and the February contract at 90.46 USD, meaning the prompt contract was 4.48 USD more expensive than the next contract. On the same day, WTI stood at 82.96 USD. Concurrently, the U.S. Energy Information Administration (EIA) forecast an average global inventory build of 3.5 million barrels per day in the first half of 2027; a combination of immediate tightness and expected surplus."
+     ]
+    },
+    {
+     "h": "Concept: Backwardation, Contango, and Roll Yield",
+     "t": [
+      "The futures curve illustrates the prices of a commodity's contracts across successive maturities. When the near-term contract is more expensive than the deferred contract, the market is in an inverted state or backwardation, and when it is cheaper, it is in contango. A long position holder who rolls the expiring contract into the next contract buys the cheaper contract in backwardation and, assuming the curve remains stable, earns a positive roll yield as it converges to the spot price; in contango, this yield is negative.",
+      "In the theory of storage, the shape of the curve reflects physical inventories: the convenience yield of holding physical commodities is a downward-sloping, non-linear function of inventory levels. Therefore, low inventories are typically accompanied by backwardation and high inventories by contango. In terms of the carry framework, the price difference between the near and deferred contracts represents the carry of the futures contract, which is the portion of return generated without a change in the spot price."
+     ]
+    },
+    {
+     "h": "Research Evidence: Inventories, Basis, and Carry in Futures Markets",
+     "t": [
+      "Gorton, Hayashi, and Rouwenhorst (2013), using data on 31 commodity futures contracts and physical inventories between 1971 and 2010, showed that the risk premium of commodity futures contracts varies across commodities and over time based on inventory levels, and that metrics such as the futures basis, past futures and spot returns, and spot price volatility reflect inventory conditions and contain information about the risk premium. In contrast, they found no evidence that the positioning of futures market participants predicts the risk premium.",
+      "Koijen, Moskowitz, Pedersen, and Vrugt (2018) decomposed the expected return of any asset into carry and expected price appreciation, demonstrating that carry predicts returns both cross-sectionally and in time series across various asset classes, including commodities; however, carry strategies are exposed to global recession, liquidity, and volatility risks. Erb and Harvey also showed that an equal-weighted long portfolio of commodity futures generated virtually zero excess return over 25 years, and holding such a portfolio in practice is a bet on the time structure of future prices; tactical strategies based on momentum and term structure achieved higher average returns and lower risk than a pure long exposure.",
+      "CME Group analysis indicates that the crude oil market has been in contango about 42 percent of the time and in backwardation 58 percent of the time since 1985. According to calculations in the same report, a long position solely during contango periods would have lost 95 percent of capital, whereas a long position during backwardation periods generated a return of approximately 5250 percent."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps for Analyzing Curve Structure",
+     "t": [
+      "Measure Slope: Express the difference between the first and second contracts as a percentage of the second contract to determine the monthly roll yield; record this figure over time, not just for a single day.",
+      "Link to Inventories: Compare the curve slope with inventory data and supply forecasts; according to Gorton et al., the futures basis itself reflects inventory conditions.",
+      "Compare the Two Benchmarks: Assess the structure of Brent and WTI and their spread separately; maritime geopolitical risk is typically priced into the prompt Brent contract first, and matching contract maturities in the comparison is essential.",
+      "Decompose Returns: Split the expected return into carry (curve slope) and spot price change, and construct a stress scenario for the second component, which is larger and more volatile."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Brent Roll Yield and Spot Price Stress Test",
+     "t": [
+      "Step 1, Roll Yield: On November 30, the price difference between January and February Brent was 4.48 USD; dividing by the February price yields a one-month roll yield of 4.95%, which on a simple annualized basis is approximately 59.4%. This figure is realized only if the curve shape remains unchanged.",
+      "Step 2, Brent-WTI Spread: On November 30, February Brent was 7.50 USD higher than WTI, and by December 18 the spread between February Brent and January WTI widened to 8.77 USD, representing a 1.27 USD increase concurrent with the tanker attacks. Note that in the second comparison, the maturities are not identical, and part of the difference stems from the curve slope.",
+      "Step 3, Spot Price Movement: Brent rose 8.97% from its low of 82.61 USD to 90.02 USD on December 18, and 13.67% to 93.9 USD on December 22. In the opposite direction, European prompt Brent dropped from 128.12 USD on October 26 to 91.20 USD on November 23, representing a 28.82% decline.",
+      "Step 4, Carry vs. Price Risk: For a hypothetical position of 1,000 barrels, a 4.48 USD one-month roll yield amounts to 4,480 USD, but a price drop of the same magnitude as the October-November period (36.92 USD per barrel) generates a loss of 36,920 USD; equivalent to 8.24 months of roll yield. The positive carry of the curve does not cover spot price risk."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Do not mistake roll yield for guaranteed profit: the curve can shift from backwardation to contango within a few weeks, especially when forecasts signal inventory surpluses; just as the EIA has forecast a 3.5 million barrel per day inventory build for the first half of 2027.",
+      "According to Koijen et al., carry strategies are exposed to recession, liquidity, and volatility risks; meaning their losses concentrate during periods when other assets are also under pressure. Adjust position sizing based on spot price volatility, not the magnitude of carry.",
+      "When comparing Brent and WTI, align contracts of the same maturity and, near expiration, account for the lower liquidity of the expiring contract; price differences between disparate maturities can generate false signals. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the price difference between the first and second contracts as a percentage every day.",
+    "Reconcile the curve slope with inventory data and supply forecasts.",
+    "Compare Brent and WTI using only matched-maturity contracts.",
+    "Decompose expected returns into carry and spot price changes.",
+    "Construct a stress scenario for the spot price component and adjust position sizing accordingly."
+   ],
+   "mistakes": [
+    "Extrapolating the one-month roll yield to the entire year without accounting for changes in curve shape.",
+    "Comparing Brent and WTI using different maturities.",
+    "Ignoring inventory surplus forecasts when relying on current backwardation.",
+    "Determining position size based on carry rather than spot price volatility."
+   ],
+   "terms": [
+    [
+     "Backwardation",
+     "A state of the futures curve where the near-term contract is more expensive than the deferred contract."
+    ],
+    [
+     "Roll Yield",
+     "The return generated by replacing an expiring contract with the subsequent contract and its convergence toward the spot price."
+    ],
+    [
+     "Convenience Yield",
+     "The benefit of holding a physical commodity, which is a downward-sloping, non-linear function of inventory levels."
+    ],
+    [
+     "Carry",
+     "The portion of an asset's expected return derived solely from its structural shape without price changes."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتیژییەکانی مامەڵەکردن کە پشت بە پێکهاتەی چەماوەی داهاتوو لە بازاری نەوتی برێنت و WTI دەبەستن",
+   "dek": "ڕێنمایی تیۆری و کرداریی پێکهاتەی چەماوەی داهاتووی نەوت: فێر دەبن کە چۆن پاشدەکردن، کانتانگو و قازانجی گواستنەوە بە داتاکانی برێنت و WTI لە کانوونی یەکەمی 2026 پێوانە بکەن و پشکی گواستنەوەی چەماوە لە مەترسیی نرخی نەقدی جیا بکەنەوە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: هێرشی نەوتکشەکان، بەرزبوونەوەی برێنت و چەماوەی داهاتوو لە دۆخی پێچەوانەدا",
+     "t": [
+      "برێنتی ڕادەستکراوی شوبات لەو هەفتەیەی کە لە 18ی کانوونی یەکەم تەواو بوو 6.2 درصد بەرز بووەوە و لە 90.02 دولار داخرا؛ ئەم بەرزبوونەوەیە دوای نزمترین ئاستی چوار مانگی کە 82.61 دولار بوو لە هەمان هەفتەدا و ڕاپۆرتی هێرش کردنە سەر لانیکەم هەشت نەوتکش لە ڕۆژهەڵاتی ناوەڕاست ڕووی دا. وێست تێکساس اینتەرمیدیت (WTI)ـی ڕادەستکراوی ژانویەش لە 81.25 دولار داخرا و گەشەی هەفتانەی 5.2 درصدی هەبوو. داتاکانی ماڵپەڕەکە دەردەخەن کە برێنت لە 22ی کانوونی یەکەمدا بە گەشەی هەفتانەی 12.9 درصد گەیشتە 93.9 دولار و 55.28 درصد لە ساڵی پێش خۆی بەرزترە؛ لە بەرانبەردا، نرخی نەقدی WTI لەسەر بنەمای داتای FRED لە 15ی کانوونی یەکەمدا 77.73 دولار بوو و گۆڕانکاریی یەک مانگی -15.47 درصد بوو.",
+      "پێکهاتەی چەماوە پێش ئەم بەرزبوونەوەیەش ئاماژەبەر بوو: لە 30ی تشرینی دووەم، ڕۆژی گەیشتن بە ڕێککەوتی گرێبەستی ژانویه، برێنتی ژانویه 94.94 دولار و گرێبەستی شوبات 90.46 دولار مامەڵەی لەگەڵ کرا؛ واتە گرێبەستی نزیک 4.48 دولار گرانتر لە گرێبەستی دواتر بوو. لە هەمان ڕۆژدا WTI لەسەر 82.96 دولار بوو. هاوکات پێشبینیی دەزگای زانیاریی ئینێرجی ئەمەریکا (EIA) لە زیادبوونی بەڕێژەی ناوەندی 3.5 ملیۆن بەرمیل لە ڕۆژێکدا لە کۆگا جیهانییەکان لە نیوەی یەکەمی 2027 هەواڵی دەدا؛ تێکەڵەیەک لە کەمیی دەستبەجێ و زیادەی چاوەڕوانکراو."
+     ]
+    },
+    {
+     "h": "واتا: پاشدەکردن، کانتانگو و قازانجی گواستنەوە",
+     "t": [
+      "چەماوەی داهاتوو (Futures Curve) نرخی گرێبەستەکانی کاڵایەک بۆ بەروارە یەک لە دوای یەکەکان نیشان دەدات. کاتێک گرێبەستی نزیک گرانتر لە گرێبەستی دوورە، بازار لە دۆخی پێچەوانە یان پاشدەکردندا (Backwardation)یە و کاتێک هەرزانترە، لە دۆخی کانتانگودایە (Contango). خاوەنی پێگەی کڕین کە گرێبەستی بەسەرچوو دەگۆڕێتەوە بە گرێبەستی دواتر، لە پاشدەکردندا گرێبەستی هەرزانتر دەکڕێت و ئەگەر چەماوەکە جێگیر بمێنێت، بە هاوکێشبوونی بە نرخی نەقدی قازانجی گواستنەوەی (Roll Yield) ئەرێنی بەدەست دەهێنێت؛ لە کانتانگودا ئەم قازانجە نەرێنییە.",
+      "لە تیۆریی کۆگاکردنیدا، شێوەی چەماوە ڕەنگدانەوەی کۆگا فیزیکییەکانە: قازانجی ئاسوودەیی (Convenience Yield)ی پاراستنی کاڵای فیزیکی کارپێکەرێکی دابەزین و ناهێڵی لە ئاستی کۆگاکانە. کەواتە کۆگا نزمەکان بە گشتی لەگەڵ پاشدەکردن و کۆگا بەرزەکان لەگەڵ کانتانگو دەگونجێن. بە زمانی چوارچێوەی «گواستنەوە»، جیاوازیی نرخی گرێبەستی نزیک و دوور هەمان گواستنەوەی (Carry) گرێبەستی داهاتووە، واتە بەشێک لە قازانج کە بێ گۆڕانی نرخی نەقدی بەدەست دێت."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: کۆگا، بنەما و گواستنەوە لە بازارەکانی داهاتوودا",
+     "t": [
+      "Gorton و Hayashi و Rouwenhorst (2013) بە داتاکانی 31 گرێبەستی داهاتووی کاڵا و کۆگا فیزیکییەکان لە نێوان 1971 و 2010 سەلماندیان کە قەرەبووی مەترسیی گرێبەستەکانی داهاتووی کاڵا لە نێوان کاڵاکان و لە درێژەی کاتدا بە پێی ئاستی کۆگا دەگۆڕێت و پێوەرەکانی وەک بنەمای داهاتوو (Basis)، قازانجی ڕابردووی داهاتوو و نەقدی و نوسانی نرخی نەقدی دۆخی کۆگاکان ڕەنگ دەکەنەوە و زانیاری لەبارەی قەرەبووی مەترسییەوە دەدەن. لە بەرانبەردا، هیچ بەڵگەیەکیان نەدۆزییەوە کە پێگەی چالاکانی بازار لە داهاتوودا قەرەبووی مەترسی پێشبینی بکات.",
+      "Koijen و Moskowitz و Pedersen و Vrugt (2018) قازانجی چاوەڕوانکراوی هەر سامانێکیان دابەش کرد بەسەر «گواستنەوە» و بەرزبوونەوەی نرخی چاوەڕوانکراو و نیشانیان دا کە گواستنەوە قازانج هەم بەشێوەی پۆلی و هەم زنجیرەی کاتی لە چینە جیاوازەکاندا، لەوانەش کاڵاکان، پێشبینی دەکات؛ بەڵام ستراتیژییەکانی گواستنەوە بەرانبەر مەترسیی پاشەکشەی جیهانی، شلەی بازار و نوسان دان. Erb و Harveyـیش نیشانیان دا کە سەبەتەی کڕینی هاوکێشی گرێبەستەکانی داهاتووی کاڵا لە 25 ساڵدا نزیکەی قازانجی زیادەی سفری هەبووە و پاراستنی چنین سەبەتەیەک لە کرداردا مەرجێکە لەسەر پێکهاتەی کاتیی داهاتووی نرخەکان؛ ستراتیژییە تاکتیکییەکان کە پشت بە مۆمێنتۆم و پێکهاتەی کاتی دەبەستن، قازانجی ناوەندیی بەرزتر و مەترسیی کەمتریان لە ڕووبەڕووبوونەوەی تەنها کڕین هەبوو.",
+      "پشکێنینی CME Group نیشان دەدات بازاری نەوتی خاو لە 1985ەوە نزیکەی 42 درصد کات لە کانتانگو و 58 درصد لە پاشدەکردندا بووە. بە خەمڵاندنی هەمان ڕاپۆرت، پێگەی کڕین تەنها لە سەردەمەکانی کانتانگودا 95 درصدی سەرمایەکەی لەدەست دەدا، لە کاتێکدا پێگەی کڕین لە سەردەمەکانی پاشدەکردندا نزیکەی 5250 درصد قازانجی هەبوو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاوی شیکردنەوەی پێکهاتەی چەماوە",
+     "t": [
+      "پێوانەکردنی لێژی: جیاوازیی گرێبەستی یەکەم و دووەم بە درصدی گرێبەستی دووەم دەرببڕە تاوەکو قازانجی گواستنەوەی مانگانە بەدەست بێت؛ ئەم ژمارەیە لە درێژەی کاتدا تۆمار بکە، نەک تەنها یەک ڕۆژ.",
+      "پەیوەندی لەگەڵ کۆگاکان: لێژیی چەماوە لەگەڵ داتای کۆگا و پێشبینییەکانی دابینکردن بەراورد بکە؛ بەپێی Gorton و هاوکاران، بنەمای داهاتوو خۆی ڕەنگدانەوەی دۆخی کۆگاکانە.",
+      "بەراوردکردنی دوو پۆلێن: پێکهاتەی برێنت و WTI و جیاوازیی ئەوان بە جیا بپێوەرە؛ مەترسیی ژئۆپلیتیکی دەریایی بە گشتی لە سەرەتادا لە گرێبەستی نزیکی برێنتدا نرخ بۆ دەنرێت و یەک بەروار بوونی گرێبەستەکان لە بەراورددا پێویستە.",
+      "جیاکردنەوەی قازانج: قازانجی چاوەڕوانکراو دابەش بکە بەسەر گواستنەوە (لێژیی چەماوە) و گۆڕانی نرخی نەقدی و بۆ بەشی دووەم، کە گەورەتر و پرنوسانترە، سیناریۆی گرژی دروست بکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قازانجی گواستنەوەی برێنت و تاقیکردنەوەی گرژیی نرخی نەقدی",
+     "t": [
+      "هەنگاوی 1، قازانجی گواستنەوە: لە 30ی تشرینی دووەم جیاوازیی برێنتی ژانویه و شوبات 4.48 دولار بوو؛ دابەشکردن بەسەر نرخی شوباتدا 4.95 درصد قازانجی گواستنەوەی یەک مانگە دەدات کە بەشێوەیەکی ئاسایی و ساڵانە نزیکەی 59.4 درصدە. ئەم ژمارەیە تەنها لە کاتی جێگیر بموێنێت شێوەی چەماوەکە دێتەدی.",
+      "هەنگاوی 2، جیاوازیی برێنت و WTI: لە 30ی تشرینی دووەم برێنتی شوبات 7.50 دولار بەرزتر لە WTI بوو و لە 18ی کانوونی یەکەمدا جیاوازیی برێنتی شوبات و WTIـی ژانویه گەیشتە 8.77 دولار، واتە 1.27 دولار بەرزبوونەوە هاوکات لەگەڵ هێرش کردنە سەر نەوتکشەکان. سەرنج بدەن کە لە بەراوردکاریی دووەمدا بەروارەکان یەک نین و بەشێک لە جیاوازییەکە دەگەڕێتەوە بۆ لێژیی چەماوەکە.",
+      "هەنگاوی 3، جووڵەی نرخی نەقدی: برێنت لە نزمترین ئاستی 82.61 دلارییەوە تاوەکو 90.02 دولار لە 18ی کانوونی یەکەمدا 8.97 درصد و تاوەکو 93.9 دولار لە 22ی کانوونی یەکەمدا 13.67 درصد گەشەی کرد. بە ئاراستەی پێچەوانە، برێنتی نەقدی ئەورووپا لە 128.12 دولار لە 26ی تشرینی یەکەمەوە گەیشتە 91.20 دولار لە 23ی تشرینی دووەمدا، واتە 28.82 درصد دابەزین.",
+      "هەنگاوی 4، گواستنەوە بەرانبەر مەترسیی نرخ: بۆ پێگەی گریمانەیی 1000 بەرمیل، قازانجی گواستنەوەی یەک مانگەی 4.48 دلاری بریتییە لە 4480 دولار، بەڵام دابەزینێکی هاوتای سەردەمی تشرینی یەکەم تاوەکو تشرینی دووەم (36.92 دولار لە هەر بەرمیلێکدا) زیانی 36920 دولار دروست دەکات؛ بەرانبەر بە 8.24 مانگی قازانجی گواستنەوە. گواستنەوەی ئەرێنیی چەماوە، مەترسیی نرخی نەقدی پۆشاک ناکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەونەوە",
+     "t": [
+      "قازانجی گواستنەوە لەگەڵ قازانجی مسۆگەردا بە یەک مەبینن: چەماوە دەتوانێت لە چەند هەفتەیەکدا لە پاشدەکردنەوە بڕواتە کانتانگو، بەتایبەت کاتێک پێشبینییەکان هەواڵی زیادەی کۆگا دەدەن؛ هەروەک چۆن EIA زیادبوونی 3.5 ملیۆن بەرمیلی ڕۆژانەی کۆگاکانی بۆ نیوەی یەکەمی 2027 پێشبینی کردووە.",
+      "بەپێی Koijen و هاوکاران، ستراتیژییەکانی گواستنەوە بەرانبەر مەترسیی پاشەکشە، شلەی بازار و نوسان دان؛ واتە زیانەکانیان لەو سەردەمانەدا چر دەبێتەوە کە سامانەکانی تریش لەژێر فشاردان. قەبارەی پێگە لەگەڵ نوسانی نرخی نەقدیدا ڕێک بخەن، نەک لەگەڵ گەورەییی گواستنەوە.",
+      "لە بەراوردکردنی برێنت و WTIـدا، گرێبەستە یەک بەروارەکان لە تەنیشت یەک دابنێن و لە نزیک بەرواری کۆتایی، شلەی کەمتر لە گرێبەستی بەسەرچوو ڕەچاو بکەن؛ جیاوازیی نرخ لە نێوان بەروارە جیاوازەکاندا دەتوانێت نیشاندەری درۆزن دروست بکات. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازیی گرێبەستی یەکەم و دووەم هەموو ڕۆژێک بە درصد تۆمار بکەن.",
+    "لێژیی چەماوە لەگەڵ داتای کۆگا و پێشبینییەکانی دابینکردن بگونجێنن.",
+    "برێنت و WTI تەنها لەگەڵ گرێبەستە یەک بەروارەکاندا بەراورد بکەن.",
+    "قازانجی چاوەڕوانکراو دابەش بکەن بەسەر گواستنەوە و گۆڕانی نرخی نەقدیدا.",
+    "بۆ بەشی نرخی نەقدی سیناریۆی گرژی دروست بکەن و قەبارەی پێگە لەگەڵیدا ڕێک بخەن."
+   ],
+   "mistakes": [
+    "پاشکۆخستنی قازانجی گواستنەوەی یەک مانگە بۆ هەموو ساڵەکە بە بێ ڕەچاوکردنی گۆڕانی شێوەی چەماوە.",
+    "بەراوردکردنی برێنت و WTI بە بەرواری جیاواز.",
+    "پشتگوێخستنی پێشبینیی زیادەی کۆگا لە کاتی پشتبەستن بە پاشدەکردنی ئێستا.",
+    "دیاریکردنی قەبارەی پێگە لەسەر بنەمای گواستنەوە لە جیاتی نوسانی نرخی نەقدی."
+   ],
+   "terms": [
+    [
+     "Backwardation",
+     "دۆخێک لە چەماوەی داهاتوو کە تێیدا گرێبەستی نزیک گرانتر لە گرێبەستی دوورە."
+    ],
+    [
+     "Roll Yield",
+     "ئەو قازانجەی کە لە گۆڕینەوەی گرێبەستی بەسەرچوو بە گرێبەستی دواتر و هاوکێشبوونی بە نرخی نەقدی بەدەست دێت."
+    ],
+    [
+     "Convenience Yield",
+     "سوودی پاراستنی کاڵای فیزیکی کە کارپێکەرێکی دابەزین و ناهێڵی لە ئاستی کۆگاکانە."
+    ],
+    [
+     "Carry",
+     "بەشێک لە قازانجی چاوەڕوانکراوی سامان کە بێ گۆڕانی نرخ و تەنها لە پێکهاتەکەیەوە بەدەست دێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1525,5 +1695,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:20:05+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:20:12+00:00"
+  }
  }
 }

@@ -430,6 +430,180 @@
      "محدودیت‌های سرمایه و ترازنامه که مانع بسته شدن کامل فرصت‌های آربیتراژ می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling persistent deviations from covered interest parity in dollar liquidity stress regimes",
+   "dek": "A theoretical and practical guide to modeling currency basis: learn why covered interest parity is violated in dollar stress regimes and calculate the USD/JPY forward rate and hedging cost step-by-step using the latest Federal Reserve, ECB, and Bank of Japan rates.",
+   "sections": [
+    {
+     "h": "Context: Three central banks, a strong dollar, and year-end liquidity pressure",
+     "t": [
+      "Last week, the European Central Bank raised the deposit facility rate from 2.50% to 2.75%, and the Bank of Japan raised its policy rate from 1.25% to 1.50%; the Federal Reserve had set the reserve balance rate at 4.15% and the overnight reverse repo rate at 4.25% on December 9.",
+      "USD/JPY closed at 161.684 and EUR/USD at 1.069 on December 22; the dollar index stands at 106.16 with a one-year gain of 7.85%. Meanwhile, the repo rate for the December 31 to January 2 period was priced at approximately 4.34%, and banks took nearly $99 billion from the overnight reverse repo facility; signs of dollar liquidity tightness at year-end."
+     ]
+    },
+    {
+     "h": "Concept: Covered interest parity and currency basis",
+     "t": [
+      "Covered Interest Parity (CIP) states that the forward exchange rate must exactly reflect the interest rate differential between two currencies: F equals S multiplied by (1 plus the quote currency rate) divided by (1 plus the base currency rate). If the implied dollar rate in a currency swap does not equal the direct dollar rate, the difference is called the \"Cross-Currency Basis\"; a negative basis means obtaining dollars via a swap is more expensive than direct dollar borrowing.",
+      "Before the Global Financial Crisis, this parity was considered almost a law of physics, but it has been systematically violated ever since. The main reason is the combination of dollar hedging demand with tighter arbitrage constraints: banks' balance sheet space is \"rented, not free.\"",
+      "A \"dollar liquidity stress regime\" refers to periods when the dollar is strong, bank balance sheets are constrained, and demand for swap dollars is high; in this regime, the deviation from CIP persists and even widens."
+     ]
+    },
+    {
+     "h": "Research evidence: Persistent deviation, the quarter-end effect, and the triple relationship with the dollar",
+     "t": [
+      "Du, Tepper, and Verdelhan (Journal of Finance, 2018) showed that CIP deviations create large, persistent, and systematic arbitrage opportunities in one of the world's largest markets, and contrary to the common view, they are not explained by credit risk or transaction costs. This deviation is particularly severe for contracts that appear on bank balance sheets at quarter-end; a sign of the causal effect of banking regulations on asset prices.",
+      "Avdjiev, Du, Koch, and Shin (AER: Insights, 2019) found a triple relationship: a stronger dollar is associated with larger CIP deviations and a contraction in banks' cross-border dollar lending; the dollar is an indicator of risk-taking capacity in global capital markets.",
+      "Borio et al. (BIS, 2016) estimated for the three-month JPY/USD basis that a 1% increase in the Libor-OIS spread, combined with 1% higher hedging demand, was associated with a widening of about 45 basis points in the basis; the hedging ratio of Japanese life insurers on dollar bonds was about 60% to 70%."
+     ]
+    },
+    {
+     "h": "Analytical framework: Modeling deviation in three regimes",
+     "t": [
+      "Normal regime: Basis is close to the long-term average; model the forward rate using the interest rate differential plus the average basis.",
+      "Quarter-end and year-end regime: For contracts that cross the balance sheet reporting date, add a separate component for balance sheet pressure; the 4.34% repo price for the New Year period is an example of this effect in the dollar market.",
+      "Dollar stress regime: Treat the basis as a function of dollar strength, funding spreads, and hedging demand, rather than a constant.",
+      "In each regime, calculate the hedging cost separately for a JPY-based and a EUR-based investor; the difference in policy rates places these two groups at two different points on the curve."
+     ]
+    },
+    {
+     "h": "Example using today's data: Three-month USD/JPY forward rate with and without basis",
+     "t": [
+      "Step 1: We take the dollar rate at the midpoint of the target range, 4.125%, and the yen rate at 1.50% (simplification: policy rate instead of three-month rate, 90-day duration, and 360-day basis). The yen coefficient is 1.00375 and the dollar coefficient is 1.0103125.",
+      "Step 2: The CIP-consistent forward rate is 160.6338 JPY, meaning a -1.0502 JPY forward point relative to the spot rate of 161.684.",
+      "Step 3: With a hypothetical negative basis of 30 basis points, the implied yen rate in the swap decreases to 1.2% and the forward rate reaches 160.5138; 0.12 JPY lower than the CIP value. This small difference, on large volumes, is the same arbitrage opportunity that banks do not close due to balance sheet costs.",
+      "Step 4: The annual hedging cost for a Japanese investor is approximately 2.925%; the 5.02% 10-year Treasury yield reaches about 2.095% after hedging. For a EUR-based investor, without basis, the hedging cost is 1.375% and the hedged yield is 3.645%.",
+      "Step 5: On a hypothetical portfolio of 100,000,000 JPY, the annual hedging cost is about 2,925,000 JPY; basis widening in a stress regime directly increases this figure."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Policy rates are not exact substitutes for three-month market rates, and actual yen contracts have different day-count conventions; the example figures are for demonstrating the mechanism, and the basis used is hypothetical.",
+      "CIP \"arbitrage\" is practically unavailable to the individual; according to Borio et al., balance sheet constraint is the reason for the persistence of the deviation, and this same constraint is more severe for the retail trader.",
+      "The relationship between a strong dollar and a negative basis is a historical correlation and does not predict the future direction of the exchange rate. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Update the latest policy rates for both currencies and their effective dates.",
+    "Check whether the contract crosses a quarter-end or year-end.",
+    "Record dollar strength and signs of funding stress alongside the basis.",
+    "Calculate the hedging cost separately for your own currency base.",
+    "Replace the day-count convention and the actual reference rate in the calculation for precision."
+   ],
+   "mistakes": [
+    "Assuming that CIP always holds and the forward rate is only the interest rate differential.",
+    "Interpreting a negative basis as a forecast for the direction of the exchange rate.",
+    "Ignoring the quarter-end effect in the pricing of short-term swaps.",
+    "Comparing foreign bond yields without deducting the hedging cost."
+   ],
+   "terms": [
+    [
+     "Covered Interest Parity (CIP)",
+     "The condition that links the forward exchange rate to the interest rate differential of two currencies."
+    ],
+    [
+     "Cross-Currency Basis",
+     "The difference between the implied dollar rate in a currency swap and the direct dollar rate; a negative value means swap dollars are more expensive."
+    ],
+    [
+     "FX Hedging Cost",
+     "The annual cost of hedging currency risk with a forward or swap contract, approximately equal to the interest rate differential plus the basis effect."
+    ],
+    [
+     "Limits to Arbitrage",
+     "Capital and balance sheet constraints that prevent the complete closing of arbitrage opportunities."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێل‌سازیی لادانە بەردەوامەکان لە یەکسانیی ڕێژەی سوودی پۆشراو لە دۆخەکانی گوشاری نقدینەی دۆاردا",
+   "dek": "ڕێنمایی تیۆری و کرداریی مۆدێل‌سازیی بیسی زمانی: فێر ببە بۆچی یەکسانیی ڕێژەی سوودی پۆشراو لە دۆخەکانی گوشاری دۆلاردا پێشێل دەکرێت و بە ڕێژە نوێیەکانی فیدڕاڵ، بانکی ناوەندیی ئەورووپا و بانکی ژاپۆن، ڕێژەی ئاییندەیی دۆلار/یەن و تێچووی پۆشین بە هەنگاو هەنگاو بژمێرە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: سێ بانکی ناوەندی، دۆلاری بەهێز و گوشاری نقدینەی کۆتایی ساڵ",
+     "t": [
+      "لە هەفتەی ڕابردوودا بانکی ناوەندیی ئەورووپا ڕێژەی تسهیلاتی پاشەکەوتی لە 2.50 بۆ 2.75 درصد بەرز کردەوە و بانکی ناوەندیی ژاپۆن ڕێژەی سیاسەتی لە 1.25 بۆ 1.50 درصد ڕاگەیاند؛ فیدڕاڵ رزێڤیش لە 9ی کانوونی یەکەمدا ڕێژەی یەدەگەکانی 4.15 درصد و ڕێژەی ریپۆی هەمیشەیی 4.25 درصد دیاری کردبوو.",
+      "دۆلار/یەن لە 22ی کانوونی یەکەمدا لەسەر 161.684 و یۆرۆ/دلار لەسەر 1.069 داخرا؛ شاخصی دۆلار بە گەشەی یەک ساڵەی 7.85 درصد لەسەر 106.16 جێگیرە. هاوکات ریپۆی ماوەی 31ی کانوونی یەکەم تا 2ی کانوونی دووەم نزیکەی 4.34 درصد نرخ بۆ دانرا و بانکەکان نزیکەی 99 ملیار دۆلار لە تسهیلاتی ریپۆی هەمیشەیی وەرگرتن؛ نیشانەکانی تەنگژەی نقدینەی دۆلاری لە کۆتایی ساڵدا."
+     ]
+    },
+    {
+     "h": "چەمک: یەکسانیی ڕێژەی سوودی پۆشراو و بیسی زمانی",
+     "t": [
+      "یەکسانیی ڕێژەی سوودی پۆشراو (CIP) دەڵێت ڕێژەی ئاییندەیی زمانی دەبێت بە تەواوی جیاوازیی ڕێژەی سوودی دوو زاراوە نیشان بدات: F یەکسانە لەگەڵ S ضرب لە (1 لەگەڵ ڕێژەی زمانی نرخ) تقسیم لە (1 لەگەڵ ڕێژەی زمانی بنەڕەت). ئەگەر ڕێژەی دۆلاریی ضمنی لە سووپی زمانی لەگەڵ ڕێژەی ڕاستەوخۆی دۆلار یەکسان نەبێت، جیاوازییەکە بە «بیسی زمانی» (Cross-Currency Basis) دەوترێت؛ بیسی نەرێنی واتە وەرگرتنی دۆلار لە ڕێگەی سووپەوە گرانترە لە قەرزی ڕاستەوخۆی دۆلاری.",
+      "ئەم یەکسانییە پێش قەیرانی دارایی جیهانی بە نزیکەیی وەکوو یاسای فیزیک سەیر دەکرا، بەڵام لەو کاتەوە بە شێوەیەکی سیستماتیک پێشێل کراوە. هۆکاری سەرەکی، تێکەڵبوونی داواکاریی پۆشینی مەترسیی دۆلاری لەگەڵ سنووردارکردنە توندترەکانی ئاربیتراتژە: بۆشایی ترازنامەی بانکەکان «کرێ دەدرێت، بێبایی نییە».",
+      "«دۆخی گوشاری نقدینەی دۆلار» واتە ئەو سەردەمانەی کە دۆلاری بەهێز، ترازنامەی بانکەکان سنووردار و داواکاریی دۆلاری سووپی بەرزە؛ لەم دۆخەدا لادان لە CIP بەردەوام دەبێت و تەنانەت گەورەتر دەبێت."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: لادانی بەردەوام، کاریگەریی کۆتایی وەرزی و پەیوەندیی سێقۆڵی لەگەڵ دۆلار",
+     "t": [
+      "دوو، تەپەر و ڤێردلان (Journal of Finance، 2018) نیشانیان دا لادان لە CIP دەرفەتی ئاربیتراتژی گەورە، بەردەوام و سیستماتیک لە یەکێک لە گەورەترین بازاڕەکانی جیهاندا دروست دەکات و پێچەوانەی بۆچونی باو بە مەترسیی قەرز یان تێچووی مامەڵە روونکردنەوەی بۆ ناکرێت. ئەم لادانە بۆ ئەو گرێبەستانەی کە لە کۆتایی وەرزی لە ترازنامەی بانکەکاندا دەردەکەون بەتایبەت توندە؛ نیشانەی کاریگەریی علّیی ڕێساکانی بانکی لەسەر نرخی داراییەکان.",
+      "ئۆودژیف، دوو، کخ و شین (AER: Insights، 2019) پەیوەندییەکی سێقۆڵیان دۆزییەوە: دۆلاری بەهێزتر لەگەڵ لادانی گەورەتر لە CIP و گرژبوونی پێدانی قەرزی دۆلاریی سنووربەزێنی بانکەکان هاوڕێیە؛ دۆلار شاخصی توانای مەترسیپێگەیاندن لە بازاڕە جیهانییەکانی سەرمایەدایە.",
+      "بۆریو و هاوکاران (BIS، 2016) بۆ بیسی سێ مانگەی یەن/دۆلار مەزەندەیان کرد بەرزبوونەوەی 1 درصدی اسپردی Libor-OIS لەگەڵ 1 درصد داواکاریی پۆشینی زیاتر، لەگەڵ پەرەسەندنی نزیکەی 45 خاڵی بنەڕەتیی بیسدا بووە؛ ڕێژەی پۆشینی بیمەکارە تەمەن درێژە ژاپۆنییەکان لەسەر کاغەزی دۆلاری نزیکەی 60 تا 70 درصد بوو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: مۆدێل‌سازیی لادان لە سێ دۆخدا",
+     "t": [
+      "دۆخی ئاسایی: بیس نزیک لە تێکڕای ماوە درێژ؛ ڕێژەی ئاییندەیی لەگەڵ جیاوازیی ڕێژەکان لەگەڵ بیسی تێکڕا مۆدێل بکە.",
+      "دۆخی کۆتایی وەرزی و کۆتایی ساڵ: بۆ ئەو گرێبەستانەی کە لە ڕێکەوتی ڕاپۆرتی ترازنامە تێپەڕ دەبن، بەشێکی جیاواز بۆ گوشاری ترازنامە زیاد بکە؛ نرخی ریپۆی 4.34 درصدی ماوەی ساڵی نوێ نموونەی هەمان کاریگەرییە لە بازاڕی دۆلاردا.",
+      "دۆخی گوشاری دۆلار: بیس بکە بە تابعێک لە بهێزیی دۆلار، اسپردهای دابینکردنی دارایی و داواکاریی پۆشین، نەک جێگیر.",
+      "لە هەر دۆخێکدا، تێچووی پۆشین بە جیا بۆ وەرگیراوی یەن‌مەوەر و یۆرۆمحور بژمێرە؛ جیاوازیی ڕێژەی سیاسەتی ئەم دوو گروپە لە دوو شوێنی جیاوازی چەماوەکەدا دادەنێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕێژەی ئاییندەیی سێ مانگەی دۆلار/یەن بە بیس و بێ بیس",
+     "t": [
+      "هەنگاوی 1: نرخی دۆلار ناوەڕاستی مەودای ئامانج، 4.125 درصد، و نرخی یەن 1.50 درصد وەردەگرین (ئاسانکاری: ڕێژەی سیاسەتی لە جێگەی ڕێژەی سێ مانگە، ماوەی 90 ڕۆژ و بنەمای 360). ضریبی یەن 1.00375 و ضریبی دۆلار 1.0103125ە.",
+      "هەنگاوی 2: ڕێژەی ئاییندەیی گونجاو لەگەڵ CIP یەکسانە لەگەڵ 160.6338 یەن، واتە -1.0502 یەن خاڵی ئاییندەیی بەراورد بە نرخی نەقد 161.684.",
+      "هەنگاوی 3: بە بیسی نەرێنی گریمانەیی 30 خاڵی بنەڕەتی، نرخی یەنی ضمنی لە سووپدا بۆ 1.2 درصد کەم دەکاتەوە و ڕێژەی ئاییندەیی دەگاتە 160.5138؛ 0.12 یەن نزمتر لە بڕی CIP. ئەم جیاوازییە بچووکە، لەسەر قەبارە گەورەکان هەمان دەرفەتی ئاربیتراتژییە کە بانکەکان بەهۆی تێچووی ترازنامەوە نایانبەنەوە.",
+      "هەنگاوی 4: تێچووی ساڵانەی پۆشین بۆ سەرمایەگذاری ژاپۆنی بە نزیکەیی 2.925 درصدە؛ بەرهەمی 10 ساڵەی 5.02 درصدی خەزێنە دوای پۆشین دەگاتە نزیکەی 2.095 درصد. بۆ سەرمایەگذاری یۆرۆمحور، بێ بیس، تێچووی پۆشین 1.375 درصد و بەرهەمی پۆشراو 3.645 درصدە.",
+      "هەنگاوی 5: لەسەر سەبەتەی گریمانەیی 100000000 یەنی، تێچووی پۆشینی ساڵانە نزیکەی 2925000 یەنە؛ پەرەسەندنی بیس لە دۆخی گوشاردا بە ڕاستەوخۆ ئەم ژمارەیە بەرز دەکاتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "ڕێژەکانی سیاسەتی جێگرەوەی وردی ڕێژەکانی سێ مانگەی بازاڕ نیین و گرێبەستە ڕاستەقینەکانی یەن بنەمای ڕۆژژمێری جیاوازیان هەیە؛ ژمارەکانی نموونە بۆ نیشاندانی سازوکارەکەن و بیسی بەکارتهاتوو گریمانەییە.",
+      "«ئاربیتراتژی» CIP بۆ کەسی ڕاستەقینە بە کردار بەردەست نییە؛ بە وتەی بۆریو و هاوکاران، سنوورداریی ترازنامە هۆکاری بەردەوامبوونی لادانە و هەمان سنوورداری بۆ مامەڵەکاری ورد توندترە.",
+      "پەیوەندیی دۆلاری بەهێز و بیسی نەرێنی هاوکێشەی مێژووییە و ئاراستەی ئاییندەی نرخی زمانی پێشبینی ناکات. ئەم بابەتە پەروەردەییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژە نوێیەکانی سیاسەتی هەردوو زاراوە و ڕێکەوتی جێبەجێکردنیان نوێ بکەرەوە.",
+    "پشکنیوە کە گرێبەستەکە لە کۆتایی وەرزی یان کۆتایی ساڵ تێپەڕ دەبێت یان نا.",
+    "هێزی دۆلار و نیشانەکانی گوشاری دابینکردنی دارایی لە تەنیشت بیسەوە تۆمار بکە.",
+    "تێچووی پۆشین بۆ بنەمای زمانی خۆت بە جیا بژمێرە.",
+    "بنەمای ڕۆژژمێر و نرخی سەرچاوەی ڕاستەقینە لە حیسابدا بە وردی جێگۆڕکێ بکە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە CIP هەمیشە بەرقەرارە و ڕێژەی ئاییندەیی تەنها جیاوازیی ڕێژەکانە.",
+    "لێکدانەوەی بیسی نەرێنی وەک پێشبینیی ئاراستەی نرخی زمانی.",
+    "گوێپێنەدانی کاریگەریی کۆتایی وەرزی لە نرخی سووپە کورتمەوداکان.",
+    "بەراوردکردنی بەرهەمی کاغەزی دەرەکی بێ کەمکردنەوەی تێچووی پۆشین."
+   ],
+   "terms": [
+    [
+     "Covered Interest Parity (CIP)",
+     "مەرجێک کە ڕێژەی ئاییندەیی زمانی لەگەڵ جیاوازیی ڕێژەی سوودی دوو زاراوە گرێ دەدات."
+    ],
+    [
+     "Cross-Currency Basis",
+     "جیاوازیی ڕێژەی دۆلاریی ضمنی لە سووپی زمانی لەگەڵ نرخی ڕاستەوخۆی دۆلار؛ بڕی نەرێنی واتە دۆلاری سووپی گرانترە."
+    ],
+    [
+     "FX Hedging Cost",
+     "تێچووی ساڵانەی پۆشینی مەترسیی زمانی بە گرێبەستی ئاییندەیی یان سووپ، بە نزیکەیی یەکسانە لەگەڵ جیاوازیی ڕێژەکان لەگەڵ کاریگەریی بیس."
+    ],
+    [
+     "Limits to Arbitrage",
+     "سنووردارییەکانی سەرمایە و ترازنامە کە رێگرە لە داخستنی تەواوی دەرفەتەکانی ئاربیتراتژ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2146,5 +2320,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:25:46+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:27:05+00:00"
+  }
  }
 }

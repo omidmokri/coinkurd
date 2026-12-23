@@ -409,6 +409,182 @@
      "قرض‌گرفتن به ارز کم‌بهره و سرمایه‌گذاری در ارز پربهره برای کسب اختلاف نرخ، در معرض ریسک سقوط ناگهانی."
     ]
    ]
+  },
+  "en": {
+   "title": "25-Delta Risk Reversal in EUR/USD and USD/JPY: Reading Market Positioning from FX Option Skew",
+   "dek": "Educational Guide to Quantifying 25-Delta Risk Reversals: How this figure is constructed from the implied volatility of calls and puts, what its sign and term structure in EUR/USD and USD/JPY indicate today, and why it should be interpreted as the price of insurance rather than a precise position map.",
+   "sections": [
+    {
+     "h": "Macroeconomic Background: Yen Near Intervention Levels and Dual Central Bank Rate Hikes",
+     "t": [
+      "The Federal Reserve lowered its rate to the 4% to 4.25% range on December 9, and the Bank of Japan raised rates by 25 basis points to 1.5% on December 18. Nevertheless, the yen did not strengthen: according to FXStreet, USD/JPY rebounded from a low of 161.00 to approximately 161.30 following the Bank of Japan's decision.",
+      "Al Jazeera reported on December 16 that the yen had fallen below 162 against the dollar, approaching a 40-year low last seen in July when, after breaching 163, it triggered coordinated intervention and the purchase of over 15 trillion yen (approximately 96 billion USD).",
+      "According to site data, USD/JPY closed at 161.684 and EUR/USD at 1.069 on December 22; the one-year change for the euro was -9.14% and for USD/JPY 3.41%. The Dollar Index stood at 106.16 with a one-year change of 7.85%."
+     ]
+    },
+    {
+     "h": "Concept: 25-Delta Risk Reversal and Sign Convention",
+     "t": [
+      "The 25-delta risk reversal (25-Delta Risk Reversal) is defined as the implied volatility of the 25-delta call option minus the implied volatility of the 25-delta put option with the same maturity. A positive number indicates that call options are more expensive, whereas a negative number means the market pays a higher premium for downside protection.",
+      "The sign is relative to the base currency. In EUR/USD, a negative risk reversal means euro puts (dollar calls) are more expensive. In USD/JPY, the base currency is the dollar; therefore, a negative figure means dollar puts—or equivalently, yen calls—are more expensive, and the market is paying a higher price for insurance against a USD/JPY decline.",
+      "Under standard market convention, the approximate volatility of the two wings is derived from three figures: the call wing volatility is roughly equal to ATM volatility plus the butterfly plus half the risk reversal, while the put wing volatility equals ATM volatility plus the butterfly minus half the risk reversal. The risk reversal indicates the slope of the volatility smile (skew), and the butterfly reflects its curvature.",
+      "A risk reversal represents a price, not position statistics. Its negativity indicates that net demand for protection in a given direction exceeds supply, but it does not reveal who holds which positions or in what volume."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Skew, Jump Risk, and Carry Trade Crash Risk",
+     "t": [
+      "Bates (1996), estimating the implied parameters of Deutsche Mark options from 1984 to 1991, demonstrated that a stochastic volatility model alone cannot account for the volatility smile and excess implied kurtosis, except with parameters incompatible with the time-series behavior of implied volatility. Practical takeaway: FX option skew primarily prices jump risk.",
+      "Brunnermeier, Nagel, and Pedersen (2008) showed that exchange rate movements between high-yield and low-yield currencies exhibit negative skewness, attributing this skew to the sudden unwinding of carry trade positions during periods of reduced risk appetite and funding liquidity. According to their findings, carry trade losses make future crash risk low-probability yet high-priced.",
+      "Fahri et al. (2009) reported that since the fall of 2008, FX option smiles have become distinctly asymmetric, with out-of-the-money options for high-yield currencies pricing in large depreciations; they estimated that disaster risk accounts for over one-third of the currency risk premium in advanced economies. Yorulmazer (2014), using option-hedged portfolios, estimated that the crash risk premium constitutes at most one-third of the excess return of carry trades in G10 currencies between 1990 and 2012.",
+      "Summary of Evidence: The risk reversal in carry currency pairs prices part of the insurance cost against abrupt carry trade unwinding, but the majority of carry trade returns are not explained by crash risk."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five Steps to Reading Skew",
+     "t": [
+      "Sign and Level: Identify the more expensive direction relative to the base currency.",
+      "Normalization: Divide the risk reversal by the ATM volatility of the same maturity to make low-volatility and high-volatility currency pairs comparable.",
+      "Term Structure: If short-term maturities are more negative than long-term ones, near-term event risk (such as intervention or a central bank decision) is being priced; if the reverse holds, concerns are more structural.",
+      "Daily Change: The direction of the risk reversal's change, particularly when misaligned with spot movements, signals shifts in hedging demand.",
+      "Macro Context: Evaluate interest rate differentials and intervention probability alongside the skew; in USD/JPY, both exert pressure toward making yen calls more expensive."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Skew on December 22, 2026",
+     "t": [
+      "Step 1 (Raw data, December 22, 07:00 GMT): The one-month risk reversal is -0.87 with an ATM volatility of 6.05 for EUR/USD, and -1.59 with an ATM volatility of 5.89 for USD/JPY. Step 2 (Normalization): The relative skew for EUR/USD is -14.38% and for USD/JPY -26.99% of ATM volatility; this means the yen's slope is approximately twice that of the euro.",
+      "Step 3 (Two Wings, with zero assumed butterfly): In one-month USD/JPY, the dollar call wing volatility is roughly 5.095 and the dollar put wing volatility is about 6.685; thus, insurance against a USD/JPY decline is approximately 1.59 volatility units more expensive.",
+      "Step 4 (USD/JPY Term Structure): The one-week risk reversal is -1.32 and the one-year is -0.54; the difference of -0.78 units indicates that concerns are concentrated in short-term maturities. The one-week daily change was +0.23, meaning the intensity of short-term skew moderated compared to the previous day. For EUR/USD, the curve is relatively flat: ranging from -0.68 at one week to -0.95 at six months.",
+      "Step 5 (Carry and Intervention Context): The spread between the midpoint of the Federal Reserve's target range (4.125%) and the Bank of Japan's 1.5% rate is 2.625 percentage points. The distance from the spot price of 161.58 to the 163 level that triggered intervention in July is merely 0.88%, whereas a one-standard-deviation annual implied move (volatility of 7.93) is about 12.81 yen.",
+      "Educational Takeaway: The negative and forward-leaning skew in USD/JPY is consistent with a combination of positive carry and intervention risk; however, this figure neither determines the future direction of the spot rate nor indicates position sizes."
+     ]
+    },
+    {
+     "h": "Execution Risks and Pitfalls to Avoid",
+     "t": [
+      "Risk reversals are traded in the over-the-counter (OTC) market, and figures from different sources may vary due to timestamps and estimation methodologies; for instance, the Saxo table spot rate (161.58) differs from the ECB reference rate in the site's data (161.684).",
+      "A negative skew can persist for months without a crash occurring; as Brunnermeier et al. noted, the price of crash risk even rises following losses. Utilizing it as a timing signal is a common error.",
+      "The butterfly was assumed to be zero in this example; in reality, it is positive and shifts both wings upward. Examine the complete smile data before drawing numerical conclusions.",
+      "The volatility figures in the example serve solely to teach the method of reading skew and do not constitute exchange rate forecasts. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Identify the base currency of the currency pair and interpret the sign of the risk reversal accordingly.",
+    "Divide the risk reversal by the ATM volatility of the corresponding maturity.",
+    "Examine the term structure from one week to one year.",
+    "Read the daily change in skew alongside spot price movements.",
+    "Incorporated interest rate differentials and sensitive intervention levels into the analysis."
+   ],
+   "mistakes": [
+    "Interpreting risk reversals as direct position statistics.",
+    "Failing to remember that in USD/JPY the base currency is the dollar and a negative number implies demand for protection against yen appreciation.",
+    "Comparing the skew of two currency pairs without normalizing by ATM volatility.",
+    "Using negative skew as a crash timing signal."
+   ],
+   "terms": [
+    [
+     "ریسک‌ریورسال (Risk Reversal)",
+     "The difference in implied volatility between a call option and a put option with the same delta and maturity; a measure of the volatility smile slope."
+    ],
+    [
+     "باترفلای (Butterfly)",
+     "The difference between the average volatility of the two wings and the ATM volatility; a measure of the volatility smile curvature and the pricing of large moves in either direction."
+    ],
+    [
+     "کری‌ترید (Carry Trade)",
+     "Borrowing in a low-yield currency and investing in a high-yield currency to capture the interest rate differential, while remaining exposed to sudden crash risk."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕیسک‌ریڤیرسالی ٢٥ دڵتا لە EUR/USD و USD/JPY: خوێندنەوەی پێگەی بازاڕ لە ئەسکیووی بژاردەی ارز",
+   "dek": "پەروەردەی چەندایەتیکردنی ڕیسک‌ریڤیرسالی ٢٥ دڵتا: ئەوەی کە ئەم ژمارەیە چۆن لە نوسانی ضمنیی بژاردەکانی کڕین و فرۆشتن دروست دەبێت، نیشانە و پێکهاتەی زمانیی ئەو لە EUR/USD و USD/JPY لەمڕۆدا چ دەڵێت، و بۆچی دەبێت ئەوە بە «نرخی بیمە» بژمێردرێت نەک نەخشەی وردی پۆزیشنەکان.",
+   "sections": [
+    {
+     "h": "زەمینەی بابەت: یەن لە نزیک ئاستی دەوەردان و بەرزکردنەوەی سوودی دوو بانکی ناوەندی",
+     "t": [
+      "فیدڕال ڕێزڤ لە ٩ی کانوونی یەکەم سوودی گەیاندە مەودای ٤ تا ٤.٢٥ درصد و بانکی ژاپۆن لە ١٨ی کانوونی یەکەم سوودی ٢٥ خاڵی بنەمای بەرز کردەوە و گەیاندە 1.5%. سەرەڕای ئەوەش یەن بەهێز نەبوو: بەپێی ڕاپۆرتی FXStreet، یو ئێس دی/جەی پی وای دوای بڕیاری بانکی ژاپۆن لە کفّی 161.00 بۆ نزیکەی 161.30 گەڕایەوە.",
+      "جەزیرە لە ١٦ی کانوونی یەکەم نووسیی یەن دابەزیوە بۆ خوار ١٦٢ بەرانبەر دۆلار و نزیک دەبێتەوە لە کفّی ٤٠ ساڵەی کە لە تەممووزدا، دوای تێپەڕبوون لە ١٦٣، بۆ دەوەردانی هەماهەنگ و کڕینی زیاتر لە ١٥ تریلیۆن یەن (نزیکەی ٩٦ ملیار دۆلار) ئەنجامی گرت.",
+      "لە داتای ماڵپەڕەکەدا، USD/JPY لە ٢٢ی کانوونی یەکەم لەسەر 161.684 و EUR/USD لەسەر 1.069 داخرا؛ گۆڕانکاریی یەک ساڵەی یۆرۆ -9.14% و گۆڕانکاریی یەک ساڵەی USD/JPY بەرانبەر 3.41% بووە. پێوەرەی دۆلاریش لە 106.16 لەگەڵ گۆڕانکاریی یەک ساڵەی 7.85% دا هەیە."
+     ]
+    },
+    {
+     "h": "چەمک: ڕیسک‌ریڤیرسالی ٢٥ دڵتا و گرێبەستی نیشانە",
+     "t": [
+      "ڕیسک‌ریڤیرسالی ٢٥ دڵتا (25-Delta Risk Reversal) بەرانبەرە بە نوسانی ضمنیی بژاردەی کڕینی ٢٥ دڵتا کەمکردنەوەی نوسانی ضمنیی بژاردەی فرۆشتنی ٢٥ دڵتا لەگەڵ هەمان ماوەی پێگەیشتن. ژمارەی ئەرێنی واتە بژاردەکانی کڕین گرانترن و ژمارەی نەرێنی واتە بازاڕ بۆ پاراستن لە دابەزین، سەرفی زیاتر دەدات.",
+      "نیشانە پەیوەندی بە ارزی بنەڕەتییەوە هەیە. لە EUR/USD، ڕیسک‌ریڤیرسالی نەرێنی واتە بژاردەی فرۆشتنی یۆرۆ (کالی دۆلار) گرانترە. لە USD/JPY، ارزی بنەڕەتی دۆلارە؛ کەواتە ژمارەی نەرێنی واتە بژاردەی فرۆشتنی دۆلار، یان هەمان بژاردەی کڕینی یەن، گرانترە و بازاڕ بۆ داڕمانی USD/JPY بیمەی گرانتر دەکڕێت.",
+      "لە گرێبەستی باوی بازاڕدا، نوسانی نزیکەیی دوو باڵ لە سێ ژمارە دروست دەبێت: نوسانی باڵی کال نزیکەی بەرانبەرە بە نوسانی ATM سەربە دابەشبوونی باتەرڤلای سەربە نیوەی ڕیسک‌ریڤیرسال، و باڵی پوت بەرانبەرە بە نوسانی ATM سەربە باتەرڤلای کەمکردنەوەی نیوەی ڕیسک‌ریڤیرسال. ڕیسک‌ریڤیرسال لێژی خەندەی نوسان (Skew) و باتەرڤلای چەماوەکەی نیشان دەدات.",
+      "ڕیسک‌ریڤیرسال نرخە، نەک ئاماری پۆزیشن. نەرێنیبوونی ئەوە نیشان دەدات کە داواکاریی خاوێن بۆ پاراستن لە ئاراستەیەکدا لە دابینکردن زیاترە، بەڵام ناڵێت کێ، بە چ قەبارەیەک، چ پۆزیشنێکی هەیە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: ئەسکیو، بازدانی نرخ و ڕیسکی داڕمانی کری ترید",
+     "t": [
+      "بیتس (1996) بە خەمڵاندنی پارامەتەرە ضمنییەکانی بژاردەکانی مارکی ئەڵمانیا لە ساڵانی ١٩٨٤ تا ١٩٩١ نیشانی دا مۆدێلی نوسانی هەڕەمەکی بەتەنیا ناتوانێت «خەندەی نوسان» و کشاوەیی زیادەی ضمنی ڕوون بکاتەوە، مەگەر بەو پارامەتەرانەی کە لەگەڵ ڕفتاری زمانیی نوسانی ضمنیدا سازگار نیین. پەیامی پراکتیکی: ئەسکیووی بژاردەی ارز بە پلەی یەکەم نرخی ڕیسکی بازدانە.",
+      "برونرمایر، ناگل و پیدرسن (2008) نیشانیان دا جووڵەی نرخی ارز لە نێوان ارزی قەرزبەرز و قەرزکەمدا لاریی نەرێنیی هەیە و ئەم لارییەیان بۆ کرانەوەی لەناکاوی پۆزیشنەکانی کری ترید لە سەردەمەکانی دابەزینی ڕیسک‌پێزی و نەرموونیانیی دابینکردنی دارایی گەڕاندەوە. بە دۆزینەوەی ئەوان، زیانەکانی کری ترید ڕیسکی داڕمانی داهاتوو کەم بەڵام نرخی ئەو زۆر دەکات.",
+      "فەر حی و هاوکارانی (2009) ڕایان گەیاند کە لە پایزی ٢٠٠٨ وە خەندەکانی بژاردەی ارز بە ڕوونی ناسامتڕیک بوون و بژاردەکانی دەرەوەی پول بۆ ارزی قەرزبەرز چاوەڕوانیی دابەزینی گەورە نرخگذار دەکەن؛ بە خەمڵاندنی ئەوان ڕیسکی کارەسات زیاتر لە یەک لەسەر سێی سەرفی ڕیسکی ارزی لە وڵاتە پێشکەوتووەکاندا ڕوون دەکاتەوە. یورک (2014) بە پۆرتفۆیوە داپۆشراوەکان بە بژاردە، پشکی سەرفی ڕیسکی داڕمان لە سوودی زیادەی کری ترید لە ارزی G10 لە ساڵانی ١٩٩٠ تا ٢٠١٢ بە زۆرترین توانا یەک لەسەر سێی خەمڵاند.",
+      "کۆتاییبەندنی بەڵگەکان: ڕیسک‌ریڤیرسال لە جووتارزەکانی کریدا، بەشێک لە تێچووی بیمە لە بەرانبەر کرانەوەی لەناکاوی کری ترید نرخ دەدات، بەڵام زۆرینەی سوودی کری ترید بە ڕیسکی داڕمان ڕوون نابێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاوی خوێندنەوەی ئەسکیو",
+     "t": [
+      "نیشانە و ئاست: ئاراستەی گرانتر بە ڕەچاوکردنی ارزی بنەڕەتی دیاری بکەن.",
+      "نەرمالکردن: ڕیسک‌ریڤیرسال دابەشی سەر نوسانی ATM هەمان ماوەی پێگەیشتن بکەن بۆ ئەوەی جووتارزە کەمنوسان و پرنوسانەکان شیاوی بەراوردکردن ببن.",
+      "پێکهاتەی زمانی: ئەگەر ماوەکانی پێگەیشتنی کورتی نەرێنیتر لە درێژەکان بن، ڕیسکی ڕووداوی نزیک (وەک دەوەردان یا بڕیاری بانکی ناوەندی) نرخگذار کراوە؛ ئەگەر بە پێچەوانەوە، نیگەرانیی پێکهاتەییەترە.",
+      "گۆڕانکاریی ڕۆژانە: ئاراستەی گۆڕانکاریی ڕیسک‌ریڤیرسال، بەتایبەت کاتێک لەگەڵ جووڵەی سپاتدا هاوڕێ نییە، نیشانەی گواستنەوەی داواکاریی داپۆشینە.",
+      "زەمینەی کلان: جیاوازیی ڕێژەی سوود و ئەگەری دەوەردان لە تەنیشت ئەسکیو دابنێن؛ لە USD/JPY هەردووکیان بەرەو گرانبوونی بژاردەی کڕینی یەن فشار دەهێنن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئەسکیووی ٢٢ی کانوونی یەکەمی ٢٠٢٦",
+     "t": [
+      "هەنگاوی ١ (داتای خام، ٢٢ی کانوونی یەکەم، کاتژمێر 07:00 گرینویچ): ڕیسک‌ریڤیرسالی یەک مانگە لە EUR/USD بەرانبەر -0.87 لەگەڵ نوسانی ATM بەرانبەر 6.05، و لە USD/JPY بەرانبەر -1.59 لەگەڵ نوسانی ATM بەرانبەر 5.89یە. هەنگاوی ٢ (نەرمالکردن): ئەسکیووی ڕێژەییی EUR/USD بەرانبەر -14.38% و USD/JPY بەرانبەر -26.99%ی نوسانی ATMیە؛ واتە لێژیی یەن نزیکەی دوو هێندەی یۆرۆیە.",
+      "هەنگاوی ٣ (دوو باڵ، بە باتەرڤلای خەیاڵی سفر): لە USD/JPYی یەک مانگەدا، نوسانی باڵی کالی دۆلار نزیکەی 5.095 و باڵی پوتی دۆلار نزیکەی 6.685ە؛ کەواتە بیمە لە بەرانبەر دابەزینی USD/JPY نزیکەی 1.59 یەکەی نوسان گرانترە.",
+      "هەنگاوی ٤ (پێکهاتەی زمانیی USD/JPY): ڕیسک‌ریڤیرسالی یەک هەفتەیی -1.32 و یەک ساڵەی -0.54ە؛ جیاوازیی -0.78 یەکە نیشان دەدات نیگەرانی لە ماوەکانی پێگەیشتنی کورتدا چڕ بووەتەوە. گۆڕانکاریی ڕۆژانەی یەک هەفتەیی +0.23 بوو، واتە لە تینی ئەسکیووی کورتخایەن بە ڕێژەی ڕۆژی پێشوو کەم کرایەوە. لە EUR/USD چەماوەکە نزیکەی تەختە: لە -0.68 لە یەک هەفتەدا تا -0.95 لە شەش مانگدا.",
+      "هەنگاوی ٥ (زەمینەی کری و دەوەردان): جیاوازیی خاڵی ناوەندی مەودای فیدڕال ڕێزڤ (4.125%) لەگەڵ سوودی 1.5%ی بانکی ژاپۆن 2.625 خاڵی سەدییە. مەودای سپات لە 161.58 تا ئاستی 163 کە لە تەممووزدا بووە هۆی دەوەردان تەنیا 0.88%ە، لە کاتێکدا جووڵەی یەک لادانی پێوانەیی ساڵانەی ضمنی (نوسانی 7.93) نزیکەی 12.81 یەنە.",
+      "بەرداشتی پەروەردەیی: ئەسکیووی نەرێنی و پێشوەختە لە USD/JPY لەگەڵ تێکەڵەی «کری ئەرێنی و ڕیسکی دەوەردان» سازگارە؛ بەڵام ئەم ژمارەیە نە ئاراستەی داهاتووی سپات دیاری دەکات و نە قەبارەی پۆزیشنەکان."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی ڕیسک و هەڵەکان کە دەبێت لێیان دوور کەونەوە",
+     "t": [
+      "ڕیسک‌ریڤیرسال لە بازاڕی دەرەوەی بۆرسە (OTC)دا مامەڵەی پێ دەکرێت و ئارقامەکانی سەرچاوە جیاوازەکان ڕەنگە لە کاتژمێری تۆمارکردن و ڕێگەی خەمڵاندندا جیاواز بن؛ بۆ نموونە نرخی سپاتی خشتەی Saxo (161.58) لەگەڵ نرخی سەرچاوەی ECB لە داتای ماڵپەڕەکەدا (161.684) یەک نییە.",
+      "ئەسکیووی نەرێنی دەتوانێت بۆ مانگەکان بمێنێتەوە بێ ئەوەی داڕمانێک ڕوو بدات؛ بە دۆزینەوەی برونرمایر و هاوکارانی، نرخی ڕیسکی داڕمان دوای زیانەکان تەنانەت بەرز دەبێتەوە. بەکارهێنانی وەکو نیشانەی کاتدانان، هەڵەیەکی باوە.",
+      "باتەرڤلای لەم نموونەیەدا سفر دانرا؛ لە ڕاستیدا ئەرێنییە و هەردوو باڵەکە بەرزتر دەکاتەوە. پێش هەر بەرداشتی ژمارەیییەکی، داتای تەواوی خەندەکە ببینن.",
+      "ئارقامەکانی نوسان لە نموونەکەدا تەنیا بۆ فێرکاریی ڕێگەی خوێندنەوەی ئەسکیویە و پێشبینیی نرخی ارز نییە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ارزی بنەڕەتیی جووتارزەکە دیاری بکەن و نیشانەی ڕیسک‌ریڤیرسال لەسەر بنەمای ئەو شیتەڵ بکەن.",
+    "ڕیسک‌ریڤیرسال دابەشی سەر نوسانی ATM هەمان ماوەی پێگەیشتن بکەن.",
+    "پێکهاتەی زمانی لە یەک هەفتە تا یەک ساڵ بپشکنن.",
+    "گۆڕانکاریی ڕۆژانەی ئەسکیو لە تەنیشت جووڵەی سپات بخوێننەوە.",
+    "جیاوازیی ڕێژەی سوود و ئاستە هەستیارەکانی دەوەردان بخەنە ناو شیکارییەکەوە."
+   ],
+   "mistakes": [
+    "خوێندنەوەی ڕیسک‌ریڤیرسال وەکو ئاماری ڕاستەوخۆی پۆزیشنەکان.",
+    "لەبیرکردنی ئەوەی کە لە USD/JPY ارزی بنەڕەتی دۆلارە و ژمارەی نەرێنی واتە داواکاریی پاراستن لە بەرانبەر بەهێزبوونی یەن.",
+    "بەراوردکردنی ئەسکیووی دوو جووتارز بێ نەرمالکردن لەگەڵ نوسانی ATM.",
+    "بەکارهێنانی ئەسکیووی نەرێنی وەکو نیشانەی کاتدانانی داڕمان."
+   ],
+   "terms": [
+    [
+     "ریسک‌ریورسال (Risk Reversal)",
+     "جیاوازیی نوسانی ضمنیی بژاردەی کڕین و بژاردەی فرۆشتن بە دڵتای یەکسان و ماوەی پێگەیشتنی یەکسان؛ پێوەری لێژیی خەندەی نوسان."
+    ],
+    [
+     "باترفلای (Butterfly)",
+     "جیاوازیی تێکڕای نوسانی دوو باڵ لەگەڵ نوسانی ATM؛ پێوەری چەماوەی خەندەی نوسان و نرخی جووڵە گەورەکان لە هەردوو ئاراستەدا."
+    ],
+    [
+     "کری‌ترید (Carry Trade)",
+     "قەرزکردن بە ارزی قەرزکەم و سەرمایەگوزاریکردن لە ارزی قەرزبەرز بۆ بەدەستهێنانی جیاوازیی سوود، کە لەژێر مەترسیی ڕیسکی داڕمانی لەناکاردایە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2127,5 +2303,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:15:18+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:16:35+00:00"
+  }
  }
 }

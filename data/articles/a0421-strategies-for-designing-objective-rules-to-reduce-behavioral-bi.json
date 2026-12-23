@@ -424,6 +424,190 @@
      "برآورد بیش از حد دقت دانش خود که به معامله‌های زیاد و عملکرد ضعیف می‌انجامد."
     ]
    ]
+  },
+  "en": {
+   "title": "Strategies for Designing Objective Rules to Mitigate Behavioral Biases",
+   "dek": "Learn how to transform trading decisions into objective if-then rules, automated orders, and trading budgets to reduce the disposition effect, overtrading, and emotional reactions to extreme market fear; featuring laboratory evidence and calculations based on today's Bitcoin data.",
+   "sections": [
+    {
+     "h": "Market Context: The Longest Period of Extreme Fear in Index History",
+     "t": [
+      "According to FinanceFeeds, the Crypto Fear & Greed Index remained below 10 every day from December 4 to December 17, 2026—14 consecutive days, compared to the previous record of an eight-day single-digit streak in June 2022. Over the same period, Bitcoin rose 4.0 percent on December 17 to reach USD 45,702, yet Bitcoin ETFs experienced approximately USD 281.6 million in net outflows on December 16, with outflows over the last five sessions exceeding USD 1 billion.",
+      "On-chain data highlights this psychological pressure as well: according to Crypto Briefing, Bitcoin holders have been selling coins at a loss for 45 consecutive days, marking the third-longest period in the network's history, following the 58-day record at the bottom of the 2015 cycle and the 49-day period following the 2022 bottom.",
+      "Bitcoin closed at USD 48,033.77 on December 22, representing a one-day change of 6.63 percent and a one-year change of -45.8 percent. Ethereum stood at USD 1,546.79 on the same day, with a one-year change of -48.6 percent. Amid such volatility, real-time decision-making is more susceptible to bias than ever."
+     ]
+    },
+    {
+     "h": "Concept: Objective Rules Versus Real-Time Judgment",
+     "t": [
+      "An objective rule is a decision formulated prior to market entry, featuring measurable inputs and an output that remains identical for any other individual possessing the same data. Dawes, Faust, and Meehl (Science, 1989) termed these two approaches \"clinical judgment\" and the \"actuarial method,\" demonstrating through comparative research that the actuarial method is superior.",
+      "Disposition Effect: The tendency to sell winning positions prematurely while holding losing positions; an objective rule must separate the exit from human will.",
+      "Overconfidence and Overtrading: Excessive trading that increases costs and errors; an objective rule must incorporate a \"trading budget.\"",
+      "Precommitment: Fischbacher, Hoffmann, and Schudy demonstrated that the ability to precommit to automated stop-loss execution causally reduces the disposition effect, indicating that the form of rule execution is as important as its content."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Brokerage Accounts to the Laboratory",
+     "t": [
+      "Odean (Journal of Finance, 1998), examining records from 10,000 accounts at a discount brokerage, showed that investors exhibit a strong preference for realizing gains rather than losses, a pattern not justified by subsequent portfolio performance. He also reported that tax-motivated selling is most prevalent in December.",
+      "Barber and Odean (Journal of Finance, 2000), studying 66,465 households from 1991 to 1996, demonstrated that the most active traders earned an annual return of 11.4 percent, whereas the market returned 17.9 percent. The average household earned a 16.4 percent return with an annual portfolio turnover of 75 percent, attributing this underperformance to overconfidence.",
+      "Fischbacher, Hoffmann, and Schudy (Review of Financial Studies, 2017) showed in a controlled experiment that automated stop-loss and take-profit tools significantly reduce the disposition effect, whereas sales program \"reminders\" have no such effect. Practical takeaway: a rule that is merely recalled fails to be executed under pressure."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Five Components of an Objective Rule",
+     "t": [
+      "Trigger: A measurable condition such as a price level, percentage drawdown, or index value, rather than a \"sense of market weakness.\"",
+      "Automated Action: Stop-loss and take-profit levels established as orders placed at entry rather than notes or alerts; evidence from Fischbacher and colleagues highlights the difference between the two.",
+      "Position Sizing: Risk per trade defined as a fixed percentage of the account, with the stop-loss distance determining volume.",
+      "Trading Budget: A monthly limit on the number of trades and a mandatory waiting period following any loss to curb the overtrading documented by Barber and Odean.",
+      "Logging and Auditing: Every deviation from the rule must be recorded with a rationale and reviewed monthly; rule modifications should occur only outside trading hours and following testing."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The Cost of Overtrading and an Automated Rule for Bitcoin",
+     "t": [
+      "Step 1: The return gap between the most active households and the market in Barber and Odean's data is 6.5 percentage points per year, and the gap for the average household is 1.5 points.",
+      "Step 2: The compounding effect of this gap on a hypothetical USD 10,000 capital over five years: at a 1.114 multiplier, capital reaches USD 17,156.39, whereas at a 1.179 multiplier it reaches USD 22,780.80, resulting in a USD 5,624.41 difference.",
+      "Step 3: A hypothetical automated rule for entry at the December 17 price of USD 45,702: an 8 percent lower stop-loss at USD 42,045.84 and a 12 percent higher take-profit at USD 51,186.24, both placed as active orders.",
+      "Step 4: With Bitcoin closing at USD 48,033.77 on December 22, the floating profit on the position is 5.10 percent; neither order is triggered, and the rule requires no action regardless of how strong the temptation to \"lock in profits\" may be.",
+      "Step 5: Sizing: With a hypothetical account of USD 10,000 and a 1 percent risk (USD 100), and a stop-loss distance of USD 3,656.16, the permitted volume is 0.02735 BTC, valued at approximately USD 1,249.95.",
+      "Step 6: Why extreme fear is not an independent trigger: Following the single-digit streak of June 2022, Bitcoin rose 11.78 percent from approximately USD 20,723 on June 21 to July 21, but fell to USD 18,547 by September 21, which was 10.50 percent below the starting point."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Stop-loss orders in the 24/7 crypto market may execute with price slippage during severe spikes; Bitcoin's 6.63 percent one-day jump on December 22 indicates that stop-loss distances must account for actual volatility.",
+      "A rule overfitted to past data constitutes a new bias in itself; test stop-loss and take-profit thresholds out-of-sample and modify them exclusively during periodic reviews.",
+      "December is a month for tax-motivated selling, and the selling pressure on losing assets may temporarily distort prices; an objective rule must incorporate this seasonality in advance rather than in real time.",
+      "Stop-loss, take-profit, account, and risk percentages in the hypothetical example are illustrative and serve only to demonstrate the mechanism. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you defined entry and exit triggers with specific numerical values prior to entry?",
+    "Are stop-losses and take-profits placed as active orders rather than mere alerts?",
+    "Is the risk per trade maintained at a fixed percentage of the account?",
+    "Are a monthly trade limit and a post-loss waiting period defined?",
+    "Is every deviation from the rule logged with a rationale and reviewed monthly?"
+   ],
+   "mistakes": [
+    "Lowering the stop-loss order as the price approaches it.",
+    "Closing a winning position prematurely to \"lock in profits\" without a pre-determined trigger.",
+    "Using the Fear & Greed Index as an independent entry signal.",
+    "Modifying the rule mid-trade under emotional pressure."
+   ],
+   "terms": [
+    [
+     "Disposition Effect",
+     "The tendency to realize gains early while holding losses indefinitely."
+    ],
+    [
+     "Actuarial Judgment",
+     "Decision-making driven by pre-defined actuarial rules rather than intuitive judgment."
+    ],
+    [
+     "Precommitment",
+     "Precommitting to a future action before the decision moment arrives, such as placing an automated order."
+    ],
+    [
+     "Overconfidence",
+     "Overestimating one's knowledge accuracy, leading to excessive trading and poor performance."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتیژیییەکانی داڕشتنی ڕێسای بابەتی بۆ کەمکردنەوەی لادانە ڕفتارییەکان",
+   "dek": "فێر دەبن کە چۆن بڕیارە مەملەکەتییەکان بگۆڕن بۆ ڕێسای بابەتیی «ئەگەر-کەواتە»، فەرمانی خۆکار و بودجەی مەملەکە، بۆ ئەوەی کاریگەریی مەیلی، زۆر مەملەکەتکردن و کاردانەوەی هەستەکی بەرامبەر بە ترسی توندی بازاڕ کەم ببنەوە؛ بە بەڵگەی تاقیگەیی و ژمێرکاری لەسەر داتای ئەمڕۆی بیتکۆین.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: درێژترین ماوەی ترسی توند لە مێژووی پێوەرەکەدا",
+     "t": [
+      "بەپێی ڕاپۆرتی FinanceFeeds، پێوەری ترس و تامەزرۆیی کریپتۆ لە 4 تا 17ی کانوونی یەکەمی 2026 هەموو رۆژێک لەژێر 10دا بوو؛ 14 ڕۆژی بەدوای یەک، لە کاتێکدا ڕیکۆردی پێشوو بۆ ماوەی یەک ژمارەیی هەشت ڕۆژ بوو لە حوزەیرانی 2022. لە هەمان مەودادا بیتکۆین لە 17ی کانوونی یەکەمدا بە 4.0 درصد گەشە گەیشتە 45702 دلار، بەڵام سندوقەکانی ETFی بیتکۆین لە 16ی کانوونی یەکەمدا نزیکەی 281.6 ملیۆن دلار دەرچوونی خاوێنیان هەبوو و دەرچوونی پێنج دانیشتوونی کۆتایی لە 1 ملیار دلار تێپەڕی.",
+      "داتاکانی زنجیرەش هەمان پەستانی دەروونی نیشان دەدەن: بە گوتەی Crypto Briefing، خاوەنانی بیتکۆین 45 ڕۆژی بەدوای یەک کوینەکانیان بە زیان فرۆشتووە؛ سێیەم درێژترین ماوە لە مێژووی تۆڕەکەدا، دوای ڕیکۆردی 58 ڕۆژی لە بنکەی خولگەی 2015 و ماوەی 49 ڕۆژی دوای بنکەی 2022.",
+      "بیتکۆین لە 22ی کانوونی یەکەمدا لەسەر 48033.77 دلار داخرا؛ گۆڕانکاریی یەک ڕۆژیی 6.63 درصد و گۆڕانکاریی یەک ساڵیی -45.8 درصد. ئێتیریۆم هەمان ڕۆژ 1546.79 دلار بوو بە گۆڕانکاریی یەک ساڵیی -48.6 درصد. لەم جۆرە نوسانانەدا، بڕیاری لەپڕ لە هەموو کاتێک زیاتر لە مەترسیی لاداندایە."
+     ]
+    },
+    {
+     "h": "چەمک: ڕێسای بابەتی لە جیاتی دادوەریکردنی لەپڕ",
+     "t": [
+      "ڕێسای بابەتی بڕیارێکە کە پێش چوونەژوورەوە دەنووسرێت، داتاکانی چوونەژوورەوەی پێوانەکراون و دەرچووەکەی بۆ هەر کەسێکی تریش کە هەمان داتای هەیە یەکێکە. داوێز، فاوست و میل (Science، 1989) ئەم دوو ڕێبازەیان ناونا «دادوەریکردنی کلینیکی» و «ڕێبازی ئاماری (Actuarial)» و نیشانیان دا کە توێژینەوە بەراوردییەکان، سەروەریی ڕێبازی ئاماری پشتڕاست دەکەنەوە.",
+      "کاریگەریی مەیلی (Disposition Effect): مەیلی فرۆشتنی زووەوەی قازانجدارەکان و ڕاگرتنی زیانبەخشەکان؛ ڕێسای بابەتی دەبێت دەرچوون لە زیان لە ئیرادە جیا بکاتەوە.",
+      "زۆر متمانەخۆیی و زۆر مەملەکەتکردن: مەملەکەتی زۆر کە تێچوو و هەڵە بەرز دەکاتەوە؛ ڕێسای بابەتی دەبێت «بودجەی مەملەکە»ی هەبێت.",
+      "پەیمانی پێشوەختە (Precommitment): فیشباخێر، هۆفمان و شۆدی نیشانیان دا کە دەرفەتی پەیمانی پێشوەختە بۆ فرۆشتنی خۆکار لە زیاندا، کاریگەریی مەیلی بە شێوەیەکی هۆکارانە کەم دەکاتەوە؛ واتە شێوازی جێبەجێکردنی ڕێساکە هێندەی ناوەڕۆکەکەی گرنگە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە هەژمارەکانی کارگوزارییەوە تا تاقیگە",
+     "t": [
+      "ئۆدین (Journal of Finance، 1998) بە لێکۆڵینەوە لە تۆماری 10,000 هەژمار لە کارگوزارییەکی داشکاندندا نیشانی دا کە وەبەرهێنەران ئارەزوویەکی بەهێزیان بۆ بەدیهێنانی قازانج لە جیاتی زیان هەیە و ئەم نموونەیە بە ئەنجامی دواتری سەبەتە پاساو ناکرێت. ئەو هەروەها ڕاگەیاند کە فرۆشتن بە هانگەری باجی لە هەموو زیاتر لە کانوونی یەکەمدا دەبینرێت.",
+      "باربەر و ئۆدین (Journal of Finance، 2000) لە 66,465 خێزاندا لە درێژایی 1991 تا 1996 نیشانیان دا کە پڕمەملەکەتترین گروپ بەرهەمی ساڵانەی 11.4 درصدیان وەرگرت، لە کاتێکدا بازاڕ 17.9 درصد بەرهەمی دا. خێزانی ناوەند 16.4 درصد بەرهەم و گەڕانی ساڵانەی 75 درصدی سەبەتەی هەبوو و نووسەران زۆر متمانەخۆییان بە ڕونکەرەوەی ئەم ئەنجامە دانا.",
+      "فیشباخێر، هۆفمان و شۆدی (Review of Financial Studies، 2017) لە تاقیگەی کۆنترۆڵکراودا نیشانیان دا کە ئامرازی فرۆشتنی خۆکاری سنووری زیان و سنووری قازانج، کاریگەریی مەیلی بە شێوەیەکی بەرچاو کەم دەکاتەوە، بەڵام «بیرخەرەوە»ی بەرنامەی فرۆشتن هیچ کاریگەرییەکی لەو شێوەیەی نییە. پەیامی کرداری: ڕێسایەک کە تەنها بیر بخرێتەوە، لە کاتی پەستاندا جێبەجێ ناکرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج بەشی ڕێسایەکی بابەتی",
+     "t": [
+      "پەیکە: مەرجێکی پێوانەکراو وەک ئاستی نرخ، دروستبوونی دابەزین یان ژمارەی پێوەرێک؛ نەک «هەستی لاوازی بازاڕ».",
+      "کرداری خۆکار: سنووری زیان و سنووری قازانج بە شێوەی فەرمانی تۆمارکراو لە کاتی چوونەژوورەوەدا، نەک یادداشت یان ئاگادارکردنەوە؛ بەڵگەکانی فیشباخێر و هاوکاران جیاوازی ئەم دووانە نیشان دەدەن.",
+      "قەبارەی پێگە: مەترسیی هەر مەملەکەتدان بەشێکی جێگیری هەژمار و مەودای سنووری زیان قەبارەکە یەکلایی دەکاتەوە.",
+      "بودجەی مەملەکە: سەقفەی ژمارەی مەملەکە لە مانگێکدا و ماوەی چاوەڕوانی دوای هەر زیانێک، بۆ کۆنتڕۆڵکردنی زۆر مەملەکەتکردن کە باربەر و ئۆدین بەڵگەنامەیان بۆ کرد.",
+      "تۆمار و وردبینی: هەر لادانێک لە ڕێسا بە هۆکارەوە تۆمار بکرێت و مانگانە پێداچوونەوەی بۆ بکرێت؛ گۆڕانی ڕێسا تەنها لە دەرەوەی کاتژمێرەکانی مەملەکە و دوای تاقیکردنەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچووی زۆر مەملەکەتکردن و ڕێسایەکی خۆکار بۆ بیتکۆین",
+     "t": [
+      "هەنگاوی 1: کەلێنی بەرهەمی پڕمەملەکەتترین خێزانەکان و بازاڕ لە داتاکانی باربەر و ئۆدیندا 6.5 خاڵی سەدییە لە ساڵێکدا و کەلێنی خێزانی ناوەند 1.5 خاڵە.",
+      "هەنگاوی 2: کاریگەریی تێکەڵەی ئەم کەلێنە لەسەر سەرمایەی خەیاڵی 10000 دلاری لە پێنج ساڵدا: بە لێکدەرەوەی 1.114 سەرمایە دەگاتە 17156.39 دلار و بە لێکدەرەوەی 1.179 دەگاتە 22780.80 دلار؛ جیاوازییەکە 5624.41 دلارە.",
+      "هەنگاوی 3: ڕێسای خۆکاری خەیاڵی بۆ چوونەژوورەوە لە نرخی 17ی کانوونی یەکەم، واتە 45702 دلار: سنووری زیان 8 درصد نزمتر لە 42045.84 دلار و سنووری قازانج 12 درصد بەرزتر لە 51186.24 دلار، هەردووکیان بە شێوەی فەرمانی تۆمارکراو.",
+      "هەنگاوی 4: بە داخستنی 48033.77 دلاری 22ی کانوونی یەکەم، قازانجی مەلەنی پێگەکە 5.10 درصدە؛ هیچ کام لە دوو فەرمانەکە چالاک نەکراون و ڕێساکە هیچ کردارێکی ناوێت، هەرچەندە تاسەی «قوفڵکردنی قازانج» بەهێز بێت.",
+      "هەنگاوی 5: قەبارە: بە هەژماری خەیاڵی 10000 دلاری و مەترسیی 1 درصد، واتە 100 دلار، و مەودای سنووری زیانی 3656.16 دلار، قەبارەی ڕێگەپێدراو 0.02735 بیتکۆینە بە بەهای نزیکەی 1249.95 دلار.",
+      "هەنگاوی 6: بۆچی ترسی توند پەیکەیەکی سەربخۆ نییە: دوای ماوەی یەک ژمارەیی حوزەیرانی 2022، بیتکۆین لە نزیکەی 20723 دلار لە 21ی حوزەیران تا 21ی تەممووز 11.78 درصد بەرز بووەوە، بەڵام تا 21ی ئەیلوول دابەزی بۆ 18547 دلار کە 10.50 درصد لەژێر خاڵی دەستپێکەوە بوو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆیان لێ بپارێزرێت",
+     "t": [
+      "فەرمانی سنووری زیان لە بازاڕی شەو و رۆژی کریپتۆدا لە بازدانە توندەکاندا ڕەنگە بە خلیسکانی نرخەوە جێبەجێ بکرێت؛ بازدانی 6.63 درصدی یەک ڕۆژیی بیتکۆین لە 22ی کانوونی یەکەمدا نیشان دەدات کە مەودای سنووری زیان دەبێت لەگەڵ نوسانی ڕاستەقینەدا گونجاو بێت.",
+      "ڕێسایەک کە لەسەر داتای ڕابردوو زیاتر لە پێویست ڕێک بخرێت، خۆی لادانێکی نوێیە؛ ژمارەی سنووری زیان و سنووری قازانج لە دەرەوەی نموونەکە تاقی بکەرەوە و تەنها لە پێداچوونەوەی خولەییدا نگۆڕە.",
+      "کانوونی یەکەم مانگی فرۆشتنە بە هانگەری باجی و پەستانی فرۆشتنی زیانبەخشەکان ڕەنگە بۆ ماوەیەکی کاتی نرخەکان بگوازێتەوە؛ ڕێسای بابەتی دەبێت ئەم وەرزەییە پێشوەختە لەبەر چاو بگرێت، نەک لە کاتی ڕووداودا.",
+      "درصدی سنووری زیان، سنووری قازانج، هەژمار و مەترسی لە نموونە خەیاڵییەکەدا هەن و تەنها سازوکارەکە نیشان دەدەن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پەیکەی چوونەژوورەوە و دەرچوونەت بە ژمارەی دیاریکراو و پێش چوونەژوورەوە نووسیوە؟",
+    "سنووری زیان و سنووری قازانج بە شێوەی فەرمانی تۆمارکراون، نەک تەنها ئاگادارکردنەوە؟",
+    "مەترسیی هەر مەملەکەتدان بەشێکی جێگیری هەژمارە؟",
+    "سەقفەی ژمارەی مەملەکە لە مانگێکدا و ماوەی چاوەڕوانی دوای زیان دیاری کراوە؟",
+    "هەر لادانێک لە ڕێسا بە هۆکارەوە تۆمار دەکرێت و مانگانە پێداچوونەوەی بۆ دەکرێت؟"
+   ],
+   "mistakes": [
+    "گواستنەوەی سنووری زیان بۆ خوارتر کاتێک نرخەکە لێی نزیک دەبێتەوە.",
+    "داخستنی زووەوەی پێگەی قازانجدار بۆ «قوفڵکردنی قازانج» بێ پەیکەی پێشوەختە دیاریکراو.",
+    "بەکارهێنانی پێوەری ترس و تامەزرۆیی وەک نیشانەیەکی سەربخۆی چوونەژوورەوە.",
+    "گۆڕینی ڕێسا لە ناوەڕاستی مەملەکەدا، لەژێر پەستانی هەستدا."
+   ],
+   "terms": [
+    [
+     "Disposition Effect",
+     "مەیلی بەدیهێنانی زووەوەی قازانج و ڕاگرتنی درێژخایەنی زیان."
+    ],
+    [
+     "Actuarial Judgment",
+     "بڕیاردان بە ڕێسای ئاماریی پێشوەختە دیاریکراو لە جیاتی دادوەریکردنی تێگەیشتن."
+    ],
+    [
+     "Precommitment",
+     "پەیمان بە کردارێک لە داهاتوودا پێش گەیشتن بە کاتی بڕیار، وەک تۆمارکردنی فەرمانی خۆکار."
+    ],
+    [
+     "Overconfidence",
+     "خەمڵاندنی لەڕادەبەدەری وردی زانیاریی خۆت کە دەبێتە هۆی مەملەکەتی زۆر و ئەنجامی لاواز."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1591,5 +1775,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:26:16+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:26:27+00:00"
+  }
  }
 }

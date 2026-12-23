@@ -380,6 +380,95 @@
      "این یافته که ارز کشور با نرخ بهرهٔ بالاتر به‌طور میانگین به اندازهٔ تفاوت نرخ‌ها تضعیف نمی‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Bank of Japan After Yield Curve Control: Transmitting JGB Yields to USD/JPY",
+   "dek": "Understand how, following the end of Yield Curve Control (YCC), interest rate shocks in Japan transmit to USD/JPY, and how to quantify the yield spread, currency hedging cost, and implied forward rate using post-rate-hike data of December 18, 2026.",
+   "sections": [
+    {
+     "h": "Context: The Third Rate Hike of the Year and a Yen That Did Not Strengthen",
+     "t": [
+      "On December 18, 2026, the Bank of Japan (BoJ) raised its policy rate by 25 basis points to 1.50% with a 7-2 vote, reaching the highest level since 1995. However, USD/JPY returned to near 161.40 after touching approximately 160.916, and the 10-year Japanese Government Bond (JGB) yield rose by only 3.41 basis points to 2.6939%.",
+      "One week prior to the meeting, the 10-year yield had fallen for five consecutive sessions to reach 2.595% and traded around 2.55% on December 15, while a Reuters poll expected a 2% policy rate before the end of 2027. On December 16, the yen also dropped below 162 against the dollar, a level close to the range that prompted Japanese authorities to buy over 15 trillion yen in July.",
+      "In the site's data, USD/JPY closed at 161.684 on December 22, with a one-week change of -0.22 percent and a one-year change of +3.41 percent. The U.S. 10-year yield on December 21 was 5.02%."
+     ]
+    },
+    {
+     "h": "Concept: From Yield Peak to the Exchange Rate Channel",
+     "t": [
+      "During the Yield Curve Control (YCC) period, the BoJ kept the 10-year yield within the target range through unlimited fixed-price purchase operations. In such a regime, the pressure from rising global yields could not be absorbed in JGB prices and mainly appeared in the yield spread and consequently in the exchange rate.",
+      "On March 19, 2024, the Policy Board announced that the quantitative and qualitative monetary easing framework along with YCC and negative interest rates had \"fulfilled their roles,\" set the uncollateralized overnight call rate at around 0 to 0.1 percent, and continued JGB purchases at approximately 6 trillion yen per month. Since then, long-term yields float freely, and any shock has two channels: changes in the JGB yield itself, and changes in the U.S.-Japan yield spread transmitted to USD/JPY.",
+      "For a Japanese investor, the decision benchmark is not the raw yield of U.S. bonds; it is the yield after deducting the currency hedging cost, which is approximately equal to the difference in short-term rates between the two countries."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: The Forward Rate Puzzle and Time-Varying Risk Premia",
+     "t": [
+      "Fama (1984) in the Journal of Monetary Economics showed that both the risk premium and the expected spot rate in forward rates vary over time, \"most of the variation in forward rates is variation in expected premiums,\" and these two components are negatively correlated. Therefore, the interest rate differential alone is not a good predictor of the exchange rate path.",
+      "Engel (2016) in the American Economic Review documented two puzzles: countries with higher interest rates have higher expected returns on short-term deposits, and countries with higher real interest rates have stronger currencies than Uncovered Interest Rate Parity (UIP) suggests. This is precisely the situation of the dollar against the yen.",
+      "Hattori and Yoshida (2023) in the International Journal of Central Banking showed that fixed-price purchase operations for 10-year bonds effectively drive yields toward the target range. Removing this ceiling means part of the adjustment previously forced onto the exchange rate can now be absorbed in the JGB yield itself."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Indicators to Monitor Transmission",
+     "t": [
+      "Calculate the U.S.-Japan 10-year yield spread daily and read its change alongside the change in USD/JPY, rather than its level.",
+      "Compare U.S. bond yields after hedging costs with JGB yields; if lower, the incentive for Japanese capital repatriation strengthens.",
+      "Track demand at JGB auctions: in the December 3 10-year auction, competitive bids were 6,606.0 billion yen and accepted bids were 1,999.8 billion yen with an average yield of 2.779%.",
+      "Treat the Ministry of Finance's intervention red line separately from the interest rate channel; analysts consider it to be around the middle of the 160 range."
+     ]
+    },
+    {
+     "h": "Data Example Today: Yield Spread, Hedging Cost, and Implied Forward Rate",
+     "t": [
+      "1) 10-year yield spread: 5.02 minus 2.6939 equals 2.33 percentage points.",
+      "2) The Federal Reserve's target range after December 9 is 4 to 4.25 percent; its midpoint is 4.125 percent, and its difference from the BoJ's 1.50 percent rate is 2.625 percentage points. Al Jazeera reported this spread at around 2.75 units, which is consistent with the top of the range.",
+      "3) Approximate yield of U.S. 10-year bonds for a Japanese investor after currency hedging: 5.02 minus 2.625 equals 2.395 percent; that is, 0.30 percentage points lower than the JGB yield. This figure is approximate because the actual hedging cost also depends on contract maturity and the cross-currency basis.",
+      "4) One-year implied forward rate based on covered interest rate parity: 161.684 multiplied by (100 + 1.5) divided by (100 + 4.125) equals 157.61; meaning about 4.07 yen or -2.52 percent lower than the spot rate. This figure is not a forecast; it is merely the hedged price implied by rate differentials, and per Fama's finding, the future spot rate usually does not follow it.",
+      "5) Short-term sensitivity: The Japanese 10-year yield rose from 2.595% on December 11 to 2.6939% on December 18, representing an increase of 9.89 basis points; over roughly the same period, USD/JPY changed by -0.22 percent on a weekly basis. The raw ratio of -0.022 percent per basis point is small and indicates that the rise in Japanese yields has so far been absorbed more in the JGB curve than in the exchange rate.",
+      "6) Auction demand: The bid-to-cover ratio in the December 3 10-year auction was 3.30; meaning that despite the rate hike, domestic demand for JGBs remained strong at a yield close to 2.8%."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Foreign exchange intervention is a discrete risk: in July, after the yen crossed 163, coordinated purchases exceeding 15 trillion yen (approx. 96 billion USD) were carried out. Models based on yield spreads do not predict such jumps.",
+      "The numbers in this example combine different times: Japanese yields at midday on December 18, U.S. yields at the close on December 21, and the ECB reference exchange rate on December 22. The sensitivity ratio in section 5 is derived from one week of data and lacks statistical validity.",
+      "Relying on Uncovered Interest Rate Parity to predict the direction of the yen contradicts the evidence of Engel and Fama; time-varying risk premia can dominate rate differentials for months. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the U.S.-Japan 10-year yield spread daily and compare its change with the change in USD/JPY.",
+    "Estimate the hedging cost from policy rate differentials and compare the hedged yield with JGBs.",
+    "Track JGB auction results and the bid-to-cover ratio.",
+    "Consider past intervention levels as a discrete risk.",
+    "Synchronize the timing of all data to prevent spreads from stemming from asynchronous data."
+   ],
+   "mistakes": [
+    "Assuming that every BoJ rate hike automatically strengthens the yen.",
+    "Reading the implied forward rate as a forecast of the future exchange rate.",
+    "Comparing raw U.S. bond yields with JGBs without deducting currency hedging costs.",
+    "Ignoring the fact that after the end of YCC, part of the shock is absorbed within the JGB curve itself."
+   ],
+   "terms": [
+    [
+     "Yield Curve Control (YCC)",
+     "Central bank targeting of a specific maturity yield by purchasing bonds at a fixed price."
+    ],
+    [
+     "Covered Interest Parity",
+     "A relationship that derives the forward rate from the spot rate and the interest rate differential of two currencies."
+    ],
+    [
+     "Hedging Cost",
+     "The cost of currency risk hedging, which is approximately equal to the difference between the short-term rates of the two countries plus the cross-currency basis."
+    ],
+    [
+     "Uncovered Interest Parity Puzzle",
+     "The finding that the currency of the country with the higher interest rate does not depreciate on average by the rate differential."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1597,5 +1686,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:18:32+00:00"
+  }
  }
 }

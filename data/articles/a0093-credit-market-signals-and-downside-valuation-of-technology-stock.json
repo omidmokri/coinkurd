@@ -394,6 +394,174 @@
      "حساسیت ارزش سهام به تغییر نرخ تنزیل؛ برای شرکت‌های رشدی بزرگ‌تر است."
     ]
    ]
+  },
+  "en": {
+   "title": "Credit Market Signals and the Downside Valuation of Tech Equities",
+   "dek": "Learn how corporate bond spreads signal shifts in market risk appetite ahead of equities, and how to quantitatively measure the downside sensitivity of tech equities using bond yields, credit spreads, and a simple valuation model.",
+   "sections": [
+    {
+     "h": "Context: The Tech Rally with Tighter Spreads and 5% Yields",
+     "t": [
+      "The Nasdaq 100 closed at 27,897.92 on December 21, marking a 7.5% gain over the week and an 11.51% gain over the year. In the same week, the Nasdaq Composite rose 5.51%, while the U.S. 10-year Treasury yield surged to 4.99% and stood at 5.02% on December 21 according to website data.",
+      "In the credit market, the Option-Adjusted Spread (OAS) of U.S. high-yield bonds stood at 3.57% and investment-grade corporate bonds at 0.96% on December 21. Simultaneously, six major AI infrastructure buyers have added $403 billion in debt over the past year, and new bonds for refinancing are priced about 100 basis points higher than previous debt.",
+      "The question this article addresses is: when technology investment is increasingly debt-financed, which credit market signals should be read alongside the equity chart, and how much of growth equity value is wiped out by a spike in the cost of capital?"
+     ]
+    },
+    {
+     "h": "Concept: Equities and Bonds as Two Claims on a Balance Sheet",
+     "t": [
+      "Bondholders and shareholders both hold claims on a company's cash flow; the former has a capped upside and the latter has a floored downside. For this reason, the credit market is more sensitive to default risk and liquidity shortages, and changes in the risk capacity of intermediaries frequently appear in spreads first.",
+      "The credit spread has two components: a component that compensates for expected default probability, and a residual component known as the Excess Bond Premium. An increase in the second component means the market demands greater compensation for the same default risk; that is, the price of risk has risen, not just its quantity.",
+      "For technology equities, whose value is largely dependent on distant-future earnings, a rise in the price of risk has a multiplied effect; this is the concept of Equity Duration."
+     ]
+    },
+    {
+     "h": "Research Evidence: Excess Bond Premium and Credit Market Sentiment",
+     "t": [
+      "Gilchrist and Zakrajšek (2012) in the American Economic Review decomposed the credit spread into a component associated with each firm's expected default and a residual component, namely the excess bond premium. According to them, an increase in this premium reflects a contraction in the financial sector's risk-bearing capacity—a channel that transmits to equities as well.",
+      "López-Salido, Stein, and Zakrajšek (2017), using U.S. data from 1929 to 2015, showed that overheated credit market sentiment in year t-2 is associated with lower economic activity in years t and t+1; in year t, net debt issuance contracts while net equity issuance expands. Practical takeaway: very tight spreads are a risk in themselves, not a sign of security.",
+      "Matching Today: The 3.57% high-yield spread alongside rapid debt growth in the technology sector is the exact combination of \"cheap credit and heavy debt issuance\" that the second paper identifies as the precursor to a sentiment reversal. This is a historical pattern, not market timing."
+     ]
+    },
+    {
+     "h": "Analytical Framework: A Credit Dashboard for Tech Equities",
+     "t": [
+      "Track the level and four-week change in the OAS of high-yield and investment-grade bonds weekly; the direction of change is more important than the absolute level.",
+      "Construct the ratio of high-yield to investment-grade spreads; a rising ratio indicates the market is increasingly differentiating between strong and weak credit.",
+      "Monitor the volume and issuance cost of big-tech debt; the yield gap between new bonds and debt undergoing refinancing is a direct indicator of the cost of capital.",
+      "Compare the earnings yield (the inverse of the P/E ratio) with investment-grade bond yields and measure valuation sensitivity to rising discount rates (example in the next section).",
+      "Spread and equity divergence can persist for months; this dashboard is a risk-assessment tool, not an entry or exit timing signal."
+     ]
+    },
+    {
+     "h": "Real-Data Example: Valuation Sensitivity to a 100 Basis Point Rise in the Cost of Capital",
+     "t": [
+      "Step 1, Approximate Corporate Bond Yields: By summing the 10-year Treasury yield and OAS, the approximate high-yield bond yield is 8.59% and the investment-grade bond yield is 5.98%. The ratio of the two spreads is 3.72x.",
+      "Step 2, Earnings Yield: For a tech portfolio with an assumed forward P/E of 30, the earnings yield is 3.33%; that is 2.65 percentage points lower than the investment-grade bond yield and 5.26 points lower than high-yield bonds. In practice, the shareholder compensates for this gap through earnings growth expectations.",
+      "Step 3, Simple Model: In the constant growth model, the P/E equals 1 divided by (discount rate minus growth); thus, the implied gap between the discount rate and growth is 3.33%. If the discount rate rises by the exact 100 basis points that new bonds are priced higher, meaning 1 percentage point, and growth remains constant, the gap becomes 4.33% and the P/E drops to 23.09; representing a 23.03% decline in value.",
+      "Step 4, Smaller Shock: With an assumed 50 basis point increase, the gap is 3.83%, the P/E is 26.11, and the value decline is 12.97%. Half the shock produces more than half the effect; the reason is the high duration of growth equities."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Summing the 10-year Treasury yield and OAS is only an approximation; OAS is measured against the entire Treasury curve, and the duration of the bond index is not equal to 10 years.",
+      "The constant growth model is a severe oversimplification for companies with variable growth; the purpose of the example is to demonstrate the direction and magnitude of sensitivity, not to determine fair value or a price target. Furthermore, the VIX index at 17.0, following a 52.63% monthly drop, presents a calm picture that should not replace credit assessment.",
+      "A tight spread can remain tight for a long time and the equity rally can continue; using these signals for market timing without out-of-sample testing is an error. This is educational content, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have recorded the high-yield and investment-grade OAS with date and source.",
+    "I have calculated the four-week change in the spread, not just its level.",
+    "I have compared the equity earnings yield with bond yields.",
+    "I have calculated valuation sensitivity to small and large discount rate shocks.",
+    "I have observed the trend of tech sector debt issuance alongside the equity chart."
+   ],
+   "mistakes": [
+    "Interpreting tight spreads as the absence of risk.",
+    "Reading equity charts without examining the bond market of those same companies.",
+    "Assuming a linear effect of discount rates on growth equity valuations.",
+    "Converting a sensitivity scenario into a price target."
+   ],
+   "terms": [
+    [
+     "Option-Adjusted Spread (OAS)",
+     "The bond spread relative to the Treasury curve after removing the effect of embedded options in the bonds."
+    ],
+    [
+     "Excess Bond Premium",
+     "The portion of the credit spread that is not explained by expected default risk and reflects the risk-bearing capacity of the financial sector."
+    ],
+    [
+     "Equity Duration",
+     "The sensitivity of equity value to changes in the discount rate; it is higher for growth companies."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "سیگناڵەکانی بازاری قەرز و نرخاندنی دابەزینی پشکی تەکنەلۆجیا",
+   "dek": "فێربە کە چۆن سپریدی قەرزی کۆمپانیاکان زووتر لە پشکەکان، گۆڕانی توانای مەترسیگرتنی بازار نیشان دەدات و چۆن بە قازانجی قەرز، سپریدی قەرزی و مۆدێلێکی سادەی نرخاندن، هەستیاریی دابەزینی پشکی تەکنەلۆجیا بە شێوەی چەندایەتی بپێویت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: ڕالیی تەکنەلۆجیا بە سپریدی تەسک و قازانجی 5 سەدی",
+     "t": [
+      "نەزداک 100 لە 21ی کانوونی یەکەم لە 27897.92 یەکەدا داخرا؛ 7.5 سەد گەشە لە یەک هەفتەدا و 11.51 سەد لە ساڵێکدا. لە هەمان هەفتەدا نەزداک کۆمپۆزیت 5.51 سەد بەرز بووەوە، لە کاتێکدا قازانجی قەرزی 10 ساڵەی ئەمەریکا بۆ 4.99 سەد بەرز بووەوە و بە پێی داتای ماڵپەڕەکە لە 21ی کانوونی یەکەم لە 5.02 سەددا جێگیرە.",
+      "لە بازاری قەرزدا، سپریدی ڕێکخراو لەگەڵ هەڵبژاردە (OAS)ی قەرزی پڕقازانجی ئەمەریکا لە 21ی کانوونی یەکەم 3.57 سەد و سپریدی قەرزی کۆمپانیاکانی پلەی وەبەرهێنان 0.96 سەد بوو. لە هەمات کاتدا، شەش کڕیاری گەورەی ژێرخانی زیرەکیی دەستکرد لە ساڵێکدا 403 ملیار دۆلار قەرزیان زیاد کردووە و قەرزی نوێ بۆ دابینکردنەوەی دارایی بە نزیکەی 100 خاڵی بنچینە گرانتر لە قەرزی پێشوو نرخیان بۆ دەکرێت.",
+      "پرسیاری ئەم وتارە ئەوەیە: کاتێک وەربەرهێنانی تەکنەلۆجیا بە شێوەیەکی فراوان بە قەرز دابین دەکرێت، کام سیگناڵەکانی بازاری قەرز دەبێت لە تەنیشت چارتەی پشکەکانەوە بخوێنرێنەوە و بەرزبوونەوەیەک لە تێچووی سەرمایەدا چەندەی بەهای پشکی گەشەسەندوو لەناودەبات؟"
+     ]
+    },
+    {
+     "h": "چەمک: پشک و قەرز، دوو داواکاری لەسەر هاوسەنگییەک",
+     "t": [
+      "خاوەنی قەرز و پشکدار هەردووکیان داواکارییان لەسەر تێچووی نەخراوی کۆمپانیایەک هەیە؛ یەکەمیان سەقفەی قازانجی هەەیە و دووەمیان بنی زیانی هۆی ئەوەیە کە بازاری قەرز بەرانبەر بە مەترسیی نەدانەوە و کەمیی نەقدینە هەستیارترە و گۆڕانی توانای مەترسیگرتنی ناووەندەکان زۆر جار سەرەتا لە سپریددا دەردەکەوێت.",
+      "سپریدی قەرزی دوو بەشی هەیە: بەشێک کە ئەگەری چاوەڕوانکراوی نەدانەوە قەرەبوو دەکاتەوە و بەشی پاشماوە کە پێی دەڵێن قازانجی زیادەی قەرز (Excess Bond Premium). زیادبوونی بەشی دووەم واتە بازار بۆ هەمان مەترسیی نەدانەوە، قەرەبووی زیاتری دەوێت؛ واتە های مەترسی بەرز بووەوە، نەک تەنها بڕەکەی.",
+      "بۆ پشکی تەکنەلۆجیا کە بەشێکی گەورەی بەهایان بەستراوەتەوە بە قازانجی ساڵانی دوور، بەرزبوونەوەی های مەترسی کاریگەرییەکی فرەلایەنی هەیە؛ ئەمە هەمان چەمکی درێژخایەنی پشک (Equity Duration)ە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: قازانجی زیادەی قەرز و هەستەوەریی بازاری قەرز",
+     "t": [
+      "گیلکریست و زاکراشک (Gilchrist & Zakrajšek, 2012) لە American Economic Review دا سپریدی قەرزیان دابەش کرد بۆ بەشی پەیوەندیدار بە نەدانەوەی چاوەڕوانکراوی هەر کۆمپانیایەک و بەشێکی پاشماوە، واتە قازانجی زیادەی قەرز. بە گوێرەی ئەوان، زیادبوونی ئەم قازانجە نیشاردەرەوەی دابەزینی توانای مەترسیگرتنی کەرتی داراییە؛ کەناڵێک کە بۆ پشکەکانیش دەگوازرێتەوە.",
+      "لۆپێز-سالیدۆ، ئێستاین و زاکراشک (López-Salido, Stein & Zakrajšek, 2017) بە داتای ئەمەریکا لە 1929 تا 2015 نیشانیان دا کە هەستەوەریی گەرمی بازاری قەرز لە ساڵی t-2 دا لەگەڵ دابەزینی چالاکی ئابووری لە ساڵانی t و t+1 دا هاوڕێیە؛ لە ساڵی t دا بڵاوکردنەوەی خاوێنی قەرز کەم دەبێتەوە و بڵاوکردنەوەی خاوێنی پشک زیاد دەبێت. پەیامی کرداری: سپریدی زۆر تەسک خۆی مەترسییەکە، نەک نیشانەی ئارامی.",
+      "گونجاندن لەگەڵ ئەمڕۆدا: سپریدی پڕقازانجی 3.57 سەدی هاوکات لەگەڵ گەشەی خێرای قەرزی کەرتی تەکنەلۆجیا، هەمان تێکەڵەی «قەرزی هەرزان و بڵاوکردنەوەی قورسی قەرز»ە کە توێژینەوەی دووەم بە پێشەکی گەڕانەوەی هەستەوەریی دەزانێت. ئەمە مۆدێلێکی مێژووییە، نەک کاتدانان."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: داشبۆردی قەرزی بۆ پشکی تەکنەلۆجیا",
+     "t": [
+      "ئاست و گۆڕانی چوار هەفتەیی OASی قەرزی پڕقازانج و پلەی وەبەرهێنان هەموو هەفتەیەک تۆمار بکە؛ ئاراستەی گۆڕان لە ئاستی ڕەها گرنگترە.",
+      "ڕێژەی سپریدی پڕقازانج بۆ پلەی وەبەرهێنان دروست بکە؛ بەرزبوونەوەی ئەم ڕێژەیە واتە بازار لە نێوان قەرزی بەهێز و لاوازدا جیاکاریی زیاتری کردووە.",
+      "قەبارە و تێچووی بڵاوکردنەوەی قەرزی کۆمپانیا گەورەکانی تەکنەلۆجیا بەدواداچوون بکە؛ دووریی نرخی قەرزی نوێ لەگەڵ قەرزی لەژێر دابینکردنەوەدا، پێوەرێکی ڕاستەوخۆی تێچووی سەرمایەیە.",
+      "قازانجی سوودی پشک (پێچەوانەی P/E) لەگەڵ قازانجی قەرزی پلەی وەبەرهێنان بەراورد بکە و هەستیاریی بەها بە بەرزبوونەوەی ڕێژەی کەمکردنەوە بپێوە (نموونەی بەشی داهاتوو).",
+      "جیاوازیی سپرید و پشک دەتوانێت چەندین مانگ بەردەوام بێت؛ ئەم داشبۆردە ئامرازی پێوانەی مەترسییە، نەک سیگناڵی کاتدانانیچوونەژوورەوە یان دەرچوون."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەستیاریی بەها بە 100 خاڵی بنچینە بەرزبوونەوەی تێچووی سەرمایە",
+     "t": [
+      "هەنگاوی 1، قازانجی مەزەندەکراوی قەرزی کۆمپانیاکان: بە کۆکردنەوەی قازانجی 10 ساڵە و OAS، قازانجی مەزەندەکراوی قەرزی پڕقازانج 8.59 سەد و قەرزی پلەی وەبەرهێنان 5.98 سەد دەبێت. ڕێژەی دوو سپریدەکە 3.72 ئەوەندەیە.",
+      "هەنگاوی 2، قازانجی سوودی پشک: بۆ سەبەتەیەکی تەکنەلۆجیا بە P/E داهاتووی گریمانەیی 30، قازانجی سوود 3.33 سەد دەبێت؛ واتە 2.65 یەکی سەد کەمتر لە قازانجی قەرزی پلەی وەبەرهێنان و 5.26 یەکەی کەمتر لە قەرزی پڕقازانج. پشکدار لە کردەوەدا ئەم دوورییە بە چاوەڕوانی گەشەی قازانج قەرەبوو دەکاتەوە.",
+      "هەنگاوی 3، مۆدێلی سادە: لە مۆدێلی گەشەی جێگیردا، P/E یەکسانە بە 1 دابەشکراو بەسەر (ڕێژەی کەمکردنەوە کەمکردنەوەی گەشە)؛ کەواتە دووریی پەنهانی ڕێژەی کەمکردنەوە و گەشە 3.33 سەد دەبێت. ئەگەر ڕێژەی کەمکردنەوە بە ئەندازەی هەمان 100 خاڵی بنچینە کە قەرزی نوێ گرانتر نرخیان بۆ دەکرێت، واتە 1 یەکی سەد، بەرز ببێتەوە و گەشە بە جێگیری بمێنێتەوە، دوورییەکی 4.33 سەد و P/E دەبێتە 23.09؛ واتە دابەزینی 23.03 سەدیی بەها.",
+      "هەنگاوی 4، شووکی بچووکتر: بە بەرزبوونەوەی گریمانەیی 50 خاڵی بنچینە، دووری 3.83 سەد، P/E یەکسانە بە 26.11 و دابەزینی بەها 12.97 سەد دەبێت. نیوەی شووکەکە زیاتر لە نیوەی کاریگەرییەکە دروست دەکات؛ هۆکارەکەی درێژخایەنی بەرزی پشکی گەشەسەندوو دەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆیان لێ بپارێزیت",
+     "t": [
+      "کۆکردنەوەی قازانجی 10 ساڵە و OAS تەنها نزیککردنەوەیە؛ OAS بەرانبەر بە تەواوی چەماوەی گەنجینە دەژمێردرێت و درێژخایەنی شاخسی قەرز لەگەڵ 10 ساڵ یەکسان نییە.",
+      "مۆدێلی گەشەی جێگیر بۆ کۆمپانیاکان بە گەشەی گۆڕاو سادەکردنەوەیەکی توندە؛ ئامانجی نموونەکە نیشاندانی ئاراستە و قەبارەی هەستیارییە، نەک دیاریکردنی بەهای دادپەروەرانە یاخود ئامانجی نرخ. شاخسی VIXیش لە 17.0 و دوای 52.63 سەد دابەزینی مانگانە، وێنەیەکی ئارام دەدات کە دەبێت جێگەی پێوانەی قەرز نەگرێت.",
+      "سپریدی تەسک دەتوانێت بۆ ماوەیەکی درێژ تەسک بمێنێتەوە و ڕالیی پشک بەردەوام بێت؛ بەکارهێنانی کاتدانراوی ئەم سیگناڵانە بێ تاقیکردنەوەی دەرەکی هەڵەیە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "OASی پڕقازانج و پلەی وەبەرهێنانم لەگەڵ ڕێکەوت و سەرچاوە تۆمار کردووە.",
+    "گۆڕانی چوار هەفتەیی سپریدم هەژمار کردووە، نەک تەنها ئاستەکەی.",
+    "قازانجی سوودی پشکم لەگەڵ قازانجی قەرز بەراورد کردووە.",
+    "هەستیاریی بەهام بۆ شووکە بچووک و گەورەکانی ڕێژەی کەمکردنەوە هەژمار کردووە.",
+    "ڕەوتی بڵاوکردنەوەی قەرزی کەرتی تەکنەلۆجیام لە تەنیشت چارتەی پشکەکانەوە بینیوە."
+   ],
+   "mistakes": [
+    "لێکدانەوەی سپریدی تەسک وەک نەبوونی مەترسی.",
+    "خوندنەوەی چارتەی پشک بە بێ سەیرکردنی بازاری قەرزی هەمان کۆمپانیاکان.",
+    "هێڵی دانانی کاریگەریی ڕێژەی کەمکردنەوە لەسەر بەهای پشکی گەشەسەندوو.",
+    "گۆڕینی سیناریۆی هەستیاری بۆ ئامانجی نرخ."
+   ],
+   "terms": [
+    [
+     "Option-Adjusted Spread (OAS)",
+     "سپریدی قەرز بەرانبەر بە چەماوەی گەنجینە دوای لابردنی کاریگەریی هەڵبژاردە چێنراوەکان لە قەرزدا."
+    ],
+    [
+     "Excess Bond Premium",
+     "بەشێک لە سپریدی قەرزی کە بە مەترسیی نەدانەوەی چاوەڕوانکراو ڕوون ناکرێتەوە و توانای مەترسیگرتنی کەرتی دارایی نیشان دەدات."
+    ],
+    [
+     "Equity Duration",
+     "هەستیاریی بەهای پشک بە گۆڕانی ڕێژەی کەمکردنەوە؛ بۆ کۆمپانیا گەشەسەندووکان گەورەترە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2094,5 +2262,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:18:37+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:19:13+00:00"
+  }
  }
 }

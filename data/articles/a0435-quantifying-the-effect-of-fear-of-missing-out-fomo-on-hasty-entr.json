@@ -316,6 +316,160 @@
      "نسبت فاصلهٔ واقعی تا حد ضرر به فاصلهٔ برنامه‌ریزی‌شده؛ معیار ساده‌ای برای هزینهٔ ورود دیرهنگام."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Fear of Missing Out (FOMO) on Hasty Entries",
+   "dek": "Educational Guide on Quantifying the Cost of Hasty Entries: Learn how the deviation of the entry price from the planned point alters the risk of each trade and position sizing, and what retail investor behavior research says about attention-based buying.",
+   "sections": [
+    {
+     "h": "Single-Day Surge Amid Extreme Fear",
+     "t": [
+      "On December 22, 2026, Bitcoin closed up 6.63% at 48,033.77 Tether USD, bringing its weekly change to 8.41%, while the one-month change remains -21.6%. Ethereum also gained 11.99% over the week. Such short-term surges following a deep decline create classic conditions for hasty decisions.",
+      "Interestingly, the Crypto Fear and Greed Index was at a historical trough during this same period: the index hit 6 on December 4, and out of 3,225 daily readings, only about 7 have been recorded at or below the level of 6. On December 17, the index also stood at 8, marking its fourteenth consecutive day below 10, concurrently with Bitcoin rising 4% to around 45,700 USD. Therefore, a hasty entry is not necessarily the product of general \"greed\"; it can be an individual reaction to a large candle."
+     ]
+    },
+    {
+     "h": "FOMO as a Measurable Deviation from the Plan",
+     "t": [
+      "Fear Of Missing Out (FOMO) in trading can be operationally defined as follows: entering a trade after a rapid price movement at a point that was not defined in the pre-move plan. This definition allows the impact of FOMO to be measured using three metrics: \"planned slippage\", which is the distance between the actual entry price and the planned entry price, the change in the distance to the stop-loss, and the change in the rial or dollar risk of each trade.",
+      "The key point is that the stop-loss is typically tied to the price structure (a previous low or a scenario-invalidation level) and is not shifted with a late entry. Thus, every percent of price chasing is directly added to the stop-loss distance, and if the position size is not adjusted, the actual risk will be several times the planned risk."
+     ]
+    },
+    {
+     "h": "Attention-Based Buying and Its Cost in Research",
+     "t": [
+      "Barber and Odean, in their paper \"All That Glitters\", showed that retail investors are net buyers of attention-grabbing stocks because searching among thousands of options is difficult for them, and many only consider purchasing stocks that have previously caught their attention; in their phrasing, preferences come into play only after attention determines the choice set. Barber, Huang, Odean, and Schwarz, using Robinhood user data, showed that the average 20-day abnormal return for the most heavily bought stocks each day is -4.7%.",
+      "Odean, in examining 97,483 trades from 10,000 brokerage accounts between January 1987 and December 1993, found that the one-year average return of purchased securities was 3.3% lower than that of sold securities. In the cryptocurrency market, Kogan, Makarov, Niessner, and Schoar, using data from 200,000 retail traders on eToro, demonstrated that the exact same individuals who exhibit contrarian behavior in equities and gold follow a momentum-like strategy in cryptocurrencies; meaning that the behavioral tendency of price chasing is stronger in crypto."
+     ]
+    },
+    {
+     "h": "Three Simple Indicators to Measure the Cost of Hasty Entries",
+     "t": [
+      "Planned Slippage: (Actual Entry Price − Planned Entry Price) ÷ Planned Entry Price. Record this figure for every trade in your trading journal.",
+      "Risk Inflation Coefficient: Actual distance to stop-loss ÷ Planned distance to stop-loss. A coefficient above one means the position size must be reduced proportionally to keep the dollar risk constant.",
+      "Statistical Comparison: After at least several dozen trades, compare the returns of trades with positive planned slippage against trades executed according to the plan; this is the exact test that Odean performed for actual purchases and sales."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Entering After a 6.63% Candle",
+     "t": [
+      "The closing price of the day prior to the surge is derived from the one-day return: 48,033.77 divided by (1 + 6.63%) equals 45,047.14. Assume the trader's plan was to enter at 45,047.14 with a hypothetical stop-loss 3% lower; the stop-loss becomes 43,695.73 and its distance is 1,351.41 USD.",
+      "If this same trader enters at the closing price of 48,033.77 due to FOMO and keeps the stop-loss at that exact same level, the distance reaches 4,338.04 USD, or 9.03%. With a hypothetical capital of 10,000 USD and a hypothetical risk of 1% (100 USD), the planned position size was 0.0740 BTC, but to maintain the exact same risk on a late entry, it must be reduced to 0.0231 BTC.",
+      "If the position size is not adjusted and the same 0.0740 BTC is purchased, the loss upon triggering the stop-loss is 321.01 USD; meaning the actual risk is 3.21 times the planned risk. The risk inflation coefficient is precisely this number and demonstrates how a 6.63% candle turns a one-percent trade into an approximately three-percent trade."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The evidence by Barber et al. and Odean is derived from the US stock market; one cannot directly generalize the -4.7% or 3.3% figures to Bitcoin. What transfers over is the mechanism: purchasing following attention-grabbing is, on average, associated with weaker subsequent returns.",
+      "General market fear (Fear and Greed Index at 6 to 8) does not prevent individual hasty behavior and should not be taken as a sign that an entry is safe. The practical rule is that every out-of-plan entry must be evaluated with the risk inflation coefficient prior to placing the order, and the position size must be reduced accordingly. This content is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Write down the entry price, stop-loss, and position size before price movement occurs.",
+    "Calculate the planned slippage as a percentage prior to any out-of-plan entry.",
+    "Calculate the risk inflation coefficient and reduce the position size proportionally.",
+    "Tag hasty trades in your trading journal and evaluate their returns separately.",
+    "Define a fixed time interval for yourself prior to making a decision following large candles."
+   ],
+   "mistakes": [
+    "Keeping the trade volume constant while the stop-loss distance has multiplied.",
+    "Moving the stop-loss upward simply so that the apparent risk remains small.",
+    "Equating general market fear with the safety of an individual entry.",
+    "Directly generalizing figures from stock market research to cryptocurrencies without testing."
+   ],
+   "terms": [
+    [
+     "FOMO (Fear Of Missing Out)",
+     "Entering a trade after a rapid price movement at a point that was not defined in the prior plan."
+    ],
+    [
+     "Attention-Induced Trading",
+     "A trade driven more by an asset capturing attention in the news or top-traded lists than by analysis."
+    ],
+    [
+     "Risk Inflation Factor",
+     "The ratio of the actual distance to the stop-loss to the planned distance; a simple metric for the cost of late entry."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەریی ترسی لەدەستدانی هەلی بازرگانی (FOMO) لەسەر چوونەژوورەوەی خێرا",
+   "dek": "فێرکاریی کەمکردنەوەی تێچووی چوونەژوورەوەی خێرا: فێر دەبن کە چۆن دووریی نرخی چوونەژوورەوە لە خاڵی بەرنامەبۆکراو، مەترسیی هەر مامەڵەیەک و قەبارەی پۆزیشن دەگۆڕێت و توێژینەوەکانی ڕفتاری سەرمایەگوزارانی خشتەیی دەربارەی کڕینی پشتبەستوو بە سەرنج چ دەڵێن.",
+   "sections": [
+    {
+     "h": "بەرزبوونەوەی یەکڕۆژە لەناو ترسی قووڵدا",
+     "t": [
+      "بیتکۆین لە ڕۆژی 22ی کانوونی یەکەمی 2026 بە بەرزبوونەوەی 6.63 لەسەد لەسەر 48033.77 دۆلاری تەتەر داخرا و گۆڕانکاریی هەفتەییی گەیشتە 8.41 لەسەد، لە کاتێکدا گۆڕانکاریی مانگانە هێشتا -21.6 لەسەد دەبێت. ئاتەریۆمیش لە ماوەی یەک هەفتەدا 11.99 لەسەد بەرز بووەوە. ئەم جۆرە بەرزبوونەوە خێرایانە دوای داڕمانێکی قووڵ، زەمینەی کلاسیکی بۆ بڕیارە خێراکان دەڕەخسێنن.",
+      "سەیر ئەوەیە کە پێوەری ترس و چاونۆڕیی کریپتۆ لە هەمان ماوەدا لە نزمترین ئاستی مێژووییدا بوو: ئەم پێوەرە لە ڕۆژی 4ی کانوونی یەکەم گەیشتە 6 و لە کۆی 3225 خوێندنەوەی ڕۆژانەی تەنها نزیکەی 7 خوێندنەوە لە ئاستی 6 یان نزمتردا تۆمار کراون. لە ڕۆژی 17ی کانوونی یەکەمیشدا پێوەرەکە لەسەر 8 وەستا و چواردەهەمین ڕۆژی بەدوای یەکی لەژێر 10دا تۆمار کرد، هاوکات لەگەڵ گەشەی 4 لەسەدیی بیتکۆین تاوەکو نزیکەی 45700 دۆلار. کەواتە چوونەژوورەوەی خێرا بە ناچاری بەرهەمی «چاونۆڕی» گشتی نییە؛ بەڵکو دەکرێت کاردانەوەیەکی تاکەکەسی بێت بەرامبەر بە مۆمێکی گەورە."
+     ]
+    },
+    {
+     "h": "دیاردەی FOMO وەک لادانێکی پێوانەکراو لە بەرنامە",
+     "t": [
+      "ترسی لەدەستدانی هەلی بازرگانی (Fear Of Missing Out) لە بازرگانیکردندا دەکرێت بە شێوەیەکی کردەیی بەم جۆرە پێناسە بکرێت: چوونەژوورەوە بۆ ناو مامەڵە دوای جووڵەیەکی خێرای نرخ، لەو خاڵەی کە لە بەرنامەی پێش جووڵەکەدا پێناسە نەکرابوو. ئەم پێناسەیە ڕێگە دەدات کاریگەریی FOMO بە سێ ژمارە هەڵسەنگێنرێت: «لادانی بەرنامەیی» واتە دووریی نرخی چوونەژوورەوەی ڕاستەقینە لە نرخی چوونەژوورەوەی بەرنامەبۆکراو، گۆڕانی دووریی هەتا خاڵی زەرەربردن، و گۆڕانی مەترسیی ڕیاڵی یان دۆلاریی هەر مامەڵەیەک.",
+      "خاڵی سەرەکی ئەوەیە کە خاڵی زەرەربردن بە معمول بە پێکهاتەی نرخەوە (بنکەی پێشوو یان ئاستی پووچەڵکردنەوەی سیناریۆ) گرێ دراوە و بە چوونەژوورەوەی دواکەوتوو ناگوازرێتەوە. کەواتە هەر لەسەدەیەک لە بەدواداچوونی نرخ، ڕاستەوخۆ دەچێتە سەر دووریی خاڵی زەرەربردن و ئەگەر قەبارەی پۆزیشن ڕێک نەخرێت، مەترسیی ڕاستەقینە چەند ئەوەندەی مەترسیی بەرنامەبۆکراو دەبێت."
+     ]
+    },
+    {
+     "h": "کڕینی پشتبەستوو بە سەرنج و تێچووەکەی لە توێژینەوەکاندا",
+     "t": [
+      "باربەر و ئۆدیان لە وتاری «All That Glitters» نیشانیان دا کە سەرمایەگوزارانی خشتەیی کڕیاری خاوێن پشکنینی پشکە سەرنجڕاکێشەکانن، چونکە گەڕان لەنێوان هەزاران هەڵبژاردەدا بۆیان قورسە و زۆر کەس تەنها ئەو پشکانە بۆ کڕین لە بەرچاو دەگرن کە پێشتر سەرنجیان ڕاکێشاوە؛ بە واتای ئەوان، ئارەزووەکان پاش ئەوەی سەرنج کۆمەڵەی هەڵبژاردن دیاری دەکات دێنە ناو کارەوە. باربەر، هوانگ، ئۆدیان و شوارز لە داتای بەکارهێنەرانی رۆبینهۆددا نیشانیان دا کە تێکڕای قازانجی نامۆ بۆ ماوەی 20 ڕۆژ بۆ زۆرترین پشکی کڕراوی هەر ڕۆژێک -4.7 لەسەد دەبێت.",
+      "ئۆدیان لە لێکۆڵینەوەی 97483 مامەڵە لە 10000 هەژماری بریوکاریدا لە نێوان کانوونی دووەمی 1987 بۆ کانوونی یەکەمی 1993 بۆی دەرکەوت کە تێکڕای قازانجی یەکساڵەی ئەو پشک و کاغەزانەی کڕدراون 3.3 لەسەد کەمترە لەو پشک و کاغەزانەی فرۆشراون. لە بازاڕی دراوە دیجیتاڵییەکاندا، کۆگان، ماکارۆڤ، نیێسنەر و شۆار داتای 200000 بازرگانی خشتەیی eToroیان بەکارهێنا و نیشانیان دا کە ئەو کەسە خۆیانەی لە پشک و زێڕدا ڕفتاری پێچەوانەی ڕەوت ئەنجام دەدەن، لە دراوە دیجیتاڵییەکاندا شوێنڕێگایەک لە شێواز مومێنتەم دەکەون؛ واتە زەمینەی ڕفتاریی بەدواداچوونی نرخ لە کریپتۆدا بەهێزترە."
+     ]
+    },
+    {
+     "h": "سێ پێوەری ساکار بۆ هەڵسەنگاندنی تێچووی چوونەژوورەوەی خێرا",
+     "t": [
+      "لادانی بەرنامەیی: (نرخی چوونەژوورەوەی ڕاستەقینە − نرخی چوونەژوورەوەی بەرنامە) ÷ نرخی چوونەژوورەوەی بەرنامە. ئەم ژمارەیە بۆ هەر مامەڵەیەک لە دەفتەری مامەڵەکاندا تۆمار بکەن.",
+      "ڕێژەی هەڵاوسانی مەترسی: دووریی ڕاستەقینە هەتا خاڵی زەرەربردن ÷ دووریی بەرنامەبۆکراو هەتا خاڵی زەرەربردن. ڕێژەی سەروو یەک واتە قەبارەی پۆزیشن دەبێت بە هەمان ڕێژە بچووک بکرێتەوە بۆ ئەوەی مەترسیی دۆلاری بە جێگیری بمێنێتەوە.",
+      "بەراوردی ئاماری: پاش کەمتر لە چەند دەیەی مامەڵە، قازانجی مامەڵەکان لەگەڵ لادانی بەرنامەیی ئەرێنی لەگەڵ مامەڵەکان بەپێی بەرنامە بەراورد بکەن؛ ئەمە هەمان ئەو تاقیکردنەوەیەیە کە ئۆدیان بۆ کڕین و فرۆشتنە ڕاستەقینەکان ئەنجامی دا."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: چوونەژوورەوە دوای مۆمی 6.63 لەسەدی",
+     "t": [
+      "نرخی داخستنی ڕۆژی پێش بەرزبوونەوە لە قازانجی یەکڕۆژە بەدەست دێت: 48033.77 دابەش لەسەر (1 + 6.63 لەسەد) یەکسانە بە 45047.14. دابنێ کە بەرنامەی بازرگان چوونەژوورەوەیە لە 45047.14 بە خاڵی زەرەربردنی خەیاڵی 3 لەسەد نزمتر؛ خاڵی زەرەربردن دەبێتە 43695.73 و دوورییەکەی دەبێتە 1351.41 دۆلار.",
+      "ئەگەر ئەم بازرگانە بەهۆی FOMOوە لە نرخی داخستنی 48033.77 بچێتە ژوورەوە و خاڵی زەرەربردن لەسەر هەمان ئاست بهێڵێتەوە، دوورییەکە دەگاتە 4338.04 دۆلار واتە 9.03 لەسەد. بە سەرمایەی خەیاڵی 10000 دۆلار و مەترسیی خەیاڵی 1 لەسەد (100 دۆلار)، قەبارەی پۆزیشنی بەرنامەبۆکراو 0.0740 بیتکۆین بوو، بەڵام بۆ پاراستنی هەمان مەترسی لە چوونەژوورەوەی دواکەوتوودا دەبێت بۆ 0.0231 بیتکۆین کەم بکرێتەوە.",
+      "ئەگەر قەبارەی پۆزیشن ڕێک نەخرێت و هەمان 0.0740 بیتکۆین بکڕدرێت، زیانەکە لە حاتی چالاکبوونی خاڵی زەرەربردنیدا 321.01 دۆلارە؛ واتە مەترسیی ڕاستەقینە 3.21 ئەوەندەی مەترسیی بەرنامەبۆکراو دەبێت. ڕێژەی هەڵاوسانی مەترسی بە تەواوی هەمان ئەم ژمارەیەیە و نیشان دەدات کە چۆن مۆمێکی 6.63 لەسەدی مامەڵەیەکی یەک لەسەدی دەکاتە مامەڵەیەک کە نزیکەی سێ لەسەدییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بە دوور بگرین",
+     "t": [
+      "بەڵگەکانی باربەر و هاوکارانی و ئۆدیان لە بازاڕی پشکی ئەمەریکا بەدەست هاتوون؛ ناتوانرێت ژمارەی -4.7 لەسەد یاخود 3.3 لەسەد بە شێوەیەکی ڕاستەوخۆ بۆ بیتکۆین بگوازرێتەوە. ئەوەی دەگوازرێتەوە میکانیزمەکەیە: کڕین پاش ڕاکێشانی سەرنج، بە تێکڕا لەگەڵ قازانجی دواتری لاوازتردا هاوڕێ بووە.",
+      "ترسی گشتیی بازاڕ (پێوەری ترس و چاونۆڕی لە 6 هەتا 8) ڕێگری لە ڕفتاری خێرای تاکەکەسی ناکات و دەبێت ئەوە بە نیشانەی سەلامەتیی چوونەژوورەوە نەبینرێت. ڕێسای کردەیی ئەوەیە کە هەر چوونەژوورەوەیەکی دەرەوەی بەرنامە، پێش تۆمارکردنی داواکاری، بە ڕێژەی هەڵاوسانی مەترسی هەڵسەنگێندرێت و قەبارەی پۆزیشن بە شێوازێکی هاوسەنگ لەگەڵیدا بچووک بکرێتەوە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی چوونەژوورەوە، خاڵی زەرەربردن و قەبارەی پۆزیشن پێش جووڵەی نرخ بنووسن.",
+    "پێش هەر چوونەژوورەوەیەکی دەرەوەی بەرنامە، لادانی بەرنامەیی بە لەسەد هەژمار بکەن.",
+    "ڕێژەی هەڵاوسانی مەترسی هەژمار بکەن و قەبارەی پۆزیشن بە هەمان ڕێژە بچووک بکەنەوە.",
+    "مامەڵە خێراکان لە دەفتەری مامەڵەکاندا نیشانە بکەن و قازانجیان بە جیا هەڵسەنگێنن.",
+    "دوای مۆمە گەورەکان، ماوەیەکی زەمینیی جێگیر پێش بڕیاردان بۆ خۆتان پێناسە بکەن."
+   ],
+   "mistakes": [
+    "بە جێگیر هێشتنی قەبارەی مامەڵە لە کاتێکدا دووریی خاڵی زەرەربردن چەند ئەوەندە بووە.",
+    "گواستنەوەی خاڵی زەرەربردن بەرەو ژوورەوە تەنها بۆ ئەوەی مەترسیی ڕوکەش بچووک بمێنێتەوە.",
+    "بەیەکزانینی ترسی گشتیی بازاڕ لەگەڵ سەلامەتیی چوونەژوورەوەی تاکەکەسی.",
+    "گواستنەوەی ڕاستەوخۆی ژمارەکانی توێژینەوەکانی بازاڕی پشک بۆ سەر دراوە دیجیتاڵییەکان بێ تاقیکردنەوە."
+   ],
+   "terms": [
+    [
+     "FOMO (Fear Of Missing Out)",
+     "چوونەژوورەوە بۆ ناو مامەڵە دوای جووڵەی خێرای نرخ لەو خاڵەی کە لە بەرنامەی پێشوودا پێناسە نەکرابوو."
+    ],
+    [
+     "Attention-Induced Trading",
+     "مامەڵەیەک کە زیاتر لە شیکاری، لە ڕاکێشانی سەرنجی سامانێک لە هەواڵەکان یان لیستە پڕمامەڵەکانەوە سەرچاوە دەگرێت."
+    ],
+    [
+     "Risk Inflation Factor",
+     "ڕێژەی دووریی ڕاستەقینە هەتا خاڵی زەرەربردن بۆ دووریی بەرنامەبۆکراو؛ پێوەرێکی ساکار بۆ تێچووی چوونەژوورەوەی دواکەوتوو."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1479,5 +1633,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:14:23+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:14:25+00:00"
+  }
  }
 }

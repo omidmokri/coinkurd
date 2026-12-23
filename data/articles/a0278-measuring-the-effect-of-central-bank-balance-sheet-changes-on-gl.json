@@ -403,6 +403,178 @@
      "کانال ریسک‌پذیری؛ انتقال سیاست پولی از طریق تغییر اهرم و ریسک‌پذیری بانک‌ها و جریان اعتبار فرامرزی."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the Impact of Central Bank Balance Sheet Changes on Global Liquidity",
+   "dek": "A guide to quantifying the impact of the central bank balance sheet on liquidity: from separating reserves and autonomous factors in the H.4.1 report to the term premium channel and the dollar channel, with a step-by-step calculation using this week's data.",
+   "sections": [
+    {
+     "h": "Context: The Return of Treasury Purchases in a Rate-Hike Week",
+     "t": [
+      "On December 9, 2026, the Federal Reserve raised the target range for the federal funds rate by a quarter of a percentage point, while simultaneously clarifying that the policy of maintaining \"Ample Reserves\" in the banking system continues. The new upper bound of the range is 4.25%. Two days later, the Federal Reserve Bank of New York announced that from December 14 to January 14, it would purchase approximately $10 billion in short-term Treasury bills as part of \"Reserve Management Purchases\" (RMP), ending a pause that had begun in mid-August; these purchases are accompanied by $12.4 billion in maturity replacement purchases.",
+      "Thus, the market faced two seemingly contradictory messages in one week: monetary policy became more restrictive, but the balance sheet returned to a growth path. This is the question of this article: how can one measure the impact of a central bank's balance sheet change on liquidity, separate from the interest rate effect?",
+      "In the site's data, the U.S. 10-year Treasury yield was recorded at 5.02% on December 21, the Dollar Index at 106.16 units with an annual growth of 7.85%, and the S&P 500 at 7349.16 units with an annual growth of 8.48%."
+     ]
+    },
+    {
+     "h": "Concept: Balance Sheet, Reserves, and Autonomous Factors",
+     "t": [
+      "Every purchase of securities by the central bank is recorded on the asset side of the balance sheet, and on the liability side, it essentially appears as Reserve Balances. However, not all asset growth reaches reserves; \"Autonomous Factors\" such as the Treasury General Account (TGA) and Reverse Repurchase Agreements (RRP) absorb a portion of it. For this reason, market analysts often calculate a metric called \"Net Liquidity\": total assets minus TGA minus RRP. This metric is not an official statistic and is merely an operational approximation.",
+      "From a global perspective, the transmission channel is not just the amount of reserves. Bruno and Shin (2015) showed that the adjustment of bank leverage is the \"pivot\" of the monetary transmission mechanism through risk-taking, and a contractionary U.S. monetary policy shock reduces cross-border bank capital flows and is associated with a strengthening dollar. Therefore, global liquidity is a function of two variables: the volume of base money and the price of the dollar and credit."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Risk Premium Channel and the Dollar Channel",
+     "t": [
+      "Gagnon, Raskin, Remache, and Sack (2011), in their examination of the Federal Reserve's Large-Scale Asset Purchases (LSAP) after 2008, found that these purchases created \"economically meaningful and long-lasting\" reductions in long-term rates, even for securities not in the purchase program, and this reduction \"mainly reflected lower risk premiums, including the term premium,\" rather than expectations of lower short-term rates.",
+      "An important conclusion for measurement is that purchasing long-term securities works by removing term risk from the market. Today's RMP is the purchase of short-term Treasury bills, which does not have significant term risk; therefore, one should not expect an effect on the 10-year yield of the same magnitude as LSAP. Its primary effect is on the level of reserves and the overnight money market.",
+      "Bruno and Shin also showed that U.S. monetary contraction is associated with a reduction in cross-border bank capital flows and a strengthening of the dollar. This finding explains why balance sheet growth does not necessarily lead to a weakening of the dollar when the policy rate is rising simultaneously."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps for Measurement",
+     "t": [
+      "Step One, Decomposition: Break down the change in total assets into the change in reserves and the change in autonomous factors (TGA, RRP, currency in circulation). If assets rise but the TGA rises by the same amount, the liquidity available to banks has not changed.",
+      "Step Two, Scale: Measure the size of each program relative to the total balance sheet and relative to previous programs; an absolute figure of $10 billion has no meaning without a denominator.",
+      "Step Three, Maturity: Determine in which part of the curve the purchase is taking place. Short-term purchases mainly affect the money market, and long-term purchases affect the term premium.",
+      "Step Four, Dollar Price: Read the balance sheet change alongside the policy rate path and the Dollar Index, because global liquidity is transmitted through the dollar credit channel."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Net Liquidity in the H.4.1 Report",
+     "t": [
+      "Step 1, Net Liquidity: According to the H.4.1 report for Wednesday, December 16, total assets were $6,749,679 million, the TGA was $924,399 million, and the RRP was $339,458 million. Net liquidity is $5,485,822 million, or about $5.49 trillion.",
+      "Step 2, Reserve Share: Bank reserves on the same day were $2,919,473 million, meaning 43.25% of total assets. In one year, total assets grew by $192,818 million, but the weekly average of reserves only rose by $36,669 million; meaning about 19.02% of asset growth reached reserves. This comparison is approximate because one is a Wednesday figure and the other is a weekly average.",
+      "Step 3, RMP Scale: The $10 billion one-month purchase is equal to 0.148% of total assets and is only 25% of the $40 billion pace at the start of the program in December 2025. The total gross purchase for this period with maturity replacements is $22.4 billion, but only $10 billion of it expands the balance sheet.",
+      "Step 4, Growth Scenario: If, according to the report's estimate, the $6.7 trillion in assets grow by between $100 and $200 billion due to RMP, the increase will be between 1.49% and 2.99%; while the Dollar Index has risen by 7.85% in one year. This means that balance sheet growth at this scale has not been sufficient to neutralize the rate and dollar channel."
+     ]
+    },
+    {
+     "h": "Execution Risk and Mistakes to Avoid",
+     "t": [
+      "Causality Error: The correlation between net liquidity and stock indices in certain periods does not mean a stable causal relationship. In this same data, the S&P 500 has grown by 8.48% in one year, while the policy rate has risen; the factors of corporate earnings and valuation cannot be explained by a single balance sheet metric.",
+      "Measurement Error: The weekly change in the TGA average was -$17,843 million; the weekly fluctuation of autonomous factors can be larger than the size of the total monthly RMP purchase. Therefore, do not confuse weekly changes with structural changes and always keep the weekly average and the Wednesday figure separate.",
+      "Generalization Error: The findings of the LSAP period were obtained under zero-rate conditions, and today's purchase of short-term bills does not have the same mechanism. Furthermore, global liquidity also depends on the balance sheets of other central banks and dollar credit. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Read total assets, reserves, TGA, and RRP from the same report and the same type of figure (Wednesday or weekly average).",
+    "State the size of each purchase program relative to the total balance sheet and previous programs.",
+    "Specify the maturity of the purchased securities: short-term or long-term.",
+    "View the balance sheet change alongside the policy rate decision of the same period.",
+    "Monitor the reaction of the Dollar Index and the 10-year yield as global transmission channels."
+   ],
+   "mistakes": [
+    "Equating every increase in central bank assets with an increase in bank liquidity, without deducting autonomous factors.",
+    "Comparing short-term RMP with the large-scale long-term bond purchases of the zero-rate era.",
+    "Ignoring the direction of the policy rate and the price of the dollar when interpreting balance sheet growth.",
+    "Converting the unofficial net liquidity metric into a market timing signal."
+   ],
+   "terms": [
+    [
+     "Reserve Management Purchases (RMP)",
+     "Federal Reserve purchase of short-term Treasury bills to maintain reserves at an ample level, not to stimulate the economy."
+    ],
+    [
+     "Treasury General Account (TGA)",
+     "The U.S. Treasury's current account at the Federal Reserve; its increase reduces bank reserves."
+    ],
+    [
+     "Term Premium",
+     "Term premium; the additional yield that an investor requires for holding long-term securities instead of continuously rolling over short-term securities."
+    ],
+    [
+     "Risk-Taking Channel",
+     "Risk-taking channel; the transmission of monetary policy through changes in bank leverage, risk-taking, and cross-border credit flows."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی گۆڕانکارییەکانی باڵانسی بانکی ناوەندی لەسەر نەختینەی جیهانی",
+   "dek": "فێربوونی پێوانەکردنی کاریگەریی باڵانسی بانکی ناوەندی لەسەر نەختینە: لە جیاکردنەوەی یەدەگەکان و هۆکارە سەربەخۆکان لە ڕاپۆرتی H.4.1 تا کەناڵی پاداشتی ماوەی مانەوە و کەناڵی دۆلار، بە ئەژمارکردنی هەنگاو بە هەنگاو لەسەر داتاکانی ئەم هەفتەیە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: گەڕانەوەی کڕینی بەڵگەنامەکانی خەزێنە لە هەفتەی بەرزکردنەوەی سوود",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە ٩ی دیسەمبەری ٢٠٢٦ مەودای ئامانجی سوودی فیدراڵی بە چارەکێکی یەکەی سەدی بەرز کردەوە و هاوکات جەختی کردەوە کە سیاسەتی «پاراستنی یەدەگی پێویست» (Ample Reserves) لە سیستەمی بانکیدا بەردەوامە. لوتکەی نوێی مەوداکە ٤.٢٥٪یە. دوو ڕۆژ دواتر، فیدراڵ ڕیزێڤی نیویۆرک ڕایگەیاند لە ١٤ی دیسەمبەر تا ١٤ی ژانویە نزیکەی ١٠ ملیار دۆلار بەڵگەنامەی خەزێنەی کورتخایەن لە چوارچێوەی «کڕین بۆ بەڕێوەبردنی یەدەگەکان» (RMP) دەکڕێت و کۆتایی بەو پشووە دەهێنێت کە لە ناوەڕاستی ئاب دەستی پێکردبوو؛ ئەم کڕینانە لەگەڵ ١٢.٤ ملیار دۆلار کڕینی جێگرەوەی ماوە بەسەرچووەکان ئەنجام دەدرێت.",
+      "کەواتە بازاڕ لە یەک هەفتەدا ڕووبەڕووی دوو پەیامی دژبەیەک بووەوە: سیاسەتی سوود توندتر بوو، بەڵام باڵانسەکە دیسان کەوتەوە سەر ڕێڕەوی گەشەکردن. پرسیاری ئەم وتارە هەر ئەمەیە: چۆن دەکرێت کاریگەریی گۆڕانی باڵانسی بانکی ناوەندی لەسەر نەختینە، بە جیا لە کاریگەریی سوودی بانکی، بپێورێت؟",
+      "لە داتاکانی ماڵپەڕەکەدا، قازانجی بەڵگەنامەی ١٠ ساڵەی ئەمریکا لە ٢١ی دیسەمبەر ٥.٠٢٪، پێوەرەی دۆلار ١٠٦.١٦ یەکە بە گەشەی ساڵانەی ٧.٨٥٪ و S&P 500 لە ٧٣٤٩.١٦ یەکە بە گەشەی ساڵانەی ٨.٤٨٪ تۆمار کراوە."
+     ]
+    },
+    {
+     "h": "چەمک: باڵانس، یەدەگەکان و هۆکارە سەربەخۆکان",
+     "t": [
+      "هەر کڕینێکی بەڵگەنامە لەلایەن بانکی ناوەندییەوە لە لای دارایی باڵانسەکە تۆمار دەکرێت و لە لای قەرزەکاندا، لە بنەڕەتدا بە شێوەی یەدەگی بانکەکان (Reserve Balances) دەردەکەوێت. بەڵام هەموو زیادبوونی دارایی ناگاتە یەدەگەکان؛ «هۆکارە سەربەخۆکان» (Autonomous Factors) وەک هەژماری گشتیی خەزێنە (TGA) و ڕێککەوتنەکانی کڕینەوەی پێچەوانە (RRP) بەشێکی هەڵدەمژن. هەر بۆیە، شیکارانی بازاڕ زۆرجار پێوەرێک بە ناوی «نەختینەی پوخت» ئەژمار دەکەن: کۆی داراییەکان کەمکردنەوەی TGA کەمکردنەوەی RRP. ئەم پێوەرە ئاماری فەرمی نییە و تەنها خەمڵاندنێکی کردەییە.",
+      "لە ڕوانگەی جیهانییەوە، کەناڵی گواستنەوە تەنها بڕی یەدەگەکان نییە. برۆنۆ و شین (٢٠١٥) نیشانیان دا کە ڕێکخستنی قەرزی بانکەکان «تەوەرەی» میکانیزمی گواستنەوەی دراوییە لە ڕێگەی مەترسی وەرگرتنەوە و شۆکی توندی سیاسەتی دراویی ئەمریکا، ڕۆیشتنی سەرمایەی بانکیی سنووربەزێن کەمدەکاتەوە و لەگەڵ بەهێزبوونی دۆلاردا دەبێت. کەواتە نەختینەی جیهانی سەر بە دوو گۆڕاوە: قەبارەی دراوی بنەڕەتی و نرخی دۆلار و متمانە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: کەناڵی پاداشتی مەترسی و کەناڵی دۆلار",
+     "t": [
+      "گانیۆن، ڕاسکین، ڕەماش و ساک (٢٠١١) لە لێکۆڵینەوەی کڕینە بەرفراوانەکانی دارایی (LSAP)ی فیدراڵ ڕیزێڤ دوای ٢٠٠٨ بۆیان دەرکەوت ئەم کڕینانە کەمبوونەوەی «لە ڕووی ئابوورییەوە واتادار و بەردەوام»یان لە سوودە درێژخایەنەکاندا دروست کرد، تەنانەت بۆ ئەو بەڵگەنامانەی لە بەرنامەی کڕیندا نەبوون، و ئەم کەمبوونەوەیە «بە پلەی یەکەم ڕەنگدانەوەی پاداشتی مەترسیی کەمتر بوو، لەوانە پاداشتی ماوەی مانەوە (Term Premium)»، نەک چاوەڕوانیی سوودی کورتخایەنی کەمتر.",
+      "ئەنجامی گرنگ بۆ پێوانەکردن ئەوەیە کە کڕینی بەڵگەنامەی درێژخایەن لە ڕێگەی دەرکردنی مەترسیی ماوەی مانەوە لە بازاڕدا کار دەکات. RMPی ئەمڕۆ کڕینی بەڵگەنامەی خەزێنەی کورتخایەنە کە مەترسیی ماوەی مانەوەی ئەوتۆی نییە؛ کەواتە نابێت چاوەڕوانی کاریگەرییەکی هاوشێوەی LSAP لەسەر قازانجی ١٠ ساڵە هەبێت. کاریگەرییە سەرەکییەکەی لەسەر ئاستی یەدەگەکان و بازاڕی دراوی شەوانەیە.",
+      "برۆنۆ و شینیش نیشانیان دا کە توندبوونی دراویی ئەمریکا لەگەڵ کەمبوونەوەی ڕۆیشتنی سەرمایەی بانکیی سنووربەزێن و بەهێزبوونی دۆلاردا دەبێت. ئەم دۆزینەوەیە ڕوونی دەکاتەوە بۆچی گەشەی باڵانس ناچار بە لاوازبوونی دۆلار ناکۆتایی، کاتێک سوودی سیاسەتیش هاوکات بەرز دەبێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ پێوانەکردن",
+     "t": [
+      "هەنگاوی یەکەم، شیکردنەوە: گۆڕانی کۆی داراییەکان بۆ گۆڕانی یەدەگەکان و گۆڕانی هۆکارە سەربەخۆکان (TGA، RRP، دراوی لە سووڕدا) جیا بکەرەوە. ئەگەر دارایی بەرز ببێتەوە بەڵام TGA بە هەمان ئەندازە بەرز ببێتەوە، نەختینەی بەردەستی بانکەکان گۆڕانی بەسەردا نەهاتووە.",
+      "هەنگاوی دووەم، پێوانە: قەبارەی هەر بەرنامەیەک بەراورد بە کۆی باڵانس و بەراورد بە بەرنامەکانی پێشوو بپێوە؛ ژمارەی ڕەهای ١٠ ملیار دۆلار بەبێ مەخرج واتای نییە.",
+      "هەنگاوی سێیەم، ماوەی مانەوە: دیاری بکە کڕینەکە لە کام بەشی چەماوەکەدا ئەنجام دەدرێت. کڕینی کورتخایەن بە پلەی یەکەم کاریگەری لەسەر بازاڕی دراو هەیە و کڕینی درێژخایەن لەسەر پاداشتی ماوەی مانەوە.",
+      "هەنگاوی چوارەم، نرخی دۆلار: گۆڕانی باڵانس لە تەنیشت ڕێڕەوی سوودی سیاسەتی و پێوەرەی دۆلار بخوێنەرەوە، چونکە نەختینەی جیهانی لە کەناڵی متمانەی دۆلارییەوە دەگوازرێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتاکانی ئەمڕۆ: نەختینەی پوخت لە ڕاپۆرتی H.4.1",
+     "t": [
+      "هەنگاوی ١، نەختینەی پوخت: بەپێی ڕاپۆرتی H.4.1 بۆ چوارشەممە ١٦ی دیسەمبەر، کۆی داراییەکان ٦,٧٤٩,٦٧٩ ملیۆن دۆلار، TGA بەرامبەر ٩٢٤,٣٩٩ و RRP بەرامبەر ٣٣٩,٤٥٨ ملیۆن دۆلار بوو. نەختینەی پوخت بەرامبەر ٥,٤٨٥,٨٢٢ ملیۆن دۆلار واتە نزیکەی ٥.٤٩ تریلیۆن دۆلارە.",
+      "هەنگاوی ٢، پشکی یەدەگەکان: یەدەگی بانکەکان لە هەمان ڕۆژدا ٢,٩١٩,٤٧٣ ملیۆن دۆلار بوو، واتە ٤٣.٢٥٪ی کۆی داراییەکان. لە ساڵێکدا، کۆی داراییەکان ١٩٢,٨١٨ ملیۆن دۆلار گەشەی کرد، بەڵام تێکڕای هەفتانەی یەدەگەکان تەنها ٣٦,٦٦٩ ملیۆن دۆلار بەرز بووەوە؛ واتە نزیکەی ١٩.٠٢٪ی گەشەی داراییەکان گەیشتە یەدەگەکان. ئەم بەراوردە خەمڵاندنە، چونکە یەکێکیان ژمارەی چوارشەممەیە و ئەوی تریان تێکڕای هەفتانەیە.",
+      "هەنگاوی ٣، پێوانەی RMP: کڕینی ١٠ ملیار دۆلاریی مانگانە بەرامبەر ٠.١٤٨٪ی کۆی داراییەکانە و تەنها ٢٥٪ی خێرایی ٤٠ ملیار دۆلاریی دەستپێکی بەرنامەکە لە دیسەمبەری ٢٠٢٥ە. کۆی کڕینی پوختی ئەم خولە لەگەڵ جێگرەوەی ماوە بەسەرچووەکان ٢٢.٤ ملیار دۆلارە، بەڵام تەنها ١٠ ملیاری باڵانسەکە گەورە دەکات.",
+      "هەنگاوی ٤، سیناریۆی گەشە: ئەگەر بەپێی خەمڵاندنی ڕاپۆرتەکە، داراییەکانی ٦.٧ تریلیۆن دۆلاری بەهۆی RMP لە نێوان ١٠٠ تا ٢٠٠ ملیار دۆلار گەشە بکەن، زیادبوونەکە لە نێوان ١.٤٩ و ٢.٩٩٪ دەبێت؛ لە کاتێکدا پێوەرەی دۆلار لە ساڵێکدا ٧.٨٥٪ بەرز بووەتەوە. واتە گەشەی باڵانس بەم پێوانەیە بۆ خەساندنی کەناڵی سوود و دۆلار بەس نەبووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هەڵەی هۆکارێتی: پەیوەندیی نێوان نەختینەی پوخت و پێوەرەکانی پشک لە هەندێک خولدا بە واتای پەیوەندییەکی هۆکارێتیی بەردەوام نییە. لە هەمان داتادا، S&P 500 لە ساڵێکدا ٨.٤٨٪ گەشەی کردووە، لە کاتێکدا سوودی سیاسەتی بەرز بووەتەوە؛ هۆکارەکانی قازانجی کۆمپانیاکان و نرخاندن ناکرێت بە یەک پێوەری باڵانس ڕوون بکرێتەوە.",
+      "هەڵەی پێوانەکردن: گۆڕانی هەفتانەی تێکڕای TGA بەرامبەر -١٧,٨٤٣ ملیۆن دۆلار بوو؛ نوسانی هەفتانەی هۆکارە سەربەخۆکان دەکرێت لە قەبارەی کۆی کڕینی مانگانەی RMP زیاتر بێت. کەواتە گۆڕانکارییە هەفتانەکان لەگەڵ گۆڕانکارییە پێکهاتەییەکان تێکەڵ مەکە و هەمیشە تێکڕای هەفتانە و ژمارەی چوارشەممە بە جیا بهێڵەرەوە.",
+      "هەڵەی گشتاندن: دۆزینەوەکانی خولی LSAP لە بارودۆخی سوودی سفردا بەدەست هاتوون و کڕینی بەڵگەنامەی کورتخایەنی ئەمڕۆ هەمان میکانیزمی نییە. لەگەڵ ئەوەشدا نەختینەی جیهانی بە باڵانسی بانکە ناوەندییەکانی تریش و متمانەی دۆلاریشەوە بەندە. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کۆی دارایی، یەدەگەکان، TGA و RRP لە یەک ڕاپۆرت و یەک جۆر ژمارە (چوارشەممە یان تێکڕای هەفتانە) بخوێنەرەوە.",
+    "قەبارەی هەر بەرنامەیەکی کڕین بەراورد بە کۆی باڵانس و بەرنامەکانی پێشوو دەرببڕە.",
+    "ماوەی مانەوەی بەڵگەنامە کڕدراوەکان دیاری بکە: کورتخایەن یان درێژخایەن.",
+    "گۆڕانی باڵانس لە تەنیشت بڕیاری سوودی سیاسەتی هەمان خول ببینە.",
+    "کاردانەوەی پێوەرەی دۆلار و قازانجی ١٠ ساڵە وەک کەناڵەکانی گواستنەوەی جیهانی چاودێری بکە."
+   ],
+   "mistakes": [
+    "بەرامبەر دانانی هەر زیادبوونێکی دارایی بانکی ناوەندی لەگەڵ زیادبوونی نەختینەی بانکەکان، بەبێ کەمکردنەوەی هۆکارە سەربەخۆکان.",
+    "بەراوردکردنی RMPی کورتخایەن لەگەڵ کڕینە بەرفراوانەکانی بەڵگەنامەی درێژخایەنی سەردەمی سوودی سفر.",
+    "پشتگوێخستنی ئاراستەی سوودی سیاسەتی و نرخی دۆلار کاتی لێکدانەوەی گەشەی باڵانس.",
+    "گۆڕینی پێوەری نافەرمیی نەختینەی پوخت بۆ ئاماژەی کاتدانانی بازاڕ."
+   ],
+   "terms": [
+    [
+     "Reserve Management Purchases (RMP)",
+     "کڕینی بەڵگەنامەی خەزێنەی کورتخایەن لەلایەن فیدراڵ ڕیزێڤەوە بۆ پاراستنی یەدەگەکان لە ئاستی پێویستدا، نەک بۆ وروژاندنی ئابووری."
+    ],
+    [
+     "Treasury General Account (TGA)",
+     "هەژماری جاریی خەزێنەی ئەمریکا لای فیدراڵ ڕیزێڤ؛ زیادبوونی یەدەگی بانکەکان کەمدەکاتەوە."
+    ],
+    [
+     "Term Premium",
+     "پاداشتی ماوەی مانەوە؛ ئەو قازانجە زیادەیەی وەبەرهێنەر بۆ هەڵگرتنی بەڵگەنامەی درێژخایەن لە جیاتی درێژکردنەوەی بەردەوامی بەڵگەنامەی کورتخایەن دەیەوێت."
+    ],
+    [
+     "Risk-Taking Channel",
+     "کەناڵی مەترسی وەرگرتن؛ گواستنەوەی سیاسەتی دراویی لە ڕێگەی گۆڕانی قەرز و مەترسی وەرگرتنی بانکەکان و ڕۆیشتنی متمانەی سنووربەزێن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2075,5 +2247,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:23:56+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:24:03+00:00"
+  }
  }
 }

@@ -343,6 +343,172 @@
      "صرف اضافهٔ نرخ ریپو در گذر پایان سال یا پایان فصل که از محدودیت ترازنامهٔ بانک‌ها ناشی می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "The Repo Market and SOFR: The September 2019 Rate Spike and Bank Reserve Adequacy",
+   "dek": "Understand why the overnight repo rate spiked from approximately 2.4% to over 5% in two days in September 2019, what bank \"reserve adequacy\" precisely means, and how to quantify short-term funding market stress using end-of-December 2026 data, namely the year-end repo rate, the usage of the Standing Repo Facility, and Federal Reserve Treasury purchases.",
+   "sections": [
+    {
+     "h": "Context: Year-End 2026 and Repo Pricing Above the Target Range",
+     "t": [
+      "According to a Reuters report on December 18, 2026, the market has priced the \"turn\" repo rate—the period from December 31 to January 2—at approximately 4.34%; 9 basis points above the upper bound of the Federal Reserve's 4.0% to 4.25% target range. Banks and other financial institutions borrowed nearly $99 billion from the Federal Reserve's Standing Repo Facility (SRF) over three trading sessions between late November and early December, and the Federal Reserve announced it would purchase $10 billion in Treasury securities from mid-December to mid-January.",
+      "The same report identifies the next risk as the $41.1 trillion U.S. government debt ceiling in early 2027. Meanwhile, the 10-year Treasury yield closed at 5.02% on December 21, the Dollar Index rose 0.23% in one week, and the S&P 500 grew 5.22% in the same week; this means the cost of money is high at both ends of the curve, and the overnight funding market is once again under scrutiny."
+     ]
+    },
+    {
+     "h": "Concept: Repo, SOFR, and the \"Ample Reserves\" Boundary",
+     "t": [
+      "A repo (Repurchase Agreement) is a short-term collateralized loan: the holder of Treasury securities sells them today and commits to repurchasing them tomorrow at a slightly higher price; the difference between the two prices is the repo interest. SOFR (Secured Overnight Financing Rate), as defined by the Federal Reserve Bank of New York, is the median measure of overnight funding costs in the Treasury repo market and is today the alternative reference rate to LIBOR in dollar contracts.",
+      "In the \"Ample Reserves\" framework, the Federal Reserve controls rates not by daily adjustment of reserve supply, but through the interest rate on reserves; the condition for this framework to function is that bank reserves remain above the point where the reserve demand curve becomes steep. The key question is whether this boundary is defined for the entire banking system or for a few large intermediary banks."
+     ]
+    },
+    {
+     "h": "Research Evidence: An Anatomy of September 16 and 17, 2019",
+     "t": [
+      "Federal Reserve notes indicate that SOFR was recorded at 2.43% on September 16, 13 basis points higher than the previous business day, and reached over 5% on September 17, while the Effective Federal Funds Rate (EFFR) exceeded the upper bound of the target range at 2.3%. Two factors coincided: the settlement of $54 billion in long-term Treasury securities and the withdrawal of corporate quarterly taxes from bank accounts and money market funds; reserves fell by approximately $120 billion in two business days, reaching less than $1.4 trillion, the lowest level in several years.",
+      "Afonso et al. in the Economic Policy Review (2021) showed that SOFR spiked by about 3 percentage points and the 99th percentile of trades reached 9%; money market fund repo lending decreased by $43 billion from September 10 to 17 and by a total of about $60 billion since August 20. According to the Bank for International Settlements (BIS), the intraday range of the repo rate, which is usually 10 and at most 20 basis points, reached approximately 700 basis points; four large banks held only about 25% of reserves but controlled more than 50% of bank-held Treasury securities and about $300 billion in net repo lending at the end of June 2019.",
+      "Copeland, Duffie, and Yang in the Quarterly Journal of Economics (2025) formulated the same issue: the probability of liquidity locking up in the wholesale dollar market depends on the level of reserves at the largest intermediaries, not on the aggregate reserves of the entire system, and a significant delay in intraday payments to these banks in the preceding two weeks is a leading indicator of such a crisis. The paper's title states the conclusion: reserves were not as ample as previously thought."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Metrics for Monitoring Repo Stress",
+     "t": [
+      "The spread of SOFR or the end-of-period repo rate against the upper bound of the target range: a persistent positive spread means reserves are moving from the ample zone toward the scarce zone.",
+      "Rate dispersion: Instead of the median, track the high percentiles (such as the 99th percentile) and the intraday range; in September 2019, stress was first observed in the tail of the distribution.",
+      "Calendar events: Treasury settlement, corporate tax deadlines, quarter-end, and year-end, which transfer reserves to the Treasury account or constrain bank balance sheets.",
+      "Usage of the SRF and Federal Reserve reserve management purchases: These two indicate the operational ceiling of the repo rate and the direction of reserve supply."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The Cost of the 2026 Turn vs. the 2019 Spike",
+     "t": [
+      "Step 1, year-end premium: The year-end turn repo rate of 4.34% minus the 4.25% ceiling equals 0.09 percentage points, i.e., 9 basis points. Step 2, intensity of the 2019 spike: The 99th percentile on September 17 (9%) minus the SOFR on September 16 (2.43%) equals 6.57 percentage points; meaning the distribution tail in 2019 was about 73 times further than today's premium.",
+      "Step 3, dollar cost for a hypothetical fund taking $100,000,000 in overnight repo, based on a 360-day year convention: Today's 0.09 percentage point premium costs about $250 in additional expense, but the 6.57 percentage point gap in 2019 would have cost about $18,250 for that same night.",
+      "Step 4, buffer capacity: Average SRF usage in the three sessions at the end of November was $33 billion per session, whereas in 2019, the reserve decline in two business days was about $120 billion; the first Federal Reserve repo operation at that time was offered up to $75 billion. Step 5, carry margin: The 10-year yield (5.02%) minus the turn rate (4.34%) equals 0.68 percentage points; the thinner this margin, the more sensitive leveraged bond-buying trades are to repo rate spikes."
+     ]
+    },
+    {
+     "h": "Execution Risk and Mistakes to Avoid",
+     "t": [
+      "The turn rate is a forecasted price, not a realized rate; the figures in this example come from various sources and dates, and cost calculations are performed using simple day-count conventions. Total system reserves can appear ample while a few large intermediaries are in a squeeze.",
+      "The existence of the SRF does not guarantee a rate ceiling, as some entities lack access to it or are reluctant to use it; the approaching debt ceiling in 2027 can also rapidly shift the Treasury account balance and reserves. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the SOFR spread against the Federal Reserve's target range ceiling daily.",
+    "Track high repo rate percentiles and the intraday range alongside the median.",
+    "Include Treasury settlement dates, corporate tax deadlines, and quarter-end dates in your risk calendar.",
+    "Update SRF usage volume and the Federal Reserve's bond purchase program after every announcement.",
+    "Calculate the long-term yield margin minus the repo rate to gauge the sensitivity of leveraged trades."
+   ],
+   "mistakes": [
+    "Judging reserve adequacy solely by the aggregate reserves of the entire banking system while ignoring their distribution among large intermediaries.",
+    "Equating the usual year-end turn premium with the onset of a liquidity crisis.",
+    "Relying on the median of rates while stress first appears in the tail of the distribution.",
+    "Assuming that the Federal Reserve's emergency tools immediately contain every spike."
+   ],
+   "terms": [
+    [
+     "SOFR",
+     "Secured Overnight Financing Rate; the median cost of overnight repo collateralized by U.S. Treasury securities."
+    ],
+    [
+     "Standing Repo Facility",
+     "The Federal Reserve's standing facility where eligible entities obtain overnight liquidity against collateral, effectively creating a ceiling for the repo rate."
+    ],
+    [
+     "Ample Reserves",
+     "A framework in which bank reserves are so abundant that rates are controlled by the interest rate on reserves, rather than by daily changes in the supply of reserves."
+    ],
+    [
+     "Turn Premium",
+     "The additional repo rate premium at year-end or quarter-end turn resulting from bank balance sheet constraints."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بازاری ڕێپۆ و SOFR: سەرهەڵدانی لەناکاوی ڕێژەی سوودی سێپتەمبەری 2019 و بەسەربوونی یەدەگی بانکی",
+   "dek": "تێبگەن بۆچی لە سێپتەمبەری 2019 ڕێژەی ڕێپۆی شەوانە لە ماوەی دوو ڕۆژدا لە نزیکەی 2.4 سەدا بەرزبووەوە بۆ سەروو 5 سەدا، «بەسەربوونی یەدەگ»ی بانکی بە دقیقەت چ مانایەکی هەیە و چۆن دەکرێت بە بەکارهێنانی داتای کۆتایی کانوونی یەکەمی 2026، واتە ڕێژەی ڕێپۆی کۆتایی ساڵ، بەکارهێنانی ئاسانکاریی ڕێپۆی هەمیشەیی و کڕینی قەواڵەی خەزێنە لەلایەن فیدراڵ ڕێزۆڤەوە، فشاری بازاری دابینکردنی دارایی کورتخایەن کەم کرێتەوە.",
+   "sections": [
+    {
+     "h": "بەرایی بابەت: کۆتایی ساڵی 2026 و نرخدانانی ڕێپۆ لە سەروو مەودای ئامانجەوە",
+     "t": [
+      "بە پێی ڕاپۆرتی ڕۆیتەرز لە 18ی کانوونی یەکەمی 2026، بازاری ڕێژەی ڕێپۆی «گوزەری ساڵ» (Turn)، واتە ماوەی 31ی کانوونی یەکەم تا 2ی کانوونی دووەم، بە نزیکەی 4.34 سەدا نرخدانانی بۆ کراوە؛ 9 خاڵی بنکەیی سەرووتر لە سەقفە مەودای ئامانجی 4.0 تا 4.25 سەدایی فیدراڵ ڕێزۆڤ. بانکەکان و دامەزراوە مالییەکانی تر لە کۆتایی تشرینی دووەمەوە تا سەرەتای کانوونی یەکەم لە سێ کۆبوونەوەی مامەڵەدا نزیکەی 99 ملیار دۆلار لە ئاسانکاریی ڕێپۆی هەمیشەیی (Standing Repo Facility, SRF) فیدراڵ ڕێزۆڤیان قەرز کرد و فیدراڵ ڕێزۆڤ ڕای گەیاند کە لە نیوەی کانوونی یەکەمەوە تا نیوەی کانوونی دووەم 10 ملیار دۆلار قەواڵەی خەزێنە دەکڕێت.",
+      "هەر ئەم ڕاپۆرتە مەترسیی دواتر بە سەقفی قەرزی 41.1 تریلیۆن دۆلاری دەوڵەتی ئەمەریکا لە سەرەتای 2027دا دەزانێت. لە هەمان کاتدا سوودی 10 ساڵەی خەزێنە لە 21ی کانوونی یەکەم لەسەر 5.02 سەدا داخرا، پۆلێنی دۆلار لە هەفتەیەکدا 0.23 سەدا بەرز بووەوە و S&P 500 لە هەمان هەفتەدا 5.22 سەدا گەشەی کرد؛ واتە تێچووی پارە لە هەردوو سەری چەماوەکەدا بەرزە و بازاری دابینکردنی دارایی شەوانە دیسانەوە لە ژێر وردبینیدایە."
+     ]
+    },
+    {
+     "h": "مۆفۆم: ڕێپۆ، SOFR و سنووری «یەدەگی بەس»",
+     "t": [
+      "ڕێپۆ (Repurchase Agreement) قەرزێکی کورتخایەنە بە بارمتەی قەواڵە: خاوەنی قەواڵەی خەزێنە ئەوەی ئەمڕۆ دەیفرۆشێت و بەڵێن دەدات سبەی بە نرخێکی کەمێک بەرزتر بیکڕێتەوە؛ جیاوازیی هەردوو نرخەکە هەمان سوودی ڕێپۆیە. SOFR (Secured Overnight Financing Rate) بە شیکردنەوەی فیدراڵ ڕێزۆڤی نیویۆرک پێوەری ناوەندی تێچووی دابینکردنی دارایی شەوانەیە لە بازاری ڕێپۆی قەواڵەی خەزێنەدا و ئەمڕۆ ڕێژەی ڕاگەیەندراوی جێگرەوەی LIBORە لە گرێبەستە دۆلارییەکاندا.",
+      "فیدراڵ ڕێزۆڤ لە چوارچێوەی «یەدەگی بەس»دا (Ample Reserves) نرخەکان نەک بە ڕێکخستنی ڕۆژانەی خستنەڕووی یەدەگ، بەڵکو بە ڕێژەی سوودی یەدەگ کۆنتڕۆڵ دەکات؛ مەرجی کارکردنی ئەم چوارچێوەیە ئەوەیە کە یەدەگی بانکی لەو خاڵە بەرزتر بمێنێتەوە کە تێیدا چەماوەی داواکاریی یەدەگ لار دەبێتەوە. پرسیاری سەرەکی ئەوەیە کە ئایا ئەم سنوورە بۆ تەواوی سیستەمی بانکی پێناسە دەکرێت یان بۆ چەند بانکێکی ناووەندی گەورە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لێکۆڵینەوەی وردی 16 و 17ی سێپتەمبەری 2019",
+     "t": [
+      "تێبینییەکەی فیدراڵ ڕێزۆڤ دەریدەخات کە SOFRی ڕۆژی 16ی سێپتەمبەر لەسەر 2.43 سەدا، 13 خاڵی بنکەیی سەرووتر لە ڕۆژی کاری پێشوو، تۆمار کرا و ڕۆژی 17ی سێپتەمبەر بەرزبووەوە بۆ سەروو 5 سەدا، لە کاتێکدا ڕێژەی کاریگەریی دراوی فیدراڵ (EFFR) بە 2.3 سەدا لە سەقفی مەودای ئامانج تێپەڕی. دوو هۆکار پێکەوە ڕوویان دا: یەکلاکردنەوەی 54 ملیار دۆلار قەواڵەی درێژخایەنی خەزێنە و کشاندنەوەی باجی وەرزشیی کۆمپانیاکان لە هەژمارە بانکییەکان و سندوقەکانی بازاری پارەدا؛ یەدەگ لە دوو ڕۆژی کاریدا نزیکەی 120 ملیار دۆلار دابەزی و گەیشتە کەمتر لە 1.4 تریلیۆن دۆلار، کە نزمترین ئاستی چەند ساڵەی بوو.",
+      "ئافۆنس و هاوکارانی لە Economic Policy Review (2021)دا پیشانیان دا کە SOFR بە ڕێژەی نزیکەی 3 خاڵی سەدا بەرزبووەوە و سەدکی 99ی مامەڵەکان گەیشتە 9 سەدا؛ پێدانی قەرزی ڕێپۆی سندوقەکانی بازاری پارە لە 10 تا 17ی سێپتەمبەر 43 ملیار دۆلار و لە 20ی ئاب بە دواوە بە گشتی نزیکەی 60 ملیار دۆلار کەم بووەوە. بە پێی ڕاپۆرتی بانکی تسویەی نێودەوڵەتی (BIS)، مەودای ڕۆژانەی ڕێژەی ڕێپۆ کە بە گشتی 10 و زۆرترین 20 خاڵی بنکەییە، گەیشتە نزیکەی 700 خاڵی بنکەیی؛ چوار بانکی گەورە تەنها نزیکەی 25 سەدای یەدەگیان هەبوو بەڵام زیاتر لە 50 سەدای قەواڵەی خەزێنەی بەردەست لە بانکەکاندا و نزیکەی 300 ملیار دۆلار قەرزدانی خاوێنی ڕێپۆ لە کۆتایی حوزەیرانی 2019دا لەبەردەستدا بوو.",
+      "کۆپڵاند، دووفی و یانگ لە Quarterly Journal of Economics (2025)دا هەمان کێشەیان ڕێکخست: ئەگەری قفڵبوونی پارەی نەقد لە بازاری گەورەی دۆلاردا دەبەسترێتەوە بە ئاستی یەدەگ لە گەورەترین لایەنە ناووەندییەکاندا، نەک بە کۆی گشتیی یەدەگی هەموو سیستەمەکە، و دواکەوتنی مانادار لە پێدانی پارەی ڕۆژانە بەم بانکانە لە دوو هەفتەی پێشوودا، نیشانەی پێشوەختەی قەیرانێکی لەو شێوەیەیە. ناونیشانی وتارەکە خۆی ئەنجامەکە دەڵێت: یەدەگەکان هێندەی پێشبینی دەکرا بەس نەبوون."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار پێوەر بۆ چاودێریکردنی فشاری ڕێپۆ",
+     "t": [
+      "جیاوازیی SOFR یان ڕێژەی ڕێپۆی کۆتایی ماوە لەگەڵ سەقفی مەودای ئامانجدا: بەردەوامبوونی ئەرێنیی ئەم جیاوازییە واتە یەدەگ لە ناوچەی بەسەوە نزیک دەبێتەوە لە ناوچەی کەم.",
+      "بڵاوبوونەوەی نرخەکان: لە جیاتی ناوەند، سەدکە بەرزەکان (وەک سەدکی 99) و مەودای ڕۆژانە بەدواداچوونی بۆ بکەن؛ لە سێپتەمبەری 2019دا فشار سەرەتا لە کۆتایی دابەشبوونەکەدا دەرکەوت.",
+      "ڕووداوە ڕۆژژمێرییەکان: یەکلاکردنەوەی قەواڵەی خەزێنە، کاتی پێدانی باجی کۆمپانیاکان، کۆتایی وەرزی و کۆتایی ساڵ کە یەدەگ بۆ هەژماری خەزێنە دەگوازنەوە یان هاوسەنگیی بانکەکان سنووردار دەکەن.",
+      "بەکارهێنانی SRF و کڕینی بەڕێوەبردنی یەدەگی فیدراڵ ڕێزۆڤ: ئەم دووانە، سەقفی کرداریی ڕێژەی ڕێپۆ و ئاراستەی خستنەڕووی یەدەگ دەردەخەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچووی گوزەری ساڵی 2026 لە بەرامبەر بەرزبوونەوەی لەناکاوی 2019دا",
+     "t": [
+      "نگاوی 1، سودی کۆتایی ساڵ: ڕێژەی ڕێپۆی گوزەری ساڵ 4.34 سەدا کەمتر لە سەقفی 4.25 سەدا یەکسانە بە 0.09 خاڵی سەدا، واتە 9 خاڵی بنکەیی. هەنگاوی 2، توندیی بەرزبوونەوەی لەناکاوی 2019: سەدکی 99 لە 17ی سێپتەمبەر (9 سەدا) کەمتر لە SOFRی ڕۆژی 16ی سێپتەمبەر (2.43 سەدا) یەکسانە بە 6.57 خاڵی سەدا؛ واتە کۆتایی دابەشبوونەکە لە 2019دا نزیکەی 73 هێندەی سوودی ئەمڕۆ دوور کەوتەوە.",
+      "هەنگاوی 3، تێچووی دۆلاری بۆ سندوقێکی گریمانەیی کە 100000000 دۆلار ڕێپۆ بۆ یەک شەو دەگرێت، بە بنەمای ژماردنی ڕۆژانی 360 ڕۆژی: سوودی 0.09 خاڵی سەدایی ئەمڕۆ نزیکەی 250 دۆلار تێچووی زیادەی هەیە، بەڵام مەودای 6.57 خاڵی سەدایی 2019 نزیکەی 18250 دۆلار تێچووی بۆ هەمان یەک شەو دروست دەکرد.",
+      "هەنگاوی 4، توانای هەڵمژین: تێکڕای بەکارهێنانی SRF لە سێ کۆبوونەوەی کۆتایی تشرینی دووەمدا 33 ملیار دۆلار بووە لە هەر کۆبوونەوەیەکدا، لە کاتێکدا لە 2019دا کەمبوونەوەی یەدەگ لە دوو ڕۆژی کاریدا نزیکەی 120 ملیار دۆلار بوو؛ یەکەم ئۆپەراسیۆنی ڕێپۆی فیدراڵ ڕێزۆڤ لەو کاتەدا تا سەقفی 75 ملیار دۆلار پێشنیار کرا. هەنگاوی 5، مەودای هەڵگرتن: سوودی 10 ساڵە (5.02 سەدا) کەمتر لە ڕێژەی گوزەری ساڵ (4.34 سەدا) یەکسانە بە 0.68 خاڵی سەدا؛ هەرچەندە ئەم مەودایە تەنکتر بێت، مامەڵە لێڤەرێجکراوەکان بۆ کڕینی قەواڵە بە پارەی ڕێپۆ هەستیارتر دەبن بەرامبەر بە بەرزبوونەوەی لەناکاوی ڕێژەی ڕێپۆ."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە پێویستە خۆیان لێ بپارێزین",
+     "t": [
+      "ڕێژەی گوزەری ساڵ نرخێکی پێشبینیکراوە، نەک ڕێژەی بەدیهاتوو؛ ژمارەکانی ئەم نموونەیە لە سەرچاوە و ڕێککەوتی جیاجیاوە هاتوون و ژماردنی تێچوو بە ژماردنی ڕۆژانی ئاسایی ئەنجام دراوە. یەدەگی گشتیی سیستەمەکە دەکرێت بەس دیار بێت لە کاتێکدا چەند ناوەندێکی گەورە لە تەنگەژەدان.",
+      "بوونی SRF سەقفی نرخ مسۆگەر ناکات، چونکە هەندێک دامەزراوە دەستڕەگیشتنیان پێی نییە یان سڵ لە بەکارهێنانی دەکەنەوە؛ نزیکبوونەوەی سەقفی قەرز لە 2027یش دەکرێت هاوسەنگیی هەژماری خەزێنە و یەدەگەکان بە خێرایی بگۆڕێت. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازیی SOFR لەگەڵ سەقفی مەودای ئامانجی فیدراڵ ڕێزۆڤ بە ڕۆژانە تۆمار بکەن.",
+    "سەدکە بەرزەکانی ڕێژەی ڕێپۆ و مەودای ڕۆژانە لە پاڵ ناوەنددا بەدواداچوونی بۆ بکەن.",
+    "ڕێککەوتی یەکلاکردنەوەی قەواڵەی خەزێنە، کاتی پێدانی باجی کۆمپانیاکان و کۆتایی وەرزی لە ڕۆژژمێری مەترسیدا دابنێن.",
+    "قەبارەی بەکارهێنانی SRF و بەرنامەی کڕینی قەواڵەی فیدراڵ ڕێزۆڤ دوای هەر ڕاگەیاندنێک نوێ بکەنەوە.",
+    "مەودای سوودی درێژخایەن کەمتر لە ڕێژەی ڕێپۆ بۆ پێوانەکردنی هەستیاریی مامەڵە لێڤەرێجکراوەکان هەژمار بکەن."
+   ],
+   "mistakes": [
+    "بڕیاردان لەسەر بەسەربوونی یەدەگ تەنها بە کۆی گشتیی یەدەگی سیستەمی بانکی و پشتگوێخستنی دابەشبوونی لە نێوان ناوەندە گەورەکاندا.",
+    "بەکەسزانینی سوودی باوی کۆتایی ساڵ لەگەڵ دەستپێکی قەیرانی نەقد.",
+    "پشتبەستن بە ناوەندی نرخەکان لە کاتێکدا فشار سەرەتا لە کۆتایی دابەشبوونەکەدا دەردەکەوێت.",
+    "دانانی ئەم گریمانەیەی کە ئامرازە لەناکاوییەکانی فیدراڵ ڕێزۆڤ هەر بەرزبوونەوەیەکی لەناکاو بە خێرایی کۆنتڕۆڵ دەکەن."
+   ],
+   "terms": [
+    [
+     "SOFR",
+     "ڕێژەی دابینکردنی دارایی شەوانەی بارمتەدار؛ ناوەندی تێچووی ڕێپۆی شەوانە بە بارمتەی قەواڵەی خەزێنەی ئەمەریکا."
+    ],
+    [
+     "Standing Repo Facility",
+     "ئاسانکاریی هەمیشەیی فیدراڵ ڕێزۆڤ کە تێیدا دامەزراوە مەرجدارەکان بە بارمتەی قەواڵە، پارەی نەقدی شەوانە دەبەن و بە کردەوە سەقفێک بۆ ڕێژەی ڕێپۆ دروست دەکەن."
+    ],
+    [
+     "Ample Reserves",
+     "چوارچێوەیەک کە تێیدا یەدەگی بانکی هێندە زۆرە کە نرخەکان بە ڕێژەی سوودی یەدەگ کۆنتڕۆڵ دەبن، نەک بە گۆڕانی ڕۆژانەی خستنەڕووی یەدەگ."
+    ],
+    [
+     "Turn Premium",
+     "سوودی زیادەی ڕێپۆ لە گوزەری کۆتایی ساڵ یان کۆتایی وەرزی کە لە سنوورداریی هاوسەنگیی بانکەکانەوە سەرچاوە دەگرێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2021,5 +2187,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:24:21+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:26:06+00:00"
+  }
  }
 }

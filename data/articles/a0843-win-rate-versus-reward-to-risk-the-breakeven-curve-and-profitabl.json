@@ -496,6 +496,184 @@
      "کسری از سرمایه که رشد هندسی بلندمدت را بیشینه می‌کند؛ بیش از آن ریسک ورشکستگی را بالا می‌برد."
     ]
    ]
+  },
+  "en": {
+   "title": "Win Rate vs. Risk-Reward Ratio: The Break-Even Curve and Profitable Combinations",
+   "dek": "An educational guide on quantifying the relationship between win rate and risk-reward ratio: construct the break-even curve with and without transaction costs, distinguish profitable combinations from unprofitable ones, and calculate the impact of commissions and stop-loss distance using today's Bitcoin data.",
+   "sections": [
+    {
+     "h": "Context: The wave of realized losses and the perennial question: \"What percentage of trades must one win?\"",
+     "t": [
+      "Bitcoin closed at 48,033.77 USDT on December 22, 2026; despite an 8.41% gain over the week, its one-month change is -21.6% and its one-year change is -45.8%. CryptoQuant reported that short-term holders realized a total of 14.48 billion USD in net losses over three days between December 5 and 17; the December 5 figure alone was 5.21 billion USD.",
+      "The ratio of 5.21 to 3.66 billion USD on June 13, 2022, is approximately 1.42. Such periods demonstrate that a trader who looks only at \"win percentage\" may lose the entire profit of dozens of small trades with a few large losses.",
+      "On these same days, the S&P 500 closed at 7,349.16 with a weekly gain of 5.22%, and gold closed at 3,607.3 USD with a weekly change of -3.5%. The varying volatility of assets means that the logical stop-loss distance, and consequently the cost share of each unit of risk, differs in every market; therefore, the break-even curve for each market must be constructed separately."
+     ]
+    },
+    {
+     "h": "Concept: Mathematical Expectation in terms of R and the Break-Even Curve",
+     "t": [
+      "If we define the loss of each trade as one unit of risk (1R) and the average profit as R times that, the mathematical expectation of each trade is equal to p multiplied by R minus (1 minus p), where p is the win rate. The break-even curve is where this expression equals zero: p equals 1 divided by (1 plus R).",
+      "With transaction cost c (commission and slippage in terms of R), the net profit of each win is R minus c and the net loss of each loss is 1 plus c; thus, the break-even win rate changes to (1 plus c) divided by (1 plus R). Cost always shifts the curve upward, and this effect is more pronounced for smaller ratios.",
+      "Positive expectation is a necessary condition, not a sufficient one. Kelly (1956) showed that long-term capital growth depends on geometric growth rather than the arithmetic mean; therefore, the size of each trade must also be consistent with p and R."
+     ]
+    },
+    {
+     "h": "Research Evidence: Why most traders are not on the curve",
+     "t": [
+      "Odean (Journal of Finance, 1998), using brokerage account data, showed that investors have a strong preference for realizing gains over losses, and this behavior is not justified by subsequent portfolio returns. This \"Disposition Effect\" precisely increases the win rate and lowers R.",
+      "Barber, Lee, Liu, and Odean (Journal of Financial Markets, 2014), using Taiwan day-trader data, showed that less than 1% of the population predictably and persistently earns positive abnormal returns after commissions; the top 500 traders had a daily return of 61.3 basis points before commissions and 37.9 after, while the bottom group reached -11.5 and -28.9 basis points.",
+      "Chague, De-Losso, and Giovannetti (2020) examined all individuals who day-traded in the Brazilian stock futures market for at least 300 days: 97% lost money, and only 0.4% earned more than a bank employee's salary, i.e., 54 USD per day.",
+      "The difference before and after commissions in the top group is 23.4 basis points per day; this is the same c in the break-even formula, which in practice consumes a large portion of the edge."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Map of Profitable Combinations",
+     "t": [
+      "The break-even win rate for R equal to 1, 2, and 3 is 50%, 33.33%, and 25%, respectively. Every point above this curve has a positive expectation, but its distance from the curve, i.e., the margin of safety, is what matters.",
+      "Compare two systems: a 60% win rate with R equal to 0.8 has an expectation of 0.08R; a 40% win rate with R equal to 2 has an expectation of 0.2R. The latter, despite more losses, has 2.5 times the expected return.",
+      "Assess the psychological cost of low-win-rate systems: with a 35% win rate, the probability of 10 consecutive losses is about 1.35%; meaning in hundreds of trades, it is almost certain to occur.",
+      "Do not take a position size larger than the Kelly fraction, i.e., p minus (1 minus p) divided by R; with p equal to 0.4 and R equal to 2, this fraction is 0.1, and exceeding it increases the risk of ruin."
+     ]
+    },
+    {
+     "h": "Example using today's data: Break-even with costs on Bitcoin",
+     "t": [
+      "Step 1: Hypothetical entry at 48,033.77 with a stop-loss 3% lower; the risk distance is 1,441.01 USD. The target with R equal to 2 is placed at 50,915.79.",
+      "Step 2: Hypothetical commission of 0.1% on each side, i.e., 0.2% round-trip, is about 96.07 USD per unit, which equals 0.0667R.",
+      "Step 3: The break-even win rate without costs was 33.33%; with costs, it reaches 35.56%, which is 2.23 percentage points higher.",
+      "Step 4: If you execute the same trade with a 1% stop-loss and the same commission, the risk distance is 480.34 USD and the cost is 0.2R; the break-even win rate reaches 40%. A tighter stop-loss preserves the nominal R but triples the cost share.",
+      "Step 5: For a hypothetical 10,000 USD account with 1% risk per trade (100 USD), the position size in the Step 1 scenario is about 0.0694 Bitcoin; the expectation of each trade with a hypothetical 40% win rate and 0.0667R cost is 0.1333R or 13.33 USD."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Win rate and R are estimates, not constants. With a small sample, the statistical error of the win rate can take you from the profitable side of the curve to the loss side; evidence from Barber et al. shows that the persistence of skill is very rare.",
+      "In volatile markets like Bitcoin's recent weeks, price slippage at the stop-loss may make the actual loss greater than 1R and shift the curve even higher.",
+      "Sizing larger than the Kelly fraction increases the risk of ruin; most practitioners use a fraction smaller than that. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the win rate and average R from at least several dozen recorded trades.",
+    "Write the round-trip cost in terms of R and shift the break-even curve accordingly.",
+    "Assess the distance of the actual win rate from the curve as a margin of safety.",
+    "Estimate the probability of long losing streaks before executing a low-win-rate system.",
+    "Keep the position size smaller than the Kelly fraction."
+   ],
+   "mistakes": [
+    "Judging a system solely by the win rate.",
+    "Closing profitable trades early and holding onto losing ones (Disposition Effect).",
+    "Ignoring commissions and slippage in tight stop-losses.",
+    "Increasing position size after several consecutive wins."
+   ],
+   "terms": [
+    [
+     "Expectancy",
+     "The weighted average of profit and loss per trade in terms of R; the primary indicator of a method's profitability."
+    ],
+    [
+     "Breakeven Win Rate",
+     "The minimum win rate that makes the expectation zero given a specific risk-reward ratio and costs."
+    ],
+    [
+     "Disposition Effect",
+     "The tendency to sell profitable assets early and hold onto losing ones."
+    ],
+    [
+     "Kelly Fraction",
+     "The fraction of capital that maximizes long-term geometric growth; exceeding it increases the risk of ruin."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێژەی سەرکەووتن لە بەرامبەر ڕێژەی سوود بە زیان: چەماوەی سەرەبەسەر و تێکەڵە سوودبەخشەکان",
+   "dek": "پەروەردەکردنی پێوەریکردنی پەیوەندیی نێوان ڕێژەی سەرکەووتن و ڕێژەی سوود بە زیان: چەماوەی سەرەبەسەر بە تێچووی مامەڵە و بێ تێچووی مامەڵە دروست بکەن، تێکەڵە سوودبەخشەکان لە ناسودبەخشەکان جیا بکەنەوە و کاریگەریی کرێ و مەودای ستۆپ لەسەر داتای ئەمڕۆی بیتکۆین هەژمار بکەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: شەپۆلی زیانە وەدیهاتووەکان و پرسیاری هەمیشەیی «چەند لەسەدی مامەڵەکان دەبێت ببرێنەوە؟»",
+     "t": [
+      "بیتکۆین لە ٢٢ی کانوونی یەکەمی ٢٠٢٦ لەسەر ٤٨٠٣٣.٧٧ تەتەر داخرا؛ سەرەڕای گەشەی ٨.٤١ لەسەدی لە هەفتەیەکدا، گۆڕانکاریی مانگانەکەی -٢١.٦ لەسەد و ساڵانەکەی -٤٥.٨ لەسەد است. کرپۆکوانت ڕایگەیاند کە خاوەنە کورتخایەنەکان لە نێوان ٥ تا ١٧ی کانوونی یەکەم لە ماوەی سێ ڕۆژدا بە کۆی گشتی ١٤.٤٨ ملیار دۆلار زیانی ڕووت و وەدیهاتوویان تۆمار کرد؛ ژمارەی ٥ی کانوونی یەکەم بەتەنها ٥.٢١ ملیار دۆلار بوو.",
+      "ڕێژەی ٥.٢١ بۆ ٣.٦٦ ملیار دۆلاری ڕۆژی ١٣ی حوزەیرانی ٢٠٢٢ نزیکەی ١.٤٢ هێندەیە. ئەم جۆرە ماوەوانە دەریانخستووە کە مامەڵەکەرێک تەنها تەماشای «ڕێژەی سەرکەووتن» بکات، لەگەڵ چەند زیانێکی گەورەدا دەکرێت کۆی سوودی دەیان مامەڵەی بچووک لە دەست بدات.",
+      "لە هەمان ئەم ڕۆژانەدا پشکی S&P 500 بە گەشەی هەفتانەی ٥.٢٢ لەسەد لەسەر ٧٣٤٩.١٦ و زێڕ بە گۆڕانکاریی هەفتانەی -٣.٥ لەسەد لەسەر ٣٦٠٧.٣ دۆلار داخرا. نوسانی جیاوازی سامانەکان واتە مەودای لۆژیکیی ستۆپ، و لە ئەنجامدا پشکی تێچوو لە هەر یەکەی مەترسی، لە هەر بازارێکدا جیاوازە؛ بۆیە چەماوەی سەرەبەسەری هەر بازارێک دەبێت بە جیا دروست بکرێت."
+     ]
+    },
+    {
+     "h": "چەمک: هیوای بیرکاری لەسەر بنەمای R و چەماوەی سەرەبەسەر",
+     "t": [
+      "ئەگەر زیانی هەر مامەڵەیەک بە یەکەیەک مەترسی (1R) و تێکڕای سوود بە R هێندەی ئەو وەربگرین، ئەوا هیوای بیرکاریی هەر مامەڵەیەک یەکسانە بە p لێکدراوی R کەمکراوەی (١ کەمکراوەی p)، کە p ڕێژەی سەرکەووتنە. چەماوەی سەرەبەسەر ئەو شوێنەیە کە ئەم دەستەواژەیە سفر بێت: p یەکسانە بە ١ دابەشکراوی (١ سەرجەم R).",
+      "لەگەڵ تێچووی مامەڵەی c (کرێ و لغژان لەسەر بنەمای R)، سوودی پووتی هەر بردنەوەیەک R کەمکراوەی c و زیانی پووتی هەر دۆرانێک ١ سەرجەم cیە؛ بۆیە ڕێژەی سەرکەووتنی سەرەبەسەر بۆ (١ سەرجەم c) دابەشکراوی (١ سەرجەم R) دەگۆڕێت. تێچوو هەمیشە چەماوەکە بەرەو سەرەوە دەجووڵێنێت و ئەم کاریگەرییە بۆ ڕێژە بچووکەکان توندترە.",
+      "هیوای ئەرێنی مەرجی پێویستە، نەک بەبس. کلی (١٩٥٦) نیشانی دا کە گەشەی درێژخایەنی سەرمایە دەبەسترێتەوە بە گەشەی هندسی نەک تێکڕای ژمێرەیی؛ بۆیە قەبارەی هەر مامەڵەیەکیش دەبێت لەگەڵ p و R بگونجێت."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: بۆچی زۆرینەی مامەڵەکەران لەسەر چەماوەکە نیین",
+     "t": [
+      "ئۆدین (Journal of Finance، ١٩٩٨) لە داتای هەژمارەکانی کۆمپانیایەکی بۆرسەدا نیشانی دا کە وەبەرهێنەران خواستی بەهێزیان هەیە بۆ وەدیهێنانی سوودەکان لە بەرامبەر زیانەکاندا و ئەم ڕەفتارە بە گەڕانەوەی داهاتووی پۆرتفۆلیۆ پاساو نادرێتەوە. ئەم «کاریگەرییە ئارەزوومەندانەیە» (Disposition Effect) بە وردی ڕێژەی سەرکەووتن بەرز دەکاتەوە و R نزم دەکاتەوە.",
+      "باربەر، لی، لیو و ئۆدین (Journal of Financial Markets، ٢٠١٤) لە داتای مامەڵەکەرانی ڕۆژانەی تایوان نیشانیان دا کە کەمتر لە ١ لەسەدی کۆمەڵەکە بە شێوەی پێشبینیکراو و بەردەوام دوای کرێ، گەڕانەوەی نائاسایی ئەرێنی دەبەنەوە؛ ٥٠٠ باشترین مامەڵەکەر گەڕانەوەی ڕۆژانەی ٦١.٣ خاڵی بنەما پێش کرێ و ٣٧.٩ دوای کرێ هەبوون، بەڵام گرووپی خوارەوە گەیشتنە -١١.٥ و -٢٨.٩ خاڵی بنەما.",
+      "شاگە، دۆلوسۆ و جیوڤانتی (٢٠٢٠) هەموو ئەو کەسانەیان لێکۆڵیوەتەوە کە لە بازاڕی داهاتووی پشکی بەڕازیل לפ کەمتر ٣٠٠ ڕۆژ مامەڵەی ڕۆژانەیان کردووە: ٩٧ لەسەد زیانیان کرد و تەنها ٠.٤ لەسەد زیاتر لە دەستمزدی کارمەندێکی بانکی، واتە ٥٤ دۆلار لە ڕۆژێکدا، داهاتیان هەبوو.",
+      "جیاوازیی پێش و دوای کرێ لە گرووپی سەرکردەدا ٢٣.٤ خاڵی بنەمایە لە ڕۆژێکدا؛ ئەمە هەمان cیە لە هاوکێشەی سەرەبەسەردا کە لە کردەدا بەشێکی گەورەی لە پەڕەسندن دەخوات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: نەخشەی تێکەڵە سوودبەخشەکان",
+     "t": [
+      "ڕێژەی سەرکەووتنی سەرەبەسەر بۆ Rی یەکسان بە ١، ٢ و ٣ بە ترتیب ٥٠، ٣٣.٣٣ و ٢٥ لەسەدە. هەر خاڵێکی سەرەوەی ئەم چەماوەیە هیواکەی ئەرێنییە، بەڵام مەودای ئەو لە چەماوەکە، واتە حاشیەی دڵنیایی، گرنگە.",
+      "دوو سیستەم بەراورد بکەن: ڕێژەی سەرکەووتنی ٦٠ لەسەد لەگەڵ Rی یەکسان بە ٠.٨ هیواکەی ٠.٠٨R هەیە؛ ڕێژەی سەرکەووتنی ٤٠ لەسەد لەگەڵ Rی یەکسان بە ٢ هیواکەی ٠.٢R هەیە. دووەمیان سەرەڕای دۆڕانی زیاتر، ٢.٥ هێندەی گەڕانەوەی چاوەڕوانکراوی هەیە.",
+      "تێچووی دەروونیی سیستەمە کەم ڕێژەی سەرکەووتنەکان هەڵسەنگێنن: لەگەڵ ڕێژەی سەرکەووتنی ٣٥ لەسەد، ئەگەری ١٠ دۆڕانی بەدوای یەک نزیکەی ١.٣٥ لەسەدە; واتە لە سەدان مامەڵەدا نزیکەی دڵنیایە کە ڕوودەدات.",
+      "قەبارەی پێگەکە لە کەرتە گشتییەکەوە، واتە p کەمکراوەی (١ کەمکراوەی p) دابەشکراوی R، گەورەتر مەکەن؛ بە pی یەکسان بە ٠.٤ و Rی یەکسان بە ٢، ئەم کەرتە ٠.١ە و زیاتر لەوە مەترسیی مایەپووچبوون بەرز دەکاتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سەرەبەسەر لەگەڵ تێچوو لەسەر بیتکۆین",
+     "t": [
+      "هەنگاوی ١: هاتنەژوورەوەی خەیاڵی لە ٤٨٠٣٣.٧٧ لەگەڵ ستۆپی ٣ لەسەد نزمتر، مەودای مەترسی ١٤٤١.٠١ دۆلارە. ئامانج بە Rی یەکسان بە ٢ لە ٥٠٩١٥.٧٩ جێگیر دەبێت.",
+      "هەنگاوی ٢: کرێی خەیاڵی ٠.١ لەسەد لە هەر لایەکدا، واتە ٠.٢ لەسەد چوون و هاتنەوە، نزیکەی ٩٦.٠٧ دۆلارە لە هەر یەکەیەکدا کە یەکسانە بە ٠.٠٦٦٧R.",
+      "هەنگاوی ٣: ڕێژەی سەرکەووتنی سەرەبەسەر بێ تێچوو ٣٣.٣٣ لەسەد بوو؛ لەگەڵ تێچوودا دەگاتە ٣٥.٥٦ لەسەد، واتە ٢.٢٣ یەکەی لەسەد بەرزتر.",
+      "هەنگاوی ٤: ئەگەر هەمان مامەڵە لەگەڵ ستۆپی ١ لەسەد و هەمان کرێ ئەنجام بدەن، مەودای مەترسی ٤٨٠.٣٤ دۆلار و تێچوو ٠.٢R دەبێت؛ ڕێژەی سەرکەووتنی سەرەبەسەر دەگاتە ٤٠ لەسەد. ستۆپی توندتر Rی ناوی دەپارێزێت بەڵام پشکی تێچوو سێ هێندە دەکات.",
+      "هەنگاوی ٥: بۆ هەژماری خەیاڵی ١٠٠٠٠ دۆلاری بە مەترسیی ١ لەسەد لە هەر مامەڵەیەکدا (١٠٠ دۆلار)، قەبارەی پێگە لە سیناریۆی هەنگاوی ١دا نزیکەی ٠.٠٦٩٤ بیتکۆینە؛ هیواکەی هەر مامەڵەیەک بە ڕێژەی سەرکەووتنی خەیاڵی ٤٠ لەسەد و تێچووی ٠.٠٦٦٧R یەکسانە بە ٠.١٣٣٣R یان ١٣.٣٣ دۆلار."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەوینەوە",
+     "t": [
+      "ڕێژەی سەرکەووتن و R خەمڵاندنن، نەک جێگیر. بە نموونەی بچووک، هەڵەی ئاماریی ڕێژەی سەرکەووتن دەتوانێت تۆ لە لایەنی سوودبەخشی چەماوەکەوە بەرەو لایەنی زیان ببات؛ بەڵگەکانی باربەر و هاوکاران نیشان دەدەن کە بەردەوامیی لێهاتوویی زۆر دەگمەنە.",
+      "لە بازاڕە پڕنوسانەکاندا وەک هەفتەکانی ڕابردووی بیتکۆین، لغژانی نرخ لە ستۆپدا دەکرێت زیانی ڕاستەقینە لە 1R زیاتر بکات و چەماوەکە سەرلەنوێ بەرز بکاتەوە.",
+      "پێوانەکردنی زیاتر لە کەرتە گشتییەکە مەترسیی مایەپووچبوون زیاد دەکات؛ زۆرینەی چالاکوانان کەرەتێکی بچووکتر لەوە بەکار دەهێنن. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی سەرکەووتن و تێکڕای R لە کەمتر لە چەند دەیەیەک لە مامەڵە تۆمارکراوەکان هەژمار بکەن.",
+    "تێچووی چوون و هاتنەوە لەسەر بنەمای R بنووسن و چەماوەی سەرەبەسەر لەگەڵیدا بجووڵێنن.",
+    "مەودای ڕێژەی سەرکەووتنی ڕاستەقینە تا چەماوەکە وەک حاشیەی دڵنیایی هەڵسەنگێنن.",
+    "ئەگەری زنجیرە دۆڕانی درێژخایەن پێش جێبەجێکردنی سیستەمی کەم ڕێژەی سەرکەووتن خەمڵێنن.",
+    "قەبارەی پێگە کەمتر لە کەرتە گشتییەکە ڕابگرن."
+   ],
+   "mistakes": [
+    "دادوەریکردن لەسەر سیستەم تەنها بە ڕێژەی سەرکەووتن.",
+    "داخستنی زووی مامەڵە سوودبەخشەکان و راگرتنی زیانبەخشەکان (کاریگەریی ئارەزوومەندانە).",
+    "گوێپێنەدانی کرێ و لغژان لە ستۆپە توندەکاندا.",
+    "زیادکردنی قەبارەی پێگە دوای چەند بردنەوەیەک بەدوای یەک."
+   ],
+   "terms": [
+    [
+     "Expectancy",
+     "تێکڕای کێشکراوی سوود و زیانی هەر مامەڵەیەک لەسەر بنەمای R؛ پێوەری سەرەکیی سوودبەخشیی ڕێگەیەک."
+    ],
+    [
+     "Breakeven Win Rate",
+     "کەمترین ڕێژەی سەرکەووتن کە لەگەڵ ڕێژەی سوود بە زیانی دیاریکراو و تێچووکاندا هیوای سفر دەکاتەوە."
+    ],
+    [
+     "Disposition Effect",
+     "خواستی فرۆشتنی زووی سامانە سوودبەخشەکان و راگرتنی زیانبەخشەکان."
+    ],
+    [
+     "Kelly Fraction",
+     "کەرتێک لە سەرمایە کە گەشەی هندسیی درێژخایەن گەورەتر دەکات؛ زیاتر لەوە مەترسیی مایەپووچبوون بەرز دەکاتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2186,5 +2364,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:25:30+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:25:43+00:00"
+  }
  }
 }

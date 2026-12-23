@@ -397,6 +397,174 @@
      "بیش‌برازش بک‌تست؛ انتخاب پیکربندی‌ای که روی دادهٔ گذشته بهترین بوده ولی مزیت واقعی ندارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling Representativeness Bias and Its Impact on Strategy Selection",
+   "dek": "Learn how representativeness bias turns a short track record of a strategy into a sign of skill, and how to measure the magnitude of this error on current weekly data using Bayes' theorem, binomial distribution, and multiple testing correction.",
+   "sections": [
+    {
+     "h": "Context: A strong week following a weak month",
+     "t": [
+      "Site data presents a dual picture: Bitcoin closed at $48033.77 on December 22, growing 8.41% in one week, yet its one-month change is -21.6% and its one-year change is -45.8%. The S&P 500 also rose 5.22% in one week, while gold changed by -3.5% during the same week.",
+      "The same pattern was observed in capital flows: spot Bitcoin ETFs, after six weeks of outflows that drained approximately $7.78 billion, recorded $570.9 million in net inflows for the week ending December 12; this included a $418.1 million inflow on one day and a $197.2 million outflow on another. In such an environment, a trader is tempted to select a strategy that has \"looked like a winner\" in the last few days."
+     ]
+    },
+    {
+     "h": "Concept: Representativeness bias and the law of small numbers",
+     "t": [
+      "Tversky and Kahneman (1974) introduced \"Representativeness\" as a mental shortcut used when judging the probability that an event belongs to a process: instead of calculating probability, the degree of similarity is assessed. These shortcuts are low-cost and often useful, but they produce systematic and predictable errors; the most important of these are ignoring the Base Rate and sample size.",
+      "Rabin (2002) formalized this error: individuals exaggerate the extent to which small samples resemble the population from which they are drawn. The result of his model for the financial market is clear: investors come to believe in a \"non-existent difference in the quality of fund managers.\" In strategy selection, this same mechanism labels a short, brilliant track record as a sign of \"skill.\""
+     ]
+    },
+    {
+     "h": "Research evidence: From overreaction to backtest overfitting",
+     "t": [
+      "Barberis, Shleifer, and Vishny (1998) constructed a model \"based on psychological evidence\" that explains two empirical patterns simultaneously: the underreaction of prices to news such as earnings announcements, and the overreaction to a \"string of good or bad news.\" In their model, after a sequence of consistent events, the investor perceives them as representative of a stable trend.",
+      "Bailey, Borwein, Lopez de Prado, and Zhu (2017) showed that when a researcher tests more than one strategy configuration, overfitting is always present and the probability of a false positive increases with the number of tests; the 5% error level is only valid if the test is performed exactly once. Combining this finding with representativeness bias is dangerous: the best result among several tests is seen as \"representative\" of skill."
+     ]
+    },
+    {
+     "h": "Analytical framework: Bayesian model versus similarity-based judgment",
+     "t": [
+      "Make the base rate explicit: Among the strategies you are reviewing, what share truly possesses a sustainable edge? If you do not know the number, test different scenarios.",
+      "Separate the likelihood: The probability of seeing a good track record if the strategy truly has an edge, and the probability of seeing the same record from a strategy without an edge.",
+      "Calculate the posterior probability using Bayes' theorem and compare it with your intuitive assessment; the distance between these two is the magnitude of the representativeness bias.",
+      "Count the number of tests and subtract the expected number of false winners from the results."
+     ]
+    },
+    {
+     "h": "Example on today's data: One week versus six weeks",
+     "t": [
+      "Step 1, weighting fresh evidence: The $570.9 million one-week inflow is only 7.34% of the $7.78 billion outflow of the previous six weeks. Similarity-based judgment calls it a \"trend reversal\"; quantitative assessment sees it as one data point against six opposing data points.",
+      "Step 2, Bayes' theorem: Assume hypothetically that 10% of strategies have a real edge, a strategy with an edge shows a brilliant three months with 80% probability, and a strategy without an edge shows it with 30% probability. The posterior probability of skill after seeing three brilliant months is 22.86%, not close to 80% as similarity-based intuition suggests; the gap is 57.14 percentage points.",
+      "Step 3, law of small numbers: Consider a strategy without an edge with a 50% win rate over 10 trades. The number of cases with 7 or more wins is 176 out of 1024 possible states; that is, a 17.19% probability of showing a win rate of at least 70%.",
+      "Step 4, multiple testing: If you test 20 hypothetical configurations without an edge, on average 3.44 cases will show a win rate of 70% or more, and with a 5% error level, you will have on average 1 false \"significant\" result."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Risk of hypothetical inputs: The base rate and likelihoods in the example above are hypothetical and unknown in practice. The correct application is to test several scenarios and observe the sensitivity of the posterior probability, rather than replacing a precise-looking number with intuition.",
+      "Risk of extreme correction: The model by Barberis et al. shows that the opposite error, i.e., underreaction to news, is also real. Complete distrust of fresh data is itself another bias.",
+      "Risk of hidden selection: If you do not record the number of tests performed, no significance statistic is interpretable; report every backtest along with the number of configurations tested. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before evaluating any strategy, explicitly write down the base rate of strategies that have an edge.",
+    "Report the sample length and number of trades alongside every win rate.",
+    "Record the number of configurations tested.",
+    "Compare one-week evidence with one-month and one-year horizons.",
+    "Calculate the posterior probability under several base rate scenarios."
+   ],
+   "mistakes": [
+    "Drawing conclusions about the skill of a strategy from a few successful trades.",
+    "Selecting the best result among dozens of backtests without adjusting for the number of tests.",
+    "Reading one week of flow as a definitive trend change.",
+    "Resorting to complete disregard for fresh data instead of proper weighting."
+   ],
+   "terms": [
+    [
+     "Representativeness Heuristic",
+     "Judging probability based on the degree of similarity to a pattern, instead of the base rate and sample size."
+    ],
+    [
+     "Law of Small Numbers",
+     "The false belief that small samples accurately reflect the characteristics of the population."
+    ],
+    [
+     "Base Rate",
+     "Base rate; the initial frequency of a characteristic in the population before seeing fresh evidence."
+    ],
+    [
+     "Backtest Overfitting",
+     "Backtest overfitting; selecting a configuration that was best on past data but has no real edge."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی لادانی نوێنەرایەتی و کاریگەرییەکەی لەسەر هەڵبژاردنی ستراتیژی",
+   "dek": "فێربن کە چۆن لادانی نوێنەرایەتی مێژوویەکی کورتی ستراتیژییەک دەگۆڕێت بۆ نیشانەی لێهاتوویی و چۆن بە بەکارهێنانی یاسای بەیێز، دابەشبوونی دوو بژاردەیی و ژماردنی تاقیکردنەوەکان دەتوانرێت قەبارەی ئەم هەڵەیە لەسەر داتای ئەم هەفتەیە پێوانە بکرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هەفتەیەکی بەهێز دوای مانگێکی لاواز",
+     "t": [
+      "داتای بازاڕ وێنەیەکی دوولایەنە نیشان دەدات: بیتکۆین لە ٢٢ی دیسەمبەر بە ٤٨٠٣٣.٧٧ دۆلار داخرا و لە یەک هەفتەدا ٨.٤١٪ گەشەی کرد، بەڵام گۆڕانکاریی مانگانەکەی -٢١.٦٪ و گۆڕانکاریی ساڵانەکەی -٤٥.٨٪ە. S&P 500یش لە یەک هەفتەدا ٥.٢٢٪ بەرز بووەوە، لە کاتێکدا زێڕ لە هەمان هەفتەدا -٣.٥٪ گۆڕانکاریی هەبوو.",
+      "لە ڕەوتی سەرمایەشدا هەمان نەخشە بینرا: سندوقەکانی ETFی سپۆتی بیتکۆین دوای شەش هەفتە دەرچوونی سەرمایە کە نزیکەی ٧.٧٨ ملیار دۆلاری لێ دەرچوو، لە هەفتەی کۆتایی ١٢ی دیسەمبەر ٥٧٠.٩ ملیۆن دۆلار هاتنەژوورەوەی پوختیان تۆمار کرد؛ ئەوەش بە هاتنەژوورەوەی ٤١٨.١ ملیۆن دۆلار لە یەک ڕۆژدا و دەرچوونی ١٩٧.٢ ملیۆن دۆلار لە ڕۆژێکی تردا. لە ژینگەیەکی وادا، بازرگان تووشی تاقیکردنەوە دەبێت ستراتیژییەک هەڵبژێرێت کە لە چەند ڕۆژی ڕابردوودا «وەک براوەکان» دەرکەوتووە."
+     ]
+    },
+    {
+     "h": "چەمک: لادانی نوێنەرایەتی و یاسای ژمارە بچووکەکان",
+     "t": [
+      "تڤێرسکی و کانمان (١٩٧٤) «نوێنەرایەتی» (Representativeness)یان وەک ڕێگایەکی کورتی مێشکی ناساند کە لە کاتی بڕیاردان لەسەر ئەگەری پەیوەندیداریی ڕووداوێک بە پرۆسەیەکەوە بەکاردێت: لە جیاتی ژماردنی ئەگەر، ئاستی لێکچوون پێوانە دەکرێت. ئەم ڕێگا کورتانە تێچوویان کەمە و زۆرجار سوودبەخشن، بەڵام هەڵەی سیستەماتیک و پێشبینیکراو دروست دەکەن؛ گرنگترینیان پشتگوێخستنی ڕێژەی بنەڕەتی (Base Rate) و قەبارەی نموونەکەیە.",
+      "رابین (٢٠٠٢) ئەم هەڵەیەی بە فەرمی کرد: تاکەکان زیادەڕۆیی دەکەن لەوەی کە نموونە بچووکەکان تا چەند لێکچووی ئەو کۆمەڵگەیەن کە لێیەوە هاتوون. ئەنجامی مۆدێلەکەی بۆ بازاڕی دارایی ڕوونە: وەبەرهێنەران باوەڕ بە «جیاوازییەکی نەبوو لە کوالێتی بەڕێوەبەری سندوقەکان» دەکەن. لە هەڵبژاردنی ستراتیژیدا، هەمان میکانیزم مێژوویەکی کورتی درەوشاوە بە نیشانەی «لێهاتوویی» دەخوێنێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە کاردانەوەی زیاد لە پێویستەوە تا زیادە-گونجاندنی بک-تێست",
+     "t": [
+      "باربێریس، شلایفەر و ڤیشنی (١٩٩٨) مۆدێلێکیان «بەپێی بەڵگە دەروونییەکان» دروست کرد کە دوو نەخشەی ئەزموونی بە یەک کات ڕوون دەکاتەوە: کاردانەوەی کەمتر لە پێویستی نرخ بەرامبەر بە هەواڵەکان وەک ڕاگەیاندنی قازانج، و کاردانەوەی زیاد لە پێویست بەرامبەر بە «زنجیرەیەک هەواڵی باش یان خراپ». لە مۆدێلەکەیاندا، وەبەرهێنەر دوای زنجیرەیەک ڕووداوی هاوئاراستە، ئەوە بە نوێنەری ڕەوتێکی جێگیر دەزانێت.",
+      "بەیڵی، بۆروین، لۆپێز دێ پرادۆ و ژۆ (٢٠١٧) نیشانیان دا کاتێک توێژەر زیاتر لە یەک پێکهاتەی ستراتیژی تاقی دەکاتەوە، زیادە-گونجاندن (Overfitting) هەمیشە ئامادەیە و ئەگەری هەڵەی ئەرێنیی هەڵە (False Positive) بە ژمارەی تاقیکردنەوەکان بەرز دەبێتەوە؛ ئاستی هەڵەی ٥٪ تەنها کاتێک دروستە کە تاقیکردنەوەکە تەنها یەک جار ئەنجام بدرێت. تێکەڵکردنی ئەم دۆزینەوەیە لەگەڵ لادانی نوێنەرایەتی مەترسیدارە: باشترین ئەنجامی نێوان چەندین تاقیکردنەوە، وەک «نوێنەری» لێهاتوویی دەبینرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: مۆدێلی بەیێزی بەرامبەر بە بڕیاردانی لێکچوون-تەوەر",
+     "t": [
+      "ڕێژەی بنەڕەتی ڕوون بکەنەوە: لە نێوان ئەو ستراتیژیانەی کە لێکۆڵینەوەیان بۆ دەکەن، چ ڕێژەیەکیان بە ڕاستی خاوەن سوودی جێگیرن؟ ئەگەر ژمارەکەت نازانیت، سیناریۆ جیاوازەکان تاقی بکەرەوە.",
+      "ڕاستی-نیشاندان (Likelihood) جیا بکەنەوە: ئەگەری بینینی مێژوویەکی باش ئەگەر ستراتیژییەکە بە ڕاستی سوودی هەبێت، و ئەگەری بینینی هەمان مێژوو لە ستراتیژییەکی بێ سوود.",
+      "ئەگەری پاشین (Posterior probability) بە یاسای بەیێز بژمێرن و بە تێگەیشتنی ناخی خۆتان بەراوردی بکەن؛ مەودای نێوان ئەم دووانە، قەبارەی لادانی نوێنەرایەتییە.",
+      "ژمارەی تاقیکردنەوەکان بژمێرن و ژمارەی براوە چاوەڕوانکراوە هەڵەکان لە ئەنجامەکان کەم بکەنەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: یەک هەفتە بەرامبەر بە شەش هەفتە",
+     "t": [
+      "هەنگاوی ١، کێشی بەڵگە تازەکان: هاتنەژوورەوەی ٥٧٠.٩ ملیۆن دۆلاری یەک هەفتە تەنها ٧.٣٤٪ی دەرچوونی ٧.٧٨ ملیار دۆلاری شەش هەفتەی پێشترە. بڕیاردانی لێکچوون-تەوەر ئەوە بە «گەڕانەوەی ڕەوت» دەخوێنێتەوە؛ پێوانەی چەندێتی ئەوە وەک یەک خاڵی داتا لە تەنیشت شەش خاڵی داتای پێچەوانە دەبینێت.",
+      "هەنگاوی ٢، یاسای بەیێز: گریمانە بکەن بە شێوەیەکی خەیاڵی ١٠٪ی ستراتیژییەکان سوودی ڕاستەقینەیان هەیە، ستراتیژیی خاوەن سوود بە ئەگەری ٨٠٪ و ستراتیژیی بێ سوود بە ئەگەری ٣٠٪ سێ مانگی درەوشاوە نیشان دەدەن. ئەگەری پاشینی لێهاتوویی دوای بینینی سێ مانگی درەوشاوە ٢٢.٨٦٪ە، نەک نزیک بە ٨٠٪ کە تێگەیشتنی لێکچوون-تەوەر دەیڵێت؛ مەوداکە ٥٧.١٤ یەکەی سەدییە.",
+      "هەنگاوی ٣، یاسای ژمارە بچووکەکان: ستراتیژییەکی بێ سوود بە ڕێژەی بردنەوەی ٥٠٪ لە ١٠ مامەڵەدا لەبەرچاو بگرن. ژمارەی حاڵەتەکانی ٧ بردنەوە یان زیاتر یەکسانە بە ١٧٦ لە ١٠٢٤ حاڵەتی ئەگەری؛ واتە ئەگەری ١٧.١٩٪ کە ڕێژەی بردنەوەی لانیکەم ٧٠٪ نیشان بدات.",
+      "هەنگاوی ٤، تاقیکردنەوە فرەییەکان: ئەگەر ٢٠ پێکهاتەی خەیاڵی بێ سوود تاقی بکەنەوە، بە تێکڕا ٣.٤٤ حاڵەت ڕێژەی بردنەوەی ٧٠٪ یان زیاتر نیشان دەدەن و بە ئاستی هەڵەی ٥٪، بە تێکڕا ١ حاڵەتی «واتادار»ی هەڵەت دەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور بکەونەوە",
+     "t": [
+      "مەترسی هاتنەژوورەوە خەیاڵییەکان: ڕێژەی بنەڕەتی و ڕاستی-نیشاندانەکان لە نموونەی سەرەوەدا خەیاڵین و لە کرداردا نادیارن. بەکارهێنانی دروست، تاقیکردنەوەی چەند سیناریۆیەک و بینینی هەستیاریی ئەگەری پاشینە، نەک جێگرتنەوەی ژمارەیەکی وردبین بە تێگەیشتنی ناخی.",
+      "مەترسی چاکسازیی زیادەڕۆ: مۆدێلی باربێریس و هاوکارانی نیشانی دەدات هەڵەی بەرامبەر، واتە کاردانەوەی کەمتر لە پێویست بەرامبەر بە هەواڵ، ئەویش ڕاستەقینەیە. متمانەنەکردنی تەواو بە داتا تازەکان، خۆی لادانێکی ترە.",
+      "مەترسی هەڵبژاردنی شاراوە: ئەگەر ژمارەی تاقیکردنەوە ئەنجامدراوەکان تۆمار نەکەن، هیچ ئامارێکی واتادار شیکار ناکرێت؛ هەر بک-تێستێک لەگەڵ ژمارەی پێکهاتە تاقیکراوەکان ڕاپۆرت بکەن. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش هەڵسەنگاندنی هەر ستراتیژییەک، ڕێژەی بنەڕەتی ستراتیژییە خاوەن سوودەکان بە ڕوونی بنووسن.",
+    "درێژیی نموونە و ژمارەی مامەڵەکان لە تەنیشت هەر ڕێژەی بردنەوەیەک ڕاپۆرت بکەن.",
+    "ژمارەی پێکهاتە تاقیکراوەکان تۆمار بکەن.",
+    "بەڵگەی یەک هەفتە لەگەڵ ئاسۆی مانگانە و ساڵانە بەراورد بکەن.",
+    "ئەگەری پاشین لە چەند سیناریۆی ڕێژەی بنەڕەتیدا بژمێرن."
+   ],
+   "mistakes": [
+    "دەرەنجامگرتن لە چەند مامەڵەیەکی سەرکەوتوو دەربارەی لێهاتوویی ستراتیژییەک.",
+    "هەڵبژاردنی باشترین ئەنجام لە نێوان دەیان بک-تێست بەبێ ڕێکخستن بۆ ژمارەی تاقیکردنەوەکان.",
+    "خوێندنەوەی یەک هەفتە ڕەوتی هاتنەژوورەوە وەک گۆڕانکاریی یەکلاکەرەوەی ڕەوت.",
+    "پەنابردن بۆ پشتگوێخستنی تەواوی داتا تازەکان لە جیاتی کێشکردنی دروست."
+   ],
+   "terms": [
+    [
+     "Representativeness Heuristic",
+     "بڕیاردان دەربارەی ئەگەر لەسەر بنەمای ئاستی لێکچوون بە نەخشەیەک، لە جیاتی ڕێژەی بنەڕەتی و قەبارەی نموونە."
+    ],
+    [
+     "Law of Small Numbers",
+     "باوەڕی هەڵە بەوەی کە نموونە بچووکەکان تایبەتمەندییەکانی کۆمەڵگە بە وردی ڕەنگ دەدەنەوە."
+    ],
+    [
+     "Base Rate",
+     "ڕێژەی بنەڕەتی؛ فرەییی سەرەتایی تایبەتمەندییەک لە کۆمەڵگەدا پێش بینینی بەڵگە تازەکان."
+    ],
+    [
+     "Backtest Overfitting",
+     "زیادە-گونجاندنی بک-تێست؛ هەڵبژاردنی پێکهاتەیەک کە لەسەر داتای ڕابردوو باشترین بووە بەڵام سوودی ڕاستەقینەی نییە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2073,5 +2241,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:24:02+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:24:09+00:00"
+  }
  }
 }

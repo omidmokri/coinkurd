@@ -423,6 +423,174 @@
      "تمرکز حجم بزرگ بدهی‌های در حال سررسید در یک بازهٔ زمانی کوتاه که نیاز بازتأمین گسترده ایجاد می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Corporate Debt Maturity Walls and High-Rate Refinancing: Identifying Zombie Firms via Interest Coverage Ratios",
+   "dek": "Learn how to quantitatively identify firms being pushed toward zombie status by refinancing at high rates by combining debt maturity schedules, refinancing coupons, and interest coverage ratios.",
+   "sections": [
+    {
+     "h": "Context: 5% Yields and the Wall Rising from 2027",
+     "t": [
+      "The yield on the 10-year U.S. Treasury note closed at 5.02% on December 21, 2026, and the Federal Reserve raised the federal funds rate range to 4% to 4.25% on December 9. This combination means that companies rolling over cheap debt from the low-rate era will face significantly higher financing costs.",
+      "According to a Reuters report, approximately $4.3 trillion in non-financial corporate bonds issued in the U.S. will mature between 2027 and 2031; annual maturities will rise from about $572 billion in 2027 to about $1.03 trillion in 2030. High-yield bond maturities will jump from $68.5 billion in 2027 to $314.1 billion in 2029, an increase of approximately 4.6 times.",
+      "Moody's has also estimated U.S. investment-grade bond maturities for 2027–2031 at a record $1.56 trillion and puts the refinancing need for speculative-grade debt at approximately $1.92 trillion. An Ancora report from December 17 also notes that global non-financial speculative-grade debt maturities will more than double from 2027 to 2028, reaching $588 billion. Meanwhile, the Russell 2000 index, which includes smaller and more leveraged firms, has grown 7.49% over the past year, while the S&P 500 has grown 8.48% in the same period."
+     ]
+    },
+    {
+     "h": "Concept: Interest Coverage Ratio and the Operational Definition of a Zombie Firm",
+     "t": [
+      "The Interest Coverage Ratio (ICR) is equal to Earnings Before Interest and Taxes (EBIT) divided by interest expense. An ICR of less than one means the firm's operating profit does not even cover the interest expense of its debt, and the firm's survival depends on the continuous rollover of loans.",
+      "Banerjee and Hofmann, in a BIS quarterly report, define a \"zombie\" firm as one whose ICR has been less than one for at least three consecutive years and which is at least 10 years old (broad definition). In the narrow definition, another condition is added: the ratio of the market value of assets to replacement cost (Tobin's q) must be below the sector median. The age condition excludes loss-making startups that are not yet profitable by nature.",
+      "A Maturity Wall refers to the concentration of a large volume of debt maturing in specific years. The link between these two concepts is simple: when low-coupon debt matures and is refinanced at a higher rate, the denominator of the ICR increases, and marginal firms are pushed into the zombie zone without any change in operations."
+     ]
+    },
+    {
+     "h": "Research Evidence: From 1990s Japan to 14 Advanced Economies",
+     "t": [
+      "Caballero, Hoshi & Kashyap (2008) in the American Economic Review showed that large Japanese banks kept credit flowing to bankrupt firms through sham loan restructurings. Industries with more zombies experienced less job creation and destruction and lower productivity, and the increase in the zombie share also reduced investment and employment growth for healthy firms.",
+      "Based on the BIS broad definition, the average share of zombies in 14 advanced economies rose from about 2% in the late 1980s to about 12% in 2016, and from 1% to about 6% under the narrow definition.",
+      "Banerjee & Hofmann (2022) in Economic Policy, using firm-level data, showed that the share of zombies rose from about 4% in the late 1980s to 15% in 2017. About 25% of zombies exited the market and about 60% emerged from zombie status, but recovered zombies still perform worse than firms that were never zombies."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three-Stage Screening of Maturity, Coupon, and Interest Coverage",
+     "t": [
+      "Stage one, maturity map: Debts maturing within 24 months require immediate action, and 24- to 36-month maturities require a credible contingency plan. Extract the share of maturing debt in these two intervals from the financial statement notes.",
+      "Stage two, refinancing coupon: Moody's reports that new bonds are priced about 100 bp higher than the debt being refinanced; for CCC-rated bonds maturing in 2027 and 2028, Reuters estimates that coupons will roughly double at current yields.",
+      "Stage three, adjusted ICR: Calculate future interest expense using the new coupon on the matured portion and the current coupon on the remainder, and re-evaluate the ICR under base and earnings-decline scenarios. A firm that falls below one in a stress scenario is a candidate for the zombie watch list.",
+      "Do not forget the \"three consecutive years\" condition: One year of ICR below one does not necessarily make a zombie; its persistence, combined with low market valuation, is the primary signal."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Refinancing with Higher Coupons and Interest Coverage Erosion",
+     "t": [
+      "Hypothetical Company A: Operating profit of $120 million, debt of $1000 million with an average coupon of 5%. Interest expense is $50 million and the ICR is 2.4. Assume 40% of the debt, i.e., $400 million, matures in 2027.",
+      "With the 100 bp increase reported by Moody's, the coupon on the refinanced portion becomes 6%. The new interest expense is $54 million and the ICR is 2.22; meaning interest coverage decreases by about 7.5% without any change in operations.",
+      "Stress scenario: If operating profit hypothetically drops by 30% to $84 million, the ICR reaches 1.56; still above one, but the margin of safety has significantly narrowed.",
+      "Hypothetical Company B with CCC rating: Operating profit of $60 million, debt of $1000 million with a 6% coupon; interest expense is 60 and the ICR is exactly one. If $500 million of it is refinanced at double the coupon (12%), interest expense reaches $90 million and the ICR reaches 0.67. If this situation persists for three years, the firm is considered a zombie under the BIS definition.",
+      "Comparison with the market: With a 5.02% yield on 10-year bonds, Company A's 6% coupon is only about 0.98 percentage points above the risk-free rate; for a CCC issuer, such a spread is unrealistic, and this difference explains the behavioral gap between the two groups at the maturity wall."
+     ]
+    },
+    {
+     "h": "Execution Risk and Mistakes to Avoid",
+     "t": [
+      "ICR is based on retrospective EBIT and does not reflect actual cash flow, capital expenditures, or lease liabilities. Supplement the analysis with the Net Debt to EBITDA ratio and available liquidity.",
+      "The maturity wall is not static: Ancora emphasizes that refinancing risk has been shifted, not disappeared; for example, 34% of U.S. leveraged loans mature in 2028–2029. Early extensions and debt management transactions can change the picture in a few months.",
+      "The zombie label is a reflection of the past, not a definitive prediction of bankruptcy; research shows that a large portion of zombies exit this status. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Extract the company's debt maturity schedule for the next 24 and 36 months.",
+    "Compare the current coupon of each debt series with the current yield of similarly rated bonds.",
+    "Recalculate the ICR with post-refinancing interest expense and in an earnings-decline scenario.",
+    "Check for persistence of ICR below one for at least three years, not just one quarter.",
+    "Assess market valuation (Tobin's q or market-to-book ratio) alongside the ICR."
+   ],
+   "mistakes": [
+    "Calculating ICR using the old coupon of debt that will soon be refinanced.",
+    "Calling young and growth companies that have not yet reached profitability zombies.",
+    "Ignoring floating-rate debt that transmits the effect of rate hikes sooner.",
+    "Equating the refinancing risk of investment-grade issuers with CCC issuers."
+   ],
+   "terms": [
+    [
+     "نسبت پوشش بهره (Interest Coverage Ratio)",
+     "Earnings Before Interest and Taxes divided by interest expense; a value less than one means operating profit does not cover interest."
+    ],
+    [
+     "شرکت زامبی (Zombie Firm)",
+     "A company at least 10 years old whose interest coverage ratio has been less than one for at least three consecutive years."
+    ],
+    [
+     "دیوار سررسید (Maturity Wall)",
+     "The concentration of a large volume of maturing debt in a short period of time that creates a widespread need for refinancing."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دیواری سەررسێزی قەرزی کۆمپانیاکان و دابینکردنەوەی دارایی بە نرخێکی بەرز: ناسینەوەی کۆمپانیا زۆمبییەکان بە ڕێژەی داپۆشینی سوو",
+   "dek": "فێربە کە چۆن بە تێکەڵکردنی خشتەی سەررسێزی قەرز، کۆپۆنی دابینکردنەوەی دارایی و ڕێژەی داپۆشینی سوو، بە شێوەیەکی ژمارەیی ئەو کۆمپانیایانە بناسیتەوە کە بەهۆی دابینکردنەوەی دارایی بە نرخە بەرزەکانەوە بەرەو دۆخی زۆمبی ڕادەکێشرێن.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: بەرهەمی 5 سەدی و ئەو دیوارەی کە لە 2027ـەوە بەرز دەبێتەوە",
+     "t": [
+      "سوودی قەزائیدەی 10 ساڵەی خەزێنەی ئەمەریکا لە 21ی کانوونی یەکەمی 2026 لەسەر 5.02 سەد داخر، و بانکی ناوەندی ئەمەریکا لە 9ی کانوونی یەکەم مەودای ڕێژەی سوودی فیدراڵی گەیاندە 4 تا 4.25 سەد. ئەم تێکەڵەیە مانای ئەوەیە ئەو کۆمپانیایانەی قەرزی هەرزانی سەردەمی نرخی نزم نوێ دەکەنەوە، رووبەڕووی تێچوویەکی زۆر بەرزی دابینکردنی دارایی دەبنەوە.",
+      "لەسەر بنەمای ڕاپۆرتی ڕۆیتەرز، نزیکەی 4.3 تریلیۆن دۆلار لە قەرزی کۆمپانیا ناخۆییە بڵاوکراوەکان لە ئەمەریکا لە نێوان 2027 تا 2031 سەررسێز دەبێت؛ سەررسێزی ساڵانە لە نزیکەی 572 ملیار دۆلار لە 2027ـەوە دەگاتە نزیکەی 1.03 تریلیۆن دۆلار لە 2030. سەررسێزی قەرزە پڕبەرهەمەکان (High Yield) لە 68.5 ملیار دۆلار لە 2027ـەوە بۆ 314.1 ملیار دۆلار لە 2029 باز دەدات، واتە نزیکەی 4.6 هێندە.",
+      "مۆدیزیش سەررسێزی قەرزە پلە وەبەرهێنەرەکانی ئەمەریکای لە 2027 تا 2031 بە پێوانەیەکی پێوانەیی 1.56 تریلیۆن دۆلار خەمڵاندووە و پێویستیی دابینکردنەوەی دارایی قەرزە سۆفیگەرییەکان بە نزیکەی 1.92 تریلیۆن دۆلار دەزانێت. ڕاپۆرتی 17ی کانوونی یەکەمی ئەنکۆراش بیرهۆش دەکاتەوە کە سەررسێزی جیهانیی قەرزی سۆفیگەری ناخۆیی لە 2027 بۆ 2028 زیاتر لە دوو هێندە دەبێت و دەگاتە 588 ملیار دۆلار. لە هەمان کاتدا، پێنوێنی ڕەسڵ 2000 کە کۆمپانیا بچووکتر و قەرزدارەکان لەخۆ دەگرێت، لە ماوەی یەک ساڵدا 7.49 سەد و پێنوێنی S&P 500 لە هەمان ماوەدا 8.48 سەد گەشەی کردووە."
+     ]
+    },
+    {
+     "h": "چەمک: ڕێژەی داپۆشینی سوو و پێناسەی کارپێکەریی کۆمپانیای زۆمبی",
+     "t": [
+      "ڕێژەی داپۆشینی سوو (Interest Coverage Ratio, ICR) یەکسانە بە سوودی کارپێکردن پێش سوو و باج (EBIT) دابەش بە تێچووی سوو. ICRی کەمتر لە یەک واتە سوودی کارپێکردنی کۆمپانیاکە تەنانەت تێچووی سووی قەرزەکەش ناپۆشێت و مانەوەی کۆمپانیاکە بە نوێکردنەوەی بەردەوامی قەرز بەستراوە.",
+      "بانەرجی و هۆفمان لە ڕاپۆرتی وەرزیی BISـدا کۆمپانیایەک بە «زۆمبی» دەناسێنن کە ICRـەکەی بە کەمترین ئاست سێ ساڵ لەسەریەک کەمتر لە یەک بێت و بە کەمترین ئاست 10 ساڵ تەمەنی هەبێت (پێناسەی فراوان). لە پێناسەی تەسکدا، مەرجێکی تریش دەبێتە سەر: ڕێژەی بەهای بازاڕی سامانەکان بە تێچووی جێگرەوە (Tobin's q) کەمتر لە ناوەڕاستی بەشەکە بێت. مەرجی تەمەن، کۆمپانیا دەستپێکە زیانلێکەوتووەکان کە بە شێوەیەکی سروشتی سوودیان نییە لە نموونەکە دەردەکات.",
+      "دیواری سەررسێزی (Maturity Wall) بە چڕبوونەوەی قەبارەیەکی گەوری قەرز لە چەند ساڵێکی دیاریکراودا دەوترێت. بەستنەوەی ئەم دوو چەمکە ئاسانە: کاتێک قەرز بە کۆپۆنی نزم سەررسێز دەبێت و بە نرخی بەرزتر دابینکردنەوەی دارایی بۆ دەکرێت، مەخڕەجی ICR گەورە دەبێت و کۆمپانیا لێوارەکان بێ هیچ گۆڕانکارییەک لە کارپێکردندا بۆ مەودای زۆمبی ڕادەکێشرێن."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لە ژاپنی دەیەی 1990ـەوە تا 14 ئابووریی پێشکەوتوو",
+     "t": [
+      "کابالرۆ، هۆشی و کاشیاپ (Caballero, Hoshi & Kashyap, 2008) لە American Economic Review نیشانیان دا کە بانکی گەورەی ژاپنی بە ڕێکخستنەوەی ڕووکەشی قەرز، متمانەیان بەرەو دامەزراوە مایەپووچەکان بەختەوەر ڕاگرت. ئەو پیشەسازییانەی زۆمبی زیاتریان هەبوو، دروستکردن و تێکدانی کاری کەمتر و بەرهەمداریی نزمتریان ئەزموون کرد و بەرزبوونەوەی پشکی زۆمبییەکان گەشەی وەبەرهەبردن و کارکردنی دامەزراوە تەندروستەکانیش کەم کردەوە.",
+      "لەسەر بنەمای پێناسەی فراوانی BIS، تێکڕای پشکی زۆمبییەکان لە 14 ئابووریی پێشکەوتوودا لە نزیکەی 2 سەد لە کۆتایی دەیەی 1980ـەوە گەیشتە نزیکەی 12 سەد لە 2016 و بە پێناسەی تەسک لە 1ـەوە بۆ نزیکەی 6 سەد.",
+      "بانەرجی و هۆفمان (Banerjee & Hofmann, 2022) لە Economic Policy بە داتای ئاستی کۆمپانیا نیشانیان دا کە پشکی زۆمبییەکان لە نزیکەی 4 سەد لە کۆتایی دەیەی 1980ـەوە گەیشتە 15 سەد لە 2017. نزیکەی 25 سەدی زۆمبییەکان لە بازاڕ دەرچوون و نزیکەی 60 سەد لە دۆخی زۆمبی دەرچوون، بەڵام زۆمبییە چاکبووەکان هێشتا لەو کۆمپانیایانەی هەرگیز زۆمبی نەبوون لاوازتر کار دەکەن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پاژنەی سێ قۆناغی سەررسێز، کۆپۆن و داپۆشینی سوو",
+     "t": [
+      "قۆناغی یەکەم، نەخشەی سەررسێز: ئەو قەرزانەی لە ماوەی 24 مانگدا سەررسێز دەبن پێویستی بە هەنگاوی دەستبەجێ هەەیە و سەررسێزییە 24 بۆ 36 مانگییەکان پێویستیان بە بەرنامەی پارێزکاریی باوەڕپێکراو هەیە. پشکی قەرزی سەررسێزبوو لەم دوو مەودایەدا لە تێبینییەکانی ڕستەکانی دارایی دەربهێنە.",
+      "قۆناغی دووەم، کۆپۆنی دابینکردنەوەی دارایی: مۆدیز ڕاپۆرت دەکات کە قەرزە تازەکان نزیکەی 100 خاڵی بنەڕەتی بەرزتر لە قەرز لە حالەتی دابینکردنەوەی داراییدا نرخێنراون؛ بۆ قەرزەکان بە پلەی CCC کە لە 2027 و 2028 سەررسێز دەبن، ڕۆیتەرز خەمڵاندن دەکات کە کۆپۆن بە بەرهەمە ئێستاییەکان نزیکەی دوو هێندە دەبێت.",
+      "قۆناغی سێیەم، ICRی ڕێکخراو: تێچووی سووی داهاتوو بە کۆپۆنی نوێ لەسەر بەشی سەررسێزبوو و کۆپۆنی ئێستا لەسەر پاشماوەکە هەژمار بکە و ICR لە سیناریۆی بنەڕەتی و سیناریۆی دابەزینی سوودا دووبارە هەڵسەنگێنە. ئەو کۆمپانیایەی لە سیناریۆی گرژییدا دەچێتە ژێر یەک، کاندیدی پێرستی چاودێریی زۆمبییە.",
+      "مەرجی «سێ ساڵ لەسەریەک» لەبیر مەکە: یەک ساڵ ICRی ژێر یەک بە مەرج نییە زۆمبی دروست بکات؛ بەردەوامبوونی لەگەڵ بەهای نزمی بازاڕدا، نیشانەی سەرەکییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دابینکردنەوەی دارایی بە کۆپۆنی بەرزتر و داخورانی داپۆشینی سوو",
+     "t": [
+      "کۆمپانیای خەیاڵی الف: سوودی کارپێکردن 120 ملیار دۆلار، قەرز 1000 ملیار دۆلار بە تێکڕای کۆپۆنی 5 سەد. تێچووی سوو 50 ملیار دۆلار و ICR یەکسانە بە 2.4. دانێ کە 40 سەدی قەرز، واتە 400 ملیار دۆلار، لە 2027 سەررسێز دەبێت.",
+      "بە زیادبوونی 100 خاڵی بنەڕەتی کە مۆدیز ڕاپۆرتی دەکات، کۆپۆنی بەشی دابینکراو دەبێتە 6 سەد. تێچووی سووی نوێ یەکسانە بە 54 ملیار دۆلار و ICR یەکسانە بە 2.22؛ واتە داپۆشینی سوو بێ هیچ گۆڕانکارییەک لە کارپێکردندا نزیکەی 7.5 سەد کەم دەبێتەوە.",
+      "سیناریۆی گرژی: ئەگەر سوودی کارپێکردن بە شێوەیەکی خەیاڵی 30 سەد دابەزێت و بگاتە 84 ملیار دۆلار، ICR دەگاتە 1.56؛ هێشتا سەروو یەک، بەڵام مەودای دڵنیایی بە شێوەیەکی زۆر کەم بووەتەوە.",
+      "کۆمپانیای خەیاڵی ب بە پلەی CCC: سوودی کارپێکردن 60 ملیار دۆلار، قەرز 1000 ملیار دۆلار بە کۆپۆنی 6 سەد؛ تێچووی سوو 60 و ICR بە وردی یەکە. ئەگەر 500 ملیار دۆلاری بە کۆپۆنی دوو هێندە (12 سەد) دابینکردنەوەی دارایی بۆ بکرێت، تێچووی سوو دەگاتە 90 ملیار دۆلار و ICR دەگاتە 0.67. ئەگەر ئەم دۆخە سێ ساڵ بەردەوام بێت، کۆمپانیاکە لە پێناسەی BISـدا بە زۆمبی هەژمار دەکرێت.",
+      "بەراورد لەگەڵ بازاڕ: بە بەرهەمی 5.02 سەدی قەرزە 10 ساڵییەکان، کۆپۆنی 6 سەدی کۆمپانیای الف تەنها نزیکەی 0.98 یەکەی سەدی بەرزتر لە نرخی بێ مەترسییە؛ بۆ بڵاوکەرەوەی CCC چنین مەودایەک ناڕاستەقینەیە و هەر ئەم جیاوازییە، کەلێنی ڕەفتاریی دوو گروپەکە لە دیواری سەررسێزدا ڕوون دەکاتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لە خۆیان بەدوور بگریت",
+     "t": [
+      "ICR لەسەر بنەمای EBITی پاشگەزەوەیە و لێشاوی نەخدی ڕاستەقینە، تێچووە سەرمایەییەکان و قەرزە کرێیەکان نیشان نادات. شیکارییەکە بە ڕێژەی قەرزی پوخت بۆ EBITDA و نەخدی بەردەست تەواو بکە.",
+      "دیواری سەررسێز جێگیر نییە: ئەنکۆرا جەخت دەکاتەوە کە مەترسیی دابینکردنەوەی دارایی گواستراوەتەوە، نە پەکخراو؛ بۆ نموونە 34 سەدی قەرزە قەرزدارەکانی ئەمەریکا لە 2028 تا 2029 سەررسێز دەبن. نوێکردنەوە زووەکان و مامەڵەکانی بەڕێوەبردنی قەرز دەتوەنن وێنەکە لە چەند مانگدا بگۆڕن.",
+      "نیشانەی زۆمبی ڕەنگدانەوەی ڕابردووە، نە پێشبینی یەکجاریی مایەپووچی؛ توێژینەوەکان نیشان دەن کە بەشێکی گەورەی زۆمبییەکان لەم دۆخە دەرچوون. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "خشتەی سەررسێزی قەرزی کۆمپانیا بۆ 24 و 36 مانگی داهاتوو دەربهێنە.",
+    "کۆپۆنی ئێستای هەر زنجیرە قەرزێک بە بەرهەمی جاری قەرزە هاوپۆلەکان بەراورد بکە.",
+    "ICR بە تێچووی سووی پاش دابینکردنەوەی دارایی و لە سیناریۆی دابەزینی سوودا دووبارە هەژمار بکە.",
+    "بەردەوامبوونی ICRی ژێر یەک بە کەمترین ئاست بۆ سێ ساڵ پشکنین بکە، نە یەک وەرزی.",
+    "نرخاندنی بازاڕ (Tobin's q یان ڕێژەی بەهای بازاڕ بە بەهای دەفتەری) لە تەنیشت ICRـەوە هەڵسەنگێنە."
+   ],
+   "mistakes": [
+    "هەژمارکردنی ICR بە کۆپۆنی کۆنی ئەو قەرزەی کە بە زوویی دابینکردنەوەی دارایی بۆ دەکرێت.",
+    "زۆمبی ناودێرکردنی کۆمپانیا گەنج و گەشەسەندووەکان کە هێشتا نەگەیشتوون بە قازانج.",
+    "پشتگوێخستنی قەرزەکان بە نرخی مەلەوان کە کاریگەریی بەرزبوونەوەی نرخ زووتر دەگوازنەوە.",
+    "یەکزانینی مەترسیی دابینکردنەوەی دارایی بڵاوکەرەوە پلە وەبەرهێنەرەکان و بڵاوکەرەوەکانی CCC."
+   ],
+   "terms": [
+    [
+     "نسبت پوشش بهره (Interest Coverage Ratio)",
+     "سوودی کارپێکردن پێش سوو و باج دابەش بە تێچووی سوو؛ بڕی کەمتر لە یەک واتە سوودی کارپێکردن سووەکە ناپۆشێت."
+    ],
+    [
+     "شرکت زامبی (Zombie Firm)",
+     "کۆمپانیایەک بە تەمەنی بە کەمترین ئاست 10 ساڵ کە ڕێژەی داپۆشینی سووەکەی بە کەمترین ئاست سێ ساڵ لەسەریەک کەمتر لە یەک بووە."
+    ],
+    [
+     "دیوار سررسید (Maturity Wall)",
+     "چڕبوونەوەی قەبارەی گەوری قەرزە لە حالەتی سەررسێزدا لە مەودایەکی کورتدا کە پێویستیی دابینکردنەوەی دارایی فراوان دروست دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2125,5 +2293,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:14:38+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:14:52+00:00"
+  }
  }
 }

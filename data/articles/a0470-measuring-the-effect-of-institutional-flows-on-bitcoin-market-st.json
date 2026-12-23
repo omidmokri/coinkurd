@@ -401,6 +401,92 @@
      "کارایی قیمت؛ سرعت و دقت بازتاب اطلاعات در قیمت که با تغییر ساختار طرفین معامله ممکن است موقتاً آسیب ببیند."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the Impact of Institutional Flows on Bitcoin Market Structure",
+   "dek": "A tutorial on quantifying Bitcoin ETF institutional flows: relative flow, concentration, flow-to-price sensitivity, and impact on the futures market, with a step-by-step calculation using figures from the six-week outflow and the subsequent inflow week in December 2026.",
+   "sections": [
+    {
+     "h": "Context: Six weeks of outflows, one week of inflows",
+     "t": [
+      "U.S. spot Bitcoin ETFs recorded $1.799 billion in net outflows for the week ending December 4, with $1.54 billion—approximately 85%—coming solely from BlackRock's IBIT. The total outflow for the six consecutive weeks reached approximately $7.78 billion, and the total net assets of the funds fell to $54.51 billion, the lowest level since September 2024.",
+      "In the following week, a reversal occurred and $570.9 million in net inflows were recorded, but the daily distribution was heterogeneous: a $418.1 million inflow on Tuesday and a $197.2 million outflow on Friday. Bitcoin closed at $48,033.77 on December 22, with a year-to-date change of -45.8%; Ethereum stands at $1,546.79 with a year-to-date change of -48.6%, while the S&P 500 has grown by 8.48% over the year. Thus, the gap between crypto and the stock market has been significant this year."
+     ]
+    },
+    {
+     "h": "Concept: Institutional flow and the four dimensions of market structure",
+     "t": [
+      "Market structure can be measured in four dimensions: composition and concentration of holders, price discovery venue (spot or futures), liquidity and volatility, and the feedback loop between capital flow and price. ETFs affect the underlying market through all four channels, as the creation and redemption of fund units lead to the buying and selling of the underlying asset or hedging it in the futures market.",
+      "The measurement question is whether ETF flow creates price or follows price. The answer to the direction of causality changes the interpretation of every daily flow figure."
+     ]
+    },
+    {
+     "h": "Research evidence: Volatility, concentration, and flow direction",
+     "t": [
+      "Ben-David, Franzoni, and Moussawi (2018) showed in the stock market that ETFs, due to low transaction costs, are catalysts for short-term liquidity traders; stocks with higher ETF ownership exhibit significantly higher volatility and stronger negative autocorrelation, and earn a risk premium of up to 56 basis points per month.",
+      "Oufella (2025) found that in the first year of spot Bitcoin ETPs, more than half of the assets were concentrated in a single product, and the average weekly net flow was 1.4%. More importantly, \"daily Bitcoin price change is the primary driver of daily flow\": on average, a 3.4% price change corresponds to a 0.2% net flow. This means a large portion of the flow is price-following.",
+      "Chen, Xu, and Yang (2025) showed that the entry of the futures-based ETF (BITO) changed the structure of CME futures investors: ETF managers became the primary buyers and hedge funds became the sellers, concentration increased, and liquidity improved. Price efficiency was only impaired in the first three days, and no long-term impact on efficiency and volatility was observed."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five metrics for institutional flow",
+     "t": [
+      "Relative flow: Divide the flow by the funds' net assets so that different weeks and years can be compared.",
+      "Concentration: Measure the share of the largest fund in flow and assets; high concentration means the decisions of a few large allocators dominate the total flow.",
+      "Flow-to-price sensitivity: Estimate the expected portion of the flow using an empirical flow-to-price coefficient and consider only the excess as \"new information.\"",
+      "Daily dispersion: Observe the sign and size of daily flows alongside the weekly total; a positive total with large negative days carries a different message than uniform inflows.",
+      "Derivatives market: Monitor the positioning of asset managers and hedge funds in futures, as the structure of counterparties can alter short-term price efficiency."
+     ]
+    },
+    {
+     "h": "Example using current data: Flow versus assets and price",
+     "t": [
+      "Step 1, relative flow: The $7.78 billion outflow over six weeks equals 14.27% of current net assets. The $570.9 million inflow the following week is 1.05% of assets, which is 0.75 times the first-year weekly average of 1.4%.",
+      "Step 2, concentration: IBIT's share of the outflow for the week ending December 4 was 85.6%, while in the following week, FBTC attracted $606.1 million in inflows, exceeding the total industry net inflow ($570.9 million); meaning other funds collectively saw $35.2 million in outflows.",
+      "Step 3, expected flow: Oufella's coefficient, i.e., 0.2 divided by 3.4, equals 0.0588% flow per 1% price change. For Bitcoin's 6.63% daily change on December 22, the expected flow is 0.39% of assets, or about $212.6 million. This figure only provides the expected magnitude; the actual flow for that day must be compared with the published data.",
+      "Step 4, annual horizon: The $804.5 million outflow from December 1 to December 12 equals 12.12% of the $6.64 billion total outflow for the entire year of 2026; however, the cumulative flow since the inception of the funds remains positive at $49.97 billion."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Causality error: Oufella's evidence shows that daily flow is primarily price-following; therefore, the coincidence of inflows and price growth alone does not prove that the flow drove the price up.",
+      "Data source error: Flow figures from different aggregators (Farside, SoSoValue) are reported with different timing and coverage. Compare the flow for the week ending December 4 and the week ending December 12 using only the same source.",
+      "Generalization error: Stock market findings on volatility and BITO findings on futures are not directly transferable to spot Bitcoin ETFs and must be tested with data from this specific market. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Always convert weekly flow to a percentage of the funds' net assets.",
+    "Report the share of the largest fund in the flow separately.",
+    "Subtract the expected portion of flow from price change before interpreting.",
+    "Examine daily flows alongside the weekly total.",
+    "Use a single flow data source for comparing periods."
+   ],
+   "mistakes": [
+    "Interpreting every day of inflows as \"institutional buying\" that drives the price forward.",
+    "Comparing absolute dollar flow figures in years when fund assets have been vastly different.",
+    "Ignoring the concentration of flow in a single fund.",
+    "Ignoring the futures market and the positioning of its counterparties."
+   ],
+   "terms": [
+    [
+     "Net Fund Flow",
+     "Net fund flow; the difference between the creation and redemption of fund units in a period, usually in dollars or as a percentage of assets."
+    ],
+    [
+     "Total Net Assets",
+     "Total net assets of funds; the appropriate denominator for comparing flows over time."
+    ],
+    [
+     "Flow-Performance Sensitivity",
+     "Flow-to-return sensitivity; the amount of net flow corresponding to each unit of price change."
+    ],
+    [
+     "Price Efficiency",
+     "Price efficiency; the speed and accuracy of information reflection in price, which may be temporarily impaired by changes in the structure of counterparties."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2075,5 +2161,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:24:08+00:00"
+  }
  }
 }

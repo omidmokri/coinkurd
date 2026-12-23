@@ -383,6 +383,176 @@
      "نسخه‌ای از داده که در زمان تصمیم‌گیری در دسترس بوده، پیش از بازنگری‌های بعدی."
     ]
    ]
+  },
+  "en": {
+   "title": "Revisions to the Nonfarm Payrolls Report and the Birth-Death Model: Why the Initial Figure Often Changes",
+   "dek": "Understand how the initial U.S. nonfarm payrolls figure changes across three layers: monthly revisions, annual benchmark revisions, and the birth-death model, and how to quantitatively assess the bias of the initial figure using current-month data.",
+   "sections": [
+    {
+     "h": "Context: A Negative November and the 78,000 Jobs Erased from Previous Reports",
+     "t": [
+      "The November 2026 employment report, released on December 4, showed nonfarm payroll employment essentially flat at negative 6 thousand and an unemployment rate of 4.0 percent. However, the less-noticed part of the report was the revisions: the September figure was revised down from 60000 to 3000 and the October figure from 165000 to 144000, bringing the combined two-month revision to 78000 fewer jobs than previously estimated.",
+      "The market reaction to these data was not one-sided: the dollar index climbed back above 105 following the report as the market still anticipated a rate hike. The Federal Reserve raised rates to 4 to 4.25 percent on December 9 and stated in its release that job growth had kept pace with labor force growth. Today, the 10-year Treasury yield stands at 5.02 percent, the dollar index at 106.16, and the S&P 500 index has gained 5.22 percent over the past week.",
+      "The educational question is clear: why does the initial employment figure change so much, and what is the share of the birth-death model in these changes?"
+     ]
+    },
+    {
+     "h": "Concept: The Three Layers of Revisions and the Logic of the Birth-Death Model",
+     "t": [
+      "First layer, monthly revisions: The U.S. Bureau of Labor Statistics (BLS) revises each figure over the following two months. According to the BLS itself, these revisions stem from supplementary reports received from businesses and government agencies after the initial estimate, as well as the recalculation of seasonal factors.",
+      "Second layer, annual benchmark revision: Once a year, sample-based estimates are aligned with comprehensive population data. The preliminary estimate of this revision for March 2026 was -79000 jobs, or -0.1 percent of total employment.",
+      "Third layer, birth-death model: There is an unavoidable delay between the opening of a business and its inclusion in the sampling frame. To compensate for this, the BLS employs two components: first, closed firms in the sample are not dropped from the estimate, and the trend of active firms is imputed to them; second, an ARIMA model fitted to the micro data of the QCEW for the past five years forecasts the remaining net employment resulting from business births and deaths. The net forecast of this model for November 2026 was -57 thousand (not seasonally adjusted).",
+      "The structural weakness of the model lies right here: its inputs are delayed, and according to the BLS, sudden trend shifts or extreme events such as storms and pandemics can generate large forecast errors. At economic turning points, the model extrapolates the past trend."
+     ]
+    },
+    {
+     "h": "Research Evidence: Revisions Are Not Random and the Market Cares About Them",
+     "t": [
+      "Aruoba (2008), writing in the Journal of Money, Credit and Banking, showed that revisions to U.S. macroeconomic variables do not have a zero mean, meaning initial announcements are biased; moreover, revisions are large relative to the variables themselves and are predictable using information available at the time of the initial announcement. Therefore, the initial figure cannot be considered a \"rational forecast\" of the final figure.",
+      "Gilbert (2011), in the Journal of Financial Economics, examined nonfarm payrolls, gross domestic product, and industrial production, and showed that the daily return of the S&P 500 index on the announcement day has a positive relationship with future revisions of that same data during expansion periods and a negative relationship during recessions. Conclusion: Investors care about the final revised amount and price in a portion of it on the very day of the initial announcement.",
+      "BLS's own data also confirm the bias: from the 2020 benchmark onward, estimates have been subject to persistent and relatively large errors from the birth-death model. Nevertheless, in all years except three, using this model has reduced the benchmark revision; meaning the model is useful overall, but exhibits systematic error during transition periods."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Reading the Employment Report with the \"Final Version\" in Mind",
+     "t": [
+      "Instead of a single month's figure, track the revised three-month moving average and compare it with the average you saw in previous reports; the direction of consecutive revisions is data in its own right.",
+      "Place the contribution of the birth-death model alongside the main figure and note that the model's figures are not seasonally adjusted and should not be subtracted directly from the seasonally adjusted figure.",
+      "At economic turning points (slowdowns following expansions or recoveries following recessions), consider the probability of systematic model error to be higher and assign less weight to the initial figure.",
+      "The preliminary benchmark estimate is published in late summer; convert its figure into a monthly average to understand how much bias each monthly figure contained."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: From the Initial Figure to the Revised Figure",
+     "t": [
+      "1) This month's revisions: September 3000 minus 60000, which is negative 57000, and October 144000 minus 165000, which is negative 21000; total negative 78000.",
+      "2) Three-month average: Using pre-revision figures, the September-to-November average was 73000; with revised figures, it is 47000. This means the picture of the labor market weakened by about 35.6 percent with this single report.",
+      "3) Annual benchmark on a monthly basis: The preliminary revision of -79000 for March 2026, if spread across 12 months, means each monthly figure was overstated by an average of about 6583 jobs.",
+      "4) Contribution of the birth-death model in the BLS table: In the 2025 benchmark year, the revision was -861 thousand while the model had added a total of 1102 thousand jobs; without the model, the revision would have been positive 241 thousand. In 2024 as well, a revision of -598 thousand with a model contribution of 1365 thousand would have been positive 767 thousand without it. In contrast, in 2009 a revision of -902 thousand would have been reduced to -185 thousand without the model.",
+      "5) Interpretation: In the past two years of the table, the birth-death model has overestimated job growth; this is consistent with Aruoba's finding regarding the bias of initial announcements. For November 2026, the model's forecast of -57 thousand indicates that the BLS itself expected a negative contribution from business births and deaths in this month."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Directly comparing the unadjusted figure of the birth-death model with the seasonally adjusted figure is a common error and can lead to a completely misleading result.",
+      "Revisions are sometimes caused by the recalculation of seasonal factors rather than a genuine economic change. Before attributing any revision to labor market weakness or strength, examine its source.",
+      "Even the revised figure is not final and will change again following the benchmark revision. Basing analysis on a single report increases model risk. This material is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Read the revision for the previous two months along with the main figure and calculate their sum.",
+    "Compare the revised three-month moving average with the previous average.",
+    "Extract the monthly forecast of the birth-death model from the BLS page and account for its unadjusted nature.",
+    "Convert the preliminary benchmark estimate into a monthly average.",
+    "At economic turning points, assign less weight to the initial figure."
+   ],
+   "mistakes": [
+    "Judging the labor market solely based on a single month's headline figure.",
+    "Directly subtracting the unadjusted figure of the birth-death model from the seasonally adjusted figure.",
+    "Assuming that revisions are random and have a zero mean.",
+    "Ignoring the effect of recalculating seasonal factors in revisions."
+   ],
+   "terms": [
+    [
+     "مدل تولد-مرگ (Birth-Death Model)",
+     "The BLS method for estimating net employment resulting from business openings and closures that are not yet captured in the monthly sample."
+    ],
+    [
+     "بازنگری معیار (Benchmark Revision)",
+     "The annual alignment of sample-based employment estimates with comprehensive population data."
+    ],
+    [
+     "داده‌های بلادرنگ (Real-time Data)",
+     "The version of the data that was available at the time of decision-making, prior to subsequent revisions."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێداچوونەوەکانی ڕاپۆرتی کارکردنی ناپیشەسازی و مۆدێلی Birth-Death: بۆچی ژمارەی سەرەتایی زۆر جار دەگۆڕێت",
+   "dek": "تێبگەن کە چۆن ژمارەی سەرەتاییی کارکردنی ناپیشەسازیی ئەمەریکا لە سێ توێژی پێداچوونەوەی مانگانە، پێداچوونەوەی پێوەری ساڵانە و مۆدێلی لەدایکبوون-مردن دەگۆڕێت و چۆن بە داتاکانی هەمان مانگ، لایەنگریی ژمارەی سەرەتایی بە شێوەیەکی چەندایەتی بپێون.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: نۆڤەمبەری نەرێنی و 78000 هەلی کار کە لە ڕاپۆرتە پێشووەکان پاک کرانەوە",
+     "t": [
+      "ڕاپۆرتی کارکردنی نۆڤەمبەری 2026 کە لە 4ی دیسەمبەر بڵاو بۆوە، گۆڕانی کارکردنی ناپیشەسازی (Nonfarm Payrolls) بە نزیکەیی سفرو نەرێنی 6 هەزار کەس و ڕێژەی بێکاری بە 4.0 درصد پیشان دا. بەڵام بەشە کەمتر بینراوەکەی ڕاپۆرتەکە، پێداچوونەوەکان بوون: ژمارەی سێپتەمبەر لە 60000 بۆ 3000 و ژمارەی ئۆکتۆبەر لە 165000 بۆ 144000 دابەزی و کۆی دوو مانگەکە 78000 هەلی کاری کەمتر لە خەمڵاندنی پێشوو بوو.",
+      "کاردانەوەی بازاڕ بۆ ئەم داتایانە یەکتر لایەن نەبوو: پۆلێنی دۆلار دوای ڕاپۆرتەکە دیسانەوە سەروو 105 ڕۆیشت، چونکە بازاڕ هێشتا چاوەڕوانی بەرزکردنەوەی ڕێژە بوو. فیدراڵی ڕێزێرڤ لە 9ی دیسەمبەر ڕێژەکەی گەیاندە 4 تا 4.25 درصد و لە ڕاگەیەندراوەکەیدا نووسی گەشەی هەلی کارەکان لەگەڵ گەشەی هێزی کار هاوتا بووە. ئەمڕۆ قازانجی قەواڵە 10 ساڵییەکان 5.02 درصد و پۆلێنی دۆلار 106.16ە و پۆلێنی S&P 500 لە حەفتەیەکدا 5.22 درصد گەشەی کردووە.",
+      "پرسیاری پەروەردەیی ڕوونە: بۆچی ژمارەی سەرەتاییی کارکردن هێندە دەگۆڕێت و پشکی مۆدێلی لەدایکبوون-مردن (Birth-Death Model) لەم گۆڕانکارییانەدا چییە؟"
+     ]
+    },
+    {
+     "h": "چەمک: سێ توێژی پێداچوونەوە و لۆژیکی مۆدێلی لەدایکبوون-مردن",
+     "t": [
+      "توێژی یەکەم، پێداچوونەوەی مانگانە: دەزگای ئاماری کارکردنی ئەمەریکا (BLS) هەر ژمارەیەک لە دوو مانگی دواتردا پێداچوونەوەی بۆ دەکات. بە پێی گوتەی خۆی BLS، ئەم پێداچوونەوەکانە لە ڕاپۆرتە تەواوکەرەکانی گەیشتوو لە کار و کاسبییەکان و ناوەندە دەوڵەتییەکان دوای خەمڵاندنی پێشوو و هەروەها لە ژماردنەوەی دووبارەی هۆکارە وەرزییەکان سەرچاوە دەگرن.",
+      "توێژی دووەم، پێداچوونەوەی ساڵانەی پێوەر (Benchmark): جارێک لە ساڵێکدا، خەمڵاندنە نمونەییەکان لەگەڵ داتا گشتگیرە دیمۆگرافییەکان هاوتراز دەکرێن. خەمڵاندنی سەرەتایی ئەم پێداچوونەوەیە بۆ مارسی 2026 یەکسان بوو بە -79000 هەلی کار یان -0.1 درصدی کۆی کارکردن.",
+      "توێژی سێیەم، مۆدێلی لەدایکبوون-مردن: نێوان کردنەوەی دامەزراوەیەک و هاتنە ژوورەوەی بۆ چوارچێوەی نمونەوەرگرتن، دواکەوتنێکی نەگۆڕ بوونی هەیە. BLS بۆ قەرەبووکردنەوەی دوو پێکهاتە بەکار دەهێنێت: یەکەم، دامەزراوە داخراوەکانی نمونە لە خەمڵاندن ناڕازێنێتەوە و هەمان ڕەوتی دامەزراوە چالاکەکان دەداتە پاڵیان؛ دووەم، مۆدێلێکی ARIMA کە لەگەڵ داتا ووردی QCEWی پێنج ساڵی ڕابردوو ڕێک خراوە، پاشماوەی کارکردنی خاوێنی ناشی لە لەدایکبوون و مردنی دامەزراوەکان پێشبینی دەکات. پێشبینی خاوێنی ئەم مۆدێلە بۆ نۆڤەمبەری 2026 یەکسان بوو بە -57 هەزار کەس (ڕێکنەخراوی وەرزی).",
+      "خاڵی لاوازی پێکهاتەیی مۆدێلەکە لێرەدایە: داتا هاتنە ژوورەوەکانی دواکەوتنیان هەیە و بە پێی گوتەی BLS، گۆڕانی لەناکاو ڕەوت یان ڕووداوە سنووردارییەکان وەک تووفان و پەتای جیهانی دەتوانن هەڵەی پێشبینی گەورە دروست بکەن. لە خاڵەکانی سووڕی ئابووریدا، مۆدێل ڕەوتی ڕابردوو درێژە پێ دەدات."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: پێداچوونەوەکان هەڕەمەکی نیین و بازاڕ گرنگییان پێ دەدات",
+     "t": [
+      "ئاروبا (Aruoba, 2008) لە Journal of Money, Credit and Banking نیشان دا پێداچوونەوەی گۆڕاوە سەرەکییەکانی ئەمەریکا ناوەندی سفریان نییە، واتە ڕاگەیەندراوە سەرەتایییەکان لایەنگریان هەیە؛ هەروەها پێداچوونەوەکان بەرانبەر بە خودی گۆڕاوەکان گەورەن و بە زانیارییە بەردەستەکان لە کاتی ڕاگەیاندنی سەرەتایی لە پێشبینیدا دەبن. کەواتە ژمارەی سەرەتایی ناتوانرێت وەک «پێشبینی عەقڵانی» ژمارەی کۆتایی دابنرێت.",
+      "گیلبەرت (Gilbert, 2011) لە Journal of Financial Economics بە لێکۆڵینەوەی کارکردنی ناپیشەسازی، بەرهەمی ناوخۆیی گشتی و بەرهەمی پیشەسازی نیشان دا قازانجی ڕۆژانەی پۆلێنی S&P 500 لە ڕۆژی ڕاگەیاندندا لەگەڵ پێداچوونەوەکانی داهاتووی هەمان داتا لە سەردەمە گەشەسەندوەکاندا پەیوەندی ئەرێنی و لە قەیرانەکاندا پەیوەندی نەرێنی هەیە. ئەنجام: وەبەرهێنەران گرنگی بە بڕی کۆتایی پێداچوونەوەکراو دەدەن و بەشێکی لە هەمان ڕۆژی ڕاگەیاندنی سەرەتایی لە نرخەکاندا دەدەنەوە.",
+      "داتای خۆی BLSیش لایەنگری پشتڕاست دەکاتەوە: لە پێوەری ساڵی 2020 بە دواوە، خەمڵاندنەکان لە بەردەم هەڵە بەردەوام و تا ڕادەیەک گەورەکانی مۆدێلی لەدایکبوون-مرنداندا بوون. لەگەڵ ئەوەشدا، لە هەموو ساڵەکاندا جگە لە سێ ساڵ، بەکارهێنانی ئەم مۆدێلە پێداچوونەوەی پێوەری بچووکتر کردووەتەوە؛ واتە مۆدێلەکە بە گشتی بەسوودە، بەڵام لە سەردەمە گۆڕانکارییەکاندا هەڵەی ڕێکوپێکی هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خوێندنەوەی ڕاپۆرتی کارکردن بە «وەشانی کۆتایی» لە مێشکدا",
+     "t": [
+      "لە جیاتی ژمارەی مانگێک، ناوەندی سێ مانگی پێداچوونەوەکراو بەدواداچوون بکەن و لەگەڵ ئەو ناوەندەدا کە لە ڕاپۆرتە پێشووەکاندا بینیتان بەراوردی بکەن؛ ئاڕاستەی پێداچوونەوە بەدوای یەکەکان خۆی داتایەکە.",
+      "پشکی مۆدێلی لەدایکبوون-مردن لە تەنیشت ژمارەی سەرەکی دانێن و سەرنج بدەن کە ژمارەکانی مۆدێل ڕێکنەخراوی وەرزین و نابێت ڕاستەوخۆ لە ژمارەی ڕێکخراو کەم ببنەوە.",
+      "لە خاڵەکانی سووڕی ئابووریدا (سستی پاش گەشەسەندن یان بووژانەوە پاش قەیران)، ئەگەری هەڵەی ڕێکوپێکی مۆدێل زیاتر لە بەرچاو بگرن و کێشی کەمتر بدەنە ژمارەی سەرەتایی.",
+      "خەمڵاندنی سەرەتایی پێوەر لە کۆتایی هاویندا بڵاو دەبێتەوە؛ ژمارەکەی بکەنە ناوەندی مانگانە بۆ ئەوەی تێبگەن هەر ژمارەیەکی مانگانە تا چەند لایەنگری هەبووە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە ژمارەی سەرەتاییەوە تا ژمارەی پێداچوونەوەکراو",
+     "t": [
+      "1) پێداچوونەوەکانی ئەم مانگە: سێپتەمبەر 3000 کەمکردنەوەی 60000 واتە نەرێنی 57000 و ئۆکتۆبەر 144000 کەمکردنەوەی 165000 واتە نەرێنی 21000؛ کۆی نەرێنی 78000.",
+      "2) ناوەندی سێ مانگە: بە ژمارەکانی پێش پێداچوونەوە، ناوەندی سێپتەمبەر تا نۆڤەمبەر 73000 بوو؛ بە ژمارە پێداچوونەوەکراوەکان 47000ە. واتە وێنەی بازاڕی کار بەم یەک ڕاپۆرتە نزیکەی 35.6 درصد لاوازتر بوو.",
+      "3) پێوەری ساڵانە بە زمانی مانگانە: پێداچوونەوەی سەرەتایی -79000 بۆ مارسی 2026، ئەگەر بەسەر 12 مانگدا بڵاو بێتەوە، واتە هەر ژمارەیەکی مانگانە بە شێوەیەکی ناوەند نزیکەی 6583 هەلی کار زیاتر خەمڵێنرابوو.",
+      "4) پشکی مۆدێلی لەدایکبوون-مردن لە خشتەی BLSدا: لە ساڵی پێوەری 2025دا، پێداچوونەوە -861 هەزار بوو لە کاتێکدا مۆدێل بە کۆی گشتی 1102 هەزار هەلی کاری زیاد کردبوو؛ بێ مۆدێل، پێداچوونەوە ئەرێنی 241 هەزار دەبوو. لە 2024یشدا پێداچوونەوە -598 هەزار بە پشکی 1365 هەزاری مۆدێل، بێ ئەوە ئەرێنی 767 هەزار دەبوو. لە بەرانبەردا، لە 2009دا پێداچوونەوە -902 هەزار بێ مۆدێل بۆ -185 هەزار کەم دەبووەوە.",
+      "5) شیکردنەوە: لە دوو ساڵی ڕابردووی خشتەکەدا، مۆدێلی لەدایکبوون-مردن گەشەی کارکردنی زیاتر لە قەبارە خەمڵاندووە؛ ئەمە لەگەڵ دۆزینەوەکەی ئاروبا سەبارەت بە لایەنگری ڕاگەیەندراوە سەرەتایییەکان گونجاوە. بۆ نۆڤەمبەری 2026، پێشبینی -57 هەزاری مۆدێل نیشان دەدات کە خۆی BLS چاوەڕوانی پشکی نەرێنی لە لەدایکبوون و مردنی دامەزراوەکان لەم مانگەدا هەبووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆیان لێ بە دوور بگرین",
+     "t": [
+      "بەراوردی ڕاستەوخۆی ژمارەی ڕێکنەخراوی مۆدێلی لەدایکبوون-مردن لەگەڵ ژمارەی ڕێکخراوی وەرزی هەڵەیەکی باوە و دەتوانێت ئەنجامێکی بە تەواوی هەڵخەڵەتێنەر بدات.",
+      "پێداچوونەوەکان هەندێک جار لە ژماردنەوەی دووبارەی هۆکارە وەرزییەکان سەرچاوە دەگرن، نەک گۆڕانی ڕاستەقینەی ئابووری. پێش ئەوەی هەر پێداچوونەوەیەک بدەیتە پاڵ لاوازی یان بەهێزی بازاڕی کار، سەرچاوەکەی بپشکنە.",
+      "تەنانەت ژمارەی پێداچوونەوەکراویش کۆتایی نییە و دوای پێداچوونەوەی پێوەر دیسانەوە دەگۆڕێت. دابینکردنی شیکاری لەسەر ڕاپۆرتێکی تاک، مەترسی مۆدێل بەرز دەکاتەوە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێداچوونەوەی دوو مانگی پێشوو لەگەڵ ژمارەی سەرەکی بخوێنەرەوە و کۆیەکە ژمارە بکە.",
+    "ناوەندی سێ مانگی پێداچوونەوەکراو لەگەڵ ناوەندی پێشوو بەراورد بکە.",
+    "پێشبینی مانگانەی مۆدێلی لەدایکبوون-مردن لە پەڕەی BLS دەربهێنە و ڕێکنەخراوبوونی لە بەرچاو بگرە.",
+    "خەمڵاندنی سەرەتایی پێوەر بگۆڕە بۆ ناوەندی مانگانە.",
+    "لە خاڵەکانی سووڕی ئابووریدا، کێشی کەمتر بدە بە ژمارەی سەرەتایی."
+   ],
+   "mistakes": [
+    "بڕیاردان لەسەر بازاڕی کار تەنها لەسەر بنەمای ژمارەی سەرەکی مانگێک.",
+    "کەمکردنەوەی ڕاستەوخۆی ژمارەی ڕێکنەخراوی مۆدێلی لەدایکبوون-مردن لە ژمارەی ڕێکخراوی وەرزی.",
+    "دانانی ئەوەی کە پێداچوونەوەکان هەڕەمەکی و بە ناوەندی سفریان.",
+    "پشتگوێخستنی کاریگەری ژماردنەوەی دووبارەی هۆکارە وەرزییەکان لە پێداچوونەوەکاندا."
+   ],
+   "terms": [
+    [
+     "مدل تولد-مرگ (Birth-Death Model)",
+     "ڕێگەی BLS بۆ خەمڵاندنی کارکردنی خاوێنی ناشی لە کردنەوە و داخستنی دامەزراوەکان کە هێشتا لە نمونەی مانگانەدا نابینرێن."
+    ],
+    [
+     "بازنگری معیار (Benchmark Revision)",
+     "هاوترازکردنی ساڵانەی خەمڵاندنە نمونەییەکانی کارکردن لەگەڵ داتا گشتگیرە دیمۆگرافییەکان."
+    ],
+    [
+     "داده‌های بلادرنگ (Real-time Data)",
+     "وەشانێک لە داتا کە لە کاتی بڕیارداندا بەردەست بووە، پێش پێداچوونەوەکانی داهاتوو."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2095,5 +2265,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:14:50+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:15:02+00:00"
+  }
  }
 }

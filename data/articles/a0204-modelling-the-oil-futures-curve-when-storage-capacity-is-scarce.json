@@ -393,6 +393,186 @@
      "ساختاری که در آن قراردادهای نزدیک گران‌تر از قراردادهای دور هستند."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling the Term Structure of Oil Futures under Storage Capacity Constraints",
+   "dek": "A theoretical and practical guide to modeling the oil futures curve using the theory of storage: how carrying costs, convenience yield, and tank capacity determine the slopes of contango and backwardation, and why the curve breaks out of its normal bounds when inventories reach capacity ceilings or floors.",
+   "sections": [
+    {
+     "h": "Context: Brent at $93.9 and a curve sensitive to Strait news",
+     "t": [
+      "Brent crude settled at $93.9 on December 22, 2026, marking a 3.63% increase in a single day, 12.9% in a week, and 55.28% over the year. WTI crude was recorded at $77.73 by FRED data on December 15, with a one-month change of -15.47%.",
+      "The short-term driver is supply: Brent hit a four-month low of $82.61 on December 15, and following Iran's attack on at least eight tankers within 24 hours, closed the week ending December 18 up 6.2% at $90.02; January WTI stood at $81.25 on the same day.",
+      "To understand how such shocks transmit to the slope of the futures curve, one must look at a variable that is not visible in the spot price: inventories and storage capacity."
+     ]
+    },
+    {
+     "h": "Concept: The Theory of Storage and Curve Boundaries",
+     "t": [
+      "The Theory of Storage explains the price difference between futures and spot—namely, the basis—using three components: interest cost, storage cost, and convenience yield. In simple formulation: Futures Price ≈ Spot Price + Financing Cost + Storage Cost − Convenience Yield.",
+      "Upper boundary or \"full carry\": If contango exceeds the financing and storage costs, buying spot, storing, and selling futures yields a risk-free profit, and arbitrage limits the slope, provided there is available tank space.",
+      "Convenience yield: The value of physical possession of oil to prevent production shutdowns or respond to shortages; Gorton, Hayashi, and Rouwenhorst show this yield is a decreasing, non-linear function of inventory.",
+      "Capacity constraints at both extremes: When tanks fill up, full-carry arbitrage breaks down and contango can exceed the upper bound; when inventories reach the operational floor, the convenience yield spikes and severe backwardation occurs."
+     ]
+    },
+    {
+     "h": "Research Evidence: Basis, Inventories, and Risk Premia",
+     "t": [
+      "Fama and French (Journal of Business, 1987) showed that the basis varies in response to interest rates and seasonal patterns of convenience yield. In their second model, they decomposed the futures price into an expected risk premium and a forecast of the maturity price, finding forecasting power for 10 out of 21 commodities and a time-varying risk premium for five.",
+      "Gorton, Hayashi, and Rouwenhorst (Review of Finance, 2013), using data on 31 commodity futures contracts and physical inventories between 1971 and 2010, demonstrated that futures risk premia vary with the level of inventories, and metrics such as the basis, past returns, and spot price volatility reflect inventory states. They found no evidence that the positions of futures market participants predict risk premia.",
+      "April 2020 was a natural experiment of the capacity ceiling. According to the U.S. Energy Information Administration (EIA), Cushing tanks had 76 million barrels of working capacity, inventories stood at 60 million barrels on April 17, and intraday WTI dropped as low as -$40.32, while June Brent settled at $19.33 on April 21.",
+      "The other end of the spectrum was observed in June 2026: Cushing inventories dropped to around 22 million barrels, and the spread between the first and third months of WTI bounced back toward $7 per barrel; Kpler attributed this steep structure directly to low inventories."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Three-Zone Curve Model",
+     "t": [
+      "Normal zone: Intermediate inventories, the curve lies between the full-carry boundary and mild backwardation; the basis is largely explained by interest rates and storage costs.",
+      "Ceiling zone: High tank utilization ratio; marginal storage costs spike, front-month contango exceeds full carry, and the near-maturity contract becomes vulnerable.",
+      "Floor zone: Inventories near the operational minimum; the non-linear convenience yield rises and front-month spreads react more strongly to supply shocks than the flat price.",
+      "Required data: Weekly inventories and working capacity of the delivery hub, short-term interest rates, front-to-third-month spreads, and the Brent-WTI spread to separate local from global constraints."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Full-Carry Boundary and Implied Convenience Yield",
+     "t": [
+      "Step 1: The Cushing tank utilization ratio in April 2020 was 76.32%, calculated from 58 million barrels in storage against 76 million barrels of working capacity, leaving only 18 million barrels of empty space.",
+      "Step 2: The monthly financing cost for a barrel of Brent priced at $93.9, using the midpoint of the federal funds rate range of 4.125%, is approximately $0.3228.",
+      "Step 3: Assuming a hypothetical storage cost of $0.5 per barrel per month, the monthly full carry is $0.8228, and $1.6456 for the span from the first to the third month. Contango exceeding this amount under normal conditions is closed by arbitrage.",
+      "Step 4: If today's curve exhibited the same $7 front-to-third-month backwardation seen in June, the two-month implied net convenience yield would be $8.6456, representing 9.21% of the price, or about 55.26% annualized—a figure consistent only with extremely low inventories.",
+      "Step 5: Measure local constraints using the spread between the two benchmarks: in April 2020, the daily WTI low and the next day's June Brent settlement price were about $59.65 apart (dates are close, not identical), but on December 18, 2026, the same-day Brent-WTI spread is $8.77; today's gap has geopolitical roots, not tank filling."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Holding near-maturity contracts in the capacity ceiling zone entails physical delivery and negative price risks; the April 2020 experience demonstrated that low liquidity multiplies this risk.",
+      "Convenience yield is not directly observable and is extracted from prices; hypothetical storage costs or incorrect financing rates drastically shift the implied figure.",
+      "The numbers in this example are for demonstrating the mechanism and do not reconstruct today's actual curve. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record weekly inventories and delivery hub working capacity side by side.",
+    "Update the full-carry boundary with current interest rates and storage costs.",
+    "Monitor the front-to-third-month spread independently of the flat price.",
+    "Assess the Brent-WTI spread to separate local from global constraints.",
+    "Know the maturity date and last trading day of the front contract."
+   ],
+   "mistakes": [
+    "Interpreting contango as a forecast of future price declines.",
+    "Assuming full-carry arbitrage is always available.",
+    "Comparing benchmark prices across different dates.",
+    "Ignoring the non-linear relationship between convenience yield and inventories."
+   ],
+   "terms": [
+    [
+     "Convenience Yield",
+     "The benefit of physical possession of a commodity, which increases non-linearly as inventories decline."
+    ],
+    [
+     "Full Carry",
+     "The maximum contango compatible with arbitrage: financing cost plus storage cost."
+    ],
+    [
+     "Basis",
+     "The price difference between a commodity's futures price and its simultaneous spot price."
+    ],
+    [
+     "Backwardation",
+     "A market structure where near-term contracts are priced higher than deferred contracts."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی پێکهاتەی چەماوەی داهاتووی نەوت لە بارودۆخی کەمیی توانای کۆگاکردندا",
+   "dek": "ڕێبەری تیۆری و کردەیی بۆ مۆدێلکردنی چەماوەی داهاتووی نەوت بە تیۆریی کۆگاکردن: چۆن تێچووی هەڵگرتن، سوودی بەکارهێنان و توانای تانکەرەکان، لاریی کانتانگۆ و بەکوارداسیۆن دیاری دەکەن و بۆچی کاتێک تانکەرەکان دەگەنە لوتکە یان بن، چەماوەکە لە سنوورە ئاساییەکانی خۆی دەردەچێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: برێنتی ٩٣.٩ دۆلاری و ئەو چەماوەیەی کە هەستیارە بە هەواڵەکانی گەرووەکان",
+     "t": [
+      "نەوتی برێنت لە ٢٢ی کانوونی یەکەمی ٢٠٢٦ لەسەر ٩٣.٩ دۆلار داخرا؛ ٣.٦٣٪ گەشە لە یەک ڕۆژدا، ١٢.٩٪ لە یەک هەفتەدا و ٥٥.٢٨٪ لە یەک ساڵدا. نەوتی خاوی WTI لە داتای FRED لە ١٥ی کانوونی یەکەم ٧٧.٧٣ دۆلار تۆمار کرابوو و گۆڕانکاریی مانگانەکەی -١٥.٤٧٪ بوو.",
+      "بزوێنەری کورتخایەن دابینکردنە: برێنت لە ١٥ی کانوونی یەکەم گەیشتە نزمترین ئاستی چوار مانگی ڕابردووی کە ٨٢.٦١ دۆلار بوو و دوای هێرشی ئێران بۆ سەر لانیکەم هەشت تانکەری نەوت لە ٢٤ کاتژمێردا، هەفتەی کۆتاییهاتوو بە ١٨ی کانوونی یەکەمی بە ٦.٢٪ گەشەوە لەسەر ٩٠.٠٢ دۆلار داخست؛ WTI بۆ ڕادەستکردنی کانوونی دووەم لە هەمان ڕۆژدا ٨١.٢٥ دۆلار بوو.",
+      "بۆ تێگەیشتن لەوەی کە چۆن ئەم شۆکانە دەگوازرێنەوە بۆ لاریی چەماوەی داهاتوو، دەبێت سەیری گۆڕاوێک بکەین کە لە نرخی ساتەوەختدا نابینرێت: کۆگا و توانای عەمبارکردن."
+     ]
+    },
+    {
+     "h": "چەمک: تیۆریی کۆگاکردن و سنوورەکانی چەماوە",
+     "t": [
+      "تیۆریی کۆگاکردن (Theory of Storage) جیاوازیی نرخی داهاتوو و نەخت، واتە بنەما (Basis)، بە سێ بەش ڕوون دەکاتەوە: تێچووی سوود، تێچووی کۆگاکردن و سوودی بەکارهێنان (Convenience Yield). لە داڕشتنێکی سادەدا: نرخی داهاتوو ≈ نرخی نەخت + تێچووی دابینکردنی دارایی + تێچووی کۆگا - سوودی بەکارهێنان.",
+      "سنووری سەرەوە یان «هەڵگرتنی تەواو» (Full Carry): ئەگەر کانتانگۆ لە تێچووی دابینکردنی دارایی و کۆگا زیاتر بوو، کڕینی نەخت، کۆگاکردن و فرۆشتنی داهاتوو قازانجی بێ مەترسی دەدات و ئاربیتراژ لارییەکە سنووردار دەکات؛ بەو مەرجەی شوێنی بەتاڵ لە تانکەرەکەدا هەبێت.",
+      "سوودی بەکارهێنان: بەهای لەبەردەستبوونی فیزیکیی نەوت بۆ ڕێگریکردن لە وەستانی بەرهەمهێنان یان وەڵامدانەوە بۆ کەمی؛ گۆرتۆن، هایاشی و ڕۆڤێنھۆرست نیشانی دەدەن ئەم سوودە کارپێکەرێکی دابەزیو و ناهێڵیی کۆگاکانە.",
+      "کەمیی توانا لە هەردوو سەردا: کاتێک تانکەرەکان پڕ دەبن، ئاربیتراژی هەڵگرتنی تەواو لەکار دەکەوێت و کانتانگۆ دەتوانێت لە سنووری سەرەوە تێپەڕێت؛ کاتێک کۆگا دەگاتە نزمترین ئاستی کارکردن، سوودی بەکارهێنان باز دەدات و بەکوارداسیۆن توند دەبێت."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: بنەما، کۆگا و قازانجی مەترسی",
+     "t": [
+      "فاما و فرێنچ (Journal of Business، ١٩٨٧) نیشانیان دا بنەما لە وەڵامی ڕێژەی سوود و نەخشە وەرزییەکانی سوودی بەکارهێناندا دەگۆڕێت. لە مۆدێلی دووەمدا، نرخی داهاتوویان بۆ قازانجی چاوەڕوانکراو و پێشبینیکردنی نرخی کاتی گەیشتن لێک هەڵوەشاندەوە و بۆ ١٠ کاڵا لە ٢١ کاڵا هێزی پێشبینیکردن و بۆ پێنج کاڵا قازانجی چاوەڕوانکراوی گۆڕاو لە کاتدا دۆزییەوە.",
+      "گۆرتۆن، هایاشی و ڕۆڤێنھۆرست (Review of Finance، ٢٠١٣) بە داتای ٣١ گرێبەستی داهاتووی کاڵا و کۆگای فیزیکی لە نێوان ١٩٧١ و ٢٠١٠ نیشانیان دا قازانجی مەترسیی داهاتووەکان بە ئاستی کۆگا دەگۆڕێت و پێوەرەکانی وەک بنەما، سوودی ڕابردوو و نائارامیی نرخی نەخت، دۆخی کۆگا نیشان دەدەن. ئەوان هیچ بەڵگەیەکیان نەدۆزییەوە کە پێگەی بەشداربووانی بازاڕی داهاتوو، قازانجی مەترسی پێشبینی بکات.",
+      "نیسانی ٢٠٢٠ تاقیکردنەوەیەکی سروشتیی لوتکەی توانا بوو. بەپێی ڕاپۆرتی ئیدارەی زانیاریی وزەی ئەمریکا (EIA)، تانکەرەکانی کوشینگ ٧٦ ملیۆن بەرمیل توانای کارکردنیان هەبوو، کۆگا لە ١٧ی نیسان ٦٠ ملیۆن بەرمیل بوو و WTI لە مامەڵە ڕۆژانەکاندا تا -٤٠.٣٢ دۆلار دابەزی، لە کاتێکدا برێنتی ڕادەستکردنی حوزەیران لە ٢١ی نیسان لەسەر ١٩.٣٣ دۆلار داخرا.",
+      "سەرەکەی تری تێڕوانینەکە لە حوزەیرانی ٢٠٢٦ بینرا: کۆگای کوشینگ گەیشتە نزیکەی ٢٢ ملیۆن بەرمیل و جیاوازیی مانگی یەکەم و سێیەمی WTI بەرەو ٧ دۆلار بۆ هەر بەرمیلێک گەڕایەوە؛ کێپلەر ئەم پێکهاتە لارییەی ڕاستەوخۆ بۆ کۆگای کەم گەڕاندەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: مۆدێلی سێ ناوچەیی چەماوە",
+     "t": [
+      "ناوچەی ئاسایی: کۆگای مامناوەند، چەماوە لە نێوان سنووری هەڵگرتنی تەواو و بەکوارداسیۆنی نەرم؛ بنەما بەزۆری بە ڕێژەی سوود و تێچووی کۆگا ڕوون دەکرێتەوە.",
+      "ناوچەی لوتکە: ڕێژەی پڕبوونی تانکەرەکان بەرزە؛ تێچووی کۆتاییی کۆگا باز دەدات، کانتانگۆی مانگی یەکەم لە هەڵگرتنی تەواو تێپەڕ دەکات و گرێبەستی نزیک بە کاتی گەیشتن تووشی زیان دەبێت.",
+      "ناوچەی بن: کۆگا نزیک لە کەمترین ئاستی کارکردن؛ سوودی بەکارهێنان بە شێوەیەکی ناهێڵی بەرز دەبێتەوە و جیاوازیی مانگە نزیکەکان زیاتر لە نرخی ئاستەکە وەڵامی شۆکی دابینکردن دەداتەوە.",
+      "داتای پێویست: کۆگای هەفتانە و توانای کارکردنی ناوەندی ڕادەستکردن، ڕێژەی سوودی کورتخایەن، جیاوازیی مانگی یەکەم و سێیەم، و جیاوازیی برێنت و WTI بۆ جیاکردنەوەی سنووردارێتیی ناوخۆیی لە جیهانی."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سنووری هەڵگرتنی تەواو و سوودی بەکارهێنانی تێگەیشتراو",
+     "t": [
+      "هەنگاوی ١: ڕێژەی پڕبوونی تانکەرەکانی کوشینگ لە نیسانی ٢٠٢٠ لە ٥٨ ملیۆن بەرمیل لە تانکەرەکان بۆ ٧٦ ملیۆن توانای کارکردن، ٧٦.٣٢٪ بوو و تەنها ١٨ ملیۆن بەرمیل شوێنی بەتاڵ مابوو.",
+      "هەنگاوی ٢: تێچووی دابینکردنی دارایی مانگانەی بەرمیلێک برێنت بە نرخی ٩٣.٩ دۆلار و ناوەندی مەودای ڕێژەی فیدراڵی، واتە ٤.١٢٥٪، نزیکەی ٠.٣٢٢٨ دۆلارە.",
+      "هەنگاوی ٣: بە تێچووی کۆگای گریمانەیی ٠.٥ دۆلار بۆ هەر بەرمیلێک لە مانگێکدا، هەڵگرتنی تەواوی مانگانە ٠.٨٢٢٨ دۆلار و بۆ مەودای مانگی یەکەم تا سێیەم ١.٦٤٥٦ دۆلارە. کانتانگۆی زیاتر لەم بڕە لە بارودۆخی ئاساییدا بە ئاربیتراژ دادەخرێت.",
+      "هەنگاوی ٤: ئەگەر چەماوەی ئەمڕۆ هەمان بەکوارداسیۆنی ٧ دۆلاریی مانگی یەکەم بۆ سێیەمی لە حوزەیراندا هەبوایە، سوودی بەکارهێنانی پوختی تێگەیشتراوی دوو مانگە ٨.٦٤٥٦ دۆلار، واتە ٩.٢١٪ی نرخەکە، و ساڵانە نزیکەی ٥٥.٢٦٪ بوو؛ ژمارەیەک کە تەنها لەگەڵ کۆگای زۆر کەمدا دەگونجێت.",
+      "هەنگاوی ٥: سنووردارێتیی ناوخۆیی بە جیاوازیی دوو پێوەرەکە بپێون: لە نیسانی ٢٠٢٠، نزمترین ئاستی ڕۆژانەی WTI و نرخی داخستنی برێنتی حوزەیران لە ڕۆژی دواتر نزیکەی ٥٩.٦٥ دۆلار جیاوازییان هەبوو (مێژووەکان نزیکن، نەک یەکسان)، بەڵام لە ١٨ی کانوونی یەکەمی ٢٠٢٦ جیاوازیی هەمان ڕۆژی برێنت و WTI ٨.٧٧ دۆلارە؛ کەلێنی ئەمڕۆ ڕەگ و ڕیشەی جیۆپۆلیتیکی هەیە، نەک پڕبوونی کۆگا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هێشتنەوەی گرێبەستی نزیک بە کاتی گەیشتن لە ناوچەی لوتکەی توانا، مەترسیی ڕادەستکردنی فیزیکی و نرخی نەرێنی بەدوای خۆیدا دەهێنێت؛ ئەزموونی نیسانی ٢٠٢٠ نیشانی دا نەختینەیی کەم ئەم مەترسییە چەند هێندە دەکات.",
+      "سوودی بەکارهێنان ڕاستەوخۆ نابینرێت و لە نرخەکانەوە دەردەهێنرێت؛ تێچووی کۆگای گریمانەیی یان ڕێژەی دابینکردنی دارایی هەڵە، ژمارەی تێگەیشتراو بە توندی دەجوڵێنێت.",
+      "ژمارەکانی ئەم نموونەیە بۆ نیشاندانی میکانیزمەکەیە و چەماوەی ڕاستەقینەی ئەمڕۆ دووبارە ناکاتەوە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کۆگای هەفتانە و توانای کارکردنی ناوەندی ڕادەستکردن پێکەوە تۆمار بکەن.",
+    "سنووری هەڵگرتنی تەواو بە ڕێژەی سوودی ئێستا و تێچووی کۆگا نوێ بکەنەوە.",
+    "جیاوازیی مانگی یەکەم و سێیەم بە جیا لە نرخی ئاستەکە چاودێری بکەن.",
+    "جیاوازیی برێنت و WTI بۆ جیاکردنەوەی سنووردارێتیی ناوخۆیی لە جیهانی بپێون.",
+    "مێژووی کاتی گەیشتن و کۆتا ڕۆژی مامەڵەی گرێبەستی نزیک بزانن."
+   ],
+   "mistakes": [
+    "خوێندنەوەی کانتانگۆ وەک پێشبینیکردنی دابەزینی نرخی داهاتوو.",
+    "گریمانەی ئەوەی کە ئاربیتراژی هەڵگرتنی تەواو هەمیشە لەبەردەستە.",
+    "بەراوردکردنی نرخی دوو پێوەرەکە لە مێژووی جیاوازدا.",
+    "پشتگوێخستنی پەیوەندیی ناهێڵیی سوودی بەکارهێنان لەگەڵ کۆگا."
+   ],
+   "terms": [
+    [
+     "Convenience Yield",
+     "سوودی لەبەردەستبوونی فیزیکیی کاڵا کە بە کەمبوونەوەی کۆگا بە شێوەیەکی ناهێڵی زیاد دەکات."
+    ],
+    [
+     "Full Carry",
+     "زۆرترین کانتانگۆی گونجاو لەگەڵ ئاربیتراژ: تێچووی دابینکردنی دارایی لەگەڵ تێچووی کۆگا."
+    ],
+    [
+     "Basis",
+     "جیاوازیی نرخی داهاتوو و نرخی نەختی هاوکاتی کاڵایەک."
+    ],
+    [
+     "Backwardation",
+     "پێکهاتەیەک کە تێیدا گرێبەستە نزیکەکان گرانترن لە گرێبەستە دوورەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1552,5 +1732,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:18:54+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:18:56+00:00"
+  }
  }
 }

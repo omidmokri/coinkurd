@@ -433,6 +433,194 @@
      "خرید دارایی ارزان‌شده و فروش جانشین نزدیک آن به امید بسته‌شدن فاصلهٔ قیمت."
     ]
    ]
+  },
+  "en": {
+   "title": "Mean-Reversion Strategies in Gold-Silver Spreads Based on Cointegration Models",
+   "dek": "Learn how to transform the gold and silver spread into a stationary series using the Engle-Granger cointegration test, measure its speed of reversion with the half-life, and understand why structural breaks pose the greatest risk to these strategies.",
+   "sections": [
+    {
+     "h": "Context: The gold-to-silver ratio approaches 88 in the week leading up to the rate hike expectations",
+     "t": [
+      "COMEX gold futures settled at 3607.3 USD per ounce on December 22, 2026, with a weekly change of -3.5% and a one-year change of -17.78%. Silver futures settled at 40.977 USD on the same day, with a weekly change of -4.57% and a one-year change of -38.7%; this indicates that the annual drop in silver was 2.18 times that of gold.",
+      "The primary pressure originated from interest rates: as reported by Gulf News, the 10-year U.S. Treasury yield reached above 5% on December 21, and traders priced in an 85% probability of a 25 basis point Federal Reserve rate hike in January. Spot gold dropped 0.9% on the same day to reach 3625.57 USD, and spot silver declined by 1.8% to 42.13 USD.",
+      "FXEmpire reported on December 18 that the spot gold-to-silver ratio rose to 85.85 over the course of a week, with silver trading near 42.76 USD after hitting a 52-week low of 37.955 USD. The question addressed in this article is how such a widening can be evaluated using cointegration models as a temporary deviation or a shift in the relationship."
+     ]
+    },
+    {
+     "h": "Concept: Cointegration, Stationary Spread, and the Error Correction Model",
+     "t": [
+      "Two price series, each of which is stationary only after differencing, are called cointegrated if a linear combination of them is itself stationary. Engle and Granger (Econometrica, 1987) formulated this definition, demonstrated that a cointegrated system possesses an Error Correction representation, and proposed a two-step estimator with asymptotic efficiency.",
+      "Logarithmic spread: s = ln(gold) − β·ln(silver) − α; the coefficient β is the cointegrating vector and is estimated in the first step of the Engle-Granger method using ordinary least squares.",
+      "Testing: In the second step, the stationarity of the regression residuals is tested; if the unit root null hypothesis is not rejected, the spread lacks the statistical basis for mean reversion, no matter how \"stretched\" its chart may appear.",
+      "Reversion Dynamics: A stationary spread can be described by the Ornstein-Uhlenbeck process; a process driven toward its mean, which is the continuous-time equivalent of the discrete AR(1) process.",
+      "The simple gold-to-silver ratio is a special case where β equals one in logarithmic space; estimating β from the data brings the spread closer to a combination that is genuinely stationary."
+     ]
+    },
+    {
+     "h": "Research Evidence: Unstable Cointegration and Pairs Trading Profits",
+     "t": [
+      "Scribano and Granger, using monthly data from 1971 to 1990, showed that the cointegration between gold and silver held only during certain periods—notably during the 1979-1980 bubble and its aftermath—and required dummy variables for the intercept of the long-term relationship across the full sample.",
+      "In the same study, non-linear models for gold prices outperformed the random walk both in-sample and out-of-sample, but the in-sample outperformance for silver vanished out-of-sample. The simultaneous relationship between the returns of the two metals was strong, yet weakened out-of-sample—a sign that any gold-silver spread backtest must take seriously.",
+      "Gatev, Goetzmann, and Rouwenhorst (Review of Financial Studies, 2006), using daily data from 1962 to 2002, demonstrated that a simple pairs trading rule generated up to 11% annualized excess returns for self-financing portfolios, with these profits stemming from temporary mispricing of close substitutes.",
+      "Avellaneda and Lee (Quantitative Finance, 2010) modeled idiosyncratic returns as a mean-reverting process and achieved an annualized Sharpe ratio of 1.44 after transaction costs, though this ratio declined to 0.9 between 2003 and 2007; indicating that the mean-reversion edge erodes over time."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From Cointegration Testing to Entry and Exit Rules",
+     "t": [
+      "Separate the estimation window from the trading window; Gatev et al. selected pairs based on the minimum historical normalized price distance and then traded them in the subsequent period.",
+      "Estimate β and α, test the stationarity of the residuals, and convert the spread into a standardized score only if the unit root is rejected: z = (spread − mean) / standard deviation.",
+      "Measure the speed of reversion using the spread's AR(1) coefficient, φ; the approximate half-life for φ close to one is given by ln2 / (1 − φ), which determines the holding horizon and time-based exit limit.",
+      "Adjust the size of the two legs based on β and dollar value rather than an equal number of contracts, so that the position remains as neutral as possible to the overall direction of the metals market.",
+      "Repeat the cointegration test on a rolling window; if the relationship is no longer confirmed, the rule is halted. The need for dummy variables in the research of Scribano and Granger implies that the equilibrium level itself can shift."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Ratio, Z-score, Half-Life, and Leg Sizing",
+     "t": [
+      "Step 1: The gold-to-silver ratio based on December 22 futures closing prices is 88.03; it was 86.06 based on December 21 spot prices, and FXEmpire had reported 85.85 on December 18.",
+      "Step 2: The increase in the ratio from 85.85 to 88.03 amounts to 2.18 units, or 2.54%. Part of this gap is attributable to the difference between futures and spot prices and should not be entirely ascribed to spread widening.",
+      "Step 3: Assuming a hypothetical mean of 84 and a hypothetical standard deviation of 2.5 for the ratio in the estimation window, the z-score is 1.61; with a hypothetical entry threshold of 2, the rule does not yet trigger an entry.",
+      "Step 4: With a hypothetical daily spread AR(1) coefficient of 0.95 and ln2 approximately equal to 0.693, the approximate half-life is 13.86 days. If the spread does not approach the mean after twice this duration—namely 27.72 days—the reversion assumption is called into question.",
+      "Step 5: For a structure with equal dollar values and a hypothetical capital of 10000 USD per leg, 2.7722 ounces of gold are paired against 244.04 ounces of silver; the ounce ratio is 88.03 and reproduces the same price ratio.",
+      "Step 6: If the ratio reverts to the hypothetical mean of 84, the decline in the ratio is 4.58%; on each 10000 USD leg, this represents approximately 458 USD in relative performance prior to costs, margin requirements, and contract rolling."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Gold and silver cointegration is not stable; evidence from Scribano and Granger shows that the relationship holds during certain periods and breaks down in others. A ratio that remains elevated following silver's 52-week low may signal the beginning of a new regime rather than a temporary deviation.",
+      "The short leg in the futures market incurs roll costs and margin requirements, and renewing contracts at expiration can artificially shift the spread; Avellaneda and Lee showed that the edge of this strategy type diminishes over time post-costs.",
+      "During a period of anticipated rate hikes, silver is more sensitive to liquidity and the industrial cycle than gold, and one-sided shocks can drive the z-score far beyond the threshold prior to reversion; time-based and price-based stop-losses must be predefined.",
+      "The example figures, aside from the reported prices and ratios, are hypothetical and serve solely to illustrate the mechanism. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you tested the stationarity of the spread residuals prior to applying any entry rule?",
+    "Are the estimation window and the trading window kept separate?",
+    "Have you recorded the spread half-life and its corresponding time-based exit limit?",
+    "Do the prices for both legs originate from the same type of market (futures or spot) and the same closing time?",
+    "Have roll costs, margin requirements, and commissions been incorporated into the backtest?"
+   ],
+   "mistakes": [
+    "Trading the gold-silver ratio without a cointegration test simply because the ratio appears \"high\".",
+    "Comparing a calculated ratio based on futures prices with a reported ratio based on spot prices.",
+    "Estimating β over the entire history while ignoring structural breaks.",
+    "Equalizing the number of contracts rather than the dollar values of the two legs."
+   ],
+   "terms": [
+    [
+     "Cointegration",
+     "A condition in which non-stationary series possess a stationary linear combination and do not drift far from long-term equilibrium."
+    ],
+    [
+     "Error Correction Model",
+     "A model that links short-term price changes to the distance of the spread from long-term equilibrium."
+    ],
+    [
+     "Ornstein–Uhlenbeck Process",
+     "The continuous-time mean-reversion process that is the continuous equivalent of the discrete AR(1)."
+    ],
+    [
+     "Pairs Trading",
+     "Buying an undervalued asset and selling its close substitute in anticipation of the price gap closing."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتیژییەکانی گەڕانەوە بۆ تێکڕا لە سپریدی زێڕ-زیو لەسەر بنەمای مۆدێلەکانی هاوکۆبی",
+   "dek": "فێر دەبن کە چۆن بە تاقیکردنەوەی هاوکۆبیی ئینگل-گرەنجەر، سپریدی زێڕ و زیو بۆ زنجیرەیەکی جێگیر بگۆڕن، خێرایی گەڕانەوەکەی بە نیوەتەمەن هەڵسەنگێنن و بۆچی شکانی پێکهاتەیی گەورەترین مەترسیی ئەم ستراتیژییانەیە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: ڕێژەی زێڕ بە زیو نزیکەی 88 لە هەفتەی چاوەڕوانیی بەرزکردنەوەی سووددا",
+     "t": [
+      "زێڕی داهاتووی کۆمیکس لە 22ی کانوونی یەکەمی 2026 لەسەر 3607.3 دۆلار بۆ هەر ئۆنسەیەک داخرا؛ گۆڕانی هەفتەیی -3.5 درصد و گۆڕانی ساڵانەی -17.78 درصد بوو. زیوی داهاتوو لەو هەمان ڕۆژدا لەسەر 40.977 دۆلار داخرا، لەگەڵ گۆڕانی هەفتەیی -4.57 درصد و گۆڕانی ساڵانەی -38.7 درصد؛ واتە دابەزینی ساڵانەی زیو 2.18 ئەوەندەی دابەزینی زێڕ بووە.",
+      "پەستانی سەرەکی لە لایەن ڕێژەکانی سوودەوە هاتووە: بەپێی ڕاپۆرتی خلیج تایمز، قازانجی 10 ساڵەی خەزێنەی ئەمەریکا لە 21ی کانوونی یەکەمدا گەیشتە سەرووی 5 درصد و مامەڵەکاران 85 درصد ئەگەری بەرزکردنەوەی 25 خاڵی بنەماییی ڕێژەی فیدراڵی لە کانوونی دووەمیان نرخاند. زێڕی نەقد لەو هەمان ڕۆژدا 0.9 درصد دابەزی و گەیشتە 3625.57 دۆلار و زیوی نەقد بە 1.8 درصد دابەزین گەیشتە 42.13 دۆلار.",
+      "FXEmpire لە 18ی کانوونی یەکەمدا ڕاگەیاند کە ڕێژەی نقدینەی زێڕ بە زیو لە ماوەی یەک هەفتەدا بۆ 85.85 بەرز بووەتەوە و زیو پاش تۆمارکردنی نزمترین ئاستی 52 هەفتەیی خۆی کە 37.955 دۆلار بوو، لە نزیک 42.76 دۆلار مامەڵەی پێوە دەکرێت. پرسیاری ئەم وتارە ئەوەیە کە چۆن دەکرێت فراوانبوونێکی لەم شێوەیە بە مۆدێلەکانی هاوکۆبی وەک لادانی کاتی یان گۆڕانی پەیوەندی هەڵسەنگێنرێت."
+     ]
+    },
+    {
+     "h": "چەمک: هاوکۆبی، سپریدی جێگیر و مۆدێلی ڕاستکردنەوەی هەڵە",
+     "t": [
+      "دوو زنجیرە نرخ کە هەریەکەیان تەنها پاش جیاکاری جێگیر دەبن، پێیان دەوترێت هاوکۆبیکراو (Cointegrated) ئەگەر تێکەڵەیەکی هێڵی لە نێوانیاندا خۆی جێگیر بێت. ئینگل و گرەنجەر (Econometrica، 1987) ئەم پێناسەیان ڕێکخست، نیشانیان دا کە سیستەمی هاوکۆبیکراو نیشاندانی ڕاستکردنەوەی هەڵە (Error Correction)ی هەیە و هەڵسەنگێنەرێکی دوو قۆناغی بە کارایی مجانبی پێشنیار کرد.",
+      "سپریدی لۆگاریتمی: s = ln(زێڕ) − β·ln(زیو) − α؛ ضریبی β تەوەرەی هاوکۆبییە و لە قۆناغی یەکەمی ڕێبازی ئینگل-گرەنجەردا بە ڕێگرەسۆنی کەمترین چوارگۆشەکان هەڵدەسەنگێنرێت.",
+      "تاقیکردنەوە: لە قۆناغی دووەمدا جێگیریی پاشماوەی ڕێگرەسۆن تاقی دەکرێتەوە؛ ئەگەر فرضری ڕەگەی یەکە ڕەت نەکرێتەوە، سپریدەکە بنەمای ئاماری بۆ گەڕانەوە بۆ تێکڕا نییە، هەرچەندە چارتەکەی «کێشراو» دەربکەوێت.",
+      "جووڵەی گەڕانەوە: سپریدی جێگیر دەکرێت بە پرۆسەی ئۆرنشتاین-اولنبک (Ornstein–Uhlenbeck) پێناسە بکرێت؛ پرۆسەیەک کە بەرەو تێکڕای خۆی پاڵ دەنرێت و هاوتا بەردەوامەکەی پرۆسەی پچڕاوی AR(1)ە.",
+      "ڕێژەی سادەی زێڕ بە زیو حاڵەتێکی تایبەتی βی یەکسانە بە یەک لە بۆشایی لۆگاریتمیدا؛ هەڵسەنگاندنی β لە داتا، سپریدەکە بۆ تێکەڵەیەک کە بەڕاستی جێگیر بێت نزیکتر دەکاتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: هاوکۆبیی نەپایدار و سودی هاوکات-مامەڵە",
+     "t": [
+      "ئیسکریبانۆ و گرەنجەر بە داتای مانگانەی 1971 تا 1990 نیشانیان دا کە هاوکۆبیی زێڕ و زیو تەنها لە هەندێک ماوەدا، بەتایبەت لە سەردەمی بقەی 1979 تا 1980 و پاش ئەوەدا، جێگیر بووە و بۆ تەواوی نموونەکە پێویستی بە گۆڕاوی دەستکرد بۆ خاڵی دەستپێکی پەیوەندی درێژخایەن هەیە.",
+      "لە هەمان توێژینەوەدا، مۆدێلە ناخطییەکان بۆ نرخی زێڕ هەم لەناو نموونە و هەم لە دەرەوەی نموونە باشتر لە هەنگاوی هەڕەمەکی کارا بوون، بەڵام باڵادەستیی ناوخۆیی بۆ زیو لە دەرەوەی نموونە لەنااچوو. پەیوەندیی هاوکاتی قازانجی دوو فلزەکە بەهێز بوو، بەڵام لە دەرەوەی نموونە لاوازتر بوو؛ نیشانەیەک کە هەر بەکتەستێکی سپریدی زێڕ-زیو دەبێت بە هەند وەرگرێت.",
+      "گاتف، گوتزمن و ڕۆڤەنهورست (Review of Financial Studies، 2006) بە داتای ڕۆژانەی 1962 تا 2002 نیشانیان دا کە یاسای سادەی هاوکات-مامەڵە (Pairs Trading) تا 11 درصد قازانجی زیادەی ساڵانەی بۆ پورتفۆلیۆ خۆدابینکراوەکان هەبووە و ئەم سودە لە نرخدانانی نادروستی کاتیی جێگرەوە نزیکەکانەوە سەرچاوە دەگرێت.",
+      "ئاڤلانیدا و لی (Quantitative Finance، 2010) قازانجی تایبەتیان وەک پرۆسەی گەڕانەوە بۆ تێکڕا مۆدێل کرد و پاش خەرجیی مامەڵە ڕێژەی شارپی ساڵانەی 1.44یان بەدەست هێنا، بەڵام ئەم ڕێژەیە لە 2003 تا 2007 گەیشتە 0.9؛ واتە لێواری گەڕانەوە بۆ تێکڕا بە تێپەڕبوونی کات دەڕزێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە تاقیکردنەوەی هاوکۆبییەوە تا یاسای هاتنەژوورەوە و دەرچوون",
+     "t": [
+      "پەنجەرەی هەڵسەنگاندن لە پەنجەرەی مامەڵە جیا بکەرەوە؛ گاتف و هاوکارانیان جووتەکانیان بە کەمترین مەودای نرخە مۆدێلکراوە مێژووییەکان هەڵبژارد و پاشان لە ماوەی دواتردا مامەڵەیان پێوە کرد.",
+      "β و α هەڵسەنگێنن، جێگیریی پاشماوە تاقی بکەنەوە و تەنها لە کاتی ڕەتکردنەوەی ڕەگەی یەکەدا، سپریدەکە بۆ نمرەی ستاندارد بگۆڕن: z = (سپرید − تێکڕا) / لادانی پێوەر.",
+      "خێرایی گەڕانەوە بە ضریبی AR(1)ی سپرید، φ، هەڵسەنگێنن؛ نیوەتەمەنی مەزن بۆ φ نزیک بە یەک یەکسانە بە ln2 / (1 − φ) و ئاراستەی هێشتنەوە و سنووری کاتی دەرچوون دیاری دەکات.",
+      "قەبارەی هەردوو قاچ لەسەر بنەمای β و بەهای دۆلاری ڕێک بخەن، نەک لەسەر بنەمای ژمارەی یەکسانی گرێبەست، تاوەکو پێگەکە سەبارەت بە ئاراستەی گشتیی بازاڕی فلزات تا بۆتە بلوێت بێلایەن بمێنێتەوە.",
+      "تاقیکردنەوەی هاوکۆبی لەسەر پەنجەرەی خولاوە دووبارە بکەرەوە؛ ئەگەر پەیوەندییەکە ئیتر پشتڕاست نەکرایەوە، یاساکە دەوەستێت. پێویستی بە گۆڕاوی دەستکرد لە توێژینەوەی ئیسکریبانۆ و گرەنجەردا واتە ئاستی هاوسەنگی خۆی دەکرێت بگوازرێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕێژە، نمرەی z، نیوەتەمەن و قەبارەی قاچەکان",
+     "t": [
+      "گام 1: ڕێژەی زێڕ بە زیو بە نرخە داخراوەکانی داهاتووی 22ی کانوونی یەکەم 88.03ە؛ بە نرخە نقدەکانی 21ی کانوونی یەکەم 86.06 بوو و FXEmpire لە 18ی کانوونی یەکەمدا 85.85ی ڕاگەیاندبوو.",
+      "گام 2: بەرزبوونەوەی ڕێژەکە لە 85.85 بۆ 88.03 یەکسانە بە 2.18 یەکە، واتە 2.54 درصد. بەشێک لەم مەودایە دەگەڕێتەوە بۆ جیاوازی نرخی داهاتوو و نقد و نابێت بە یەکجاری بخرێتە ئەستۆی فراوانبوونی سپرید.",
+      "گام 3: بە تێکڕای خەیاڵی 84 و لادانی پێوەری خەیاڵی 2.5 بۆ ڕێژەکە لە پەنجەرەی هەڵسەنگاندندا، نمرەی z یەکسانە بە 1.61؛ بە ئاستانەی هاتنەژوورەوەی خەیاڵی 2، یاساکە هێشتا هاتنەژوورەوە دەردەناکات.",
+      "گام 4: بە ضریبی AR(1)ی خەیاڵی 0.95 بۆ سپریدی ڕۆژانە و ln2 کە نزیکەی یەکسانە بە 0.693، نیوەتەمەنی مەزن 13.86 ڕۆژە. ئەگەر سپریدەکە پاش دوو هێندەی ئەم ماوەیە، واتە 27.72 ڕۆژ، نزیک نەبووەوە لە تێکڕا، فەرزی گەڕانەوە دەچێتە ژێر پرسیارەوە.",
+      "گام 5: بۆ پێکهاتەیەک بە بەهای دۆلاری یەکسان و سەرمایەی خەیاڵی 10000 دۆلار لە هەر قاچێکدا، 2.7722 ئۆنسە زێڕ لە بەرامبەر 244.04 ئۆنسە زیو دانراوە؛ ڕێژەی ئۆنسەکان 88.03ە و هەمان ڕێژەی نرخ دووبارە بەرهەم دێنێتەوە.",
+      "گام 6: ئەگەر ڕێژەکە بۆ تێکڕای خەیاڵی 84 بگڕێتەوە، دابەزینی ڕێژەکە 4.58 درصدە؛ لەسەر هەر قاچێکی 10000 دۆلاری ئەمە نزیکەی 458 دۆلار کردەی ڕێژەیی پێش خەرجی، بارمتە و ڕۆڵی گرێبەستە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "هاوکۆبیی زێڕ و زیو جێگیر نییە؛ بەڵگەکانی ئیسکریبانۆ و گرەنجەر نیشان دەدان کە پەیوەندییەکە لە هەندێک ماوەدا جێگیر و لە هەندێکی تردا پچڕاو بووە. ئەو ڕێژەیەی کە پاش نزمترین ئاستی 52 هەفتەیی زیو بەرز ماوەتەوە، ڕەنگە سەرەتای قۆناغێکی نوێ بێت، نەک لادانێکی کاتی.",
+      "قاچی فرۆشتن لە بازاڕی داهاتوودا خەرجیی ڕۆڵ و بارمتەی هەیە و درێژکردنەوەی گرێبەست لە کاتی پێگەیشتندا دەکرێت سپریدەکە بە شێوەیەکی دەستکرد بگوازێتەوە؛ ئاڤلانیدا و لی نیشانیان دا کە لێواری ئەم جۆرە ستراتیژییە پاش خەرجییەکان لەگەڵ کاتدا کەم دەبێتەوە.",
+      "لە ماوەی چاوەڕوانیی بەرزکردنەوەی سووددا، زیو بۆ نقدینە و سووڕی پیشەسازی هەستیارترە لە زێڕ و تەکانە یەکڕەهەندییەکان دەتوانن نمرەی z پێش گەڕانەوە زۆر لە سەرووی ئاستانەوە ببن؛ سنووری زیانی کاتی و نرخی دەبێت پێشوەختە دیاری بکرێت.",
+      "ژمارەکانی نموونەکە، جگە لە نرخەکان و ڕێژە ڕاگەیەندراوەکان، خەیاڵین و تەنها کارپێکردنەکە نیشان دەדەن. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جێگیریی پاشماوەی سپریدت پێش هەر یاسایەکی هاتنەژوورەوە تاقی کردووەتەوە؟",
+    "پەنجەرەی هەڵسەنگاندن و پەنجەرەی مامەڵە لە یەکدی جیاوازن؟",
+    "نیوەتەمەنی سپرید و سنووری کاتیی دەرچوونی هاوتا لەگەڵی تۆمار کردووە؟",
+    "نرخەکانی هەردوو قاچ لە یەک جۆری بازاڕ (داهاتوو یان نقد) و یەک کاتی داخستن هاتوون؟",
+    "خەرجیی ڕۆڵ، بارمتە و کرێ لە بەکتەستدا ڕەچاو کراوە؟"
+   ],
+   "mistakes": [
+    "مامەڵە لەسەر ڕێژەی زێڕ بە زیو بێ تاقیکردنەوەی هاوکۆبی، تەنها لەبەر ئەوەی ڕێژەکە «بەرز» دەردەکەوێت.",
+    "بەراوردکردنی ڕێژەی ژمێرراو لەگەڵ نرخی داهاتوو و ڕێژەی ڕاگەیەندراو لەگەڵ نرخی نقد.",
+    "هەڵسەنگاندنی β لەسەر تەواوی مێژوو و پشتگوێخستنی شکانی پێکهاتەیی.",
+    "یەکسانکردنی ژمارەی گرێبەستەکان لە جیاتی بەهای دۆلاری هەردوو قاچ."
+   ],
+   "terms": [
+    [
+     "Cointegration",
+     "حاڵەتێک کە تێیدا زنجیرە نەجێگیرەکان تێکەڵەیەکی هێڵی و جێگیریان هەیە و لە هاوسەنگی درێژخایەن دور ناکەونەوە."
+    ],
+    [
+     "Error Correction Model",
+     "مۆدێلێک کە گۆڕانی کورتخایەنی نرخەکان بە مەودای سپرید لە هاوسەنگی درێژخایەن گرێ دەداتەوە."
+    ],
+    [
+     "Ornstein–Uhlenbeck Process",
+     "پرۆسەی بەردەوامی گەڕانەوە بۆ تێکڕا کە هاوتا بەردەوامی AR(1)ی پچڕاوە."
+    ],
+    [
+     "Pairs Trading",
+     "کڕینی دارایی هەرزانبوو و فرۆشتنی جێگرەوە نزیکەکەی بە هییەی داخستنی مەودای نرخ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1612,5 +1800,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:26:02+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:26:12+00:00"
+  }
  }
 }

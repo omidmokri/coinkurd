@@ -393,6 +393,180 @@
      "سهم خودروهای انرژی نو (تمام‌برقی، هیبرید قابل شارژ و EREV) از فروش سواری."
     ]
    ]
+  },
+  "en": {
+   "title": "Palladium and Automotive Catalysts: The Impact of Electric Vehicles on Long-Term Demand",
+   "dek": "Learn how to model palladium demand derived from automotive catalysts using the share of vehicles equipped with converters, rather than the electric vehicle penetration rate; with a step-by-step calculation based on China's November 2026 sales data and December prices.",
+   "sections": [
+    {
+     "h": "Context: Palladium Below $920 and 72.6% Electric Vehicle Penetration in China",
+     "t": [
+      "Palladium futures fell below $920 per ounce in the third week of December 2026, nearing the lowest level since April 2025, and have declined 44.25% year-to-date. Simultaneously, platinum closed at $1304.0 on December 22 with a one-year change of -35.23%; gold was recorded at $3607.3.",
+      "On the demand side, the penetration rate of new energy vehicles in China's passenger car retail sales was 72.6% in November, surpassing 70% for the first time. Battery Electric Vehicle (BEV) sales hit a record 899,000 units, while total passenger car sales were 1,717,000 units, 22.9% lower than the previous year. The question for this article: What share of long-term palladium demand does this transition actually eliminate?"
+     ]
+    },
+    {
+     "h": "Concept: Three-Way Catalyst and the Derived Demand Chain",
+     "t": [
+      "The Three-Way Catalyst in gasoline vehicles functions only with Platinum Group Metals (PGM), and palladium is its primary metal. The automotive industry generates over 80% of palladium demand through these converters; therefore, palladium demand is a \"derived demand\" from the production of exhaust-equipped vehicles, not from total vehicle sales.",
+      "Key Point: A Battery Electric Vehicle has no catalyst, but Plug-in Hybrid Electric Vehicles (PHEV) and Extended Range Electric Vehicles (EREV) have an internal combustion engine and a converter. Thus, the correct variable for modeling is the share of \"catalyst-equipped\" vehicles (combustion + hybrid), not the new energy penetration rate. Johnson Matthey also views the contraction in automotive demand as aligned with the decline in gasoline vehicle production and mentions high-power hybrid powertrains.",
+      "The third channel is Substitution: With the reduction of gasoline sulfur, the substitution ratio of palladium to platinum in gasoline catalysts reached 1:1 from 2:1; therefore, the price ratio of the two metals shifts the loading composition. However, substitution is slow: the change is locked in for the entire ~7-year life of a vehicle platform."
+     ]
+    },
+    {
+     "h": "Research Evidence: Growth Forecasts and Price Ratio Sensitivity",
+     "t": [
+      "Zhang, Osorio, Wallington, et al. (2016, Environmental Science & Technology), using a techno-economic model of substitution between PGMs, predicted that automotive consumption of palladium would grow by about 45% and platinum by about 5% by 2030, driven by increased vehicle sales. They also showed that a change in the platinum-to-palladium price ratio could shift the demand for each metal by up to 25%.",
+      "This forecast was based on the growth of combustion vehicle sales; 2026 data shows the base assumption has changed. Bardi and Caporali (2014, Minerals) had previously concluded that the supply of precious metals for converters is not at risk in the short term and that the clean engine of the future would be electric and battery-based; meaning the main threat to the palladium market is on the demand side, not scarcity.",
+      "Zhang et al. remind us that automotive catalysts are among the most effectively recycled metals; therefore, as the fleet ages, secondary supply can fill part of the deficit even with a decline in mining production. Johnson Matthey also expects a strong recovery in automotive recycling."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Catalyst-Equipped Vehicle Share Model",
+     "t": [
+      "Construct the share of catalyst-equipped vehicles from sales data: one minus the BEV share of total sales; do not include PHEVs and EREVs in the numerator.",
+      "View automotive demand as the product of three factors: vehicle production, catalyst-equipped share, and palladium loading per vehicle; estimate the change in each factor separately.",
+      "Adjust the impact on total demand by the weight of the vehicle share (over 80%).",
+      "Monitor the platinum-to-palladium price ratio as a substitution variable; its change can shift demand by up to 25%.",
+      "View the supply side in parallel: Russian mining production, global primary supply, and recycling."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Catalyst-Equipped Share in the Chinese Market",
+     "t": [
+      "Step 1, Shares: The BEV share of total passenger car sales in November is 52.36%; therefore, 47.64% of sold vehicles still have a catalyst. Of this amount, PHEVs and EREVs, with 347,000 units, account for about 20.21% of the total market.",
+      "Step 2, Sensitivity Scenario: If the BEV share were hypothetically 10 percentage points higher, the catalyst-equipped share would reach 37.64%; meaning the automotive demand of this market would decrease by 20.99% assuming constant production and loading. With an 80% vehicle weight, the impact on total demand is about 16.79%. This scenario is not a forecast.",
+      "Step 3, Substitution Ratio: The ratio of the price of platinum ($1304.0) to palladium ($920) is 1.417. The price of palladium at the beginning of the year was about $1650.22 with a 44.25% decline; therefore, palladium, which was once more expensive, is now cheaper than platinum, and the incentive for substitution has returned in favor of palladium.",
+      "Step 4, Supply and Demand Balance Sheet: In Nornickel's estimate, global automotive demand in 2026 will decrease by only 2% and in 2027 by only 1%, while the 100,000-ounce deficit this year will reach 200,000 ounces next year; meaning double. The gap between these figures and the Step 2 scenario shows that hybrids and markets outside China slow the speed of the impact."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Data Risk: China's 72.6% penetration rate also includes hybrids; using it directly instead of the BEV share makes the impact of electrification appear larger than it is. China is also not representative of the entire global market.",
+      "Inconsistent Forecast Risk: Johnson Matthey has suggested a small surplus and a 9% decline in demand for 2026, but Nornickel sees a deficit. Report the discrepancy in sources and do not take one number as definitive. The supply side also has its own risk: a 7% decline in Russian mining production and 3% growth in recycling.",
+      "Static Model Risk: The 45% growth forecast by 2030 in the 2016 research shows that long-term assumptions become obsolete quickly; update the model with monthly sales data. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the BEV share from total sales, not from new energy sales.",
+    "Keep PHEVs and EREVs in the catalyst-equipped vehicle group.",
+    "Convert the impact on automotive demand to total demand using the vehicle share weight.",
+    "Update the platinum-to-palladium price ratio monthly.",
+    "Report the deficit and surplus forecasts of different sources side-by-side."
+   ],
+   "mistakes": [
+    "Equating the new energy penetration rate with the complete elimination of the catalyst.",
+    "Ignoring platinum and palladium substitution when the price ratio changes, or assuming that substitution occurs immediately.",
+    "Generalizing China's data to the entire global market.",
+    "Forgetting secondary supply from the recycling of worn-out converters."
+   ],
+   "terms": [
+    [
+     "Three-Way Catalyst",
+     "A gasoline vehicle catalytic converter that neutralizes pollutants using platinum group metals."
+    ],
+    [
+     "Derived Demand",
+     "The demand for an input that arises from the demand for a final good, here an exhaust-equipped vehicle."
+    ],
+    [
+     "PGM Substitution",
+     "Replacing platinum and palladium in a catalyst based on their price ratio."
+    ],
+    [
+     "NEV Penetration",
+     "The share of new energy vehicles (all-electric, plug-in hybrid, and EREV) in passenger car sales."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پالادیۆم و کاتالایستی ئۆتۆمبێل: کاریگەریی ئۆتۆمبێلە کارەباییەکان لەسەر خواست لە ماوەی درێژخایەنەدا",
+   "dek": "فێربە کە چۆن خواستی لێدراوی پالادیۆم بۆ کاتالایستی ئۆتۆمبێل بە پشتبەستن بە پشکی ئۆتۆمبێلە خاوەن مۆبدیلەکان، نەک ڕێژەی بڵاوبوونەوەی ئۆتۆمبێلی کارەبایی، مۆدێل بکەیت؛ بە ئەژمارکردنی هەنگاو بە هەنگاو لەسەر داتای فرۆشتنی تشرینی دووەمی 2026ی چین و نرخەکانی کانوونی یەکەم.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: پالادیۆم لەژێر 920 دۆلاردا و نفووزی 72.6 لەسەدی ئۆتۆمبێلی کارەبایی لە چین",
+     "t": [
+      "گرێبەستی داهاتووی پالادیۆم لە هەفتەی سێیەمی کانوونی یەکەمی 2026دا دابەزی بۆ خوار 920 دۆلار بۆ هەر ئۆنسەیەک، کە نزیکە لە نزمترین ئاستی لە نیسانی 2025ەوە، و لە سەرەتای ساڵەوە 44.25 لەسەد پاشەکشەی کردووە. هاوکات پلاتین لە 22ی کانوونی یەکەمدا بە 1304.0 دۆلار داخرا بە گۆڕانکاریی ساڵانەی -35.23 لەسەد؛ طلا نیز 3607.3 دلار ثبت شده است.",
+      "لە لایەنی خواستەوە، ڕێژەی بڵاوبوونەوەی ئۆتۆمبێلە انرژی نووەکان لە فرۆشتنی خشتەی سەرنشینی چین لە تشرینی دووەمدا 72.6 لەسەد بوو و بۆ یەکەم جار لە 70 لەسەد تێپەڕی. فرۆشتنی ئۆتۆمبێلی تەواو کارەبایی (BEV) تۆمارێکی پێوانەیی بە 899,000 دەستگا تۆمار کرد، لە کاتێکدا کۆی فرۆشتنی سەرنشین 1,717,000 دەستگا بوو و 22.9 لەسەد کەمتر بوو لە ساڵی پێشوو. پرسیاری ئەم وتارە: ئەم گواستنەوەیە بەڕاستی چ پشکێک لە خواستی درێژخایەنی پالادیۆم دەردەکات؟"
+     ]
+    },
+    {
+     "h": "مفهوم: کاتالایستی سێ لایەنە و زنجیرەی خواستی لێدراو",
+     "t": [
+      "کاتالایستی سێ لایەنە (Three-Way Catalyst) لە ئۆتۆمبێلە بێنزینییەکاندا تەنها لەگەڵ کانزاکانی گرووپی پلاتین (PGM) کار دەکات و پالادیۆم کانزای سەرەکییەتی. پیشەسازیی ئۆتۆمبێل زیاتر لە 80 لەسەدی خواستی پالادیۆم لە ڕێگەی هەمان ئەم مبدیلانەوە دروست دەکات؛ بۆیە خواستی پالادیۆم «خواستی لێدراو»ە لە بەرهەمهێنانی ئۆتۆمبێلی خاوەن ئەگزۆزەوە، نەک لە کۆی فرۆشتنی ئۆتۆمبێل.",
+      "نکتهٔ کلیدی: خودروی تمام‌برقی کاتالیست ندارد، اما هیبریدهای قابل شارژ (PHEV) و برقی با افزایندهٔ برد (EREV) موتور احتراقی و مبدل دارند. پس متغیر درست برای مدل‌سازی، سهم خودروهای «دارای کاتالیست» (احتراقی + هیبریدی) است، نه نرخ نفوذ انرژی نو. جانسون متی نیز انقباض تقاضای خودرویی را هم‌راستا با کاهش تولید خودروهای بنزینی می‌داند و از پیشرانەهای هیبریدی پربرق نام می‌برد.",
+      "کەنالی سێیەم، جێگرەوەی (Substitution)یە: بە کەمبوونەوەی گۆگردی بێنزین، ڕێژەی جێگرەوەی پالادیۆم بۆ پلاتین لە کاتالایستی بێنزینیدا لە 2 بۆ 1 گەیشتە 1 بۆ 1؛ بۆیە ڕێژەی نرخی هەردوو کانزاکە، پێکهاتەی بارکردنەکە دەگۆڕێت. بەڵام جێگرەوە خاوە: گۆڕانکاری بۆ تەواوی تەمەنی نزیکەی 7 ساڵەی پلاتفۆرمێکی ئۆتۆمبێل قفل دەبێت."
+     ]
+    },
+    {
+     "h": "شواهدی پژوهشی: پیش‌بینی‌های رشد و حساسیت به نسبت قیمت",
+     "t": [
+      "ژانگ، اورسون، والینگتون و هاوکارانیان (2016، Environmental Science & Technology) بە مۆدێلی تەکنیکی-ئابووریی جێگرەوە لە نێوان PGMەکاندا پێشبینییان کرد کە بەکارهێنانی ئۆتۆمبێلیی پالادیۆم تا ساڵی 2030 نزیکەی 45 لەسەد و پلاتین نزیکەی 5 لەسەد گەشە بکات، بە هاندەری زیادبوونی فرۆشتنی ئۆتۆمبێل. ئەوان هەروەها نیشانیان دا کە گۆڕانی ڕێژەی نرخی پلاتین بۆ پالادیۆم دەتوانێت خواستی هەر کانزایەک تا 25 لەسەد بگوازێتەوە.",
+      "ئەم پێشبینییە لەسەر گەشەی فرۆشتنی ئۆتۆمبێلە سوتانییەکان وستا بوو؛ داتاکانی 2026 نیشان دەدەن کە مەرجی سەرەکی گۆڕاوە. باردی و کاپورالی (2014، Minerals) پێشتر گەیشتبوونە ئەو ئەنجامەی کە دابینکردنی کانزاکانی گرانبەها بۆ مبدیلەکان لە ماوەی کورتخایەن مەترسی لەسەر نییە و مۆتۆری پاکی داهاتوو کارەبایی و پاتری-تەوەر دەبێت؛ واتە هەڕەشەی سەرەکی بازاڕی پالادیۆم لایەنی خواستە، نەک دەگمەنی.",
+      "ژانگ و هاوکاران یادآوری دەکەن کە کاتالایستی ئۆتۆمبێل یەکێکە لە کاریگەرترین کانزا گەڕێنراوەکان؛ بۆیە بە پیری ناوگانەکە، دابینکردنی دووەم تەنانەت بە کەمبوونی بەرهەمهێنانی کانزایی دەکرێت بەشێک لە کورتییەکە پڕ بکاتەوە. جانسون متیش چاوەڕوانی گەڕانەوەیەکی بەتین لە گەڕانەوەی ئۆتۆمبێلی دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: مۆدێلی پشکی ئۆتۆمبێلی خاوەن کاتالایست",
+     "t": [
+      "پشکی ئۆتۆمبێلی خاوەن کاتالایست لە داتای فرۆشتن دروست بکە: یەکێک کەمکردنەوەی پشکی BEV لە کۆی فرۆشتن؛ PHEV و EREV لە ژمارەی سەرەوەدا بەکارمەهێنە.",
+      "خواستی ئۆتۆمبێل بە ئەنجامی لێکدانی سێ هۆکار ببینی: بەرهەمهێنانی ئۆتۆمبێل، پشکی خاوەن کاتالایست و بارکردنی پالادیۆمی هەر ئۆتۆمبێلێک؛ گۆڕانی هەر هۆکارێک بە جیا ئەژمار بکە.",
+      "کاریگەری لەسەر کۆی خواست بە کێشی پشکی ئۆتۆمبێل (زیاتر لە 80 لەسەد) ڕێک بخە.",
+      "ڕێژەی نرخی پلاتین بۆ پالادیۆم وەک گۆڕاوی جێگرەوە چاودێر بکە; گۆڕانی دەتوانێت تا 25 لەسەدی خواست بگوازێتەوە.",
+      "لایەنی دابینکردن بە هاوتەریب ببینی: بەرهەمهێنانی کانزایی ڕووسیا، دابینکردنی سەرەتایی جیهانی و گەڕانەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پشکی خاوەن کاتالایست لە بازاڕی چیندا",
+     "t": [
+      "هەنگاوی 1، پشکەکان: پشکی BEV لە کۆی فرۆشتنی سەرنشینی تشرینی دووەم 52.36 لەسەدە؛ بۆیە 47.64 لەسەدی ئۆتۆمبێلە فرۆشراوەکان هێشتا کاتالایستیان هەیە. لەم بڕەدا، PHEV و EREV بە 347,000 دەستگا نزیکەی 20.21 لەسەدی کۆی بازاڕ پێکدەهێنن.",
+      "هەنگاوی 2، سیناریۆی هەستیاری: ئەگەر پشکی BEV بە شێوەی خەیاڵی 10 خاڵی سەدی تریش بەرز بێتەوە، پشکی خاوەن کاتالایست دەگاتە 37.64 لەسەد؛ واتە خواستی ئۆتۆمبێلی ئەم بازاڕە بە نەگۆڕی ماوەی بەرهەمهینان و بارکردن 20.99 لەسەد کەم دەبێتەوە. بە کێشی 80 لەسەدی ئۆتۆمبێل، کاریگەری لەسەر کۆی خواست نزیکەی 16.79 لەسەدە. ئەم سیناریۆیە پێشبینی نییە.",
+      "هەنگاوی 3، ڕێژەی جێگرەوە: ڕێژەی نرخی پلاتین (1304.0 دۆلار) بۆ پالادیۆم (920 دۆلار) یەکسانە بە 1.417. نرخی پالادیۆم لە سەرەتای ساڵدا بە پاشەکشەی 44.25 لەسەدی نزیکەی 1650.22 دۆلار بووە؛ بۆیە پالادیۆم کە ڕۆژێک گرانتر بوو، ئێستا هەرزانترە لە پلاتین و هاندەری جێگرەوە گەڕاوەتەوە بۆ بەرژەوەندیی پالادیۆم.",
+      "هەنگاوی 4، هاوسەنگیی دابینکردن و خواست: لە خەمڵاندنی نۆڕنیکڵدا، خواستی ئۆتۆمبێلی جیهانی لە 2026دا تەنها 2 لەسەد و لە 2027دا تەنها 1 لەسەد کەم دەبێتەوە، لە کاتێکدا کورتیی 100,000 ئۆنسەی ئەمساڵ دەگەڕێتە 200,000 ئۆنسە لە ساڵی داهاتوودا; واتە دوو هێندە. دابڕانی ئەم ژمارانە لەگەڵ سیناریۆی هەنگاوی 2 نیشان دەدات کە هیبریدەکان و بازاڕەکانی دەرەوەی چین خێرایی کاریگەرییەکە خاو دەکەنەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لێیان دوور کەویتەوە",
+     "t": [
+      "مەترسیی داتا: ڕێژەی بڵاوبوونەوەی 72.6 لەسەدی چین هیبریدەکانیش لەخۆ دەگرێت؛ بەکارهێنانی ڕاستەوخۆی لە جیاتی پشکی BEV، کاریگەریی کارەباییبوونەکە لەوە گەورەتر نیشان دەدات کە هەیە. چینیش نوێنەری کۆی بازاڕی جیهانی نییە.",
+      "مەترسیی پێشبینییە ناگونجاوەکان: جانسون متی بۆ 2026 ئەگەری زیادی بچووک و دابەزینی 9 لەسەدی خواستی باس کردووە، بەڵام نۆڕنیکڵ کورتی دەبینێت. جیاوازیی سەرچاوەکان بڵاو بکەرەوە و یەک ژمارە بە بڕیار مەگرە. لایەنی دابینکردنیش مەترسیی خۆی هەیە: دابەزینی 7 لەسەدی بەرهەمهێنانی کانزایی ڕووسیا و گەشەی 3 لەسەدی گەڕانەوە.",
+      "مەترسیی مۆدێلی نەگۆڕ: پێشبینیی 45 لەسەد گەشە تا 2030 لە لێکۆڵینەوەی 2016دا نیشان دەدات کە مەرجە درێژخایەنەکان زوو کۆن دەبن؛ مۆدێلەکە بە داتای فرۆشتنی مانگانە نوێ بکەرەوە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پشکی BEV لە کۆی فرۆشتن هەژمار بکە، نەک لە فرۆشتنی انرژی نوو.",
+    "PHEV و EREV لە گرووپی ئۆتۆمبێلە خاوەن کاتالایستەکاندا بهێڵەوە.",
+    "کاریگەری لەسەر خواستی ئۆتۆمبێل بە کێشی پشکی ئۆتۆمبێل بگۆڕە بۆ کۆی خواست.",
+    "ڕێژەی نرخی پلاتین بۆ پالادیۆم بە شێوەی مانگانە نوێ بکەرەوە.",
+    "پێشبینییەکانی کورتی و زیادی سەرچاوە جیاوازەکان لە پال یەکدا ڕاپۆرت بکە."
+   ],
+   "mistakes": [
+    "یەک خستنی ڕێژەی بڵاوبوونەوەی انرژی نوو لەگەڵ لابردنی تەواوی کاتالایست.",
+    "گوێپێنەدانی جێگرەوەی پلاتین و پالادیۆم لە کاتی گۆڕانی ڕێژەی نرخدا، یان دانانی ئەوەی کە جێگرەوە بە خێرایی ڕوو دەدات.",
+    "گشتاندنی داتای چین بۆ کۆی بازاڕی جیهانی.",
+    "بیرچوونی دابینکردنی دووەم لە گەڕانەوەی مبدیلە فرسودەکان."
+   ],
+   "terms": [
+    [
+     "Three-Way Catalyst",
+     "مبدیلی کاتالایستیی ئۆتۆمبێلی بێنزینی کە بە کانزاکانی گرووپی پلاتین پیسکەرەکان بێکاریگەر دەکات."
+    ],
+    [
+     "Derived Demand",
+     "خواستی کەرەستەیەک کە لە خواستی کاڵای کۆتایییەوە، لێرەدا ئۆتۆمبێلی خاوەن ئەگزۆز، سەرچاوە دەگرێت."
+    ],
+    [
+     "PGM Substitution",
+     "جێگۆڕکێی پلاتین و پالادیۆم لە کاتالایستدا لەسەر بنەمای ڕێژەی نرخیان."
+    ],
+    [
+     "NEV Penetration",
+     "پشکی ئۆتۆمبێلە انرژی نووەکان (تەواو کارەبایی، هیبریدی قابل شارژ و EREV) لە فرۆشتنی سەرنشین."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1552,5 +1726,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:21:45+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:21:56+00:00"
+  }
  }
 }

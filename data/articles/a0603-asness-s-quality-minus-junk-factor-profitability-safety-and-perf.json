@@ -347,6 +347,172 @@
      "میزان صرف ارزش‌گذاری‌ای که بازار به سهام باکیفیت نسبت به سهام کم‌کیفیت می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "The Asness Quality (QMJ) Factor: Profitability, Safety, and Performance in Bear Markets",
+   "dek": "A theoretical and practical guide to the quality factor: Understand how Asness, Frazzini, and Pedersen construct 'quality' from profitability, growth, and safety, why a long-quality/short-'junk' portfolio has outperformed during severe market drawdowns, and how to quantify its historical alpha using t-statistics and December 2026 volatility data.",
+   "sections": [
+    {
+     "h": "Context: From weeks of risk-aversion to the sharp rebound of December 2026",
+     "t": [
+      "The VIX index closed at 17.0 on December 21, 2026, with a monthly change of -52.63%; this means that a month ago, the market was in a high-stress regime. In the week ending December 21, the S&P 500 rose about 5.22%, the Nasdaq 100 about 7.5%, and the Russell 2000 about 2.87%.",
+      "According to The Motley Fool on December 17, prior to this rebound, a 'general risk-aversion sentiment' had prevailed in recent weeks, and Bitcoin had fallen 27% in one month; then, a rally in tech stocks and a weakening dollar lifted risk assets, with the S&P 500 and Nasdaq Composite rising 2.9% and 3.8% in a single day. The question this article poses is what role 'quality' stocks play in such a cycle of decline and recovery."
+     ]
+    },
+    {
+     "h": "Concept: Quality refers to characteristics for which an investor should pay a higher price",
+     "t": [
+      "Asness, Frazzini, and Pedersen define quality as characteristics for which an investor should be willing to pay a higher price. Their valuation model shows that a stock's price should increase with three quality characteristics: Profitability, Growth, and Safety. In this framework, safety means lower risk, such as lower beta, lower leverage, and lower earnings volatility.",
+      "The QMJ (Quality Minus Junk) factor buys quality stocks and sells junk stocks. The empirical foundation for the profitability component was provided by Novy-Marx: profitability, measured by gross profits to assets, is almost as powerful as the book-to-market ratio in predicting cross-sectional returns, and profitable firms significantly outperform loss-making firms."
+     ]
+    },
+    {
+     "h": "Research evidence: Significant alpha and behavior in bear markets",
+     "t": [
+      "The sample used by Asness et al. includes 54,616 stocks in 24 countries from June 1957 to December 2016. In the long-term U.S. sample, QMJ has had abnormal returns of 39, 51, and 60 basis points per month in the CAPM, three-factor, and four-factor models, respectively, with t-statistics of 5.43, 8.90, and 9.95; in the global sample, these figures are 51, 61, and 61 basis points with t-statistics of 5.76, 8.75, and 8.07. A key point for valuation is that quality stocks are on average more expensive, but not by a large margin; this 'low-puzzle' pricing explains the high risk-adjusted return.",
+      "The central finding of this article: QMJ returns are high during market drawdowns, and this is not consistent with risk-based explanations. Instead of downside risk, QMJ exhibits mild positive convexity and benefits from a 'Flight to Quality' during crises; in the authors' view, quality hedges market distress periods rather than correlating with them. Also, the price of quality changes over time, reaching a minimum during the dot-com bubble, and a low price for quality has been associated with higher future QMJ returns.",
+      "Evidence from business indices is also consistent: according to MSCI, its two quality indices have outperformed the parent index by about 50 and 165 basis points annually since 1998, and in volatile months (months where the VIX was above the 95th percentile), they have had an average excess return of 23 and 31 basis points per month; however, from 2025 until the time of this report, they lagged the parent indices by 6.4% and 5.5%."
+     ]
+    },
+    {
+     "h": "Analytical framework: Constructing the quality score and reading the market regime",
+     "t": [
+      "Three pillars of the score: For each stock, convert profitability (e.g., gross profits to assets), recent earnings growth, and safety (beta, leverage, earnings volatility) into a standard score and consider their average as the quality score.",
+      "Separating quality from value: Read the quality score alongside the price-to-book ratio; combining high quality with a reasonable price is the very idea of 'quality at a fair price'.",
+      "Monitoring the price of quality: Track the valuation gap between quality and junk stocks; according to evidence, this gap narrows during bubble periods.",
+      "Volatility regime: View QMJ as a diversification tool against market drawdowns, not a source of continuous returns; months of underperformance are part of its normal behavior."
+     ]
+    },
+    {
+     "h": "Example using today's data: QMJ alpha, estimation error, and volatility regime",
+     "t": [
+      "Step 1, simple annualization: The four-factor alpha of 60 basis points per month in the U.S. is equivalent to 7.2% per year, and the global CAPM alpha of 51 basis points is equivalent to 6.12% per year. Step 2, standard error: With a t-statistic of 9.95, the standard error of the U.S. alpha is about 6.03 basis points, and the lower bound of the two-standard-error interval becomes 47.94 basis points per month; meaning that even with a conservative estimate, the historical alpha is far from zero.",
+      "Step 3, dollar translation: For a hypothetical $100,000 long-short portfolio, the historical alpha of 60 basis points per month has averaged $600 per month; this figure is a past average, not a future expectation, and is before transaction costs and stock borrowing costs.",
+      "Step 4, today's volatility regime: With a monthly change of -52.63% and a close of 17.0, the VIX level a month ago was about 35.89. Step 5, the intensity of the quality advantage in high-stress months: For an index that has had 165 basis points of excess return annually, the monthly average is 13.75 basis points, while 31 basis points were reported in volatile months, meaning about 2.25 times a normal month (assuming the ranking of the two indices in the MSCI report is identical)."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The reported alpha belongs to long-short research portfolios before costs; shorting junk stocks involves borrowing costs and the risk of a short squeeze, and long-only versions, such as quality indices, capture only a portion of this advantage. In 2025, MSCI quality indices lagged the market by several percent.",
+      "Defining quality is sensitive to the choice of metrics, and accounting data are published with a lag; also, good performance in a bear market is a historical pattern, not a guarantee. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Measure the three pillars of profitability, growth, and safety separately for each stock.",
+    "Always read the quality score alongside a valuation metric.",
+    "Interpret historical alpha with its standard error and t-statistic, not in isolation.",
+    "Subtract transaction and stock borrowing costs from research returns.",
+    "Incorporate the market volatility regime, for example using the VIX, when assessing the role of quality in a portfolio."
+   ],
+   "mistakes": [
+    "Equating a 'famous company' or an 'expensive stock' with a quality stock.",
+    "Expecting continuous excess returns from quality every year, while periods of underperformance occur.",
+    "Ignoring the safety pillar and relying solely on profitability.",
+    "Reading the pre-cost alpha of a long-short portfolio as an achievable return for a long-only portfolio."
+   ],
+   "terms": [
+    [
+     "Quality Minus Junk (QMJ)",
+     "A factor that buys quality stocks and sells junk stocks."
+    ],
+    [
+     "Gross Profitability",
+     "Gross profits divided by total assets; Novy-Marx's profitability metric."
+    ],
+    [
+     "Flight to Quality",
+     "The shifting of capital toward safer and higher-quality assets during periods of crisis."
+    ],
+    [
+     "Price of Quality",
+     "The amount of valuation premium that the market assigns to quality stocks relative to junk stocks."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "فاکتۆری کوالیتی (QMJ) Asness: قازانج، سەلامەتی و کارکرد لە بازاری دابەزیندا",
+   "dek": "ڕێنمایی تیۆری و کرداریی فاکتۆری کوالیتی: تێبگەن کە چۆن Asness، Frazzini و Pedersen «کوالیتی» لە قازانج، گەشە و سەلامەتی دروست دەکەن، بۆچی پۆرتفۆلیۆی درێژی کوالیتی و کورتیی «پشکە کوالیتی نزمەکان» (Junk) لە دابەزینە توندەکانی بازاردا باشتر کار کردووە، و چۆن ئالفای مێژوویی ئەو لەگەڵ ئاماری t و دراوەی ناسەقامگیریی کانوونی یەکەمی 2026 کێش بکەن.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: لە هەفتەکانی مەترسییگرییەوە تاوەکو گەڕانەوە توندەکەی کانوونی یەکەمی 2026",
+     "t": [
+      "پێوەرەی VIX لە ڕۆژی 21ی کانوونی یەکەمی 2026 لەسەر 17.0 داخرا و گۆڕانکاریی مانگانەکەی -52.63 درصد بوو؛ واتە یەک مانگ پێشتر بازار لە دۆخێکی گرژدا بوو. لە هەفتەی کۆتاییهاتوو بە 21ی کانوونی یەکەمدا، S&P 500 نزیکەی 5.22 درصد، Nasdaq 100 نزیکەی 7.5 درصد و Russell 2000 نزیکەی 2.87 درصد گەشەیان کرد.",
+      "بە پێڕاگەیاندنی Motley Fool لە 17ی کانوونی یەکەمدا، پێش ئەم گەڕانەوەیە «دۆخی گشتیی مەترسییگری» لە هەفتەکانی ڕابردوودا باڵا دەست بوو و بیتکۆین لە مانگێکدا 27 درصد دابەزیبوو؛ پاشان ڕالیی پشکی تەکنەلۆجیا و لاوازبوونی دۆلار، داراییە پرمەترسییەکانی بەرزکردەوە و S&P 500 و نەسداک کۆمپۆزیت لە یەک ڕۆژدا 2.9 و 3.8 درصد گەشەیان کرد. پرسیاری ئەم وتارە ئەوەیە کە لە چەرخەیەکی لە چەشنەی دابەزین و گەڕانەوەدا، پشکە «کوالیتی بەرزەکان» چ ڕۆڵێک دەگێڕن."
+     ]
+    },
+    {
+     "h": "مۆتەکە: کوالیتی واتە ئەو تایبەتمەندییانەی وەبەرهێن دەبێت بۆیان نرخی بەرزتر بدات",
+     "t": [
+      "Asness، Frazzini و Pedersen کوالیتی وەک ئەو تایبەتمەندییانە پێناسە دەکەن کە وەبەرهێن دەبێت ئامادە بێت بۆیان نرخی بەرزتر بدات. مۆدێلی بەهای ئەوان نیشان دەدات نرخی پشک دەبێت لەگەڵ سێ تایبەتمەندیی کوالیتیدا بەرز ببێتەوە: قازانج (Profitability)، گەشە (Growth) و سەلامەتی (Safety). سەلامەتی لەم چوارچێوەیەدا واتە مەترسیی کەمتر، وەکو بێتا کەمتر، قەرزداریی کەمتر و ناسەقامگیریی کەمتر لە قازانج.",
+      "فاکتۆری QMJ (Quality Minus Junk) پشکە کوالیتی بەرزەکان دەکڕێت و پشکە کوالیتی نزمەکان دەفرۆشێت. بنەمای تاقیکاریی بەشی قازانج لەلایەن Novy-Marxـەوە دابین کرا: قازانج، بە پێوەرەی قازانجی گشتی بۆ سەروەتەکان، نزیکەی بە ئەندازەی ڕێژەی بەهای دەفتەری بۆ بازار لە پێشبینیکردنی گەڕانەوەی پارچەییدا توانیی هەیە و کۆمپانیا قازانجخوازەکان بە شێوازێکی مانادار گەڕانەوەی بەرزتر لە کۆمپانیا زیانبەخشەکان هەن."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: ئالفای مانادار و ڕەفتار لە بازاری دابەزیندا",
+     "t": [
+      "نموونەکەی Asness و هاوکاران بریتییە لە 54616 پشک لە 24 وڵاتدا لە حوزەیرانی 1957 تاوەکو کانوونی یەکەمی 2016. لە نموونە درێژخایەنەکەی ئەمەریکادا، QMJ گەڕانەوەی نائاسایی 39، 51 و 60 خاڵی بنەما لە مانگێکدا بە ترتیب لە مۆدێلەکانی CAPM، سێ فاکتۆری و چوار فاکتۆریدا هەبووە، لەگەڵ ئاماری t یەکسان بە 5.43، 8.90 و 9.95؛ لە نموونە جیهانییەکەدا ئەم ژمارەیانە 51، 61 و 61 خاڵی بنەمان لەگەڵ ئاماری t یەکسان بە 5.76، 8.75 و 8.07. خاڵی کلیلی بۆ بەها پێدان ئەوەیە کە پشکە کوالیتی بەرزەکان بە تێکڕا گرانترن، بەڵام نەک بە مەودایەکی زۆر؛ هەر ئەم نرخپێدانە «مەتەڵئامێزە کەمە» گەڕانەوەی ڕێکخراو لەگەڵ مەترسیی بەرز ڕوون دەکاتەوە.",
+      "دۆزینەوەی سەرەکیی سەرناوی ئەم وتارە: گەڕانەوەی QMJ لە ماوەکانی دابەزینی بازاردا بەرزە و ئەمە لەگەڵ ڕوون کردنەوە بنچینەدارەکان بە مەترسییەوە گونجاو نییە. QMJ لە جیاتی مەترسیی کەوتن، چەماوەی ئەرنی نەرم نیشان دەدات و لە «فڕین بەرەو کوالیتی» (Flight to Quality) لە قەیرانەکاندا سوودمەند دەبێت؛ بە گوتەی نووسەران، کوالیتی لە جیاتی هاوکێشی لەگەڵ ماوەکانی شێواویی بازاردا، ئەوان دەپۆشێت. هەروەها نرخی کوالیتی لە درێژایی کاتدا دەگۆڕێت، لە بڵقەی ئینتەرنێتدا گەیشتە کەمترین ئاست، و نرخی نزمەی کوالیتی لەگەڵ گەڕانەوەی بەرزتری داهاتووی QMJـدا هاوڕێ بووە.",
+      "بەڵگەکانی پێوەرە تجارییەکانیش هاوڕەهەن: بە پێڕاگەیاندنی MSCI، دوو پێوەرەی کوالیتییەکەی لە 1998ەوە ساڵانە نزیکەی 50 و 165 خاڵی بنەما لە پێوەری دایک باشتر کار کردووە و لە مانگە ناسەقامگیرەکاندا (ئەو مانگانەی کە VIX سەرووی سەدەکەی 95 بووە) بە تێکڕا 23 و 31 خاڵی بنەما لە مانگێکدا گەڕانەوەی زیادەیان هەبووە؛ سەرەڕای ئەوە لە 2025 تاوەکو کاتی ڕاگەیاندن، 6.4 و 5.5 درصد لە پێوەرە دایکەکان دواکەوتبوون."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاریی: دروستکردنی نمرەی کوالیتی و خوێندنەوەی دۆخی بازار",
+     "t": [
+      "سێ کۆڵەکەی نمرە: بۆ هەر پشکێک قازانج (وەکو قازانجی گشتی بۆ سەروەت)، گەشەی قازانج لە چەند ساڵی ڕابردوودا و سەلامەتی (بتا، قەرزداری، ناسەقامگیری قازانج) بکە بە نمرەی ستاندارد و تێکڕای ئەوان بە نمرەی کوالیتی هەژمار بکە.",
+      "جیاکردنەوەی کوالیتی لە بەهاداری: نمرەی کوالیتی لە پاڵ ڕێژەی نرخ بۆ بەهای دەفتەریدا بخوێنەوە؛ تێکەڵکردنی کوالیتی بەرز لەگەڵ نرخی گونجاودا هەمان بیرۆکەی «کوالیتی بە نرخی دادپەروەرانە»یە.",
+      "چاودێریکردنی نرخی کوالیتی: کەلێنی بەهاپێدانی پشکە کوالیتی بەرزەکان و کوالیتی نزمەکان بەدواداچوون بکە؛ بە پێی بەڵگەکان، ئەم کەلێنە لە ماوەکانی بڵقیدا بچووک دەبێتەوە.",
+      "دۆخی ناسەقامگیری: QMJ وەک ئامرازێکی هەمەجۆرکاری بەرامبەر بە دابەزینی بازار ببینە، نەک سەرچاوەی گەڕانەوەی بەردەوام؛ ماوەکانی دواکەوتنی چەند مانگی بەشێکە لە ڕەفتاری ئاسایی ئەو."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر دراوەی ئەمڕۆ: ئالفای QMJ، هەڵەی خەمڵاندن و دۆخی ناسەقامگیری",
+     "t": [
+      "هەنگاوی 1، ساڵانەکردنی سادە: ئالفای چوار فاکتۆری 60 خاڵی بنەما لە مانگێکدا لە ئەمەریکادا هاوسەنگە لەگەڵ 7.2 درصد لە ساڵێکدا و ئالفای CAPMی جیهانی 51 خاڵی بنەما هاوسەنگە لەگەڵ 6.12 درصد لە ساڵێکدا. هەنگاوی 2، هەڵەی ستاندارد: بە ئاماری t یەکسان بە 9.95، هەڵەی ستانداردی ئالفای ئەمەریکا نزیکەی 6.03 خاڵی بنەمایە و سنووری خوارەوەی مەودای دوو هەڵەی ستاندارد دەبێتە 47.94 خاڵی بنەما لە مانگێکدا؛ واتە تەنانەت بە خەمڵاندنی پارێزکارانەش، ئالفای مێژوویی لە سفر مەودایەکی زۆری هەیە.",
+      "هەنگاوی 3، وەرگێڕانی دۆلاری: بۆ پۆرتفۆلیۆی درێژ-کورتی خەیاڵی 100000 دۆلاری، ئالفای مێژوویی 60 خاڵی بنەما لە مانگێکدا بە تێکڕا 600 دۆلار لە مانگێکدا بووە؛ ئەم ژمارەیە تێکڕای ڕابردووە، نەک چاوەڕوانیی داهاتوو، و پێش تێچووی ئاڵوگۆڕ و قەرزکردنی پشکە.",
+      "هەنگاوی 4، دۆخی ناسەقامگیریی ئەمڕۆ: بە گۆڕانکاریی مانگانەی -52.63 درصد و دابخستنی 17.0، ئاستی VIX یەک مانگ پێشتر نزیکەی 35.89 بووە. هەنگاوی 5، چڕیی سوودی کوالیتی لە مانگە گرژەکاندا: بۆ پێوەرەیەک کە ساڵانە 165 خاڵی بنەما گەڕانەوەی زیادەی هەبووە، تێکڕای مانگانە 13.75 خاڵی بنەمایە، لە کاتێکدا لە مانگە ناسەقامگیرەکاندا 31 خاڵی بنەما ڕاگەیەندراوە، واتە نزیکەی 2.25 هێندەی مانگێکی ئاسایی (بە دانانی یەکسانبوونی ڕیزبەندیی دوو پێوەرەکە لە ڕاگەیاندنی MSCI)."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لەوان خۆ بە دوور بگرین",
+     "t": [
+      "ئالفای ڕاگەیەندراو سەر بە پۆرتفۆلیۆ توێژینەوەییە درێژ-کورتەکانە پێش تێچوو؛ فرۆشتنی کورتی پشکە کوالیتی نزمەکان تێچووی قەرزکردن و مەترسیی فشاری کڕین (Short Squeeze)ی هەیە و وەشانی تەنها-کڕین، وەکو پێوەرەکانی کوالیتی، تەنها بەشێک لەم سوودە دەبەن. لە 2025دا پێوەرەکانی کوالیتیی MSCI چەند درصدی بازار دواکەوتن.",
+      "پێناسەکردنی کوالیتی هەستیارە بە هەڵبژاردنی پێوەرەکان و دراوە ژمێریارییەکان بە دواکەوتنەوە بڵاو دەبنەوە؛ هەروەها کارکردی باش لە بازاری دابەزیندا قاڵبێکی مێژووییە، نەک گەرەنتی. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بۆ هەر پشکێک سێ کۆڵەکەی قازانج، گەشە و سەلامەتی بە جیا هەڵسەنگێنە.",
+    "نمرەی کوالیتی هەمیشە لە پاڵ پێوەرەی بەهاپێداندا بخوێنەوە.",
+    "ئالفای مێژوویی لەگەڵ هەڵەی ستاندارد و ئاماری tـەکەی شیکار بکە، نەک بە تەنها.",
+    "تێچووی ئاڵوگۆڕ و قەرزکردنی پشک لە گەڕانەوەی توێژینەوەیی کەم بکەرەوە.",
+    "دۆخی ناسەقامگیریی بازار، بۆ نموونە بە VIX، لە هەڵسەنگاندنی ڕۆڵی کوالیتی لە پۆرتفۆلیۆدا لە بەرچاو بگرە."
+   ],
+   "mistakes": [
+    "بەکۆندا زانینی «کۆمپانیای ناسراو» یان «پشکی گران» لەگەڵ پشکی کوالیتی بەرزدا.",
+    "چاوەڕوانیی گەڕانەوەی زیادەی بەردەوام لە کوالیتی لە هەمەر ساڵێکدا، لە کاتێکدا ماوەکانی دواکەوتن ڕوو دەدەن.",
+    "پشتگوێخستنی کۆڵەکەی سەلامەتی و تەنها پشتبەستن بە قازانج.",
+    "خوندنەوەی ئالفای پێش تێچووی پۆرتفۆلیۆی درێژ-کورت وەک گەڕانەوەی دەستکەوتوو بۆ پۆرتفۆلیۆی تەنها-کڕین."
+   ],
+   "terms": [
+    [
+     "Quality Minus Junk (QMJ)",
+     "فاکتۆرێک کە پشکە کوالیتی بەرزەکان دەکڕێت و پشکە کوالیتی نزمەکان دەفرۆشێت."
+    ],
+    [
+     "Gross Profitability",
+     "قازانجی گشتی دابەش کراوە بەسەر کۆی سەروەتەکاندا؛ پێوەرەی قازانجی Novy-Marx."
+    ],
+    [
+     "Flight to Quality",
+     "گواستنەوەی سەروەت بەرەو داراییە سەلامەتتر و کوالیتی بەرزترەکان لە ماوەکانی قەیراندا."
+    ],
+    [
+     "Price of Quality",
+     "ڕێژەی قەرەبووی بەهاپێدان کە بازار بە پشکە کوالیتی بەرزەکان بەراورد بە پشکە کوالیتی نزمەکان دەیدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2023,5 +2189,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:24:14+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:24:42+00:00"
+  }
  }
 }

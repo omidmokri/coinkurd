@@ -383,6 +383,170 @@
      "وضعیتی که قیمت قرارداد دورتر بالاتر یا پایین‌تر از قرارداد نزدیک است."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying Roll Return in Silver Futures Contracts under Backwardation and Contango Conditions",
+   "dek": "An educational guide to quantifying roll return, implicit convenience yield, and the carry of a silver futures position using the actual COMEX curve on December 21, moving from local front-month backwardation to one-year near full-carry contango.",
+   "sections": [
+    {
+     "h": "Contextual Background: Silver Shifts from Backwardation to Contango Following Annual Decline",
+     "t": [
+      "According to website data, silver settled at 40.977 USD on December 22, 2026, with an annual change of -38.7 percent and a weekly change of -4.57 percent. BullionVault reported on December 14 that the white metal was trading around 43 USD, 65 percent below its all-time high of 121 USD on January 29, and Managed Money traders on COMEX reached their largest net short position since February 2024, equivalent to 753 tonnes.",
+      "A year ago, the picture was reversed: in December 2025, the market was in backwardation, meaning the spot price was higher than the futures price, physical delivery for December was approximately 2.5 times higher than the December peak of thirty years prior, and registered inventories had fallen sharply. Now, the futures curve is upward-sloping for most of its length, with the December 2026 contract at 42.635 USD and the December 2027 contract at 44.630 USD."
+     ]
+    },
+    {
+     "h": "Concept: Roll Return and the Term Structure of Futures Prices",
+     "t": [
+      "The total return of a continuous long futures position consists of three components: spot price change, collateral return (interest on cash held in short-term securities rather than paid out in full), and roll return. Roll return results from replacing the near-term contract with a more distant one. In contango, the distant contract is more expensive and rolling entails a cost; in backwardation, the distant contract is cheaper and rolling generates a profit.",
+      "The theory of storage states that the slope of the curve equals the financing cost plus storage minus convenience yield. For a metal like silver, convenience yield is effectively the metal lease rate, which rises as inventories become scarce and pushes the curve toward backwardation."
+     ]
+    },
+    {
+     "h": "Research Evidence: Term Structure, Inventories, and Risk Premium",
+     "t": [
+      "Gorton and Rouwenhorst (2006, Financial Analysts Journal) explained commodity futures returns based on Keynes's theory of normal backwardation: futures sellers (hedgers) on average compensate buyers (speculators); this is a reward for providing price insurance, rather than predictable price trends. They reported that the commodity futures risk premium was roughly equal to the equity risk premium over the study period.",
+      "Erb and Harvey (2006, same journal) demonstrated that the term structure of futures prices has historically shown a high correlation with the dispersion of commodity returns, and contracts with more attractive term structures generated higher returns; although they warned themselves that these returns might not repeat in the future.",
+      "Gorton, Hayashi, and Rouwenhorst (2013, Review of Finance) showed that the commodity futures risk premium varies with the level of physical inventory, the convenience yield is a declining and non-linear function of inventory, and the basis and past returns contain information about the risk premium; however, futures market participants' positioning does not predict the risk premium. This final point is important for interpreting the current large short positioning."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Steps for Quantifying the Roll",
+     "t": [
+      "Calculate the slope of each interval from two consecutive contracts and the spacing of maturity days, and annualize it.",
+      "Compare the annualized slope with the risk-free rate; the difference is an estimate of the lease rate or implicit convenience yield.",
+      "Add the roll return to the collateral return to obtain the \"carry\" of the position without any change in the spot price.",
+      "Assess local sections of the curve separately; short backwardation at the front of the curve can indicate near-term delivery scarcity, even when the entire curve is in contango."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The COMEX Silver Curve on December 21",
+     "t": [
+      "Step 1, local December-to-January backwardation: the January 2027 contract is at 42.540 USD and December 2026 is at 42.635 USD; a difference of -0.095 USD or -0.223 percent. This means that in the first month, the curve still exhibits slight backwardation.",
+      "Step 2, three-month contango: from December 2026 to March 2027 (December 29 to March 29, 90 days), the price rises from 42.635 USD to 42.795 USD; a difference of 0.16 USD or 0.3753 percent, which annualizes to 1.522 percent.",
+      "Step 3, one-year contango: December 2027 is at 44.630 USD; the one-year slope is 4.679 percent, roughly equal to the Federal Reserve reverse repo rate of 4.0 percent plus storage costs. Thus, the end of the curve is near \"full carry\" and the implicit convenience yield over a one-year horizon, excluding storage costs, is -0.679 percentage points, which is practically zero or negative.",
+      "Step 4, short-term implicit convenience yield: with an annualized slope of 1.522 percent over the three-month interval, the implicit convenience yield is 2.478 percentage points; significantly higher than the one-year horizon. This is the exact message delivered by the inventory model: relative metal scarcity in near-term delivery.",
+      "Step 5, roll cost for a hypothetical position: for a hypothetical long position of 1,000 ounces, rolling from December to March costs 160 USD. The annualized carry of the position assuming no change in the spot price equals the collateral return minus the annualized contango: 4.0 minus 1.522 equals 2.478 percent; by contrast, the weekly spot change was -4.57 percent, so the spot price component dominates the roll component.",
+      "Step 6, gold-to-silver ratio: with gold at 3607.3 USD and silver at 40.977 USD, the ratio is 88.03; a figure that, alongside a one-year contango close to full carry, suggests the physical scarcity of last year has abated."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Curve prices are captured at a single moment and may be stale for thinly traded contracts; comparison with the following day's settlement price (40.977 USD) shows that the price level moves quickly, so re-evaluate the slope using official exchange settlements.",
+      "Roll return is not a price forecast; Erb and Harvey themselves warned that historical term structure returns might not repeat. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you annualized the slope of each curve interval using actual maturity day spacing?",
+    "Have you compared the annualized slope to the risk-free rate and calculated the implicit convenience yield?",
+    "Have you analyzed the front part of the curve separately from the entire curve?",
+    "Have you included the collateral return in the carry calculation?",
+    "Have you reconciled prices with official exchange settlements?"
+   ],
+   "mistakes": [
+    "Confusing roll return with spot price change.",
+    "Annualizing the slope without regard to the actual spacing of maturities.",
+    "Using speculator positioning to forecast the risk premium despite evidence to the contrary.",
+    "Ignoring local backwardation in the front month when the entire curve is in contango."
+   ],
+   "terms": [
+    [
+     "Roll Yield",
+     "The profit or loss resulting from replacing a near-term futures contract with a more distant one."
+    ],
+    [
+     "Convenience Yield",
+     "The benefit of holding a physical commodity, which increases non-linearly as inventories decline."
+    ],
+    [
+     "Contango / Backwardation",
+     "A condition where the price of the distant contract is higher or lower than the near contract."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی قەبارەی بازدەی خولانەوە لە گرێبەستەکانی داهاتووی نقرەدا لە دۆخی بەکواردیشن و کانتانگۆدا",
+   "dek": "فێرکاریی کەمکردنەوەی قەبارەی بازدەی خولانەوە، بازدەی خۆشگوزەرانیی شاراوە و هەڵگرتنی پێگەیەکی داهاتووی نقرە لەگەڵ چەماوەی ڕاستەقینەی COMEX لە ٢١ی کانوونی یەکەمدا، لە بەکواردیشنی خۆجێیی مانگی یەکەمەوە تاوەکو کانتانگۆی یەک ساڵەی نزیک لە هەڵگرتنی تەواو.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: نقرە دوای داڕمانی ساڵانە، لە بەکواردیشنەوە دەگۆڕێت بۆ کانتانگۆ",
+     "t": [
+      "نقرە بەپێی داتای ماڵپەڕ لە ٢٢ی کانوونی یەکەمی ٢٠٢٦ لەسەر ٤٠.٩٧٧ دۆلار داخرا؛ بە گۆڕانکاریی ساڵانەی -٣٨.٧ درصد و گۆڕانکاریی هەفتانەی -٤.٥٧ درصد. BullionVault لە ١٤ی کانوونی یەکەمدا ڕایگەیاند کانزا سپییەکە بە دەورووبەری ٤٣ دۆلار مامەڵەی پێوە دەکرێت، کە ٦٥ درصد لە ژێر لووتکەی مێژوویی ١٢١ دۆلاریی ٢٩ی کانوونی دووەمدایە، و مامەڵەکارانی Managed Money لە COMEX گەیشتوون بە گەورەترین پێگەی فرۆشتنی خاوێن لە شوباتی ٢٠٢٤ەوە؛ بەرامبەر بە ٧٥٣ تۆن.",
+      "ساڵێک پێش ئێستا وێنەکە پێچەوانە بوو: لە کانوونی یەکەمی ٢٠٢٥دا بازاڕ لە دۆخی بەکواردیشندا بوو، واتە نرخی نقد بەرزتر بوو لە نرخی داهاتوو، تحویلی فیزیکیی کانوونی یەکەم نزیکەی ٢.٥ ئەوەندەی بەرزترین کانوونی یەکەمی سی ساڵی پێش خۆی بوو و کۆگاکراوە تۆمارکراوەکان بە توندی دابەزیبوون. ئێستا چەماوەی داهاتوو لە زۆربەی درێژایی خۆیدا بەرزبووەوەیە؛ گرێبەستی کانوونی یەکەمی ٢٠٢٦ لەسەر ٤٢.٦٣٥ و کانوونی یەکەمی ٢٠٢٧ لەسەر ٤٤.٦٣٠ دۆلار."
+     ]
+    },
+    {
+     "h": "چەمک: بازدەی خولانەوە و پێکهاتەی کاتیی نرخی داهاتوو",
+     "t": [
+      "بازدەی گشتیی پێگەیەکی کڕینی داهاتووی بەردەوام لە سێ بەش پێکهاتووە: گۆڕانکاریی نرخی نقد، بازدەی بارمتە (سوودی ئەو پارەیەی کە لە جیاتی پێدانی تەواوەتی لە قەواڵە کورتخایەنەکاندا دەمێنێتەوە) و بازدەی خولانەوە (Roll Yield). بازدەی خولانەوە ئەنجامی جێگۆڕکێی گرێبەستی نزیک لەگەڵ گرێبەستی دوورترە. لە کانتانگۆدا (Contango) گرێبەستی دوورتر گرانترە و خولانەوە تێچووی هەیە؛ لە بەکواردیشندا (Backwardation) گرێبەستی دوورتر هەرزانترە و خولانەوە سود دەبەخشێت.",
+      "تیۆریی کۆگا دەڵێت لێژیی چەماوەکە یەکسانە بە تێچووی دابینکردنی دارایی کۆ بە کۆگاکردن کەمتر لە بازدەی خۆشگوزەرانی (Convenience Yield). بۆ کانزایەکی وەکو نقرە، بازدەی خۆشگوزەرانی لە پراکتیکدا هەمان نرخی کرێی کانزایە کە بە کەمبوونی کۆگاکراوەکان بەرز دەبێتەوە و چەماوەکە دەباتە سمت بەکواردیشن."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: پێکهاتەی کاتی، کۆگاکراوە و قازانجی مەترسی",
+     "t": [
+      "Gorton و Rouwenhorst (٢٠٠٦، Financial Analysts Journal) بازدەی داهاتووی کاڵایان لەسەر بنەمای بیرۆکەی کینز ڕوون کردەوە: فرۆشیارانی داهاتوو (داپۆشەرەکان) بە تێکڕا پاداشت بە کڕیاران (سەفتەبازەکان) دەدەن؛ پاداشتێک بۆ دابینکردنی داپۆشینی نرخ، نەک ڕەوتی پێشبینیکراوی نرخ. بە پێی ڕاپۆرتی ئەوان قازانجی مەترسیی داهاتووی کاڵا لە ماوەی لێکۆڵینەوەکەدا نزیک بوو لە قازانجی مەترسیی پشک.",
+      "Erb و Harvey (٢٠٠٦، هەمان گۆڤار) نیشانیان دا کە پێکهاتەی کاتیی نرخی داهاتوو لە ڕووی مێژووییەوە پەیوەندییەکی بەرزی هەبووە لەگەڵ بڵاووبوونەوەی بازدەی کاڵاکان و ئەو گرێبەستانەی خاوەن پێکهاتەیەکی کاتیی سەرنجڕاکێشتر بوون بازدەی بەرزتریان هەبووە؛ هەرچەندە خۆیان هۆشدار دەدەن کە ئەم بازدەیە ڕەنگە لە داهاتوودا دووبارە نەبێتەوە.",
+      "Gorton، Hayashi و Rouwenhorst (٢٠١٣، Review of Finance) نیشانیان دا کە قازانجی مەترسیی داهاتووی کاڵا لەگەڵ ئاستی کۆگاکراوەی فیزیکی دەگۆڕێت، بازدەی خۆشگوزەرانی کارپێکەرێکی دابەزین و نائاراستەی کۆگاکراوەکانە و بنەما (Basis) و بازدەی ڕابردوو زانیاری لەبارەی قازانجی مەترسییەوە دەدەن؛ بەڵام پێگەی بەشداربووانی بازاڕی داهاتوو پێشبینیی قازانجی مەترسی ناکات. ئەم خاڵە کۆتاییە بۆ لێکدانەوەی پێگەی فرۆشتنی گەورەی ئێستا گرنگە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ هەنگاوی کەمکردنەوەی قەبارەی خولانەوە",
+     "t": [
+      "لێژیی هەر ماوەیەک لە دوو گرێبەستی بەدوای یەک و دووریی ڕۆژەکانی گەیشتن بە سەرەنجام هەژمار بکەن و ساڵانەی بکەن.",
+      "لێژیی ساڵانە لەگەڵ نرخی بێ مەترسی بەراورد بکەن؛ جیاوازییەکەی خەمڵاندنێکە بۆ نرخی کرێ یاخود بازدەی خۆشگوزەرانیی شاراوە.",
+      "بازدەی خولانەوە لەگەڵ بازدەی بارمتە کۆبکەنەوە تاوەکو «هەڵگرتن»ـی (Carry) پێگەکە بێ گۆڕانکاریی نرخی نقد بەدەست بێت.",
+      "بەشە خۆجێییەکانی چەماوەکە بە جیا هەڵسەنگێنن؛ بەکواردیشنی کورت لە سەرەتای چەماوەکەدا دەتوانێت نیشانەی کەمیی تحویلی نزیک بێت، تەنانەت کاتێک کۆی چەماوەکە لە کانتانگۆدایە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: چەماوەی نقرەی COMEX لە ٢١ی کانوونی یەکەمدا",
+     "t": [
+      "هەنگاوی ١، بەکواردیشنی خۆجێیی کانوونی یەکەم بۆ کانوونی دووەم: گرێبەستی کانوونی دووەمی ٢٠٢٧ لەسەر ٤٢.٥٤٠ و کانوونی یەکەمی ٢٠٢٦ لەسەر ٤٢.٦٣٥ـە؛ جیاوازییەکەی -٠.٠٩٥ دۆلار یاخود -٠.٢٢٣ درصد. واتە لە مانگی یەکەمدا، چەماوەکە هێشتا کەمێک بەکواردیشنی تێدایە.",
+      "هەنگاوی ٢، کانتانگۆی سێ مانگە: لە کانوونی یەکەمی ٢٠٢٦ تاوەکو ئاداری ٢٠٢٧ (٢٩ی کانوونی یەکەم تاوەکو ٢٩ی ئادار، ٩٠ ڕۆژ) نرخ لە ٤٢.٦٣٥ـەوە دەگاتە ٤٢.٧٩٥؛ جیاوازییەکەی ٠.١٦ دۆلار یاخود ٠.٣٧٥٣ درصد کە ساڵانەکەی ١.٥٢٢ درصدە.",
+      "هەنگاوی ٣، کانتانگۆی یەک ساڵە: کانوونی یەکەمی ٢٠٢٧ لەسەر ٤٤.٦٣٠ـە؛ لێژیی یەک ساڵە ٤.٦٧٩ درصدە، نزیکەی یەکسانە بە نرخی ریپۆی پێچەوانەی فیدراڵ رێزۆڤ واتە ٤.٠ درصد کۆ تێچووی کۆگاکردن. کەواتە کۆتایی چەماوەکە نزیکە لە «هەڵگرتنی تەواو» و بازدەی خۆشگوزەرانیی شاراوە لە ئاسۆی یەک ساڵەدا، بێ ئەژمارکردنی تێچووی کۆگاکردن، -٠.٦٧٩ یەکەی درصدە واتە لە پراکتیکدا سفر یاخود نەرێنییە.",
+      "هەنگاوی ٤، بازدەی خۆشگوزەرانیی شاراوەی کورتخایەن: بە لێژیی ساڵانەی ١.٥٢٢ درصد لە ماوەی سێ مانگەدا، بازدەی خۆشگوزەرانیی شاراوە ٢.٤٧٨ یەکەی درصدە؛ زۆر زیاتر لە ئاسۆی یەک ساڵە. ئەمە هەمان پەیامە کە مۆدێلی کۆگا دەیبەخشێت: کەمیی ڕێژەیی کانزا لە تحویلی نزیکدا.",
+      "هەنگاوی ٥، تێچووی خولانەوە بۆ پێگەیەکی خەیاڵی: بۆ پێگەی کڕینی خەیاڵی ١,٠٠٠ ئۆنسە، خولانەوە لە کانوونی یەکەمەوە بۆ ئادار ١٦٠ دۆلار تێچووی هەیە. هەڵگرتنی ساڵانەی پێگە بێ گۆڕانکاریی نرخی نقد یەکسانە بە بازدەی بارمتە کەمتر لە کانتانگۆی ساڵانە: ٤.٠ کەمتر لە ١.٥٢٢ واتە ٢.٤٧٨ درصد؛ لە بەرامبەردا، گۆڕانکاریی هەفتانەی نقد -٤.٥٧ درصد بووە، کەواتە بەشی نرخی نقد زاڵە بەسەر بەشی خولانەوەدا.",
+      "هەنگاوی ٦، ڕێژەی زێڕ بۆ نقرە: بە زێڕی ٣٦٠٧.٣ و نقرەی ٤٠.٩٧٧ دۆلار، ئەم ڕێژەیە ٨٨.٠٣ـە؛ ژمارەیەک کە لە تەنیشت کانتانگۆی یەک ساڵەی نزیک لە هەڵگرتنی تەواو، باس لە کەمبوونەوەی کەمیی فیزیکیی ساڵی ڕابردوو دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆیان لێ بە دوور بگرین",
+     "t": [
+      "نرخەکانی چەماوە لە یەک ساتدا تۆمار کراون و ڕەنگە بۆ گرێبەستە کەممامەڵەکان نوێ نەبن؛ بەراورد کردن لەگەڵ نرخی داخستنی ڕۆژی دواتر (٤٠.٩٧٧) نیشان دەدات کە ئاستی نرخ خێرا دەجووڵێت، کەواتە لێژییەکە بە تسویەی فەرمیی بۆرسە دووبارە هەژمار بکەنەوە.",
+      "بازدەی خولانەوە پێشبینیی نرخ نییە؛ Erb و Harvey خۆیان هۆشداریان داوە که بازدەی مێژوویی پێکهاتەی کاتی ڕەنگە دووبارە نەبێتەوە. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "لێژیی هەر ماوەیەکی چەماوەتان لەگەڵ دووریی ڕۆژە ڕاستەقینەکانی گەیشتن بە سەرەنجام ساڵانە کردووە؟",
+    "لێژیی ساڵانەتان لەگەڵ نرخی بێ مەترسی بەراورد کردووە و بازدەی خۆشگوزەرانیی شاراوەتان هەژمار کردووە؟",
+    "بەشی سەرەتایی چەماوەتان بە جیا لە کۆی چەماوەکە پشکنیوە؟",
+    "بازدەی بارمتەتان لە هەژمارکردنی هەڵگرتنیدا ڕەچاو کردووە؟",
+    "نرخەکانتان لەگەڵ تسویەی فەرمیی بۆرسەدا گونجاندووە؟"
+   ],
+   "mistakes": [
+    "یەکخستنی بازدەی خولانەوە لەگەڵ گۆڕانکاریی نرخی نقددا.",
+    "ساڵانەکردنی لێژی بێ ڕەچاوکردنی دووریی ڕاستەقینەی سەرەنجامەکان.",
+    "بەکارهێنانی پێگەی سەفتەبازەکان بۆ پێشبینیکردنی قازانجی مەترسی، لەگەڵ بوونی بەڵگەی پێچەوانە.",
+    "گوێنەدان بە بەکواردیشنی خۆجێیی لە مانگی نزیکدا کاتێک کۆی چەماوەکە لە کانتانگۆدایە."
+   ],
+   "terms": [
+    [
+     "Roll Yield",
+     "سوود یاخود زیانی ئەنجامدراو لە جێگۆڕکێی گرێبەستی داهاتووی نزیک لەگەڵ گرێبەستی دوورتردا."
+    ],
+    [
+     "Convenience Yield",
+     "سوودی پاراستنی کاڵای فیزیکی کە بە دابەزینی کۆگاکراوەکان بە شێوەی نائاراستە بەرز دەبێتەوە."
+    ],
+    [
+     "Contango / Backwardation",
+     "دۆخێک کە تێیدا نرخی گرێبەستی دوورتر بەرزتر یاخود نزمترە لە گرێبەستی نزیک."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1555,5 +1719,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:24:49+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:24:57+00:00"
+  }
  }
 }

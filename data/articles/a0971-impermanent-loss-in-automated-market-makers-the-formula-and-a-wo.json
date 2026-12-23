@@ -484,6 +484,178 @@
      "زیان LP به آربیتراژگران در مقایسه با سبدی که همان مواجهه را با قیمت بازار بازتنظیم می‌کند."
     ]
    ]
+  },
+  "ckb": {
+   "title": "زیانی ناپایدار (Impermanent Loss) لە بازاڕسازە خۆکارەکاندا: فورموڵ و نموونەی ژمارەیی",
+   "dek": "فێرکاریی پێوانەکردنی زیانی ناپایدار لە حەوزەکانی بەرهەمی نەگۆڕدا: فورموڵەکە لە هاوکێشەی x·y=k دەربهێنە، جیاوازیی نێوان دوو پێناسە باوەکەی ببینە و بە داتای ئەمڕۆی ئیثێریۆم حیسابی بکە کە کرێی مامەڵە دەبێت چەند بێت بۆ ئەوەی ئەم زیانە قەرەبوو بکرێتەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ساڵێک دابەزینی ئیثێریۆم و پلەی دووەمی یونی‌سواپ لە قەبارەی مامەڵەکاندا",
+     "t": [
+      "ئیثێریۆم لە ٢٢ی کانوونی یەکەمدا بە ١٥٤٦.٧٩ دۆلار داخرا؛ ١١.٩٩٪ گەشە لە یەک هەفتەدا، بەڵام ٤٨.٦٪ دابەزین لە یەک ساڵدا. بیتکۆین و سۆلانا-ش لە یەک ساڵدا بە ڕیز ٤٥.٨٪ و ٥٢.٠٣٪ دابەزیون.",
+      "لە هەمان ساڵدا، بەپێی داتای CoinGecko کە هێیدن ئادامز لە ١٠ی کانوونی یەکەمی ٢٠٢٦ بڵاوی کردەوە، یونی‌سواپ بە ٠.٦٧ تریلیۆن دۆلار قەبارەی مامەڵەی نەختینە لە کانوونی دووەم تا تشرینی دووەم، دوای بایننس (٢.٩٤ تریلیۆن دۆلار) لە پلەی دووەمی هەموو بۆرسە ناوەندی و نا-ناوەندییەکاندا جێگیر بوو.",
+      "هەر دۆلارێک لەم قەبارەیە بەرامبەر بە نەختینەی دابینکەرانی (LP) مامەڵەی پێکراوە. پرسیاری ئەم وتارە ئەوەیە: کاتێک نرخی دارایی لە یەک ساڵدا نزیکەی نیوە دەبێت، دابینکەری نەختینە بە بەراورد بە ڕاگرتنی سادەی داراییەکە (HODL) چی لەدەست دەدات؟"
+     ]
+    },
+    {
+     "h": "چەمک: لە x·y=k تا فورموڵی زیانی ناپایدار",
+     "t": [
+      "یونی‌سواپ وەشانی ٢، بازاڕسازێکی خۆکاری بەرهەمی نەگۆڕە: باڵانسی دوو دارایی لە حەوزەکەدا، x و y، بە جۆرێک ڕێک دەخرێن کە بەرهەمەکەیان نەگۆڕ بمێنێتەوە و مامەڵەکاران بۆ هەر مامەڵەیەک ٠.٣٠٪ کرێ دەدەن کە دەگاتە دەستی دابینکەرانی نەختینە.",
+      "ئەگەر نرخی ڕێژەیی لە p0 بۆ p1 بگۆڕێت و R = p1/p0 بێت، بەهای پشکی LP لە حەوزەکەدا بە ڕێژەی ڕەگی دووجای R دەگۆڕێت، لە کاتێکدا بەهای سەبەتەی «ڕاگرتن» (HODL) بە نیوەی دارایی لە هەر لایەکدا، بە ڕێژەی (1+R)/2 دەگۆڕێت. ڕێژەی ئەم دووانە، زیانی ناپایدار دەدات: IL = 2√R/(1+R) − 1. ئەم زیانە بە «ناپایدار» ناودەبرێت چونکە ئەگەر نرخەکە بگەڕێتەوە بۆ p0 سفر دەبێتەوە؛ بەڵام ئەگەر LP لە نرخە نوێیەکەدا بکشێتەوە، زیانەکە یەکلایی دەبێتەوە.",
+      "دوو پێناسەی باو هەن: بە بەراورد بە بەهای ڕاگرتن (فورموڵی سەرەوە) و بە بەراورد بە بەهای سەرەتایی سپاردە. ئاگنەر و دالیواڵ (Aigner & Dhaliwal, 2021) نیشانی دەدەن بۆ دوو هێندەبوونی نرخ، پێناسەی دووەم زیانی -٨.٥٨٪ و فورموڵە باوەکە -٥.٧٢٪ دەدات. هەردووکیان ڕاستن؛ تەنها مەخرجەکەیان جیاوازە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: کرێ بەرامبەر بە زیان، و بێتا بەرامبەر بە ئاڵفا",
+     "t": [
+      "لێهار و پارلۆر (Lehar & Parlour, 2025) لە Journal of Finance هەموو ٩٥.٨ ملیۆن مامەڵەکەی یونی‌سواپ-یان کۆ کردەوە و ئەم بازاڕسازە خۆکارەیان بەراورد کرد بە دەفتەری فەرمانی ناوەندی؛ ئەوان نیشانیان دا کە دەرفەتی ئاربیتراژی درێژخایەن بوونی نییە. هەر ئەم ئاربیتراژە خێرایەیە کە نرخی حەوزەکە لەگەڵ بازاڕدا ڕێک دەخات و زیانی ناپایدار بۆ LP یەکلایی دەکاتەوە.",
+      "ئانجریس و هاوکارانی (Angeris et al.) بە شێوەیەکی فەرمی نیشانیان دا کە بازاڕەکانی بەرهەمی نەگۆڕ لەژێر بارودۆخی باودا دەبێت نرخی بازاڕی سەرچاوە لە نزیکەوە بەدواداچوون بکەن؛ واتە هەر گۆڕانکارییەکی نرخی دەرەکی، لە ڕێگەی ئاربیتراژەوە دەگوازرێتەوە بۆ پێکهاتەی حەوزەکە.",
+      "میلیۆنیس، موالمی، ڕافگاردن و ژانگ (Milionis et al.) قازانجی LP-یان دابەش کرد بۆ بەشێکی هاوشێوەی بێتا (بەرکەوتن بە مەترسیی بازاڕ) و بەشێکی هاوشێوەی ئاڵفا (کرێ کەمکردنەوەی زیان بۆ ئاربیتراژکاران، ناسراو بە LVR) و بۆ حەوزی ETH-USDC-ی یونی‌سواپ ٢ دۆزییانەوە کە زیاتر لە ٩٩.٩٩١٪ی گۆڕانی قازانجی LP لە بەرکەوتن بە مەترسیی بازاڕەوە دێت.",
+      "لۆش و هاوکارانی (Loesch et al., 2021) لە ١٧ حەوزی یونی‌سواپ ٣ کە ٤٣٪ی بەهای قفڵکراوی دادەپۆشی، کۆی کرێی بە ١٩٩.٣ ملیۆن دۆلار و کۆی زیانی ناپایداری بە ٢٦٠.١ ملیۆن دۆلار مەزەندە کرد؛ واتە LP-کان بە گشتی ٦٠.٨ ملیۆن دۆلار خراپتر بوون لە ڕاگرتنی سادەی دارایی."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ پرسیار پێش دابینکردنی نەختینە",
+     "t": [
+      "نوسانی چاوەڕوانکراو چەندە؟ زیانی ناپایدار بە ئەندازەی گۆڕانی ڕێژەی نرخی دوو داراییەکە پەیوەستە، نەک بە ئاڕاستەکەی؛ دابەزینێک کە نرخ نیوە بکات و گەشەیەک کە دوو هێندەی بکات، هەردووکیان زیانی بەرچاو دروست دەکەن.",
+      "کرێ چەند لە قەبارەی حەوزەکە تێدەپەڕێت؟ پێوەری کردەیی، ڕێژەی قەبارەی ساڵانە بۆ بەهای حەوزەکە لێکدانی ڕێژەی کرێیە؛ ئەم ژمارەیە دەبێت لە زیانی ناپایداری چاوەڕوانکراو زیاتر بێت.",
+      "بە چی بەراوردی دەکەیت؟ بەراوردی دروست لەگەڵ سەبەتەی ڕاگرتن بە هەمان پێکهاتەی سەرەتاییە، نەک بە بەهای دۆلاریی سپاردە؛ لە بازاڕی دابەزیندا، LP ڕەنگە هەم لە سپاردەی سەرەتایی و هەم لە ڕاگرتن کەمتر بە دەست بهێنێت.",
+      "لە نەختینەی چڕکراوەدا (Concentrated Liquidity) وەشانی ٣، وەک لۆش و هاوکارانی جەختی لێ دەکەنەوە، لێڤەرێج (اهرم) هەم کرێ و هەم زیانی ناپایدار گەورە دەکات؛ فورموڵی ئەم وتارە بۆ وەشانی ٢ و مەودای تەواوی نرخە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: حەوزی گریمانەیی ETH-USDC لە ساڵی ڕابردوودا",
+     "t": [
+      "هەنگاوی ١ - کالیبرەکردنی فورموڵ: بۆ R = 2، ڕەگی دووجای ٢ بە ڕێگەی بابلی لە خەمڵاندنی گریمانەیی ١.٤ لە دوو هەنگاودا دەگەیەنینە ١.٤١٤٢١٤. ئەوکات IL = 2×1.414214/3 − 1 یەکسانە بە -٥.٧٢٪ و هەمان زیان بە بەراورد بە سپاردەی سەرەتایی -٨.٥٨٪؛ دابەشکردنی دووەمیان بەسەر (1+R)/2 = 1.5 دیسان هەمان -٥.٧٢٪ دەدات و نیشان دەدات جیاوازییەکە تەنها لە مەخرجەکەدایە.",
+      "هەنگاوی ٢ - ڕێژەی نرخی ئەمڕۆ: دابەزینی ساڵانەی ٤٨.٦٪ی ئیثێریۆم واتە R = 0.514؛ نرخی ساڵێک لەمەوبەر نزیکەی ٣٠٠٩.٣٢ دۆلار بووە.",
+      "هەنگاوی ٣ - ڕەگی دووجای R: بە خەمڵاندنی گریمانەیی ٠.٧، دوو هەنگاوی ڕێگەی بابلی ڕەگی دووجای ٠.٥١٤ دەکاتە ٠.٧١٦٩٣٨. بە 1 + R = 1.514، زیانی ناپایدار یەکسانە بە -٥.٢٩٪.",
+      "هەنگاوی ٤ - بە دۆلار: سپاردەی گریمانەیی ١٠٠٠٠ دۆلاری (٥٠٠٠ دۆلار ئیثەر و ٥٠٠٠ دۆلار USDC). سەبەتەی ڕاگرتن ئەمڕۆ ٧٥٧٠ دۆلار و پشکی LP بەبێ کرێ ٧١٦٩.٣٨ دۆلار بەهای هەیە؛ جیاوازییەکە ٤٠٠.٦٢ دۆلار یان ٤.٠١٪ی سپاردەی سەرەتاییە.",
+      "هەنگاوی ٥ - ئاستەنگی کرێ: بە کرێی ٠.٣٠٪ لە هەر مامەڵەیەکدا، بۆ قەرەبووکردنەوەی ٤.٠١٪ دەبێت قەبارەی ساڵانەی حەوزەکە نزیکەی ١٣.٤ هێندەی بەهاکەی بێت؛ ئەوەش بەبێ لەبەرچاوگرتنی تێچووی گەس (Gas) و پشکی ئەگەریی پڕۆتۆکۆڵەکە.",
+      "هەنگاوی ٦ - هەفتەی ڕابردوو: بۆ گەشەی هەفتانەی ١١.٩٩٪، R = 1.1199 و بە خەمڵاندنی گریمانەیی ١.٠٦ ڕەگی دووجاکەی ١.٠٥٨٢٥٥یە؛ زیانی ناپایدار تەنها نزیکەی -٠.١٦٪ە. زیان بە دووجای لادانی نرخ گەورە دەبێت، نەک بە شێوەی هێڵی."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "زیانی ناپایدار تەنها مەترسیی LP نییە: مەترسیی گرێبەستی زیرەک، مەترسیی جیابوونەوەی ستەیبڵکۆین لە دۆلار و تێچووی مامەڵەش بوونیان هەیە. بەڵگەکانی لۆش و هاوکارانی نیشانی دەدەن بە گشتی، کرێ هەمیشە زیانەکەی قەرەبوو نەکردووەتەوە.",
+      "ئەو APR-ەی لە ڕووکاری بەکارهێنەردا نیشان دەدرێت بەزۆری تەنها کرێی ڕابردووە و زیانی ناپایدار و LVR کەم ناکاتەوە؛ بەراوردەکە دەبێت لەگەڵ قازانجی پوخت دوای ئەم دووانە بێت.",
+      "چونکە زیاتر لە ٩٩.٩٩١٪ی گۆڕانی قازانجی LP لە مەترسیی بازاڕەوە دێت، دابینکردنی نەختینە جێگرەوەی «داهاتی نەگۆڕ» نییە؛ بەرکەوتنێکە بە نرخ کە کرێ دەخرێتە سەری. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی نرخی ئێستا بۆ نرخی چوونەژوورەوە (R) حیساب بکە و زیانی ناپایدار بە فورموڵەکە بپێوە.",
+    "ڕوونی بکەرەوە کە زیانەکە بە بەراورد بە بەهای ڕاگرتن دەپێویت یان بە بەراورد بە سپاردەی سەرەتایی.",
+    "ڕێژەی قەبارەی ساڵانە بۆ بەهای حەوزەکە لێکدانی ڕێژەی کرێ بکە و بە زیانی چاوەڕوانکراو بەراوردی بکە.",
+    "قازانجی پوخت دوای زیانی ناپایدار، تێچووی گەس و پشکی پڕۆتۆکۆڵ ڕاپۆرت بکە.",
+    "لە نەختینەی چڕکراوەدا، مەودای نرخ و لێڤەرێجی ناڕاستەوخۆی (ضمنی) بە جیا بپێوە."
+   ],
+   "mistakes": [
+    "ناپایدار زانینی زیان لە کاتێکدا کشانەوە لە نرخە نوێیەکەدا یەکلایی دەکاتەوە.",
+    "بەراوردکردنی قازانجی LP لەگەڵ بەهای دۆلاریی سپاردە لە جیاتی سەبەتەی ڕاگرتن.",
+    "پشت بەستن بە APR-ی نمایشی کە تەنها کرێی ڕابردوو نیشان دەدات.",
+    "بەکارهێنانی فورموڵی مەودای تەواو بۆ پێگەی نەختینەی چڕکراو."
+   ],
+   "terms": [
+    [
+     "Impermanent Loss",
+     "جیاوازیی بەهای پشکی دابینکەری نەختینە لەگەڵ بەهای ڕاگرتنی هەمان داراییەکان، کە بەهۆی گۆڕانی ڕێژەی نرخەوە دروست دەبێت."
+    ],
+    [
+     "Constant Product AMM",
+     "بازاڕسازێکی خۆکار کە بەرهەمی باڵانسی دوو دارایی بە نەگۆڕی دەهێڵێتەوە (x·y=k)."
+    ],
+    [
+     "Loss-Versus-Rebalancing (LVR)",
+     "زیانی LP بۆ ئاربیتراژکاران بە بەراورد بە سەبەتەیەک کە هەمان بەرکەوتن بە نرخی بازاڕ دووبارە ڕێک دەخاتەوە."
+    ]
+   ]
+  },
+  "en": {
+   "title": "Impermanent Loss in Automated Market Makers: Formula and Numerical Example",
+   "dek": "A tutorial on quantifying impermanent loss in constant product pools: derive the formula from the equation x·y=k, examine the difference between its two common definitions, and calculate with today's Ethereum data what the fee yield must be to offset this loss.",
+   "sections": [
+    {
+     "h": "Context: A Year of Ethereum Decline and Uniswap's Second Place in Trading Volume",
+     "t": [
+      "Ethereum closed at 1546.79 USD on December 22; an 11.99 percent gain in a week, but a 48.6 percent decline over the year. Bitcoin and Solana also declined by 45.8 and 52.03 percent respectively over the year.",
+      "In the same year, according to CoinGecko data published by Hayden Adams on December 10, 2026, Uniswap ranked second among all centralized and decentralized exchanges with 0.67 trillion USD in spot trading volume from January to November, following Binance (2.94 trillion USD).",
+      "Every dollar of this volume was traded against liquidity providers' (LP) liquidity. The question of this article is: when the asset price is roughly halved in a year, what does a liquidity provider lose compared to simple HODLing?"
+     ]
+    },
+    {
+     "h": "Concept: From x·y=k to the Impermanent Loss Formula",
+     "t": [
+      "Uniswap v2 is a constant product automated market maker: the balances of two assets in the pool, x and y, are adjusted so that their product remains constant, and traders pay a 0.30% fee for each trade, which goes to liquidity providers.",
+      "If the relative price moves from p0 to p1 and R = p1/p0, the value of the LP share in the pool changes proportionally to the square root of R, while the value of the HODL portfolio with half of the assets on each side changes proportionally to (1+R)/2. The ratio of these two gives the impermanent loss: IL = 2√R/(1+R) − 1. This loss is called \\\"impermanent\\\" because it becomes zero if the price returns to p0; however, if the LP exits at the new price, it is definitive.",
+      "There are two common definitions: relative to the HODL value (the formula above) and relative to the initial deposit value. Aigner and Dhaliwal (2021) show that for a price doubling, the second definition yields a loss of -8.58 percent and the common formula yields -5.72 percent. Both are correct; only the denominator differs."
+     ]
+    },
+    {
+     "h": "Research Evidence: Fees vs. Loss, and Beta vs. Alpha",
+     "t": [
+      "Lehar and Parlour (2025) in the Journal of Finance compiled all 95.8 million Uniswap interactions and compared this automated market maker to a centralized limit order book; they showed that long-term arbitrage opportunities do not exist. It is this rapid arbitrage that aligns the pool price with the market and makes impermanent loss definitive for LPs.",
+      "Angeris et al. formally showed that constant product markets under prevailing conditions must closely track the reference market price; meaning any external price shift is transmitted to the pool composition via arbitrage.",
+      "Milionis, Moallemi, Roughgarden, and Zhang (Milionis et al.) decomposed LP returns into a beta-like component (exposure to market risk) and an alpha-like component (fees minus losses to arbitrageurs, known as LVR) and found for the Uniswap v2 ETH-USDC pool that more than 99.991% of the variance in LP returns comes from exposure to market risk.",
+      "Loesch et al. (2021) estimated total fees at 199.3 million USD and total impermanent loss at 260.1 million USD across 17 Uniswap v3 pools covering 43% of total value locked; meaning LPs were collectively 60.8 million USD worse off than simple HODLing."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Questions Before Providing Liquidity",
+     "t": [
+      "What is the expected volatility? Impermanent loss depends on the magnitude of the change in the price ratio of the two assets, not its direction; a drop that halves the price and a rise that doubles it both generate significant losses.",
+      "How much fee volume passes through the pool? The practical metric is the ratio of annual volume to pool value multiplied by the fee rate; this figure must exceed the expected impermanent loss.",
+      "What are you comparing against? The correct comparison is with the HODL portfolio with the same initial composition, not with the dollar value of the deposit; in a bear market, an LP may have less than both the initial deposit and HODLing.",
+      "In v3 Concentrated Liquidity, as Loesch et al. emphasize, leverage magnifies both fees and impermanent loss; the formula in this article is for v2 and the full price range."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: A Hypothetical ETH-USDC Pool Over the Past Year",
+     "t": [
+      "Step 1 - Formula Calibration: For R = 2, we compute the square root of 2 using the Babylonian method starting from an initial guess of 1.4 in two steps to 1.414214. Then IL = 2×1.414214/3 − 1 equals -5.72 percent, and the loss relative to the initial deposit is -8.58 percent; dividing the latter by (1+R)/2 = 1.5 yields -5.72 percent again, demonstrating that the difference lies solely in the denominator.",
+      "Step 2 - Today's Price Ratio: Ethereum's one-year decline of 48.6 percent implies R = 0.514; the price one year ago was approximately 3009.32 USD.",
+      "Step 3 - Square Root of R: Starting with an initial guess of 0.7, two steps of the Babylonian method give the square root of 0.514 as 0.716938. With 1 + R = 1.514, the impermanent loss is -5.29 percent.",
+      "Step 4 - In Dollar Terms: A hypothetical 10,000 USD deposit (5,000 USD ether and 5,000 USD USDC). Today's HODL portfolio is worth 7,570 USD and the LP share without fees is worth 7,169.38 USD; the difference is 400.62 USD or 4.01 percent of the initial deposit.",
+      "Step 5 - Fee Threshold: With a 0.30% fee per trade, to offset 4.01 percent, the annual pool volume must be about 13.4 times its value; and that is without considering gas costs and potential protocol fees.",
+      "Step 6 - The Recent Week: For the 11.99 percent weekly gain, R = 1.1199 and with an initial guess of 1.06 its square root is 1.058255; the impermanent loss is only about -0.16 percent. Loss grows with the square of the price deviation, not linearly."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Impermanent loss is not the only LP risk: there is smart contract risk, stablecoin depegging risk, and transaction costs. The evidence from Loesch et al. shows that in aggregate, fees have not always compensated for the loss.",
+      "The APR displayed in user interfaces typically reflects only past fees and does not deduct impermanent loss and LVR; the comparison must be made against net returns after these two.",
+      "Because over 99.991% of the variance in LP returns stems from market risk, providing liquidity is not a substitute for \\\"fixed income\\\"; it is a price exposure augmented by fees. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the ratio of the current price to the entry price (R) and measure impermanent loss using the formula.",
+    "Clarify whether you are measuring loss relative to the HODL value or relative to the initial deposit.",
+    "Multiply the ratio of annual volume to pool value by the fee rate and compare it with the expected loss.",
+    "Report net returns after accounting for impermanent loss, gas costs, and the protocol fee share.",
+    "In concentrated liquidity, evaluate the price range and its implicit leverage separately."
+   ],
+   "mistakes": [
+    "Referring to the loss as impermanent while exiting at the new price makes it definitive.",
+    "Comparing LP returns with the dollar value of the deposit instead of the HODL portfolio.",
+    "Relying on a displayed APR that shows only past fees.",
+    "Using the full range formula for a concentrated liquidity position."
+   ],
+   "terms": [
+    [
+     "Impermanent Loss",
+     "The difference between the value of a liquidity provider's share and the value of holding those same assets, caused by changes in the price ratio."
+    ],
+    [
+     "Constant Product AMM",
+     "An automated market maker that keeps the product of the balances of two assets constant (x·y=k)."
+    ],
+    [
+     "Loss-Versus-Rebalancing (LVR)",
+     "The LP's loss to arbitrageurs compared to a portfolio that rebalances the same exposure at market prices."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2192,5 +2364,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:22:01+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:23:13+00:00"
+  }
  }
 }

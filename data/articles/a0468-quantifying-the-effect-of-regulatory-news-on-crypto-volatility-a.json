@@ -391,6 +391,176 @@
      "ضریب همبستگی محاسبه‌شده در پنجره‌های متحرک برای دیدن تغییرات زمانی رابطه."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Regulatory News on Crypto Volatility and Correlation",
+   "dek": "A guide to quantifying the impact of regulatory news on cryptocurrency returns, volatility, and correlation using the event study method and the market model, with step-by-step calculations based on December 2026 data for Bitcoin, Ether, and the Nasdaq 100.",
+   "sections": [
+    {
+     "h": "Context: A Compressed Regulatory Calendar and Bitcoin's 6.63% Jump",
+     "t": [
+      "In December 2026, the flow of U.S. regulatory news was dense: the comment period for the SEC's proposed rules on crypto asset custody ended on December 7, the FDIC finalized the stablecoin rules under the GENIUS Act on December 10, effective January 18, 2027, and the Market Structure Act (CLARITY) had previously stalled in the Senate on September 15 with a 49-50 vote.",
+      "In the site data, Bitcoin reached $48,033.77 on December 22 with a one-day gain of 6.63%, and its one-month change is -21.6%; Ether rose 11.99% in one week, and the Nasdaq 100 rose 7.5% in one week. The quantitative question is: what portion of such movements is related to regulatory news, and what portion is due to a common factor with the stock market?"
+     ]
+    },
+    {
+     "h": "Concept: Event Study, Abnormal Return, and Abnormal Volatility",
+     "t": [
+      "The standard tool for quantification is the Event Study: for each news item, a short time window (e.g., 120 minutes or 24 hours) is defined, and the actual return is compared with the expected return. The difference is called the Abnormal Return. For volatility, the window movement is divided by the normal standard deviation to obtain abnormal volatility as a z-score.",
+      "The expected return must remove the common factor. Since the correlation between crypto and stocks has increased, the market model with a stock index (e.g., Nasdaq 100) and a beta coefficient is a suitable starting point; otherwise, the market-wide risk-on movement is incorrectly attributed to regulatory news. News must also be categorized: legal status, anti-money laundering, connection to regulated markets, and public warnings."
+     ]
+    },
+    {
+     "h": "Research Evidence: Asymmetry of Reaction and Contradictory Results",
+     "t": [
+      "Auer and Claessens (2018, BIS), using 151 regulatory news items, showed that positive news is associated with an average return of 0.33% in 120 minutes and 1.52% in 24 hours, while negative news reduces returns by 0.32% and 3.12%, respectively. The greatest impact is related to legal status news; public warnings from government agencies do not have a significant effect, and Ethereum also shows a significant reaction. In one instance, the price of Bitcoin dropped 16% in the five minutes surrounding the rejection of an ETF.",
+      "Shanaev et al. (2020, Research in International Business and Finance), using 120 regulatory events in five categories and data from 300 coins and tokens, concluded that stricter regulations and a more active government role reduce prices. In contrast, Feinstein and Werbach (2021, Journal of Financial Regulation), using a wide range of models, found almost zero results for the impact of regulation on trading volume. This contradiction shows that the result is sensitive to the definition of the event, the window, and the dependent variable.",
+      "In terms of correlation, the International Monetary Fund (IMF) reported that the correlation coefficient between Bitcoin and the S&P 500 rose from 0.01 in 2017–2019 to 0.36 in 2020 and 2021, and Bitcoin's volatility explained about one-sixth of the S&P 500's volatility during the pandemic."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five Steps to Quantify the Impact of Regulatory News",
+     "t": [
+      "Create an event list and label each news item by direction (positive or negative) and type (legal, anti-money laundering, stablecoin, warning).",
+      "Record the exact time of publication and measure short (120 minutes) and long (24 hours) windows separately.",
+      "Calculate the expected return using the market model and the estimated beta relative to the stock index, and derive the abnormal return.",
+      "Measure abnormal volatility by dividing the window movement by the normal standard deviation of the pre-event period.",
+      "Compare the rolling correlation of crypto with stocks before and after the event to observe the news's effect on the correlation structure."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Bitcoin's Abnormal Return and Volatility",
+     "t": [
+      "Step 1, Dollar Magnitude of Average Reaction: On a price of $48,033.77, the 24-hour average impact of positive news in the Auer and Claessens finding is about $730.11, and the impact of negative news is about $1,498.65; the asymmetry ratio is 2.05 times.",
+      "Step 2, Abnormal Volatility: If the normal standard deviation of Bitcoin's daily return is hypothetically 3%, the 6.63% movement on December 22 has a z-score of 2.21; this is only a measure of magnitude and does not claim that the cause was regulatory news.",
+      "Step 3, Removing the Common Factor: With a hypothetical beta of 1.5 relative to the Nasdaq 100, Bitcoin's expected weekly return is 11.25%; the actual return is 8.41%, so the weekly abnormal return is -2.84 percentage points. That is, in this model, the week's growth was less than the common factor with stocks.",
+      "Step 4, Importance of Correlation: The 0.36 coefficient reported by the IMF means about 12.96% common variance (correlation squared), versus almost zero for the 0.01 coefficient. Also, the ratio of Ether's weekly growth to Bitcoin's is 1.43, which is consistent with the finding of Ethereum's significant reaction to common news."
+     ]
+    },
+    {
+     "h": "Execution Risk and Mistakes to Avoid",
+     "t": [
+      "Event Coincidence Risk: In December, several regulatory and macro news items were released in succession; the 24-hour window may aggregate the impact of multiple news items. Also, the Nasdaq weekly window (up to December 21) and Bitcoin (up to December 22) have a one-day difference, making the Step 3 abnormal return an approximation.",
+      "Model Risk: The results of Auer and Claessens and Feinstein and Werbach are contradictory; beta and correlation are not constant over time and have changed from 0.01 to 0.36. Report each estimate with a confidence interval and different windows. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the exact publication time of each regulatory news item.",
+    "Categorize news based on direction and type.",
+    "Remove the common factor with the stock market using the market model.",
+    "Measure abnormal volatility using the standard deviation of the pre-event period.",
+    "Compare results across multiple time windows."
+   ],
+   "mistakes": [
+    "Attributing every price jump to the latest regulatory news without removing the market factor.",
+    "Treating the impact of positive and negative news as identical.",
+    "Assuming the correlation of crypto with stocks is constant.",
+    "Weighting public warnings the same as changes in legal status."
+   ],
+   "terms": [
+    [
+     "Event Study",
+     "A method for measuring the impact of an event by comparing actual and expected returns in a short time window."
+    ],
+    [
+     "Abnormal Return",
+     "The difference between the actual return and the return predicted by the reference model."
+    ],
+    [
+     "Market Model",
+     "A model that derives an asset's expected return from the reference index return and the beta coefficient."
+    ],
+    [
+     "Rolling Correlation",
+     "The correlation coefficient calculated in moving windows to observe temporal changes in the relationship."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کۆمپیوتەرکاریی کاریگەریی هەواڵە چاودێرییەکان لەسەر گۆڕانکاری و پەیوەندیی کریپتۆ",
+   "dek": "فێربوونی کۆمپیوتەرکاریی کاریگەریی هەواڵە چاودێرییەکان لەسەر قازانج، گۆڕانکاری و پەیوەندیی ڕەمزئاراکان بە ڕێگەی لێکۆڵینەوەی ڕووداو و مۆدێلی بازاڕ، بە هەژمارکردنی هەنگاو بە هەنگاو لەسەر داتای مانگی کانوونی یەکەمی 2026ی بیتکۆین، ئێثەر و ناسداک 100.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتی: خشتەی چڕی چاودێری و بەرزبوونەوەی 6.63 دردی بیتکۆین",
+     "t": [
+      "لە مانگی کانوونی یەکەمی 2026دا لێشاوی هەواڵە چاودێرییەکانی ئەمەریکا چڕ بووەوە: مۆڵەتی ڕاوێژکاری بۆ ڕەشنووسی ڕێساکانی SEC سەبارەت بە پاراستنی سامانە ڕەمزییەکان لە 7ی کانوونی یەکەم کۆتایی هات، FDIC لە 10ی کانوونی یەکەمدا ڕێساکانی ستەیبڵکۆینی لەژێر ڕێسای GENIUSدا پەسەند کرد کە لە 18ی کانوونی دووەمی 2027ەوە جێبەجێ دەکرێت، و یاسای پێکهاتەی بازاڕ (CLARITY) پێشتر لە 15ی ئەیلوول بە دەنگی 49 بەرانبەر 50 لە ئەنجومەنی پیران وەستابوو.",
+      "لە داتای ماڵپەڕەکەدا، بیتکۆین لە 22ی کانوونی یەکەمدا بە گەشەی یەک ڕۆژەی 6.63 درصد گەیشتە 48033.77 دۆلار و گۆڕانکاریی یەک مانگەی -21.6 درصدە؛ ئێثەر لە ماوەی یەک هەفتەدا 11.99 درصد و ناسداک 100 لە ماوەی یەک هەفتەدا 7.5 درصد بەرز بوونەتەوە. پرسیاری کۆمپیوتەرکاری ئەوەیە: چ بەشێک لەم جۆرە جووڵانەوانە پەیوەندی بە هەواڵی چاودێرییەوە هەیە و چ بەشێک پەیوەندی بە هۆکاری هاوبەش لەگەڵ بازاڕی پشکەکانەوە هەیە؟"
+     ]
+    },
+    {
+     "h": "چەمک: لێکۆڵینەوەی ڕووداو، قازانجی نائاسایی و گۆڕانکاریی نائاسایی",
+     "t": [
+      "ئامرازی ستاندارد بۆ کۆمپیوتەرکاری، لێکۆڵینەوەی ڕووداو (Event Study)ە: بۆ هەر هەواڵێک، پەنجەرەیەکی کاتیی کورت (بۆ نموونە 120 خولەک یان 24 کاتژمێر) دیاری دەکرێت و قازانجی ڕاستەقینە لەگەڵ قازانجی چاوەڕوانکراودا بەراورد دەکرێت. جیاوازییەکە پێ دەوترێت قازانجی نائاسایی (Abnormal Return). بۆ گۆڕانکاری، جووڵەی پەنجەرەکە دابەشی سەر لادانی پێوانەیی ئاسایی دەکرێت تاوەکو گۆڕانکاریی نائاسایی بە شێوەی خاڵی ستاندارد بەدەست بێت.",
+      "قازانجی چاوەڕوانکراو دەبێت هۆکاری هاوبەش بسڕێتەوە. لەبەر ئەوەی پەیوەندیی کریپتۆ لەگەڵ پشکەکاندا زیاد کردووە، مۆدێلی بازاڕ لەگەڵ پێوەرێکی پشک (بۆ نموونە ناسداک 100) و ضریبی بێتا، خاڵێکی دەستپێکی گونجاوە؛ ئەگەرنا، جووڵەی حەز بۆ مەترسیی گشتیی بازاڕ بە هەڵە دەدرێتە پاڵ هەواڵی چاودێری. هەواڵەکانیش دەبێت پۆلێن بکرێن: دۆخی دادوەری، دژە سەرچاوە ناشەرعییەکان، پەیوەندی لەگەڵ بازاڕە رێکخراوەکان و هۆشدارییە گشتییەکان."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: نایەکسانیی کاردانەوە و ئەنجامە دژەکان",
+     "t": [
+      "ئاێر و کلاسنز (2018، BIS) بە 151 هەواڵی چاودێرییەوە نیشانیان دا کە هەواڵە دڵخوازەکان بە تێکڕا لەگەڵ قازانجی 0.33 درصد لە 120 خولەکدا و 1.52 درصد لە 24 کاتژمێردا هاوڕێن، لە کاتێکدا هەواڵە نەخوازراوەکان قازانج 0.32 و 3.12 درصد کەم دەکەنەوە. زۆرترین کاریگەری پەیوەندی بە هەواڵەکانی دۆخی دادوەرییەوە هەیە، هۆشدارییە گشتییەکانی دامەزراوە حکومییەکان کاریگەریی ماناداریان نییە و اتریومیش کاردانەوەی مانادار نیشان دەدات. لە حاڵەتێکدا، نرخی بیتکۆین لە پێنج خولەکی دەوروبەری ڕەتکردنەوەی سندوقی ETF نزیکەی 16 درصد دابەزی.",
+      "شانایف و هاوکاران (2020، Research in International Business and Finance) بە 120 رووداوی چاودێری لە پێنج پۆلدا و داتای 300 کۆین و تۆکن گەیشتنە ئەو ئەنجامەی کە ڕێساکانی توندتر و ڕۆڵی چالاکتری حکوومەت نرخەکان کەم دەکەنەوە. لە بەرانبەردا، فاینستاین و ورباخ (2021، Journal of Financial Regulation) بە مەودایەکی فراوان لە مۆدێلەکان ئەنجامی نزیک تەواو سفر بۆ کاریگەریی ڕێساکان لەسەر قەبارەی مامەڵەکان دۆزییەوە. ئەم دژایەتییە نیشانی دەدات کە ئەنجامەکە هەستیارە بە پێناسەی ڕووداو، پەنجەرە و گۆڕاوی وابەستە.",
+      "لە ڕەهەندی پەیوەندیدا، سندوقی نێودەوڵەتیی پارە (IMF) ڕاگەیاند کە ضریبی پەیوەندیی بیتکۆین و S&P 500 لە 0.01 لە 2017 بۆ 2019 گەیشتە 0.36 لە 2020 و 2021 و گۆڕانکاریی بیتکۆین نزیکەی یەک لە شەشی گۆڕانکاریی S&P 500ی لە سەردەمی پەتادا ڕوون دەکردەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاوی کۆمپیوتەرکاریی کاریگەریی هەواڵی چاودێری",
+     "t": [
+      "لیستەی ڕووداو دروست بکەن و هەر هەواڵێک لە ڕووی ئاڕاستە (دڵخواز یان نەخوازراو) و جۆر (دادوەری، دژە سەرچاوە ناشەرعییەکان، ستەیبڵکۆین، هۆشداری) تاگ بکەن.",
+      "کاتی وردی بڵاوبوونەوە تۆمار بکەن و پەنجەرە کورتیکان (120 خولەک) و درێژەکان (24 کاتژمێر) بە جیا هەڵسەنگێنن.",
+      "قازانجی چاوەڕوانکراو بە مۆدێلی بازاڕ و بێتای خەمڵێنراو بەرانبەر بە پێوەری پشکەکان هەژمار بکەن و قازانجی نائاسایی بەدەست بهێنن.",
+      "گۆڕانکاریی نائاسایی بە دابەشکردنی جووڵەی پەنجەرە بەسەر لادانی پێوانەیی ئاسایی سەردەمی پێش ڕووداو هەڵسەنگێنن.",
+      "پەیوەندیی خولانەوەی کریپتۆ لەگەڵ پشکەکان پێش و پاش ڕووداو بەراورد بکەن تاوەکو کاریگەریی هەواڵ لەسەر پێکهاتەی پەیوەندییەکەش ببینرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قازانجی و گۆڕانکاریی نائاسایی بیتکۆین",
+     "t": [
+      "هەنگاوی 1، قەبارەی دۆلاریی تێکڕای کاردانەوە: لەسەر نرخی 48033.77 دۆلار، تێکڕای کاریگەریی 24 کاتژمێریی هەواڵی دڵخواز لە دۆزینەوەی ئاێر و کلاسنزدا نزیکەی 730.11 دۆلار و کاریگەریی هەواڵی نەخوازراو نزیکەی 1498.65 دۆلارە؛ ڕێژەی نایەکسانی 2.05 بەرانبەرە.",
+      "هەنگاوی 2، گۆڕانکاریی نائاسایی: ئەگەر لادانی پێوانەیی ئاسایی قازانجی ڕۆژانەی بیتکۆین بە شێوەی مەدلوولی 3 درصد بێت، جووڵەی 6.63 دردی 22ی کانوونی یەکەم خاڵی ستانداردەی 2.21ی هەیە؛ ئەمە تەنها پێوانەکردنی قەبارەیە و بانگەشەی ئەوە ناکات کە هۆکارەکەی هەواڵی چاودێری بووە.",
+      "هەنگاوی 3، سڕینەوەی هۆکاری هاوبەش: بە بێتای مەدلوولی 1.5 بەرانبەر ناسداک 100، قازانجی هەفتانەی چاوەڕوانکراوی بیتکۆین 11.25 درصدە؛ قازانجی ڕاستەقینە 8.41 درصدە، کەواتە قازانجی نائاسایی هەفتانە -2.84 خاڵی درصدە. واتە لەم مۆدێلەدا، گەشەی حەفتە لە هۆکاری هاوبەش لەگەڵ پشکەکان کەمتر بووە.",
+      "هەنگاوی 4، گرنگیی پەیوەندی: ضریبی 0.36 کە IMF ڕایگەیاندووە واتەی نزیکەی 12.96 دردی ڤاریانسی هاوبەش (چوارگۆشەی پەیوەندی)، لە بەرانبەر نزیکەی سفر بۆ ضریبی 0.01. هەروەها ڕێژەی گەشەی هەفتانەی ئێثەر بۆ بیتکۆین 1.43ە کە لەگەڵ دۆزینەوەی کاردانەوەی ماناداری اتریوم بۆ هەواڵە هاوبەشەکان گونجاوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور کەونەوە",
+     "t": [
+      "مەترسی هاوکاتیی ڕووداوەکان: لە مانگی کانوونی یەکەمدا چەند هەواڵێکی چاودێری و گشتی یەک لە دوای یەک بڵاو بوونەتەوە؛ پەنجەرەی 24 کاتژمێری لەوانەیە کاریگەریی چەند هەواڵێک بەیەکەوە کۆ بکاتەوە. هەروەها پەنجەرەی هەفتانەی ناسداک (تا 21ی کانوونی یەکەم) و بیتکۆین (تا 22ی کانوونی یەکەم) ڕۆژێک جیاوازییان هەیە و قازانجی نائاسایی هەنگاوی 3 نزیکەیی دەکەن.",
+      "مەترسیی مۆدێل: ئەنجامەکانی ئاێر و کلاسنز و فاینستاین و ورباخ پێچەوانەی یەکترین؛ بێتا و پەیوەندی لە کاتدا جێگیر نیین و لە 0.01ەوە بۆ 0.36 گۆڕاون. هەر خەمڵاندنێک لەگەڵ مەودای متمانە و پەنجەرە جیاوازەکاندا ڕابگەیەنن. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کاتی وردی بڵاوبوونەوەی هەر هەواڵێکی چاودێری تۆمار بکەن.",
+    "هەواڵەکان لەسەر بنەمای ئاڕاستە و جۆر پۆلێن بکەن.",
+    "هۆکاری هاوبەش لەگەڵ بازاڕی پشکەکان بە مۆدێلی بازاڕ بسڕنەوە.",
+    "گۆڕانکاریی نائاسایی بە لادانی پێوانەیی سەردەمی پێش ڕووداو هەڵسەنگێنن.",
+    "ئەنجامەکان لە چەند پەنجەرەیەکی کاتیدا بەراورد بکەن."
+   ],
+   "mistakes": [
+    "دانانی هەر بەرزبوونەوەیەکی نرخ بۆ دوایین هەواڵی چاودێری بێ سڕینەوەی هۆکاری بازاڕ.",
+    "یەکسان دانانی کاریگەریی هەواڵە دڵخواز و نەخوازراوەکان.",
+    "جێگیر دانانی پەیوەندیی کریپتۆ لەگەڵ پشکەکان.",
+    "دانانی کێش بۆ هۆشدارییە گشتییەکان هاوشێوەی گۆڕانی دۆخی دادوەری."
+   ],
+   "terms": [
+    [
+     "Event Study",
+     "ڕێگەیەک بۆ پێوانەکردنی کاریگەریی ڕووداوێک بە بەراوردکردنی قازانجی ڕاستەقینە و چاوەڕوانکراو لە پەنجەرەیەکی کاتیی کورتدا."
+    ],
+    [
+     "Abnormal Return",
+     "جیاوازیی قازانجی ڕاستەقینە و قازانجی پێشبینیکراو لەلایەن مۆدێلی سەرچاوەوە."
+    ],
+    [
+     "Market Model",
+     "مۆدێلێک کە قازانجی چاوەڕوانکراوی سامانێک لە قازانجی پێوەری سەرچاوە و ضریبی بێتاوە بەدەست دەهێنێت."
+    ],
+    [
+     "Rolling Correlation",
+     "ضریبی پەیوەندیی هەژمارکراو لە پەنجەرە جووڵاوەکاندا بۆ بینینی گۆڕانکارییە کاتییەکانی پەیوەندییەکە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2065,5 +2235,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:21:36+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:21:47+00:00"
+  }
  }
 }

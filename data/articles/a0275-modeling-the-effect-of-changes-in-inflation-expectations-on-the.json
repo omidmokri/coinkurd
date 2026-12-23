@@ -375,6 +375,174 @@
      "بخشی از بازده واقعی بلندمدت که مازاد بر میانگین مورد انتظار نرخ‌های کوتاه‌مدت واقعی است."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling the Impact of Inflation Expectation Changes on the Yield Curve",
+   "dek": "Educational Guide to Quantifying the Impact of Inflation Expectations on the Yield Curve: Learn how to decompose U.S. Treasury yields into real and inflation components following the Federal Reserve's rate hike in December 2026 using the Fisher equation, breakeven inflation rates, and the 5y5y forward rate.",
+   "sections": [
+    {
+     "h": "Context: The 10-Year Yield at 5.02% versus Breakeven Inflation at 2.16%",
+     "t": [
+      "On December 9, 2026, the Federal Reserve raised the target range for the federal funds rate by 1/4 percentage point to 4% to 4.25% with a 12-0 vote, stating in its policy statement that \"inflation remains elevated.\" A day later, the U.S. Bureau of Labor Statistics reported that the Consumer Price Index (CPI) fell by 0.1% in November, yet 12-month inflation stood at 3.7% and core inflation at 2.9%.",
+      "Nevertheless, the bond market prices in a significantly lower expectation for inflation. The 10-year breakeven inflation rate was 2.16% on December 22, and the 5-year rate was 2.13% on December 21. On those same dates, the 10-year nominal yield was recorded at 5.02%, the 2-year yield at 4.86%, and the 10-year Treasury Inflation-Protected Securities (TIPS) real yield at 2.84% on December 18. Meanwhile, the dollar index stood at 106.16, 7.85% higher than a year ago; a strong dollar dampens inflationary pressure through imported commodity prices."
+     ]
+    },
+    {
+     "h": "Concept: The Fisher Decomposition and the Three Components of Nominal Yields",
+     "t": [
+      "Based on the Fisher equation, the nominal yield of any maturity consists of three components: the expected real rate, expected inflation over the life of the security, and the inflation risk premium that investors demand for bearing price uncertainty. Breakeven inflation—the difference between nominal and inflation-indexed bond yields of the same maturity—is the sum of expected inflation, the inflation risk premium, and the relative liquidity effect of the two securities; hence, it is not equivalent to pure expected inflation.",
+      "To model the effect of inflation expectations on the shape of the curve, a forward rate is derived from the breakeven rates of two maturities. The 5-year, 5-year-forward (5y5y) breakeven inflation rate represents the average inflation expected by the market for years six through ten and is calculated via the formula (10 × BE10 − 5 × BE5) ÷ 5. This metric isolates long-term expectations from energy price volatility and monthly data releases, which is why it holds a central position in research concerning the anchoring of inflation expectations."
+     ]
+    },
+    {
+     "h": "Research Evidence: What Drives the Slope of the Yield Curve?",
+     "t": [
+      "Ang, Bekaert, and Wei (2008), using a regime-switching term structure model with time-varying risk prices, demonstrated that the unconditional real rate curve in the U.S. is nearly flat at approximately 1.3%, and that the inflation risk premium—which increases with maturity—fully accounts for the generally upward-sloping nominal curve. The practical takeaway is that the positive slope of the curve reflects the price of inflation uncertainty rather than expectations of real growth.",
+      "Gürkaynak, Sack, and Swanson (2005) found that long-term forward rates react significantly to the surprise component of numerous macroeconomic data releases, whereas standard models assume long-term expectations are precise and invariant. Their interpretation is that private sector views regarding long-term inflation are not firmly anchored.",
+      "Abrahams et al. (2016), utilizing an affine term structure model, decomposed nominal and real yields into expected short-term real rates, expected inflation, and liquidity, inflation, and real term premiums. They noted that the announcement of large-scale Federal Reserve asset purchases lowered yields primarily through the reduction of the real term premium, and that the strong reaction of long-term real forward rates to federal funds rate surprises stems largely from shifts in this exact premium."
+     ]
+    },
+    {
+     "h": "Analytical Framework: A Four-Step Model for Decomposing Curve Movements",
+     "t": [
+      "Level Decomposition: Separate the nominal yield of each maturity into the real yield of TIPS and contemporaneous breakeven inflation; the small residual of this separation reflects liquidity effects and data asynchronicity.",
+      "Extracting the Term Structure of Expectations: Construct the 5y5y forward rate from the 5-year and 10-year breakeven rates and compare it to the 5-year rate; a higher forward rate indicates that the market views distant inflation as higher than near-term inflation, signaling that inflation expectations are becoming unanchored.",
+      "Comparison with Realized Data: Assess the gap between 12-month inflation and breakeven inflation following each CPI release; a large positive gap suggests the market anticipates declining inflation and relies on central bank credibility.",
+      "Scenario Analysis: Calculate the price impact of an inflation expectation shock and a real rate shock separately using the portfolio's modified duration; two shocks of identical magnitude carry different economic implications and require distinct hedging instruments."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Decomposing the U.S. Yield Curve in the Third Week of December",
+     "t": [
+      "Step 1, Implied Real Rate: 5.02 minus 2.16 equals 2.86%, which is only 0.02 percentage points away from the recorded TIPS real yield on December 18 (2.84%). Step 2, Forward Rate: (10 × 2.16 − 5 × 2.13) ÷ 5 equals 2.19%; meaning the market expects inflation for years six through ten to be only 0.06 percentage points higher than the first 5 years, making the inflation expectations curve nearly flat.",
+      "Step 3, Gap with Realized Inflation: 3.7 minus 2.16 equals 1.54 percentage points, and the gap with core inflation (2.9 minus 2.16) is 0.74 percentage points; the market has effectively accepted the return of inflation toward the 2% target. Step 4, Policy Real Rate: The midpoint of the target range is 4.125%, which, after deducting the 5-year breakeven inflation, drops to 1.995%—higher than the unconditional real rate of roughly 1.3% estimated by Ang et al., indicating that monetary policy is in restrictive territory. Step 5, Slope: 5.02 minus 4.86 equals 0.16 percentage points, or 16 basis points.",
+      "Hypothetical Scenario for a $100,000 Bond Portfolio with a Modified Duration of 8: If the 10-year breakeven inflation rises by 0.2 percentage points while the real yield remains constant, the nominal yield reaches 5.22%, and the portfolio value declines by approximately 1.6%, or $1,600. This exact loss also arises from a 0.2 increase in the real yield; however, the former signals an erosion of inflation anchoring, whereas the latter indicates tighter financial conditions. The former is hedged using inflation-indexed securities, while the latter is hedged by reducing duration."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Do not conflate breakeven inflation with pure expected inflation: Abrahams et al. showed that liquidity, inflation, and real term premiums drive a vital portion of yield movements. During periods of stress, lower liquidity in TIPS can artificially depress breakeven inflation and distort the picture of expectations.",
+      "The sensitivity of the long end of the curve to data surprises, documented by Gürkaynak et al., means that a CPI release or a central bank statement can shift the forward rate within a single day; therefore, test scenarios across a range of shocks rather than relying on a single figure.",
+      "Data asynchronicity introduces errors: In the example above, the December 18 real yield was paired with the December 21 nominal yield, and a portion of the 0.02 percentage point discrepancy stems precisely from this asynchronicity. Before drawing any conclusions, ensure all rates correspond to the exact same trading day. This is educational content and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Decompose nominal yields into real yields and contemporaneous breakeven inflation prior to any interpretation.",
+    "Monitor the 5y5y forward rate alongside the 5-year and 10-year breakeven rates.",
+    "Update the gap between realized inflation and breakeven inflation following every CPI release.",
+    "Calculate the price impact of each scenario using your portfolio's modified duration.",
+    "Compare the reaction of the forward rate with shifts in the central bank's communication regarding inflation."
+   ],
+   "mistakes": [
+    "Treating breakeven inflation as equivalent to pure expected inflation while ignoring risk and liquidity premiums.",
+    "Combining rates from different dates within a single Fisher equation framework.",
+    "Interpreting any rise in nominal yields as an increase in inflation expectations without isolating the real component.",
+    "Drawing conclusions regarding long-term expectations based on a single monthly CPI release."
+   ],
+   "terms": [
+    [
+     "Breakeven Inflation Rate",
+     "The difference between nominal and inflation-indexed bond yields of the same maturity; a metric of expected inflation plus risk and liquidity premiums."
+    ],
+    [
+     "5y5y Forward Breakeven",
+     "The implied breakeven inflation for a 5-year period starting 5 years from now; a standard gauge for the anchoring of long-term expectations."
+    ],
+    [
+     "Inflation Risk Premium",
+     "The compensation demanded by investors for bearing future inflation uncertainty, which increases with maturity."
+    ],
+    [
+     "Real Term Premium",
+     "The portion of the long-term real yield that exceeds the expected average of short-term real rates."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی کاریگەریی گۆڕانکارییەکانی چاوەڕوانییەکانی هەڵاوسان لەسەر چەماوەی سوود",
+   "dek": "فێرکاریی پێوانەکردنی کاریگەریی چاوەڕوانییەکانی هەڵاوسان لەسەر چەماوەی سوود: فێربن چۆن بە بەکارهێنانی پەیوەندیی فیشەر، ڕێژەی هەڵاوسانی سەربەخۆ (Breakeven) و ڕێژەی پێشوەختەی 5y5y، سوودی قەواڵە داراییەکانی خەزێنەی ئەمریکا دوای بەرزکردنەوەی سوود لەلایەن بانکی ناوەندیی ئەمریکا (فیدراڵ ڕیزێڤ) لە کانوونی یەکەمی 2026، بۆ بەشە ڕاستەقینە و هەڵاوسانییەکان جیا بکەنەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: سوودی 10 ساڵە 5.02٪ بەرامبەر بە هەڵاوسانی سەربەخۆ 2.16٪",
+     "t": [
+      "بانکی ناوەندیی ئەمریکا لە 9ی کانوونی یەکەمی 2026 بە دەنگی 12 بە 0 مەودای ئامانجی سوودی فیدراڵیی 1/4ی خاڵێکی سەدی بەرز کردەوە بۆ 4 بۆ 4.25٪ و لە بەیاننامەکەیدا نووسی کە «هەڵاوسان هێشتا بەرزە». ڕۆژێک دواتر، ئۆفیسی ئاماری کاری ئەمریکا ڕایگەیاند کە پێوەرەی نرخی بەکاربەر (CPI) لە تشرینی دووەمدا 0.1٪ دابەزیوە، بەڵام هەڵاوسانی 12 مانگە 3.7٪ و هەڵاوسانی بنەڕەتی 2.9٪ بووە.",
+      "لەگەڵ ئەوەشدا، بازاڕی قەواڵە داراییەکان چاوەڕوانی هەڵاوسانێکی زۆر نزمتر نرخاندووە. ڕێژەی هەڵاوسانی سەربەخۆی 10 ساڵە (Breakeven Inflation) لە 22ی کانوونی یەکەم 2.16٪ و ڕێژەی 5 ساڵە لە 21ی کانوونی یەکەم 2.13٪ بووە. لە هەمان ڕۆژاندا سوودی ناوی 10 ساڵە 5.02٪، سوودی 2 ساڵە 4.86٪ و سوودی ڕاستەقینەی قەواڵە داراییە بەستراوەکان بە هەڵاوسان (TIPS)ی 10 ساڵە لە 18ی کانوونی یەکەم 2.84٪ تۆمار کراوە. پێوەرەی دۆلاریش بە 106.16 خاڵ، 7.85٪ لە ساڵێک لەمەوبەر بەرزترە؛ دۆلاری بەهێز لە ڕێگەی نرخی کاڵا هاوردەکراوەکانەوە فشاری هەڵاوسان کەمدەکاتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: شیکاریی فیشەر و سێ بەشەکەی سوودی ناوی",
+     "t": [
+      "بەپێی پەیوەندیی فیشەر، سوودی ناوی هەر ماوەیەک لە سێ بەش پێکدێت: ڕێژەی ڕاستەقینەی چاوەڕوانکراو، هەڵاوسانی چاوەڕوانکراو لە ماوەی تەمەنی قەواڵەکەدا، و پاداشتی مەترسیی هەڵاوسان (Inflation Risk Premium) کە وەبەرهێنەر بۆ بەرگەگرتنی نادڵنیایی نرخەکان داوای دەکات. هەڵاوسانی سەربەخۆ، واتە جیاوازیی سوودی قەواڵە ناوییەکان و قەواڵە بەستراوەکان بە هەڵاوسان بە هەمان ماوە، کۆی چاوەڕوانیی هەڵاوسان و پاداشتی مەترسیی هەڵاوسانە لەگەڵ کاریگەریی شلێتیی (Liquidity) هەردوو قەواڵەکە؛ بۆیە هاوتای چاوەڕوانیی هەڵاوسانی پوخت نییە.",
+      "بۆ مۆدێلکردنی کاریگەریی چاوەڕوانییەکانی هەڵاوسان لەسەر شێوەی چەماوەکە، لە ڕێژە سەربەخۆکانی دوو ماوە، ڕێژەیەکی پێشوەختە (Forward) دەردەهێنرێت. هەڵاوسانی سەربەخۆی پێشوەختەی 5 ساڵە، 5 ساڵ دواتر (5y5y) تێکڕای ئەو هەڵاوسانەیە کە بازاڕ بۆ ساڵەکانی شەشەم تا دەیەم چاوەڕوانی دەکات و لە پەیوەندیی (10 × BE10 − 5 × BE5) ÷ 5 بەدەست دێت. ئەم پێوەرە چاوەڕوانییە درێژخایەنەکان لە گۆڕانی نرخی وزە و داتای مانگانە جیا دەکاتەوە و هەر بۆیە لە توێژینەوەکانی پەیوەست بە جێگیربوونی چاوەڕوانییەکانی هەڵاوسان (Anchoring) پێگەیەکی سەرەکیی هەیە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: چی لاریی چەماوەکە دروست دەکات؟",
+     "t": [
+      "Ang، Bekaert و Wei (2008) بە مۆدێلێکی پێکهاتەی کاتیی خاوەن گۆڕانی ڕژێم و نرخی مەترسیی گۆڕاو لە کاتدا نیشانیان دا کە چەماوەی ڕێژەی ڕاستەقینەی بێ مەرج لە ئەمریکا بە نزیکەیی تەختە و لە دەوروبەری 1.3٪دایە و پاداشتی مەترسیی هەڵاوسان کە لەگەڵ ماوەدا زیاد دەکات، لاریی بەگشتی بەرزبووەوەی چەماوەی ناوی بە تەواوی ڕوون دەکاتەوە. ئەنجامی کردەیی ئەوەیە کە لاریی ئەرێنیی چەماوەکە زیاتر لەوەی ڕەنگدانەوەی چاوەڕوانیی گەشەی ڕێژەی ڕاستەقینە بێت، باجی نادڵنیایی هەڵاوسانە.",
+      "Gürkaynak، Sack و Swanson (2005) بۆیان دەرکەوت کە ڕێژە پێشوەختە درێژخایەنەکان کاردانەوەی بەرچاویان بۆ بەشە چاوەڕواننەکراوەکانی زۆرێک لە داتا گەورەکان هەیە، لە کاتێکدا مۆدێلە ستانداردەکان چاوەڕوانییە درێژخایەنەکان بە ورد و جێگیر دادەنێن. لێکدانەوەی ئەوان ئەوەیە کە دیدگای چالاکانی کەرتی تایبەت سەبارەت بە هەڵاوسانی درێژخایەن بە توندی جێگیر نەبووە.",
+      "Abrahams و هاوکارانی (2016) بە مۆدێلێکی ئەفاین (Affine)، سوودی ناوی و ڕاستەقینەیان بۆ چاوەڕوانیی ڕێژەی کورتخایەنی ڕاستەقینە، چاوەڕوانیی هەڵاوسان و پاداشتەکانی شلێتی، هەڵاوسان و ڕێژەی ڕاستەقینە شیکردەوە. بە وتەی ئەوان، ڕاگەیاندنی کڕینی بەرفراوانی دارایی لەلایەن بانکی ناوەندیی ئەمریکاوە سوودەکانی بە پلەی یەکەم لە ڕێگەی دابەزاندنی پاداشتی ماوەی ڕاستەقینە (Real Term Premium) دابەزاند و کاردانەوەی توندی ڕێژە پێشوەختە ڕاستەقینە درێژخایەنەکان بۆ سەرسوڕمانەکانی ڕێژەی سوودی فیدراڵیی، بە پلەی یەکەم لە گۆڕانی هەمان پاداشتەوە سەرچاوە دەگرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: مۆدێلی چوار قۆناغی بۆ شیکردنەوەی جووڵەی چەماوەکە",
+     "t": [
+      "شیکردنەوەی ئاست: سوودی ناوی هەر ماوەیەک بۆ سوودی ڕاستەقینەی قەواڵە بەستراوەکان بە هەڵاوسان و هەڵاوسانی سەربەخۆی هاوکات جیا بکەنەوە؛ پاشماوەی بچووکی ئەم جیاکردنەوەیە، کاریگەریی شلێتی و ناهاوکاتیی داتا نیشان دەدات.",
+      "دەرهێنانی پێکهاتەی کاتیی چاوەڕوانییەکان: ڕێژەی پێشوەختەی 5y5y لە ڕێژە سەربەخۆکانی 5 و 10 ساڵە دروست بکەن و لەگەڵ ڕێژەی 5 ساڵە بەراوردی بکەن؛ پێشوەختەی بەرزتر واتە بازاڕ هەڵاوسانی دوورتر لە هەڵاوسانی نزیک بەرزتر دەبینێت و جێگیریی چاوەڕوانییەکان لە حاڵەتی خلیسکاندایە.",
+      "بەراورد لەگەڵ داتای بەدیهاتوو: کەلێنی هەڵاوسانی 12 مانگە و هەڵاوسانی سەربەخۆ دوای هەر بڵاوکردنەوەیەکی CPI بپێون؛ کەلێنی گەورەی ئەرێنی واتە بازاڕ چاوەڕوانی دابەزینی هەڵاوسانی هەیە و پشتی بە متمانەی بانکی ناوەندی بەستووە.",
+      "سیناریۆسازی: کاریگەریی نرخی شۆکی چاوەڕوانیی هەڵاوسان و شۆکی ڕێژەی ڕاستەقینە بە جیا و بە بەکارهێنانی ماوەی چاککراو (Modified Duration)ی سەبەتەکە حیساب بکەن؛ دوو شۆک بە قەبارەی یەکسان، واتای ئابووری و ئامرازی خۆپاراستنی جیاوازیان هەیە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: شیکردنەوەی چەماوەی ئەمریکا لە هەفتەی سێیەمی کانوونی یەکەم",
+     "t": [
+      "هەنگاوی 1، ڕێژەی ڕاستەقینەی ناڕاستەوخۆ: 5.02 کەمکردنەوەی 2.16 دەکاتە 2.86٪ کە تەنها 0.02 خاڵی سەدی لە سوودی ڕاستەقینەی تۆمارکراوی قەواڵە بەستراوەکان بە هەڵاوسان لە 18ی کانوونی یەکەم (2.84٪) جیاوازە. هەنگاوی 2، ڕێژەی پێشوەختە: (10 × 2.16 − 5 × 2.13) ÷ 5 دەکاتە 2.19٪؛ واتە بازاڕ بۆ ساڵەکانی شەشەم تا دەیەم هەڵاوسانێکی تەنها 0.06 خاڵی سەدی بەرزتر لە 5 ساڵی یەکەم چاوەڕوان دەکات و چەماوەی چاوەڕوانییەکانی هەڵاوسان بە نزیکەیی تەختە.",
+      "هەنگاوی 3، کەلێن لەگەڵ هەڵاوسانی بەدیهاتوو: 3.7 کەمکردنەوەی 2.16 دەکاتە 1.54 خاڵی سەدی و کەلێن لەگەڵ هەڵاوسانی بنەڕەتی (2.9 کەمکردنەوەی 2.16) دەکاتە 0.74 خاڵی سەدی؛ بازاڕ بە کردەوە گەڕانەوەی هەڵاوسانی بەرەو ئامانجی 2٪ قبوڵ کردووە. هەنگاوی 4، ڕێژەی ڕاستەقینەی سیاسەتی: ناوەندی مەودای ئامانج 4.125٪ە و دوای لێدەرکردنی هەڵاوسانی سەربەخۆی 5 ساڵە دەگاتە 1.995٪؛ بەرزتر لە ڕێژەی ڕاستەقینەی بێ مەرجی دەوروبەری 1.3٪ کە Ang و هاوکارانی خەمڵاندوویانە، واتە سیاسەتی دراویی لە مەودای توندکردنەوەدایە. هەنگاوی 5، لاری: 5.02 کەمکردنەوەی 4.86 دەکاتە 0.16 خاڵی سەدی یان 16 خاڵی بنەڕەتی.",
+      "سیناریۆیەکی گریمانەیی بۆ سەبەتەیەکی 100000 دۆلاریی قەواڵە داراییەکان بە ماوەی چاککراوی 8: ئەگەر هەڵاوسانی سەربەخۆی 10 ساڵە 0.2 خاڵی سەدی بەرز ببێتەوە و سوودی ڕاستەقینە جێگیر بمێنێتەوە، سوودی ناوی دەگاتە 5.22٪ و بەهای سەبەتەکە بە نزیکەیی 1.6٪، واتە 1600 دۆلار، کەم دەبێتەوە. هەمان زیان لە بەرزبوونەوەی 0.2 خاڵیی سوودی ڕاستەقینەشەوە دروست دەبێت، بەڵام یەکەمیان نیشانەی لاوازبوونی جێگیریی چاوەڕوانییەکان و دووەمیان نیشانەی سەختتربوونی دۆخی داراییە؛ خۆپاراستن لە یەکەمیان بە قەواڵە بەستراوەکان بە هەڵاوسان و خۆپاراستن لە دووەمیان بە کەمکردنەوەی ماوە (Duration) ئەنجام دەدرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هەڵاوسانی سەربەخۆ لەگەڵ چاوەڕوانیی هەڵاوسانی پوخت تێکەڵ مەکەن: Abrahams و هاوکارانی نیشانیان دا کە پاداشتەکانی شلێتی، هەڵاوسان و ڕێژەی ڕاستەقینە بەشێکی گرنگی جووڵەی سوودەکان پێکدەهێنن. لە سەردەمانی گرژی، شلێتیی کەمتر لە قەواڵە بەستراوەکان بە هەڵاوسان دەتوانێت هەڵاوسانی سەربەخۆ بە شێوەیەکی دەستکرد دابەزێنێت و وێنەی چاوەڕوانییەکان تێک بدات.",
+      "هەستیاریی بەشی درێژی چەماوەکە بۆ سەرسوڕمانی داتا، کە Gürkaynak و هاوکارانی بەڵگەیان بۆ هێناوەتەوە، واتە بڵاوکردنەوەی CPI یان بەیاننامەیەکی بانکی ناوەندی دەتوانێت ڕێژەی پێشوەختە لە ڕۆژێکدا بگۆڕێت؛ بۆیە سیناریۆکان بە مەودایەک لە شۆکەکان تاقی بکەنەوە، نەک بە ژمارەیەک.",
+      "ناهاوکاتیی داتا هەڵە دروست دەکات: لە نموونەکەی سەرەوەدا سوودی ڕاستەقینەی 18ی کانوونی یەکەم لەگەڵ سوودی ناویی 21ی کانوونی یەکەم تێکەڵ کرا و بەشێک لە جیاوازیی 0.02 خاڵی سەدییەکە لە هەمان ناهاوکاتییەوەیە. پێش هەر ئەنجامگیرییەک، هەموو ڕێژەکان بۆ ڕۆژێکی مامەڵەی یەکسان وەربگرن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سوودی ناوی پێش هەر لێکدانەوەیەک بۆ سوودی ڕاستەقینە و هەڵاوسانی سەربەخۆی هاوکات شیکار بکەن.",
+    "ڕێژەی پێشوەختەی 5y5y لە تەنیشت ڕێژە سەربەخۆکانی 5 و 10 ساڵە چاودێری بکەن.",
+    "کەلێنی هەڵاوسانی بەدیهاتوو و هەڵاوسانی سەربەخۆ دوای هەر بڵاوکردنەوەیەکی CPI نوێ بکەنەوە.",
+    "کاریگەریی نرخی هەر سیناریۆیەک بە ماوەی چاککراوی سەبەتەکەتان حیساب بکەن.",
+    "کاردانەوەی ڕێژەی پێشوەختە لەگەڵ گۆڕانی تۆنی بەیاننامەی بانکی ناوەندی سەبارەت بە هەڵاوسان بەراورد بکەن."
+   ],
+   "mistakes": [
+    "بە یەکسان دانانی هەڵاوسانی سەربەخۆ لەگەڵ چاوەڕوانیی هەڵاوسانی پوخت و پشتگوێخستنی پاداشتی مەترسی و شلێتی.",
+    "تێکەڵکردنی ڕێژەکانی بەرواری جیاواز لە پەیوەندییەکی فیشەردا.",
+    "لێکدانەوەی هەر بەرزبوونەوەیەکی سوودی ناوی وەک بەرزبوونەوەی چاوەڕوانییەکانی هەڵاوسان، بەبێ جیاکردنەوەی بەشە ڕاستەقینەکە.",
+    "ئەنجامگیری سەبارەت بە چاوەڕوانییە درێژخایەنەکان لە بڵاوکردنەوەیەکی مانگانەی CPI."
+   ],
+   "terms": [
+    [
+     "Breakeven Inflation Rate",
+     "جیاوازیی سوودی قەواڵە ناوییەکان و قەواڵە بەستراوەکان بە هەڵاوسان بە هەمان ماوە؛ پێوەرێک لە هەڵاوسانی چاوەڕوانکراو لەگەڵ پاداشتەکانی مەترسی و شلێتی."
+    ],
+    [
+     "5y5y Forward Breakeven",
+     "هەڵاوسانی سەربەخۆی ناڕاستەوخۆ بۆ ماوەی 5 ساڵە کە 5 ساڵ دواتر دەست پێ دەکات؛ پێوەرێکی باوی جێگیربوونی چاوەڕوانییە درێژخایەنەکان."
+    ],
+    [
+     "Inflation Risk Premium",
+     "قەرەبوویەک کە وەبەرهێنەر بۆ بەرگەگرتنی نادڵنیایی هەڵاوسانی داهاتوو داوای دەکات و لەگەڵ ماوەدا زیاد دەکات."
+    ],
+    [
+     "Real Term Premium",
+     "بەشێک لە سوودی ڕاستەقینەی درێژخایەن کە زیاترە لە تێکڕای چاوەڕوانکراوی ڕێژە کورتخایەنە ڕاستەقینەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1578,5 +1746,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:20:15+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T19:20:18+00:00"
+  }
  }
 }
