@@ -1,0 +1,2269 @@
+{
+ "slug": "2026-12-23-disentangling-energy-shocks-equity-sector-asymmetry-in-high-yiel",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T09:29:21+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "OIL",
+  "BRENT",
+  "SPX",
+  "US10Y",
+  "NDX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 27897.92,
+   "chg_1d": 0.26,
+   "chg_1w": 7.5,
+   "chg_1m": 5.21,
+   "chg_1y": 11.51,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.01,
+   "chg_1d": 0.62,
+   "chg_1w": 3.11,
+   "chg_1m": -0.83,
+   "chg_1y": 21.72,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-22",
+   "close": 84.34,
+   "chg_1d": 2.93,
+   "chg_1w": 10.86,
+   "chg_1m": 0.43,
+   "chg_1y": 48.85,
+   "source": "WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/"
+  },
+  {
+   "id": "BRENT",
+   "name": "Brent crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-22",
+   "close": 93.9,
+   "chg_1d": 3.63,
+   "chg_1w": 12.9,
+   "chg_1m": 1.44,
+   "chg_1y": 55.28,
+   "source": "Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     12
+    ],
+    []
+   ],
+   [
+    [
+     13,
+     14
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     1,
+     8
+    ]
+   ],
+   [
+    [],
+    [
+     3
+    ],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    9
+   ],
+   [
+    10
+   ],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "7.5 - 5.22",
+      "result": "2.28",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "93.9 ÷ (1 + 12.9 ÷ 100)",
+      "result": "83.17",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(100000 × (1.5 ÷ 100)) ÷ (4.0 ÷ 100)",
+      "result": "37500",
+      "given": {
+       "hypothetical portfolio value (USD)": 100000.0,
+       "maximum risk per trade (%)": 1.5,
+       "stop-loss distance (%)": 4.0
+      }
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Disentangling Energy Shocks: Equity Sector Asymmetry in High Yield Regimes",
+   "dek": "A structural framework for evaluating equity sector vulnerability during geopolitical oil supply spikes when bond yields remain elevated.",
+   "sections": [
+    {
+     "h": "Current Market Reality: Energy Spike in a 5% Yield Environment",
+     "t": [
+      "Crude oil benchmarks have experienced sharp upward pressure over recent trading sessions. Brent crude reached 93.9 USD per barrel on December 22, 2026, marking a 1-week gain of 12.9%, while WTI crude advanced to 84.34 USD per barrel. This energy price movement coincides with an elevated interest rate environment, where the US 10-year Treasury yield holds at 5.01%.",
+      "Geopolitical friction across key energy corridors drives this risk premium. A drone attack in the al-Batha district of Dhi Qar province, Iraq, targeted a vehicle on the highway linking Baghdad to Basra, killing four people, including a senior commander of Kataib Hezbollah. Simultaneously, QatarEnergy is contracting between 7 and 10 million tonnes per year of US liquefied natural gas to diversify its supply lines and mitigate risks associated with the Strait of Hormuz.",
+      "Macroeconomic dynamics complicate equity valuations further. Prediction market data from Kalshi indicates an 83.1% probability of a 25 basis point rate hike by the Federal Reserve at its January 2027 meeting. Meanwhile, US consumer confidence declined to 92.2 in December from 102.4 in November, while Personal Consumption Expenditures inflation expectations sit at 3.7% year-over-year."
+     ]
+    },
+    {
+     "h": "The Kilian Framework: Supply, Aggregate Demand, and Precautionary Shocks",
+     "t": [
+      "Traditional market analysis often treats all crude oil price spikes as identical macroeconomic events. However, structural economic research demonstrates that the real price of oil is endogenous to global macroeconomic conditions, requiring structural models to isolate the specific drivers behind price volatility.",
+      "Stagflation is a term popularized and probably coined by British politician Iain Macleod in the 1960s to describe high inflation, stagnant economic growth, and elevated unemployment, prominent during the closure of the Suez Canal (1967–1975) and the 1973 oil crisis."
+     ]
+    },
+    {
+     "h": "Empirical Research: Asymmetric Sector Sensitivity to Oil Price Spikes",
+     "t": [
+      "Research finds a substantial decline in the short-run price elasticity of oil demand since the mid-1980s. Consequently, an oil production shortfall of the same magnitude is associated with a stronger response of oil prices over time, while a similar oil price increase is associated with smaller output effects.",
+      "Empirical work establishes that the macroeconomic impact of oil price changes is non-linear, with oil price increases having an impact on GDP growth of a larger magnitude than that of oil price declines. National impact varies, with the UK being negatively affected by an oil price increase and Norway benefiting from it.",
+      "In stock markets, sector valuations diverge sharply depending on input cost exposure and discount rate sensitivity. High energy input costs reduce profit margins for industrial and consumer sectors, while elevated benchmark interest rates suppress equity risk premiums across long-duration growth assets."
+     ]
+    },
+    {
+     "h": "Applying Structural Decomposition to Today's $94 Brent and 5.01% US10Y",
+     "t": [
+      "Applying structural decomposition to current prices requires evaluating equity performance against fixed income yields. On December 21, 2026, the S&P 500 recorded a daily close of 7349.16 with a 1-week gain of 5.22%, while the Nasdaq 100 closed at 27897.92 with a 1-week gain of 7.5%.",
+      "During this period, the Nasdaq 100 outperformed the S&P 500 by 2.28 percentage points over one week, based on their weekly gains of 7.5% and 5.22% respectively.",
+      "With the US 10-year yield holding at 5.01% and the 30-year bond yield at 5.409%, equity valuations must absorb higher discount rates alongside rising fuel expenses. When precautionary demand drives crude oil upward, sectors unable to pass energy costs to end consumers experience margin compression."
+     ]
+    },
+    {
+     "h": "Worked Example: Constructing Sector Long/Short Hedges Under Oil Volatility",
+     "t": [
+      "Traders can calculate baseline commodity prices and portfolio risk limits to manage sector exposure during energy market volatility.",
+      "Prior to the recent weekly advance of 12.9%, Brent crude traded at a baseline price of 83.17 USD per barrel, calculated from its daily close of 93.9 USD per barrel.",
+      "Dividing this budget by a 4.0% stop-loss threshold yields a target position size of 37500 USD.",
+      "Adjust position sizes dynamically as benchmark yields and commodity volatility shift to maintain total portfolio risk within predetermined boundaries."
+     ]
+    },
+    {
+     "h": "Risk Management Checklist and Pitfalls in Energy Shock Regimes",
+     "t": [
+      "Managing risk during precautionary supply shocks requires separating fundamental demand growth from geopolitical risk premiums.",
+      "Assuming that all crude oil rallies reflect robust global economic growth can lead to improper sector exposure during supply-side disruptions."
+     ]
+    }
+   ],
+   "checklist": [
+    "Identify whether an oil price movement stems from aggregate global demand, physical supply disruptions, or precautionary geopolitical hoarding.",
+    "Monitor the US 10-year Treasury yield relative to equity earnings yields to assess discount rate pressures across sectors.",
+    "Evaluate corporate cost structures by separating net energy consumers from energy producers in your watchlists.",
+    "Recalculate portfolio position sizes using current implied volatility to keep trade risk within established percentage limits."
+   ],
+   "mistakes": [
+    "Treating all oil price spikes as signs of economic strength, which ignores precautionary demand driven by geopolitical risk.",
+    "Ignoring the baseline risk-free yield environment, which can compound equity valuation pressures during commodity shocks.",
+    "Assuming symmetric equity market responses to commodity price increases and decreases across importing and exporting regions."
+   ],
+   "terms": [
+    [
+     "Precautionary Oil Demand Shock",
+     "The real price of oil is endogenous with respect to economic fundamentals."
+    ],
+    [
+     "Stagflation",
+     "An economic condition characterized by simultaneous high inflation, sluggish economic growth, and elevated unemployment."
+    ],
+    [
+     "Endogenous Commodity Pricing",
+     "The real price of oil is endogenous with respect to economic fundamentals."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "رمزگشایی از شوک‌های انرژی: عدم تقارن در بخش‌های مختلف بازار سهام در رژیم‌های بازدهی بالا",
+   "dek": "یک چارچوب ساختاری برای ارزیابی آسیب‌پذیری بخش‌های مختلف بازار سهام در زمان جهش ژئوپلیتیکی عرضه نفت، هنگامی که بازده اوراق قرضه در سطوح بالا باقی می‌ماند.",
+   "sections": [
+    {
+     "h": "واقعیت فعلی بازار: جهش قیمت انرژی در محیط بازدهی ۵ درصدی",
+     "t": [
+      "شاخص‌های نفت خام طی جلسات معاملاتی اخیر تحت فشار صعودی شدیدی قرار گرفته‌اند. نفت خام Brent در ۲۲ دسامبر ۲۰۲۶ به ۹۳.۹ دلار به ازای هر بشکه رسید که نشان‌دهنده رشد هفتگی ۱۲.۹ درصدی است، در حالی که نفت خام WTI تا ۸۴.۳۴ دلار به ازای هر بشکه پیشروی کرد. این تحرک قیمت انرژی هم‌زمان با محیط نرخ بهره بالا رخ می‌دهد، جایی که بازده اوراق خزانه ۱۰ ساله آمریکا در سطح ۵.۰۱ درصد باقی مانده است.",
+      "تنش‌های ژئوپلیتیکی در گذرگاه‌های کلیدی انرژی، محرک اصلی این پریمیوم ریسک هستند. حمله پهپادی در منطقه البطحاء در استان ذی‌قار عراق، خودرویی را در بزرگراه بغداد به بصره هدف قرار داد که منجر به کشته شدن چهار نفر، از جمله یکی از فرماندهان ارشد کتائب حزب‌الله شد. هم‌زمان، شرکت QatarEnergy در حال انعقاد قرارداد برای دریافت ۷ تا ۱۰ میلیون تن در سال گاز طبیعی مایع‌شده از آمریکا است تا خطوط تامین خود را تنوع بخشد و ریسک‌های مربوط به تنگه هرمز را کاهش دهد.",
+      "دینامیک‌های اقتصاد کلان ارزیابی ارزش سهام را پیچیده‌تر می‌سازد. داده‌های بازار پیش‌بینی Kalshi نشان‌دهنده احتمال ۸۳.۱ درصدی برای افزایش ۲۵ نقطه پایه‌ای نرخ بهره توسط Federal Reserve در نشست ژانویه ۲۰۲۷ است. در همین حال، اعتماد مصرف‌کننده در آمریکا از ۱۰۲.۴ در ماه نوامبر به ۹۲.۲ در دسامبر کاهش یافته، در حالی که انتظارات تورمی شاخص هزینه‌های مصرف شخصی (PCE) در سطح ۳.۷ درصد سالانه قرار دارد."
+     ]
+    },
+    {
+     "h": "چارچوب کلیان: شوک‌های عرضه، تقاضای کل و شوک‌های احتیاطی",
+     "t": [
+      "تحلیل‌های سنتی بازار اغلب با همه جهش‌های قیمت نفت خام به عنوان رویدادهای اقتصاد کلان یکسان رفتار می‌کنند. با این حال، تحقیقات اقتصادی ساختاری نشان می‌دهد که قیمت واقعی نفت نسبت به شرایط اقتصاد کلان جهانی درون‌زا (endogenous) است و نیازمند مدلسازی ساختاری است تا محرک‌های خاص پشت نوسانات قیمت ایزوله شوند.",
+      "رکود تورمی (Stagflation) اصطلاحی است که توسط سیاستمدار بریتانیایی Iain Macleod در دهه ۱۹۶۰ محبوبیت یافت و احتمالا توسط او ضرب شد تا تورم بالا، رشد اقتصادی راکد و بیکاری بالا را توصیف کند؛ پدیده‌ای که در زمان بسته شدن کانال سوئز (۱۹۶۷–۱۹۷۵) و بحران نفتی ۱۹۷۳ برجسته بود."
+     ]
+    },
+    {
+     "h": "تحقیقات تجربی: حساسیت نامتقارن بخش‌های مختلف بازار به جهش قیمت نفت",
+     "t": [
+      "تحقیقات نشان می‌دهد که کشش قیمتی تقاضای نفت در کوتاه مدت از اواسط دهه ۱۹۸۰ کاهش چشمگیری داشته است. در نتیجه، کمبود تولید نفت با همان اندازه قبلی، با واکنش شدیدتر قیمت نفت در طول زمان همراه است، در حالی که افزایش مشابه در قیمت نفت با اثرات کمتری بر میزان تولید اقتصادی همراه است.",
+      "کارهای تجربی اثبات می‌کنند که تاثیر اقتصاد کلان تغییرات قیمت نفت غیرخطی است، به طوری که افزایش قیمت نفت تاثیری با حجم بزرگتر بر رشد GDP نسبت به کاهش قیمت نفت دارد. تاثیرات کشوری متفاوت است؛ به طوری که UK از افزایش قیمت نفت آسیب می‌بیند و Norway از آن بهره‌مند می‌شود.",
+      "در بازارهای سهام، ارزشیابی بخش‌های مختلف بسته به میزان مواجهه با هزینه‌های نهاده و حساسیت به نرخ تنزیل، به شدت همگرا یا واگرا می‌شود. هزینه‌های بالای نهاده‌های انرژی، حاشیه سود بخش‌های صنعتی و مصرفی را کاهش می‌دهد، در حالی که نرخ‌های بهره پایه بالا، پریمیوم ریسک سهام را در دارایی‌های رشدی با براداشت زمان بالا (long-duration) سرکوب می‌کند."
+     ]
+    },
+    {
+     "h": "اعمال تجزیه ساختاری به قیمت ۹۴ دلاری Brent و بازده ۵.۰۱ درصدی US10Y امروز",
+     "t": [
+      "اعمال تجزیه ساختاری بر قیمت‌های فعلی مستلزم ارزیابی عملکرد سهام در برابر بازده اوراق قرضه با درآمد ثابت است. در ۲۱ دسامبر ۲۰۲۶، شاخص S&P 500 بسته شدن روزانه ۷۳۴۹.۱۶ را با رشد هفتگی ۵.۲۲ درصد ثبت کرد، در حالی که Nasdaq 100 در ۲۷۸۹۷.۹۲ با رشد هفتگی ۷.۵ درصد بسته شد.",
+      "در این دوره، شاخص Nasdaq 100 بر اساس بازدهی هفتگی ۷.۵ درصدی خود در مقایسه با ۵.۲۲ درصد، به میزان ۲.۲۸ واحد درصد از S&P 500 بهتر عمل کرد.",
+      "با باقی ماندن بازده اوراق ۱۰ ساله آمریکا در سطح ۵.۰۱ درصد و بازده اوراق ۳0 ساله در ۵.۴۰۹ درصد، ارزش‌گذاری سهام باید نرخ‌های تنزیل بالاتر را در کنار افزایش هزینه‌های سوخت جذب کند. زمانی که تقاضای احتیاطی قیمت نفت خام را بالا می‌برد، بخش‌هایی که قادر به انتقال هزینه‌های انرژی به مصرف‌کنندگان نهایی نیستند، فشرده‌شدن حاشیه سود را تجربه می‌کنند."
+     ]
+    },
+    {
+     "h": "نمونه عملی: ساخت پوشش‌های ریسک خرید/فروش (Long/Short) بخش‌ها در شرایط نوسان نفت",
+     "t": [
+      "معامله‌گران می‌توانند قیمت‌های پایه کالایی و حد ریسک سبد دارایی را محاسبه کنند تا مواجهه بخش‌های مختلف را در طول نوسانات بازار انرژی مدیریت نمایند.",
+      "پیش از رشد هفتگی اخیر ۱۲.۹ درصدی، نفت خام Brent در قیمت پایه ۸۳.۱۷ دلار به ازای هر بشکه معامله می‌شد که از قیمت بسته شدن روزانه ۹۳.۹ دلار به ازای هر بشکه محاسبه شده است.",
+      "تقسیم این بودجه بر آستانه حد ضرر (stop-loss) ۴.۰ درصدی، حجم موقعیت هدف ۳۷۵۰۰ دلار را به دست می‌دهد.",
+      "حجم موقعیت‌ها را متناسب با تغییرات بازده شاخص و نوسانات کالا به صورت پویا تعدیل کنید تا ریسک کل سبد دارایی در محدوده‌های پیش‌بینی‌شده باقی بماند."
+     ]
+    },
+    {
+     "h": "چک‌لیست مدیریت ریسک و خطاهای رایج در رژیم‌های شوک انرژی",
+     "t": [
+      "مدیریت ریسک در طول شوک‌های عرضه احتیاطی مستلزم تفکیک رشد بنیادین تقاضا از پریمیوم‌های ریسک ژئوپلیتیکی است.",
+      "این فرض که همه رالی‌های نفت خام منعکس‌کننده رشد قوی اقتصاد جهانی هستند، می‌تواند منجر به مواجهه نادرست در بخش‌های مختلف بازار سهام طی اختلالات سمت عرضه شود."
+     ]
+    }
+   ],
+   "checklist": [
+    "شناسایی کنید که آیا تحرک قیمت نفت ناشی از تقاضای کل جهانی، اختلالات عرضه فیزیکی یا ذخیره‌سازی احتیاطی ژئوپلیتیکی است.",
+    "بازده اوراق خزانه ۱۰ ساله آمریکا را نسبت به بازده سود سهام زیر نظر بگیرید تا فشار نرخ تنزیل را در بخش‌های مختلف ارزیابی کنید.",
+    "ساختار هزینه شرکت‌ها را با جدا کردن مصرف‌کنندگان خالص انرژی از تولیدکنندگان انرژی در فهرست‌های زیر نظر (Watchlist) خود ارزیابی کنید.",
+    "حجم موقعیت‌های سبد دارایی را با استفاده از نوسانات ضمنی فعلی دوباره محاسبه کنید تا ریسک معامله در محدوده‌های درصدی تعییین‌شده باقی بماند."
+   ],
+   "mistakes": [
+    "یکسان دانستن همه جهش‌های قیمت نفت به عنوان نشانه‌های قدرت اقتصادی، که تقاضای احتیاطی ناشی از ریسک ژئوپلیتیکی را نادیده می‌گیرد.",
+    "نادیده گرفتن محیط بازده بدون ریسک پایه، که می‌تواند فشارهای ارزشیابی سهام را در طول شوک‌های کالایی تشدید کند.",
+    "فرض واکنش‌های متقارن بازار سهام به افزایش و کاهش قیمت کالاها در سراسر مناطق واردکننده و صادرکننده."
+   ],
+   "terms": [
+    [
+     "Precautionary Oil Demand Shock",
+     "قیمت واقعی نفت نسبت به متغیرهای بنیادی اقتصادی درون‌زا (endogenous) است."
+    ],
+    [
+     "Stagflation",
+     "یک وضعیت اقتصادی که با تورم بالا، رشد اقتصادی کند و بیکاری بالا به طور هم‌زمان توصیف می‌شود."
+    ],
+    [
+     "Endogenous Commodity Pricing",
+     "قیمت واقعی نفت نسبت به متغیرهای بنیادی اقتصادی درون‌زا (endogenous) است."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی شۆکەکانی وزە: نایەکسانیی کەرتەکانی پشک لە سەردەمی بەرزیی داھاتی سووددا (High Yield)",
+   "dek": "چوارچێوەیەکی پێکھاتەیی بۆ ھەڵسەنگاندنی لاوازیی کەرتەکانی پشک لە کاتی بەرزبوونەوەی جیۆپۆلەتیکیی نەوت کاتێک داھاتی بۆندەکان لە ئاستێکی بەرزدا دەمێننەوە.",
+   "sections": [
+    {
+     "h": "واقیعی ئێستای بازاڕ: بەرزبوونەوەی نرخی وزە لە ژینگەیەکی داھاتی سوودی 5%",
+     "t": [
+      "پێوەرەکانی نەوتی خاو لە ماوەی دانیشتنەکانی ئەم دواییەی بازاڕکردندا ڕووبەڕووی گوشارێکی توندی بەرزبوونەوە بوونەتەوە. نەوتی خاوی Brent لە 22ی کانوونی یەکەمی 2026 گەیشتە 93.9 USD بۆ هەر بەرمیلێک، کە دەستکەوتێکی ھەفتانەی بە ڕێژەی 12.9% تۆمار کرد، لە کاتێکدا نەوتی خاوی WTI بۆ 84.34 USD بۆ هەر بەرمیلێک بەرزبووەوە. ئەم جووڵەیەی نرخی وزە ھاوکاتە لەگەڵ ژینگەیەکی بەرزی ڕێژەی سوود، کە تێیدا داھاتی سوودی بۆندی 10 ساڵەی گەنجینەی ئەمریکا US 10-year Treasury لە 5.01% جێگیرە.",
+      "گرژییە جیۆپۆلەتیکییەکان لە ڕێڕەوە سەرەکییەکانی وزەدا هۆکاری سەرەکیی ئەم پاداشتی مەترسییەن (risk premium). هێرشێکی فڕۆکەی بێفڕۆکەوان لە ناوچەی بەتحای پارێزگای زیقار لە عێراق، ئۆتۆمبێلێکی لەسەر ڕێگای خێرای نێوان بەغدا و بەسرە کردە ئامانج، کە بووە هۆی کوژرانی چوار کەس، لەنێویاندا فەرماندەیەکی باڵای کەتائیبی حیزبوڵڵا. هاوکات، کۆمپانیای QatarEnergy گرێبەست بۆ کڕینی لە نێوان 7 بۆ 10 ملیۆن تۆن لە ساڵێکدا لە گازی سروشتیی شلی ئەمریکی دەکات بۆ هەمەجۆرکردنی هێڵەکانی دابینکردن و کەمکردنەوەی ئەو مەترسییانەی پەیوەستن بە گەرووی هورمزەوە.",
+      "داینامیکییەکانی ئابووریی گەورە (ماکرۆئابووری) شیکارییەکانی نرخی پشک زیاتر ئاڵۆز دەکەن. داتاکانی بازاڕی پێشبینی لە Kalshi ئەگەری 83.1% نیشان دەدەن بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی لەلایەن Federal Reserve لە کۆبوونەوەی کانوونی دووەمی 2027. لە لایەکی ترەوە، متمانەی بەکاربەری ئەمریکی لە مانگی کانوونی یەکەمدا بۆ 92.2 دابەزی لە کاتێکدا لە تشرینی دووەمدا 102.4 بوو، لە کاتێکدا پێشبینییەکانی هەڵاوسانی خەرجییەکانی بەکاربردنی کەسی (PCE) لە ئاستی 3.7%ی ساڵانەدا جێگیرە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی کیلیان: خستنەڕوو، داخوازیی گشتی، و شۆکەکانی خۆپارێزی",
+     "t": [
+      "شیکارییە تەقلیدییەکانی بازاڕ زۆرجار وەک ڕووداوێکی ماکرۆئابووریی هاوشێوە مامەڵە لەگەڵ هەموو بەرزبوونەوەیەکی نرخی نەوتی خاودا دەکەن. لەگەڵ ئەوەشدا، توێژینەوە ئابوورییە پێکهاتەییەکان دەیسەلمێنن کە نرخی ڕاستەقینەی نەوت لە ناخەوە پەیوەستە (endogenous) بە دۆخی ماکرۆئابووریی جیهانییەوە، ئەمەش پێویستی بە مۆدێلی پێکهاتەیی هەیە بۆ جیاکردنەوەی هۆکارە دیاریکراوەکانی پشتبەستوو بە هەڵبەز و دابەزی نرخ (volatility).",
+      "چەقبەستوویی هەڵاوسان (Stagflation) زاراوەیەکە کە لە ساڵانی 1960دا لەلایەن سیاسەتمەداری بەریتانی Iain Macleod باو کرایەوە و پێدەچێت خۆی داینابێت، بۆ وەسفکردنی هەڵاوسانی بەرز، گەشەی ئابووریی چەقبەستوو، و بێکاریی بەرز، کە بە شێوەیەکی بەرچاو لە کاتی داخرانی نۆکەندی سوێس (1967–1975) و قەیرانی نەوتی 1973دا دەرکەوت."
+     ]
+    },
+    {
+     "h": "توێژینەوەی ئەزموونی: هەستیاریی نایەکسانی کەرتەکان بۆ بەرزبوونەوەی نرخی نەوت",
+     "t": [
+      "توێژینەوەکان دەریدەخەن کە لە ناوەڕاستی هەشتاکانی سەدەی ڕابردووەوە نەرمی نرخی کورتخایەن بۆ داخوازیی نەوت بە شێوەیەکی بەرچاو دابەزیوە. لە ئەنجامدا، کورتهێنانی بەرهەمهێنانی نەوت بە هەمان قەبارە پەیوەستە بە کاردانەوەیەکی بەهێزتری نرخەکانی نەوت بە تێپەڕبوونی کات، لە کاتێکدا بەرزبوونەوەیەکی هاوشێوەی نرخی نەوت کاریگەریی کەمتری لەسەر ئاستی بەرهەمهێنان هەیە.",
+      "کارە ئەزموونییەکان دەیسەلمێنن کە کاریگەریی ماکرۆئابووریی گۆڕانکارییەکانی نرخی نەوت ناهێڵییە (non-linear)، بە جۆرێک بەرزبوونەوەی نرخی نەوت کاریگەرییەکی گەورەتری لەسەر گەشەی GDP هەیە بە بەراورد بە دابەزینی نرخی نەوت. کاریگەرییە نیشتمانییەکان جیاوازن؛ بەریتانیا بە شێوەیەکی نەرێنی کاریگەر دەبێت بە بەرزبوونەوەی نرخی نەوت و نەرویج سوودی لێ دەبینێت.",
+      "لە بازاڕەکانی پشکدا، هەڵسەنگاندنی کەرتەکان بە توندی جیاواز دەبێت بەپێی بەرکەوتنیان بە تێچووی کەرەستە سەرەتاییەکان و هەستیارییان بەرامبەر بە ڕێژەی داشکاندن (discount rate). تێچووی بەرزی کەرەستەی وزە دەبێتە هۆی کەمکردنەوەی قازانجی پەراوێزی (profit margins) بۆ کەرتەکانی پیشەسازی و بەکاربەر، لە کاتێکدا بەرزبوونەوەی ڕێژەی سوودی بنەڕەتی پاداشتی مەترسیی پشک (equity risk premiums) لە سەرجەم سەروەتە گەشەسەندووە درێژخایەنەکاندا دەسڕێتەوە."
+     ]
+    },
+    {
+     "h": "پەیڕەوکردنی شیکاریی پێکهاتەیی بۆ نەوتی Brent بە 94$ و US10Y بە 5.01%ی ئەمڕۆ",
+     "t": [
+      "پەیڕەوکردنی شیکاریی پێکهاتەیی بۆ نرخەکانی ئێستا پێویستی بە هەڵسەنگاندنی ئەدای پشکەکانە بەرامبەر بە داھاتی سوودی بۆندەکان (fixed income yields). لە 21ی کانوونی یەکەمی 2026، پێنوێنی S&P 500 داخستنی ڕۆژانەی لە 7349.16 تۆمار کرد بە دەستکەوتێکی هەفتانەی 5.22%، لە کاتێکدا Nasdaq 100 لە 27897.92 داخرا بە دەستکەوتێکی هەفتانەی 7.5%.",
+      "لە ماوەی ئەم قۆناغەدا، Nasdaq 100 بە ڕێژەی 2.28 خاڵی سەدی لە ماوەی یەک هەفتەدا پێش S&P 500 کەوت، بە پشتبەستن بە دەستکەوتی هەفتانەیان کە بە ڕیزبەندی 7.5% و 5.22% بوو.",
+      "لەگەڵ مانەوەی داھاتی سوودی بۆندی 10 ساڵەی ئەمریکا لە 5.01% و داھاتی سوودی بۆندی 30 ساڵە لە 5.409%، پێویستە هەڵسەنگاندنی پشکەکان ڕێژەی داشکاندنی بەرزتر لەگەڵ بەرزبوونەوەی خەرجیی سووتەمەنی لەخۆبگرن. کاتێک داخوازیی خۆپارێزی نرخی نەوتی خاو بەرەو سەرەوە دەبات، ئەو کەرتانەی توانای گواستنەوەی تێچووی وزەیان بۆ بەکاربەری کۆتایی نییە، تووشی داڕمانی پەراوێزی قازانج دەبن."
+     ]
+    },
+    {
+     "h": "نموونەی پڕاکتیکی: داڕشتنی پەرژینی کەرتەکان لە ڕێگەی Long/Short لە کاتی ناجێگیریی نەوتدا",
+     "t": [
+      "بازرگانان دەتوانن نرخی بنەڕەتیی کاڵاکان و سنووری مەترسیی پۆرتفۆلیۆ هەژمار بکەن بۆ بەڕێوەبردنی بەرکەوتەی کەرتەکان لە کاتی ناجێگیریی (volatility) بازاڕی وزەدا.",
+      "پێش بەرزبوونەوەی هەفتانەی ئەم دواییە بە ڕێژەی 12.9%، نەوتی خاوی Brent بە نرخی بنەڕەتیی 83.17 USD بۆ هەر بەرمیلێک مامەڵەی پێوە دەکرا، کە لەسەر بنەمای داخستنی ڕۆژانەی بە نرخی 93.9 USD بۆ هەر بەرمیلێک هەژمار کراوە.",
+      "دابەشکردنی ئەم بودجەیە بەسەر سنووری ڕاگرتنی زیان (stop-loss) بە ڕێژەی 4.0%، قەبارەی پۆزیشنی ئامانجدار بە بڕی 37500 USD دەستەبەر دەکات.",
+      "قەبارەی پۆزیشنەکان بە شێوەیەکی داینامیکی بگونجێنە لەگەڵ گۆڕانی داھاتی سوودی بنەڕەتی و هەڵبەز و دابەزی کاڵاکان، تاوەکو مەترسیی گشتیی پۆرتفۆلیۆ لەناو سنوورە دیاریکراوەکاندا بمێنێتەوە."
+     ]
+    },
+    {
+     "h": "لیستی پشکنینی بەڕێوەبردنی مەترسی و هەڵە باوەکان لە سەردەمی شۆکی وزەدا",
+     "t": [
+      "بەڕێوەبردنی مەترسی لە کاتی شۆکەکانی خستنەڕووی خۆپارێزیدا، پێویستی بە جیاکردنەوەی گەشەی داخوازیی بنەڕەتی هەیە لە پاداشتی مەترسیی جیۆپۆلەتیکی.",
+      "وا گریمانەکردنی ئەوەی کە هەموو بەرزبوونەوەیەکی نەوتی خاو ڕەنگدانەوەی گەشەی بەهێزی ئابووریی جیهانییە، دەکرێت ببێتە هۆی بەرکەوتنی نادروستی کەرتەکان لە کاتی پەککەوتنی لایەنی خستنەڕوودا."
+     ]
+    }
+   ],
+   "checklist": [
+    "دیاری بکە ئایا جووڵەی نرخی نەوت لە داخوازیی گشتیی جیهانییەوە سەرچاوە دەگرێت، یان پەککەوتنی فیزییکیی دابینکردن، یاخود کۆکردنەوەی خۆپارێزیی جیۆپۆلەتیکی.",
+    "چاودێریی داھاتی سوودی بۆندی 10 ساڵەی گەنجینەی ئەمریکا بکە بەراورد بە داھاتی سوودی قازانجی پشکەکان بۆ هەڵسەنگاندنی گوشارەکانی ڕێژەی داشکاندن لە سەرجەم کەرتەکاندا.",
+    "پێکهاتەی تێچووی کۆمپانیاکان هەڵبسەنگێنە لە ڕێگەی جیاکردنەوەی بەکاربەرانی پوختی وزە لە بەرهەمهێنەرانی وزە لە لیستەکانی چاودێریتدا.",
+    "قەبارەی پۆزیشنەکانی پۆرتفۆلیۆ سەرلەنوێ هەژمار بکەرەوە بە بەکارهێنانی هەڵبەز و دابەزی ناڕاستەوخۆی (implied volatility) ئێستا بۆ هێشتنەوەی مەترسیی مامەڵە لەناو سنوورە دیاریکراوەکانی ڕێژەی سەدیدا."
+   ],
+   "mistakes": [
+    "مامەڵەکردن لەگەڵ هەموو بەرزبوونەوەیەکی نرخی نەوت وەک نیشانەی بەهێزیی ئابووری، کە ئەمەش چاوپۆشی دەکات لە داخوازیی خۆپارێزی کە بەهۆی مەترسیی جیۆپۆلەتیکییەوە دروست دەبێت.",
+    "پشتگوێخستنی ژینگەی بنەڕەتیی داھاتی سوودی بێ مەترسی (risk-free yield)، کە دەتوانێت گوشارەکانی هەڵسەنگاندنی پشک لە کاتی شۆکی کاڵاکاندا زیاتر بکات.",
+    "گریمانەکردنی کاردانەوەی هاوشێوەی بازاڕی پشک بەرامبەر بە بەرزبوونەوە و دابەزینی نرخی کاڵاکان لە سەرجەم ناوچە هاوردەکار و هەناردەکارەکاندا."
+   ],
+   "terms": [
+    [
+     "Precautionary Oil Demand Shock",
+     "نرخی ڕاستەقینەی نەوت لە ناخەوە پەیوەستە (endogenous) بە بنەما ئابوورییەکانەوە."
+    ],
+    [
+     "Stagflation",
+     "دۆخێکی ئابوورییە کە تایبەتمەندە بە بوونی هاوکاتی هەڵاوسانی بەرز، گەشەی ئابووریی خاو، و بێکاریی بەرز."
+    ],
+    [
+     "Endogenous Commodity Pricing",
+     "نرخی ڕاستەقینەی نەوت لە ناخەوە پەیوەستە (endogenous) بە بنەما ئابوورییەکانەوە."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 5.01 on 2026-12-21; change over 1 day: 0.62%; change over 1 week: 3.11%; change over 1 month: -0.83%; change over 1 year: 21.72%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T09:08:37+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "WTI crude oil — WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "WTI crude oil (USD/bbl), source WTI crude oil · Yahoo Finance: daily close 84.34 on 2026-12-22; change over 1 day: 2.93%; change over 1 week: 10.86%; change over 1 month: 0.43%; change over 1 year: 48.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T09:08:37+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Brent crude oil — Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Brent crude oil (USD/bbl), source Brent crude oil · Yahoo Finance: daily close 93.9 on 2026-12-22; change over 1 day: 3.63%; change over 1 week: 12.9%; change over 1 month: 1.44%; change over 1 year: 55.28%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T09:08:38+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Qatar’s hedge against Hormuz, and the opportunity beyond it",
+   "url": "https://www.aljazeera.com/opinions/2026/12/23/qatars-hedge-against-hormuz-and-the-opportunity-beyond-it?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-23",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-23T07:23: Qatar’s hedge against Hormuz, and the opportunity beyond it. The article's own text: Buying US LNG can help Qatar diversify supplies, but long-term economic resilience requires investing beyond gas. x whatsapp-stroke copylink google Add Al Jazeera on Google info Qatar Energy's operating facilities on March 3, 2026, in Ras Laffan Industrial City [Getty Images] Since the start of the US-Israel war on Iran, Qatar has had to adapt its energy strategy. At the Doha Forum on December 5, Saad Sherida al-Kaabi, Qatar’s energy minister and head of QatarEnergy, said the crisis had “only expedited our diversification plans”. QatarEnergy now intends to contract another 7 to 10 million tonnes a year of US liquefied natural gas (LNG), on top of up to 7 million tonnes a year it agreed with Cheniere and Woodside in October. It may seem odd for the world’s biggest LNG seller to become one of its biggest buyers. Al-Kaabi’s answer is that this makes QatarEnergy the world’s largest LNG trader. All of Qatar’s own LNG exports must leave through the Strait of Hormuz. US cargoes loaded on the US Gulf Coast, by contrast, reach Europe and Asia without going near the strait. Qatar has spent years building the tools to exploit this and hedge against its dependence on the strait. QatarEnergy’s trading arm handled about 10 million tonnes a year in 2025, more than half of it from other producers, and al-Kaabi set an ambition of trading 30 to 40 million tonnes of non-Qatari LNG by 2030.…",
+   "checked": {
+    "at": "2026-12-23T09:09:18+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Iran blames US for Iraq strike that killed three Iranians and an Iraqi",
+   "url": "https://www.aljazeera.com/news/2026/12/22/iran-blames-us-for-iraq-strike-that-kills-three-iranians-and-an-iraqi?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-22T10:54: Iran blames US for Iraq strike that killed three Iranians and an Iraqi. The article's own text: Tehran accuses US of carrying out attack on a vehicle in Dhi Qar as Iraq’s prime minister orders an investigation. x whatsapp-stroke copylink google Add Al Jazeera on Google info A member of the Iraqi security forces stands in front of a poster depicting former Iranian Supreme Leader Ali Khamenei at the entrance to the town of Jurf al-Sakhar [File: Hadi Mizban/AP] By Al Jazeera Staff Published On 22 Dec 2026 22 Dec 2026 Iran has blamed the United States for a drone attack on a vehicle in southern Iraq that killed three Iranians and a commander in the Iraqi armed group Kataib Hezbollah as the Iranian security chief promises a “painful revenge”. In a statement on Tuesday, Iran’s Ministry of Foreign Affairs accused the US of carrying out a “terrorist attack” and a “blatant violation of Iraq’s sovereignty and national authority”. The ministry said Iran would “use all available means and capabilities to defend its rights and interests” against the US and “its accomplices” and called for an immediate investigation into all aspects of the attack on Monday night. The statement also said the strike showed the need to strengthen “the defence and military capabilities of the region’s nations” to confront the US and Israel. Mohsen Rezaei, secretary of Iran’s Supreme National Security Council, charged on X that Iran’s enemies had turned to “hasty assassinations” after being defeated on…",
+   "checked": {
+    "at": "2026-12-23T09:09:19+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Iraq orders probe after ‘flagrant violation’ drone strike kills four",
+   "url": "https://www.aljazeera.com/news/2026/12/21/iraq-orders-probe-after-flagrant-violation-drone-strike-kills-four?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-21",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-21T23:35: Iraq orders probe after ‘flagrant violation’ drone strike kills four. The article's own text: Iraq’s PM al-Zaidi called the attack a ‘flagrant violation’ of international law and ordered an immediate investigation. x whatsapp-stroke copylink google Add Al Jazeera on Google info Iraqi security forces stand guard as supporters of the Iran-aligned armed group Kataib Hezbollah gather in Baghdad, Iraq, on Monday to protest against an air strike in southern Iraq [Hadi Mizban/AP Photo] By Leila Minkara Published On 21 Dec 2026 21 Dec 2026 Four people have been killed in a drone attack targeting a civilian vehicle in Iraq’s southern Dhi Qar province, according to Iraqi authorities and the Iran-aligned armed group Kataib Hezbollah, prompting Baghdad to order an immediate investigation and Tehran to demand an official explanation. The strike on Monday evening caused the vehicle to catch fire in the al-Batha district on a highway linking the capital, Baghdad, to Basra, killing a senior commander of Kataib Hezbollah, a security source told Al Jazeera. Kataib Hezbollah later confirmed in a statement that four of its fighters were killed in the strike, identifying them as Abu al-Mujtaba, Mojtaba Azimi, Youssef Bourseh and Mustafa Siraj. Blaming the “Zionist-American enemy” for the attack, the group said the “heinous crime” placed “everyone before their national and historical responsibility to safeguard the country’s sovereignty, protect its skies and defend its dignity”. Iran’s…",
+   "checked": {
+    "at": "2026-12-23T09:09:19+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-23",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 83.1, \"hold\": 14.4, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 60.7, \"hold\": 34.5, \"cut 25bp\": 2.9}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-23T09:09:18+00:00",
+    "status": 429
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+   "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-22",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-22T08:42: 10-year yield remains above 5% as investors look ahead to a key inflation gauge. The article's own text: U.S. Treasury yields were little changed on Tuesday as investors looked ahead to a key inflation gauge amid a holiday-shortened trading week. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu The 10-year Treasury note yield rose less than 1 basis point to 5.011%. The 30-year Treasury bond yield was up less than 1 basis point at 5.409%. The 2-year Treasury note yield was down less than 1 basis point to 4.848%. One basis point is equal to 0.01%, and yields and prices move in opposite directions. Wednesday will bring November's personal consumption expenditures index, the Federal Reserve's preferred inflation gauge, which investors will watch closely for clues on the central bank's future monetary policy. Economists polled by Dow Jones are expecting headline PCE to show a flat month-over-month reading but a year-over-year gain of 3.7%. The Fed is widely expected to hike rates with traders pricing in an 85% chance of a quarter-percentage-point hike in January, bringing the Fed funds target range to 4.25% to 4.5%, according to the CME FedWatch Tool . Investors assessed the latest consumer confidence reading on Tuesday, which showed a weakening to 92.2 in December from 102.4 in November, according to The…",
+   "checked": {
+    "at": "2026-12-23T09:09:19+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Oil Price Shocks: Causes and Consequences",
+   "url": "https://doi.org/10.1146/annurev-resource-083013-114701",
+   "publisher": "Annual Review of Resource Economics",
+   "authors": [
+    "Lutz Kilian"
+   ],
+   "date": "2014",
+   "cited_by": 456,
+   "excerpt": "Research on oil markets conducted during the last decade has challenged long-held beliefs about the causes and consequences of oil price shocks. As the empirical and theoretical models used by economists have evolved, so has our understanding of the determinants of oil price shocks and of the interaction between oil markets and the global economy. Some of the key insights are that the real price of oil is endogenous with respect to economic fundamentals and that oil price shocks do not occur ceteris paribus. As a result, one must explicitly account for the demand and supply shocks underlying oil price shocks when studying their transmission to the domestic economy. Disentangling cause and effect in the relationship between oil prices and the economy requires structural models of the global economy including the oil market.",
+   "checked": {
+    "at": "2026-12-23T09:09:20+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Stagflation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Stagflation",
+   "date": "2026-10-29",
+   "excerpt": "Stagflation is the combination of high inflation, stagnant economic growth, and elevated unemployment. The term stagflation, a portmanteau of \"stagnation\" and \"inflation\", was popularized and probably coined by British politician Iain Macleod in the 1960s, during a period of economic distress in the United Kingdom. It gained broader recognition in the 1970s after a series of global economic shocks, such as the closure of the Suez Canal (1967–1975) and the 1973 oil crisis, which disrupted supply chains and led to rising prices and slowing growth. Stagflation challenges traditional economic theories, which suggest that inflation and unemployment are inversely related, as depicted by the Phillips Curve.",
+   "checked": {
+    "at": "2026-12-23T09:09:19+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Time-Varying Effects of Oil Supply Shocks on the US Economy",
+   "url": "https://doi.org/10.1257/mac.5.4.1",
+   "publisher": "American Economic Journal: Macroeconomics",
+   "authors": [
+    "Christiane J.S. Baumeister",
+    "Gert Peersman"
+   ],
+   "date": "2013",
+   "cited_by": 691,
+   "excerpt": "Using time-varying BVARs, we find a substantial decline in the short-run price elasticity of oil demand since the mid-1980s. This finding helps explain why an oil production shortfall of the same magnitude is associated with a stronger response of oil prices and more severe macroeconomic consequences over time, while a similar oil price increase is associated with smaller output effects. Oil supply shocks also account for a smaller fraction of real oil price variability in more recent periods, in contrast to oil demand shocks. The overall effects of oil supply disruptions on the US economy have, however, been modest. (JEL E31, E32, Q41, Q43)",
+   "checked": {
+    "at": "2026-12-23T09:09:20+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Oil price shocks and real GDP growth: empirical evidence for some OECD countries",
+   "url": "https://doi.org/10.1080/0003684042000281561",
+   "publisher": "Applied Economics",
+   "authors": [
+    "Rebeca Jiménez‐Rodríguez",
+    "Marcelo Sánchez"
+   ],
+   "date": "2005",
+   "cited_by": 1052,
+   "excerpt": "This study assesses empirically the effects of oil price shocks on the real economic activity of the main industrialized countries. Multivariate VAR analysis is carried out using both linear and non-linear models. The latter category includes three approaches employed in the literature, namely, the asymmetric, scaled and net specifications. Evidence of a non-linear impact of oil prices on real GDP is found. In particular, oil price increases are found to have an impact on GDP growth of a larger magnitude than that of oil price declines, with the latter being statistically insignificant in most cases. Among oil importing countries, oil price increases are found to have a negative impact on economic activity in all cases but Japan. Moreover, the effect of oil shocks on GDP growth differs between the two oil exporting countries in the sample, with the UK being negatively affected by an oil price increase and Norway benefiting from it.",
+   "checked": {
+    "at": "2026-12-23T09:09:20+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T09:08:36+00:00",
+    "status": 200
+   },
+   "n": 13
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 27897.92 on 2026-12-21; change over 1 day: 0.26%; change over 1 week: 7.5%; change over 1 month: 5.21%; change over 1 year: 11.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T09:08:37+00:00",
+    "status": 200
+   },
+   "n": 14
+  }
+ ],
+ "words": 806,
+ "read_min": 4,
+ "check": {
+  "supported": 20,
+  "partial": 7,
+  "unsupported": 1,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.5-flash-lite": 4,
+  "gemini-3.5-flash": 2,
+  "gemini-3.6-flash": 3,
+  "gemini-flash-latest": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "OIL",
+    "name": "WTI oil",
+    "unit": "USD/bbl",
+    "source": "FRED DCOILWTICO",
+    "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+    "pts": [
+     [
+      "2026-06-24",
+      71.92
+     ],
+     [
+      "2026-06-25",
+      69.23
+     ],
+     [
+      "2026-06-28",
+      70.75
+     ],
+     [
+      "2026-06-29",
+      69.5
+     ],
+     [
+      "2026-06-30",
+      68.58
+     ],
+     [
+      "2026-07-01",
+      68.69
+     ],
+     [
+      "2026-07-05",
+      68.55
+     ],
+     [
+      "2026-07-06",
+      70.44
+     ],
+     [
+      "2026-07-07",
+      73.52
+     ],
+     [
+      "2026-07-08",
+      72.08
+     ],
+     [
+      "2026-07-09",
+      71.41
+     ],
+     [
+      "2026-07-12",
+      78.14
+     ],
+     [
+      "2026-07-13",
+      79.34
+     ],
+     [
+      "2026-07-14",
+      79.6
+     ],
+     [
+      "2026-07-15",
+      78.95
+     ],
+     [
+      "2026-07-16",
+      82.49
+     ],
+     [
+      "2026-07-19",
+      83.23
+     ],
+     [
+      "2026-07-20",
+      84.91
+     ],
+     [
+      "2026-07-21",
+      86.83
+     ],
+     [
+      "2026-07-22",
+      92.19
+     ],
+     [
+      "2026-07-23",
+      89.31
+     ],
+     [
+      "2026-07-26",
+      82.61
+     ],
+     [
+      "2026-07-27",
+      79.26
+     ],
+     [
+      "2026-07-28",
+      84.46
+     ],
+     [
+      "2026-07-29",
+      83.59
+     ],
+     [
+      "2026-07-30",
+      84.67
+     ],
+     [
+      "2026-08-02",
+      80.34
+     ],
+     [
+      "2026-08-03",
+      75.77
+     ],
+     [
+      "2026-08-04",
+      75.22
+     ],
+     [
+      "2026-08-05",
+      77.29
+     ],
+     [
+      "2026-08-06",
+      78.18
+     ],
+     [
+      "2026-08-09",
+      82.13
+     ],
+     [
+      "2026-08-10",
+      83.2
+     ],
+     [
+      "2026-08-11",
+      83.27
+     ],
+     [
+      "2026-08-12",
+      81.25
+     ],
+     [
+      "2026-08-13",
+      82.4
+     ],
+     [
+      "2026-08-16",
+      84.5
+     ],
+     [
+      "2026-08-17",
+      84.94
+     ],
+     [
+      "2026-08-18",
+      85.83
+     ],
+     [
+      "2026-08-19",
+      87.83
+     ],
+     [
+      "2026-08-20",
+      87.06
+     ],
+     [
+      "2026-08-23",
+      85.01
+     ],
+     [
+      "2026-08-24",
+      82.36
+     ],
+     [
+      "2026-08-25",
+      82.23
+     ],
+     [
+      "2026-08-26",
+      83.53
+     ],
+     [
+      "2026-08-27",
+      83.4
+     ],
+     [
+      "2026-08-30",
+      85.76
+     ],
+     [
+      "2026-08-31",
+      90.22
+     ],
+     [
+      "2026-09-01",
+      91.01
+     ],
+     [
+      "2026-09-02",
+      91.3
+     ],
+     [
+      "2026-09-03",
+      91.48
+     ],
+     [
+      "2026-09-07",
+      93.03
+     ],
+     [
+      "2026-09-08",
+      96.05
+     ],
+     [
+      "2026-09-09",
+      102.48
+     ],
+     [
+      "2026-09-10",
+      100.05
+     ],
+     [
+      "2026-09-13",
+      101.39
+     ],
+     [
+      "2026-09-14",
+      105.83
+     ],
+     [
+      "2026-09-15",
+      102.43
+     ],
+     [
+      "2026-09-16",
+      101.91
+     ],
+     [
+      "2026-09-17",
+      100.3
+     ],
+     [
+      "2026-09-20",
+      95.78
+     ],
+     [
+      "2026-09-21",
+      94.59
+     ],
+     [
+      "2026-09-22",
+      92.16
+     ],
+     [
+      "2026-09-23",
+      94.61
+     ],
+     [
+      "2026-09-24",
+      92.41
+     ],
+     [
+      "2026-09-27",
+      92.6
+     ],
+     [
+      "2026-09-28",
+      89.38
+     ],
+     [
+      "2026-09-29",
+      90.42
+     ],
+     [
+      "2026-09-30",
+      92.87
+     ],
+     [
+      "2026-10-01",
+      91.11
+     ],
+     [
+      "2026-10-04",
+      89.43
+     ],
+     [
+      "2026-10-05",
+      89.44
+     ],
+     [
+      "2026-10-06",
+      88.28
+     ],
+     [
+      "2026-10-07",
+      91.49
+     ],
+     [
+      "2026-10-08",
+      91.85
+     ],
+     [
+      "2026-10-11",
+      93.74
+     ],
+     [
+      "2026-10-12",
+      94.14
+     ],
+     [
+      "2026-10-13",
+      95.09
+     ],
+     [
+      "2026-10-14",
+      97.97
+     ],
+     [
+      "2026-10-15",
+      101.41
+     ],
+     [
+      "2026-10-18",
+      103.66
+     ],
+     [
+      "2026-10-19",
+      101.79
+     ],
+     [
+      "2026-10-20",
+      97.15
+     ],
+     [
+      "2026-10-21",
+      99.47
+     ],
+     [
+      "2026-10-22",
+      103.27
+     ],
+     [
+      "2026-10-25",
+      101.76
+     ],
+     [
+      "2026-10-26",
+      99.9
+     ],
+     [
+      "2026-10-27",
+      102.78
+     ],
+     [
+      "2026-10-28",
+      102.0
+     ],
+     [
+      "2026-10-29",
+      104.12
+     ],
+     [
+      "2026-11-02",
+      96.46
+     ],
+     [
+      "2026-11-03",
+      96.09
+     ],
+     [
+      "2026-11-04",
+      88.12
+     ],
+     [
+      "2026-11-05",
+      90.52
+     ],
+     [
+      "2026-11-06",
+      90.83
+     ],
+     [
+      "2026-11-09",
+      86.85
+     ],
+     [
+      "2026-11-10",
+      86.04
+     ],
+     [
+      "2026-11-11",
+      86.53
+     ],
+     [
+      "2026-11-12",
+      88.74
+     ],
+     [
+      "2026-11-13",
+      88.56
+     ],
+     [
+      "2026-11-16",
+      85.72
+     ],
+     [
+      "2026-11-17",
+      86.01
+     ],
+     [
+      "2026-11-18",
+      83.26
+     ],
+     [
+      "2026-11-19",
+      83.21
+     ],
+     [
+      "2026-11-20",
+      83.98
+     ],
+     [
+      "2026-11-23",
+      80.17
+     ],
+     [
+      "2026-11-24",
+      82.05
+     ],
+     [
+      "2026-11-25",
+      83.68
+     ],
+     [
+      "2026-11-27",
+      83.08
+     ],
+     [
+      "2026-11-30",
+      82.4
+     ],
+     [
+      "2026-12-01",
+      86.41
+     ],
+     [
+      "2026-12-02",
+      86.99
+     ],
+     [
+      "2026-12-03",
+      84.36
+     ],
+     [
+      "2026-12-04",
+      83.15
+     ],
+     [
+      "2026-12-07",
+      81.59
+     ],
+     [
+      "2026-12-08",
+      82.29
+     ],
+     [
+      "2026-12-09",
+      82.01
+     ],
+     [
+      "2026-12-10",
+      81.91
+     ],
+     [
+      "2026-12-11",
+      77.2
+     ],
+     [
+      "2026-12-14",
+      77.52
+     ],
+     [
+      "2026-12-15",
+      76.08
+     ],
+     [
+      "2026-12-16",
+      78.34
+     ],
+     [
+      "2026-12-17",
+      81.51
+     ],
+     [
+      "2026-12-18",
+      81.25
+     ],
+     [
+      "2026-12-21",
+      81.94
+     ],
+     [
+      "2026-12-22",
+      84.34
+     ]
+    ]
+   },
+   {
+    "id": "BRENT",
+    "name": "Brent crude oil",
+    "unit": "USD/bbl",
+    "source": "Brent crude oil · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      75.26
+     ],
+     [
+      "2026-06-25",
+      71.99
+     ],
+     [
+      "2026-06-28",
+      73.15
+     ],
+     [
+      "2026-06-29",
+      72.92
+     ],
+     [
+      "2026-06-30",
+      71.57
+     ],
+     [
+      "2026-07-01",
+      71.8
+     ],
+     [
+      "2026-07-05",
+      71.99
+     ],
+     [
+      "2026-07-06",
+      74.16
+     ],
+     [
+      "2026-07-07",
+      78.02
+     ],
+     [
+      "2026-07-08",
+      76.3
+     ],
+     [
+      "2026-07-09",
+      76.01
+     ],
+     [
+      "2026-07-12",
+      83.3
+     ],
+     [
+      "2026-07-13",
+      84.73
+     ],
+     [
+      "2026-07-14",
+      84.95
+     ],
+     [
+      "2026-07-15",
+      84.23
+     ],
+     [
+      "2026-07-16",
+      88.1
+     ],
+     [
+      "2026-07-19",
+      89.22
+     ],
+     [
+      "2026-07-20",
+      91.01
+     ],
+     [
+      "2026-07-21",
+      94.07
+     ],
+     [
+      "2026-07-22",
+      100.69
+     ],
+     [
+      "2026-07-23",
+      96.78
+     ],
+     [
+      "2026-07-26",
+      88.36
+     ],
+     [
+      "2026-07-27",
+      84.09
+     ],
+     [
+      "2026-07-28",
+      90.74
+     ],
+     [
+      "2026-07-29",
+      89.03
+     ],
+     [
+      "2026-07-30",
+      90.12
+     ],
+     [
+      "2026-08-02",
+      83.77
+     ],
+     [
+      "2026-08-03",
+      79.36
+     ],
+     [
+      "2026-08-04",
+      79.45
+     ],
+     [
+      "2026-08-05",
+      82.49
+     ],
+     [
+      "2026-08-06",
+      83.55
+     ],
+     [
+      "2026-08-09",
+      87.72
+     ],
+     [
+      "2026-08-10",
+      88.91
+     ],
+     [
+      "2026-08-11",
+      88.98
+     ],
+     [
+      "2026-08-12",
+      87.07
+     ],
+     [
+      "2026-08-13",
+      88.52
+     ],
+     [
+      "2026-08-16",
+      90.87
+     ],
+     [
+      "2026-08-17",
+      91.02
+     ],
+     [
+      "2026-08-18",
+      91.62
+     ],
+     [
+      "2026-08-19",
+      93.78
+     ],
+     [
+      "2026-08-20",
+      94.39
+     ],
+     [
+      "2026-08-23",
+      92.17
+     ],
+     [
+      "2026-08-24",
+      88.58
+     ],
+     [
+      "2026-08-25",
+      87.84
+     ],
+     [
+      "2026-08-26",
+      89.7
+     ],
+     [
+      "2026-08-27",
+      89.31
+     ],
+     [
+      "2026-08-30",
+      90.49
+     ],
+     [
+      "2026-08-31",
+      94.65
+     ],
+     [
+      "2026-09-01",
+      95.63
+     ],
+     [
+      "2026-09-02",
+      95.52
+     ],
+     [
+      "2026-09-03",
+      96.28
+     ],
+     [
+      "2026-09-07",
+      97.92
+     ],
+     [
+      "2026-09-08",
+      101.21
+     ],
+     [
+      "2026-09-09",
+      107.63
+     ],
+     [
+      "2026-09-10",
+      104.61
+     ],
+     [
+      "2026-09-13",
+      105.68
+     ],
+     [
+      "2026-09-14",
+      108.75
+     ],
+     [
+      "2026-09-15",
+      105.83
+     ],
+     [
+      "2026-09-16",
+      104.82
+     ],
+     [
+      "2026-09-17",
+      103.87
+     ],
+     [
+      "2026-09-20",
+      100.34
+     ],
+     [
+      "2026-09-21",
+      99.25
+     ],
+     [
+      "2026-09-22",
+      103.08
+     ],
+     [
+      "2026-09-23",
+      106.6
+     ],
+     [
+      "2026-09-24",
+      104.32
+     ],
+     [
+      "2026-09-27",
+      105.28
+     ],
+     [
+      "2026-09-28",
+      102.59
+     ],
+     [
+      "2026-09-29",
+      103.53
+     ],
+     [
+      "2026-09-30",
+      102.31
+     ],
+     [
+      "2026-10-01",
+      102.25
+     ],
+     [
+      "2026-10-04",
+      100.32
+     ],
+     [
+      "2026-10-05",
+      100.58
+     ],
+     [
+      "2026-10-06",
+      100.2
+     ],
+     [
+      "2026-10-07",
+      104.28
+     ],
+     [
+      "2026-10-08",
+      104.72
+     ],
+     [
+      "2026-10-11",
+      106.65
+     ],
+     [
+      "2026-10-12",
+      105.69
+     ],
+     [
+      "2026-10-13",
+      106.06
+     ],
+     [
+      "2026-10-14",
+      105.92
+     ],
+     [
+      "2026-10-15",
+      109.86
+     ],
+     [
+      "2026-10-18",
+      109.55
+     ],
+     [
+      "2026-10-19",
+      108.79
+     ],
+     [
+      "2026-10-20",
+      108.82
+     ],
+     [
+      "2026-10-21",
+      113.17
+     ],
+     [
+      "2026-10-22",
+      116.72
+     ],
+     [
+      "2026-10-25",
+      115.81
+     ],
+     [
+      "2026-10-26",
+      113.88
+     ],
+     [
+      "2026-10-27",
+      115.32
+     ],
+     [
+      "2026-10-28",
+      114.88
+     ],
+     [
+      "2026-10-29",
+      117.64
+     ],
+     [
+      "2026-11-02",
+      104.77
+     ],
+     [
+      "2026-11-03",
+      103.6
+     ],
+     [
+      "2026-11-04",
+      94.62
+     ],
+     [
+      "2026-11-05",
+      98.29
+     ],
+     [
+      "2026-11-06",
+      98.32
+     ],
+     [
+      "2026-11-09",
+      92.57
+     ],
+     [
+      "2026-11-10",
+      91.49
+     ],
+     [
+      "2026-11-11",
+      92.76
+     ],
+     [
+      "2026-11-12",
+      95.82
+     ],
+     [
+      "2026-11-13",
+      95.84
+     ],
+     [
+      "2026-11-16",
+      92.44
+     ],
+     [
+      "2026-11-17",
+      93.14
+     ],
+     [
+      "2026-11-18",
+      91.95
+     ],
+     [
+      "2026-11-19",
+      91.98
+     ],
+     [
+      "2026-11-20",
+      92.57
+     ],
+     [
+      "2026-11-23",
+      89.37
+     ],
+     [
+      "2026-11-24",
+      91.4
+     ],
+     [
+      "2026-11-25",
+      94.61
+     ],
+     [
+      "2026-11-27",
+      95.44
+     ],
+     [
+      "2026-11-30",
+      95.66
+     ],
+     [
+      "2026-12-01",
+      94.79
+     ],
+     [
+      "2026-12-02",
+      95.33
+     ],
+     [
+      "2026-12-03",
+      92.94
+     ],
+     [
+      "2026-12-04",
+      91.63
+     ],
+     [
+      "2026-12-07",
+      89.89
+     ],
+     [
+      "2026-12-08",
+      90.75
+     ],
+     [
+      "2026-12-09",
+      89.7
+     ],
+     [
+      "2026-12-10",
+      90.18
+     ],
+     [
+      "2026-12-11",
+      84.77
+     ],
+     [
+      "2026-12-14",
+      84.78
+     ],
+     [
+      "2026-12-15",
+      83.17
+     ],
+     [
+      "2026-12-16",
+      86.18
+     ],
+     [
+      "2026-12-17",
+      89.66
+     ],
+     [
+      "2026-12-18",
+      90.02
+     ],
+     [
+      "2026-12-21",
+      90.61
+     ],
+     [
+      "2026-12-22",
+      93.9
+     ]
+    ]
+   },
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   }
+  ]
+ }
+}
