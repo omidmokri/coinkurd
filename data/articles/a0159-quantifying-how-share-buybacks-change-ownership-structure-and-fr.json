@@ -1,0 +1,1664 @@
+{
+ "slug": "a0159-quantifying-how-share-buybacks-change-ownership-structure-and-fr",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:51:12+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "NDX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 27897.92,
+   "chg_1d": 0.26,
+   "chg_1w": 7.5,
+   "chg_1m": 5.21,
+   "chg_1y": 11.51,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     13,
+     2
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     7
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     8,
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11,
+     12
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     10
+    ],
+    [
+     7
+    ],
+    [
+     7
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     7
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     10
+    ],
+    [
+     8,
+     5
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [
+    7
+   ],
+   [
+    7
+   ]
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    7
+   ],
+   [
+    7
+   ],
+   [
+    8
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "45.3 ÷ 12.1",
+      "result": "3.74",
+      "given": {}
+     }
+    ],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "19.12 ÷ 25 × 1000",
+      "result": "764.8",
+      "given": {
+       "million shares per billion": 1000
+      }
+     },
+     {
+      "expr": "1.135 × 1000",
+      "result": "1135",
+      "given": {
+       "million shares per billion": 1000
+      }
+     },
+     {
+      "expr": "1135 - 25",
+      "result": "1110",
+      "given": {}
+     },
+     {
+      "expr": "25 ÷ 1135 × 100",
+      "result": "2.20",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1135 × 12 ÷ 100",
+      "result": "136.2",
+      "given": {
+       "hypothetical control stake (%)": 12
+      }
+     },
+     {
+      "expr": "(1135 - 136.2) ÷ 1135 × 100",
+      "result": "88",
+      "given": {}
+     },
+     {
+      "expr": "136.2 ÷ 1110 × 100",
+      "result": "12.27",
+      "given": {}
+     },
+     {
+      "expr": "(1110 - 136.2) ÷ 1110 × 100",
+      "result": "87.73",
+      "given": {}
+     },
+     {
+      "expr": "88 - 87.73",
+      "result": "0.27",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "9.8 ÷ (100 - 2.2) × 100",
+      "result": "10.02",
+      "given": {
+       "hypothetical stake below the threshold (%)": 9.8
+      }
+     },
+     {
+      "expr": "100 - 10.02",
+      "result": "89.98",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "25 - 10",
+      "result": "15",
+      "given": {
+       "hypothetical option exercises (million shares)": 10
+      }
+     },
+     {
+      "expr": "(25 - 10) ÷ 1135 × 100",
+      "result": "1.32",
+      "given": {
+       "hypothetical option exercises (million shares)": 10
+      }
+     }
+    ],
+    [
+     {
+      "expr": "52.04 ÷ 790 × 1000",
+      "result": "65.87",
+      "given": {
+       "million shares per billion": 1000
+      }
+     },
+     {
+      "expr": "65.87 ÷ 1110 × 100",
+      "result": "5.93",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "کمی‌سازی اثر بازخرید سهام بر ساختار مالکیت و شناوری",
+   "dek": "آموزش کمی‌سازی اینکه بازخرید سهام چگونه سهم گروه‌های مالکیت را بدون خرید آن‌ها بالا می‌برد، عامل شناوری شاخص‌ها را تغییر می‌دهد و از آستانه‌های غیرخطی عبور می‌کند؛ با محاسبه روی بازخرید 19.12 میلیارد دلاری این هفته.",
+   "sections": [
+    {
+     "h": "بستر موضوع: 25 میلیون سهم در هفت روز و رکورد بازخرید شاخص S&P 500",
+     "t": [
+      "گزارش فصلی مایکرون نشان می‌دهد این شرکت بین ۹ تا ۱۷ دسامبر 25 میلیون سهم خود را به ارزش 19.12 میلیارد دلار بازخرید کرده است؛ یعنی 2.4 برابر کل 7.84 میلیارد دلاری که تا ۳ دسامبر در برنامهٔ بازخرید خرج کرده بود. این حجم حدود 2.2 درصد از نزدیک 1.135 میلیارد سهم منتشرشده است و 52.04 میلیارد دلار دیگر از مجوز بازخرید باقی مانده است.",
+      "در سطح کل بازار، بازخرید انجام‌شده در شرکت‌های S&P 500 در سه فصل نخست 2026 به 825.4 میلیارد دلار رسید و اعلام بازخرید شرکت‌های آمریکایی تا پایان نوامبر 1.59 تریلیون دلار بود که 22 درصد بیشتر از سال قبل است. شاخص S&P 500 در ۲۱ دسامبر در 7349.16 واحد و نزدیک 8.48 درصد بالاتر از یک سال پیش بسته شد.",
+      "اثر بازخرید معمولاً با «سود هر سهم» سنجیده می‌شود، اما پرسش این مقاله دیگر است: وقتی شرکت سهم را از بازار جمع می‌کند، سهم هر گروه مالکان، شناوری (Free Float) و وزن سهم در شاخص‌ها چه تغییری می‌کند؟ این پرسش در هفته‌ای مطرح است که بازترکیب سالانهٔ شاخص نزدک ۱۰۰ از ۲۱ دسامبر اجرا شد؛ شاخصی که همان روز در 27897.92 واحد بسته شد."
+     ]
+    },
+    {
+     "h": "مفهوم: بازخرید از محل شناور، تمرکز مالکیت را خودبه‌خود بالا می‌برد",
+     "t": [
+      "اگر شرکت کسر b از سهام منتشرشده را از بازار آزاد بخرد و سهام گروهی از مالکان ثابت بماند، سهم آن گروه از h به h/(1 − b) می‌رسد. سهامداران عمده بدون خرید حتی یک سهم، سهم بیشتری از شرکت پیدا می‌کنند و شناوری هم از نظر تعداد سهم و هم از نظر نسبت کاهش می‌یابد.",
+      "شاخص‌سازان شناوری را با «عامل وزن قابل سرمایه‌گذاری» (IWF) می‌سنجند: نسبت سهام شناور در دسترس به کل سهام منتشرشده. در روش S&P، سهام شرکت‌های دیگر و شرکای راهبردی، نهادهای دولتی و مدیران و اعضای هیئت‌مدیره، اگر سهم هر گروه از 10 درصد سهام منتشرشده بیشتر باشد، از شناور کسر می‌شود.",
+      "آستانه‌ها اثر بازخرید را غیرخطی می‌کنند: تغییر IWF بیش از 5 واحد درصد ناشی از رویدادهای شرکتی در اسرع وقت اعمال می‌شود، اما تغییر کمتر از آن تا بازبینی سالانه صبر می‌کند. بنابراین بازخرید می‌تواند گروهی را که زیر 10 درصد بود از آستانه عبور دهد و ناگهان وزن شاخصی سهم را کم کند."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: بازده، انگیزه و نقدشوندگی",
+     "t": [
+      "ایکنبری، لاکونیشوک و ورمالن در نمونهٔ بازخریدهای 1980 تا 1990 نشان دادند میانگین بازده غیرعادی چهارسالهٔ پس از اعلام 12.1 درصد و برای سهام ارزشی 45.3 درصد بوده است؛ یعنی بازار دست‌کم در سهام ارزشی واکنش اولیه را کمتر از حد نشان می‌دهد. پیر و ورمالن بعدها نشان دادند این ناهنجاری پایدار مانده و بازخرید پاسخی به واکنش بیش از حد بازار به اخبار بد است.",
+      "کال در «وقتی بازخرید، بازخرید نیست» نشان داد شرکت‌ها وقتی مدیران اختیار خرید سهام زیادی دارند بازخرید اعلام می‌کنند و مقدار بازخرید با کل اختیارهای قابل اعمال کارکنان رابطهٔ مثبت دارد. بنابراین بخشی از بازخرید فقط رقیق‌شدن ناشی از اعمال اختیار را خنثی می‌کند و کاهش خالص سهام، و جابه‌جایی مالکیت، کوچک‌تر از عدد اعلامی است.",
+      "هونگ، وانگ و یو شرکت را «خریدار آخرین پناه» سهم خود مدل کردند و شواهد قوی یافتند که توان بیشتر برای بازخرید هنگام افت شدید قیمت، رفتار قیمت را تغییر می‌دهد. در مقابل، میلر و مک‌کانل در بورس نیویورک هیچ شاهدی برای گسترش شکاف قیمت پیشنهادی خرید و فروش پیرامون اعلام برنامه‌های بازخرید نیافتند؛ پس کاهش شناوری لزوماً به‌سرعت در هزینهٔ معامله دیده نمی‌شود."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: پنج سنجه برای پایش اثر بازخرید",
+     "t": [
+      "سنجهٔ اول، نسبت بازخرید به سهام منتشرشده در هر دوره و به‌صورت تجمعی؛ معیار شرکت‌هایی که در نه سال از ده سال اخیر دست‌کم 1 درصد از تعداد سهامشان کاسته‌اند، نمونهٔ کاربردی این سنجه است.",
+      "سنجهٔ دوم، کاهش خالص سهام پس از کسر سهام صادرشده برای اختیارهای کارکنان.",
+      "سنجهٔ سوم، سهم هر گروه کنترلی قبل و بعد با فرمول h/(1 − b) و فاصلهٔ آن تا آستانهٔ 10 درصد.",
+      "سنجهٔ چهارم، تغییر IWF و اینکه از 5 واحد درصد فراتر می‌رود یا به بازبینی سالانه موکول می‌شود.",
+      "سنجهٔ پنجم، ظرفیت باقی‌ماندهٔ مجوز بازخرید به تعداد سهم، با قیمت جاری، به‌عنوان سقف بالقوهٔ کاهش شناوری در آینده."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: مایکرون و یک ساختار مالکیت فرضی",
+     "t": [
+      "گام ۱، قیمت میانگین و اندازه: 19.12 میلیارد دلار برای 25 میلیون سهم یعنی میانگین 764.8 دلار برای هر سهم. سهام منتشرشده 1.135 میلیارد یعنی 1135 میلیون سهم است و پس از بازخرید به 1110 میلیون می‌رسد؛ کاهش 2.20 درصدی.",
+      "گام ۲، گروه کنترلی فرضی 12 درصدی: 12 درصد از 1135 میلیون یعنی 136.2 میلیون سهم. IWF پیش از بازخرید 88 درصد است. اگر تمام بازخرید از سهام شناور باشد، سهم این گروه به 12.27 درصد و IWF به 87.73 درصد می‌رسد؛ کاهش 0.27 واحد درصد که زیر آستانهٔ 5 واحدی است و تا بازبینی سالانه اعمال نمی‌شود.",
+      "گام ۳، عبور از آستانه: اگر گروهی فرضی 9.8 درصد سهام را داشته باشد و از شناور کسر نشود، همین بازخرید 2.2 درصدی سهم آن را به 10.02 درصد می‌رساند. این گروه اکنون بالای 10 درصد است و کسر آن، IWF را از 100 به 89.98 درصد می‌برد؛ تغییری 10.02 واحدی که از 5 واحد بیشتر است و باید در اسرع وقت اعمال شود.",
+      "گام ۴، اثر اختیارهای کارکنان: اگر به‌طور فرضی 10 میلیون سهم در همان دوره برای اعمال اختیار کارکنان صادر شود، کاهش خالص 15 میلیون سهم یعنی 1.32 درصد است، نه 2.20 درصد.",
+      "گام ۵، ظرفیت آینده: سهم مایکرون پس از گزارش، در معاملات پس از بازار حدود 8 درصد افت کرد و به حدود 790 دلار رسید. با این قیمت، 52.04 میلیارد دلار مجوز باقی‌مانده معادل 65.87 میلیون سهم یا 5.93 درصد از سهام پس از بازخرید است؛ عددی که اگر کامل از شناور تأمین شود، می‌تواند هر گروه کنترلی را از آستانه عبور دهد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "مجوز بازخرید تعهد خرید نیست؛ مبلغ باقی‌ماندهٔ مجوز را نباید معادل کاهش قطعی شناوری در آینده دانست.",
+      "اعداد ناخالص بازخرید بدون کسر سهام صادرشده برای کارکنان، تغییر مالکیت را بیش از واقع نشان می‌دهد.",
+      "بازده غیرعادی پس از بازخرید میانگینی تاریخی و متکی بر نمونهٔ دهه‌های گذشته است و برای هر شرکت تکرار نمی‌شود؛ در دوره‌ای که سرمایه‌گذاری سرمایه‌ای از بازگشت نقد به سهامداران پیشی گرفته، انگیزه‌ها نیز تغییر می‌کند.",
+      "تحلیل این مقاله دربارهٔ سازوکار ساختار مالکیت است و هیچ ارزیابی‌ای از جذابیت سهم خاصی نمی‌دهد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "نسبت بازخرید دوره به کل سهام منتشرشده را حساب کرده‌ام.",
+    "کاهش خالص سهام را پس از کسر اختیارهای کارکنان سنجیده‌ام.",
+    "سهم هر گروه کنترلی را با فرمول h/(1 − b) به‌روز کرده‌ام.",
+    "فاصلهٔ هر گروه تا آستانهٔ 10 درصد شاخص‌ساز را بررسی کرده‌ام.",
+    "تغییر IWF را با آستانهٔ 5 واحد درصدی اجرای فوری مقایسه کرده‌ام."
+   ],
+   "mistakes": [
+    "یکی‌گرفتن مبلغ اعلام‌شدهٔ بازخرید با مبلغ انجام‌شده.",
+    "فرض اینکه کاهش سهام منتشرشده به همان اندازه وزن شاخص را تغییر می‌دهد.",
+    "نادیده گرفتن اثر غیرخطی آستانه‌های شاخص‌ساز.",
+    "نتیجه‌گیری دربارهٔ نقدشوندگی فقط از روی کاهش شناوری، بدون بررسی شکاف قیمت."
+   ],
+   "terms": [
+    [
+     "Free Float",
+     "بخشی از سهام منتشرشده که در دست سهامداران غیرکنترلی است و آزادانه معامله می‌شود."
+    ],
+    [
+     "Investable Weight Factor",
+     "نسبت سهام شناور در دسترس به کل سهام منتشرشده که شاخص‌ساز برای وزن‌دهی به کار می‌برد."
+    ],
+    [
+     "Open Market Repurchase",
+     "بازخرید سهام از بازار آزاد در طول زمان، بر اساس مجوز هیئت‌مدیره."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 27897.92 on 2026-12-21; change over 1 day: 0.26%; change over 1 week: 7.5%; change over 1 month: 5.21%; change over 1 year: 11.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Micron’s $19.1B Buyback in 7 Days Is 2.4x Its Prior Total",
+   "url": "https://fourweekmba.com/ai-microns-19-1b-buyback-in-7-days-is-2-4x-its-prior-total/",
+   "publisher": "FourWeekMBA",
+   "date": "2026-12-18",
+   "excerpt": "Micron repurchased 25 million of its own shares for $19.12 billion between 9 and 17 December, its quarterly report shows. ... That is 2.4 times the $7.84 billion it had spent in total under its buyback program through 3 December, by our arithmetic. ... Through 3 December, the 10-Q says, Micron had repurchased an aggregate $7.84 billion under its 2018 authorization. ... The 25 million shares are about 2.2% of the roughly 1.135 billion shares outstanding on 3 December, by our arithmetic. ... the 10-Q puts the remaining amount at $52.04 billion.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Micron beat forecasts, so why did its shares fall 8%? Five clues from the call",
+   "url": "https://investinglive.com/stocks/micron-beat-forecasts-so-why-did-its-shares-fall-8-five-clues-from-the-call/",
+   "publisher": "investingLive",
+   "date": "2026-12-18",
+   "excerpt": "Micron shares fell about 8% to around $790 after hours, after rising more than 7% in Thursday's session ... the stock had closed just under $860 ... More than 80% of this fiscal year's volume is already committed under contract, and so is about half of next year's.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Stock Buybacks Soar To Records Even As Cash Heads To AI Spending (Bloomberg News)",
+   "url": "https://www.fa-mag.com/news/stock-buybacks-soar-to-records-even-as-cash-heads-to-ai-spending-89434.html?section=152",
+   "publisher": "Financial Advisor Magazine / Bloomberg News",
+   "date": "2026-12-03",
+   "excerpt": "Completed buybacks in S&P 500 companies reached $825.4 billion in the first three quarters of 2026 ... US companies announced a record $1.59 trillion in buybacks this year through Nov. 30, 22% higher ... in the overall S&P 500 Information Technology Index, completed repurchases climbed to $255.2 billion ... In the third quarter, capex topped shareholder cash returns via dividends and buybacks for the first time since 2021 ... The bank is accounting for a 0.5 percentage-point contribution to EPS growth from net buybacks in 2027 ... As of Dec. 1, 93% of the S&P 500 companies by weight were outside their earnings blackout window",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "S&P 500 buybacks hit record as AI capex reshapes corporate spending",
+   "url": "https://emergent.sh/news/s-p-500-buybacks-hit-record-ai-capex-reshapes",
+   "publisher": "emergent.sh",
+   "date": "2026-12-03",
+   "excerpt": "Completed buybacks among S&P 500 companies reached $825.4 billion in the first three quarters of 2026 ... That is a record for the period and 15% above the prior high set in 2025. ... His screen covers S&P 500 companies that cut share counts by at least 1% in at least nine of the past 10 years",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "S&P Dow Jones Indices: Float Adjustment Methodology",
+   "url": "https://www.spglobal.com/spdji/en/documents/methodologies/methodology-float-adjustment.pdf",
+   "publisher": "S&P Dow Jones Indices",
+   "excerpt": "IWF = (available float shares)/(total shares outstanding) (1) ... available float shares is defined as total shares outstanding less shares held in one or more of the three groups ... Holdings by other publicly traded corporations, venture capital firms, private equity firms or strategic partners ... Holdings by government entities, including all levels of government in the United States or foreign countries. ... Holdings by current or former officers and directors of the company ... where the group holdings exceed 10% of the outstanding shares. ... Changes in IWFs resulting from corporate actions which exceed 5 percentage points will be implemented as soon as possible; ... changes of less than 5 percentage points are implemented at the next annual review.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Market underreaction to open market share repurchases",
+   "url": "https://ideas.repec.org/a/eee/jfinec/v39y1995i2-3p181-208.html",
+   "publisher": "Elsevier",
+   "date": "1995-10-01",
+   "excerpt": "which occurred during the period 1980 to 1990 ... We find that the average abnormal four-year buy-and-hold return measured after the initial announcement is 12.1 percent. ... the average abnormal return is 45.3 percent. ... at least with respect to value stocks, the market errs in its initial response.",
+   "authors": "D. Ikenberry, J. Lakonishok, T. Vermaelen",
+   "venue": "Journal of Financial Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Nature and Persistence of Buyback Anomalies",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v22y2009i4p1693-1745.html",
+   "publisher": "Oxford University Press (Society for Financial Studies)",
+   "date": "2009-04-01",
+   "excerpt": "we reject the hypothesis that the buyback anomalies ... open market repurchases are a response to a market overreaction to bad news ... significant analyst downgrades, combined with overly pessimistic forecasts of long-term earnings",
+   "authors": "U. Peyer, T. Vermaelen",
+   "venue": "Review of Financial Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "When a buyback isn't a buyback: open market repurchases and employee options",
+   "url": "https://experts.arizona.edu/en/publications/when-a-buyback-isnt-a-buyback-open-market-repurchases-and-employe/",
+   "publisher": "Elsevier",
+   "date": "2002",
+   "excerpt": "Firms announce repurchases when executives have large numbers of options outstanding ... the amount repurchased is positively related to total options exercisable by all employees ... managers repurchasing both to maximize their own wealth and to fund employee stock option exercises ... reacts less positively to repurchases announced by firms with high levels of nonmanagerial options",
+   "authors": "K. M. Kahle",
+   "venue": "Journal of Financial Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Firms as buyers of last resort",
+   "url": "https://ideas.repec.org/a/eee/jfinec/v88y2008i1p119-145.html",
+   "publisher": "Elsevier",
+   "date": "2008-04-01",
+   "excerpt": "We develop a model to explore the asset pricing implications of firms being buyers of last resort for their own stocks. ... Those with more ability to repurchase shares when prices drop far below fundamental value ... we find strong support for this predicted relation. ... regulatory reforms lowered the legal cost of conducting repurchases",
+   "authors": "H. Hong, J. Wang, J. Yu",
+   "venue": "Journal of Financial Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Open-Market Share Repurchase Programs and Bid-Ask Spreads on the NYSE: Implications for Corporate Payout Policy",
+   "url": "https://ideas.repec.org/a/cup/jfinqa/v30y1995i03p365-382_00.html",
+   "publisher": "Cambridge University Press",
+   "date": "1995-09-01",
+   "excerpt": "we find no evidence of an increase in spreads surrounding announcements of open-market share repurchase programs",
+   "authors": "J. M. Miller, J. J. McConnell",
+   "venue": "Journal of Financial and Quantitative Analysis",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "news",
+   "title": "Nasdaq Announces Annual Reconstitution Of The Nasdaq-100 Index",
+   "url": "https://mondovisione.com/news/nasdaq-announces-annual-reconstitution-of-the-nasdaq100-index-20261212/",
+   "publisher": "Mondo Visione (Nasdaq press release)",
+   "date": "2026-12-12",
+   "excerpt": "which will become effective prior to market open on Monday, December 21, 2026. ... The following five companies will be added to the index: Anthropic, PBC (Nasdaq: ANT), General Motors Company (Nasdaq: GM), Hilton Worldwide Holdings Inc. (Nasdaq: HLT), Kimberly-Clark Corporation (Nasdaq: KMB) and Medline Inc. (Nasdaq: MDLN). ... As announced on December 3, Anthropic, PBC's inclusion is being implemented pursuant to the Fast Entry provisions outlined in the Nasdaq-100 Index® Methodology.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  }
+ ],
+ "words": 1185,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 159,
+ "queue_by": "omid",
+ "publish_at": "2027-05-13T20:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "NDX",
+    "name": "Nasdaq 100",
+    "unit": "pts",
+    "source": "Nasdaq 100 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5ENDX/",
+    "pts": [
+     [
+      "2026-06-24",
+      29220.06
+     ],
+     [
+      "2026-06-25",
+      29440.32
+     ],
+     [
+      "2026-06-26",
+      29118.24
+     ],
+     [
+      "2026-06-29",
+      29774.75
+     ],
+     [
+      "2026-06-30",
+      30276.35
+     ],
+     [
+      "2026-07-01",
+      29809.13
+     ],
+     [
+      "2026-07-02",
+      29329.21
+     ],
+     [
+      "2026-07-06",
+      29697.87
+     ],
+     [
+      "2026-07-07",
+      29173.02
+     ],
+     [
+      "2026-07-08",
+      29252.56
+     ],
+     [
+      "2026-07-09",
+      29727.1
+     ],
+     [
+      "2026-07-10",
+      29825.11
+     ],
+     [
+      "2026-07-13",
+      29264.1
+     ],
+     [
+      "2026-07-14",
+      29586.29
+     ],
+     [
+      "2026-07-15",
+      29502.6
+     ],
+     [
+      "2026-07-16",
+      29025.77
+     ],
+     [
+      "2026-07-17",
+      28592.66
+     ],
+     [
+      "2026-07-20",
+      28604.23
+     ],
+     [
+      "2026-07-21",
+      29155.18
+     ],
+     [
+      "2026-07-22",
+      28998.1
+     ],
+     [
+      "2026-07-23",
+      28454.81
+     ],
+     [
+      "2026-07-24",
+      28128.34
+     ],
+     [
+      "2026-07-27",
+      28039.21
+     ],
+     [
+      "2026-07-28",
+      27763.13
+     ],
+     [
+      "2026-07-29",
+      27192.31
+     ],
+     [
+      "2026-07-30",
+      28106.35
+     ],
+     [
+      "2026-07-31",
+      28274.2
+     ],
+     [
+      "2026-08-03",
+      28776.8
+     ],
+     [
+      "2026-08-04",
+      29733.16
+     ],
+     [
+      "2026-08-05",
+      29487.79
+     ],
+     [
+      "2026-08-06",
+      29373.33
+     ],
+     [
+      "2026-08-07",
+      29722.3
+     ],
+     [
+      "2026-08-10",
+      29621.8
+     ],
+     [
+      "2026-08-11",
+      29525.48
+     ],
+     [
+      "2026-08-12",
+      29742.6
+     ],
+     [
+      "2026-08-13",
+      30084.5
+     ],
+     [
+      "2026-08-14",
+      30046.14
+     ],
+     [
+      "2026-08-17",
+      29995.38
+     ],
+     [
+      "2026-08-18",
+      29490.96
+     ],
+     [
+      "2026-08-19",
+      29426.02
+     ],
+     [
+      "2026-08-20",
+      29213.16
+     ],
+     [
+      "2026-08-21",
+      29308.86
+     ],
+     [
+      "2026-08-24",
+      29023.18
+     ],
+     [
+      "2026-08-25",
+      29209.23
+     ],
+     [
+      "2026-08-26",
+      29224.52
+     ],
+     [
+      "2026-08-27",
+      29641.56
+     ],
+     [
+      "2026-08-28",
+      29433.43
+     ],
+     [
+      "2026-08-31",
+      29456.97
+     ],
+     [
+      "2026-09-01",
+      29077.22
+     ],
+     [
+      "2026-09-02",
+      29143.33
+     ],
+     [
+      "2026-09-03",
+      29482.32
+     ],
+     [
+      "2026-09-04",
+      29544.15
+     ],
+     [
+      "2026-09-08",
+      29507.7
+     ],
+     [
+      "2026-09-09",
+      29421.55
+     ],
+     [
+      "2026-09-10",
+      29103.51
+     ],
+     [
+      "2026-09-11",
+      29368.44
+     ],
+     [
+      "2026-09-14",
+      29127.16
+     ],
+     [
+      "2026-09-15",
+      28937.84
+     ],
+     [
+      "2026-09-16",
+      28945.06
+     ],
+     [
+      "2026-09-17",
+      29446.98
+     ],
+     [
+      "2026-09-18",
+      29644.17
+     ],
+     [
+      "2026-09-21",
+      30482.35
+     ],
+     [
+      "2026-09-22",
+      30732.4
+     ],
+     [
+      "2026-09-23",
+      30470.29
+     ],
+     [
+      "2026-09-24",
+      30478.86
+     ],
+     [
+      "2026-09-25",
+      30608.13
+     ],
+     [
+      "2026-09-28",
+      30276.81
+     ],
+     [
+      "2026-09-29",
+      30339.33
+     ],
+     [
+      "2026-09-30",
+      30408.5
+     ],
+     [
+      "2026-10-01",
+      30501.56
+     ],
+     [
+      "2026-10-02",
+      30807.93
+     ],
+     [
+      "2026-10-05",
+      31076.44
+     ],
+     [
+      "2026-10-06",
+      31224.47
+     ],
+     [
+      "2026-10-07",
+      31160.08
+     ],
+     [
+      "2026-10-08",
+      30725.81
+     ],
+     [
+      "2026-10-09",
+      30883.15
+     ],
+     [
+      "2026-10-12",
+      30664.7
+     ],
+     [
+      "2026-10-13",
+      30569.48
+     ],
+     [
+      "2026-10-14",
+      29950.82
+     ],
+     [
+      "2026-10-15",
+      29935.6
+     ],
+     [
+      "2026-10-16",
+      29187.55
+     ],
+     [
+      "2026-10-19",
+      29529.35
+     ],
+     [
+      "2026-10-20",
+      29490.28
+     ],
+     [
+      "2026-10-21",
+      29822.52
+     ],
+     [
+      "2026-10-22",
+      28958.69
+     ],
+     [
+      "2026-10-23",
+      28957.53
+     ],
+     [
+      "2026-10-26",
+      29273.4
+     ],
+     [
+      "2026-10-27",
+      29651.44
+     ],
+     [
+      "2026-10-28",
+      29813.16
+     ],
+     [
+      "2026-10-29",
+      29402.51
+     ],
+     [
+      "2026-10-30",
+      28384.85
+     ],
+     [
+      "2026-11-02",
+      27989.82
+     ],
+     [
+      "2026-11-03",
+      28180.26
+     ],
+     [
+      "2026-11-04",
+      28437.17
+     ],
+     [
+      "2026-11-05",
+      26629.81
+     ],
+     [
+      "2026-11-06",
+      26989.99
+     ],
+     [
+      "2026-11-09",
+      27907.63
+     ],
+     [
+      "2026-11-10",
+      27740.79
+     ],
+     [
+      "2026-11-11",
+      28374.25
+     ],
+     [
+      "2026-11-12",
+      28289.19
+     ],
+     [
+      "2026-11-13",
+      27943.74
+     ],
+     [
+      "2026-11-16",
+      27197.15
+     ],
+     [
+      "2026-11-17",
+      27001.78
+     ],
+     [
+      "2026-11-18",
+      27116.26
+     ],
+     [
+      "2026-11-19",
+      26517.05
+     ],
+     [
+      "2026-11-20",
+      25028.98
+     ],
+     [
+      "2026-11-23",
+      26746.1
+     ],
+     [
+      "2026-11-24",
+      26214.17
+     ],
+     [
+      "2026-11-25",
+      26046.9
+     ],
+     [
+      "2026-11-27",
+      26726.39
+     ],
+     [
+      "2026-11-30",
+      27065.43
+     ],
+     [
+      "2026-12-01",
+      27523.77
+     ],
+     [
+      "2026-12-02",
+      27367.56
+     ],
+     [
+      "2026-12-03",
+      27610.99
+     ],
+     [
+      "2026-12-04",
+      26895.39
+     ],
+     [
+      "2026-12-07",
+      26454.18
+     ],
+     [
+      "2026-12-08",
+      26691.38
+     ],
+     [
+      "2026-12-09",
+      26852.44
+     ],
+     [
+      "2026-12-10",
+      25980.12
+     ],
+     [
+      "2026-12-11",
+      26312.85
+     ],
+     [
+      "2026-12-14",
+      25951.63
+     ],
+     [
+      "2026-12-15",
+      25728.48
+     ],
+     [
+      "2026-12-16",
+      26252.68
+     ],
+     [
+      "2026-12-17",
+      27406.29
+     ],
+     [
+      "2026-12-18",
+      27826.76
+     ],
+     [
+      "2026-12-21",
+      27897.92
+     ]
+    ]
+   }
+  ]
+ }
+}

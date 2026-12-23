@@ -1,0 +1,2171 @@
+{
+ "slug": "a0074-implied-volatility-behaviour-of-options-ahead-of-key-monetary-po",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:50:46+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "GBPUSD",
+  "USDJPY",
+  "EURUSD"
+ ],
+ "snapshot": [
+  {
+   "id": "GBPUSD",
+   "name": "GBP/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.2786,
+   "chg_1d": 0.0,
+   "chg_1w": -0.3,
+   "chg_1m": -2.2,
+   "chg_1y": -5.18,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-22",
+   "close": 161.684,
+   "chg_1d": 0.04,
+   "chg_1w": -0.22,
+   "chg_1m": 1.64,
+   "chg_1y": 3.41,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.069,
+   "chg_1d": -0.16,
+   "chg_1w": -0.4,
+   "chg_1m": -2.28,
+   "chg_1y": -9.14,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     7
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     8,
+     6,
+     9,
+     1,
+     2,
+     3
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     10
+    ],
+    [
+     4
+    ],
+    []
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     10
+    ],
+    [
+     4
+    ],
+    [
+     8,
+     6
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     1
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     7
+    ],
+    [
+     6
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [
+    10
+   ],
+   [
+    6
+   ]
+  ],
+  "terms": [
+   [
+    10
+   ],
+   [
+    10
+   ],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "0.09 × 0.09 × 5 ÷ 252",
+      "result": "0.000161",
+      "given": {
+       "hypothetical 1-week implied vol incl. meeting (%)": 9,
+       "hypothetical normal-day implied vol (%)": 6,
+       "trading days per year": 252,
+       "meeting-week vol as decimal": 0.09,
+       "normal-day vol as decimal": 0.06
+      }
+     },
+     {
+      "expr": "0.06 × 0.06 × 4 ÷ 252",
+      "result": "0.0000571",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.000161 - 0.0000571",
+      "result": "0.000104",
+      "given": {}
+     },
+     {
+      "expr": "0.0102 × 0.0102",
+      "result": "0.000104",
+      "given": {
+       "trial square root (meeting day)": 0.0102
+      }
+     },
+     {
+      "expr": "0.0102 × 100",
+      "result": "1.02",
+      "given": {}
+     },
+     {
+      "expr": "0.06 × 0.06 ÷ 252",
+      "result": "0.0000143",
+      "given": {
+       "hypothetical normal-day implied vol (%)": 6,
+       "trading days per year": 252,
+       "normal-day vol as decimal": 0.06
+      }
+     },
+     {
+      "expr": "0.00378 × 0.00378",
+      "result": "0.0000143",
+      "given": {
+       "trial square root (normal day)": 0.00378
+      }
+     },
+     {
+      "expr": "0.00378 × 100",
+      "result": "0.378",
+      "given": {}
+     },
+     {
+      "expr": "1.02 ÷ 0.378",
+      "result": "2.70",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1.2786 × 1.02 ÷ 100",
+      "result": "0.01304",
+      "given": {}
+     },
+     {
+      "expr": "0.01304 × 10000",
+      "result": "130.4",
+      "given": {}
+     },
+     {
+      "expr": "0.7979 × 1.02",
+      "result": "0.814",
+      "given": {
+       "mean absolute deviation factor of a normal distribution": 0.7979,
+       "pips per dollar": 10000
+      }
+     }
+    ],
+    [
+     {
+      "expr": "(1.2714 - 1.2800) ÷ 1.2800 × 100",
+      "result": "-0.672",
+      "given": {}
+     },
+     {
+      "expr": "0.8 × 25",
+      "result": "20",
+      "given": {
+       "priced probability as decimal": 0.8
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "تحلیل رفتار نوسان ضمنی اختیار معامله پیش از تصمیمات کلیدی سیاست پولی",
+   "dek": "آموزش کمی‌سازی حرکت ضمنی روز نشست بانک مرکزی با تفکیک واریانس سررسیدها و مقایسهٔ آن با واکنش واقعی ارزها، روی نشست‌های دسامبر فدرال رزرو، بانک انگلستان و بانک ژاپن.",
+   "sections": [
+    {
+     "h": "بستر موضوع: سه تصمیم پولی در ده روز و واکنش‌هایی که با قیمت‌گذاری نمی‌خواند",
+     "t": [
+      "در دسامبر 2026 فدرال رزرو، بانک انگلستان و بانک ژاپن در فاصلهٔ کوتاهی تصمیم گرفتند. فدرال رزرو نرخ را 25 واحد پایه بالا برد و به 4.00 تا 4.25 درصد رساند؛ دلار ابتدا جهش کرد اما همهٔ آن و بیشتر را پس داد و روز را حدود 0.14 درصد پایین‌تر بست.",
+      "بازار برای بانک انگلستان 80 درصد احتمال افزایش 25 واحد پایه قیمت‌گذاری کرده بود، اما کمیتهٔ سیاست پولی با رأی 5 به 4 نرخ را روی 4.00 درصد نگه داشت؛ GBP/USD از حدود 1.2800 تا نزدیک 1.2714 افت کرد و سپس روز را حدود 0.30 درصد بالاتر بست. بانک ژاپن نرخ را به 1.5 درصد رساند؛ ین ابتدا 0.5 درصد قوی شد و در نهایت با USD/JPY در 161.29 فقط 0.1 درصد بالاتر بود.",
+      "اکنون بازار، به نوشتهٔ MUFG، 80 درصد احتمال افزایش 25 واحد پایه در نشست 27 ژانویه را قیمت‌گذاری کرده، در حالی که نوسان ضمنی یک‌ماههٔ USD/JPY نزدیک کف دامنهٔ تاریخی است. در یورو، گزارش CME نشان داد شاخص CVOL هم‌زمان با افت ارز بالا رفت. در آخرین ثبت سایت، GBP/USD روی 1.2786، USD/JPY روی 161.684 و EUR/USD روی 1.069 است."
+     ]
+    },
+    {
+     "h": "مفهوم: نوسان ضمنی پیش از رویداد بالا می‌رود و پس از آن «تخلیه» می‌شود",
+     "t": [
+      "قیمت اختیار معامله‌ای که سررسیدش پس از نشست بانک مرکزی است، علاوه بر نوسان روزهای عادی، واریانس روز تصمیم را هم در خود دارد. به همین دلیل نوسان ضمنی (Implied Volatility) سررسیدهای شامل نشست، معمولاً بالاتر از سررسیدهای پیش از آن است و پس از اعلام تصمیم، با رفع عدم‌قطعیت، افت می‌کند؛ پدیده‌ای که به آن تخلیهٔ نوسان (Volatility Crush) می‌گویند.",
+      "برای جدا کردن سهم روز نشست، واریانس کل تا سررسید را به دو بخش تقسیم می‌کنیم: واریانس روزهای عادی و واریانس روز رویداد. جذر بخش دوم، «حرکت ضمنی روز نشست» است؛ یعنی انحراف معیاری که بازار برای همان روز قیمت می‌گذارد.",
+      "نکتهٔ دوم، تفاوت «احتمال قیمت‌گذاری‌شده» با «غافلگیری» است. اگر 80 درصد احتمال افزایش قیمت‌گذاری شده باشد، حتی تصمیم مورد انتظار هم غافلگیری کوچکی دارد و تصمیم مخالف، غافلگیری بزرگ‌تری؛ اما اندازهٔ واکنش قیمت به این هم بستگی دارد که بازار پیام آینده‌نگر را چگونه بخواند.",
+      "امید دباغچی مکری این وضعیت را چنین بیان می‌کند: «تصمیم در بازار همیشه با اطلاعات ناقص گرفته می‌شود؛ مهارت در کامل‌کردن اطلاعات نیست، در ساختن تصمیمی است که با ناقص‌بودنش کنار بیاید.»"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: بازار اختیار معامله رویدادهای زمان‌دار را از پیش قیمت می‌گذارد",
+     "t": [
+      "ادرینگتون و لی (1996، JFQA) در بازارهای اختیار معاملهٔ اوراق خزانه، یورودلار و مارک آلمان نشان دادند نوسان ضمنی پیش از انتشار اطلاعات مهم، اثر پیش‌بینی‌شدهٔ آن را در خود دارد و پس از انتشار معمولاً کاهش می‌یابد؛ آنان همچنین الگوی افت نوسان ضمنی در جمعه‌ها و افزایش آن در دوشنبه‌ها را ثبت کردند.",
+      "پاتل و ولفسون (1979) با بررسی قیمت اختیارهای خرید در روزهای منتهی به انتشار سود سالانه و پس از آن، تغییرات نظام‌مند در نرخ واریانس ضمنی مدل بلک-شولز را نشان دادند؛ یعنی سرمایه‌گذاران اثر رویداد را پیش از وقوع قیمت می‌گذارند.",
+      "کلی، پاستور و ورونزی (2016، Journal of Finance) نشان دادند اختیارهایی که عمرشان رویدادهای سیاسی را در بر می‌گیرد گران‌ترند و عدم‌قطعیت سیاسی، همان‌طور که نظریه پیش‌بینی می‌کند، در بازار اختیار معامله قیمت‌گذاری می‌شود.",
+      "ساوور و ویلسون (2013، JFQA) برای سهام آمریکا از 1958 تا 2009 نشان دادند میانگین بازده مازاد در روزهای اعلام دادهٔ کلان 11.4 واحد پایه در برابر 1.1 واحد پایه در سایر روزهاست و نسبت شارپ این روزها 10 برابر است؛ شاهدی بر اینکه ریسک روزهای رویداد کلان برای سرمایه‌گذاران اهمیت ویژه دارد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: چهار گام برای خواندن نوسان ضمنی پیش از نشست",
+     "t": [
+      "انتخاب سررسیدها: دو سررسید نزدیک، یکی پیش و یکی پس از تاریخ نشست، را کنار هم بگذارید؛ شیب ساختار زمانی بین این دو، نخستین نشانهٔ قیمت‌گذاری رویداد است.",
+      "استخراج حرکت ضمنی: با تفکیک واریانس، انحراف معیار روز نشست را حساب کنید و آن را با انحراف معیار یک روز عادی مقایسه کنید.",
+      "سنجش با تاریخ: حرکت ضمنی را با واکنش‌های واقعی نشست‌های اخیر، هم درون‌روزی و هم بسته‌شدن، مقایسه کنید؛ واکنش درون‌روزی بانک انگلستان و بسته‌شدن مثبت پوند نشان می‌دهد این دو می‌توانند جهت مخالف داشته باشند.",
+      "خواندن احتمال: احتمال قیمت‌گذاری‌شدهٔ تصمیم را در کنار نوسان ضمنی بگذارید؛ نوسان ضمنی پایین هم‌زمان با احتمال‌های نامتوازن، یعنی بازار برای سناریوی کم‌احتمال بیمهٔ ارزانی فروخته است."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: حرکت ضمنی روز نشست بانک انگلستان برای GBP/USD",
+     "t": [
+      "گام 1، واریانس کل (اعداد فرضی): فرض کنید نوسان ضمنی یک‌هفته‌ای (5 روز معاملاتی) شامل نشست 9 درصد و نوسان روزهای عادی 6 درصد باشد. واریانس کل برابر 0.09 × 0.09 × 5 ÷ 252 یعنی 0.000161 و واریانس 4 روز عادی برابر 0.06 × 0.06 × 4 ÷ 252 یعنی 0.0000571 است.",
+      "گام 2، سهم روز نشست: تفاضل 0.000161 − 0.0000571 یعنی 0.000104 واریانس روز رویداد است و جذر آن حدود 0.0102 (کنترل: 0.0102 × 0.0102 = 0.000104)، یعنی حرکت ضمنی یک انحراف معیار 1.02 درصد. انحراف معیار یک روز عادی جذر 0.06 × 0.06 ÷ 252 یعنی جذر 0.0000143، حدود 0.378 درصد است؛ پس روز نشست 1.02 ÷ 0.378 یعنی 2.70 برابر یک روز عادی قیمت خورده است.",
+      "گام 3، تبدیل به قیمت: روی سطح 1.2786، حرکت 1.02 درصدی برابر 1.2786 × 1.02 ÷ 100 یعنی 0.01304 دلار، حدود 130.4 پیپ است. میانگین قدرمطلق حرکت برای توزیع نرمال حدود 0.7979 برابر انحراف معیار است، یعنی 0.7979 × 1.02 برابر 0.814 درصد.",
+      "گام 4، مقایسه با واقعیت: افت درون‌روزی از 1.2800 به 1.2714 برابر (1.2714 − 1.2800) ÷ 1.2800 یعنی -0.672 درصد بود و بسته‌شدن حدود 0.30 درصد بالاتر؛ هر دو درون یک انحراف معیار ضمنی فرضی. غافلگیری نرخ نیز بر پایهٔ احتمال 80 درصدی، 0.8 × 25 یعنی 20 واحد پایه انتظار در برابر صفر بود؛ غافلگیری بزرگی که به حرکت بزرگ‌تر از قیمت‌گذاری‌شده تبدیل نشد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "نوسان ضمنی این مثال فرضی است؛ در عمل باید از نرخ‌های واقعی بازار خارج از بورس یا اختیارهای آتی ارز و با تطبیق دقیق تاریخ سررسید با زمان اعلام تصمیم استخراج شود. خطای یک‌روزه در تاریخ، تفکیک واریانس را به‌کلی جابه‌جا می‌کند.",
+      "تخلیهٔ نوسان پس از نشست قطعی نیست؛ اگر پیام آینده‌نگر بانک مرکزی عدم‌قطعیت تازه بسازد، نوسان ضمنی پس از رویداد هم می‌تواند بالا بماند، همان‌طور که در فدرال رزرو بازگشت جهت دلار پس از تصمیم دیده شد.",
+      "در ین، ریسک مداخله رویدادی بدون تاریخ است و در ساختار زمانی نوسان ضمنی همانند نشست بانک مرکزی دیده نمی‌شود؛ نوسان ضمنی پایین را نشانهٔ ریسک پایین ندانید. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "تاریخ و ساعت اعلام تصمیم را با تاریخ سررسید اختیارها تطبیق داده‌اید.",
+    "واریانس روز نشست را از واریانس روزهای عادی جدا کرده‌اید.",
+    "حرکت ضمنی را با واکنش درون‌روزی و بسته‌شدن نشست‌های اخیر مقایسه کرده‌اید.",
+    "احتمال قیمت‌گذاری‌شدهٔ تصمیم را کنار نوسان ضمنی خوانده‌اید.",
+    "سناریوی نوسان ضمنی پس از نشست را، با و بدون تخلیه، بررسی کرده‌اید."
+   ],
+   "mistakes": [
+    "مقایسهٔ نوسان ضمنی سررسید شامل نشست با سررسید بدون نشست، بدون تفکیک واریانس.",
+    "برداشت غافلگیری نرخ به‌عنوان پیش‌بینی جهت و اندازهٔ حرکت ارز.",
+    "نادیده گرفتن افت نوسان ضمنی پس از رویداد در خرید اختیار پیش از نشست.",
+    "یکی دانستن نوسان ضمنی پایین با ریسک پایین در بازاری که ریسک مداخله دارد."
+   ],
+   "terms": [
+    [
+     "Event Variance",
+     "بخشی از واریانس کل تا سررسید اختیار معامله که به روز رویداد تعلق دارد و از کم کردن واریانس روزهای عادی به دست می‌آید."
+    ],
+    [
+     "Volatility Crush",
+     "افت نوسان ضمنی پس از اعلام یک رویداد زمان‌دار، وقتی عدم‌قطعیت قیمت‌گذاری‌شده برطرف می‌شود."
+    ],
+    [
+     "Implied Move",
+     "انحراف معیار حرکت قیمت در روز رویداد که از ساختار زمانی نوسان ضمنی استخراج می‌شود."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "GBP/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "GBP/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.2786 on 2026-12-22; change over 1 day: 0.0%; change over 1 week: -0.3%; change over 1 month: -2.2%; change over 1 year: -5.18%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "USD/JPY — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "USD/JPY (JPY), source ECB reference rate · Frankfurter (close only): daily close 161.684 on 2026-12-22; change over 1 day: 0.04%; change over 1 week: -0.22%; change over 1 month: 1.64%; change over 1 year: 3.41%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.069 on 2026-12-22; change over 1 day: -0.16%; change over 1 week: -0.4%; change over 1 month: -2.28%; change over 1 year: -9.14%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bailey's swing vote and the pound's wild Thursday",
+   "url": "https://www.babypips.com/news/headline-baileys-swing-vote-and-the-pounds-wild-thursday-2026-12-18",
+   "publisher": "BabyPips",
+   "date": "2026-12-18",
+   "excerpt": "Markets had priced in an 80% chance of a rate hike, but the Bank of England (BOE) had other plans. ... catching traders who had largely expected a 25 bps hike off guard. ... the Monetary Policy Committee voted 5 to 4 to keep its benchmark interest rate at 4.00% ... five voted to hold rates steady, while four wanted to raise them to 4.25%. ... once the announcement hit at noon London time, the pound took a hit across the board. ... GBP/USD tumbled from around 1.2800 to a session low near 1.2714 ... helped GBP/USD erase its losses and finish roughly 0.30% higher on the day.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Bank of Japan raises interest rates to their highest level since 1995 - Yen still weak?",
+   "url": "https://www.marketpulse.com/markets/bank-of-japan-raises-interest-rates-to-their-highest-level-since-1995-yen-still-weak/",
+   "publisher": "MarketPulse",
+   "date": "2026-12-18",
+   "excerpt": "The Bank of Japan (BOJ) raised its benchmark interest rate by 25 basis points to 1.5% in a 7–2 vote. ... The yen initially strengthened by 0.5% against the US dollar before quickly surrendering most of its gains. It eventually traded just 0.1% higher, with USD/JPY at 161.29.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Japanese Yen: Dollar vulnerable to intervention-driven reversal – MUFG",
+   "url": "https://fxstreet.com/news/japanese-yen-dollar-vulnerable-to-intervention-driven-reversal-mufg-202612211153",
+   "publisher": "FXStreet (MUFG, Derek Halpenny and Abdul-Ahad Lockhart)",
+   "date": "2026-12-21",
+   "excerpt": "one-month USD/JPY implied volatility and relative downside option skew ... with 1-month USD/JPY near the bottom of its historical range ... The bank's intervention vulnerability index stands near 70 out of 100 ... Ahead of the April and July 2026 interventions, our vulnerability index stood at approximately 75 and 97, respectively. ... leveraged-fund JPY short positioning at the 87th and 99th percentiles of its rolling historical distribution ... compared with just the 38th percentile currently",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Hawkish Hike, Weaker Dollar: Inside the Fed Day Reversal",
+   "url": "https://www.babypips.com/news/headline-hawkish-hike-weaker-dollar-inside-fed-day-reversal-2026-12-10",
+   "publisher": "BabyPips",
+   "date": "2026-12-10",
+   "excerpt": "raised interest rates by 25 basis points to a 4.00% to 4.25% range during their December 2026 meeting ... voted unanimously in favor of the hike ... initially spiked on the hike announcement but wound up erasing these gains and more ... ultimately closing about 0.14% lower. ... fell 5.5 basis points to about 4.96%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "FX Daily Snapshot – 21 December 2026",
+   "url": "https://mufgresearch.com/fx/fx-daily-snapshot-21-december-2026",
+   "publisher": "MUFG Research",
+   "date": "2026-12-21",
+   "excerpt": "The market is 80% priced for a 25bp rate hike on 27th January ... and then at a little over 50% for another hike in March ... the 10-year yield trading close to the 5.00% level ... while the MoM core PCE is set to moderate from 0.3% to 0.2%, the annual rate is set to remain at 3.3%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "Euro FX futures drop to 1.0750 as U.S. dollar strengthens on CPI",
+   "url": "https://www.cmegroup.com/videos/2026/12/10/euro-fx-futures-drop-to-1-0750-as-u-s-dollar-strengthens-on-cpi.html",
+   "publisher": "CME Group",
+   "date": "2026-12-10",
+   "excerpt": "Euro FX futures declined to an intraday low of 1.0750 before settling at 1.0755, marking a new year-to-date low and the lowest level since March 2025. ... The euro has fallen roughly 4.5% since early November ... as a strengthening U.S. dollar gained further momentum following a persistent CPI print ... implied volatility measured by the CME Group CVOL Index moved higher alongside the currency's retreat.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The Creation and Resolution of Market Uncertainty: The Impact of Information Releases on Implied Volatility",
+   "url": "https://econpapers.repec.org/RePEc:cup:jfinqa:v:31:y:1996:i:04:p:513-539_02",
+   "publisher": "Cambridge University Press",
+   "date": "1996-12-01",
+   "excerpt": "We model and examine the impact of information releases on market uncertainty ... the pre-release ISD will impound the anticipated impact of important releases on price volatility ... the ISD will normally decline post-release as this uncertainty is resolved ... The ISDs that we consider are from the T-Bond, Eurodollar, and Deutschemark options markets. ... Our evidence supports both hypotheses. ... the observed tendency for the ISD to fall on Fridays and rise on Mondays",
+   "authors": "Louis H. Ederington, Jae Ha Lee",
+   "venue": "Journal of Financial and Quantitative Analysis 31(4), 513-539",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Anticipated Information Releases Reflected in Call Option Prices",
+   "url": "https://www.gsb.stanford.edu/faculty-research/publications/anticipated-information-releases-reflected-call-option-prices",
+   "publisher": "Elsevier",
+   "date": "1979-08-01",
+   "excerpt": "captures the ex ante information content of a financial reporting event … call option prices on dates leading up to and passing through the disclosure date … investors anticipate that the future release of annual earnings numbers will affect security prices … systematic changes in variance rates implied by the Black-Scholes option pricing model",
+   "authors": "James M. Patell, Mark A. Wolfson",
+   "venue": "Journal of Accounting and Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "The Price of Political Uncertainty: Theory and Evidence from the Option Market",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:71:y:2016:i:5:p:2417-2480",
+   "publisher": "Wiley (EconPapers record)",
+   "date": "2016",
+   "excerpt": "political uncertainty is priced in the equity option market as predicted by theory … Options whose lives span political events tend to be more expensive.",
+   "authors": "Bryan Kelly, Ľuboš Pástor, Pietro Veronesi",
+   "venue": "The Journal of Finance 71(5), 2417-2480",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "How Much Do Investors Care About Macroeconomic Risk? Evidence from Scheduled Economic Announcements",
+   "url": "https://econpapers.repec.org/RePEc:cup:jfinqa:v:48:y:2013:i:02:p:343-375_00",
+   "publisher": "Cambridge University Press",
+   "date": "2013-04-01",
+   "excerpt": "The average announcement-day excess return from 1958 to 2009 is 11.4 basis points (bp) versus 1.1 bp for all the other days, suggesting that over 60% of the cumulative annual equity risk premium is earned on announcement days. The Sharpe ratio is 10 times higher.",
+   "authors": "Pavel Savor, Mungo Wilson",
+   "venue": "Journal of Financial and Quantitative Analysis 48(2), 343-375",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  }
+ ],
+ "words": 1234,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 74,
+ "queue_by": "omid",
+ "publish_at": "2027-05-18T08:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "GBPUSD",
+    "name": "GBP/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      1.3221
+     ],
+     [
+      "2026-07-01",
+      1.324
+     ],
+     [
+      "2026-07-02",
+      1.3306
+     ],
+     [
+      "2026-07-03",
+      1.3355
+     ],
+     [
+      "2026-07-06",
+      1.3345
+     ],
+     [
+      "2026-07-07",
+      1.3386
+     ],
+     [
+      "2026-07-08",
+      1.3348
+     ],
+     [
+      "2026-07-09",
+      1.3396
+     ],
+     [
+      "2026-07-10",
+      1.3423
+     ],
+     [
+      "2026-07-13",
+      1.3388
+     ],
+     [
+      "2026-07-14",
+      1.3384
+     ],
+     [
+      "2026-07-15",
+      1.3404
+     ],
+     [
+      "2026-07-16",
+      1.3511
+     ],
+     [
+      "2026-07-17",
+      1.3437
+     ],
+     [
+      "2026-07-20",
+      1.346
+     ],
+     [
+      "2026-07-21",
+      1.3401
+     ],
+     [
+      "2026-07-22",
+      1.3368
+     ],
+     [
+      "2026-07-23",
+      1.3352
+     ],
+     [
+      "2026-07-24",
+      1.3324
+     ],
+     [
+      "2026-07-27",
+      1.3317
+     ],
+     [
+      "2026-07-28",
+      1.3287
+     ],
+     [
+      "2026-07-29",
+      1.3289
+     ],
+     [
+      "2026-07-30",
+      1.3389
+     ],
+     [
+      "2026-07-31",
+      1.3421
+     ],
+     [
+      "2026-08-03",
+      1.347
+     ],
+     [
+      "2026-08-04",
+      1.3446
+     ],
+     [
+      "2026-08-05",
+      1.3479
+     ],
+     [
+      "2026-08-06",
+      1.3467
+     ],
+     [
+      "2026-08-07",
+      1.345
+     ],
+     [
+      "2026-08-10",
+      1.3504
+     ],
+     [
+      "2026-08-11",
+      1.35
+     ],
+     [
+      "2026-08-12",
+      1.3525
+     ],
+     [
+      "2026-08-13",
+      1.3492
+     ],
+     [
+      "2026-08-14",
+      1.3537
+     ],
+     [
+      "2026-08-17",
+      1.3559
+     ],
+     [
+      "2026-08-18",
+      1.3526
+     ],
+     [
+      "2026-08-19",
+      1.3556
+     ],
+     [
+      "2026-08-20",
+      1.3626
+     ],
+     [
+      "2026-08-21",
+      1.3656
+     ],
+     [
+      "2026-08-24",
+      1.3634
+     ],
+     [
+      "2026-08-25",
+      1.3632
+     ],
+     [
+      "2026-08-26",
+      1.363
+     ],
+     [
+      "2026-08-27",
+      1.3582
+     ],
+     [
+      "2026-08-28",
+      1.3583
+     ],
+     [
+      "2026-08-31",
+      1.3539
+     ],
+     [
+      "2026-09-01",
+      1.3531
+     ],
+     [
+      "2026-09-02",
+      1.3483
+     ],
+     [
+      "2026-09-03",
+      1.3497
+     ],
+     [
+      "2026-09-04",
+      1.353
+     ],
+     [
+      "2026-09-07",
+      1.3531
+     ],
+     [
+      "2026-09-08",
+      1.3546
+     ],
+     [
+      "2026-09-09",
+      1.3565
+     ],
+     [
+      "2026-09-10",
+      1.352
+     ],
+     [
+      "2026-09-11",
+      1.3508
+     ],
+     [
+      "2026-09-14",
+      1.3494
+     ],
+     [
+      "2026-09-15",
+      1.3483
+     ],
+     [
+      "2026-09-16",
+      1.3456
+     ],
+     [
+      "2026-09-17",
+      1.3376
+     ],
+     [
+      "2026-09-18",
+      1.3344
+     ],
+     [
+      "2026-09-21",
+      1.3395
+     ],
+     [
+      "2026-09-22",
+      1.3363
+     ],
+     [
+      "2026-09-23",
+      1.3276
+     ],
+     [
+      "2026-09-24",
+      1.322
+     ],
+     [
+      "2026-09-25",
+      1.3252
+     ],
+     [
+      "2026-09-28",
+      1.3263
+     ],
+     [
+      "2026-09-29",
+      1.3247
+     ],
+     [
+      "2026-09-30",
+      1.3286
+     ],
+     [
+      "2026-10-01",
+      1.3234
+     ],
+     [
+      "2026-10-02",
+      1.3201
+     ],
+     [
+      "2026-10-05",
+      1.3225
+     ],
+     [
+      "2026-10-06",
+      1.3276
+     ],
+     [
+      "2026-10-07",
+      1.3205
+     ],
+     [
+      "2026-10-08",
+      1.3207
+     ],
+     [
+      "2026-10-09",
+      1.322
+     ],
+     [
+      "2026-10-12",
+      1.3235
+     ],
+     [
+      "2026-10-13",
+      1.3247
+     ],
+     [
+      "2026-10-14",
+      1.3267
+     ],
+     [
+      "2026-10-15",
+      1.3247
+     ],
+     [
+      "2026-10-16",
+      1.3335
+     ],
+     [
+      "2026-10-19",
+      1.3331
+     ],
+     [
+      "2026-10-20",
+      1.3347
+     ],
+     [
+      "2026-10-21",
+      1.3402
+     ],
+     [
+      "2026-10-22",
+      1.3376
+     ],
+     [
+      "2026-10-23",
+      1.3368
+     ],
+     [
+      "2026-10-26",
+      1.3348
+     ],
+     [
+      "2026-10-27",
+      1.3328
+     ],
+     [
+      "2026-10-28",
+      1.3288
+     ],
+     [
+      "2026-10-29",
+      1.3317
+     ],
+     [
+      "2026-10-30",
+      1.3399
+     ],
+     [
+      "2026-11-02",
+      1.3419
+     ],
+     [
+      "2026-11-03",
+      1.3411
+     ],
+     [
+      "2026-11-04",
+      1.35
+     ],
+     [
+      "2026-11-05",
+      1.3459
+     ],
+     [
+      "2026-11-06",
+      1.3385
+     ],
+     [
+      "2026-11-09",
+      1.3416
+     ],
+     [
+      "2026-11-10",
+      1.3423
+     ],
+     [
+      "2026-11-11",
+      1.3307
+     ],
+     [
+      "2026-11-12",
+      1.3256
+     ],
+     [
+      "2026-11-13",
+      1.3227
+     ],
+     [
+      "2026-11-16",
+      1.3198
+     ],
+     [
+      "2026-11-17",
+      1.3191
+     ],
+     [
+      "2026-11-18",
+      1.3168
+     ],
+     [
+      "2026-11-19",
+      1.3151
+     ],
+     [
+      "2026-11-20",
+      1.3125
+     ],
+     [
+      "2026-11-23",
+      1.3074
+     ],
+     [
+      "2026-11-24",
+      1.3098
+     ],
+     [
+      "2026-11-25",
+      1.306
+     ],
+     [
+      "2026-11-26",
+      1.3104
+     ],
+     [
+      "2026-11-27",
+      1.3122
+     ],
+     [
+      "2026-11-30",
+      1.3048
+     ],
+     [
+      "2026-12-01",
+      1.3056
+     ],
+     [
+      "2026-12-02",
+      1.3019
+     ],
+     [
+      "2026-12-03",
+      1.2982
+     ],
+     [
+      "2026-12-04",
+      1.2949
+     ],
+     [
+      "2026-12-07",
+      1.2986
+     ],
+     [
+      "2026-12-08",
+      1.2991
+     ],
+     [
+      "2026-12-09",
+      1.3047
+     ],
+     [
+      "2026-12-10",
+      1.3013
+     ],
+     [
+      "2026-12-11",
+      1.2957
+     ],
+     [
+      "2026-12-14",
+      1.2873
+     ],
+     [
+      "2026-12-15",
+      1.2825
+     ],
+     [
+      "2026-12-16",
+      1.276
+     ],
+     [
+      "2026-12-17",
+      1.2774
+     ],
+     [
+      "2026-12-18",
+      1.2796
+     ],
+     [
+      "2026-12-21",
+      1.2786
+     ],
+     [
+      "2026-12-22",
+      1.2786
+     ]
+    ]
+   },
+   {
+    "id": "USDJPY",
+    "name": "USD/JPY",
+    "unit": "JPY",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      162.436
+     ],
+     [
+      "2026-07-01",
+      162.708
+     ],
+     [
+      "2026-07-02",
+      161.584
+     ],
+     [
+      "2026-07-03",
+      161.146
+     ],
+     [
+      "2026-07-06",
+      162.339
+     ],
+     [
+      "2026-07-07",
+      161.891
+     ],
+     [
+      "2026-07-08",
+      162.487
+     ],
+     [
+      "2026-07-09",
+      162.414
+     ],
+     [
+      "2026-07-10",
+      161.872
+     ],
+     [
+      "2026-07-13",
+      162.141
+     ],
+     [
+      "2026-07-14",
+      162.218
+     ],
+     [
+      "2026-07-15",
+      162.388
+     ],
+     [
+      "2026-07-16",
+      162.196
+     ],
+     [
+      "2026-07-17",
+      162.352
+     ],
+     [
+      "2026-07-20",
+      162.384
+     ],
+     [
+      "2026-07-21",
+      162.743
+     ],
+     [
+      "2026-07-22",
+      163.07
+     ],
+     [
+      "2026-07-23",
+      163.474
+     ],
+     [
+      "2026-07-24",
+      163.822
+     ],
+     [
+      "2026-07-27",
+      163.64
+     ],
+     [
+      "2026-07-28",
+      163.913
+     ],
+     [
+      "2026-07-29",
+      163.682
+     ],
+     [
+      "2026-07-30",
+      162.94
+     ],
+     [
+      "2026-07-31",
+      160.235
+     ],
+     [
+      "2026-08-03",
+      156.68
+     ],
+     [
+      "2026-08-04",
+      157.412
+     ],
+     [
+      "2026-08-05",
+      157.59
+     ],
+     [
+      "2026-08-06",
+      157.832
+     ],
+     [
+      "2026-08-07",
+      158.336
+     ],
+     [
+      "2026-08-10",
+      158.641
+     ],
+     [
+      "2026-08-11",
+      159.203
+     ],
+     [
+      "2026-08-12",
+      159.091
+     ],
+     [
+      "2026-08-13",
+      159.329
+     ],
+     [
+      "2026-08-14",
+      159.013
+     ],
+     [
+      "2026-08-17",
+      159.225
+     ],
+     [
+      "2026-08-18",
+      159.701
+     ],
+     [
+      "2026-08-19",
+      159.087
+     ],
+     [
+      "2026-08-20",
+      158.762
+     ],
+     [
+      "2026-08-21",
+      158.697
+     ],
+     [
+      "2026-08-24",
+      159.122
+     ],
+     [
+      "2026-08-25",
+      159.235
+     ],
+     [
+      "2026-08-26",
+      159.071
+     ],
+     [
+      "2026-08-27",
+      159.39
+     ],
+     [
+      "2026-08-28",
+      159.684
+     ],
+     [
+      "2026-08-31",
+      159.727
+     ],
+     [
+      "2026-09-01",
+      160.164
+     ],
+     [
+      "2026-09-02",
+      159.596
+     ],
+     [
+      "2026-09-03",
+      156.014
+     ],
+     [
+      "2026-09-04",
+      156.247
+     ],
+     [
+      "2026-09-07",
+      154.75
+     ],
+     [
+      "2026-09-08",
+      154.297
+     ],
+     [
+      "2026-09-09",
+      153.27
+     ],
+     [
+      "2026-09-10",
+      154.175
+     ],
+     [
+      "2026-09-11",
+      154.037
+     ],
+     [
+      "2026-09-14",
+      154.549
+     ],
+     [
+      "2026-09-15",
+      155.005
+     ],
+     [
+      "2026-09-16",
+      155.049
+     ],
+     [
+      "2026-09-17",
+      155.692
+     ],
+     [
+      "2026-09-18",
+      157.888
+     ],
+     [
+      "2026-09-21",
+      157.267
+     ],
+     [
+      "2026-09-22",
+      157.175
+     ],
+     [
+      "2026-09-23",
+      157.918
+     ],
+     [
+      "2026-09-24",
+      158.855
+     ],
+     [
+      "2026-09-25",
+      157.59
+     ],
+     [
+      "2026-09-28",
+      156.882
+     ],
+     [
+      "2026-09-29",
+      157.12
+     ],
+     [
+      "2026-09-30",
+      156.997
+     ],
+     [
+      "2026-10-01",
+      157.984
+     ],
+     [
+      "2026-10-02",
+      157.675
+     ],
+     [
+      "2026-10-05",
+      158.229
+     ],
+     [
+      "2026-10-06",
+      158.089
+     ],
+     [
+      "2026-10-07",
+      158.227
+     ],
+     [
+      "2026-10-08",
+      158.278
+     ],
+     [
+      "2026-10-09",
+      158.255
+     ],
+     [
+      "2026-10-12",
+      158.599
+     ],
+     [
+      "2026-10-13",
+      158.125
+     ],
+     [
+      "2026-10-14",
+      158.455
+     ],
+     [
+      "2026-10-15",
+      157.976
+     ],
+     [
+      "2026-10-16",
+      158.02
+     ],
+     [
+      "2026-10-19",
+      158.245
+     ],
+     [
+      "2026-10-20",
+      158.128
+     ],
+     [
+      "2026-10-21",
+      157.878
+     ],
+     [
+      "2026-10-22",
+      157.046
+     ],
+     [
+      "2026-10-23",
+      156.803
+     ],
+     [
+      "2026-10-26",
+      157.445
+     ],
+     [
+      "2026-10-27",
+      157.821
+     ],
+     [
+      "2026-10-28",
+      157.963
+     ],
+     [
+      "2026-10-29",
+      158.059
+     ],
+     [
+      "2026-10-30",
+      157.25
+     ],
+     [
+      "2026-11-02",
+      157.899
+     ],
+     [
+      "2026-11-03",
+      158.288
+     ],
+     [
+      "2026-11-04",
+      158.25
+     ],
+     [
+      "2026-11-05",
+      158.455
+     ],
+     [
+      "2026-11-06",
+      158.325
+     ],
+     [
+      "2026-11-09",
+      157.947
+     ],
+     [
+      "2026-11-10",
+      158.177
+     ],
+     [
+      "2026-11-11",
+      159.234
+     ],
+     [
+      "2026-11-12",
+      159.697
+     ],
+     [
+      "2026-11-13",
+      159.998
+     ],
+     [
+      "2026-11-16",
+      159.597
+     ],
+     [
+      "2026-11-17",
+      159.296
+     ],
+     [
+      "2026-11-18",
+      159.418
+     ],
+     [
+      "2026-11-19",
+      159.971
+     ],
+     [
+      "2026-11-20",
+      158.644
+     ],
+     [
+      "2026-11-23",
+      159.073
+     ],
+     [
+      "2026-11-24",
+      159.071
+     ],
+     [
+      "2026-11-25",
+      159.323
+     ],
+     [
+      "2026-11-26",
+      159.262
+     ],
+     [
+      "2026-11-27",
+      159.542
+     ],
+     [
+      "2026-11-30",
+      159.638
+     ],
+     [
+      "2026-12-01",
+      159.87
+     ],
+     [
+      "2026-12-02",
+      161.358
+     ],
+     [
+      "2026-12-03",
+      160.349
+     ],
+     [
+      "2026-12-04",
+      161.05
+     ],
+     [
+      "2026-12-07",
+      160.433
+     ],
+     [
+      "2026-12-08",
+      160.658
+     ],
+     [
+      "2026-12-09",
+      161.195
+     ],
+     [
+      "2026-12-10",
+      161.198
+     ],
+     [
+      "2026-12-11",
+      161.201
+     ],
+     [
+      "2026-12-14",
+      161.865
+     ],
+     [
+      "2026-12-15",
+      162.042
+     ],
+     [
+      "2026-12-16",
+      162.014
+     ],
+     [
+      "2026-12-17",
+      161.189
+     ],
+     [
+      "2026-12-18",
+      161.5
+     ],
+     [
+      "2026-12-21",
+      161.623
+     ],
+     [
+      "2026-12-22",
+      161.684
+     ]
+    ]
+   },
+   {
+    "id": "EURUSD",
+    "name": "EUR/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      1.1394
+     ],
+     [
+      "2026-07-01",
+      1.1383
+     ],
+     [
+      "2026-07-02",
+      1.1399
+     ],
+     [
+      "2026-07-03",
+      1.1448
+     ],
+     [
+      "2026-07-06",
+      1.1415
+     ],
+     [
+      "2026-07-07",
+      1.1433
+     ],
+     [
+      "2026-07-08",
+      1.1404
+     ],
+     [
+      "2026-07-09",
+      1.1435
+     ],
+     [
+      "2026-07-10",
+      1.143
+     ],
+     [
+      "2026-07-13",
+      1.1424
+     ],
+     [
+      "2026-07-14",
+      1.1405
+     ],
+     [
+      "2026-07-15",
+      1.1406
+     ],
+     [
+      "2026-07-16",
+      1.1467
+     ],
+     [
+      "2026-07-17",
+      1.1435
+     ],
+     [
+      "2026-07-20",
+      1.1426
+     ],
+     [
+      "2026-07-21",
+      1.1418
+     ],
+     [
+      "2026-07-22",
+      1.1408
+     ],
+     [
+      "2026-07-23",
+      1.1392
+     ],
+     [
+      "2026-07-24",
+      1.1377
+     ],
+     [
+      "2026-07-27",
+      1.1389
+     ],
+     [
+      "2026-07-28",
+      1.1367
+     ],
+     [
+      "2026-07-29",
+      1.138
+     ],
+     [
+      "2026-07-30",
+      1.1476
+     ],
+     [
+      "2026-07-31",
+      1.1485
+     ],
+     [
+      "2026-08-03",
+      1.1535
+     ],
+     [
+      "2026-08-04",
+      1.1515
+     ],
+     [
+      "2026-08-05",
+      1.1554
+     ],
+     [
+      "2026-08-06",
+      1.1542
+     ],
+     [
+      "2026-08-07",
+      1.1535
+     ],
+     [
+      "2026-08-10",
+      1.1555
+     ],
+     [
+      "2026-08-11",
+      1.154
+     ],
+     [
+      "2026-08-12",
+      1.1545
+     ],
+     [
+      "2026-08-13",
+      1.1534
+     ],
+     [
+      "2026-08-14",
+      1.1567
+     ],
+     [
+      "2026-08-17",
+      1.1593
+     ],
+     [
+      "2026-08-18",
+      1.1576
+     ],
+     [
+      "2026-08-19",
+      1.1605
+     ],
+     [
+      "2026-08-20",
+      1.1681
+     ],
+     [
+      "2026-08-21",
+      1.1699
+     ],
+     [
+      "2026-08-24",
+      1.1664
+     ],
+     [
+      "2026-08-25",
+      1.1662
+     ],
+     [
+      "2026-08-26",
+      1.1669
+     ],
+     [
+      "2026-08-27",
+      1.1645
+     ],
+     [
+      "2026-08-28",
+      1.1643
+     ],
+     [
+      "2026-08-31",
+      1.1596
+     ],
+     [
+      "2026-09-01",
+      1.159
+     ],
+     [
+      "2026-09-02",
+      1.1578
+     ],
+     [
+      "2026-09-03",
+      1.1615
+     ],
+     [
+      "2026-09-04",
+      1.1622
+     ],
+     [
+      "2026-09-07",
+      1.1622
+     ],
+     [
+      "2026-09-08",
+      1.1614
+     ],
+     [
+      "2026-09-09",
+      1.1652
+     ],
+     [
+      "2026-09-10",
+      1.1616
+     ],
+     [
+      "2026-09-11",
+      1.1592
+     ],
+     [
+      "2026-09-14",
+      1.1551
+     ],
+     [
+      "2026-09-15",
+      1.1539
+     ],
+     [
+      "2026-09-16",
+      1.1537
+     ],
+     [
+      "2026-09-17",
+      1.1481
+     ],
+     [
+      "2026-09-18",
+      1.146
+     ],
+     [
+      "2026-09-21",
+      1.149
+     ],
+     [
+      "2026-09-22",
+      1.1463
+     ],
+     [
+      "2026-09-23",
+      1.1411
+     ],
+     [
+      "2026-09-24",
+      1.1367
+     ],
+     [
+      "2026-09-25",
+      1.1403
+     ],
+     [
+      "2026-09-28",
+      1.1378
+     ],
+     [
+      "2026-09-29",
+      1.1355
+     ],
+     [
+      "2026-09-30",
+      1.1355
+     ],
+     [
+      "2026-10-01",
+      1.1298
+     ],
+     [
+      "2026-10-02",
+      1.1225
+     ],
+     [
+      "2026-10-05",
+      1.1204
+     ],
+     [
+      "2026-10-06",
+      1.1269
+     ],
+     [
+      "2026-10-07",
+      1.1177
+     ],
+     [
+      "2026-10-08",
+      1.1186
+     ],
+     [
+      "2026-10-09",
+      1.1206
+     ],
+     [
+      "2026-10-12",
+      1.1181
+     ],
+     [
+      "2026-10-13",
+      1.1188
+     ],
+     [
+      "2026-10-14",
+      1.1195
+     ],
+     [
+      "2026-10-15",
+      1.1208
+     ],
+     [
+      "2026-10-16",
+      1.1253
+     ],
+     [
+      "2026-10-19",
+      1.1225
+     ],
+     [
+      "2026-10-20",
+      1.1215
+     ],
+     [
+      "2026-10-21",
+      1.1234
+     ],
+     [
+      "2026-10-22",
+      1.1205
+     ],
+     [
+      "2026-10-23",
+      1.1193
+     ],
+     [
+      "2026-10-26",
+      1.1188
+     ],
+     [
+      "2026-10-27",
+      1.115
+     ],
+     [
+      "2026-10-28",
+      1.1133
+     ],
+     [
+      "2026-10-29",
+      1.113
+     ],
+     [
+      "2026-10-30",
+      1.1172
+     ],
+     [
+      "2026-11-02",
+      1.1216
+     ],
+     [
+      "2026-11-03",
+      1.1179
+     ],
+     [
+      "2026-11-04",
+      1.1267
+     ],
+     [
+      "2026-11-05",
+      1.1224
+     ],
+     [
+      "2026-11-06",
+      1.1165
+     ],
+     [
+      "2026-11-09",
+      1.1193
+     ],
+     [
+      "2026-11-10",
+      1.1214
+     ],
+     [
+      "2026-11-11",
+      1.1127
+     ],
+     [
+      "2026-11-12",
+      1.1081
+     ],
+     [
+      "2026-11-13",
+      1.1052
+     ],
+     [
+      "2026-11-16",
+      1.1014
+     ],
+     [
+      "2026-11-17",
+      1.0989
+     ],
+     [
+      "2026-11-18",
+      1.0968
+     ],
+     [
+      "2026-11-19",
+      1.0992
+     ],
+     [
+      "2026-11-20",
+      1.099
+     ],
+     [
+      "2026-11-23",
+      1.0939
+     ],
+     [
+      "2026-11-24",
+      1.0963
+     ],
+     [
+      "2026-11-25",
+      1.0935
+     ],
+     [
+      "2026-11-26",
+      1.0975
+     ],
+     [
+      "2026-11-27",
+      1.0957
+     ],
+     [
+      "2026-11-30",
+      1.0894
+     ],
+     [
+      "2026-12-01",
+      1.0907
+     ],
+     [
+      "2026-12-02",
+      1.0856
+     ],
+     [
+      "2026-12-03",
+      1.0827
+     ],
+     [
+      "2026-12-04",
+      1.0801
+     ],
+     [
+      "2026-12-07",
+      1.0865
+     ],
+     [
+      "2026-12-08",
+      1.0846
+     ],
+     [
+      "2026-12-09",
+      1.088
+     ],
+     [
+      "2026-12-10",
+      1.0855
+     ],
+     [
+      "2026-12-11",
+      1.082
+     ],
+     [
+      "2026-12-14",
+      1.0754
+     ],
+     [
+      "2026-12-15",
+      1.0733
+     ],
+     [
+      "2026-12-16",
+      1.0704
+     ],
+     [
+      "2026-12-17",
+      1.0711
+     ],
+     [
+      "2026-12-18",
+      1.0704
+     ],
+     [
+      "2026-12-21",
+      1.0707
+     ],
+     [
+      "2026-12-22",
+      1.069
+     ]
+    ]
+   }
+  ]
+ }
+}

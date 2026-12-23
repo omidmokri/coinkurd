@@ -1,0 +1,1669 @@
+{
+ "slug": "a0896-greeks-scenario-analysis-option-portfolio-risk-under-price-and-v",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:56:01+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3,
+     4,
+     6
+    ],
+    [
+     1,
+     2,
+     5
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    []
+   ],
+   [
+    [],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [],
+    [
+     10,
+     11
+    ]
+   ],
+   [
+    [
+     1,
+     2
+    ],
+    [],
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     1
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     8,
+     10
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "warn",
+    "tip"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   [
+    5
+   ]
+  ],
+  "mistakes": [
+   [],
+   [
+    8
+   ],
+   [
+    7
+   ],
+   [
+    10
+   ]
+  ],
+  "terms": [
+   [
+    7
+   ],
+   [
+    7
+   ],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "17.0 ÷ 100",
+      "result": "0.17",
+      "given": {}
+     },
+     {
+      "expr": "0.4 × 7349.16 × 0.17 × 0.2867",
+      "result": "143.28",
+      "given": {
+       "approximation of 1/sqrt(2*pi)": 0.4,
+       "square root of 30/365": 0.2867
+      }
+     },
+     {
+      "expr": "0.4 × 7349.16 × 0.2867 ÷ 100",
+      "result": "8.43",
+      "given": {}
+     },
+     {
+      "expr": "0.4 ÷ (7349.16 × 0.17 × 0.2867)",
+      "result": "0.00112",
+      "given": {}
+     },
+     {
+      "expr": "0.4 × 7349.16 × 0.17 ÷ (2 × 0.2867) ÷ 365",
+      "result": "2.39",
+      "given": {
+       "calendar days per year": 365,
+       "hypothetical ATM delta": 0.5
+      }
+     }
+    ],
+    [
+     {
+      "expr": "2 × 143.28",
+      "result": "286.56",
+      "given": {}
+     },
+     {
+      "expr": "2 × 0.00112",
+      "result": "0.00224",
+      "given": {}
+     },
+     {
+      "expr": "2 × 8.43",
+      "result": "16.86",
+      "given": {}
+     },
+     {
+      "expr": "2 × 2.39",
+      "result": "4.78",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "7349.16 × -3.16 ÷ 100",
+      "result": "-232.23",
+      "given": {}
+     },
+     {
+      "expr": "-1 × 0.00224 × -232.23 × -232.23 ÷ 2",
+      "result": "-60.40",
+      "given": {}
+     },
+     {
+      "expr": "23.25 - 17.0",
+      "result": "6.25",
+      "given": {}
+     },
+     {
+      "expr": "-16.86 × 6.25",
+      "result": "-105.38",
+      "given": {}
+     },
+     {
+      "expr": "4.78 × 7",
+      "result": "33.46",
+      "given": {}
+     },
+     {
+      "expr": "-60.40 + -105.38 + 33.46",
+      "result": "-132.32",
+      "given": {}
+     },
+     {
+      "expr": "-132.32 ÷ 286.56 × 100",
+      "result": "-46.18",
+      "given": {}
+     },
+     {
+      "expr": "-132.32 × 100",
+      "result": "-13232",
+      "given": {
+       "hypothetical contract multiplier (USD per point)": 100
+      }
+     }
+    ],
+    [
+     {
+      "expr": "7349.16 × 5.22 ÷ 100",
+      "result": "383.63",
+      "given": {}
+     },
+     {
+      "expr": "-1 × 0.00224 × 383.63 × 383.63 ÷ 2",
+      "result": "-164.83",
+      "given": {}
+     },
+     {
+      "expr": "16.86 × 6.25",
+      "result": "105.38",
+      "given": {}
+     },
+     {
+      "expr": "-164.83 + 105.38 + 33.46",
+      "result": "-25.99",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.5 + 0.00112 × -232.23",
+      "result": "0.24",
+      "given": {
+       "hypothetical ATM delta": 0.5
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "تحلیل سناریوی یونانی‌ها: ریسک پرتفوی اختیار در حرکت قیمت و نوسان",
+   "dek": "آموزش کمی‌سازی اینکه یک پرتفوی اختیار معامله با تکان هم‌زمان قیمت و نوسان ضمنی چقدر سود یا زیان می‌کند؛ با بسط تیلور یونانی‌ها روی S&P 500 و دو سناریوی واقعی برگرفته از هفته‌های ترس و آرامش دسامبر 2026.",
+   "sections": [
+    {
+     "h": "بستر موضوع: دو هفته، دو سناریوی واقعی برای پرتفوی اختیار",
+     "t": [
+      "در هفتهٔ 7 تا 11 دسامبر 2026، S&P 500 با افت 3.16 درصدی روی 7066.17 بسته شد و VIX با رشد 7.29 درصدی به 23.25 رسید؛ روز 10 دسامبر VIX حتی حدود 26 بود. هفتهٔ بعد Cboe گزارش داد چولگی یک‌ماههٔ SPX از صدک 90 به صدک 57 صاف شده و سرمایه‌گذاران پوشش‌های ریسک خود را نقد کرده‌اند.",
+      "طبق داده‌های سایت، S&P 500 در 21 دسامبر روی 7349.16 با رشد هفتگی 5.22 درصد بسته شد و VIX روی 17.0 با تغییر هفتگی -30.92 درصد. هم‌زمان، پیش از سررسید بزرگ 18 دسامبر، گاما (Gamma) معامله‌گران اختیار به حدود منفی 8 میلیارد دلار به ازای هر 1 درصد حرکت شاخص رسیده و عمق دفتر سفارش قرارداد آتی E-mini حدود 53 درصد زیر میانگین یک‌ساله بود."
+     ]
+    },
+    {
+     "h": "مفهوم: یونانی‌ها و بسط تیلور ارزش پرتفوی",
+     "t": [
+      "Black و Scholes (1973) ارزش اختیار را از این اصل به دست آوردند که با قیمت‌گذاری درست، ساختن سبد خرید و فروش اختیار و دارایی پایه نباید سود قطعی بدهد. یونانی‌ها (Greeks) مشتقات همین ارزش‌اند: دلتا نسبت به قیمت پایه، گاما نسبت به تغییر دلتا، وگا نسبت به نوسان ضمنی و تتا نسبت به گذر زمان.",
+      "تحلیل سناریو با بسط تیلور، تغییر ارزش پرتفوی را تقریب می‌زند: دلتا ضرب در تغییر قیمت، به‌علاوهٔ نیم گاما ضرب در مجذور تغییر قیمت، به‌علاوهٔ وگا ضرب در تغییر نوسان، به‌علاوهٔ تتا ضرب در زمان. نکتهٔ کلیدی این است که قیمت و نوسان را باید با هم تکان داد، چون در سهام افت قیمت معمولاً با جهش نوسان همراه است."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: صرف نوسان و سناریوی احتمال‌دار",
+     "t": [
+      "Coval و Shumway (2001، Journal of Finance) نشان دادند استرادل‌های بی‌بتای در پول به‌طور متوسط حدود 3 درصد در هفته زیان می‌دهند؛ یعنی خریدار نوسان صرف بیمه می‌پردازد و فروشندهٔ نوسان در اغلب هفته‌ها این صرف را می‌گیرد، به بهای زیان‌های بزرگ در شوک‌ها.",
+      "Bollerslev، Tauchen و Zhou (2009، Review of Financial Studies) نشان دادند صرف ریسک واریانس، یعنی فاصلهٔ واریانس ضمنی و تحقق‌یافته، بخش معناداری از نوسان زمانی بازده بازار سهام پس از 1990 را توضیح می‌دهد؛ پس فاصلهٔ VIX از نوسان واقعی خودش متغیر ریسک است.",
+      "Berkowitz (1999، فدرال رزرو) انتقاد کرد که آزمون‌های استرس معمولاً بیرون از مدل ریسک و بدون احتمال انجام می‌شوند و راهنمایی دربارهٔ اهمیت نتایج نمی‌دهند. Breuer و همکاران (2009، International Journal of Central Banking) نیز سناریوی خوب را باورپذیر، شدید و راهنمای اقدام کاهش ریسک تعریف کردند و ناحیهٔ باورپذیری را بر حسب توزیع عوامل ریسک ساختند.",
+      "«کسی که همیشه برای بدترین آماده است، گاهی از بهترین جا می‌ماند؛ احتمال یعنی وزن‌دادن به آینده‌ها، نه فقط ترسیدن از آن‌ها.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: شبکهٔ سناریوی قیمت و نوسان",
+     "t": [
+      "یونانی‌های پرتفوی را در نقطهٔ فعلی محاسبه کنید و برای موقعیت‌های چندپایه جمع بزنید.",
+      "محور قیمت را با حرکت‌هایی بسازید که در گذشتهٔ نزدیک واقعاً رخ داده‌اند، مثلاً افت یا رشد هفتگی اخیر شاخص.",
+      "محور نوسان را هم‌جهت با منطق بازار تعریف کنید: افت قیمت با افزایش نوسان ضمنی و رشد قیمت با کاهش آن.",
+      "برای هر خانهٔ شبکه، سهم گاما، وگا و تتا را جدا گزارش کنید تا معلوم شود ریسک غالب کدام است.",
+      "به هر سناریو وزن احتمال تقریبی بدهید و زیان را نسبت به حق‌بیمهٔ دریافتی یا سرمایهٔ تخصیص‌یافته بسنجید."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: فروش استرادل یک‌ماهه روی S&P 500",
+     "t": [
+      "گام 1، یونانی‌های تقریبی اختیار خرید در پول: با S برابر 7349.16، نوسان 0.17 برگرفته از VIX، ریشهٔ زمان یک‌ماهه 0.2867 و ضریب تقریبی 0.4، قیمت حدود 143.28 واحد، وگا 8.43 واحد به ازای هر واحد نوسان، گاما 0.00112 و تتای روزانه حدود 2.39 واحد است. دلتا در پول حدود 0.5 فرض می‌شود.",
+      "گام 2، استرادل فروخته‌شده (فروش هم‌زمان اختیار خرید و فروش در پول): حق‌بیمهٔ دریافتی 286.56 واحد، گامای کل منفی 0.00224، وگای کل منفی 16.86 و تتای مثبت 4.78 واحد در روز است و دلتا تقریباً صفر.",
+      "گام 3، سناریوی هفتهٔ ترس (تکرار 7 تا 11 دسامبر): شاخص 3.16 درصد یعنی 232.23 واحد افت می‌کند و نوسان از 17.0 به 23.25 یعنی 6.25 واحد بالا می‌رود. زیان گاما 60.40، زیان وگا 105.38 و درآمد تتای هفت‌روزه 33.46 واحد است؛ خالص 132.32- واحد، معادل 46.18 درصد از حق‌بیمه. با ضریب فرضی 100 دلار برای هر واحد، زیان یک قرارداد حدود 13,232 دلار است.",
+      "گام 4، سناریوی فروکش ترس (تکرار هفتهٔ منتهی به 21 دسامبر): شاخص 5.22 درصد یعنی 383.63 واحد بالا می‌رود و نوسان 6.25 واحد پایین می‌آید. سود وگا 105.38 و تتا 33.46 است، اما زیان گاما 164.83 واحد است؛ خالص حدود 25.99- واحد. یعنی حتی وقتی نوسان ضمنی سقوط می‌کند، یک حرکت بزرگ قیمتی می‌تواند فروشندهٔ نوسان را زیان‌ده کند.",
+      "گام 5، تغییر دلتا: پس از سناریوی هفتهٔ ترس، دلتای اختیار خرید از 0.5 به حدود 0.24 می‌رسد، پس استرادل دیگر خنثی نیست و پوشش دلتا باید بازتنظیم شود؛ همین بازتنظیم در بازاری با عمق کم، هزینهٔ اجرا را بالا می‌برد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "بسط تیلور برای حرکت‌های بزرگ دقیق نیست؛ گاما و وگا خودشان با قیمت و زمان تغییر می‌کنند. برای سناریوهای شدید، پرتفوی را با مدل کامل دوباره قیمت‌گذاری کنید.",
+      "VIX نوسان ضمنی یک سبد گسترده از اختیارهاست، نه نوسان دقیق قیمت اعمال شما؛ چولگی سطح نوسان می‌تواند وگای واقعی را با تقریب در پول متفاوت کند.",
+      "سناریوی بدون احتمال گمراه‌کننده است؛ زیان 46.18 درصدی حق‌بیمه اگر هر چند ماه یک بار رخ دهد، کل درآمد تتای هفته‌های آرام را می‌بلعد.",
+      "این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "دلتا، گاما، وگا و تتای کل پرتفوی را پیش از هر خبر بزرگ محاسبه کنید.",
+    "محور قیمت و نوسان شبکهٔ سناریو را هم‌جهت با رفتار واقعی بازار بسازید.",
+    "سهم گاما و وگا را در زیان هر سناریو جدا گزارش کنید.",
+    "زیان سناریو را نسبت به حق‌بیمه و سرمایه بسنجید، نه فقط به عدد مطلق.",
+    "در روزهای سررسید بزرگ، عمق بازار و هزینهٔ بازتنظیم دلتا را لحاظ کنید."
+   ],
+   "mistakes": [
+    "تکان دادن قیمت بدون تکان دادن نوسان ضمنی.",
+    "اتکا به تتای مثبت و نادیده گرفتن گامای منفی.",
+    "استفاده از بسط مرتبهٔ دوم برای حرکت‌های چنددرصدی بدون قیمت‌گذاری مجدد کامل.",
+    "ارائهٔ سناریوی استرس بدون هیچ وزن احتمال."
+   ],
+   "terms": [
+    [
+     "Gamma",
+     "نرخ تغییر دلتا نسبت به قیمت دارایی پایه؛ گامای منفی یعنی حرکت بزرگ در هر جهت زیان‌ده است."
+    ],
+    [
+     "Vega",
+     "تغییر ارزش اختیار به ازای یک واحد تغییر نوسان ضمنی."
+    ],
+    [
+     "Variance Risk Premium",
+     "فاصلهٔ واریانس ضمنی و واریانس تحقق‌یافته که جبران پذیرش ریسک نوسان است."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Stock Market This Week (December 7–11, 2026)",
+   "url": "https://tapeboard.com/blog/weekly-recap-2026-12-11",
+   "publisher": "Tapeboard",
+   "date": "2026-12-11",
+   "excerpt": "The S&P 500 (^GSPC) closed at 7066.17, down 3.16% on the week and +3.03% YTD. ... VIX (^VIX) closed at 23.25, up 7.29% on the week, reflecting elevated options-implied volatility as equities declined. ... Technology (XLK) dropped 6.60% on the week despite being +8.16% YTD. ... The Russell 2000 (^RUT) underperformed the S&P 500 (^GSPC) by 1.41 percentage points on the week",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Week of 12/14/2026: Equity Volatility Calm as Investors Monetize Hedges",
+   "url": "https://www.cboe.com/insights/posts/week-of-12-14-2026-equity-volatility-calm-as-investors-monetize-hedges/",
+   "publisher": "Cboe Global Markets (Mandy Xu)",
+   "date": "2026-12-14",
+   "excerpt": "with the SPX® Index down over 3% last week ... SPX 1M skew (25-delta ratio) flattened from the 90th percentile high to now the 57th percentile. ... suggesting investors were using the sell-off to monetize existing hedges",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Wall Street braces for record $9 trillion options expiry: what does this mean for investors",
+   "url": "https://www.businesstoday.in/markets/story/wall-street-braces-for-record-9-trillion-options-expiry-what-does-this-mean-for-investors-574443-2026-12-18",
+   "publisher": "Business Today",
+   "date": "2026-12-18",
+   "excerpt": "options referencing more than $9 trillion in securities are due to expire. ... approximately $7.6 trillion in notional value across stock, index and exchange-traded fund (ETF) options will expire. ... these estimates measure different exposures and do not imply that trillions of dollars will change hands. ... has fallen to nearly negative $8 billion for every 1% movement in the benchmark index. ... top-of-book depth in E-mini S&P 500 futures has fallen to $6.3 million, around 53% below its one-year average.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "VIX Today: What Wall Street's Fear Gauge Is Telling Investors This Morning",
+   "url": "https://247wallst.com/investing/2026/12/11/vix-today-what-wall-streets-fear-gauge-is-telling-investors-this-morning/",
+   "publisher": "24/7 Wall St.",
+   "date": "2026-12-11",
+   "excerpt": "closed at about 26 on December 10, up 26.5% from the prior session, as fears about AI funding hit tech stocks. ... The recent peak was almost 36 on November 20. ... The 5.5-point jump pushed the VIX into the 25 to 30 zone, which historically signals high fear. ... Thursday's close ranks in the 93.8 percentile of the past year, well above the 12-month average of about 18.5.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "The Pricing of Options and Corporate Liabilities",
+   "url": "https://www.journals.uchicago.edu/doi/pdfplus/10.1086/260062",
+   "publisher": "University of Chicago Press",
+   "date": "1973-05",
+   "excerpt": "If options are correctly priced in the market, it should not be possible to make sure profits by creating portfolios of long and short positions in options and their underlying stocks. Using this principle, a theoretical valuation formula for options is derived.",
+   "authors": "Fischer Black, Myron Scholes",
+   "venue": "Journal of Political Economy 81(3), 637-654",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Expected Option Returns",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:56:y:2001:i:3:p:983-1009",
+   "publisher": "Wiley / American Finance Association (EconPapers record)",
+   "date": "2001-06-01",
+   "excerpt": "zero‐beta, at‐the‐money straddle positions produce average losses of approximately three percent per week.",
+   "authors": "Joshua D. Coval, Tyler Shumway",
+   "venue": "Journal of Finance 56(3)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Expected Stock Returns and Variance Risk Premia",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:22:y:2009:i:11:p:4463-4492",
+   "publisher": "Oxford University Press",
+   "date": "2009-11-01",
+   "excerpt": "we show that the difference between implied and realized variation, or the variance risk premium, is able to explain a nontrivial fraction of the time-series variation in post-1990 aggregate stock market returns, with high (low) premia predicting high (low) future returns. ... The magnitude of the predictability is particularly strong at the intermediate quarterly return horizon, where it dominates that afforded by other popular predictor variables, such as the P/E ratio, the default spread, and the consumption--wealth ratio.",
+   "authors": "Tim Bollerslev, George Tauchen, Hao Zhou",
+   "venue": "Review of Financial Studies 22(11)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "A Coherent Framework for Stress-Testing",
+   "url": "https://www.federalreserve.gov/econres/feds/a-coherent-framework-for-stress-testing.htm",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "1999-08-01",
+   "excerpt": "The current practice is to stress-test outside the basic risk model. ... The stress scenarios, conducted outside the model, are never explicitly assigned probabilities. As such, there is no guidance as to the importance or revelance of the results of stress-tests. ... folding the stress-tests into the risk model, thereby requiring all scenarios to be assigned probabilities.",
+   "authors": "Jeremy Berkowitz",
+   "venue": "Finance and Economics Discussion Series, Federal Reserve Board",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "How to Find Plausible, Severe and Useful Stress Scenarios",
+   "url": "https://ideas.repec.org/a/ijc/ijcjou/y2009q3a7.html",
+   "publisher": "International Journal of Central Banking",
+   "date": "2009-09-01",
+   "excerpt": "We give a precise operational definition to three requirements ... the Basel Committee on Banking Supervision specifies for stress tests ... plausibility and severity of stress scenarios ... as well as suggestiveness of risk-reducing actions. ... The basic idea of our approach is to define a suitable region of plausibility ... in terms of the risk-factor distribution.",
+   "authors": "Thomas Breuer, Martin Jandačka, Klaus Rheinberger, Martin Summer",
+   "venue": "International Journal of Central Banking",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "VIX Index Methodology (Cboe), Appendix 3 sample calculation",
+   "url": "https://cdn.cboe.com/resources/vix/VIX_Methodology.pdf",
+   "publisher": "Cboe Global Markets",
+   "date": "2022-09-27",
+   "excerpt": "The VIX Index measures 30-day expected volatility of the S&P 500 Index. ... The midpoint of the bid-ask spread for each option with strike Ki. ... once two puts with consecutive strike prices are found to have zero bid prices, exclude the observed put(s) ... T1 = 34,484 ⁄ 525,600 = 0.0656088 ... T2 = 44,954 ⁄ 525,600 = 0.0855289 ... 0.00003337 = 0.019233906 ... 0.00001753 = 0.019423884 ... 44,954 − 43,200 ... 43,200 − 34,484 ... Then take the square root of that value and multiply by 100: VIX = 100 × 0.13927842 = 13.93",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 1037,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 896,
+ "queue_by": "editor",
+ "publish_at": "2027-05-09T12:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1561 @@
+{
+ "slug": "a0760-daily-price-limits-limit-up-and-limit-down-in-agricultural-futur",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:54:56+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "OIL",
+  "NATGAS"
+ ],
+ "snapshot": [
+  {
+   "id": "OIL",
+   "name": "WTI oil",
+   "group": "energy",
+   "unit": "USD/bbl",
+   "date": "2026-12-15",
+   "close": 77.73,
+   "chg_1m": -15.47,
+   "source": "FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  },
+  {
+   "id": "NATGAS",
+   "name": "Natural gas",
+   "group": "commodity",
+   "unit": "USD/MMBtu",
+   "date": "2026-12-22",
+   "close": 3.579,
+   "chg_1d": 2.29,
+   "chg_1w": -7.09,
+   "chg_1m": 4.93,
+   "chg_1y": -10.17,
+   "source": "Natural gas · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NG%3DF/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     4,
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     5
+    ],
+    [
+     9
+    ],
+    []
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     5
+    ],
+    [
+     8
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   [
+    [
+     6,
+     3
+    ],
+    [
+     5,
+     3,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     6
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     8,
+     5
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [
+    5
+   ],
+   [
+    9
+   ],
+   [
+    8
+   ]
+  ],
+  "terms": [
+   [
+    5
+   ],
+   [
+    5
+   ],
+   [
+    8
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "0.30 ÷ 4.4650 × 100",
+      "result": "6.72",
+      "given": {}
+     },
+     {
+      "expr": "0.45 ÷ 4.4650 × 100",
+      "result": "10.08",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.4650 × 7 ÷ 100",
+      "result": "0.3126",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "9 ÷ 100",
+      "result": "0.09",
+      "given": {}
+     },
+     {
+      "expr": "0.09 ÷ 0.30 × 100",
+      "result": "30",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.30 × 5000",
+      "result": "1500",
+      "given": {
+       "hypothetical contract size (bushels)": 5000
+      }
+     },
+     {
+      "expr": "0.45 × 5000",
+      "result": "2250",
+      "given": {
+       "hypothetical contract size (bushels)": 5000
+      }
+     },
+     {
+      "expr": "1500 + 2250",
+      "result": "3750",
+      "given": {}
+     },
+     {
+      "expr": "3750 ÷ 25000 × 100",
+      "result": "15",
+      "given": {
+       "hypothetical account (USD)": 25000
+      }
+     }
+    ],
+    [
+     {
+      "expr": "3.63 ÷ 223.00 × 100",
+      "result": "1.63",
+      "given": {}
+     },
+     {
+      "expr": "6.00 ÷ 326.90 × 100",
+      "result": "1.84",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "حدود نوسان روزانه (Limit Up و Limit Down) در آتی‌های کشاورزی",
+   "dek": "راهنمای نظری و عملی حدود نوسان روزانه در آتی‌های کشاورزی: بیاموزید که این حدود چگونه محاسبه و هر شش ماه بازتنظیم می‌شوند، شواهد تجربی دربارهٔ اثر آن‌ها بر نوسان و نقدشوندگی چه می‌گوید و ریسک «قفل شدن» قیمت را چگونه کمّی کنید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: ذرت زیر فشار و دام در اوج نوسان",
+     "t": [
+      "در 10 دسامبر 2026 و پس از کاهش برآورد صادرات از سوی وزارت کشاورزی آمریکا، قرارداد آتی ماه مارس ذرت 9 سنت افت کرد و در 4.4650 دلار برای هر بوشل بسته شد که پایین‌ترین بسته‌شدن این قرارداد از 29 ژوئن بود؛ ذخایر پایان فصل 2026-27 نیز 100 میلیون بوشل افزایش یافت و به 1.858 میلیارد بوشل رسید.",
+      "در بازار دام، آتی گاو زندهٔ فوریه در 14 دسامبر 3.63 دلار بالا رفت و به 223.00 رسید و آتی گوسالهٔ پرواری ژانویه با جهش 6.00 دلاری در 326.90 ایستاد؛ شاخص نوسان ضمنی CVOL برای این دو بازار 16.3% و 17.3% ثبت شد. هم‌زمان در انرژی، نفت WTI در یک ماه −15.47% و گاز طبیعی در یک هفته −7.09% تغییر کرده است؛ در چنین محیطی پرسش «تا کجا قیمت اجازهٔ حرکت دارد» دیگر نظری نیست."
+     ]
+    },
+    {
+     "h": "مفهوم: حد اولیه، حد گسترده و روز قفل‌شده",
+     "t": [
+      "حد نوسان روزانه تعیین می‌کند قیمت معاملهٔ آتی تا چه فاصله‌ای از قیمت تسویهٔ روز قبل می‌تواند دور شود؛ معامله در قیمتی فراتر از حد اولیه، بالا یا پایین، ممکن نیست. وقتی قیمت به سقف می‌رسد «حد بالا» (Limit Up) و وقتی به کف می‌رسد «حد پایین» (Limit Down) رخ داده است.",
+      "در غلات و دانه‌های روغنی، حدود دو بار در سال و برای نخستین روز معاملاتی ماه مه و نخستین روز معاملاتی ماه نوامبر بازتنظیم می‌شوند: میانگین قیمت‌های یک دورهٔ مرجع در درصد مشخصی ضرب می‌شود؛ این درصد برای ذرت 7% است. اگر قراردادی در حد بسته شود، حد گسترده‌ای فعال می‌شود که تقریباً 50% بزرگ‌تر از حد عادی است.",
+      "در بازار سهام آمریکا سازوکار متفاوت است: باندهای «حد بالا–حد پایین» (LULD) معمولاً 5%، 10% یا 20% پیرامون قیمت مرجع‌اند و اگر قیمت ظرف 15 ثانیه به داخل باند برنگردد، معامله پنج دقیقه متوقف می‌شود؛ توقف سراسری بازار نیز در آستانه‌های 7%، 13% و 20% فعال می‌شود. در آتی کشاورزی اما معامله متوقف نمی‌شود؛ فقط قیمت نمی‌تواند از مرز عبور کند.",
+      "«توقف موقت معاملات در سقوط شدید به بازار فرصت نفس‌کشیدن می‌دهد؛ در جهانی که ماشین‌ها نمی‌خوابند، گاهی مهم‌ترین قاعده، قاعده‌ی مکث است.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: آیا حدود نوسان بازار را آرام می‌کنند؟",
+     "t": [
+      "پژوهش روی بورس توکیو (1997) سه فرضیه را آزمود: سرریز نوسان به روزهای بعد، تأخیر در کشف قیمت و اختلال در معامله. نتایج هر سه فرضیه را تأیید کرد و نشان داد حدود قیمتی ممکن است ناکارآمد باشند.",
+      "مطالعهٔ مجلهٔ آمریکایی اقتصاد کشاورزی (2022) با دادهٔ درون‌روزی آتی و اختیار معامله در سال‌های 2014 تا 2019 برای خوک و گاو زنده نشان داد حدود قیمتی نه نوسان را کم می‌کنند و نه نقدشوندگی را بهبود می‌دهند؛ پس از بازگشایی، نوسان به‌طور معناداری بالاتر و نقدشوندگی پایین‌تر است. برخلاف تصور رایج، معامله به بازار بدون حد اختیار معامله منتقل نمی‌شود و قیمت ضمنی استخراج‌شده از اختیارها در روزهای قفل‌شده برآوردی اریب و پرنویز از قیمت تعادلی است.",
+      "در بازار سهام نیز ارزیابی کارشناسان کمیسیون بورس آمریکا از طرح آزمایشی LULD کاهشی در معاملات آشکارا اشتباه نیافت و افزایش دفعات توقف در اوراق ردهٔ دوم را گزارش کرد؛ یعنی مرزهای قیمتی، چه در سهام و چه در کالا، جایگزین مدیریت ریسک نیستند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سه اندازه‌گیری پیش از نگه‌داشتن موقعیت",
+     "t": [
+      "فاصله تا حد را به درصد قیمت تبدیل کنید: حد ثابت دلاری در قیمت پایین‌تر، درصد بزرگ‌تری از قیمت است و برعکس؛ بازتنظیم شش‌ماهه این نسبت را تقریباً پیرامون درصد پایه نگه می‌دارد.",
+      "سناریوی «دو روز قفل‌شده» را حساب کنید: یک روز با حد اولیه و روز بعد با حد گسترده، بی‌آنکه امکان خروج وجود داشته باشد.",
+      "به پوشش با اختیار معامله در روز قفل‌شده تکیه نکنید؛ شواهد نشان می‌دهد نقدشوندگی همان بازار هم در این روزها خشک می‌شود.",
+      "عدد حد را همیشه از اطلاعیهٔ جاری بورس بخوانید. آخرین جدولی که این نوشته توانست باز کند، جدول اجرایی از 1 مه 2026 است؛ چون حدود در نخستین روز معاملاتی نوامبر دوباره تنظیم می‌شوند، ارقام مثال زیر برای آموزش روش است و باید با جدول جاری جایگزین شود."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: ذرت مارس در 4.4650 دلار",
+     "t": [
+      "گام 1: با حد اولیهٔ 0.30 دلار و حد گستردهٔ 0.45 دلار در جدول ماه مه، و قیمت 4.4650 دلار، حد اولیه 6.72% و حد گسترده 10.08% از قیمت است.",
+      "گام 2: اگر میانگین دورهٔ مرجع برابر قیمت امروز بود، قاعدهٔ 7% حدی برابر 0.3126 دلار می‌داد؛ نزدیکی این عدد به 0.30 نشان می‌دهد قاعده چگونه حد را با سطح قیمت هم‌تراز می‌کند.",
+      "گام 3: افت 9 سنتی 10 دسامبر معادل 0.09 دلار و تنها 30% حد اولیه بود؛ یعنی حتی یک روز خبری مهم فاصلهٔ زیادی با قفل شدن داشت.",
+      "گام 4: با قرارداد فرضی 5000 بوشلی، حرکت حد اولیه 1500 دلار و حرکت حد گسترده 2250 دلار است؛ دو روز قفل‌شدهٔ پیاپی بدون امکان خروج 3750 دلار زیان می‌سازد که برای حساب فرضی 25000 دلاری برابر 15% سرمایه است.",
+      "گام 5، مقایسه با دام: جهش 3.63 دلاری گاو زنده روی قیمت 223.00 برابر 1.63% و جهش 6.00 دلاری گوسالهٔ پرواری روی 326.90 برابر 1.84% بود؛ مقایسهٔ درصد حرکت روزانه با درصد حد، نزدیکی هر بازار به قفل شدن را نشان می‌دهد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "حد نوسان زیان را حذف نمی‌کند، فقط آن را به روزهای بعد منتقل می‌کند؛ در روز قفل‌شده، دستور حد ضرر ممکن است اصلاً اجرا نشود و بازگشایی روز بعد با نوسان بالاتر و نقدشوندگی کمتر همراه باشد.",
+      "قیمت ضمنی اختیار معامله در روز قفل‌شده برآوردی اریب و پرنویز است؛ ارزش‌گذاری پرتفوی بر پایهٔ آن می‌تواند زیان واقعی را کمتر از حد نشان دهد. همچنین تاریخ‌های بازتنظیم مه و نوامبر را در تقویم ریسک بگذارید، چون اندازهٔ حد و در نتیجهٔ بدترین سناریو تغییر می‌کند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "حد اولیه و حد گستردهٔ جاری قرارداد را از آخرین اطلاعیهٔ بورس بخوانید.",
+    "فاصلهٔ قیمت تسویهٔ دیروز تا حد را به درصد قیمت حساب کنید.",
+    "زیان سناریوی دو روز قفل‌شده را با اندازهٔ واقعی موقعیت بسنجید.",
+    "تاریخ گزارش‌های مهم عرضه و تقاضا و تاریخ بازتنظیم حدود را یادداشت کنید.",
+    "برای روز قفل‌شده برنامهٔ جایگزینی دارید که به نقدشوندگی بازار اختیار وابسته نباشد."
+   ],
+   "mistakes": [
+    "این تصور که حد نوسان سقف زیان است؛ در عمل زیان در روزهای پیاپی جمع می‌شود.",
+    "استفاده از عدد حد قدیمی پس از بازتنظیم شش‌ماهه.",
+    "یکی دانستن سازوکار توقف معاملات سهام با حد قیمتی آتی کالا.",
+    "اتکا به قیمت ضمنی اختیارها برای ارزش‌گذاری موقعیت در روز قفل‌شده."
+   ],
+   "terms": [
+    [
+     "Limit Up / Limit Down",
+     "رسیدن قیمت آتی به سقف یا کف مجاز روزانه نسبت به قیمت تسویهٔ روز قبل."
+    ],
+    [
+     "Expanded Limit",
+     "حد بزرگ‌تری که پس از بسته‌شدن قرارداد در حد فعال می‌شود و در غلات تقریباً 50% بزرگ‌تر از حد عادی است."
+    ],
+    [
+     "Locked-limit day",
+     "روزی که قیمت در حد می‌ماند و طرف مقابل کافی برای معامله وجود ندارد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "WTI oil — FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-15",
+   "excerpt": "WTI oil (USD/bbl), source FRED DCOILWTICO: daily close 77.73 on 2026-12-15; change over 1 month: -15.47%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Natural gas — Natural gas · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NG%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Natural gas (USD/MMBtu), source Natural gas · Yahoo Finance: daily close 3.579 on 2026-12-22; change over 1 day: 2.29%; change over 1 week: -7.09%; change over 1 month: 4.93%; change over 1 year: -10.17%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Corn sinks to 2-week low after USDA slashes exports",
+   "url": "https://farmprogress.com/crops/corn-sinks-to-2-week-low-after-usda-slashes-exports",
+   "publisher": "Farm Progress (Farm Futures)",
+   "date": "2026-12-10",
+   "excerpt": "March corn futures fell 9 cents to $4.4650 per bushel, the contract's lowest close since June 29. ... January soybeans rose 2.5 cents to $12.72, down nearly 14 cents from an early rally near seven-week highs. ... Ending stocks for 2026-27 were raised a corresponding 100 million bushels, to 1.858 billion bushels.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Live Cattle and Feeder Cattle futures rally on tight supplies",
+   "url": "https://www.cmegroup.com/videos/2026/12/14/live-cattle-and-feeder-cattle-futures-rally-on-tight-supplies-1.html",
+   "publisher": "CME Group",
+   "date": "2026-12-14",
+   "excerpt": "Live Cattle and Feeder Cattle futures advanced as expectations for 2027 beef exports ... and tight ready cattle supplies supported the market. The Feb Live Cattle contract gained $3.63 to reach $223.00, while Apr futures rose to $225.67 with CVOL at 16.3%. In Feeder Cattle, a reduction in ready supplies helped push the Jan contract up $6.00 to $326.90 ... and the Mar contract to $322.62, with CVOL registering 17.3%.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "web",
+   "title": "Grain, Oilseed and Lumber Price Limit FAQ",
+   "url": "https://www.cmegroup.com/articles/faqs/grain-oilseed-and-lumber-price-limit-faq.html",
+   "publisher": "CME Group",
+   "excerpt": "Grain and Oilseed price limits determine how far a futures trading price can move away from the prior day’s settlement. ... A futures contract cannot trade at a price more than the initial price limit above or below ... In the case of Grain and Oilseed futures, price limits are updated twice a year. ... Price limits for each product are reset for the first trade date in May and the first trade date in November. ... The average of those prices is multiplied by a specific percentage to get the effective price limit for the next six months. ... For example, Corn is multiplied by 7%. ... Expanded price limits are approximately 50 percent higher than daily price limits",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "web",
+   "title": "CBOT Special Executive Report SER-9730: semi-annual reset of grain and oilseed daily price limits",
+   "url": "https://www.cmegroup.com/content/dam/cmegroup/notices/ser/2026/04/ser-9730.pdf",
+   "publisher": "CME Group",
+   "date": "2026-04-30",
+   "excerpt": "Effective Thursday, April 30, 2026 for trade date Friday, May 1, 2026 ... Table reading (New Initial Price Limit / New Expanded Price Limit): Corn Futures $0.30/bushel / $0.45/bushel; Soybean Futures $0.85/bushel / $1.30/bushel; Wheat Futures $0.45/bushel / $0.70/bushel; Soybean Oil Futures $0.045/pound / $0.070/pound; Soybean Meal Futures $20/ton / $30/ton",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Price Limit Performance: Evidence from the Tokyo Stock Exchange",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v52y1997i2p885-99.html",
+   "publisher": "American Finance Association (IDEAS/RePEc listing)",
+   "date": "1997-06-01",
+   "excerpt": "cause higher volatility levels on subsequent days (volatility spillover hypothesis) ... prevent prices from efficiently reaching their equilibrium level (delayed price discovery hypothesis) ... interfere with trading due to limitations imposed by price limits (trading interference hypothesis) ... supports all three hypotheses suggesting that price limits may be ineffective.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Are price limits cooling off agricultural futures markets?",
+   "url": "https://econpapers.repec.org/RePEc:wly:ajagec:v:104:y:2022:i:5:p:1724-1746",
+   "publisher": "American Journal of Agricultural Economics",
+   "date": "2022",
+   "excerpt": "In the past few years, the lean hog and live cattle futures markets have experienced significantly heightened volatility and frequent limit moves. ... we use intraday futures and options data from 2014 to 2019 ... Consistent with microstructure theories, we find that price limits neither reduce volatility nor improve liquidity. Instead, they add to the high uncertainty that precedes the limit move, leading to significantly higher volatility and lower liquidity when trading resumes. Further, contrary to the notion that trading migrates to the limit‐free options market, options volume drops and liquidity drains during limit moves. The options‐implied futures price is only a biased, inefficient, and highly noisy estimate of the equilibrium futures price on locked‐limit days.",
+   "authors": "Xinyue He; Teresa Serra",
+   "venue": "American Journal of Agricultural Economics 104(5), 1724-1746",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Stock Market Circuit Breakers | Investor.gov",
+   "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/stock-market-circuit-breakers",
+   "publisher": "U.S. Securities and Exchange Commission (Investor.gov)",
+   "date": "2026-12-23",
+   "excerpt": "This price band is set at a percentage level above and below the average reference price of the stock ... In general, these price bands are 5%, 10%, 20%, or the lesser of $.15 or 75%, depending on the price of the stock ... If the stock’s price equals the lower or upper price band and does not move back within the price bands within 15 seconds ... trading in the stock will pause for five minutes. ... Tier 1 NMS stocks include all securities in the S&P 500, the Russell 1000 and select Exchange Traded Products. ... Tier 2 NMS stocks include all other NMS securities, except for rights and warrants ... The LULD applies during regular trading hours from 9:30 a.m. ET – 4:00 p.m. ET. ... The LULD’s price bands double during the last 25 minutes of the regular trading day ... (i) all Tier 1 NMS stocks and (ii) Tier 2 NMS stocks at or below $3.00. ... A cross-market trading halt can be triggered at three circuit breaker thresholds—7% (Level 1), 13% (Level 2) ... and 20% (Level 3). ... A market decline that triggers a Level 1 or Level 2 circuit breaker before 3:25 p.m. ET ... will halt market-wide trading for 15 minutes ... while a similar market decline “at or after” 3:25 p.m. will not halt market-wide trading, unless there is a Level 3 halt.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "web",
+   "title": "\"Limit Up-Limit Down\" Pilot Plan and Associated Events (DERA White Paper)",
+   "url": "https://www.sec.gov/dera/staff-papers/white-papers/10mar17moiseflahertyluld",
+   "publisher": "U.S. Securities and Exchange Commission, Division of Economic and Risk Analysis",
+   "date": "2017-03-10",
+   "excerpt": "We document a large number of Limit States, Straddle States, and Trading Pauses in Tier 2 securities ... both tiers experience a large percentage of these events at the beginning of the trading day ... the data suggest that there was no reduction in clearly erroneous trades ... we find an increase in the frequency of Trading Pauses for Tier 2 securities ... a reduction in the frequency of Trading Pauses in Tier 1 securities",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  }
+ ],
+ "words": 1095,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 760,
+ "queue_by": "editor",
+ "publish_at": "2027-04-30T20:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "OIL",
+    "name": "WTI oil",
+    "unit": "USD/bbl",
+    "source": "FRED DCOILWTICO",
+    "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+    "pts": [
+     [
+      "2026-06-24",
+      71.92
+     ],
+     [
+      "2026-06-25",
+      69.23
+     ],
+     [
+      "2026-06-28",
+      70.75
+     ],
+     [
+      "2026-06-29",
+      69.5
+     ],
+     [
+      "2026-06-30",
+      68.58
+     ],
+     [
+      "2026-07-01",
+      68.69
+     ],
+     [
+      "2026-07-05",
+      68.55
+     ],
+     [
+      "2026-07-06",
+      70.44
+     ],
+     [
+      "2026-07-07",
+      73.52
+     ],
+     [
+      "2026-07-08",
+      72.08
+     ],
+     [
+      "2026-07-09",
+      71.41
+     ],
+     [
+      "2026-07-12",
+      78.14
+     ],
+     [
+      "2026-07-13",
+      79.34
+     ],
+     [
+      "2026-07-14",
+      79.6
+     ],
+     [
+      "2026-07-15",
+      78.95
+     ],
+     [
+      "2026-07-16",
+      82.49
+     ],
+     [
+      "2026-07-19",
+      83.23
+     ],
+     [
+      "2026-07-20",
+      84.91
+     ],
+     [
+      "2026-07-21",
+      86.83
+     ],
+     [
+      "2026-07-22",
+      92.19
+     ],
+     [
+      "2026-07-23",
+      89.31
+     ],
+     [
+      "2026-07-26",
+      82.61
+     ],
+     [
+      "2026-07-27",
+      79.26
+     ],
+     [
+      "2026-07-28",
+      84.46
+     ],
+     [
+      "2026-07-29",
+      83.59
+     ],
+     [
+      "2026-07-30",
+      84.67
+     ],
+     [
+      "2026-08-02",
+      80.34
+     ],
+     [
+      "2026-08-03",
+      75.77
+     ],
+     [
+      "2026-08-04",
+      75.22
+     ],
+     [
+      "2026-08-05",
+      77.29
+     ],
+     [
+      "2026-08-06",
+      78.18
+     ],
+     [
+      "2026-08-09",
+      82.13
+     ],
+     [
+      "2026-08-10",
+      83.2
+     ],
+     [
+      "2026-08-11",
+      83.27
+     ],
+     [
+      "2026-08-12",
+      81.25
+     ],
+     [
+      "2026-08-13",
+      82.4
+     ],
+     [
+      "2026-08-16",
+      84.5
+     ],
+     [
+      "2026-08-17",
+      84.94
+     ],
+     [
+      "2026-08-18",
+      85.83
+     ],
+     [
+      "2026-08-19",
+      87.83
+     ],
+     [
+      "2026-08-20",
+      87.06
+     ],
+     [
+      "2026-08-23",
+      85.01
+     ],
+     [
+      "2026-08-24",
+      82.36
+     ],
+     [
+      "2026-08-25",
+      82.23
+     ],
+     [
+      "2026-08-26",
+      83.53
+     ],
+     [
+      "2026-08-27",
+      83.4
+     ],
+     [
+      "2026-08-30",
+      85.76
+     ],
+     [
+      "2026-08-31",
+      90.22
+     ],
+     [
+      "2026-09-01",
+      91.01
+     ],
+     [
+      "2026-09-02",
+      91.3
+     ],
+     [
+      "2026-09-03",
+      91.48
+     ],
+     [
+      "2026-09-07",
+      93.03
+     ],
+     [
+      "2026-09-08",
+      96.05
+     ],
+     [
+      "2026-09-09",
+      102.48
+     ],
+     [
+      "2026-09-10",
+      100.05
+     ],
+     [
+      "2026-09-13",
+      101.39
+     ],
+     [
+      "2026-09-14",
+      105.83
+     ],
+     [
+      "2026-09-15",
+      102.43
+     ],
+     [
+      "2026-09-16",
+      101.91
+     ],
+     [
+      "2026-09-17",
+      100.3
+     ],
+     [
+      "2026-09-20",
+      95.78
+     ],
+     [
+      "2026-09-21",
+      94.59
+     ],
+     [
+      "2026-09-22",
+      92.16
+     ],
+     [
+      "2026-09-23",
+      94.61
+     ],
+     [
+      "2026-09-24",
+      92.41
+     ],
+     [
+      "2026-09-27",
+      92.6
+     ],
+     [
+      "2026-09-28",
+      89.38
+     ],
+     [
+      "2026-09-29",
+      90.42
+     ],
+     [
+      "2026-09-30",
+      92.87
+     ],
+     [
+      "2026-10-01",
+      91.11
+     ],
+     [
+      "2026-10-04",
+      89.43
+     ],
+     [
+      "2026-10-05",
+      89.44
+     ],
+     [
+      "2026-10-06",
+      88.28
+     ],
+     [
+      "2026-10-07",
+      91.49
+     ],
+     [
+      "2026-10-08",
+      91.85
+     ],
+     [
+      "2026-10-11",
+      93.74
+     ],
+     [
+      "2026-10-12",
+      94.14
+     ],
+     [
+      "2026-10-13",
+      95.09
+     ],
+     [
+      "2026-10-14",
+      97.97
+     ],
+     [
+      "2026-10-15",
+      101.41
+     ],
+     [
+      "2026-10-18",
+      103.66
+     ],
+     [
+      "2026-10-19",
+      101.79
+     ],
+     [
+      "2026-10-20",
+      97.15
+     ],
+     [
+      "2026-10-21",
+      99.47
+     ],
+     [
+      "2026-10-22",
+      103.27
+     ],
+     [
+      "2026-10-25",
+      101.76
+     ],
+     [
+      "2026-10-26",
+      99.9
+     ],
+     [
+      "2026-10-27",
+      102.78
+     ],
+     [
+      "2026-10-28",
+      102.0
+     ],
+     [
+      "2026-10-29",
+      104.12
+     ],
+     [
+      "2026-11-02",
+      96.46
+     ],
+     [
+      "2026-11-03",
+      96.09
+     ],
+     [
+      "2026-11-04",
+      88.12
+     ],
+     [
+      "2026-11-05",
+      90.52
+     ],
+     [
+      "2026-11-06",
+      90.83
+     ],
+     [
+      "2026-11-09",
+      86.85
+     ],
+     [
+      "2026-11-10",
+      86.04
+     ],
+     [
+      "2026-11-11",
+      86.53
+     ],
+     [
+      "2026-11-12",
+      88.74
+     ],
+     [
+      "2026-11-13",
+      88.56
+     ],
+     [
+      "2026-11-16",
+      85.72
+     ],
+     [
+      "2026-11-17",
+      86.01
+     ],
+     [
+      "2026-11-18",
+      83.26
+     ],
+     [
+      "2026-11-19",
+      83.21
+     ],
+     [
+      "2026-11-20",
+      83.98
+     ],
+     [
+      "2026-11-23",
+      80.17
+     ],
+     [
+      "2026-11-24",
+      82.05
+     ],
+     [
+      "2026-11-25",
+      83.68
+     ],
+     [
+      "2026-11-27",
+      83.08
+     ],
+     [
+      "2026-11-30",
+      82.4
+     ],
+     [
+      "2026-12-01",
+      86.41
+     ],
+     [
+      "2026-12-02",
+      86.99
+     ],
+     [
+      "2026-12-03",
+      84.36
+     ],
+     [
+      "2026-12-04",
+      83.15
+     ],
+     [
+      "2026-12-07",
+      81.59
+     ],
+     [
+      "2026-12-08",
+      82.29
+     ],
+     [
+      "2026-12-09",
+      82.01
+     ],
+     [
+      "2026-12-10",
+      81.91
+     ],
+     [
+      "2026-12-11",
+      77.2
+     ],
+     [
+      "2026-12-14",
+      77.52
+     ],
+     [
+      "2026-12-15",
+      76.08
+     ],
+     [
+      "2026-12-16",
+      78.34
+     ],
+     [
+      "2026-12-17",
+      81.51
+     ],
+     [
+      "2026-12-18",
+      81.25
+     ],
+     [
+      "2026-12-21",
+      81.94
+     ],
+     [
+      "2026-12-22",
+      84.34
+     ]
+    ]
+   },
+   {
+    "id": "NATGAS",
+    "name": "Natural gas",
+    "unit": "USD/MMBtu",
+    "source": "Natural gas · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/NG%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      3.343
+     ],
+     [
+      "2026-06-25",
+      3.231
+     ],
+     [
+      "2026-06-28",
+      3.181
+     ],
+     [
+      "2026-06-29",
+      3.275
+     ],
+     [
+      "2026-06-30",
+      3.22
+     ],
+     [
+      "2026-07-01",
+      3.196
+     ],
+     [
+      "2026-07-05",
+      3.245
+     ],
+     [
+      "2026-07-06",
+      3.265
+     ],
+     [
+      "2026-07-07",
+      3.212
+     ],
+     [
+      "2026-07-08",
+      3.012
+     ],
+     [
+      "2026-07-09",
+      2.94
+     ],
+     [
+      "2026-07-12",
+      2.897
+     ],
+     [
+      "2026-07-13",
+      2.904
+     ],
+     [
+      "2026-07-14",
+      2.924
+     ],
+     [
+      "2026-07-15",
+      2.858
+     ],
+     [
+      "2026-07-16",
+      2.911
+     ],
+     [
+      "2026-07-19",
+      2.86
+     ],
+     [
+      "2026-07-20",
+      2.865
+     ],
+     [
+      "2026-07-21",
+      2.925
+     ],
+     [
+      "2026-07-22",
+      2.916
+     ],
+     [
+      "2026-07-23",
+      2.871
+     ],
+     [
+      "2026-07-26",
+      2.767
+     ],
+     [
+      "2026-07-27",
+      2.662
+     ],
+     [
+      "2026-07-28",
+      2.725
+     ],
+     [
+      "2026-07-29",
+      2.758
+     ],
+     [
+      "2026-07-30",
+      2.747
+     ],
+     [
+      "2026-08-02",
+      2.781
+     ],
+     [
+      "2026-08-03",
+      2.682
+     ],
+     [
+      "2026-08-04",
+      2.688
+     ],
+     [
+      "2026-08-05",
+      2.64
+     ],
+     [
+      "2026-08-06",
+      2.662
+     ],
+     [
+      "2026-08-09",
+      2.794
+     ],
+     [
+      "2026-08-10",
+      2.767
+     ],
+     [
+      "2026-08-11",
+      2.804
+     ],
+     [
+      "2026-08-12",
+      2.727
+     ],
+     [
+      "2026-08-13",
+      2.733
+     ],
+     [
+      "2026-08-16",
+      2.69
+     ],
+     [
+      "2026-08-17",
+      2.776
+     ],
+     [
+      "2026-08-18",
+      2.814
+     ],
+     [
+      "2026-08-19",
+      2.733
+     ],
+     [
+      "2026-08-20",
+      2.773
+     ],
+     [
+      "2026-08-23",
+      2.782
+     ],
+     [
+      "2026-08-24",
+      2.77
+     ],
+     [
+      "2026-08-25",
+      2.842
+     ],
+     [
+      "2026-08-26",
+      2.907
+     ],
+     [
+      "2026-08-27",
+      2.888
+     ],
+     [
+      "2026-08-30",
+      2.935
+     ],
+     [
+      "2026-08-31",
+      2.904
+     ],
+     [
+      "2026-09-01",
+      2.956
+     ],
+     [
+      "2026-09-02",
+      2.913
+     ],
+     [
+      "2026-09-03",
+      2.975
+     ],
+     [
+      "2026-09-07",
+      2.916
+     ],
+     [
+      "2026-09-08",
+      2.822
+     ],
+     [
+      "2026-09-09",
+      2.834
+     ],
+     [
+      "2026-09-10",
+      2.831
+     ],
+     [
+      "2026-09-13",
+      2.896
+     ],
+     [
+      "2026-09-14",
+      2.919
+     ],
+     [
+      "2026-09-15",
+      2.891
+     ],
+     [
+      "2026-09-16",
+      2.901
+     ],
+     [
+      "2026-09-17",
+      2.912
+     ],
+     [
+      "2026-09-20",
+      2.836
+     ],
+     [
+      "2026-09-21",
+      2.965
+     ],
+     [
+      "2026-09-22",
+      3.023
+     ],
+     [
+      "2026-09-23",
+      3.297
+     ],
+     [
+      "2026-09-24",
+      3.196
+     ],
+     [
+      "2026-09-27",
+      3.0
+     ],
+     [
+      "2026-09-28",
+      3.011
+     ],
+     [
+      "2026-09-29",
+      3.026
+     ],
+     [
+      "2026-09-30",
+      2.967
+     ],
+     [
+      "2026-10-01",
+      3.035
+     ],
+     [
+      "2026-10-04",
+      3.066
+     ],
+     [
+      "2026-10-05",
+      3.114
+     ],
+     [
+      "2026-10-06",
+      3.203
+     ],
+     [
+      "2026-10-07",
+      3.168
+     ],
+     [
+      "2026-10-08",
+      3.22
+     ],
+     [
+      "2026-10-11",
+      3.167
+     ],
+     [
+      "2026-10-12",
+      3.283
+     ],
+     [
+      "2026-10-13",
+      3.198
+     ],
+     [
+      "2026-10-14",
+      3.236
+     ],
+     [
+      "2026-10-15",
+      3.116
+     ],
+     [
+      "2026-10-18",
+      3.058
+     ],
+     [
+      "2026-10-19",
+      2.963
+     ],
+     [
+      "2026-10-20",
+      2.79
+     ],
+     [
+      "2026-10-21",
+      2.796
+     ],
+     [
+      "2026-10-22",
+      2.64
+     ],
+     [
+      "2026-10-25",
+      2.602
+     ],
+     [
+      "2026-10-26",
+      2.697
+     ],
+     [
+      "2026-10-27",
+      2.817
+     ],
+     [
+      "2026-10-28",
+      2.952
+     ],
+     [
+      "2026-10-29",
+      2.898
+     ],
+     [
+      "2026-11-02",
+      2.856
+     ],
+     [
+      "2026-11-03",
+      2.895
+     ],
+     [
+      "2026-11-04",
+      2.959
+     ],
+     [
+      "2026-11-05",
+      2.947
+     ],
+     [
+      "2026-11-06",
+      2.998
+     ],
+     [
+      "2026-11-09",
+      3.218
+     ],
+     [
+      "2026-11-10",
+      3.296
+     ],
+     [
+      "2026-11-11",
+      3.215
+     ],
+     [
+      "2026-11-12",
+      3.34
+     ],
+     [
+      "2026-11-13",
+      3.23
+     ],
+     [
+      "2026-11-16",
+      3.122
+     ],
+     [
+      "2026-11-17",
+      3.208
+     ],
+     [
+      "2026-11-18",
+      3.372
+     ],
+     [
+      "2026-11-19",
+      3.268
+     ],
+     [
+      "2026-11-20",
+      3.411
+     ],
+     [
+      "2026-11-23",
+      3.184
+     ],
+     [
+      "2026-11-24",
+      3.323
+     ],
+     [
+      "2026-11-25",
+      3.269
+     ],
+     [
+      "2026-11-27",
+      3.491
+     ],
+     [
+      "2026-11-30",
+      3.383
+     ],
+     [
+      "2026-12-01",
+      3.485
+     ],
+     [
+      "2026-12-02",
+      3.552
+     ],
+     [
+      "2026-12-03",
+      3.659
+     ],
+     [
+      "2026-12-04",
+      3.584
+     ],
+     [
+      "2026-12-07",
+      3.477
+     ],
+     [
+      "2026-12-08",
+      3.607
+     ],
+     [
+      "2026-12-09",
+      3.648
+     ],
+     [
+      "2026-12-10",
+      3.974
+     ],
+     [
+      "2026-12-11",
+      3.971
+     ],
+     [
+      "2026-12-14",
+      3.939
+     ],
+     [
+      "2026-12-15",
+      3.852
+     ],
+     [
+      "2026-12-16",
+      3.897
+     ],
+     [
+      "2026-12-17",
+      3.607
+     ],
+     [
+      "2026-12-18",
+      3.571
+     ],
+     [
+      "2026-12-21",
+      3.499
+     ],
+     [
+      "2026-12-22",
+      3.579
+     ]
+    ]
+   }
+  ]
+ }
+}

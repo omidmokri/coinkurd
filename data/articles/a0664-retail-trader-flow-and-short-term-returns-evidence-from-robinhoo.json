@@ -1,0 +1,1590 @@
+{
+ "slug": "a0664-retail-trader-flow-and-short-term-returns-evidence-from-robinhoo",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:54:18+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "NDX",
+  "SPX"
+ ],
+ "snapshot": [
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 27897.92,
+   "chg_1d": 0.26,
+   "chg_1w": 7.5,
+   "chg_1m": 5.21,
+   "chg_1y": 11.51,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     4,
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     9
+    ],
+    []
+   ],
+   [
+    [
+     7
+    ],
+    [
+     9
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [
+     7,
+     8
+    ],
+    [
+     3
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     1
+    ],
+    [
+     7
+    ],
+    [
+     7
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     9,
+     8
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [
+    3
+   ],
+   [
+    5
+   ],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   [
+    12
+   ]
+  ],
+  "terms": [
+   [
+    10
+   ],
+   [
+    9
+   ],
+   [
+    7
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "119.3 ÷ (1.50 × 100 × 10) × 100",
+      "result": "7.95",
+      "given": {}
+     },
+     {
+      "expr": "87.6 ÷ (1.36 × 100 × 10 + 87.6) × 100",
+      "result": "6.05",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1.5 × 5.21",
+      "result": "7.815",
+      "given": {
+       "hypothetical beta": 1.5
+      }
+     }
+    ],
+    [
+     {
+      "expr": "7.815 + (-4.7)",
+      "result": "3.115",
+      "given": {}
+     },
+     {
+      "expr": "-4.7 ÷ 20",
+      "result": "-0.235",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "10000 × (-4.7) ÷ 100",
+      "result": "-470",
+      "given": {
+       "hypothetical position (USD)": 10000
+      }
+     }
+    ],
+    [
+     {
+      "expr": "20.8 × 41",
+      "result": "852.8",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "جریان معامله‌گران خرد و اثر آن بر بازده کوتاه‌مدت: شواهد داده‌های Robinhood",
+   "dek": "درک کنید که چرا جریان پراکندهٔ خرده‌معامله‌گران با جریان گله‌ای آنان متفاوت است و چگونه می‌توان اثر توجه را از بازده بازار جدا کرد، با محاسبه روی کاهش بدهی مارجین و دادهٔ امروز نزدک 100.",
+   "sections": [
+    {
+     "h": "بستر موضوع: عقب‌نشینی اهرم و حضور پررنگ‌تر خرده‌معامله‌گران در اختیار معامله",
+     "t": [
+      "به گزارش BeInCrypto از داده‌های FINRA، بدهی حساب‌های مارجین آمریکا پس از رکورد 1.50 تریلیون دلار، در دو ماه 119.3 میلیارد دلار کاهش یافت و فقط در نوامبر 87.6 میلیارد دلار کم شد و به 1.36 تریلیون دلار رسید؛ بزرگ‌ترین افت یک‌ماههٔ دلاری در سوابق FINRA، هم‌زمان با افت 17.1 درصدی شاخص نیمه‌هادی PHLX.",
+      "در همان حال، حضور خرد در اختیار معامله بیشتر شده است. به گزارش Traders Magazine از سی‌بی‌او‌ای، سهم حساب‌های خرد دارای مجوز معاملهٔ اختیار در کارگزاری‌های آنلاین به حدود 15 تا 17 درصد رسیده و 55 تا 60 درصد معاملات اختیار صفرروزه (0DTE) خرد است. هج‌ویک نیز گزارش داد بازارسازها در نه ماه نخست 2026 نزدیک 3 میلیارد دلار برای جریان سفارش اختیار معاملهٔ خرد پرداخته‌اند.",
+      "جریان صندوق‌ها هم به سمت شرکت‌های بزرگ است: به ازای هر 1 دلار ورودی به صندوق‌های شرکت‌های کوچک، 41 دلار به شرکت‌های بزرگ رفته است. در آخرین ثبت سایت، نزدک 100 روی 27897.92 با تغییر هفتگی 7.5 درصد و S&P 500 روی 7349.16 بسته شده‌اند."
+     ]
+    },
+    {
+     "h": "مفهوم: معاملهٔ ناشی از توجه و فشار قیمتی گذرا",
+     "t": [
+      "باربر و اودین (2008) فرضیهٔ «معاملهٔ ناشی از توجه» (Attention-Induced Trading) را آزمودند: سرمایه‌گذار خرد نمی‌تواند هزاران سهم را جست‌وجو کند، پس فقط سهم‌هایی را برای خرید در نظر می‌گیرد که پیش‌تر توجهش را جلب کرده‌اند. نتیجه این است که خرده‌معامله‌گران خالص خریدار سهم‌های پرتوجه‌اند و ترجیح‌ها تنها پس از آنکه توجه، مجموعهٔ انتخاب را تعیین کرد، نقش پیدا می‌کنند.",
+      "وقتی این خریدها هم‌زمان و هم‌جهت شوند، یعنی رفتار گله‌ای (Herding) رخ دهد، بازارساز با موجودی یک‌طرفه روبه‌رو می‌شود و قیمت را برای جبران ریسک موجودی جابه‌جا می‌کند. این فشار قیمتی، اگر اطلاعات بنیادی پشتش نباشد، در روزهای بعد برمی‌گردد؛ همین برگشت، اثر جریان خرد بر بازده کوتاه‌مدت است.",
+      "«جمعیت به تو اطمینان می‌فروشد و بازار عدم‌قطعیت؛ اولی ارزان‌تر به نظر می‌رسد، اما دومی صادق‌تر است.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: میانگین جمعیت با گله‌ای شدن جمعیت فرق دارد",
+     "t": [
+      "باربر، هوانگ، اودین و شوارتز (2022، Journal of Finance) با داده‌های کاربران رابین‌هود نشان دادند میانگین بازده غیرعادی 20 روزهٔ سهم‌هایی که هر روز بیشترین خرید را داشتند -4.7 درصد بوده است. قطعی‌های سامانهٔ رابین‌هود نیز معاملات سهم‌های پرتوجه را به‌طور نامتناسبی کاهش می‌داد.",
+      "ایتون، گرین، رزمن و وو (2022، Journal of Financial Economics) از همین قطعی‌ها به‌عنوان آزمایش طبیعی استفاده کردند. در سهم‌های پرعلاقهٔ خرد، کاهش حضور کاربران رابین‌هود با عدم‌توازن کمتر سفارش‌های بازار، نقدشوندگی بیشتر و نوسان کمتر همراه بود، اما قطعی کارگزاری‌های سنتی اثری عکس داشت؛ یعنی گله‌ای شدن معامله‌گران کم‌تجربه به نقدشوندگی آسیب می‌زند و سایر معاملات خرد کیفیت بازار را بهتر می‌کنند.",
+      "ولش (2022، Journal of Finance) تصویر مکملی داد: کاربران رابین‌هود در سقوط مارس 2020 دارایی‌های خود را افزایش دادند، سبد اجماعی آنان بیشتر به سهم‌های بزرگ با حجم معاملات بالا متمایل بود و زمان‌بندی و سبد اجماعی‌شان از نیمهٔ 2018 تا نیمهٔ 2020 عملکرد خوبی داشت. پژوهشی در European Journal of Finance (2016) هم نشان داد جریان سفارش خرد در مجموع اطلاعات پراکندهٔ واقعی دارد.",
+      "در سطح حساب فردی، اودین (1999، American Economic Review) با سوابق 10,000 حساب کارگزاری نشان داد میانگین بازده اوراق خریداری‌شده 3.3 درصد کمتر از اوراق فروخته‌شده بوده است؛ یعنی معاملهٔ زیاد، حتی پیش از هزینه، بازده را کاهش داده است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: جدا کردن جریان پراکنده از جریان گله‌ای",
+     "t": [
+      "شاخص تمرکز: جریان خرد را بر حسب تمرکز بسنجید؛ اگر بخش بزرگی از خرید خرد روی چند سهم پرتوجه متمرکز است، الگوی باربر و همکاران مرتبط‌تر است تا الگوی سبد اجماعی ولش.",
+      "شاخص اهرم: تغییر ماهانهٔ بدهی مارجین را دنبال کنید؛ کاهش سریع آن معمولاً یعنی فروش اجباری و فشار قیمتی یک‌طرفه، نه تصمیم‌های پراکنده.",
+      "شاخص اختیار معامله: سهم خرد در اختیارهای کوتاه‌مدت را بررسی کنید؛ وقتی بیش از نیمی از معاملات صفرروزه خرد است، فشار پوشش ریسک بازارسازها می‌تواند حرکت‌های درون‌روزی را تشدید کند.",
+      "افق و معیار: اثر جریان گله‌ای را با بازده غیرعادی (پس از کم کردن بازده بازار و بتا) و در افق چند هفته بسنجید، نه با بازده خام یک‌روزه."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: بازده خام در برابر بازده غیرعادی یک سهم پرتوجه",
+     "t": [
+      "گام 1، اندازهٔ عقب‌نشینی اهرم: کاهش دوماهه 119.3 میلیارد دلار از رکورد 1.50 تریلیون دلار برابر 119.3 ÷ (1.50 × 100 × 10) × 100 یعنی 7.95 درصد است، که با «حدود 8 درصد» گزارش هم‌خوان است. افت نوامبر هم نسبت به ماندهٔ پیش از آن برابر 87.6 ÷ (1.36 × 100 × 10 + 87.6) × 100 یعنی 6.05 درصد است.",
+      "گام 2، بازده مورد انتظار از بازار: فرض کنید سهمی فرضی با بتای 1.5 نسبت به نزدک 100 در فهرست پرخریدترین‌های خرد قرار گیرد. با تغییر یک‌ماههٔ 5.21 درصدی شاخص، سهم بازار از بازده آن حدود 1.5 × 5.21 یعنی 7.815 درصد است.",
+      "گام 3، افزودن اثر توجه: اگر این سهم میانگین بازده غیرعادی 20 روزهٔ -4.7 درصد را تجربه کند (افق یک‌ماهه تقریباً با 20 روز معاملاتی برابر گرفته شده)، بازده خام مورد انتظار 7.815 + (-4.7) یعنی 3.115 درصد است؛ یعنی خریدار ممکن است سود خام ببیند و همچنان با بازده غیرعادی -4.7 درصد از معیار عقب باشد. سرانهٔ روزانهٔ این اثر -4.7 ÷ 20 یعنی -0.235 درصد است.",
+      "گام 4، اندازهٔ دلاری: برای سرمایهٔ فرضی 10,000 دلاری، همین میانگین بازده غیرعادی معادل 10,000 × (-4.7) ÷ 100 یعنی -470 دلار نسبت به معیار است، پیش از کارمزد و اسپرد.",
+      "گام 5، جهت جریان صندوق‌ها: با ورودی 20.8 میلیارد دلاری به صندوق‌های شرکت‌های کوچک و نسبت 41 به 1، ورودی تقریبی متناظر به شرکت‌های بزرگ 20.8 × 41 یعنی حدود 852.8 میلیارد دلار است؛ این عدد فقط از نسبت گزارش‌شده بازسازی شده و رقم رسمی نیست."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "عدد -4.7 درصد میانگین یک نمونهٔ تاریخی است و برای هر سهم یا هر دوره تکرار نمی‌شود؛ پراکندگی بازده سهم‌های پرتوجه بزرگ است و یک مورد استثنایی می‌تواند هر میانگینی را پنهان کند.",
+      "همهٔ جریان خرد «پول ناآگاه» نیست؛ شواهد ایتون و همکاران و ولش نشان می‌دهد معاملات خرد پراکنده می‌تواند کیفیت بازار را بهبود دهد. برچسب زدن کل جریان خرد به‌عنوان سیگنال معکوس، خطای تعمیم است.",
+      "هدف این تحلیل شناخت سازوکار فشار قیمتی است، نه معرفی سهم یا زمان ورود و خروج. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "بین جریان خرد متمرکز (گله‌ای) و پراکنده تمایز گذاشته‌اید.",
+    "بازده را پس از کم کردن بازده بازار و بتا سنجیده‌اید.",
+    "تغییر ماهانهٔ بدهی مارجین را در کنار قیمت دنبال کرده‌اید.",
+    "سهم خرد در اختیارهای کوتاه‌مدت را برای ارزیابی ریسک درون‌روزی بررسی کرده‌اید.",
+    "افق ارزیابی را چند هفته گرفته‌اید، نه یک روز."
+   ],
+   "mistakes": [
+    "خرید یک سهم فقط چون در صدر فهرست پرخریدترین‌های یک اپلیکیشن است.",
+    "مقایسهٔ بازده خام با صفر به‌جای مقایسه با بازده مورد انتظار از بازار.",
+    "برداشت هر جریان خرد به‌عنوان سیگنال معکوس، بدون توجه به تمرکز آن.",
+    "نادیده گرفتن کارمزد، اسپرد و هزینهٔ معاملهٔ پرتکرار."
+   ],
+   "terms": [
+    [
+     "Attention-Induced Trading",
+     "خریدی که به‌جای ارزیابی همهٔ گزینه‌ها، از میان سهم‌هایی انجام می‌شود که به‌دلیل خبر، حجم یا حرکت قیمت توجه سرمایه‌گذار را جلب کرده‌اند."
+    ],
+    [
+     "Herding",
+     "هم‌جهت شدن هم‌زمان معاملات گروهی از سرمایه‌گذاران که موجودی بازارساز را یک‌طرفه و نقدشوندگی را ضعیف می‌کند."
+    ],
+    [
+     "Abnormal Return",
+     "بازده سهم پس از کم کردن بازده مورد انتظار بر پایهٔ بازار یا مدل عاملی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 27897.92 on 2026-12-21; change over 1 day: 0.26%; change over 1 week: 7.5%; change over 1 month: 5.21%; change over 1 year: 11.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "US Margin Debt Drops $119 Billion, Topping 2008, as Hedge Funds Flee AI Stocks",
+   "url": "https://beincrypto.com/us-margin-debt-drop-tops-2008/",
+   "publisher": "BeInCrypto",
+   "date": "2026-12-14",
+   "excerpt": "Americans borrowed a record $1.50 trillion from their brokers this year to buy stocks. In two months, that debt shrank by $119.3 billion ... This time, about 8% is gone, and hedge funds have already turned against tech stocks. November alone wiped out $87.6 billion, the largest one-month dollar drop in FINRA's records. ... The decline edges past the $118 billion slide in late 2008, FINRA data shows. ... Investors cut margin balances by $87.6 billion in November to $1.36 trillion, per FINRA data going back to 1997 ... the PHLX Semiconductor Index fell 17.1% ... November's $1.36 trillion balance is still higher than any month on record before May 2026.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "ETF flows hit $2 trillion as investors pile into large caps and bonds",
+   "url": "https://www.investmentnews.com/equities/etf-flows-top-2-trillion-as-investors-pile-into-large-caps-and-bonds/269545",
+   "publisher": "InvestmentNews",
+   "date": "2026-12-17",
+   "excerpt": "Investors steered roughly $2 trillion into US-listed exchange-traded funds and products in 2026 ... The total is nearly 40% above 2025's level ... Equity funds took in about $1.3 trillion, roughly 70% of the total, up from $921.4 billion in 2025 ... Small-cap funds drew just $20.8 billion, about 30% below their five-year average ... For every $1 flowing into small caps, $41 went into large caps ... technology funds gathered about $91 billion, a record for the sector",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Jane Street captures 17% of US retail options market as trading revenues surge",
+   "url": "https://hedgeweek.com/news/jane-street-captures-17-of-us-retail-options-market-as-trading-revenues-surge",
+   "publisher": "Hedgeweek",
+   "date": "2026-12-15",
+   "excerpt": "\"The firm spent $461m on payments for retail options order flow during the first nine months of 2026\" ... \"The spending represented approximately 17% of the market\" ... \"Citadel Securities remained the largest participant, paying more than $1bn for retail options orders through September\" ... \"Dash-IMC spent approximately $790m\" ... \"Together, the three firms accounted for around 80% of payments in the market.\" ... \"Market makers collectively spent nearly $3bn on retail options order flow during the first nine months of 2026\" ... \"more than twice the amount paid for equity orders\" ... \"average quoted spreads of 12.6% for options expiring within a week\" ... \"retail investors account for more than half of S&P 500 zero-day options activity\"",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Vol Report: Cboe Sees 2027 Runway for Exchange-Traded Derivatives",
+   "url": "https://www.tradersmagazine.com/am/vol-report-cboe-sees-2027-runway-for-exchange-traded-derivatives/",
+   "publisher": "Traders Magazine",
+   "date": "2026-12-16",
+   "excerpt": "ETD volume through the first ten months of 2026 was 126.21 billion contracts, up 30.1% from the year-earlier period. ... maybe four to eight percent of retail accounts at online brokers were enabled to trade options; today we’re around 15 to 17 percent. ... 0DTE trading has averaged roughly 64 percent of SPX options trading this year ... The mix in 0DTE trading has been healthy, with 55 to 60 percent retail and the rest institutional.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Attention-Induced Trading and Returns: Evidence from Robinhood Users",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v77y2022i6p3141-3190.html",
+   "publisher": "American Finance Association / Wiley",
+   "date": "2022-12-01",
+   "excerpt": "Average 20‐day abnormal returns are −4.7% for the top stocks purchased each day. ... Robinhood outages disproportionately reduce trading in high‐attention stocks.",
+   "authors": "Brad M. Barber, Xing Huang, Terrance Odean, Christopher Schwarz",
+   "venue": "The Journal of Finance 77(6), 3141-3190",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "The Wisdom of the Robinhood Crowd",
+   "url": "https://www.nber.org/papers/w27866",
+   "publisher": "NBER (published in The Journal of Finance)",
+   "date": "2022",
+   "excerpt": "Robinhood (RH) investors collectively increased their holdings in the March 2020 COVID bear market ... Their steadfastness was rewarded in the subsequent bull market. ... primarily tilted towards stocks with high past share volume and dollar-trading volume. ... These were mostly big stocks. ... Both their timing and their consensus portfolio performed well from mid-2018 to mid-2020.",
+   "authors": "Ivo Welch",
+   "venue": "The Journal of Finance 77(3), 1489-1527",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Retail trader sophistication and stock market quality: Evidence from brokerage outages",
+   "url": "https://ideas.repec.org/a/eee/jfinec/v146y2022i2p502-528.html",
+   "publisher": "Elsevier (IDEAS/RePEc record)",
+   "date": "2022",
+   "excerpt": "We study brokerage platform outages to examine the impact of retail investors on financial markets. ... We contrast outages at Robinhood, which caters to inexperienced investors, with outages at traditional retail brokers. ... For stocks with high retail interest, we find that negative shocks to Robinhood investor participation ... are associated with reduced market order imbalances, increased market liquidity, and lower return volatility, ... whereas the opposite relations hold following outages at traditional retail brokerages. ... The findings suggest that herding by inexperienced investors can create inventory risks ... that harm liquidity in stocks with high retail interest, ... while other retail trading improves market quality.",
+   "authors": "Gregory W. Eaton, T. Clifton Green, Brian S. Roseman, Yanbin Wu",
+   "venue": "Journal of Financial Economics 146(2), 502-528",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "All That Glitters: The Effect of Attention and News on the Buying Behavior of Individual and Institutional Investors",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v21y2008i2p785-818.html",
+   "publisher": "The Review of Financial Studies",
+   "date": "2008",
+   "excerpt": "We test and confirm the hypothesis that individual investors are net buyers of attention-grabbing stocks … Attention-driven buying results from the difficulty that investors have searching the thousands of stocks … We hypothesize that many investors consider purchasing only stocks that have first caught their attention. … Thus, preferences determine choices after attention has determined the choice set.",
+   "authors": "Brad M. Barber, Terrance Odean",
+   "venue": "The Review of Financial Studies 21(2)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The information content of retail investors' order flow",
+   "url": "https://ideas.repec.org/a/taf/eurjfi/v22y2016i2p80-104.html",
+   "publisher": "The European Journal of Finance, 22(2), 80-104",
+   "date": "2016",
+   "excerpt": "the trading activity of small retail investors carries significant genuine information ... private information is highly dispersed, but can be extracted by observing customer order flow ... retail investors (on aggregate) are not pure noise traders but process dispersed information",
+   "authors": null,
+   "venue": "The European Journal of Finance 22(2), 80-104",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Do Investors Trade Too Much?",
+   "url": "https://econweb.ucsd.edu/~jandreon/Econ264/papers/Odean%20AER%201999.pdf",
+   "publisher": "American Economic Association",
+   "date": "1999-12-01",
+   "excerpt": "but on average the securities they buy underperform those they sell. ... the average return to a purchased security is 3.3 percent lower than the average return to a security sold. ... There are 97,483 such trades: 49,948 purchases and 47,535 sales. ... The trades file includes the records of all trades made in the 10,000 accounts from January 1987 through December 1993.",
+   "authors": "Terrance Odean",
+   "venue": "American Economic Review 89(5)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 1174,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 664,
+ "queue_by": "editor",
+ "publish_at": "2027-05-18T00:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "NDX",
+    "name": "Nasdaq 100",
+    "unit": "pts",
+    "source": "Nasdaq 100 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5ENDX/",
+    "pts": [
+     [
+      "2026-06-24",
+      29220.06
+     ],
+     [
+      "2026-06-25",
+      29440.32
+     ],
+     [
+      "2026-06-26",
+      29118.24
+     ],
+     [
+      "2026-06-29",
+      29774.75
+     ],
+     [
+      "2026-06-30",
+      30276.35
+     ],
+     [
+      "2026-07-01",
+      29809.13
+     ],
+     [
+      "2026-07-02",
+      29329.21
+     ],
+     [
+      "2026-07-06",
+      29697.87
+     ],
+     [
+      "2026-07-07",
+      29173.02
+     ],
+     [
+      "2026-07-08",
+      29252.56
+     ],
+     [
+      "2026-07-09",
+      29727.1
+     ],
+     [
+      "2026-07-10",
+      29825.11
+     ],
+     [
+      "2026-07-13",
+      29264.1
+     ],
+     [
+      "2026-07-14",
+      29586.29
+     ],
+     [
+      "2026-07-15",
+      29502.6
+     ],
+     [
+      "2026-07-16",
+      29025.77
+     ],
+     [
+      "2026-07-17",
+      28592.66
+     ],
+     [
+      "2026-07-20",
+      28604.23
+     ],
+     [
+      "2026-07-21",
+      29155.18
+     ],
+     [
+      "2026-07-22",
+      28998.1
+     ],
+     [
+      "2026-07-23",
+      28454.81
+     ],
+     [
+      "2026-07-24",
+      28128.34
+     ],
+     [
+      "2026-07-27",
+      28039.21
+     ],
+     [
+      "2026-07-28",
+      27763.13
+     ],
+     [
+      "2026-07-29",
+      27192.31
+     ],
+     [
+      "2026-07-30",
+      28106.35
+     ],
+     [
+      "2026-07-31",
+      28274.2
+     ],
+     [
+      "2026-08-03",
+      28776.8
+     ],
+     [
+      "2026-08-04",
+      29733.16
+     ],
+     [
+      "2026-08-05",
+      29487.79
+     ],
+     [
+      "2026-08-06",
+      29373.33
+     ],
+     [
+      "2026-08-07",
+      29722.3
+     ],
+     [
+      "2026-08-10",
+      29621.8
+     ],
+     [
+      "2026-08-11",
+      29525.48
+     ],
+     [
+      "2026-08-12",
+      29742.6
+     ],
+     [
+      "2026-08-13",
+      30084.5
+     ],
+     [
+      "2026-08-14",
+      30046.14
+     ],
+     [
+      "2026-08-17",
+      29995.38
+     ],
+     [
+      "2026-08-18",
+      29490.96
+     ],
+     [
+      "2026-08-19",
+      29426.02
+     ],
+     [
+      "2026-08-20",
+      29213.16
+     ],
+     [
+      "2026-08-21",
+      29308.86
+     ],
+     [
+      "2026-08-24",
+      29023.18
+     ],
+     [
+      "2026-08-25",
+      29209.23
+     ],
+     [
+      "2026-08-26",
+      29224.52
+     ],
+     [
+      "2026-08-27",
+      29641.56
+     ],
+     [
+      "2026-08-28",
+      29433.43
+     ],
+     [
+      "2026-08-31",
+      29456.97
+     ],
+     [
+      "2026-09-01",
+      29077.22
+     ],
+     [
+      "2026-09-02",
+      29143.33
+     ],
+     [
+      "2026-09-03",
+      29482.32
+     ],
+     [
+      "2026-09-04",
+      29544.15
+     ],
+     [
+      "2026-09-08",
+      29507.7
+     ],
+     [
+      "2026-09-09",
+      29421.55
+     ],
+     [
+      "2026-09-10",
+      29103.51
+     ],
+     [
+      "2026-09-11",
+      29368.44
+     ],
+     [
+      "2026-09-14",
+      29127.16
+     ],
+     [
+      "2026-09-15",
+      28937.84
+     ],
+     [
+      "2026-09-16",
+      28945.06
+     ],
+     [
+      "2026-09-17",
+      29446.98
+     ],
+     [
+      "2026-09-18",
+      29644.17
+     ],
+     [
+      "2026-09-21",
+      30482.35
+     ],
+     [
+      "2026-09-22",
+      30732.4
+     ],
+     [
+      "2026-09-23",
+      30470.29
+     ],
+     [
+      "2026-09-24",
+      30478.86
+     ],
+     [
+      "2026-09-25",
+      30608.13
+     ],
+     [
+      "2026-09-28",
+      30276.81
+     ],
+     [
+      "2026-09-29",
+      30339.33
+     ],
+     [
+      "2026-09-30",
+      30408.5
+     ],
+     [
+      "2026-10-01",
+      30501.56
+     ],
+     [
+      "2026-10-02",
+      30807.93
+     ],
+     [
+      "2026-10-05",
+      31076.44
+     ],
+     [
+      "2026-10-06",
+      31224.47
+     ],
+     [
+      "2026-10-07",
+      31160.08
+     ],
+     [
+      "2026-10-08",
+      30725.81
+     ],
+     [
+      "2026-10-09",
+      30883.15
+     ],
+     [
+      "2026-10-12",
+      30664.7
+     ],
+     [
+      "2026-10-13",
+      30569.48
+     ],
+     [
+      "2026-10-14",
+      29950.82
+     ],
+     [
+      "2026-10-15",
+      29935.6
+     ],
+     [
+      "2026-10-16",
+      29187.55
+     ],
+     [
+      "2026-10-19",
+      29529.35
+     ],
+     [
+      "2026-10-20",
+      29490.28
+     ],
+     [
+      "2026-10-21",
+      29822.52
+     ],
+     [
+      "2026-10-22",
+      28958.69
+     ],
+     [
+      "2026-10-23",
+      28957.53
+     ],
+     [
+      "2026-10-26",
+      29273.4
+     ],
+     [
+      "2026-10-27",
+      29651.44
+     ],
+     [
+      "2026-10-28",
+      29813.16
+     ],
+     [
+      "2026-10-29",
+      29402.51
+     ],
+     [
+      "2026-10-30",
+      28384.85
+     ],
+     [
+      "2026-11-02",
+      27989.82
+     ],
+     [
+      "2026-11-03",
+      28180.26
+     ],
+     [
+      "2026-11-04",
+      28437.17
+     ],
+     [
+      "2026-11-05",
+      26629.81
+     ],
+     [
+      "2026-11-06",
+      26989.99
+     ],
+     [
+      "2026-11-09",
+      27907.63
+     ],
+     [
+      "2026-11-10",
+      27740.79
+     ],
+     [
+      "2026-11-11",
+      28374.25
+     ],
+     [
+      "2026-11-12",
+      28289.19
+     ],
+     [
+      "2026-11-13",
+      27943.74
+     ],
+     [
+      "2026-11-16",
+      27197.15
+     ],
+     [
+      "2026-11-17",
+      27001.78
+     ],
+     [
+      "2026-11-18",
+      27116.26
+     ],
+     [
+      "2026-11-19",
+      26517.05
+     ],
+     [
+      "2026-11-20",
+      25028.98
+     ],
+     [
+      "2026-11-23",
+      26746.1
+     ],
+     [
+      "2026-11-24",
+      26214.17
+     ],
+     [
+      "2026-11-25",
+      26046.9
+     ],
+     [
+      "2026-11-27",
+      26726.39
+     ],
+     [
+      "2026-11-30",
+      27065.43
+     ],
+     [
+      "2026-12-01",
+      27523.77
+     ],
+     [
+      "2026-12-02",
+      27367.56
+     ],
+     [
+      "2026-12-03",
+      27610.99
+     ],
+     [
+      "2026-12-04",
+      26895.39
+     ],
+     [
+      "2026-12-07",
+      26454.18
+     ],
+     [
+      "2026-12-08",
+      26691.38
+     ],
+     [
+      "2026-12-09",
+      26852.44
+     ],
+     [
+      "2026-12-10",
+      25980.12
+     ],
+     [
+      "2026-12-11",
+      26312.85
+     ],
+     [
+      "2026-12-14",
+      25951.63
+     ],
+     [
+      "2026-12-15",
+      25728.48
+     ],
+     [
+      "2026-12-16",
+      26252.68
+     ],
+     [
+      "2026-12-17",
+      27406.29
+     ],
+     [
+      "2026-12-18",
+      27826.76
+     ],
+     [
+      "2026-12-21",
+      27897.92
+     ]
+    ]
+   },
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   }
+  ]
+ }
+}

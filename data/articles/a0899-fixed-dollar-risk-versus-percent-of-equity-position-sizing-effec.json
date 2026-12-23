@@ -1,0 +1,1760 @@
+{
+ "slug": "a0899-fixed-dollar-risk-versus-percent-of-equity-position-sizing-effec",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:56:02+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "ETH"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 1546.79,
+   "chg_1d": 3.99,
+   "chg_1w": 11.99,
+   "chg_1m": -10.3,
+   "chg_1y": -48.6,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     4,
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     11
+    ],
+    [
+     12,
+     11
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     10
+    ],
+    [
+     6,
+     13,
+     7
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     12,
+     3
+    ],
+    [
+     3
+    ],
+    [
+     7
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     1
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     1
+    ],
+    [
+     5
+    ],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [
+    3
+   ],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [
+    4
+   ],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    11
+   ],
+   [
+    10
+   ],
+   [
+    13
+   ],
+   [
+    12
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [
+     {
+      "expr": "0 - -48.6",
+      "result": "48.6",
+      "given": {}
+     },
+     {
+      "expr": "(126199 - 40832) ÷ 126199 × 100",
+      "result": "67.64",
+      "given": {}
+     },
+     {
+      "expr": "(126199 ÷ 48033.77 - 1) × 100",
+      "result": "162.73",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "0.1371 × 100",
+      "result": "13.71",
+      "given": {}
+     }
+    ],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "10000 × 1 ÷ 100",
+      "result": "100",
+      "given": {
+       "hypothetical account (USD)": 10000
+      }
+     },
+     {
+      "expr": "48033.77 × 0.05",
+      "result": "2401.69",
+      "given": {
+       "hypothetical stop distance (fraction of price)": 0.05
+      }
+     },
+     {
+      "expr": "100 ÷ 2401.69",
+      "result": "0.0416",
+      "given": {}
+     },
+     {
+      "expr": "100 ÷ 0.05",
+      "result": "2000",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "10000 × 0.99 × 0.99 × 0.99 × 0.99 × 0.99 × 0.99 × 0.99 × 0.99 × 0.99 × 0.99",
+      "result": "9043.82",
+      "given": {
+       "hypothetical account (USD)": 10000,
+       "equity factor after a 1% loss": 0.99
+      }
+     },
+     {
+      "expr": "(10000 - 9043.82) ÷ 10000 × 100",
+      "result": "9.56",
+      "given": {}
+     },
+     {
+      "expr": "10000 - 10 × 100",
+      "result": "9000",
+      "given": {}
+     },
+     {
+      "expr": "100 ÷ 9000 × 100",
+      "result": "1.11",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.98 × 0.98 × 0.98 × 0.98 × 0.98 × 0.98 × 0.98 × 0.98 × 0.98 × 0.98",
+      "result": "0.8171",
+      "given": {
+       "equity factor after a 2% loss": 0.98
+      }
+     },
+     {
+      "expr": "(1 - 0.8171) × 100",
+      "result": "18.29",
+      "given": {}
+     },
+     {
+      "expr": "10000 × 2 ÷ 100",
+      "result": "200",
+      "given": {
+       "hypothetical account (USD)": 10000
+      }
+     },
+     {
+      "expr": "10 × 200 ÷ 10000 × 100",
+      "result": "20",
+      "given": {}
+     },
+     {
+      "expr": "10000 ÷ 200",
+      "result": "50",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "5 × 200",
+      "result": "1000",
+      "given": {
+       "hypothetical winning trades": 5
+      }
+     },
+     {
+      "expr": "9043.82 × 1.02 × 1.02 × 1.02 × 1.02 × 1.02",
+      "result": "9985.11",
+      "given": {
+       "equity factor after a 2R win at 1% risk": 1.02
+      }
+     },
+     {
+      "expr": "10000 - 9985.11",
+      "result": "14.89",
+      "given": {
+       "hypothetical account (USD)": 10000
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1.02 × 0.99",
+      "result": "1.0098",
+      "given": {
+       "hypothetical trades": 100,
+       "hypothetical wins": 50,
+       "factor after a 2R win": 1.02,
+       "factor after a 1R loss": 0.99
+      }
+     },
+     {
+      "expr": "1.0098 × 1.0098 × 1.0098 × 1.0098 × 1.0098 × 1.0098 × 1.0098 × 1.0098 × 1.0098 × 1.0098",
+      "result": "1.10244",
+      "given": {}
+     },
+     {
+      "expr": "1.10244 × 1.10244 × 1.10244 × 1.10244 × 1.10244",
+      "result": "1.6285",
+      "given": {}
+     },
+     {
+      "expr": "(1.6285 - 1) × 100",
+      "result": "62.85",
+      "given": {}
+     },
+     {
+      "expr": "50 × 200 - 50 × 100",
+      "result": "5000",
+      "given": {}
+     },
+     {
+      "expr": "5000 ÷ 10000 × 100",
+      "result": "50",
+      "given": {
+       "hypothetical account (USD)": 10000
+      }
+     }
+    ],
+    [
+     {
+      "expr": "94000 × 3 ÷ 100",
+      "result": "2820",
+      "given": {
+       "hypothetical account size (USD)": 100000,
+       "hypothetical start-of-day balance (USD)": 94000
+      }
+     },
+     {
+      "expr": "100000 × 3 ÷ 100",
+      "result": "3000",
+      "given": {}
+     },
+     {
+      "expr": "3000 ÷ 94000 × 100",
+      "result": "3.19",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "0 - -21.6",
+      "result": "21.6",
+      "given": {}
+     }
+    ],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "اندازه پوزیشن با هدف ریسک ثابت در دلار در برابر درصد حساب: اثر بر رشد و افت",
+   "dek": "آموزش کمی‌سازی تفاوت دو قاعدهٔ اندازه پوزیشن، یعنی ریسک ثابت دلاری و ریسک ثابت درصدی، و اینکه هر کدام چگونه مسیر رشد حساب، عمق افت و احتمال ورشکستگی را تغییر می‌دهند؛ با محاسبهٔ گام‌به‌گام روی دادهٔ امروز بیت‌کوین.",
+   "sections": [
+    {
+     "h": "بستر موضوع: سقف زیانی که از درصد به دلار ثابت تغییر کرد",
+     "t": [
+      "هفتهٔ گذشته یکی از تغییرات قوانین شرکت‌های تأمین سرمایهٔ معامله‌گری (Prop Firm) مستقیماً به موضوع این مقاله مربوط بود: سقف زیان روزانه در یکی از این شرکت‌ها از 3 درصدِ «ماندهٔ حساب در ابتدای روز» به 3 درصدِ ثابتِ «اندازهٔ اولیهٔ حساب» تغییر کرد. به زبان مدیریت سرمایه، معیار از ریسک درصدیِ متغیر به ریسک دلاریِ ثابت رفت. در همان گزارش، سقف افت ایستای یک چالش دومرحله‌ای نیز از 12 به 15 درصد افزایش یافت.",
+      "در سوی بازار، بیت‌کوین نمونهٔ زندهٔ افت عمیق است: از سقف 126,199 دلاری اکتبر 2025 تا کف سالانهٔ 40,832 دلاری در ۵ دسامبر، افتی معادل 67.64 درصد رخ داد. قیمت بسته‌شدن ۲۲ دسامبر در دادهٔ سایت 48,033.77 دلار است؛ بنابراین برای بازگشت به سقف هنوز 162.73 درصد رشد لازم است. اتریوم نیز در یک سال 48.6 درصد افت کرده است. پرسش این مقاله این است که در چنین محیطی، واحد ریسک را به دلار ثابت تعریف کنیم یا به درصدی از حساب."
+     ]
+    },
+    {
+     "h": "مفهوم: فرایند جمعی در برابر فرایند ضربی",
+     "t": [
+      "در روش «ریسک ثابت دلاری»، هر معامله مبلغ ثابت D دلار را در معرض زیان قرار می‌دهد، هر قدر حساب بزرگ یا کوچک شده باشد. مسیر حساب در این حالت جمعی است: پس از n زیان پیاپی، حساب برابر E0 − n·D می‌شود. در روش «کسر ثابت» (Fixed Fractional)، هر معامله به سهم ثابتی از کل حساب محدود می‌شود؛ پس مسیر ضربی است و پس از n زیان پیاپی، حساب برابر E0·(1 − f)^n است.",
+      "پیامد رفتاری این دو تعریف متضاد است. در روش درصدی، پس از هر زیان اندازهٔ معاملهٔ بعدی کوچک می‌شود و پس از هر سود بزرگ؛ یعنی قاعده به‌طور خودکار ضدمارتینگل است. در روش دلاری، وقتی حساب کوچک می‌شود سهم ریسک از حسابِ باقی‌مانده بالا می‌رود؛ یعنی در دورهٔ افت، ریسک نسبی به‌طور پنهان افزایش می‌یابد.",
+      "روش سومی هم وجود دارد: «نسبت ثابت» (Fixed Ratio) که رایان جونز در کتاب The Trading Game در 1999 معرفی کرد. در این روش افزودن هر واحد قرارداد به رسیدن سود به یک پلهٔ دلاری به نام دلتا وابسته است؛ برای مثال با دلتای 3,500 دلار و 10,000 دلار سود، اندازهٔ مجاز 1.2 قرارداد است. خود منبع تأکید می‌کند که دلتا مقدار بهینهٔ نظری ندارد و صرفاً پیچ تنظیم ریسک‌پذیری است."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: رشد هندسی، عمق افت و احتمال ورشکستگی",
+     "t": [
+      "مک‌لین، تورپ و زیمبا در جمع‌بندی ویژگی‌های معیار کلی نشان می‌دهند که شرط‌بندی بزرگ‌تر از کسر کلی هرگز سودمند نیست، زیرا ریسک بالا می‌رود و رشد بلندمدت کم می‌شود؛ کسرهای کوچک‌تر از کلی رشد را با امنیت معاوضه می‌کنند. آن‌ها هشدار می‌دهند که محاسبات لگاریتمی به خطای برآورد میانگین بسیار حساس‌اند و برای احتیاط باید اندازهٔ معامله را کاهش داد.",
+      "در دنیای جمعیِ ریسک دلاری، مفهوم «احتمال ورشکستگی» (Risk of Ruin) معنای مستقیم دارد. برای گام تصادفی با سرمایهٔ اولیهٔ 10 واحد، انحراف معیار 1 و میانگین 0.1 در هر گام، احتمال شکست حدود 0.1371 یعنی 13.71 درصد است؛ با وجود برتری مثبت، تقریباً از هر هفت مسیر یکی به صفر می‌رسد. در روش کسر ثابت، حساب از نظر ریاضی به صفر نمی‌رسد اما می‌تواند به زیر حداقل لازم برای ادامهٔ کار برسد.",
+      "مگدون-اسماعیل و همکاران برای حرکت براونی نشان می‌دهند که بیشینهٔ افت مورد انتظار در افق بلند با رانش مثبت لگاریتمی، با رانش صفر به‌صورت جذری و با رانش منفی خطی رشد می‌کند؛ مقالهٔ دیگری از همین نویسندگان بیشینهٔ افت را به میانگین بازده و نسبت شارپ پیوند می‌دهد. گراسمن و ژو قاعدهٔ بهینه برای سرمایه‌گذاری که نمی‌خواهد بیش از درصد ثابتی از اوج ثروتش را از دست بدهد، سرمایه‌گذاری متناسب با «مازاد» Wt − αMt را به دست می‌آورند؛ یعنی تعمیم مستقیم کسر ثابت به اوج حساب.",
+      "بوستی، ریو و بوید با افزودن قید احتمال افت به مسئلهٔ کلی، مسئله‌ای محدب می‌سازند که رعایت قید افت را تضمین می‌کند. هاروی و همکاران نیز نشان می‌دهند که هدف‌گذاری نوسان با هدف سالانهٔ 10 درصد، نسبت شارپ دارایی‌های پرریسک را از 0.40 به 0.48 تا 0.51 می‌رساند و احتمال بازده‌های شدیداً منفی را کاهش می‌دهد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: پنج گام برای انتخاب و پایش قاعده",
+     "t": [
+      "گام اول: واحد ریسک (R) را صریح تعریف کنید؛ اندازهٔ پوزیشن برابر است با مبلغ ریسک تقسیم بر فاصلهٔ حد ضرر. این فرمول در هر دو روش یکسان است و تفاوت فقط در منبع «مبلغ ریسک» است.",
+      "گام دوم: بسامد به‌روزرسانی را تعیین کنید: هر معامله، هر روز یا پله‌ای مانند روش نسبت ثابت. به‌روزرسانی روزانه همان چیزی است که سقف زیانِ مبتنی بر ماندهٔ ابتدای روز اجرا می‌کرد.",
+      "گام سوم: جدول رشتهٔ زیان پیاپی را برای هر دو روش بسازید و افت حاصل را با سقف‌های بیرونی، مانند سقف افت ایستای 15 درصدی، مقایسه کنید.",
+      "گام چهارم: مبنای درصد را به‌جای حساب جاری، اوج حساب بگیرید تا قاعده به منطق گراسمن و ژو نزدیک شود و با نزدیک‌شدن به سقف افت، ریسک خودبه‌خود کم شود.",
+      "گام پنجم: فاصلهٔ حد ضرر را با نوسان دارایی هماهنگ کنید؛ شواهد هدف‌گذاری نوسان نشان می‌دهد مقیاس‌کردن معکوس با نوسان، دُم چپ توزیع را نازک‌تر می‌کند."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: حساب فرضی 10,000 دلاری و بیت‌کوین 48,033.77 دلاری",
+     "t": [
+      "گام ۱، اندازهٔ پوزیشن: با حساب فرضی 10,000 دلار و ریسک فرضی 1 درصد، مبلغ ریسک 100 دلار است. اگر حد ضرر فرضی 5 درصد زیر قیمت بسته‌شدن 48,033.77 دلار باشد، فاصلهٔ حد ضرر 2,401.69 دلار و اندازهٔ پوزیشن 0.0416 بیت‌کوین می‌شود؛ ارزش اسمی آن حدود 2,000 دلار است.",
+      "گام ۲، ده زیان پیاپی با ریسک 1 درصد: در روش درصدی حساب به 9,043.82 دلار می‌رسد، یعنی افت 9.56 درصد. در روش دلاری حساب 9,000 دلار است، یعنی افت 10 درصد؛ و معاملهٔ یازدهم با همان 100 دلار، 1.11 درصد از حساب باقی‌مانده را در معرض زیان می‌گذارد.",
+      "گام ۳، ده زیان پیاپی با ریسک فرضی 2 درصد: ضریب حساب در روش درصدی 0.8171 است، یعنی افت 18.29 درصد؛ در روش دلاری با 200 دلار در هر معامله، افت 20 درصد است و پس از 50 زیان پیاپی حساب به صفر می‌رسد. این همان تفاوت مسیر جمعی و ضربی است.",
+      "گام ۴، بازگشت: فرض کنید پس از ده زیان با ریسک 1 درصد، پنج سود با بازدهی دو برابر ریسک (2R) رخ دهد. در روش دلاری پنج سود 200 دلاری دقیقاً 1,000 دلار زیان را جبران می‌کند. در روش درصدی، هر سود 2 درصد حساب جاری است و حساب به 9,985.11 دلار می‌رسد؛ یعنی هنوز 14.89 دلار زیر نقطهٔ شروع است.",
+      "گام ۵، رشد در 100 معاملهٔ فرضی با 50 سود 2R و 50 زیان 1R: در روش درصدی ترتیب معاملات اثری بر نتیجهٔ نهایی ندارد و هر جفت سود و زیان ضریب 1.0098 می‌سازد؛ ده جفت ضریب 1.10244 و پنجاه جفت حدود 1.6285، یعنی رشد حدود 62.85 درصد. در روش دلاری سود خالص 5,000 دلار یعنی 50 درصد است. پس روش درصدی در رشد برتر است، ولی در بازگشت از افت کندتر.",
+      "گام ۶، قاعدهٔ شرکت تأمین سرمایه: در حساب فرضی 100,000 دلاری که ماندهٔ ابتدای روزش به 94,000 دلار رسیده، سقف قدیم 3 درصدی برابر 2,820 دلار بود؛ سقف جدیدِ ثابت 3,000 دلار است که 3.19 درصد ماندهٔ جاری می‌شود. یعنی در افت، قاعدهٔ جدید فضای زیان نسبی را بیشتر می‌کند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "ریسک دلاری ثابت در دورهٔ افت، ریسک نسبی را بالا می‌برد و در نبود سقف بیرونی می‌تواند حساب را به ورشکستگی برساند؛ برآورد 13.71 درصدی احتمال شکست در مثال گام تصادفی نشان می‌دهد که برتری مثبت به‌تنهایی کافی نیست.",
+      "ریسک درصدی نیز مصون نیست: حد ضرر در بازار پرشکاف تضمین نمی‌شود. بیت‌کوین در یک روز 6.63 درصد بالا رفته و در یک ماه 21.6 درصد افت کرده است؛ اگر قیمت از روی حد ضرر بپرد، زیان واقعی از R برنامه‌ریزی‌شده بیشتر می‌شود.",
+      "برآوردهای نرخ برد و نسبت سود به زیان معمولاً خوش‌بینانه‌اند؛ به توصیهٔ مک‌لین، تورپ و زیمبا، در برابر خطای برآورد اندازهٔ معامله را کوچک‌تر بگیرید.",
+      "«کف افت سرمایه جایی است که بیشتر آدم‌ها استراتژی‌شان را عوض می‌کنند؛ درست همان‌جا که استراتژی بیش از همیشه به ثبات نیاز دارد.» — امید دباغچی مکری",
+      "هر دو روش ابزار کنترل ریسک‌اند، نه ابزار پیش‌بینی؛ هیچ‌کدام برتری معاملاتی ایجاد نمی‌کند و فقط شکل توزیع نتایج را تغییر می‌دهد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "واحد ریسک R و مبنای آن (حساب جاری، اوج حساب یا اندازهٔ اولیه) را کتبی تعریف کرده‌ام.",
+    "جدول ده زیان پیاپی را برای هر دو روش حساب کرده‌ام.",
+    "افت حاصل را با سقف افت بیرونی، مانند 15 درصد ایستا، مقایسه کرده‌ام.",
+    "فاصلهٔ حد ضرر را با نوسان فعلی دارایی هماهنگ کرده‌ام.",
+    "برای شکاف قیمتی و لغزش، حاشیهٔ اطمینان در اندازهٔ پوزیشن در نظر گرفته‌ام."
+   ],
+   "mistakes": [
+    "افزایش ندادن مبنای ریسک دلاری پس از رشد حساب و کاهش ندادن آن پس از افت.",
+    "یکی‌گرفتن افت درصدی با زمان لازم برای جبران؛ افت 65 درصدی به رشد حدود 185.71 درصدی نیاز دارد.",
+    "استفاده از کسر بزرگ‌تر از کسر کلی به امید رشد سریع‌تر.",
+    "تغییر قاعدهٔ اندازه پوزیشن در میانهٔ رشتهٔ زیان، بر اساس هیجان."
+   ],
+   "terms": [
+    [
+     "Fixed Fractional",
+     "قاعده‌ای که ریسک هر معامله را سهم ثابتی از کل حساب جاری قرار می‌دهد و مسیر حساب را ضربی می‌کند."
+    ],
+    [
+     "Risk of Ruin",
+     "احتمال آنکه سرمایه به صفر یا زیر حداقل لازم برای ادامهٔ معامله برسد."
+    ],
+    [
+     "Maximum Drawdown",
+     "بزرگ‌ترین افت از یک اوج تا کف بعدی در مسیر سرمایه."
+    ],
+    [
+     "Fixed Ratio",
+     "روش رایان جونز که افزودن هر واحد قرارداد را به رسیدن سود به پلهٔ دلاری دلتا وابسته می‌کند."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Ethereum — Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Ethereum (USDT), source Binance ETHUSDT daily candles: daily close 1546.79 on 2026-12-22; change over 1 day: 3.99%; change over 1 week: 11.99%; change over 1 month: -10.3%; change over 1 year: -48.6%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Weekly Prop Firm Rule Changes (12-19 December 2026)",
+   "url": "https://thetrustedprop.com/blogs/weekly-prop-firm-rule-changes-2026-12-19",
+   "publisher": "The Trusted Prop",
+   "date": "2026-12-19",
+   "excerpt": "The profit target for the first stage of its 2-Step Swing challenge was still 10%. ... The new wording gives the group a 3% limit. ... For the group FTMO singles out, the second rises to 6%. ... Upcomers raised the Phoenix Classic target to 5% and lowered Odyssey’s to 6%. ... Tiger Funded’s 2-Step Challenge listing raises static maximum drawdown from 12% to 15%. ... the cap changes from 3% of Start-of-Day Balance to a fixed 3% of Account Size. ... The stated drawdown is 8% during evaluation and 6% when funded.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin lost over 65% from its record high: What went wrong and what comes next",
+   "url": "https://www.fxstreet.com/cryptocurrencies/news/bitcoin-lost-over-65-from-its-record-high-what-went-wrong-and-what-comes-next-202612181322",
+   "publisher": "FXStreet",
+   "date": "2026-12-18",
+   "excerpt": "reached a new all-time high of $126,199 in October 2025 ... reaching a yearly low of $40,832 on December 5. ... as of December 18, trades around $44,700. ... Bitcoin had fallen over 65% from its October 2025 all-time high ... net flows for the year were $6.93 billion in outflows through mid-December.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "paper",
+   "title": "Good and bad properties of the Kelly criterion (published as: Long-term capital growth: the good and bad properties of the Kelly and fractional Kelly capital growth criteria)",
+   "url": "https://www.stat.berkeley.edu/~aldous/157/Papers/Good_Bad_Kelly.pdf",
+   "publisher": "Quantitative Finance (Taylor & Francis)",
+   "date": "2010-01-01",
+   "excerpt": "We summarize what we regard as the good and bad properties of the Kelly criterion and its variants. ... The main disadvantage of the Kelly criterion is that its suggested wagers may be very large. ... Hence, the Kelly criterion can be very risky in the short term. ... growth is traded off for security with the use of fractional Kelly strategies ... Hence it never pays to bet more than the Kelly strategy because then risk increases (lower security) ... As you exceed the Kelly bets more and more, risk increases and long term growth falls ... Given the extreme sensitivity of E log calculations to errors in mean estimates, these estimates must be accurate and to be on the safe side,the size of the wagers should be reduced.",
+   "authors": "L. C. MacLean, E. O. Thorp, W. T. Ziemba",
+   "venue": "Quantitative Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "On the maximum drawdown of a Brownian motion",
+   "url": "https://www.cambridge.org/core/journals/journal-of-applied-probability/article/on-the-maximum-drawdown-of-a-brownian-motion/F9E3B8A454B020DDEBF0AC3390EF7807",
+   "publisher": "Applied Probability Trust / Cambridge University Press",
+   "date": "2004-03-01",
+   "excerpt": "The maximum drawdown at time T of a random process on [0,T] … the largest drop from a peak to a trough. … we give an infinite series representation of its distribution and consider its expected value. … For all cases, we compute the limiting (T → ∞) behaviour, which can be logarithmic (for positive drift) … square root (for zero drift) or linear (for negative drift).",
+   "authors": "M. Magdon-Ismail, A. F. Atiya, A. Pratap, Y. S. Abu-Mostafa",
+   "venue": "Journal of Applied Probability",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Optimal investment strategies for controlling drawdowns",
+   "url": "https://econpapers.repec.org/RePEc:bla:mathfi:v:3:y:1993:i:3:p:241-276",
+   "publisher": "Wiley",
+   "date": "1993-07-01",
+   "excerpt": "We analyze the optimal risky investment policy for an investor who, at each point in time, wants to lose no more than a fixed percentage of the maximum value his wealth has achieved up to that time. … the optimal policy involves an investment in risky assets at time t in proportion to the \"surplus\" Wt ‐ αMt.",
+   "authors": "S. J. Grossman, Z. Zhou",
+   "venue": "Mathematical Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Risk-Constrained Kelly Gambling",
+   "url": "https://web.stanford.edu/~boyd/papers/kelly.html",
+   "publisher": "Journal of Investing",
+   "date": "2016-09-01",
+   "excerpt": "We consider the classic Kelly gambling problem with general distribution of outcomes, and an additional risk constraint that limits the probability of a drawdown of wealth to a given undesirable level. We develop a bound on the drawdown probability; using this bound instead of the original risk constraint yields a convex optimization problem that guarantees the drawdown risk constraint holds.",
+   "authors": "E. Busseti, E. K. Ryu, S. Boyd",
+   "venue": "Journal of Investing",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Impact of Volatility Targeting",
+   "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P135_The_impact_of.pdf",
+   "publisher": "Portfolio Management Research",
+   "date": "2018-09-01",
+   "excerpt": "We find that Sharpe ratios are higher with volatility scaling for risk assets (equities and credit), ... We show that volatility targeting consistently reduces the likelihood of extreme returns ... We will set the volatility target to 10% annualized throughout. ... Volatility-scaled returns are simply inversely proportional to a conditional volatility estimate ... The Sharpe ratio improves from 0.40 (unscaled) to between 0.48 and 0.51 (volatility scaled). ... In particular, the lower probability of very negative returns (left-tail events) is valuable for investors.",
+   "authors": "C. R. Harvey, E. Hoyle, R. Korgaonkar, S. Rattray, M. Sargaison, O. Van Hemert",
+   "venue": "Journal of Portfolio Management",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Risk of ruin — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Risk_of_ruin",
+   "publisher": "Wikipedia",
+   "date": "2026-09-04",
+   "excerpt": "Risk of ruin is a concept in gambling, insurance, and finance relating to the likelihood of losing all one's investment capital or extinguishing one's bankroll below the minimum for further play. ... for a random walk with a starting value of s ... s is 10, σ is 1, μ is 0.1, and so r is the square root of 1.01 ... a probability of failure using these parameters of about 0.1371",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "web",
+   "title": "Fixed Fractional and Fixed Ratio Money Management Styles",
+   "url": "https://www.dummies.com/article/business-careers-money/personal-finance/investing/general-investing/fixed-fractional-and-fixed-ratio-money-management-styles-193471/",
+   "publisher": "Dummies (Wiley)",
+   "date": "2016-03-26",
+   "excerpt": "Fixed fractional trading assumes that you want to limit each trade to a set portion of your total account ... The idea behind fixed ratio trading is to help you increase your exposure to the market ... the triangle, delta, is the dollar amount that you would need before you could trade a second contract ... If your delta is $3,500, and you have $10,000 in account profits, you should trade 1.2 contracts",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "web",
+   "title": "Fixed Ratio (position sizing concept)",
+   "url": "https://www.luxalgo.com/library/concept/fixed-ratio.md",
+   "publisher": "LuxAlgo Library",
+   "excerpt": "Fixed ratio is a position sizing method introduced by Ryan Jones in his book The Trading Game (1999). ... delta: chosen profit per contract required to add one more contract ... profit_to_next_level = N * delta ... equity_to_trade_N = start_equity + delta * N * (N - 1) / 2 ... Risks a constant percentage of current equity per trade, so size tracks account value directly. ... Ralph Vince's fraction that maximized historical growth on the observed trade series. ... The delta parameter has no theoretically optimal value; it is a risk-appetite dial.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Maximum Drawdown",
+   "url": "https://papers.ssrn.com/abstract=874069",
+   "publisher": "Risk Magazine (via SSRN)",
+   "date": "2004-10-01",
+   "excerpt": "The maximum loss from a market peak to a market nadir, commonly called the maximum drawdown (MDD), measures how sustained one's losses can be. Malik Magron-Ismail and Amir Atiya present analytical results relating the MDD to the mean return and Sharpe ratio. The MDD factors into many risk- adjusted measures of performance, such as the Calmar ratio. Magdon-Ismail and Atiya propose new scaling laws for these ratios, which facilitates the comparison of funds with track records of different length.",
+   "authors": "M. Magdon-Ismail, A. F. Atiya",
+   "venue": "Risk",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  }
+ ],
+ "words": 1523,
+ "read_min": 7,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 899,
+ "queue_by": "editor",
+ "publish_at": "2027-05-13T12:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "ETH",
+    "name": "Ethereum",
+    "unit": "USDT",
+    "source": "Binance ETHUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/ETH_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      2252.8
+     ],
+     [
+      "2026-08-20",
+      2326.82
+     ],
+     [
+      "2026-08-21",
+      2516.3
+     ],
+     [
+      "2026-08-22",
+      2422.6
+     ],
+     [
+      "2026-08-23",
+      2463.41
+     ],
+     [
+      "2026-08-24",
+      2482.31
+     ],
+     [
+      "2026-08-25",
+      2442.64
+     ],
+     [
+      "2026-08-26",
+      2506.78
+     ],
+     [
+      "2026-08-27",
+      2510.94
+     ],
+     [
+      "2026-08-28",
+      2442.8
+     ],
+     [
+      "2026-08-29",
+      2457.67
+     ],
+     [
+      "2026-08-30",
+      2416.88
+     ],
+     [
+      "2026-08-31",
+      2467.65
+     ],
+     [
+      "2026-09-01",
+      2418.57
+     ],
+     [
+      "2026-09-02",
+      2391.92
+     ],
+     [
+      "2026-09-03",
+      2507.51
+     ],
+     [
+      "2026-09-04",
+      2455.85
+     ],
+     [
+      "2026-09-05",
+      2480.34
+     ],
+     [
+      "2026-09-06",
+      2514.48
+     ],
+     [
+      "2026-09-07",
+      2490.16
+     ],
+     [
+      "2026-09-08",
+      2485.06
+     ],
+     [
+      "2026-09-09",
+      2468.13
+     ],
+     [
+      "2026-09-10",
+      2438.27
+     ],
+     [
+      "2026-09-11",
+      2516.43
+     ],
+     [
+      "2026-09-12",
+      2525.93
+     ],
+     [
+      "2026-09-13",
+      2477.1
+     ],
+     [
+      "2026-09-14",
+      2515.75
+     ],
+     [
+      "2026-09-15",
+      2398.26
+     ],
+     [
+      "2026-09-16",
+      2418.26
+     ],
+     [
+      "2026-09-17",
+      2447.28
+     ],
+     [
+      "2026-09-18",
+      2612.14
+     ],
+     [
+      "2026-09-19",
+      2632.69
+     ],
+     [
+      "2026-09-20",
+      2645.21
+     ],
+     [
+      "2026-09-21",
+      2776.19
+     ],
+     [
+      "2026-09-22",
+      2753.63
+     ],
+     [
+      "2026-09-23",
+      2684.71
+     ],
+     [
+      "2026-09-24",
+      2688.05
+     ],
+     [
+      "2026-09-25",
+      2691.61
+     ],
+     [
+      "2026-09-26",
+      2696.33
+     ],
+     [
+      "2026-09-27",
+      2688.65
+     ],
+     [
+      "2026-09-28",
+      2688.71
+     ],
+     [
+      "2026-09-29",
+      2677.98
+     ],
+     [
+      "2026-09-30",
+      2686.01
+     ],
+     [
+      "2026-10-01",
+      2706.42
+     ],
+     [
+      "2026-10-02",
+      2668.59
+     ],
+     [
+      "2026-10-03",
+      2687.23
+     ],
+     [
+      "2026-10-04",
+      2726.94
+     ],
+     [
+      "2026-10-05",
+      2709.98
+     ],
+     [
+      "2026-10-06",
+      2697.49
+     ],
+     [
+      "2026-10-07",
+      2574.14
+     ],
+     [
+      "2026-10-08",
+      2474.8
+     ],
+     [
+      "2026-10-09",
+      2487.7
+     ],
+     [
+      "2026-10-10",
+      2506.52
+     ],
+     [
+      "2026-10-11",
+      2536.94
+     ],
+     [
+      "2026-10-12",
+      2447.17
+     ],
+     [
+      "2026-10-13",
+      2497.95
+     ],
+     [
+      "2026-10-14",
+      2421.6
+     ],
+     [
+      "2026-10-15",
+      2442.08
+     ],
+     [
+      "2026-10-16",
+      2423.54
+     ],
+     [
+      "2026-10-17",
+      2402.82
+     ],
+     [
+      "2026-10-18",
+      2410.31
+     ],
+     [
+      "2026-10-19",
+      2408.01
+     ],
+     [
+      "2026-10-20",
+      2449.2
+     ],
+     [
+      "2026-10-21",
+      2473.76
+     ],
+     [
+      "2026-10-22",
+      2389.14
+     ],
+     [
+      "2026-10-23",
+      2387.6
+     ],
+     [
+      "2026-10-24",
+      2358.82
+     ],
+     [
+      "2026-10-25",
+      2329.87
+     ],
+     [
+      "2026-10-26",
+      2324.55
+     ],
+     [
+      "2026-10-27",
+      2350.36
+     ],
+     [
+      "2026-10-28",
+      2359.68
+     ],
+     [
+      "2026-10-29",
+      2253.13
+     ],
+     [
+      "2026-10-30",
+      2245.54
+     ],
+     [
+      "2026-10-31",
+      2255.66
+     ],
+     [
+      "2026-11-01",
+      2275.31
+     ],
+     [
+      "2026-11-02",
+      2253.29
+     ],
+     [
+      "2026-11-03",
+      2274.77
+     ],
+     [
+      "2026-11-04",
+      2424.61
+     ],
+     [
+      "2026-11-05",
+      2238.01
+     ],
+     [
+      "2026-11-06",
+      2238.67
+     ],
+     [
+      "2026-11-07",
+      2240.24
+     ],
+     [
+      "2026-11-08",
+      2127.46
+     ],
+     [
+      "2026-11-09",
+      2135.24
+     ],
+     [
+      "2026-11-10",
+      2053.21
+     ],
+     [
+      "2026-11-11",
+      2056.36
+     ],
+     [
+      "2026-11-12",
+      2019.74
+     ],
+     [
+      "2026-11-13",
+      1929.88
+     ],
+     [
+      "2026-11-14",
+      1769.2
+     ],
+     [
+      "2026-11-15",
+      1835.35
+     ],
+     [
+      "2026-11-16",
+      1820.67
+     ],
+     [
+      "2026-11-17",
+      1824.88
+     ],
+     [
+      "2026-11-18",
+      1777.19
+     ],
+     [
+      "2026-11-19",
+      1757.32
+     ],
+     [
+      "2026-11-20",
+      1623.09
+     ],
+     [
+      "2026-11-21",
+      1685.63
+     ],
+     [
+      "2026-11-22",
+      1724.33
+     ],
+     [
+      "2026-11-23",
+      1710.65
+     ],
+     [
+      "2026-11-24",
+      1680.11
+     ],
+     [
+      "2026-11-25",
+      1692.65
+     ],
+     [
+      "2026-11-26",
+      1689.85
+     ],
+     [
+      "2026-11-27",
+      1662.48
+     ],
+     [
+      "2026-11-28",
+      1647.4
+     ],
+     [
+      "2026-11-29",
+      1656.21
+     ],
+     [
+      "2026-11-30",
+      1665.49
+     ],
+     [
+      "2026-12-01",
+      1663.52
+     ],
+     [
+      "2026-12-02",
+      1647.16
+     ],
+     [
+      "2026-12-03",
+      1614.46
+     ],
+     [
+      "2026-12-04",
+      1414.43
+     ],
+     [
+      "2026-12-05",
+      1329.78
+     ],
+     [
+      "2026-12-06",
+      1431.96
+     ],
+     [
+      "2026-12-07",
+      1442.96
+     ],
+     [
+      "2026-12-08",
+      1429.18
+     ],
+     [
+      "2026-12-09",
+      1510.15
+     ],
+     [
+      "2026-12-10",
+      1449.36
+     ],
+     [
+      "2026-12-11",
+      1449.66
+     ],
+     [
+      "2026-12-12",
+      1458.35
+     ],
+     [
+      "2026-12-13",
+      1469.86
+     ],
+     [
+      "2026-12-14",
+      1384.6
+     ],
+     [
+      "2026-12-15",
+      1381.24
+     ],
+     [
+      "2026-12-16",
+      1360.46
+     ],
+     [
+      "2026-12-17",
+      1437.69
+     ],
+     [
+      "2026-12-18",
+      1515.79
+     ],
+     [
+      "2026-12-19",
+      1564.01
+     ],
+     [
+      "2026-12-20",
+      1541.58
+     ],
+     [
+      "2026-12-21",
+      1487.46
+     ],
+     [
+      "2026-12-22",
+      1546.79
+     ]
+    ]
+   }
+  ]
+ }
+}

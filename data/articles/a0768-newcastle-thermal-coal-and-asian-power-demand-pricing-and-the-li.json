@@ -1,0 +1,1619 @@
+{
+ "slug": "a0768-newcastle-thermal-coal-and-asian-power-demand-pricing-and-the-li",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:55:00+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "NATGAS",
+  "BRENT"
+ ],
+ "snapshot": [
+  {
+   "id": "NATGAS",
+   "name": "Natural gas",
+   "group": "commodity",
+   "unit": "USD/MMBtu",
+   "date": "2026-12-22",
+   "close": 3.579,
+   "chg_1d": 2.29,
+   "chg_1w": -7.09,
+   "chg_1m": 4.93,
+   "chg_1y": -10.17,
+   "source": "Natural gas · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NG%3DF/"
+  },
+  {
+   "id": "BRENT",
+   "name": "Brent crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-22",
+   "close": 93.9,
+   "chg_1d": 3.63,
+   "chg_1w": 12.9,
+   "chg_1m": 1.44,
+   "chg_1y": 55.28,
+   "source": "Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     8
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     8
+    ],
+    [],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     3,
+     9
+    ],
+    [
+     3,
+     4,
+     8
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [],
+    [
+     8
+    ],
+    [
+     4,
+     6
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "tip",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    9
+   ],
+   [],
+   [
+    8
+   ],
+   [
+    12
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "mistakes": [
+   [],
+   [
+    10,
+    12
+   ],
+   [
+    8
+   ],
+   []
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    7
+   ],
+   [],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     {
+      "expr": "22.5 - 3.579",
+      "result": "18.92",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "6000 × 1000 × 1000 ÷ 252.2 ÷ 1000000",
+      "result": "23.79",
+      "given": {
+       "hypothetical calorific value (kcal/kg)": 6000,
+       "kg per tonne": 1000,
+       "Btu per MMBtu": 1000000,
+       "kWh per MWh": 1000
+      }
+     },
+     {
+      "expr": "160.65 ÷ 23.79",
+      "result": "6.75",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "10647 × 1000 ÷ 1000000",
+      "result": "10.647",
+      "given": {
+       "kg per tonne": 1000,
+       "Btu per MMBtu": 1000000,
+       "kWh per MWh": 1000
+      }
+     },
+     {
+      "expr": "6.75 × 10.647",
+      "result": "71.87",
+      "given": {}
+     },
+     {
+      "expr": "7781 × 1000 ÷ 1000000",
+      "result": "7.781",
+      "given": {
+       "kg per tonne": 1000,
+       "Btu per MMBtu": 1000000,
+       "kWh per MWh": 1000
+      }
+     },
+     {
+      "expr": "22.5 × 7.781",
+      "result": "175.07",
+      "given": {}
+     },
+     {
+      "expr": "16.66 × 7.781",
+      "result": "129.63",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "71.87 ÷ 7.781",
+      "result": "9.24",
+      "given": {}
+     },
+     {
+      "expr": "22.5 ÷ 9.24",
+      "result": "2.44",
+      "given": {}
+     },
+     {
+      "expr": "(27 - 22.5) ÷ 27 × 100",
+      "result": "16.67",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "145 ÷ 23.79",
+      "result": "6.10",
+      "given": {}
+     },
+     {
+      "expr": "6.10 × 10.647 ÷ 7.781",
+      "result": "8.35",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "زغال‌سنگ حرارتی نیوکاسل و تقاضای برق آسیا: قیمت‌گذاری و رابطه با LNG",
+   "dek": "آموزش کمی‌سازی رقابت زغال‌سنگ و LNG در نیروگاه‌های آسیا: بیاموزید که چگونه قیمت نیوکاسل را به دلار بر میلیون BTU تبدیل کنید، هزینهٔ سوخت هر مگاوات‌ساعت را بسنجید و قیمت سربه‌سر جایگزینی سوخت را با دادهٔ همین هفته بیابید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: زغال‌سنگ در اوج سه‌ساله و LNG رو به عقب‌نشینی",
+     "t": [
+      "قرارداد آتی زغال‌سنگ حرارتی نیوکاسل در 15 دسامبر به 160.65 دلار بر تن رسید که بالاترین سطح از سپتامبر 2023 است. هم‌زمان پیش‌بینی می‌شود مصرف جهانی زغال‌سنگ 0.7%، یعنی 65 میلیون تن، رشد کند و به 8.9 میلیارد تن برسد، در حالی که تولید جهانی 2.4% پایین‌تر از رکورد 2025 برآورد شده است.",
+      "در بازار گاز، قیمت تحویل ژانویهٔ LNG به شمال‌شرق آسیا در 4 دسامبر حدود 27 دلار بر میلیون BTU بود و تا 18 دسامبر به 22.5 دلار رسید. میانگین قیمت وارداتی LNG ژاپن در نوامبر حدود 16.66 دلار برآورد شده است. گاز Henry Hub آمریکا نیز در 22 دسامبر در 3.579 دلار بسته شد و برنت در 93.9 دلار.",
+      "در سمت عرضه، صادرات زغال‌سنگ حرارتی اندونزی در یازده ماه نخست سال به حدود 422 میلیون تن رسید، در برابر 470 میلیون تن سال قبل، و واردات زغال‌سنگ و لیگنیت چین 0.4% رشد کرد و به 433.22 میلیون تن رسید."
+     ]
+    },
+    {
+     "h": "مفهوم: رقابت زغال‌سنگ و LNG در تولید برق آسیا",
+     "t": [
+      "در نیروگاه‌های آسیای شرقی، زغال‌سنگ و گاز طبیعی مایع (LNG) جانشین یکدیگرند. بنابراین قیمت نیوکاسل را نمی‌توان بدون قیمت LNG تحلیل کرد؛ وقتی گاز گران می‌شود، ژاپن، کرهٔ جنوبی و حتی آلمان تولید برق زغال‌سوز را بالا می‌برند تا مصرف LNG را کاهش دهند.",
+      "ابزار مقایسه، «هزینهٔ سوخت هر مگاوات‌ساعت» است: قیمت سوخت بر حسب دلار بر میلیون BTU ضرب در نرخ حرارتی (Heat Rate) نیروگاه. طبق دادهٔ EIA برای 2025، نرخ حرارتی متوسط نیروگاه‌های زغال‌سوز 10647 و گازسوز 7781 BTU بر کیلووات‌ساعت است؛ یعنی گاز کارایی بالاتری دارد و برای رقابت می‌تواند گران‌تر باشد.",
+      "به همین دلیل Kpler می‌نویسد بنیان‌های جایگزینی سوخت (Fuel Switching) در بازارهای ممتاز آسیا‌ـ‌اقیانوسیه، یعنی کرهٔ جنوبی، ژاپن و تایوان، به سود زغال‌سنگ است؛ در کره متوسط تولید زغال‌سوز حدود 3 گیگاوات نسبت به سال قبل افزایش یافت و به 21 گیگاوات رسید و جای گاز را گرفت."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: بازار گاز یکپارچه نیست و قدرت بازار قیمت را شکل می‌دهد",
+     "t": [
+      "Siliverstovs و همکاران (2005) در Energy Economics با تحلیل هم‌انباشتگی قیمت‌های گاز در اروپا، آمریکای شمالی و ژاپن نشان دادند بازارهای اروپا و ژاپن درون خود یکپارچگی بالایی دارند، اما با آمریکای شمالی پیوند بسیار ضعیف‌تری دارند. این یعنی قیمت Henry Hub راهنمای مستقیمی برای هزینهٔ گاز در آسیا نیست.",
+      "Neumann (2009) با فیلتر کالمن روی 2,059 جفت قیمت روزانهٔ گاز در آمریکای شمالی و اروپا نشان داد گسترش تجارت LNG همگرایی قیمت در دو سوی اقیانوس اطلس را افزایش داده است. اما Ritz (2014) نشان داد قیمت‌های گاز در جهان، با وجود اتصال از راه LNG، فاصلهٔ زیادی از هم دارند و مدلی با قدرت بازار، از جمله فروش‌های کوتاه‌مدت قطر به ژاپن، این شکاف را توضیح می‌دهد.",
+      "پیامد برای زغال‌سنگ روشن است: آنچه نیوکاسل را جابه‌جا می‌کند قیمت LNG تحویلی در آسیاست، نه گاز آمریکا. با 3.579 دلار در Henry Hub و 22.5 دلار در شمال‌شرق آسیا، شکاف این دو بازار نزدیک به 18.92 دلار بر میلیون BTU است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: محاسبهٔ قیمت سربه‌سر جایگزینی سوخت",
+     "t": [
+      "گام اول: قیمت زغال‌سنگ بر تن را با ارزش حرارتی آن به دلار بر میلیون BTU تبدیل کنید؛ هر BTU حدود 252.2 کالری است.",
+      "گام دوم: هزینهٔ سوخت هر مگاوات‌ساعت را برای زغال‌سنگ و گاز با نرخ حرارتی هر نوع نیروگاه حساب کنید.",
+      "گام سوم: قیمت سربه‌سر LNG را بیابید، یعنی قیمتی که در آن هزینهٔ سوخت گاز با زغال‌سنگ برابر می‌شود. فاصلهٔ قیمت روز LNG تا این عدد، فشار جایگزینی را نشان می‌دهد.",
+      "گام چهارم: داده‌های جریان فیزیکی، مانند جهش 29 درصدی ماهانهٔ واردات زغال‌سنگ هند به 14.6 میلیون تن در اکتبر، را برای تأیید یا رد نتیجهٔ محاسبه کنار آن بگذارید."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: هزینهٔ برق زغال‌سوز در برابر LNG",
+     "t": [
+      "۱) تبدیل انرژی: با فرض ارزش حرارتی 6000 کیلوکالری بر کیلوگرم (فرضی، برای سادگی)، هر تن زغال‌سنگ حدود 23.79 میلیون BTU انرژی دارد. با قیمت 160.65 دلار، هزینهٔ آن 6.75 دلار بر میلیون BTU است.",
+      "۲) هزینهٔ سوخت برق: زغال‌سوز به 10.647 میلیون BTU برای هر مگاوات‌ساعت نیاز دارد، پس هزینهٔ سوخت آن 71.87 دلار است. گازسوز به 7.781 میلیون BTU نیاز دارد؛ با LNG در 22.5 دلار، هزینه 175.07 دلار و با میانگین وارداتی ژاپن در 16.66 دلار، 129.63 دلار است.",
+      "۳) قیمت سربه‌سر: LNG فقط زیر 9.24 دلار بر میلیون BTU با زغال‌سنگ برابری می‌کند. قیمت روز آسیا 2.44 برابر این سطح است؛ حتی پس از افت 16.67 درصدی از 27 به 22.5 دلار در دو هفته، جایگزینی هنوز به سود زغال‌سنگ است.",
+      "۴) حساسیت: اگر نیوکاسل به سطح پیش‌بینی 145 دلار Kpler برای ژانویهٔ 2027 برگردد، هزینهٔ زغال‌سنگ 6.10 دلار بر میلیون BTU و قیمت سربه‌سر LNG حدود 8.35 دلار می‌شود؛ یعنی کاهش قیمت زغال‌سنگ به‌تنهایی رابطهٔ رقابتی را تغییر نمی‌دهد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "«اقتصادی که گرما و حرکتش به یک مسیر وابسته باشد، در برابر یک تنگه آسیب‌پذیر است؛ امنیت انرژی همان امنیت اقتصادی است با لباس کار.» — امید دباغچی مکری",
+      "نرخ‌های حرارتی EIA میانگین ناوگان آمریکاست و نیروگاه‌های آسیایی می‌توانند کاراتر یا ناکاراتر باشند؛ ارزش حرارتی زغال‌سنگ واقعی نیز از محمولهٔ به محمولهٔ دیگر فرق می‌کند. هزینهٔ کربن، حمل، و محدودیت‌های فنی نیروگاه‌ها نیز در این محاسبهٔ ساده غایب‌اند.",
+      "قیمت سربه‌سر جایگزینی سوخت یک چارچوب فهم است، نه پیش‌بینی قیمت؛ شوک‌های عبور از تنگهٔ هرمز یا عرضهٔ اندونزی می‌توانند هر دو سوی معادله را هم‌زمان جابه‌جا کنند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "قیمت زغال‌سنگ و LNG را به واحد مشترک دلار بر میلیون BTU تبدیل کنید.",
+    "ارزش حرارتی محمولهٔ مرجع را پیش از تبدیل مشخص کنید.",
+    "نرخ حرارتی هر نوع نیروگاه را جداگانه به کار ببرید.",
+    "قیمت LNG تحویلی آسیا را معیار بگیرید، نه Henry Hub.",
+    "نتیجه را با داده‌های واردات چین، هند، ژاپن و کره مقایسه کنید."
+   ],
+   "mistakes": [
+    "مقایسهٔ مستقیم دلار بر تن زغال‌سنگ با دلار بر میلیون BTU گاز.",
+    "فرض اینکه ارزانی گاز آمریکا فوراً به آسیا منتقل می‌شود.",
+    "نادیده‌گرفتن تفاوت کارایی نیروگاه زغال‌سوز و گازسوز.",
+    "تعمیم یک محاسبهٔ سربه‌سر به پیش‌بینی قطعی قیمت."
+   ],
+   "terms": [
+    [
+     "Heat Rate",
+     "مقدار انرژی سوخت (BTU) لازم برای تولید یک کیلووات‌ساعت برق؛ عدد کمتر یعنی کارایی بیشتر."
+    ],
+    [
+     "Fuel Switching",
+     "جابه‌جایی تولید برق میان سوخت‌ها بر پایهٔ هزینهٔ نسبی آن‌ها."
+    ],
+    [
+     "NAR (Net As Received)",
+     "ارزش حرارتی خالص زغال‌سنگ در وضعیت تحویل، مبنای قیمت‌گذاری محموله‌ها."
+    ],
+    [
+     "MMBtu",
+     "یک میلیون واحد حرارتی بریتانیا؛ واحد رایج قیمت‌گذاری گاز و LNG."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Natural gas — Natural gas · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NG%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Natural gas (USD/MMBtu), source Natural gas · Yahoo Finance: daily close 3.579 on 2026-12-22; change over 1 day: 2.29%; change over 1 week: -7.09%; change over 1 month: 4.93%; change over 1 year: -10.17%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Brent crude oil — Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Brent crude oil (USD/bbl), source Brent crude oil · Yahoo Finance: daily close 93.9 on 2026-12-22; change over 1 day: 3.63%; change over 1 week: 12.9%; change over 1 month: 1.44%; change over 1 year: 55.28%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Record Coal Demand Lets Exporters Charge More as Output Falls 2.4%",
+   "url": "https://www.cruxinvestor.com/posts/record-coal-demand-lets-exporters-charge-more-as-output-falls-2-4",
+   "publisher": "Crux Investor",
+   "date": "2026-12-18",
+   "excerpt": "Newcastle thermal coal futures reached $160.65 per tonne on December 15, 2026, the highest since September 2023. ... Japan's LNG import price averaged an estimated $16.66 per million British thermal units (MMBtu) in November, ... Germany, Japan, and South Korea increased coal-fired power generation to reduce LNG consumption. ... forecasts global coal demand to rise 0.7%, or 65 million tonnes, to 8.9 billion tonnes this year. ... global coal production is forecast to fall 2.4% from its 2025 record.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Natural gas prices weekly update – JKM, TTF and Henry Hub (21 December 2026)",
+   "url": "https://globallnghub.com/natural-gas-prices-weekly-update-jkm-ttf-and-henry-hub-21-december-2026/",
+   "publisher": "Global LNG Hub",
+   "date": "2026-12-21",
+   "excerpt": "fell to USD 22.5/MBtu on 18 December ... from USD 23.7/MBtu the previous weekend (11 December) ... It rose to USD 22.6/MBtu on 15 December ... fell again to USD 21.3/MBtu on 16 December ... TTF rebounded to USD 21.9/MBtu on 17 December ... It continued to decline on 16 December due to the rollover to February delivery ... a decrease in the number of vessels transiting the Strait of Hormuz ... fell to USD 3.6/MBtu on 18 December ... from USD 4.0/MBtu the previous weekend (11 December)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "$27/MMBtu: Asia spot LNG prices slip as supply rises; EU storage at decade low",
+   "url": "https://pgjonline.com/news/2026/december/27mmbtu-asia-spot-lng-prices-slip-as-supply-rises-eu-storage-at-decade-low",
+   "publisher": "Pipeline & Gas Journal",
+   "date": "2026-12-04",
+   "excerpt": "The average price for January delivery into Northeast Asia was estimated at $27 per MMBtu ... In Europe, prices at the Dutch TTF hub were around €79.27/MWh on Dec. 4. ... Atlantic LNG freight rates fell to a record low for this time of year at $11,500 per day ... while Pacific rates dropped to $40,750 per day ... EU gas storage was 64.49% full on Dec. 1, down from 67.84% a week earlier ... S&P Global assessed its Northwest Europe LNG benchmark for January delivery at $25.175/MMBtu on Dec. 3.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Commodities 2027: Indonesian supply, Asian demand set to shape thermal coal market",
+   "url": "https://www.spglobal.com/energy/en/news-research/latest-news/coal/120926-commodities-2027-indonesian-supply-asian-demand-set-to-shape-thermal-coal-market",
+   "publisher": "S&P Global Commodity Insights",
+   "date": "2026-12-09",
+   "excerpt": "China's coal and lignite imports rose 0.4% year over year to 433.22 million mt during January-November ... The country's thermal coal exports fell to about 422 million metric tons in January-November, from 470 million mt",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "web",
+   "title": "Coal prices fall back after October overshoot",
+   "url": "https://www.kpler.com/blog/coal-prices-fall-back-after-october-overshoot",
+   "publisher": "Kpler",
+   "excerpt": "We revised our January 2027 FOB Newcastle forecast to $145/t from $140/t, despite the decline in gas prices. ... Fuel-switching fundamentals favour coal in Asia-Pacific's premium markets of South Korea, Japan and Taiwan. ... Indian thermal coal imports saw a sharp rebound in October gaining 29% m/m to 14.6Mt ... Average coal-fired generation rose by around 3GW y/y to 21GW as it displaced gas.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Table 8.1. Average Operating Heat Rate for Selected Energy Sources, 2015 through 2025 (Btu per Kilowatthour)",
+   "url": "https://www.eia.gov/electricity/annual/html/epa_08_01.html",
+   "publisher": "U.S. Energy Information Administration, Electric Power Annual",
+   "excerpt": "Table 8.1. Average Operating Heat Rate for Selected Energy Sources, 2015 through 2025 (Btu per Kilowatthour) | Year | Coal | Petroleum | Natural Gas | Nuclear | | 2025 | 10647 | 10969 | 7781 | 10443 |",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "British thermal unit",
+   "url": "https://en.wikipedia.org/wiki/British_thermal_unit",
+   "publisher": "Wikipedia",
+   "excerpt": "252.2 cal (calories) ... Even so, \"MMBtu\" is often used to indicate one million Btu particularly in the oil and gas industry.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Price discrimination and limits to arbitrage: An analysis of global LNG markets",
+   "url": "https://econpapers.repec.org/RePEc:eee:eneeco:v:45:y:2014:i:c:p:324-332",
+   "publisher": "Elsevier",
+   "date": "2014",
+   "excerpt": "Gas prices around the world vary widely despite being connected by international trade of liquefied natural gas (LNG). ... We show that a model which incorporates market power can rationalize observed prices and trade flows. ... We also present some rough estimates of market power in short-term sales by Qatar (to Japan and the UK),",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Linking Natural Gas Markets - Is LNG Doing its Job?",
+   "url": "https://ideas.repec.org/p/diw/diwwpp/dp822.html",
+   "publisher": "DIW Berlin; The Energy Journal",
+   "date": "2009-06-01",
+   "excerpt": "The increase in liquefied natural gas trade has accelerated the integration of previously segmented markets ... We test the theoretical proposition that in integrating markets commodity prices should move closer than before. ... We apply the Kalman Filter technique to gain detailed information on trends inherent over time. ... Using 2,059 pairs of daily spot prices for natural gas in North America and Europe ... Results suggest an increasing convergence of spot prices on either side of the Atlantic Basin.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "International market integration for natural gas? A cointegration analysis of prices in Europe, North America and Japan",
+   "url": "https://ideas.repec.org/a/eee/eneeco/v27y2005i4p603-615.html",
+   "publisher": "Elsevier",
+   "date": "2005-07-01",
+   "excerpt": "We examine the degree of natural gas market integration in Europe, North America and Japan, between the mid 1990's and 2002 ... principal component analysis and Johansen likelihood-based procedures ... Our hypothesis is that there was a certain split of prices between Europe and North America. ... Both of them show a high level of integration within the European/Japanese and North American markets ... are connected to a much lesser extent.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 1025,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 768,
+ "queue_by": "editor",
+ "publish_at": "2027-05-12T00:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "NATGAS",
+    "name": "Natural gas",
+    "unit": "USD/MMBtu",
+    "source": "Natural gas · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/NG%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      3.343
+     ],
+     [
+      "2026-06-25",
+      3.231
+     ],
+     [
+      "2026-06-28",
+      3.181
+     ],
+     [
+      "2026-06-29",
+      3.275
+     ],
+     [
+      "2026-06-30",
+      3.22
+     ],
+     [
+      "2026-07-01",
+      3.196
+     ],
+     [
+      "2026-07-05",
+      3.245
+     ],
+     [
+      "2026-07-06",
+      3.265
+     ],
+     [
+      "2026-07-07",
+      3.212
+     ],
+     [
+      "2026-07-08",
+      3.012
+     ],
+     [
+      "2026-07-09",
+      2.94
+     ],
+     [
+      "2026-07-12",
+      2.897
+     ],
+     [
+      "2026-07-13",
+      2.904
+     ],
+     [
+      "2026-07-14",
+      2.924
+     ],
+     [
+      "2026-07-15",
+      2.858
+     ],
+     [
+      "2026-07-16",
+      2.911
+     ],
+     [
+      "2026-07-19",
+      2.86
+     ],
+     [
+      "2026-07-20",
+      2.865
+     ],
+     [
+      "2026-07-21",
+      2.925
+     ],
+     [
+      "2026-07-22",
+      2.916
+     ],
+     [
+      "2026-07-23",
+      2.871
+     ],
+     [
+      "2026-07-26",
+      2.767
+     ],
+     [
+      "2026-07-27",
+      2.662
+     ],
+     [
+      "2026-07-28",
+      2.725
+     ],
+     [
+      "2026-07-29",
+      2.758
+     ],
+     [
+      "2026-07-30",
+      2.747
+     ],
+     [
+      "2026-08-02",
+      2.781
+     ],
+     [
+      "2026-08-03",
+      2.682
+     ],
+     [
+      "2026-08-04",
+      2.688
+     ],
+     [
+      "2026-08-05",
+      2.64
+     ],
+     [
+      "2026-08-06",
+      2.662
+     ],
+     [
+      "2026-08-09",
+      2.794
+     ],
+     [
+      "2026-08-10",
+      2.767
+     ],
+     [
+      "2026-08-11",
+      2.804
+     ],
+     [
+      "2026-08-12",
+      2.727
+     ],
+     [
+      "2026-08-13",
+      2.733
+     ],
+     [
+      "2026-08-16",
+      2.69
+     ],
+     [
+      "2026-08-17",
+      2.776
+     ],
+     [
+      "2026-08-18",
+      2.814
+     ],
+     [
+      "2026-08-19",
+      2.733
+     ],
+     [
+      "2026-08-20",
+      2.773
+     ],
+     [
+      "2026-08-23",
+      2.782
+     ],
+     [
+      "2026-08-24",
+      2.77
+     ],
+     [
+      "2026-08-25",
+      2.842
+     ],
+     [
+      "2026-08-26",
+      2.907
+     ],
+     [
+      "2026-08-27",
+      2.888
+     ],
+     [
+      "2026-08-30",
+      2.935
+     ],
+     [
+      "2026-08-31",
+      2.904
+     ],
+     [
+      "2026-09-01",
+      2.956
+     ],
+     [
+      "2026-09-02",
+      2.913
+     ],
+     [
+      "2026-09-03",
+      2.975
+     ],
+     [
+      "2026-09-07",
+      2.916
+     ],
+     [
+      "2026-09-08",
+      2.822
+     ],
+     [
+      "2026-09-09",
+      2.834
+     ],
+     [
+      "2026-09-10",
+      2.831
+     ],
+     [
+      "2026-09-13",
+      2.896
+     ],
+     [
+      "2026-09-14",
+      2.919
+     ],
+     [
+      "2026-09-15",
+      2.891
+     ],
+     [
+      "2026-09-16",
+      2.901
+     ],
+     [
+      "2026-09-17",
+      2.912
+     ],
+     [
+      "2026-09-20",
+      2.836
+     ],
+     [
+      "2026-09-21",
+      2.965
+     ],
+     [
+      "2026-09-22",
+      3.023
+     ],
+     [
+      "2026-09-23",
+      3.297
+     ],
+     [
+      "2026-09-24",
+      3.196
+     ],
+     [
+      "2026-09-27",
+      3.0
+     ],
+     [
+      "2026-09-28",
+      3.011
+     ],
+     [
+      "2026-09-29",
+      3.026
+     ],
+     [
+      "2026-09-30",
+      2.967
+     ],
+     [
+      "2026-10-01",
+      3.035
+     ],
+     [
+      "2026-10-04",
+      3.066
+     ],
+     [
+      "2026-10-05",
+      3.114
+     ],
+     [
+      "2026-10-06",
+      3.203
+     ],
+     [
+      "2026-10-07",
+      3.168
+     ],
+     [
+      "2026-10-08",
+      3.22
+     ],
+     [
+      "2026-10-11",
+      3.167
+     ],
+     [
+      "2026-10-12",
+      3.283
+     ],
+     [
+      "2026-10-13",
+      3.198
+     ],
+     [
+      "2026-10-14",
+      3.236
+     ],
+     [
+      "2026-10-15",
+      3.116
+     ],
+     [
+      "2026-10-18",
+      3.058
+     ],
+     [
+      "2026-10-19",
+      2.963
+     ],
+     [
+      "2026-10-20",
+      2.79
+     ],
+     [
+      "2026-10-21",
+      2.796
+     ],
+     [
+      "2026-10-22",
+      2.64
+     ],
+     [
+      "2026-10-25",
+      2.602
+     ],
+     [
+      "2026-10-26",
+      2.697
+     ],
+     [
+      "2026-10-27",
+      2.817
+     ],
+     [
+      "2026-10-28",
+      2.952
+     ],
+     [
+      "2026-10-29",
+      2.898
+     ],
+     [
+      "2026-11-02",
+      2.856
+     ],
+     [
+      "2026-11-03",
+      2.895
+     ],
+     [
+      "2026-11-04",
+      2.959
+     ],
+     [
+      "2026-11-05",
+      2.947
+     ],
+     [
+      "2026-11-06",
+      2.998
+     ],
+     [
+      "2026-11-09",
+      3.218
+     ],
+     [
+      "2026-11-10",
+      3.296
+     ],
+     [
+      "2026-11-11",
+      3.215
+     ],
+     [
+      "2026-11-12",
+      3.34
+     ],
+     [
+      "2026-11-13",
+      3.23
+     ],
+     [
+      "2026-11-16",
+      3.122
+     ],
+     [
+      "2026-11-17",
+      3.208
+     ],
+     [
+      "2026-11-18",
+      3.372
+     ],
+     [
+      "2026-11-19",
+      3.268
+     ],
+     [
+      "2026-11-20",
+      3.411
+     ],
+     [
+      "2026-11-23",
+      3.184
+     ],
+     [
+      "2026-11-24",
+      3.323
+     ],
+     [
+      "2026-11-25",
+      3.269
+     ],
+     [
+      "2026-11-27",
+      3.491
+     ],
+     [
+      "2026-11-30",
+      3.383
+     ],
+     [
+      "2026-12-01",
+      3.485
+     ],
+     [
+      "2026-12-02",
+      3.552
+     ],
+     [
+      "2026-12-03",
+      3.659
+     ],
+     [
+      "2026-12-04",
+      3.584
+     ],
+     [
+      "2026-12-07",
+      3.477
+     ],
+     [
+      "2026-12-08",
+      3.607
+     ],
+     [
+      "2026-12-09",
+      3.648
+     ],
+     [
+      "2026-12-10",
+      3.974
+     ],
+     [
+      "2026-12-11",
+      3.971
+     ],
+     [
+      "2026-12-14",
+      3.939
+     ],
+     [
+      "2026-12-15",
+      3.852
+     ],
+     [
+      "2026-12-16",
+      3.897
+     ],
+     [
+      "2026-12-17",
+      3.607
+     ],
+     [
+      "2026-12-18",
+      3.571
+     ],
+     [
+      "2026-12-21",
+      3.499
+     ],
+     [
+      "2026-12-22",
+      3.579
+     ]
+    ]
+   },
+   {
+    "id": "BRENT",
+    "name": "Brent crude oil",
+    "unit": "USD/bbl",
+    "source": "Brent crude oil · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      75.26
+     ],
+     [
+      "2026-06-25",
+      71.99
+     ],
+     [
+      "2026-06-28",
+      73.15
+     ],
+     [
+      "2026-06-29",
+      72.92
+     ],
+     [
+      "2026-06-30",
+      71.57
+     ],
+     [
+      "2026-07-01",
+      71.8
+     ],
+     [
+      "2026-07-05",
+      71.99
+     ],
+     [
+      "2026-07-06",
+      74.16
+     ],
+     [
+      "2026-07-07",
+      78.02
+     ],
+     [
+      "2026-07-08",
+      76.3
+     ],
+     [
+      "2026-07-09",
+      76.01
+     ],
+     [
+      "2026-07-12",
+      83.3
+     ],
+     [
+      "2026-07-13",
+      84.73
+     ],
+     [
+      "2026-07-14",
+      84.95
+     ],
+     [
+      "2026-07-15",
+      84.23
+     ],
+     [
+      "2026-07-16",
+      88.1
+     ],
+     [
+      "2026-07-19",
+      89.22
+     ],
+     [
+      "2026-07-20",
+      91.01
+     ],
+     [
+      "2026-07-21",
+      94.07
+     ],
+     [
+      "2026-07-22",
+      100.69
+     ],
+     [
+      "2026-07-23",
+      96.78
+     ],
+     [
+      "2026-07-26",
+      88.36
+     ],
+     [
+      "2026-07-27",
+      84.09
+     ],
+     [
+      "2026-07-28",
+      90.74
+     ],
+     [
+      "2026-07-29",
+      89.03
+     ],
+     [
+      "2026-07-30",
+      90.12
+     ],
+     [
+      "2026-08-02",
+      83.77
+     ],
+     [
+      "2026-08-03",
+      79.36
+     ],
+     [
+      "2026-08-04",
+      79.45
+     ],
+     [
+      "2026-08-05",
+      82.49
+     ],
+     [
+      "2026-08-06",
+      83.55
+     ],
+     [
+      "2026-08-09",
+      87.72
+     ],
+     [
+      "2026-08-10",
+      88.91
+     ],
+     [
+      "2026-08-11",
+      88.98
+     ],
+     [
+      "2026-08-12",
+      87.07
+     ],
+     [
+      "2026-08-13",
+      88.52
+     ],
+     [
+      "2026-08-16",
+      90.87
+     ],
+     [
+      "2026-08-17",
+      91.02
+     ],
+     [
+      "2026-08-18",
+      91.62
+     ],
+     [
+      "2026-08-19",
+      93.78
+     ],
+     [
+      "2026-08-20",
+      94.39
+     ],
+     [
+      "2026-08-23",
+      92.17
+     ],
+     [
+      "2026-08-24",
+      88.58
+     ],
+     [
+      "2026-08-25",
+      87.84
+     ],
+     [
+      "2026-08-26",
+      89.7
+     ],
+     [
+      "2026-08-27",
+      89.31
+     ],
+     [
+      "2026-08-30",
+      90.49
+     ],
+     [
+      "2026-08-31",
+      94.65
+     ],
+     [
+      "2026-09-01",
+      95.63
+     ],
+     [
+      "2026-09-02",
+      95.52
+     ],
+     [
+      "2026-09-03",
+      96.28
+     ],
+     [
+      "2026-09-07",
+      97.92
+     ],
+     [
+      "2026-09-08",
+      101.21
+     ],
+     [
+      "2026-09-09",
+      107.63
+     ],
+     [
+      "2026-09-10",
+      104.61
+     ],
+     [
+      "2026-09-13",
+      105.68
+     ],
+     [
+      "2026-09-14",
+      108.75
+     ],
+     [
+      "2026-09-15",
+      105.83
+     ],
+     [
+      "2026-09-16",
+      104.82
+     ],
+     [
+      "2026-09-17",
+      103.87
+     ],
+     [
+      "2026-09-20",
+      100.34
+     ],
+     [
+      "2026-09-21",
+      99.25
+     ],
+     [
+      "2026-09-22",
+      103.08
+     ],
+     [
+      "2026-09-23",
+      106.6
+     ],
+     [
+      "2026-09-24",
+      104.32
+     ],
+     [
+      "2026-09-27",
+      105.28
+     ],
+     [
+      "2026-09-28",
+      102.59
+     ],
+     [
+      "2026-09-29",
+      103.53
+     ],
+     [
+      "2026-09-30",
+      102.31
+     ],
+     [
+      "2026-10-01",
+      102.25
+     ],
+     [
+      "2026-10-04",
+      100.32
+     ],
+     [
+      "2026-10-05",
+      100.58
+     ],
+     [
+      "2026-10-06",
+      100.2
+     ],
+     [
+      "2026-10-07",
+      104.28
+     ],
+     [
+      "2026-10-08",
+      104.72
+     ],
+     [
+      "2026-10-11",
+      106.65
+     ],
+     [
+      "2026-10-12",
+      105.69
+     ],
+     [
+      "2026-10-13",
+      106.06
+     ],
+     [
+      "2026-10-14",
+      105.92
+     ],
+     [
+      "2026-10-15",
+      109.86
+     ],
+     [
+      "2026-10-18",
+      109.55
+     ],
+     [
+      "2026-10-19",
+      108.79
+     ],
+     [
+      "2026-10-20",
+      108.82
+     ],
+     [
+      "2026-10-21",
+      113.17
+     ],
+     [
+      "2026-10-22",
+      116.72
+     ],
+     [
+      "2026-10-25",
+      115.81
+     ],
+     [
+      "2026-10-26",
+      113.88
+     ],
+     [
+      "2026-10-27",
+      115.32
+     ],
+     [
+      "2026-10-28",
+      114.88
+     ],
+     [
+      "2026-10-29",
+      117.64
+     ],
+     [
+      "2026-11-02",
+      104.77
+     ],
+     [
+      "2026-11-03",
+      103.6
+     ],
+     [
+      "2026-11-04",
+      94.62
+     ],
+     [
+      "2026-11-05",
+      98.29
+     ],
+     [
+      "2026-11-06",
+      98.32
+     ],
+     [
+      "2026-11-09",
+      92.57
+     ],
+     [
+      "2026-11-10",
+      91.49
+     ],
+     [
+      "2026-11-11",
+      92.76
+     ],
+     [
+      "2026-11-12",
+      95.82
+     ],
+     [
+      "2026-11-13",
+      95.84
+     ],
+     [
+      "2026-11-16",
+      92.44
+     ],
+     [
+      "2026-11-17",
+      93.14
+     ],
+     [
+      "2026-11-18",
+      91.95
+     ],
+     [
+      "2026-11-19",
+      91.98
+     ],
+     [
+      "2026-11-20",
+      92.57
+     ],
+     [
+      "2026-11-23",
+      89.37
+     ],
+     [
+      "2026-11-24",
+      91.4
+     ],
+     [
+      "2026-11-25",
+      94.61
+     ],
+     [
+      "2026-11-27",
+      95.44
+     ],
+     [
+      "2026-11-30",
+      95.66
+     ],
+     [
+      "2026-12-01",
+      94.79
+     ],
+     [
+      "2026-12-02",
+      95.33
+     ],
+     [
+      "2026-12-03",
+      92.94
+     ],
+     [
+      "2026-12-04",
+      91.63
+     ],
+     [
+      "2026-12-07",
+      89.89
+     ],
+     [
+      "2026-12-08",
+      90.75
+     ],
+     [
+      "2026-12-09",
+      89.7
+     ],
+     [
+      "2026-12-10",
+      90.18
+     ],
+     [
+      "2026-12-11",
+      84.77
+     ],
+     [
+      "2026-12-14",
+      84.78
+     ],
+     [
+      "2026-12-15",
+      83.17
+     ],
+     [
+      "2026-12-16",
+      86.18
+     ],
+     [
+      "2026-12-17",
+      89.66
+     ],
+     [
+      "2026-12-18",
+      90.02
+     ],
+     [
+      "2026-12-21",
+      90.61
+     ],
+     [
+      "2026-12-22",
+      93.9
+     ]
+    ]
+   }
+  ]
+ }
+}

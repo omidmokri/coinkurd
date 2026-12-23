@@ -1,0 +1,1601 @@
+{
+ "slug": "a0075-regime-switching-models-for-detecting-shifts-in-currency-carry-r",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:50:47+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "USDJPY",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-22",
+   "close": 161.684,
+   "chg_1d": 0.04,
+   "chg_1w": -0.22,
+   "chg_1m": 1.64,
+   "chg_1y": 3.41,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     7
+    ],
+    [
+     11
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [],
+    [
+     11
+    ],
+    [],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     3,
+     4
+    ],
+    [
+     1
+    ],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [
+     6
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3,
+    4
+   ],
+   [],
+   [],
+   [],
+   [
+    6
+   ]
+  ],
+  "mistakes": [
+   [],
+   [],
+   [
+    8
+   ],
+   [
+    10
+   ]
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    7
+   ],
+   [],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "4.25 - 1.50",
+      "result": "2.75",
+      "given": {}
+     },
+     {
+      "expr": "2.75 ÷ 12",
+      "result": "0.23",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "161.684 × (1 - 2.75 ÷ 100)",
+      "result": "157.24",
+      "given": {}
+     },
+     {
+      "expr": "161.684 × 2.75 ÷ 100",
+      "result": "4.45",
+      "given": {}
+     },
+     {
+      "expr": "1.64 ÷ 0.23",
+      "result": "7.13",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1 ÷ (1 - 0.95)",
+      "result": "20",
+      "given": {
+       "hypothetical stay probability, calm": 0.95
+      }
+     },
+     {
+      "expr": "1 ÷ (1 - 0.80)",
+      "result": "5",
+      "given": {
+       "hypothetical stay probability, turbulent": 0.8
+      }
+     },
+     {
+      "expr": "(1 - 0.80) ÷ ((1 - 0.95) + (1 - 0.80))",
+      "result": "0.8",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.9 × 0.95 + (1 - 0.9) × (1 - 0.80)",
+      "result": "0.875",
+      "given": {
+       "hypothetical filtered probability yesterday": 0.9,
+       "hypothetical stay probability, calm": 0.95,
+       "hypothetical stay probability, turbulent": 0.8
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1 - 0.875",
+      "result": "0.125",
+      "given": {}
+     },
+     {
+      "expr": "0.875 × 0.108 ÷ (0.875 × 0.108 + 0.125 × 0.235)",
+      "result": "0.763",
+      "given": {
+       "hypothetical daily sd calm (%)": 0.5,
+       "hypothetical daily sd turbulent (%)": 1.2,
+       "normal density of -1% under calm": 0.108,
+       "normal density of -1% under turbulent": 0.235,
+       "hypothetical return (%)": -1
+      }
+     },
+     {
+      "expr": "1 - 0.763",
+      "result": "0.237",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "مدل‌های رژیم‌سوئیچینگ برای تشخیص تغییر در رژیم‌های حمل ارز",
+   "dek": "بیاموزید که مدل مارکوف رژیم‌سوئیچینگ چگونه احتمال گذار معاملهٔ حمل ارز (Carry Trade) از رژیم آرام به رژیم بازگشایی پرشتاب را از دادهٔ بازده و نوسان استخراج می‌کند؛ با محاسبهٔ گام‌به‌گام فیلتر همیلتون روی جفت‌ارز USD/JPY پس از افزایش نرخ بانک ژاپن.",
+   "sections": [
+    {
+     "h": "بستر موضوع: افزایش نرخ بانک ژاپن و ین در محدودهٔ مداخله",
+     "t": [
+      "بانک مرکزی ژاپن در 18 دسامبر 2026 نرخ بهرهٔ سیاستی را از 1.25 به 1.50 درصد رساند؛ تصمیمی با رأی 7 به 2 که از 21 دسامبر اجرا می‌شود. چند روز پیش‌تر فدرال رزرو نرخ را با رأی یکپارچه به دامنهٔ 4.00 تا 4.25 درصد بالا برده بود و USD/JPY در لحظهٔ اعلام از 161.25 به 161.58 رفت. یعنی هر دو سوی معادلهٔ حمل ارز هم‌زمان جابه‌جا شده‌اند.",
+      "طبق دادهٔ سایت، USD/JPY در 22 دسامبر روی 161.684 بسته شد؛ بازده یک‌ماهه 1.64 درصد و یک‌ساله 3.41 درصد. در همین حال شاخص VIX در 21 دسامبر روی 17.0 بسته شد و تغییر یک‌ماهه‌اش -52.63 درصد بود. افت تند نوسان ضمنی معمولاً با بازگشت اشتهای ریسک همراه است، اما به‌تنهایی نمی‌گوید رژیم عوض شده است.",
+      "نشانه‌های ناهمسو هم کم نیست. BNY گزارش داده موقعیت سرمایه‌گذاران در ارزهای نوظهور در ضعیف‌ترین سطح از نیمهٔ نخست 2020 است و نوسان تحقق‌یافتهٔ سبد حمل‌شان بالاتر از نوسان ضمنی مانده است. MUFG شاخص آسیب‌پذیری مداخله را نزدیک 70 از 100 برآورد کرده، در حالی که پیش از مداخله‌های آوریل و ژوئیهٔ 2026 این شاخص حدود 75 و 97 بود. این همان وضعیتی است که در آن تشخیص نظام‌مند رژیم از قضاوت شهودی ارزشمندتر است."
+     ]
+    },
+    {
+     "h": "مفهوم: رژیم پنهان، ماتریس گذار و احتمال فیلترشده",
+     "t": [
+      "معاملهٔ حمل ارز یعنی قرض گرفتن به ارز کم‌بهره و سرمایه‌گذاری در ارز پربهره. بر پایهٔ برابری بهرهٔ پوشش‌نیافته (UIP)، اختلاف نرخ باید با تضعیف ارز پربهره خنثی شود، اما در عمل چنین نمی‌شود. بازده این راهبرد دو چهرهٔ متفاوت دارد: دوره‌های طولانی کسب آرام اختلاف نرخ، و دوره‌های کوتاه بازگشایی ناگهانی موقعیت‌ها با زیان‌های بزرگ.",
+      "مدل مارکوف رژیم‌سوئیچینگ (Markov Regime-Switching) فرض می‌کند متغیری پنهان به نام رژیم وجود دارد که میانگین و واریانس بازده را تعیین می‌کند و طبق یک ماتریس گذار از روزی به روز دیگر تغییر می‌کند. اگر احتمال ماندن در رژیم i برابر p باشد، طول مورد انتظار آن رژیم برابر 1 تقسیم بر (1 منهای p) است. خروجی اصلی مدل، احتمال فیلترشده (Filtered Probability) است: احتمال اینکه امروز در هر رژیم باشیم، با استفاده از داده‌های تا امروز.",
+      "«سقوط‌های تاریخی کمتر با یک خبر بد شروع شدند و بیشتر با خبری معمولی که در لحظه‌ی شکنندگی رسید؛ جرقه کوچک است، انبار باروت بزرگ.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: از چرخهٔ تجاری همیلتون تا رژیم‌های نوسان حمل",
+     "t": [
+      "Hamilton (1989) در Econometrica روشی برای استنباط جابه‌جایی‌های گسستهٔ مشاهده‌نشده و برآورد پارامترها با بیشینهٔ درست‌نمایی ارائه کرد و نشان داد گذار از رشد مثبت به منفی ویژگی تکرارشوندهٔ چرخهٔ تجاری آمریکاست؛ در برآورد او هر رکود معمولی با افت دائمی 3 درصدی سطح تولید همراه بود. همین الگوریتم پایهٔ تقریباً همهٔ مدل‌های رژیم در بازار ارز است.",
+      "Ang و Bekaert (2002) روی داده‌های نرخ بهرهٔ آمریکا، آلمان و بریتانیا نشان دادند مدل‌های رژیم‌سوئیچینگ خارج از نمونه بهتر از مدل‌های تک‌رژیمی پیش‌بینی می‌کنند و افزودن اطلاعات بین‌المللی نرخ کوتاه‌مدت و شیب منحنی، طبقه‌بندی رژیم‌ها را بهبود می‌دهد. برای حمل ارز، که بر اختلاف نرخ بنا شده، این یافته مستقیماً کاربرد دارد.",
+      "Brunnermeier، Nagel و Pedersen نشان دادند بازده حمل چولگی منفی دارد، زیرا بازگشایی ناگهانی موقعیت‌ها در دوره‌های کاهش اشتهای ریسک و نقدینگی تأمین مالی رخ می‌دهد. Menkhoff و همکاران (2012) دریافتند ریسک نوسان جهانی ارز بیش از 90 درصد تفاوت بازده مقطعی پنج سبد حمل را توضیح می‌دهد و حمل در دوره‌های آشفتگی بازار عملکرد ضعیفی دارد.",
+      "Clarida، Davis و Pedersen با دادهٔ روزانهٔ 18 ساله برای پنج سبد حمل نشان دادند نتیجهٔ مشهور رگرسیون Fama، یعنی ضریب منفی به جای یک، محصول رژیم نوسان است: وقتی نوسان در چارک بالایی است، ضریب مثبت و بزرگ‌تر از یک می‌شود. پس رژیم فقط توصیف آماری نیست؛ رابطهٔ اقتصادی میان اختلاف نرخ و نرخ ارز را وارونه می‌کند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: ساختن پایشگر رژیم برای حمل ین",
+     "t": [
+      "متغیر وابسته را بازده روزانهٔ موقعیت حمل (تغییر نرخ ارز به‌علاوهٔ اختلاف نرخ روزانه‌شده) بگیرید و دو رژیم با میانگین و واریانس جداگانه تعریف کنید. تعداد رژیم‌ها را با معیار اطلاعاتی و پایداری خارج از نمونه انتخاب کنید، نه با برازش درون نمونه.",
+      "متغیرهای کمکی مانند نوسان ضمنی سهام یا ارز و شیب منحنی بازده را در احتمال گذار وارد کنید؛ شواهد Ang و Bekaert نشان می‌دهد اطلاعات نرخ و شیب کیفیت طبقه‌بندی را بالا می‌برد.",
+      "برای تصمیم فقط از احتمال فیلترشده استفاده کنید. احتمال هموارشده (Smoothed) از داده‌های آینده بهره می‌برد و در آزمون گذشته‌نگر سوگیری نگاه به آینده می‌سازد.",
+      "خروجی مدل را با دادهٔ موقعیت‌گیری ترکیب کنید: MUFG موقعیت فروش ین صندوق‌های اهرمی را اکنون در صدک 38 می‌داند، در برابر صدک‌های 87 و 99 پیش از مداخله‌های قبلی. ازدحام کمتر یعنی سوخت کمتر برای بازگشایی پرشتاب، اما ریسک پرش ناشی از مداخله باقی است."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: فیلتر همیلتون روی USD/JPY",
+     "t": [
+      "گام 1، اختلاف نرخ: سقف دامنهٔ فدرال رزرو منهای نرخ بانک ژاپن برابر 2.75 واحد درصد در سال است که به‌صورت ماهانه حدود 0.23 درصد می‌شود.",
+      "گام 2، نقطهٔ سربه‌سر: اگر ین در یک سال به اندازهٔ کل اختلاف نرخ تقویت شود، USD/JPY از 161.684 به 157.24 می‌رسد؛ یعنی حرکتی حدود 4.45 ین کل درآمد سالانهٔ حمل را از بین می‌برد. بازده یک‌ماههٔ 1.64 درصدی ارز حدود 7.13 برابر درآمد ماهانهٔ حمل بوده است، پس ریسک نرخ ارز بر درآمد بهره غلبه دارد.",
+      "گام 3، ماتریس گذار فرضی: احتمال ماندن در رژیم آرام 0.95 و در رژیم آشفته 0.80 فرض می‌شود. طول مورد انتظار رژیم آرام 20 روز و رژیم آشفته 5 روز است و احتمال بلندمدت رژیم آرام 0.8 به دست می‌آید.",
+      "گام 4، پیش‌بینی پیشین: اگر دیروز احتمال فیلترشدهٔ رژیم آرام 0.9 بوده باشد (فرضی)، احتمال پیشین امروز برابر 0.875 است.",
+      "گام 5، به‌روزرسانی بیزی: بازدهی فرضی منفی یک درصد در یک روز را در نظر بگیرید. با انحراف معیار فرضی 0.5 درصد برای رژیم آرام و 1.2 درصد برای رژیم آشفته، چگالی نرمال این مشاهده به ترتیب 0.108 و 0.235 است. احتمال فیلترشدهٔ رژیم آرام به 0.76 سقوط می‌کند؛ یک روز بد کافی است تا احتمال رژیم آشفته از 0.125 به حدود 0.24 برسد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "مدل رژیم با تأخیر واکنش می‌دهد: احتمال رژیم آشفته معمولاً پس از نخستین زیان‌های بزرگ بالا می‌رود، و چون بازگشایی حمل چولگی منفی دارد، بخشی از زیان پیش از هشدار مدل رخ داده است.",
+      "پرش‌های ناشی از مداخلهٔ رسمی در توزیع نرمال دو رژیمی جا نمی‌گیرد. وقتی شاخص آسیب‌پذیری MUFG نزدیک 70 از 100 است، سناریوی پرش را جدا از مدل بسنجید.",
+      "پارامترهای برآوردشده ناپایدارند و با تغییر سیاست پولی جابه‌جا می‌شوند؛ مدل را به‌صورت غلتان و خارج از نمونه ارزیابی کنید و هزینهٔ معامله و سواپ واقعی را در بازده لحاظ کنید. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "اختلاف نرخ را با نرخ‌های واقعی هر دو بانک مرکزی، پس از آخرین تصمیم، به‌روز کنید.",
+    "فقط از احتمال فیلترشده برای تصمیم استفاده کنید، نه هموارشده.",
+    "نقطهٔ سربه‌سر نرخ ارز را برای افق نگهداری محاسبه کنید.",
+    "تعداد رژیم‌ها را با آزمون خارج از نمونه انتخاب کنید.",
+    "دادهٔ موقعیت‌گیری و ریسک مداخله را کنار خروجی مدل بخوانید."
+   ],
+   "mistakes": [
+    "تفسیر افت VIX به‌عنوان تأیید قطعی رژیم آرام.",
+    "برازش سه یا چهار رژیم روی دادهٔ کوتاه و گرفتن نویز به جای ساختار.",
+    "نادیده گرفتن چولگی منفی و فرض توزیع متقارن برای زیان حمل.",
+    "استفاده از رگرسیون Fama بدون تفکیک رژیم نوسان."
+   ],
+   "terms": [
+    [
+     "Carry Trade",
+     "قرض گرفتن به ارز کم‌بهره و سرمایه‌گذاری در ارز پربهره برای کسب اختلاف نرخ."
+    ],
+    [
+     "Markov Regime-Switching",
+     "مدلی که در آن رژیم پنهان طبق ماتریس گذار تغییر می‌کند و پارامترهای بازده به رژیم وابسته‌اند."
+    ],
+    [
+     "Filtered Probability",
+     "احتمال قرار داشتن در هر رژیم با استفاده از داده‌های تا لحظهٔ فعلی، بدون اطلاعات آینده."
+    ],
+    [
+     "UIP",
+     "برابری بهرهٔ پوشش‌نیافته؛ فرضیه‌ای که اختلاف نرخ را با تغییر مورد انتظار نرخ ارز برابر می‌داند."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "USD/JPY — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "USD/JPY (JPY), source ECB reference rate · Frankfurter (close only): daily close 161.684 on 2026-12-22; change over 1 day: 0.04%; change over 1 week: -0.22%; change over 1 month: 1.64%; change over 1 year: 3.41%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Bank of Japan lifts rates to 31-year high of 1.5% as inflation picks up",
+   "url": "https://stockanalysis.com/news/boj-raises-rates-december-2026/",
+   "publisher": "StockAnalysis",
+   "date": "2026-12-18",
+   "excerpt": "raised its key interest rate from 1.25% to 1.50% on Friday, matching economists' expectations. ... The new rate applies from December 21. ... The Policy Board voted 7-2 in favor, with Toichiro Asada and Ayano Sato voting to keep the rate at 1.25%.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Federal Reserve rate decision: A 25 basis point rate hike and hawkish forecasts",
+   "url": "https://investinglive.com/central-banks/federal-reserve-rate-decision",
+   "publisher": "investingLive",
+   "date": "2026-12-09",
+   "excerpt": "The Fed hikes rates to 4.00-4.25%, as expected. ... Unanimous decision. ... USD/JPY traded at 161.25 before the announcement and quickly to 161.58 afterwards.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "EM FX: Low carry positioning and Dollar pressure - BNY",
+   "url": "https://www.mitrade.com/insights/news/live-news/article-6-2305883-20261209",
+   "publisher": "Mitrade (BNY iFlow commentary)",
+   "date": "2026-12-09",
+   "excerpt": "our data show that EM currencies are now at their worst-held position since H1 2020. ... The main drag on our EUR-funded basket of BRL, COP and ZAR remains high realized volatility relative to implied. ... Over the last six weeks, these carry names continued to move more than options markets have priced ... The input of the dollar into EM FX financial conditions remains very high ... We believe Fed pricing will have to stabilize before the market returns to carry.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Japanese Yen: Dollar vulnerable to intervention-driven reversal – MUFG",
+   "url": "https://fxstreet.com/news/japanese-yen-dollar-vulnerable-to-intervention-driven-reversal-mufg-202612211153",
+   "publisher": "FXStreet (MUFG, Derek Halpenny and Abdul-Ahad Lockhart)",
+   "date": "2026-12-21",
+   "excerpt": "one-month USD/JPY implied volatility and relative downside option skew ... with 1-month USD/JPY near the bottom of its historical range ... The bank's intervention vulnerability index stands near 70 out of 100 ... Ahead of the April and July 2026 interventions, our vulnerability index stood at approximately 75 and 97, respectively. ... leveraged-fund JPY short positioning at the 87th and 99th percentiles of its rolling historical distribution ... compared with just the 38th percentile currently",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "A New Approach to the Economic Analysis of Nonstationary Time Series and the Business Cycle",
+   "url": "https://ideas.repec.org/a/ecm/emetrp/v57y1989i2p357-84.html",
+   "publisher": "Econometric Society",
+   "date": "1989-03-01",
+   "excerpt": "This paper models occasional, discrete shifts in the growth rate of a nonstationary series. Algorithms for inferring these unobserved shifts are presented, a byproduct of which permits estimation of parameters by maximum likelihood. An empirical application of this technique suggests that the periodic shift from a positive growth rate to a negative growth rate is a recurrent feature of the U.S. business cycle and indeed could be used as an objective criterion for defining and measuring economic recessions. The estimated parameter values suggest that a typical economic recession is associated with a 3 percent permanent drop in the level of GNP.",
+   "authors": "James D. Hamilton",
+   "venue": "Econometrica",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Carry Trades and Currency Crashes",
+   "url": "https://www.nber.org/papers/w14473",
+   "publisher": "National Bureau of Economic Research",
+   "date": "2008-11-01",
+   "excerpt": "This paper documents that carry traders are subject to crash risk: i.e. exchange rate movements between high-interest-rate and low-interest-rate currencies are negatively skewed. We argue that this negative skewness is due to sudden unwinding of carry trades, which tend to occur in periods in which risk appetite and funding liquidity decrease. Funding liquidity measures predict exchange rate movements, and controlling for liquidity helps explain the uncovered interest-rate puzzle. Carry-trade losses reduce future crash risk, but increase the price of crash risk. We also document excess co-movement among currencies with similar interest rate.",
+   "authors": "Markus K. Brunnermeier, Stefan Nagel, Lasse H. Pedersen",
+   "venue": "NBER Working Paper 14473 (NBER Macroeconomics Annual)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Carry Trades and Global Foreign Exchange Volatility",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:67:y:2012:i:2:p:681-718",
+   "publisher": "Wiley / American Finance Association",
+   "date": "2012-04-01",
+   "excerpt": "high interest rate currencies are negatively related to innovations in global FX volatility ... captures more than 90% of the cross-sectional excess returns in five carry trade portfolios ... deliver low returns in times of unexpected high volatility ... carry trades perform especially poorly during times of market turmoil ... more than 5% p.a. ... matters for expected FX returns, but to a lesser degree than volatility risk",
+   "authors": "Lukas Menkhoff, Lucio Sarno, Maik Schmeling, Andreas Schrimpf",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Currency Carry Trade Regimes: Beyond the Fama Regression",
+   "url": "https://nber.org/papers/w15523",
+   "publisher": "National Bureau of Economic Research",
+   "date": "2009-11-01",
+   "excerpt": "Using a dataset of daily returns spanning 18 years for 5 different long - short currency carry portfolios, ... we first document a robust empirical relationship between carry trade excess returns and exchange rate volatility, both realized and implied. ... We next also document significant volatility regime sensitivity for Fama regressions estimated over low and high volatility periods. Specifically we find that the well known result that a regression of the realized exchange rate depreciation on the lagged interest rate differential produces a negative slope coefficient (instead of unity as predicted by uncovered interest parity) is an artifact of the volatility regime: when volatility is in the top quartile, the Fama regression produces a positive coefficient that is greater than unity.",
+   "authors": "Richard Clarida, Josh Davis, Niels Pedersen",
+   "venue": "NBER Working Paper 15523",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Regime Switches in Interest Rates",
+   "url": "https://ideas.repec.org/a/bes/jnlbes/v20y2002i2p163-82.html",
+   "publisher": "American Statistical Association",
+   "date": "2002-04-01",
+   "excerpt": "We examine the econometric performance of regime-switching models for interest rate data from the United States, Germany, and the United Kingdom. Regime-switching models forecast better out-of-sample than single-regime models, including an affine multifactor model, but do not always match moments very well. Regime-switching models incorporating international short-rate and term spread information forecast better, match sample moments better, and classify regimes better than univariate regime-switching models. Finally, the regimes in interest rates correspond reasonably well with business cycles, at least in the United States.",
+   "authors": "Andrew Ang, Geert Bekaert",
+   "venue": "Journal of Business & Economic Statistics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1256,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 75,
+ "queue_by": "omid",
+ "publish_at": "2027-05-19T08:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "USDJPY",
+    "name": "USD/JPY",
+    "unit": "JPY",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      162.436
+     ],
+     [
+      "2026-07-01",
+      162.708
+     ],
+     [
+      "2026-07-02",
+      161.584
+     ],
+     [
+      "2026-07-03",
+      161.146
+     ],
+     [
+      "2026-07-06",
+      162.339
+     ],
+     [
+      "2026-07-07",
+      161.891
+     ],
+     [
+      "2026-07-08",
+      162.487
+     ],
+     [
+      "2026-07-09",
+      162.414
+     ],
+     [
+      "2026-07-10",
+      161.872
+     ],
+     [
+      "2026-07-13",
+      162.141
+     ],
+     [
+      "2026-07-14",
+      162.218
+     ],
+     [
+      "2026-07-15",
+      162.388
+     ],
+     [
+      "2026-07-16",
+      162.196
+     ],
+     [
+      "2026-07-17",
+      162.352
+     ],
+     [
+      "2026-07-20",
+      162.384
+     ],
+     [
+      "2026-07-21",
+      162.743
+     ],
+     [
+      "2026-07-22",
+      163.07
+     ],
+     [
+      "2026-07-23",
+      163.474
+     ],
+     [
+      "2026-07-24",
+      163.822
+     ],
+     [
+      "2026-07-27",
+      163.64
+     ],
+     [
+      "2026-07-28",
+      163.913
+     ],
+     [
+      "2026-07-29",
+      163.682
+     ],
+     [
+      "2026-07-30",
+      162.94
+     ],
+     [
+      "2026-07-31",
+      160.235
+     ],
+     [
+      "2026-08-03",
+      156.68
+     ],
+     [
+      "2026-08-04",
+      157.412
+     ],
+     [
+      "2026-08-05",
+      157.59
+     ],
+     [
+      "2026-08-06",
+      157.832
+     ],
+     [
+      "2026-08-07",
+      158.336
+     ],
+     [
+      "2026-08-10",
+      158.641
+     ],
+     [
+      "2026-08-11",
+      159.203
+     ],
+     [
+      "2026-08-12",
+      159.091
+     ],
+     [
+      "2026-08-13",
+      159.329
+     ],
+     [
+      "2026-08-14",
+      159.013
+     ],
+     [
+      "2026-08-17",
+      159.225
+     ],
+     [
+      "2026-08-18",
+      159.701
+     ],
+     [
+      "2026-08-19",
+      159.087
+     ],
+     [
+      "2026-08-20",
+      158.762
+     ],
+     [
+      "2026-08-21",
+      158.697
+     ],
+     [
+      "2026-08-24",
+      159.122
+     ],
+     [
+      "2026-08-25",
+      159.235
+     ],
+     [
+      "2026-08-26",
+      159.071
+     ],
+     [
+      "2026-08-27",
+      159.39
+     ],
+     [
+      "2026-08-28",
+      159.684
+     ],
+     [
+      "2026-08-31",
+      159.727
+     ],
+     [
+      "2026-09-01",
+      160.164
+     ],
+     [
+      "2026-09-02",
+      159.596
+     ],
+     [
+      "2026-09-03",
+      156.014
+     ],
+     [
+      "2026-09-04",
+      156.247
+     ],
+     [
+      "2026-09-07",
+      154.75
+     ],
+     [
+      "2026-09-08",
+      154.297
+     ],
+     [
+      "2026-09-09",
+      153.27
+     ],
+     [
+      "2026-09-10",
+      154.175
+     ],
+     [
+      "2026-09-11",
+      154.037
+     ],
+     [
+      "2026-09-14",
+      154.549
+     ],
+     [
+      "2026-09-15",
+      155.005
+     ],
+     [
+      "2026-09-16",
+      155.049
+     ],
+     [
+      "2026-09-17",
+      155.692
+     ],
+     [
+      "2026-09-18",
+      157.888
+     ],
+     [
+      "2026-09-21",
+      157.267
+     ],
+     [
+      "2026-09-22",
+      157.175
+     ],
+     [
+      "2026-09-23",
+      157.918
+     ],
+     [
+      "2026-09-24",
+      158.855
+     ],
+     [
+      "2026-09-25",
+      157.59
+     ],
+     [
+      "2026-09-28",
+      156.882
+     ],
+     [
+      "2026-09-29",
+      157.12
+     ],
+     [
+      "2026-09-30",
+      156.997
+     ],
+     [
+      "2026-10-01",
+      157.984
+     ],
+     [
+      "2026-10-02",
+      157.675
+     ],
+     [
+      "2026-10-05",
+      158.229
+     ],
+     [
+      "2026-10-06",
+      158.089
+     ],
+     [
+      "2026-10-07",
+      158.227
+     ],
+     [
+      "2026-10-08",
+      158.278
+     ],
+     [
+      "2026-10-09",
+      158.255
+     ],
+     [
+      "2026-10-12",
+      158.599
+     ],
+     [
+      "2026-10-13",
+      158.125
+     ],
+     [
+      "2026-10-14",
+      158.455
+     ],
+     [
+      "2026-10-15",
+      157.976
+     ],
+     [
+      "2026-10-16",
+      158.02
+     ],
+     [
+      "2026-10-19",
+      158.245
+     ],
+     [
+      "2026-10-20",
+      158.128
+     ],
+     [
+      "2026-10-21",
+      157.878
+     ],
+     [
+      "2026-10-22",
+      157.046
+     ],
+     [
+      "2026-10-23",
+      156.803
+     ],
+     [
+      "2026-10-26",
+      157.445
+     ],
+     [
+      "2026-10-27",
+      157.821
+     ],
+     [
+      "2026-10-28",
+      157.963
+     ],
+     [
+      "2026-10-29",
+      158.059
+     ],
+     [
+      "2026-10-30",
+      157.25
+     ],
+     [
+      "2026-11-02",
+      157.899
+     ],
+     [
+      "2026-11-03",
+      158.288
+     ],
+     [
+      "2026-11-04",
+      158.25
+     ],
+     [
+      "2026-11-05",
+      158.455
+     ],
+     [
+      "2026-11-06",
+      158.325
+     ],
+     [
+      "2026-11-09",
+      157.947
+     ],
+     [
+      "2026-11-10",
+      158.177
+     ],
+     [
+      "2026-11-11",
+      159.234
+     ],
+     [
+      "2026-11-12",
+      159.697
+     ],
+     [
+      "2026-11-13",
+      159.998
+     ],
+     [
+      "2026-11-16",
+      159.597
+     ],
+     [
+      "2026-11-17",
+      159.296
+     ],
+     [
+      "2026-11-18",
+      159.418
+     ],
+     [
+      "2026-11-19",
+      159.971
+     ],
+     [
+      "2026-11-20",
+      158.644
+     ],
+     [
+      "2026-11-23",
+      159.073
+     ],
+     [
+      "2026-11-24",
+      159.071
+     ],
+     [
+      "2026-11-25",
+      159.323
+     ],
+     [
+      "2026-11-26",
+      159.262
+     ],
+     [
+      "2026-11-27",
+      159.542
+     ],
+     [
+      "2026-11-30",
+      159.638
+     ],
+     [
+      "2026-12-01",
+      159.87
+     ],
+     [
+      "2026-12-02",
+      161.358
+     ],
+     [
+      "2026-12-03",
+      160.349
+     ],
+     [
+      "2026-12-04",
+      161.05
+     ],
+     [
+      "2026-12-07",
+      160.433
+     ],
+     [
+      "2026-12-08",
+      160.658
+     ],
+     [
+      "2026-12-09",
+      161.195
+     ],
+     [
+      "2026-12-10",
+      161.198
+     ],
+     [
+      "2026-12-11",
+      161.201
+     ],
+     [
+      "2026-12-14",
+      161.865
+     ],
+     [
+      "2026-12-15",
+      162.042
+     ],
+     [
+      "2026-12-16",
+      162.014
+     ],
+     [
+      "2026-12-17",
+      161.189
+     ],
+     [
+      "2026-12-18",
+      161.5
+     ],
+     [
+      "2026-12-21",
+      161.623
+     ],
+     [
+      "2026-12-22",
+      161.684
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

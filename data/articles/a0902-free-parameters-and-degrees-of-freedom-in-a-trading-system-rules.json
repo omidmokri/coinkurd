@@ -1,0 +1,1583 @@
+{
+ "slug": "a0902-free-parameters-and-degrees-of-freedom-in-a-trading-system-rules",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:56:03+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    []
+   ],
+   [
+    [],
+    [
+     7
+    ],
+    []
+   ],
+   [
+    [
+     5
+    ],
+    [
+     6,
+     9
+    ],
+    [
+     8,
+     10
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     1,
+     5
+    ],
+    [
+     5
+    ],
+    [
+     3
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     11
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [
+    8
+   ],
+   []
+  ],
+  "terms": [
+   [],
+   [
+    9
+   ],
+   [
+    3
+   ]
+  ],
+  "calcs": [
+   [
+    [
+     {
+      "expr": "17.0 ÷ (1 + -52.63 ÷ 100)",
+      "result": "35.89",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "5 × 6 × 4 × 5",
+      "result": "600",
+      "given": {}
+     },
+     {
+      "expr": "600 ÷ 45",
+      "result": "13.33",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "5 × 6",
+      "result": "30",
+      "given": {}
+     },
+     {
+      "expr": "120 ÷ 4",
+      "result": "30",
+      "given": {
+       "hypothetical in-sample trades": 120
+      }
+     },
+     {
+      "expr": "120 ÷ 2",
+      "result": "60",
+      "given": {
+       "hypothetical in-sample trades": 120
+      }
+     }
+    ],
+    [
+     {
+      "expr": "6 ÷ 24",
+      "result": "0.25",
+      "given": {}
+     },
+     {
+      "expr": "24000 ÷ 24",
+      "result": "1000",
+      "given": {
+       "hypothetical in-sample profit (USD)": 24000
+      }
+     },
+     {
+      "expr": "3000 ÷ 6",
+      "result": "500",
+      "given": {
+       "hypothetical out-of-sample profit (USD)": 3000
+      }
+     },
+     {
+      "expr": "500 ÷ 1000",
+      "result": "0.5",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "25 × (25 + 1) ÷ 2",
+      "result": "325",
+      "given": {}
+     },
+     {
+      "expr": "25 + 325",
+      "result": "350",
+      "given": {}
+     },
+     {
+      "expr": "3000 ÷ 12",
+      "result": "250",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "تعداد پارامترهای آزاد و درجه آزادی سیستم معاملاتی: قاعده سرانگشتی و شواهد",
+   "dek": "درک کنید که هر پارامتر آزاد بخشی از اطلاعات داده‌های تاریخی را مصرف می‌کند و چگونه با شمارش پیکربندی‌ها، نسبت معامله به پارامتر و آزمون پیش‌رونده (Walk-Forward) می‌توان پیش از اعتماد به یک بک‌تست، خطر بیش‌برازش را به عدد تبدیل کرد.",
+   "sections": [
+    {
+     "h": "بستر موضوع: افت نیمی از VIX در یک ماه و پارامترهایی که برای رژیم دیگری تنظیم شدند",
+     "t": [
+      "شاخص VIX در دادهٔ سایت روز 21 دسامبر روی 17.0 بسته شد و تغییر یک‌ماهه‌اش -52.63 درصد است؛ یعنی یک ماه پیش این شاخص نزدیک 35.89 بود. در همین مدت S&P 500 روی 7349.16 بسته شد و تنها در یک هفته 5.22 درصد بالا رفت. سیستمی که آستانهٔ فیلتر نوسانش را روی دادهٔ ماه گذشته بهینه کرده باشد، اکنون در رژیمی کار می‌کند که آن آستانه در آن تقریباً بی‌معناست.",
+      "این تغییر رژیم پرسش قدیمی طراحی سیستم را دوباره پیش می‌کشد: سیستم چند درجه آزادی دارد و داده‌ها برای تخمین این تعداد پارامتر چقدر اطلاعات مستقل فراهم می‌کنند؟ هر عدد قابل تنظیم، از طول میانگین متحرک تا ضریب حد ضرر، یک درجه آزادی از داده می‌گیرد."
+     ]
+    },
+    {
+     "h": "مفهوم: پارامتر آزاد، پیکربندی مستقل و درجه آزادی",
+     "t": [
+      "پارامتر آزاد مقداری است که بهینه‌ساز از روی داده انتخاب می‌کند. اگر سیستم k پارامتر داشته باشد و برای هر کدام چند مقدار آزموده شود، تعداد پیکربندی‌ها حاصل‌ضرب این مقادیر است، نه مجموع آن‌ها. درجه آزادی مؤثر یعنی شمار مشاهدات مستقل، مثلاً معاملات، پس از کسر آنچه صرف تخمین پارامترها شده است.",
+      "پدیدهٔ کاوش در داده (Data Snooping) وقتی رخ می‌دهد که یک مجموعه داده بیش از یک بار برای استنتاج یا انتخاب مدل به کار رود؛ در سری‌های زمانی مالی که معمولاً فقط یک تاریخچه وجود دارد، این مشکل عملاً اجتناب‌ناپذیر است و هر نتیجهٔ رضایت‌بخش ممکن است صرفاً شانس باشد.",
+      "قاعدهٔ کلی: پیکربندی‌هایی که تقریباً همان معاملات را تولید می‌کنند مستقل نیستند؛ اما هر پارامتر تازه که منطق متفاوتی وارد می‌کند، فضای جست‌وجو را چندبرابر می‌کند."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: سقف 45 پیکربندی، هرس شارپ و هزینهٔ خطای تخمین",
+     "t": [
+      "Bailey، Borwein، López de Prado و Zhu نشان می‌دهند اگر فقط 5 سال داده در دسترس باشد، نباید بیش از 45 پیکربندی مستقل مدل آزموده شود؛ در غیر این صورت انتظار می‌رود پژوهشگر استراتژی‌ای با نسبت شارپ درون‌نمونه 1.57 بیابد، حتی اگر هیچ لبه‌ای وجود نداشته باشد. با یک بک‌تست 2 ساله، آزمودن فقط 7 پیکربندی مستقل کافی است تا بیشینهٔ مورد انتظار شارپ درون‌نمونه به 1 برسد.",
+      "همین گروه در مقالهٔ احتمال بیش‌برازش بک‌تست تأکید می‌کنند که تا وقتی پژوهشگر بیش از یک پیکربندی را بیازماید، بیش‌برازش همیشه حاضر است و احتمال خطای 5 درصدی فقط وقتی معتبر است که آزمون دقیقاً یک بار اجرا شود. نسبت شارپ تعدیل‌شده (Deflated Sharpe Ratio) دقیقاً برای اصلاح سوگیری انتخاب ناشی از آزمون‌های متعدد ساخته شد.",
+      "Harvey و Liu نشان می‌دهند هرس سرانگشتی 50 درصدی شارپ خطاست و هرس لازم غیرخطی است؛ در مثال آن‌ها با روش BHY شارپ سالانهٔ تعدیل‌شده 0.438 و هرس 52.0 درصد است، و دست‌کم 316 عامل در ادبیات آزموده شده است. DeMiguel، Garlappi و Uppal نیز نشان می‌دهند برای اینکه بهینه‌سازی میانگین-واریانس با 25 دارایی از سبد برابر 1/N بهتر عمل کند، پنجرهٔ تخمینی حدود 3000 ماه لازم است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: چهار قاعدهٔ سرانگشتی قابل سنجش",
+     "t": [
+      "شمارش فضای جست‌وجو: حاصل‌ضرب مقادیر آزموده‌شدهٔ همهٔ پارامترها را حساب و با سقف پیکربندی‌های مستقل متناسب با طول داده مقایسه کنید؛ برای 5 سال داده این سقف در پژوهش Bailey و همکاران 45 است.",
+      "شمار معاملات در هر پنجره: بهینه‌ساز دست‌کم به 30 تا 50 معامله در هر پنجرهٔ درون‌نمونه نیاز دارد؛ هر پارامتر اضافه همین تعداد ثابت را میان درجات آزادی بیشتری تقسیم می‌کند.",
+      "آزمون پیش‌رونده: پارامترها روی پنجرهٔ درون‌نمونه بهینه و روی پنجرهٔ بعدی آزموده می‌شوند و سپس کل پنجره به جلو می‌لغزد. پنجرهٔ برون‌نمونه حدود یک‌سوم تا یک‌پنجم پنجرهٔ درون‌نمونه باشد و دست‌کم چهار یا پنج پنجرهٔ برون‌نمونه داشته باشید.",
+      "کارایی پیش‌رونده (Walk-Forward Efficiency): سود ماهانهٔ برون‌نمونه تقسیم بر سود ماهانهٔ درون‌نمونه؛ بسیاری از معامله‌گران کارایی نصف یا بیشتر را پذیرفتنی می‌دانند."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: سیستم روندی چهارپارامتری روی S&P 500",
+     "t": [
+      "فرض کنید سیستمی فرضی روی S&P 500 چهار پارامتر دارد: طول دورهٔ روند با 5 مقدار، آستانهٔ ورود با 6 مقدار، ضریب حد ضرر با 4 مقدار و آستانهٔ فیلتر VIX با 5 مقدار. فضای جست‌وجو 600 پیکربندی است که 13.33 برابر سقف 45 پیکربندی برای 5 سال داده است.",
+      "اگر دو پارامتر حذف یا ثابت شوند و فقط طول دوره (5 مقدار) و آستانهٔ ورود (6 مقدار) بهینه شوند، فضای جست‌وجو به 30 پیکربندی می‌رسد که زیر سقف 45 است. با 120 معاملهٔ فرضی در پنجرهٔ درون‌نمونه، سهم هر پارامتر از 30 معامله در حالت چهارپارامتری به 60 معامله در حالت دوپارامتری می‌رسد.",
+      "آزمون پیش‌رونده با پنجرهٔ درون‌نمونهٔ 24 ماهه و برون‌نمونهٔ 6 ماهه انجام می‌شود؛ نسبت 0.25 بین یک‌سوم و یک‌پنجم قرار دارد. سود فرضی درون‌نمونه 24000 دلار و سود فرضی برون‌نمونه 3000 دلار است؛ سود ماهانه به ترتیب 1000 و 500 دلار و کارایی پیش‌رونده 0.5 می‌شود که درست روی مرز پذیرش قرار دارد.",
+      "پیامد ساختاری: در سبد میانگین-واریانس با 25 دارایی، شمار پارامترهای آزاد شامل 25 میانگین و 325 عنصر مستقل کوواریانس، روی هم 350 پارامتر است؛ به همین دلیل پنجرهٔ لازم به حدود 3000 ماه یعنی 250 سال می‌رسد. سیستم معاملاتی کوچک‌تر است، اما همین منطق را دارد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "تعداد واقعی آزمون‌ها را پنهان نکنید: پیکربندی‌هایی که آزموده و کنار گذاشته شده‌اند هم در شمارش فضای جست‌وجو حساب می‌شوند؛ گزارش فقط بهترین نتیجه، شارپ را به‌طور سیستماتیک بیش از واقع نشان می‌دهد.",
+      "روش‌های استاندارد آماری مانند نگه‌داشتن بخشی از داده (Hold-out) در زمینهٔ بک‌تست سرمایه‌گذاری اغلب غیرقابل‌اتکا و نادقیق‌اند؛ اگر همان بخش برون‌نمونه چند بار برای انتخاب پارامتر نگاه شود، دیگر برون‌نمونه نیست.",
+      "تغییر رژیم، مثل افت تند VIX در یک ماه اخیر، می‌تواند پارامترهای سالم را هم بی‌اعتبار کند؛ درجه آزادی کافی شرط لازم است، نه کافی. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "حاصل‌ضرب همهٔ مقادیر آزموده‌شدهٔ پارامترها را ثبت کرده‌اید؟",
+    "فضای جست‌وجو را با سقف پیکربندی‌های مستقل متناسب با طول داده مقایسه کرده‌اید؟",
+    "هر پنجرهٔ درون‌نمونه دست‌کم 30 تا 50 معامله دارد؟",
+    "دست‌کم چهار یا پنج پنجرهٔ برون‌نمونه در آزمون پیش‌رونده اجرا شده است؟",
+    "شارپ گزارش‌شده برای شمار آزمون‌ها تعدیل شده است؟"
+   ],
+   "mistakes": [
+    "جمع‌زدن تعداد مقادیر پارامترها به جای ضرب آن‌ها در شمارش پیکربندی‌ها.",
+    "افزودن فیلتر تازه پس از دیدن نتایج برون‌نمونه و ادامهٔ نام‌گذاری آن به‌عنوان آزمون مستقل.",
+    "استفاده از هرس ثابت 50 درصدی برای شارپ، در حالی که هرس لازم غیرخطی است.",
+    "یکسان‌دانستن تعداد شمع‌ها با تعداد مشاهدات مستقل، در حالی که معیار اصلی تعداد معاملات است."
+   ],
+   "terms": [
+    [
+     "Degrees of Freedom",
+     "شمار مشاهدات مستقل باقی‌مانده پس از کسر آنچه صرف تخمین پارامترهای سیستم شده است."
+    ],
+    [
+     "Backtest Overfitting",
+     "انتخاب پارامترهایی که عملکرد شبیه‌سازی‌شدهٔ تاریخی را بیشینه می‌کنند اما در دادهٔ تازه تکرار نمی‌شوند."
+    ],
+    [
+     "Walk-Forward Efficiency",
+     "نسبت سود ماهانهٔ برون‌نمونه به سود ماهانهٔ درون‌نمونه در آزمون پیش‌رونده."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "web",
+   "title": "Walk-forward testing: why a backtest that looks great can fail on the next window",
+   "url": "https://www.fxstreet.com/education/walk-forward-testing-why-a-backtest-that-looks-great-can-fail-on-the-next-window-202612040024",
+   "publisher": "FXStreet",
+   "date": "2026-12-04",
+   "excerpt": "The in-sample window is the stretch the optimizer is allowed to see when it picks the parameters. ... Each in-sample window is 24 months, each out-of-sample window is 6 months, and the windows roll forward. ... Walk-forward efficiency = (out-of-sample profit / out-of-sample months) / (in-sample profit / in-sample months) ... the optimizer needs at least 30 to 50 trades in each in-sample window ... Keep the out-of-sample window at roughly one third to one fifth of the in-sample length ... Aim for at least four or five out-of-sample windows. ... Many traders treat an efficiency of half or more as acceptable",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "ref",
+   "title": "Walk forward optimization",
+   "url": "https://en.wikipedia.org/wiki/Walk_forward_optimization",
+   "publisher": "Wikipedia",
+   "excerpt": "Walk forward optimization is a method used in finance to determine the optimal parameters for a trading strategy ... The trading strategy is optimized with in-sample data for a time window in a data series. ... The in-sample time window is shifted forward by the period covered by the out of sample test, and the process repeated. ... [optimize on 1000 bars and test on the following 200] Then roll the whole thing forward 200 bars and repeat the process. ... Design, Testing and Optimization of Trading Systems (Robert Pardo, 1992)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "paper",
+   "title": "Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance",
+   "url": "https://carmamaths.org/jon/backtest.pdf",
+   "publisher": "CARMA, University of Newcastle (author copy)",
+   "date": "2014-04-01",
+   "excerpt": "if only 5 years of data are available, no more than 45 independent model configurations should be tried ... he or she is expected to find a strategy with a Sharpe ratio IS of 1.57 ... After trying only 7 independent strategy configurations, the expected maximum SR IS is 1 for a 2-year long backtest",
+   "authors": "David H. Bailey, Jonathan M. Borwein, Marcos López de Prado, Qiji Jim Zhu",
+   "venue": null,
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "The Probability of Backtest Overfitting",
+   "url": "https://escholarship.org/content/qt4w1110bb/qt4w1110bb.pdf",
+   "publisher": "The Journal of Computational Finance",
+   "date": "2017",
+   "excerpt": "Backtests are used to \"select investment strategies and allocate capital\". \"as long as the researcher tries more than one strategy configuration, overfitting is always present\" \"The probability of finding false positives increases with the number of tests conducted on the same data\" \"a 5% false positive probability only holds when we apply the test exactly once\"",
+   "authors": "David H. Bailey, Jonathan M. Borwein, Marcos López de Prado, Qiji Jim Zhu",
+   "venue": "The Journal of Computational Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "A Reality Check for Data Snooping",
+   "url": "https://doi.org/10.1111/1468-0262.00152",
+   "publisher": "The Econometric Society",
+   "excerpt": "Data snooping occurs when a given set of data is used more than once for purposes of inference or model selection. When such data reuse occurs, there is always the possibility that any satisfactory results obtained may simply be due to chance rather than to any merit inherent in the method yielding the results. This problem is practically unavoidable in the analysis of time-series data, as typically only a single history measuring a given phenomenon of interest is available for analysis. ... a straightforward procedure for testing the null hypothesis that the best model encountered in a specification search has no predictive superiority over a given benchmark model.",
+   "authors": "Halbert White",
+   "venue": "Econometrica",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Backtesting",
+   "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P120_Backtesting.PDF",
+   "publisher": "Duke University (author copy)",
+   "date": "2015",
+   "excerpt": "We argue that it is a serious mistake to use the usual 50% haircut. ... Our results show that the multiple testing haircut is nonlinear. ... 50% is too lenient for relatively small Sharpe ratios (< 0.4) and too harsh for large ones (> 1.0). ... under BHY, the adjusted, annualized Sharpe ratio is 0.438 and the associated haircut is 52.0%. ... Harvey, Liu, and Zhu [2015] (HLZ) document that at least 316 factors have been tested.",
+   "authors": "Campbell R. Harvey, Yan Liu",
+   "venue": "Journal of Portfolio Management",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality",
+   "url": "https://papers.ssrn.com/abstract=2460551",
+   "publisher": "Journal of Portfolio Management",
+   "date": "2014-07-31",
+   "excerpt": "analysts can backtest millions (if not billions) of alternative investment strategies. Backtest optimizers search for combinations of parameters that maximize the simulated historical performance of a strategy, leading to backtest overfitting. ... Not controlling for the number of trials involved in a particular discovery leads to over-optimistic performance expectations. The Deflated Sharpe Ratio (DSR) corrects for two leading sources of performance inflation: Selection bias under multiple testing and non-Normally distributed returns.",
+   "authors": "David H. Bailey, Marcos López de Prado",
+   "venue": null,
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Optimal Versus Naive Diversification: How Inefficient is the 1-N Portfolio Strategy?",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:22:y:2009:i:5:p:1915-1953",
+   "publisher": "Oxford University Press / Society for Financial Studies",
+   "date": "2009-05-01",
+   "excerpt": "Of the 14 models we evaluate across seven empirical datasets, none is consistently better than the 1-N rule in terms of Sharpe ratio, certainty-equivalent return, or turnover, which indicates that, out of sample, the gain from optimal diversification is more than offset by estimation error. ... the estimation window needed for the sample-based mean-variance strategy and its extensions to outperform the 1-N benchmark is around 3000 months for a portfolio with 25 assets and about 6000 months for a portfolio with 50 assets.",
+   "authors": "Victor DeMiguel, Lorenzo Garlappi, Raman Uppal",
+   "venue": "Review of Financial Studies 22(5)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The probability of backtest overfitting",
+   "url": "https://ideas.repec.org/a/rsk/journ0/2471206.html",
+   "publisher": "Risk.net",
+   "excerpt": "Many investment firms and portfolio managers rely on backtests ... Standard statistical techniques designed to prevent regression overfitting, such as hold-out, tend to be unreliable and inaccurate in the context of investment backtests. ... We propose a general framework to assess the probability of backtest overfitting ... we call these implementations combinatorially symmetric cross-validation (CSCV).",
+   "authors": "David H. Bailey, Jonathan M. Borwein, Marcos López de Prado, Qiji Jim Zhu",
+   "venue": null,
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1069,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 902,
+ "queue_by": "editor",
+ "publish_at": "2027-05-17T04:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

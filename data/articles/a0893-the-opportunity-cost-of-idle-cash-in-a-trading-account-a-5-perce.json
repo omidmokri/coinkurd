@@ -1,0 +1,1574 @@
+{
+ "slug": "a0893-the-opportunity-cost-of-idle-cash-in-a-trading-account-a-5-perce",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:56:00+00:00",
+ "cat": "risk",
+ "level": "intermediate",
+ "markets": [
+  "US10Y",
+  "SPX"
+ ],
+ "snapshot": [
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3,
+     4
+    ],
+    [
+     1,
+     2,
+     5,
+     6,
+     10
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   [
+    [],
+    [
+     4,
+     1
+    ],
+    [],
+    [],
+    [
+     5
+    ]
+   ],
+   [
+    [],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [],
+    [],
+    [
+     4,
+     8
+    ]
+   ],
+   [
+    [
+     3,
+     4
+    ],
+    [
+     8
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "20000 × 60 ÷ 100",
+      "result": "12000",
+      "given": {
+       "hypothetical account (USD)": 20000,
+       "hypothetical idle cash share (%)": 60
+      }
+     },
+     {
+      "expr": "20000 - 12000",
+      "result": "8000",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "12000 × 4.255 ÷ 100",
+      "result": "510.60",
+      "given": {}
+     },
+     {
+      "expr": "12000 × 5 ÷ 100",
+      "result": "600",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "12000 × 3.7 ÷ 100",
+      "result": "444",
+      "given": {}
+     },
+     {
+      "expr": "5 - 3.7",
+      "result": "1.3",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "8000 × 12 ÷ 100",
+      "result": "960",
+      "given": {
+       "hypothetical return on deployed capital (%)": 12
+      }
+     },
+     {
+      "expr": "960 ÷ 20000 × 100",
+      "result": "4.8",
+      "given": {
+       "hypothetical account (USD)": 20000
+      }
+     },
+     {
+      "expr": "960 + 510.60",
+      "result": "1470.60",
+      "given": {}
+     },
+     {
+      "expr": "1470.60 ÷ 20000 × 100",
+      "result": "7.35",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "20000 × 5 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical account (USD)": 20000
+      }
+     },
+     {
+      "expr": "1000 ÷ 8000 × 100",
+      "result": "12.5",
+      "given": {}
+     },
+     {
+      "expr": "(1000 - 510.60) ÷ 8000 × 100",
+      "result": "6.12",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.8 - 4.255",
+      "result": "0.545",
+      "given": {}
+     },
+     {
+      "expr": "0.545 ÷ 6",
+      "result": "0.09",
+      "given": {
+       "hypothetical account volatility (%)": 6
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "هزینه فرصت نقد در حساب معاملاتی: بازده بدون ریسک ۵ درصد به‌عنوان معیار حداقل",
+   "dek": "آموزش کمی‌سازی اینکه نقد بی‌کار در حساب معاملاتی در دوره‌ای که اوراق خزانه نزدیک 5 درصد بازده می‌دهند چه هزینه‌ای دارد، و چرا بازده یک استراتژی باید در سطح کل حساب و پس از کسر نرخ بدون ریسک سنجیده شود.",
+   "sections": [
+    {
+     "h": "بستر موضوع: نرخ بدون ریسک دیگر نزدیک صفر نیست",
+     "t": [
+      "فدرال رزرو در 9 دسامبر با رأی 12 به 0 دامنهٔ هدف نرخ وجوه فدرال را 1/4 واحد درصد افزایش داد و به 4 تا 4-1/4 درصد رساند. در حراج همان هفته، اسناد خزانهٔ 13 هفته‌ای با نرخ 4.255 درصد فروخته شد و اسناد 10 ساله با بازده 4.977 درصد؛ مجموع اسناد کوتاه‌مدت (T-bills) در گردش در پایان نوامبر به 7.61 تریلیون دلار و سهم آن‌ها از کل اوراق قابل‌معامله به 23.4 درصد رسید.",
+      "طبق دادهٔ سایت، بازده اوراق 10 سالهٔ آمریکا در 21 دسامبر روی 5.02 درصد بسته شد. تورم سالانهٔ مصرف‌کننده تا نوامبر 3.7 درصد بود و بازده واقعی اوراق تورم‌محور 10 ساله (TIPS) در 18 دسامبر 2.84 درصد. نرخ ریپو برای عبور از سال هم حدود 4.34 درصد قیمت‌گذاری شده، یعنی 9 واحد پایه بالاتر از دامنهٔ هدف. برای مقایسه، S&P 500 با بستهٔ 7349.16 در یک سال 8.48 درصد رشد کرده است؛ یعنی فاصلهٔ سهام با اوراق بی‌ریسک، برخلاف دههٔ گذشته، چند واحد درصد بیشتر نیست. در چنین محیطی، عدد گرد 5 درصد معیار حداقلی معقولی برای سنجش هر سرمایهٔ معطل است."
+     ]
+    },
+    {
+     "h": "مفهوم: نقد بی‌کار هم یک پوزیشن است",
+     "t": [
+      "هزینهٔ فرصت (Opportunity Cost) نقد، بازدهی است که همان پول در امن‌ترین جایگزین در دسترس می‌توانست کسب کند. در حساب معاملاتی، بخشی از سرمایه معمولاً به‌عنوان وجه تضمین یا ذخیرهٔ احتیاطی بی‌کار می‌ماند و اغلب هیچ بهره‌ای نمی‌گیرد. وقتی نرخ بدون ریسک نزدیک صفر بود، این هزینه نامرئی بود؛ با نرخ‌های فعلی، بخش بزرگی از بازده سالانهٔ حساب را می‌بلعد.",
+      "دو خطای رایج از اینجا می‌آید: گزارش بازده فقط روی سرمایهٔ درگیر، و مقایسهٔ بازده با صفر به جای نرخ بدون ریسک. معیار درست، بازده کل حساب منهای نرخ بدون ریسک است؛ همان صورت کسر نسبت شارپ.",
+      "«ریسک‌نکردن هم ریسک است: ریسک جاماندن، فرسایش و فرصت‌های ازدست‌رفته. پرسش این نیست که ریسک کنی یا نه؛ این است که کدام ریسک را آگاهانه برگزینی.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: اسناد خزانه رقیبی جدی است",
+     "t": [
+      "Bessembinder در Journal of Financial Economics (2018) نشان داد بیشتر سهام عادی موجود در پایگاه CRSP از 1926 تاکنون، بازده خرید و نگهداری طول عمرشان کمتر از اسناد خزانهٔ یک‌ماهه بوده است؛ تنها 4 درصد برترین شرکت‌ها کل ثروت خالص خلق‌شده توسط بازار را توضیح می‌دهند و بقیه در مجموع فقط هم‌پای اسناد خزانه بوده‌اند. یعنی گذر از معیار نرخ بدون ریسک برای راهبردهای متمرکز اصلاً بدیهی نیست.",
+      "Lo در Financial Analysts Journal (2002) نشان داد اجزای نسبت شارپ، یعنی بازده مورد انتظار و نوسان، با خطای برآورد همراه‌اند و همبستگی سریالی می‌تواند شارپ سالانه را تا 65 درصد بیش از واقع نشان دهد. Bailey و López de Prado نیز هشدار دادند آزمودن آزمون‌های متعدد بدون کنترل تعداد آزمون‌ها به انتظار عملکرد بیش‌خوش‌بینانه می‌انجامد. پس فاصلهٔ کوچک تا نرخ بدون ریسک، آماری‌تر از آن است که به نظر می‌رسد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سنجش حساب در برابر معیار حداقل",
+     "t": [
+      "سهم نقد بی‌کار حساب را در هر ماه ثبت کنید و بازده آن را صفر یا نرخ واقعی پرداختی کارگزار در نظر بگیرید.",
+      "معیار حداقل را مشخص کنید: نرخ سند خزانهٔ کوتاه‌مدت برای افق‌های کوتاه و عددی نزدیک بازده 10 ساله برای افق‌های چندساله.",
+      "بازده را در سطح کل حساب حساب کنید، نه فقط روی سرمایهٔ درگیر، و سپس بازده اضافی بر معیار را بسنجید.",
+      "نرخ لازم روی سرمایهٔ درگیر را برای رسیدن به معیار حساب کنید؛ اگر این نرخ غیرواقع‌بینانه است، ساختار حساب مشکل دارد نه فقط استراتژی.",
+      "بازده واقعی را هم ببینید: تورم بخشی از هر بازده اسمی را خنثی می‌کند."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: حسابی که بازده اسمی دارد اما از معیار عقب است",
+     "t": [
+      "گام 1، ساختار حساب: حساب فرضی 20000 دلاری که 60 درصدش نقد بی‌کار است، یعنی 12000 دلار نقد و 8000 دلار سرمایهٔ درگیر.",
+      "گام 2، درآمد ازدست‌رفته: با نرخ 4.255 درصد سند 13 هفته‌ای، 12000 دلار نقد در سال حدود 510.60 دلار درآمد داشت؛ با معیار گرد 5 درصد، 600 دلار.",
+      "گام 3، فرسایش قدرت خرید: با تورم 3.7 درصد، همان نقد بی‌بهره در یک سال حدود 444 دلار قدرت خرید از دست می‌دهد؛ در حالی که معیار 5 درصدی پس از تورم حدود 1.3 درصد بازده واقعی دارد.",
+      "گام 4، بازده کل حساب: اگر سرمایهٔ درگیر بازده فرضی 12 درصد بسازد، سود 960 دلار است؛ یعنی بازده حساب فقط 4.8 درصد، کمتر از معیار 5 درصد. اگر نقد در سند خزانه نگه داشته می‌شد، سود کل 1470.60 دلار و بازده حساب 7.35 درصد بود.",
+      "گام 5، نرخ لازم روی سرمایهٔ درگیر: برای 5 درصد روی کل حساب، 1000 دلار سود لازم است. با نقد بی‌بهره، سرمایهٔ درگیر باید 12.5 درصد بسازد؛ اگر نقد 510.60 دلار بهره بگیرد، این عدد به حدود 6.12 درصد می‌رسد.",
+      "گام 6، بازده اضافی: بازده 4.8 درصدی حساب منهای 4.255 درصد نرخ بدون ریسک فقط 0.545 واحد درصد است؛ با نوسان سالانهٔ فرضی 6 درصد، نسبت شارپ حدود 0.09 می‌شود، عددی که با خطاهای برآورد Lo عملاً از صفر تمیزدادنی نیست."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "نرخ بدون ریسک ثابت نیست: نرخ سند 13 هفته‌ای با هر تصمیم فدرال رزرو تغییر می‌کند و بازده 10 ساله ریسک نوسان قیمت دارد؛ نگه‌داشتن نقد در اوراق بلندمدت به اسم «بدون ریسک» خودش ریسک نرخ بهره می‌سازد. نقدی هم که برای وجه تضمین لازم است، نباید برای چند واحد پایه بازده بیشتر قفل شود.",
+      "معیار حداقل ابزار سنجش است، نه دعوت به افزایش ریسک. کاهش نقد برای جبران فاصله تا 5 درصد می‌تواند اهرم پنهان بسازد؛ گاهی بهترین پاسخ به شارپ نزدیک صفر، کوچک‌کردن استراتژی است نه بزرگ‌کردنش.",
+      "اعداد حساب و بازده‌ها در این مثال فرضی‌اند و شرایط پرداخت بهره روی نقد در هر کارگزار متفاوت است. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "سهم نقد بی‌کار حسابم را می‌دانم و بازده واقعی آن را ثبت کرده‌ام.",
+    "بازده را در سطح کل حساب گزارش می‌کنم، نه فقط روی سرمایهٔ درگیر.",
+    "معیار حداقل را متناسب با افق انتخاب کرده‌ام: سند کوتاه‌مدت یا بازده بلندمدت.",
+    "نرخ لازم روی سرمایهٔ درگیر برای رسیدن به معیار را محاسبه کرده‌ام.",
+    "بازده اضافی را پس از کسر نرخ بدون ریسک و تورم دیده‌ام."
+   ],
+   "mistakes": [
+    "مقایسهٔ بازده استراتژی با صفر به جای نرخ بدون ریسک.",
+    "نادیده‌گرفتن فرسایش تورم روی نقد بی‌بهره.",
+    "کم‌کردن نقد ایمنی برای رسیدن به معیار و ساختن اهرم پنهان.",
+    "اعتماد به نسبت شارپ کوچک بدون درنظرگرفتن خطای برآورد."
+   ],
+   "terms": [
+    [
+     "Opportunity Cost",
+     "بازده بهترین جایگزین ازدست‌رفته؛ برای نقد، نرخ امن‌ترین اوراق کوتاه‌مدت در دسترس."
+    ],
+    [
+     "Hurdle Rate",
+     "حداقل بازدهی که یک استراتژی یا حساب باید از آن عبور کند تا ریسکش توجیه داشته باشد."
+    ],
+    [
+     "T-bill",
+     "سند خزانهٔ کوتاه‌مدت دولت آمریکا که معمولاً نزدیک‌ترین معادل عملی نرخ بدون ریسک است."
+    ],
+    [
+     "Excess Return",
+     "بازده منهای نرخ بدون ریسک؛ صورت کسر نسبت شارپ."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Federal Reserve issues FOMC statement",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2026-12-09",
+   "excerpt": "December 09, 2026 ... The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent ... Inflation remains elevated. ... approved the following statement for release by a 12-0 vote",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "The Treasury Market Last Week: T-Bills, Notes, and Bonds",
+   "url": "https://wolfstreet.com/2026/12/13/the-treasury-market-last-week-t-bills-notes-and-bonds/",
+   "publisher": "Wolf Street",
+   "date": "2026-12-13",
+   "excerpt": "US Government sold $703 billion of Treasury securities during the week, spread over nine auctions ... [of which] $585 billion [were T-bills] ... 13-week, Dec-07, $102 billion, high rate 4.255% ... The total amount of T-bills outstanding at the end of November jumped to $7.61 trillion. ... The share of T-bills of total marketable Treasury securities jumped to 23.4% at the end of November ... the 10-year Treasury note sold at the auction on Wednesday at a yield of 4.977% ... The 30-year Treasury bond sold at the auction on Thursday at a yield of 5.30%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Consumer prices up 3.7 percent over the year ended November 2026",
+   "url": "https://www.bls.gov/opub/ted/2026/consumer-prices-up-3-7-percent-over-the-year-ended-november-2026.htm",
+   "publisher": "U.S. Bureau of Labor Statistics (The Economics Daily)",
+   "date": "2026-12-17",
+   "excerpt": "Over the year ending November 2026, consumer prices increased 3.7 percent ... the price index for all items less food and energy increased 2.9 percent. ... The energy index increased 13.9 percent over the year ending November 2026. ... In the same period, the food index increased 3.4 percent.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "TIPS Yields, Dec 2026: 10-Year 2.84%, 5-Year 2.69%, 30-Year 3.22%",
+   "url": "https://www.crowdfundedwealth.com/articles/tips-yields-december-2026-real-yield-curve-5-10-30-year-auctions",
+   "publisher": "Crowdfunded Wealth",
+   "date": "2026-12-20",
+   "excerpt": "On December 18, 2026, the U.S. Treasury's par real yield was 2.69% at 5 years, 2.84% at 10 years and 3.22% at 30 years ... The 10-year real yield was 1.93% on December 31, 2025. ... The 10-year real yield was 2.84% on December 18, 2026, 2.95% on December 3 and 2.60% on October 30. ... On December 18, 2026: 4.98% minus 2.84% is 2.14 points for ten years (our arithmetic).",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Do stocks outperform Treasury bills?",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:129:y:2018:i:3:p:440-457",
+   "publisher": "Elsevier",
+   "date": "2018-09-01",
+   "excerpt": "The majority of common stocks that have appeared in the Center for Research in Security Prices (CRSP) database since 1926 have lifetime buy-and-hold returns less than one-month Treasuries. When stated in terms of lifetime dollar wealth creation, the best-performing 4% of listed companies explain the net gain for the entire US stock market since 1926, as other stocks collectively matched Treasury bills. These results highlight the important role of positive skewness in the distribution of individual stock returns ... The results help to explain why poorly diversified active strategies most often underperform market averages.",
+   "authors": "Hendrik Bessembinder",
+   "venue": "Journal of Financial Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "The Statistics of Sharpe Ratios",
+   "url": "https://econpapers.repec.org/RePEc:taf:ufajxx:v:58:y:2002:i:4:p:36-52",
+   "publisher": "Taylor & Francis",
+   "date": "2002",
+   "excerpt": "I derive explicit expressions for the statistical distribution of the Sharpe ratio using standard asymptotic theory under several sets of assumptions for the return-generating process—independently and identically distributed returns, stationary returns, and with time aggregation. I show that monthly Sharpe ratios cannot be annualized by multiplying by √12 except under very special circumstances ... I find that the annual Sharpe ratio for a hedge fund can be overstated by as much as 65 percent because of the presence of serial correlation in monthly returns, and once this serial correlation is properly taken into account, the rankings of hedge funds based on Sharpe ratios can change dramatically.",
+   "authors": "Andrew W. Lo",
+   "venue": "Financial Analysts Journal",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality",
+   "url": "https://papers.ssrn.com/abstract=2460551",
+   "publisher": "Journal of Portfolio Management",
+   "date": "2014-07-31",
+   "excerpt": "analysts can backtest millions (if not billions) of alternative investment strategies. Backtest optimizers search for combinations of parameters that maximize the simulated historical performance of a strategy, leading to backtest overfitting. ... Not controlling for the number of trials involved in a particular discovery leads to over-optimistic performance expectations. The Deflated Sharpe Ratio (DSR) corrects for two leading sources of performance inflation: Selection bias under multiple testing and non-Normally distributed returns.",
+   "authors": "David H. Bailey, Marcos López de Prado",
+   "venue": "Journal of Portfolio Management",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "news",
+   "title": "US funding markets face modest year-end stress, but debt ceiling risks loom (Reuters)",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-18/us-funding-markets-face-modest-year-end-stress-debt-ceiling-risks-loom",
+   "publisher": "Reuters via Kitco",
+   "date": "2026-12-18",
+   "excerpt": "The market has priced repos at the turn of this year ... at around 4.34% on Wednesday, broker-dealer Curvature Securities said ... or 9 basis points above the Fed's target range of 4.0%-4.25%. ... expects the 'turn' to fall back toward 4.25% as the year comes to a close. ... US banks and other financial institutions borrowed nearly $99 billion from the SRP ... over three trading sessions from the end of November to the beginning of December ... The central bank announced plans last Friday to purchase $10 billion in Treasury securities ... between mid-December and mid-January ... The debt limit is likely to become binding in February",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  }
+ ],
+ "words": 1082,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 893,
+ "queue_by": "editor",
+ "publish_at": "2027-05-05T12:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   }
+  ]
+ }
+}

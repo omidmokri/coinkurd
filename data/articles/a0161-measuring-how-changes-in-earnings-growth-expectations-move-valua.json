@@ -1,0 +1,1670 @@
+{
+ "slug": "a0161-measuring-how-changes-in-earnings-growth-expectations-move-valua",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:51:12+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3,
+     4
+    ],
+    [
+     1,
+     2,
+     6
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     8,
+     13
+    ],
+    []
+   ],
+   [
+    [
+     9,
+     10
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     13,
+     14
+    ]
+   ],
+   [
+    [
+     5,
+     2
+    ],
+    [
+     8
+    ],
+    [
+     8
+    ],
+    [
+     4,
+     12
+    ]
+   ],
+   [
+    [
+     1,
+     4,
+     2
+    ],
+    [
+     8
+    ],
+    [
+     8
+    ],
+    [
+     4,
+     1,
+     12
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     6
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    5,
+    2
+   ],
+   [
+    8
+   ],
+   [
+    8
+   ],
+   [
+    12,
+    4
+   ],
+   [
+    10
+   ]
+  ],
+  "mistakes": [
+   [
+    12
+   ],
+   [
+    8
+   ],
+   [
+    10
+   ],
+   [
+    7
+   ]
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    5
+   ],
+   [
+    13
+   ],
+   [
+    5
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "7349.16 ÷ 427.70",
+      "result": "17.18",
+      "given": {}
+     },
+     {
+      "expr": "100 ÷ 17.18",
+      "result": "5.82",
+      "given": {}
+     },
+     {
+      "expr": "5.82 - 5.02",
+      "result": "0.80",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "40 ÷ 17.18",
+      "result": "2.33",
+      "given": {
+       "hypothetical payout ratio (%)": 40,
+       "hypothetical required return (%)": 9
+      }
+     },
+     {
+      "expr": "9 - 2.33",
+      "result": "6.67",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2.33 + 0.5",
+      "result": "2.83",
+      "given": {
+       "hypothetical change in g (pp)": 0.5
+      }
+     },
+     {
+      "expr": "2.33 ÷ 2.83 × 100 - 100",
+      "result": "-17.67",
+      "given": {}
+     },
+     {
+      "expr": "2.33 - 0.5",
+      "result": "1.83",
+      "given": {}
+     },
+     {
+      "expr": "2.33 ÷ 1.83 × 100 - 100",
+      "result": "27.32",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "7349.16 ÷ 425.30",
+      "result": "17.28",
+      "given": {}
+     },
+     {
+      "expr": "427.70 ÷ (100 + 11.2) × 100",
+      "result": "384.62",
+      "given": {}
+     },
+     {
+      "expr": "7349.16 ÷ 384.62",
+      "result": "19.11",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "22.0 × (100 + 7.4) ÷ (100 + 33.6)",
+      "result": "17.69",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "اندازه‌گیری اثر تغییرات انتظارات رشد سود بر ارزش‌گذاری",
+   "dek": "آموزش کمی‌سازی حساسیت ارزش‌گذاری به انتظار رشد سود: بیاموزید که با مدل رشد گوردون و نسبت قیمت به سود آتی، اثر نامتقارن یک تغییر کوچک در رشد بلندمدت را روی S&P 500 بسنجید و برآوردهای سود 2027 را با سابقهٔ خطای تحلیلگران آزمون فشار کنید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: رشد 16.4 درصدی مورد انتظار برای سود 2027",
+     "t": [
+      "به گزارش FactSet در 18 دسامبر 2026، تحلیلگران رشد سود S&P 500 در سال 2027 را 16.4 درصد و رشد درآمد را 9.9 درصد برآورد می‌کنند؛ برای «هفت غول» رشد سود 14.0 درصد و برای 493 شرکت دیگر 17.3 درصد. برآورد پایین به بالای سود هر سهم (EPS) شاخص برای 2027 برابر 427.70 دلار است.",
+      "S&P 500 در 21 دسامبر روی 7349.16 واحد بسته شد و بازده اوراق ده‌سالهٔ آمریکا 5.02 درصد است. نسبت CAPE شیلر در 11 دسامبر حدود 38.3 بود، بیش از دو برابر میانگین تاریخی 17.8.",
+      "نمونهٔ خرد همین سازوکار در گزارش 17 دسامبر مایکرون دیده شد: درآمد 63.61 میلیارد دلار و EPS تعدیل‌شده 39.93 دلار، هر دو بالاتر از انتظار، اما سهم پس از بسته شدن بازار 4.3 درصد افت کرد. بازار به تغییر انتظار واکنش می‌دهد، نه به عدد مطلق."
+     ]
+    },
+    {
+     "h": "مفهوم: ارزش‌گذاری به‌عنوان تفاضل نرخ تنزیل و رشد",
+     "t": [
+      "در مدل رشد گوردون (Gordon Growth Model)، قیمت برابر سود تقسیمی سال آینده تقسیم بر (r − g) است؛ r نرخ بازده مورد انتظار و g رشد بلندمدت است. با تقسیم دو طرف بر سود، نسبت قیمت به سود (P/E) برابر نسبت تقسیم سود تقسیم بر (r − g) می‌شود. خود منبع یادآوری می‌کند که قیمت حاصل از این مدل به نرخ رشد انتخاب‌شده حساس است.",
+      "نکتهٔ کلیدی ریاضی این است که P/E با معکوس (r − g) متناسب است؛ پس وقتی فاصلهٔ r و g کوچک است، یک تغییر کوچک در انتظار رشد اثر بزرگ و نامتقارنی بر قیمت دارد. سهام با جریان نقدی دورتر، یعنی «دیرش» (Equity Duration) بلندتر، به همین دلیل حساس‌ترند.",
+      "«رشد در دوران رونق مثل قدکشیدن نوجوان است؛ همه به قد نگاه می‌کنند و کسی نمی‌پرسد استخوان‌ها هم به همان اندازه محکم شده‌اند یا نه.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: سهم رشد سود، نرخ تنزیل و خطای انتظارات",
+     "t": [
+      "Campbell و Shiller با خطی‌سازی مدل ارزش فعلی نشان دادند نسبت سود تقسیمی به قیمت به انتظار تغییرات آتی سود تقسیمی و نرخ‌های تنزیل آتی وابسته است و آن را روی داده‌های 1871 تا 1986 آزمودند. Cochrane در سخنرانی ریاست انجمن مالی آمریکا جمع‌بندی کرد که تقریباً همهٔ تغییرات نسبت قیمت به سود تقسیمی از تغییر نرخ تنزیل می‌آید؛ پس اثر انتظار رشد را باید جدا از نرخ تنزیل سنجید.",
+      "La Porta نشان داد خطاهای نظام‌مند در انتظار رشد سود، بخشی از بازده بالای سهام ارزشی را توضیح می‌دهد، چون انتظارات رشد سود بیش از حد افراطی است. Dreman و Berry دریافتند میانگین پیش‌بینی اجماعی رشد 12 ماههٔ EPS برابر 17.7 درصد و بیش از دو برابر رشد واقعی بوده و پیش‌بینی‌ها در ابتدای سال به‌طور متوسط 11.2 درصد بالاتر از سود واقعی‌اند.",
+      "Dechow، Sloan و Soliman نشان دادند نوسان قیمت و بتای سهم با دیرش سهام همبستگی مثبت دارد. Weber نیز یافت سهام با دیرش جریان نقدی بالا ماهانه 1.10 درصد بازده کمتری از سهام کوتاه‌دیرش دارند و این تفاوت پس از دوره‌های احساسات بالای سرمایه‌گذاران سه برابر بزرگ‌تر است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: تفکیک اثر رشد از اثر نرخ تنزیل",
+     "t": [
+      "P/E آتی را از برآورد EPS سال بعد بسازید و بازده سود (E/P) را کنار بازده اوراق ده‌ساله بگذارید تا فاصلهٔ جبران ریسک تقریبی روشن شود.",
+      "رشد ضمنی را با مدل گوردون و فرض‌های صریح (نسبت تقسیم سود و بازده مورد انتظار) استخراج کنید و فرض‌ها را جداگانه گزارش کنید.",
+      "حساسیت را متقارن بسنجید: یک تغییر مثبت و یک تغییر منفی هم‌اندازه در g؛ عدم تقارن نتیجه، خود اطلاعات مهمی دربارهٔ ریسک است.",
+      "برآورد EPS را با سابقهٔ خطای تحلیلگران آزمون فشار کنید؛ FactSet میانگین فاصلهٔ برآورد ابتدای سال و رقم نهایی را طی 25 سال 5.9 درصد گزارش می‌کند."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: P/E آتی، رشد ضمنی و حساسیت S&P 500",
+     "t": [
+      "گام 1، P/E آتی: 7349.16 تقسیم بر 427.70 برابر 17.18 است و بازده سود 5.82 درصد؛ یعنی فقط 0.80 واحد درصد بالاتر از بازده اوراق ده‌ساله.",
+      "گام 2، رشد ضمنی: با نسبت تقسیم سود 40 درصد و بازده مورد انتظار 9 درصد (هر دو فرضی)، فاصلهٔ r − g برابر 2.33 درصد و رشد بلندمدت ضمنی 6.67 درصد است.",
+      "گام 3، عدم تقارن: اگر انتظار رشد بلندمدت 0.5 واحد درصد (فرضی) کاهش یابد، r − g به 2.83 می‌رسد و قیمت نظری 17.67 درصد افت می‌کند؛ اگر همین مقدار افزایش یابد، r − g برابر 1.83 و قیمت نظری 27.32 درصد بالا می‌رود. نیم واحد درصد تغییر در g، حرکتی بیش از یک‌ششم قیمت می‌سازد.",
+      "گام 4، آزمون فشار EPS: با تعدیل میانگین 0.6 درصدی FactSet، EPS برابر 425.30 و P/E برابر 17.28 می‌شود. اما اگر سود واقعی به اندازهٔ میانگین خطای 11.2 درصدی Dreman و Berry کمتر از برآورد باشد، EPS حدود 384.62 و P/E واقعی 19.11 خواهد بود.",
+      "گام 5، بازبینی سال جاری: P/E آتی ابتدای سال 22.0 بود؛ قیمت 7.4 درصد و EPS آتی 33.6 درصد رشد کرد، پس P/E به 17.69 رسید، هم‌خوان با رقم 17.7 گزارش‌شده در 5 نوامبر. یعنی در 2026 رشد انتظارات سود بخش عمدهٔ کار را کرد و ضریب ارزش‌گذاری فشرده شد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "مدل گوردون وقتی g به r نزدیک می‌شود منفجر می‌شود؛ نتیجهٔ گام 3 به فرض‌های فرضی گام 2 وابسته است و نباید به‌عنوان ارزش منصفانهٔ شاخص خوانده شود.",
+      "تغییر قیمت ممکن است از نرخ تنزیل باشد نه از انتظار رشد؛ به گفتهٔ Cochrane بخش عمدهٔ نوسان نسبت‌های ارزش‌گذاری از نرخ تنزیل می‌آید. P/E پایین‌تر لزوماً «ارزان‌تر» نیست اگر برآورد سود خوش‌بینانه باشد.",
+      "CAPE بالا یا P/E پایین هیچ‌کدام زمان‌بندی بازار نمی‌دهند و این محاسبات پیش‌بینی قیمت نیستند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "P/E آتی را از برآورد EPS سال بعد ساختم و بازده سود را با بازده اوراق مقایسه کردم.",
+    "فرض‌های نسبت تقسیم سود و بازده مورد انتظار را صریح نوشتم.",
+    "حساسیت قیمت را برای افزایش و کاهش هم‌اندازهٔ g سنجیدم.",
+    "برآورد EPS را با سابقهٔ خوش‌بینی تحلیلگران آزمون فشار کردم.",
+    "اثر نرخ تنزیل را جدا از اثر انتظار رشد بررسی کردم."
+   ],
+   "mistakes": [
+    "خواندن P/E آتی بدون در نظر گرفتن خطای نظام‌مند برآوردهای سود.",
+    "فرض اثر متقارن برای افزایش و کاهش انتظار رشد.",
+    "نسبت دادن هر حرکت قیمت به تغییر رشد سود، بی‌توجه به نرخ تنزیل.",
+    "واکنش به عدد مطلق سود به‌جای فاصلهٔ آن با انتظار بازار."
+   ],
+   "terms": [
+    [
+     "Gordon Growth Model",
+     "مدلی که قیمت را برابر سود تقسیمی سال آینده تقسیم بر تفاضل بازده مورد انتظار و نرخ رشد بلندمدت می‌داند."
+    ],
+    [
+     "Forward P/E",
+     "نسبت قیمت به سود برآوردی 12 ماه آینده به‌جای سود گذشته."
+    ],
+    [
+     "Equity Duration",
+     "میانگین وزنی زمان دریافت جریان‌های نقدی سهم؛ هرچه بلندتر، حساسیت به نرخ تنزیل و انتظار رشد بیشتر."
+    ],
+    [
+     "Earnings Yield",
+     "معکوس نسبت قیمت به سود؛ سود هر سهم تقسیم بر قیمت."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "S&P 500 CY 2027 Earnings Preview: Analysts Expect Earnings Growth of 16.4%",
+   "url": "https://insight.factset.com/sp-500-cy-2027-earnings-preview-analysts-expect-earnings-growth-of-16.4",
+   "publisher": "FactSet Insight",
+   "date": "2026-12-18",
+   "excerpt": "The estimated (year-over-year) earnings growth rate for CY 2027 is 16.4% ... the estimated (year-over-year) revenue growth rate for CY 2027 is 9.9% ... the estimated earnings growth rate for the S&P 500 for CY 2027 would fall to 9.5% from 16.4% ... the “Magnificent 7” companies are expected to report earnings growth of 14.0% for CY 2027 ... the other 493 S&P 500 companies are expected to report earnings growth of 17.3% for CY 2027",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Are Industry Analysts Overestimating S&P 500 EPS for 2027?",
+   "url": "https://insight.factset.com/are-industry-analysts-overestimating-sp-500-eps-for-2027",
+   "publisher": "FactSet Insight",
+   "date": "2026-12-04",
+   "excerpt": "For 2027, the bottom-up EPS estimate for the S&P 500 ... is $427.70 ... Over the past 25 years (2001 - 2025), the average difference between the bottom-up EPS estimate at the beginning of the year (December 31) and the final EPS number for that same year has been 5.9%. ... If one applies the average overestimation of 0.6% (excluding the years 2001, 2008, 2009, and 2020) to the current 2027 EPS estimate ... the final value for 2027 would be $425.30. ... For CY 2025, the bottom-up EPS estimate at the start of the year (December 31, 2024) was $274.36. ... was $274.72 ... would be $402.64",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "web",
+   "title": "Lowest forward 12-month P/E ratio for the S&P 500 in more than 3 years",
+   "url": "https://insight.factset.com/lowest-forward-12-month-p/e-ratio-for-the-sp-500-in-more-than-3-years",
+   "publisher": "FactSet Insight",
+   "date": "2026-11-09",
+   "excerpt": "On November 5, the forward 12-month P/E ratio for the S&P 500 was 17.7. … the 5-year average of 19.8 and below the 10-year average of 19.1 … At the start of the year (December 31, 2025), the forward 12-month P/E ratio for the S&P 500 was 22.0. … the price of the S&P 500 has increased by 7.4% … the forward 12-month EPS estimate increased by 33.6%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "S&P 500 Heads Into 2027 With CAPE Ratio at 38.3",
+   "url": "https://www.heygotrade.com/en/news/sp-500-cape-ratio-valuation-2027/",
+   "publisher": "Gotrade News",
+   "date": "2026-12-16",
+   "excerpt": "The S&P 500's Shiller CAPE ratio stood at roughly 38.3 on Dec. 11, more than twice its 17.8 historical average ... After the CAPE ratio peaked at 44.2 in December 1999 ... The S&P 500 topped out on March 24, 2000, and fell 49% by October 2002. ... the ratio climbed to 38.6 in November 2021",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Micron revenue grows 366% to $63.6B and guides to $68B, shares fall after hours",
+   "url": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/",
+   "publisher": "Stock Analysis",
+   "date": "2026-12-17",
+   "excerpt": "Thursday, December 17, 2026; quarter ended December 3, 2026 (fiscal Q1 FY2027). Revenue: $63.61B actual vs. $62.16B expected (S&P Global Market Intelligence). Revenue rose 366% from $13.64B a year earlier. Adjusted EPS of $39.93 vs. $38.44 expected, a beat of $1.49. Guidance (fiscal Q2): Revenue $68.0B, plus or minus $1.5B, vs. $67.38B expected; Adjusted EPS: $43.50, plus or minus $1.00, vs. $42.25 expected. Micron shares fell 4.3% in after-hours trading, after closing 7.6% higher in the regular session.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Dividend discount model — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gordon_Model",
+   "publisher": "Wikipedia",
+   "date": "2026-11-16",
+   "excerpt": "the dividend discount model (DDM) is a method of valuing the price of a company's capital stock ... the Gordon growth model (GGM), after Myron J. Gordon ... The stock price resulting from the Gordon model is sensitive to the growth rate chosen.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Dividend-Price Ratio and Expectations of Future Dividends and Discount Factors",
+   "url": "https://www.nber.org/papers/w2100",
+   "publisher": "The Review of Financial Studies",
+   "date": "1988-07-01",
+   "excerpt": "A linearization of a rational expectations present value model for corporate stock prices produces a simple relation between the log dividend-price ratio and mathematical expectations of future log real dividend changes and future real discount rates. ... Three versions of the linearized model, differing in the measure of discount rates, are tested for U. S. time series 1871-1986",
+   "authors": "John Y. Campbell, Robert J. Shiller",
+   "venue": "Review of Financial Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Presidential Address: Discount Rates",
+   "url": "https://www.johnhcochrane.com/s/AFA_pres_speech.pdf",
+   "publisher": "The Journal of Finance",
+   "date": "2011-08-01",
+   "excerpt": "Discount-rate variation is the central organizing question of current asset-pricing research. ... Now it seems all price-dividend variation corresponds to discount-rate variation. ... A one percentage point increase in dividend yield forecasts a nearly four percentage point higher return. ... The 9% R2 is not impressive.",
+   "authors": "John H. Cochrane",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Expectations and the Cross-Section of Stock Returns",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:51:y:1996:i:5:p:1715-42",
+   "publisher": "Journal of Finance",
+   "date": "1996",
+   "excerpt": "Alternatively, systematic errors in expectations may explain the high returns earned by value stocks. … The author tests for the existence of systematic errors using survey data on forecasts by stock market analysts. … He shows that investment strategies that seek to exploit errors in analysts' forecasts earn superior returns … because expectations about future growth in earnings are too extreme.",
+   "authors": "Rafael La Porta",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Why So Much Error in Analysts' Earnings Forecasts?",
+   "url": "https://econpapers.repec.org/RePEc:taf:ufajxx:v:54:y:1998:i:6:p:35-42",
+   "publisher": "Taylor & Francis",
+   "date": "1998",
+   "excerpt": "Wall Street analysts tend to be too optimistic about the earnings prospects of companies they follow. The average consensus 12-month EPS growth forecast is 17.7 percent, which is more than twice the actual growth rate. In aggregate, forecasts are 11.2 percent above actual earnings at the start of a year ... and are revised downward continuously in the course of the year.",
+   "authors": "David N. Dreman, Michael A. Berry",
+   "venue": "Financial Analysts Journal",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Implied Equity Duration: A New Measure of Equity Risk",
+   "url": "https://ideas.repec.org/a/spr/reaccs/v9y2004i2d10.1023_brast.0000028186.44328.3f.html",
+   "publisher": "Springer",
+   "date": "2004-06-01",
+   "excerpt": "We show that stock price volatility and stock beta are both positively correlated with equity duration. ... Additional analysis shows that the book-to-market ratio provides a crude measure of equity duration and that our more refined measure of equity duration subsumes the Fama and French (1993) book-to-market factor in stock returns.",
+   "authors": "Patricia M. Dechow, Richard G. Sloan, Mark T. Soliman",
+   "venue": "Review of Accounting Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Cash flow duration and the term structure of equity returns",
+   "url": "https://ideas.repec.org/a/eee/jfinec/v128y2018i3p486-503.html",
+   "publisher": "Elsevier",
+   "date": "2018-06-01",
+   "excerpt": "stocks with high cash flow duration earn 1.10% per month lower returns than short-duration stocks in the cross-section. Factor models can explain only 50% of the return differential ... the difference in returns is three times larger after periods of high investor sentiment",
+   "authors": "Michael Weber",
+   "venue": "Journal of Financial Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  }
+ ],
+ "words": 1076,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 161,
+ "queue_by": "omid",
+ "publish_at": "2027-05-16T12:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   }
+  ]
+ }
+}

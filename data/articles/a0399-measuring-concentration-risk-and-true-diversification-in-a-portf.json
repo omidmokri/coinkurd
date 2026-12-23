@@ -1,0 +1,2175 @@
+{
+ "slug": "a0399-measuring-concentration-risk-and-true-diversification-in-a-portf",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:52:28+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "NVDA",
+  "RUT"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NVDA",
+   "name": "Nvidia",
+   "group": "stock",
+   "unit": "USD",
+   "date": "2026-12-21",
+   "close": 141.44,
+   "chg_1d": 0.16,
+   "chg_1w": 14.42,
+   "chg_1m": -3.11,
+   "chg_1y": -18.78,
+   "source": "Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/"
+  },
+  {
+   "id": "RUT",
+   "name": "Russell 2000",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 2695.66,
+   "chg_1d": 0.32,
+   "chg_1w": 2.87,
+   "chg_1m": 1.53,
+   "chg_1y": 7.49,
+   "source": "Russell 2000 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ERUT/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     4
+    ],
+    [
+     4,
+     2,
+     1,
+     3
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [],
+    [
+     7
+    ],
+    []
+   ],
+   [
+    [
+     9,
+     10
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     7
+    ],
+    [
+     9
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     4
+    ],
+    [
+     4
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     4
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [
+    4
+   ],
+   [
+    7
+   ],
+   [
+    9
+   ],
+   [
+    4
+   ]
+  ],
+  "mistakes": [
+   [
+    7
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    4
+   ],
+   [
+    8
+   ]
+  ],
+  "terms": [
+   [],
+   [
+    7
+   ],
+   [
+    11
+   ],
+   [
+    5
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "100 - 38.1",
+      "result": "61.9",
+      "given": {}
+     },
+     {
+      "expr": "38.1 ÷ 10",
+      "result": "3.81",
+      "given": {}
+     },
+     {
+      "expr": "3.81 ÷ 100",
+      "result": "0.0381",
+      "given": {}
+     },
+     {
+      "expr": "10 × 0.0381 × 0.0381",
+      "result": "0.014516",
+      "given": {}
+     },
+     {
+      "expr": "61.9 ÷ 100",
+      "result": "0.619",
+      "given": {}
+     },
+     {
+      "expr": "0.619 × 0.619 ÷ 492",
+      "result": "0.000779",
+      "given": {}
+     },
+     {
+      "expr": "0.014516 + 0.000779",
+      "result": "0.015295",
+      "given": {}
+     },
+     {
+      "expr": "1 ÷ 0.015295",
+      "result": "65.38",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "156000 ÷ 381000 × 38.1",
+      "result": "15.6",
+      "given": {}
+     },
+     {
+      "expr": "15.6 ÷ 3",
+      "result": "5.2",
+      "given": {}
+     },
+     {
+      "expr": "5.2 ÷ 100",
+      "result": "0.052",
+      "given": {}
+     },
+     {
+      "expr": "38.1 - 15.6",
+      "result": "22.5",
+      "given": {}
+     },
+     {
+      "expr": "22.5 ÷ 7",
+      "result": "3.214",
+      "given": {}
+     },
+     {
+      "expr": "3.214 ÷ 100",
+      "result": "0.03214",
+      "given": {}
+     },
+     {
+      "expr": "3 × 0.052 × 0.052",
+      "result": "0.008112",
+      "given": {}
+     },
+     {
+      "expr": "7 × 0.03214 × 0.03214",
+      "result": "0.007231",
+      "given": {}
+     },
+     {
+      "expr": "0.008112 + 0.007231 + 0.000779",
+      "result": "0.016122",
+      "given": {}
+     },
+     {
+      "expr": "1 ÷ 0.016122",
+      "result": "62.03",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "38.1 ÷ 2",
+      "result": "19.05",
+      "given": {}
+     },
+     {
+      "expr": "70 ÷ 100 × 38.1 + 30 ÷ 100 × 2",
+      "result": "27.27",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "7.9 × -24.0 ÷ 100",
+      "result": "-1.896",
+      "given": {}
+     },
+     {
+      "expr": "1.896 ÷ 8.3 × 100",
+      "result": "22.84",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "اندازه‌گیری ریسک تمرکز و تنوع‌بخشی واقعی در پرتفوی",
+   "dek": "آموزش کمی‌سازی تمرکز پرتفوی: بیاموزید که با شاخص هرفیندال و «تعداد مؤثر دارایی‌ها» فاصلهٔ میان شمار اسمی سهم‌ها و تنوع‌بخشی واقعی را بسنجید و با وزن‌های دسامبر 2026 در S&P 500، اثر وزن‌دهی برابر و ترکیبی را گام‌به‌گام محاسبه کنید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: 38.1 درصد شاخص در دست ده شرکت",
+     "t": [
+      "به گزارش Trefis در 21 دسامبر 2026، در بستهٔ 18 دسامبر ده شرکت بزرگ حدود 38.1 درصد S&P 500 را تشکیل می‌دادند، در حالی که شب سال نو حدود 41.0 درصد بود. هر یک میلیون دلار در صندوق SPY حدود 381000 دلار در این ده شرکت و 156000 دلار فقط در انویدیا، مایکروسافت و آلفابت است.",
+      "در همین سال، سهم متوسط شاخص با احتساب سود تقسیمی 5.8 واحد از خود شاخص جلو افتاد. انویدیا که سال را با وزن 7.9 درصد آغاز کرد، 24.0 درصد افت داشت؛ طبق دادهٔ سایت، تغییر یک‌سالهٔ آن تا 21 دسامبر -18.78 درصد است، در حالی که S&P 500 روی 7349.16 واحد با بازده یک‌سالهٔ 8.48 درصد و راسل 2000 با بازده یک‌سالهٔ 7.49 درصد بسته شدند.",
+      "پهنای بازار نیز شکننده بود: روز سه‌شنبهٔ هفتهٔ گذشته تنها 77 سهم از S&P 500 بالا رفتند و نسبت شاخص هم‌وزن به شاخص وزنی بازاری به 1.189 رسید، پایین‌ترین سطح از 13 نوامبر."
+     ]
+    },
+    {
+     "h": "مفهوم: شمار اسمی در برابر تعداد مؤثر دارایی‌ها",
+     "t": [
+      "شاخص هرفیندال-هیرشمن (HHI) مجموع مربع وزن‌هاست و معکوس آن، «تعداد مؤثر دارایی‌ها» (Effective Number of Assets)، می‌گوید پرتفوی معادل چند دارایی هم‌وزن است. پرتفوی چندصد سهمی با وزن‌های بسیار نابرابر ممکن است فقط معادل چند ده سهم هم‌وزن باشد.",
+      "اما وزن تنها نیمی از داستان است. Meucci شاخصی برای «تعداد مؤثر شرط‌ها» (Effective Number of Bets) پیشنهاد کرد که بر پایهٔ آنتروپی و تحلیل مؤلفه‌های اصلی ساخته می‌شود؛ یعنی تنوع را بر حسب منابع ریسک ناهمبسته می‌سنجد، نه بر حسب تعداد نمادها. ده سهم فناوری با یک عامل مشترک، یک شرط بزرگ‌اند، نه ده شرط.",
+      "«پرتفوی را با شمار دارایی‌ها نسنج؛ با شمار سناریوهایی بسنج که در آن‌ها سرپا می‌ماند.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: همبستگی در بازار نزولی و هزینهٔ تخمین",
+     "t": [
+      "Longin و Solnik نشان دادند همبستگی بازارها به روند بازار وابسته است، نه به نوسان به‌خودی‌خود: همبستگی در بازارهای نزولی افزایش می‌یابد، اما در بازارهای صعودی نه. Forbes و Rigobon هشدار دادند ضریب همبستگی به نوسان بازار مشروط است و پس از تعدیل این سوگیری، «وابستگی متقابل» بالا در همهٔ دوره‌ها دیده می‌شود. پس تنوع‌بخشی که روی همبستگی‌های آرام ساخته شده، در بحران کوچک می‌شود.",
+      "DeMiguel، Garlappi و Uppal از 14 مدل بهینه‌سازی در هفت مجموعه داده هیچ‌کدام را به‌طور پایدار بهتر از قاعدهٔ وزن برابر (1/N) نیافتند؛ پنجرهٔ تخمین لازم برای برتری میانگین-واریانس در پرتفوی 25 دارایی حدود 3000 ماه است. Booth و Fama نیز نشان دادند بازده مرکب پرتفوی از میانگین وزنی بازده مرکب اجزا بیشتر است و این مازاد ناشی از تنوع‌بخشی است.",
+      "T. Rowe Price در چشم‌انداز 2027 یادآوری می‌کند که همبستگی سهام و اوراق در سال‌های اخیر به‌طور محسوس بالا رفته است؛ یعنی حتی تنوع میان طبقات دارایی هم دیگر رایگان نیست، هرچند به گفتهٔ همین گزارش ناممکن نیز نشده است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سه لایهٔ سنجش تمرکز",
+     "t": [
+      "لایهٔ وزن: HHI و تعداد مؤثر دارایی‌ها را حساب کنید و سهم ده دارایی بزرگ و سه دارایی بزرگ را جداگانه گزارش کنید.",
+      "لایهٔ عامل: دارایی‌ها را بر اساس عامل ریسک مشترک (صنعت، موضوع سرمایه‌گذاری، حساسیت به نرخ) گروه‌بندی کنید و تعداد مؤثر شرط‌ها را تخمین بزنید.",
+      "لایهٔ بحران: همبستگی‌ها را در دوره‌های نزولی جداگانه برآورد کنید، چون همبستگی در بازار نزولی بالا می‌رود.",
+      "لایهٔ سهم بازده: سهم هر گروه از بازده کل را بسنجید؛ در 2026 شاخص بازسازی‌شده تنها 0.3 واحد از رشدش را از ده شرکت بزرگ و 8.3 واحد را از 492 شرکت دیگر گرفت."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: تعداد مؤثر سهم‌ها در S&P 500",
+     "t": [
+      "گام 1، کران بالا: اگر ده شرکت بزرگ هم‌وزن باشند، هر کدام 3.81 درصد یا 0.0381 وزن دارند و سهم مربع وزن‌هایشان 0.014516 است. با پخش برابر 61.9 درصد باقی‌مانده میان 492 شرکت دیگر، این بخش فقط 0.000779 اضافه می‌کند. HHI برابر 0.015295 و تعداد مؤثر سهم‌ها حدود 65.38 است.",
+      "گام 2، اصلاح با نابرابری درون ده شرکت: سه شرکت نخست (156000 از 381000 دلار) 15.6 درصد شاخص را دارند، یعنی هر کدام به‌طور میانگین 5.2 درصد؛ هفت شرکت دیگر 22.5 درصد، یعنی 3.214 درصد. HHI به 0.016122 می‌رسد و تعداد مؤثر به 62.03 کاهش می‌یابد. وزن‌های واقعی نابرابرترند، پس رقم واقعی از این هم کمتر است.",
+      "گام 3، وزن برابر و ترکیبی: در شاخص هم‌وزن همین ده شرکت حدود 2 درصد وزن دارند، یعنی 19.05 بار کمتر از نسخهٔ وزنی بازاری. در ترکیب 70/30 از شاخص و نسخهٔ هم‌وزن، سهم ده شرکت 27.27 درصد می‌شود، هم‌خوان با حدود 27 درصد گزارش‌شده.",
+      "گام 4، ریسک تک‌نام: وزن آغازین 7.9 درصد انویدیا ضرب در افت 24.0 درصد، حدود -1.9 واحد درصد از بازده شاخص کم می‌کند، برابر رقم گزارش‌شده. یک نام به تنهایی بیش از یک‌پنجم سهم 8.3 واحدی 492 شرکت دیگر را خنثی کرد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "کاهش تمرکز بی‌هزینه نیست: در 22 سال کامل از 2004، شاخص هم‌وزن فقط در 10 سال برنده بود و یک میلیون دلار در آن به 7.99 میلیون رسید، در برابر 9.21 میلیون در شاخص وزنی بازاری. تنوع ریسک را کم می‌کند، نه لزوماً بازده را بالا ببرد.",
+      "تعداد مؤثر دارایی‌ها همبستگی را نمی‌بیند؛ ده‌ها سهم با یک عامل مشترک در روز بحران مانند یک دارایی رفتار می‌کنند. همیشه لایهٔ عامل و لایهٔ بحران را کنار لایهٔ وزن بسنجید.",
+      "محاسبات این مثال تقریبی و بر پایهٔ وزن‌های گزارش‌شده است و ترکیب شاخص هر روز تغییر می‌کند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "HHI و تعداد مؤثر دارایی‌های پرتفوی را محاسبه کردم.",
+    "سهم ده و سه دارایی بزرگ را جداگانه گزارش کردم.",
+    "دارایی‌ها را بر اساس عامل ریسک مشترک گروه‌بندی کردم.",
+    "همبستگی‌ها را جداگانه در دوره‌های نزولی برآورد کردم.",
+    "سهم هر گروه از بازده و زیان کل را سنجیدم."
+   ],
+   "mistakes": [
+    "یکی دانستن شمار نمادها با تنوع‌بخشی واقعی.",
+    "اتکا به همبستگی‌های دورهٔ آرام برای سنجش ریسک بحران.",
+    "فرض اینکه وزن برابر همیشه بازده بهتری می‌دهد.",
+    "بهینه‌سازی وزن‌ها با پنجرهٔ تخمین کوتاه و نادیده گرفتن خطای تخمین."
+   ],
+   "terms": [
+    [
+     "Herfindahl-Hirschman Index",
+     "مجموع مربع وزن دارایی‌ها؛ هرچه بزرگ‌تر، پرتفوی متمرکزتر."
+    ],
+    [
+     "Effective Number of Bets",
+     "شاخص Meucci برای شمار منابع ریسک مستقل در پرتفوی، بر پایهٔ آنتروپی و مؤلفه‌های اصلی."
+    ],
+    [
+     "Diversification Return",
+     "مازاد بازده مرکب پرتفوی بر میانگین وزنی بازده مرکب اجزا که از تنوع‌بخشی ناشی می‌شود."
+    ],
+    [
+     "Market Breadth",
+     "سنجهٔ شمار سهم‌هایی که در حرکت بازار مشارکت دارند، مانند تعداد سهم‌های صعودی در برابر نزولی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nvidia — Nvidia · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nvidia (USD), source Nvidia · Yahoo Finance: daily close 141.44 on 2026-12-21; change over 1 day: 0.16%; change over 1 week: 14.42%; change over 1 month: -3.11%; change over 1 year: -18.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Russell 2000 — Russell 2000 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ERUT/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Russell 2000 (pts), source Russell 2000 · Yahoo Finance: daily close 2695.66 on 2026-12-21; change over 1 day: 0.32%; change over 1 week: 2.87%; change over 1 month: 1.53%; change over 1 year: 7.49%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Equal Weight Beat The S&P 500. Switch Now?",
+   "url": "https://www.trefis.com/stock/rsp/articles/637018/equal-weight-beat-the-s-p-500-switch-now/2026-12-21",
+   "publisher": "Trefis",
+   "date": "2026-12-21",
+   "excerpt": "The average S&P 500 stock beat the index by 5.8 points so far in 2026, counting dividends ... The usual S&P 500 fund (SPY) rose 7.9%. ... On index prices alone, without dividends, the 2026 gap is 5.2 points instead of 5.8. ... In 22 full years since 2004, equal weight won by 3 points or more just five times. ... Equal weight kept winning the next year three times, by 0.6 to 6.3 points, and lost twice. ... In 2008 equal weight fell 40.1%, the index 36.8%. ... Over all 22 years equal weight won only 10, and $1 million grew to $7.99 million in equal weight ... against $9.21 million in the index ... Up to 2022, equal weight was ahead: $5.60 million against $4.96 million. ... On New Year’s Eve the top ten companies were about 41.0% of the S&P 500; at the December 18 close they are 38.1% ... $1 million in SPY today holds about $381,000 of ten companies, and $156,000 of just Nvidia, Microsoft and Alphabet. ... Equal weight holds roughly 2% in the same ten. ... In a 70/30 split of index and equal weight, the top ten fall to about 27%, or $273,000 of $1 million. ... Rebuilt from its holdings, the index got just 0.3 points of its gain from its ten largest companies ... and 8.3 points from the other 492. ... Nvidia started the year as the largest company in the index, 7.9%, and is down 24.0%; alone it took 1.9 points off.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "The Week Ahead: Can a Virtuous Circle Save December?",
+   "url": "https://pro.thestreet.com/market-commentary/the-week-ahead-can-a-virtuous-circle-save-december",
+   "publisher": "TheStreet Pro (Neil Sethi)",
+   "date": "2026-12-20",
+   "excerpt": "Breadth got worse before it got better last week, but the late-week rally didn't repair all of it. ... Only 77 S&P 500 stocks rose Tuesday, when the S&P 500 and NYSE Composite both closed below their November 20th lows. ... 402 S&P 500 gainers Friday against 95 decliners. ... only 273 S&P 500 stocks rose for the week and 225 fell. ... fell 243 points on the week to −536 from −293. ... The S&P 500 rose to 53.2% from 50.8% a week earlier, after dipping to about 44% Tuesday. ... The NYSE edged up to 32.8% from 32.3%, after dipping to about 28% Tuesday. ... The Nasdaq edged up to 27.1% from 26.1%, after dipping to about 24% Tuesday. ... The ratio of equal-weight to cap-weighted fell to 1.189 from 1.212, its lowest since November 13th. ... the equal-weighted index is up 3.4% while the cap-weighted index is down 4.6%.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "web",
+   "title": "Resetting expectations for diversification — 2027 Global Market Outlook",
+   "url": "https://www.troweprice.com/en/us/insights/resetting-expectations-for-diversification-twenty-twenty-seven-global-market-outlook",
+   "publisher": "T. Rowe Price",
+   "date": "2026-11-01",
+   "excerpt": "Stock‑bond correlations have risen markedly in recent years. ... For much of the period before the early 2000s, stock‑bond correlations were also positive. ... Stock‑bond correlations partly reflect whether markets are responding primarily to changes in growth or inflation expectations. ... With U.S. core inflation at 2.6% in September, inflation is near a range ... This suggests that relatively modest changes in inflation could influence whether the two asset classes move together ... Higher stock‑bond correlations do not mean diversification is unachievable.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Managing diversification",
+   "url": "https://risk.net/node/1500233",
+   "publisher": "Risk.net",
+   "date": "2009-05-01",
+   "excerpt": "a diversification index that represents the effective number of bets in a portfolio ... based on entropy and constrained principal component analysis",
+   "authors": "Attilio Meucci",
+   "venue": "Risk",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Optimal Versus Naive Diversification: How Inefficient is the 1-N Portfolio Strategy?",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:22:y:2009:i:5:p:1915-1953",
+   "publisher": "Oxford University Press / Society for Financial Studies",
+   "date": "2009-05-01",
+   "excerpt": "Of the 14 models we evaluate across seven empirical datasets, none is consistently better than the 1-N rule in terms of Sharpe ratio, certainty-equivalent return, or turnover, which indicates that, out of sample, the gain from optimal diversification is more than offset by estimation error. ... the estimation window needed for the sample-based mean-variance strategy and its extensions to outperform the 1-N benchmark is around 3000 months for a portfolio with 25 assets and about 6000 months for a portfolio with 50 assets.",
+   "authors": "Victor DeMiguel, Lorenzo Garlappi, Raman Uppal",
+   "venue": "Review of Financial Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Extreme Correlation of International Equity Markets",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:56:y:2001:i:2:p:649-676",
+   "publisher": "Journal of Finance",
+   "date": "2001-04-01",
+   "excerpt": "Empirically, we reject the null hypothesis of multivariate normality for the negative tail, but not for the positive tail. We also find that correlation is not related to market volatility per se but to the market trend. Correlation increases in bear markets, but not in bull markets.",
+   "authors": "François Longin, Bruno Solnik",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "No Contagion, Only Interdependence: Measuring Stock Market Comovements",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v57y2002i5p2223-2261.html",
+   "publisher": "Journal of Finance",
+   "date": "2002",
+   "excerpt": "Heteroskedasticity biases tests for contagion based on correlation coefficients. When contagion is defined as a significant increase in market comovement after a shock to one country, previous work suggests contagion occurred during recent crises. This paper shows that correlation coefficients are conditional on market volatility. Under certain assumptions, it is possible to adjust for this bias. Using this adjustment, there was virtually no increase in unconditional correlation coefficients (i.e., no contagion) during the 1997 Asian crisis, 1994 Mexican devaluation, and 1987 U.S. market crash. There is a high level of market comovement in all periods, however, which we call interdependence.",
+   "authors": "Kristin J. Forbes, Roberto Rigobon",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Diversification Returns and Asset Contributions",
+   "url": "https://rpc.cfainstitute.org/research/financial-analysts-journal/1992/faj-v48-n3-26",
+   "publisher": "CFA Institute",
+   "date": "1992-05-01",
+   "excerpt": "The compound return on an asset is approximately the asset's average return minus one-half the asset's variance. ... The portfolio compound return is greater than the weighted average of the compound returns on the assets ... The incremental return is due to diversification. ... can be better approximated by subtracting one-half the co-variance than one-half the variance",
+   "authors": "David G. Booth, Eugene F. Fama",
+   "venue": "Financial Analysts Journal",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1016,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 399,
+ "queue_by": "omid",
+ "publish_at": "2027-05-16T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "NVDA",
+    "name": "Nvidia",
+    "unit": "USD",
+    "source": "Nvidia · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/NVDA/",
+    "pts": [
+     [
+      "2026-06-24",
+      199.0
+     ],
+     [
+      "2026-06-25",
+      195.74
+     ],
+     [
+      "2026-06-26",
+      192.53
+     ],
+     [
+      "2026-06-29",
+      194.97
+     ],
+     [
+      "2026-06-30",
+      200.09
+     ],
+     [
+      "2026-07-01",
+      197.58
+     ],
+     [
+      "2026-07-02",
+      194.83
+     ],
+     [
+      "2026-07-06",
+      195.55
+     ],
+     [
+      "2026-07-07",
+      196.93
+     ],
+     [
+      "2026-07-08",
+      204.12
+     ],
+     [
+      "2026-07-09",
+      202.78
+     ],
+     [
+      "2026-07-10",
+      210.96
+     ],
+     [
+      "2026-07-13",
+      203.53
+     ],
+     [
+      "2026-07-14",
+      211.8
+     ],
+     [
+      "2026-07-15",
+      212.5
+     ],
+     [
+      "2026-07-16",
+      207.4
+     ],
+     [
+      "2026-07-17",
+      202.81
+     ],
+     [
+      "2026-07-20",
+      203.28
+     ],
+     [
+      "2026-07-21",
+      207.29
+     ],
+     [
+      "2026-07-22",
+      212.06
+     ],
+     [
+      "2026-07-23",
+      208.76
+     ],
+     [
+      "2026-07-24",
+      206.84
+     ],
+     [
+      "2026-07-27",
+      196.51
+     ],
+     [
+      "2026-07-28",
+      197.01
+     ],
+     [
+      "2026-07-29",
+      190.01
+     ],
+     [
+      "2026-07-30",
+      195.04
+     ],
+     [
+      "2026-07-31",
+      200.75
+     ],
+     [
+      "2026-08-03",
+      206.64
+     ],
+     [
+      "2026-08-04",
+      211.94
+     ],
+     [
+      "2026-08-05",
+      219.22
+     ],
+     [
+      "2026-08-06",
+      218.99
+     ],
+     [
+      "2026-08-07",
+      223.96
+     ],
+     [
+      "2026-08-10",
+      217.55
+     ],
+     [
+      "2026-08-11",
+      217.5
+     ],
+     [
+      "2026-08-12",
+      224.09
+     ],
+     [
+      "2026-08-13",
+      225.3
+     ],
+     [
+      "2026-08-14",
+      225.16
+     ],
+     [
+      "2026-08-17",
+      225.01
+     ],
+     [
+      "2026-08-18",
+      219.74
+     ],
+     [
+      "2026-08-19",
+      217.56
+     ],
+     [
+      "2026-08-20",
+      216.85
+     ],
+     [
+      "2026-08-21",
+      214.72
+     ],
+     [
+      "2026-08-24",
+      208.48
+     ],
+     [
+      "2026-08-25",
+      213.05
+     ],
+     [
+      "2026-08-26",
+      209.66
+     ],
+     [
+      "2026-08-27",
+      227.98
+     ],
+     [
+      "2026-08-28",
+      217.55
+     ],
+     [
+      "2026-08-31",
+      220.78
+     ],
+     [
+      "2026-09-01",
+      217.44
+     ],
+     [
+      "2026-09-02",
+      224.41
+     ],
+     [
+      "2026-09-03",
+      228.45
+     ],
+     [
+      "2026-09-04",
+      230.36
+     ],
+     [
+      "2026-09-08",
+      225.73
+     ],
+     [
+      "2026-09-09",
+      223.67
+     ],
+     [
+      "2026-09-10",
+      218.36
+     ],
+     [
+      "2026-09-11",
+      218.29
+     ],
+     [
+      "2026-09-14",
+      210.96
+     ],
+     [
+      "2026-09-15",
+      212.17
+     ],
+     [
+      "2026-09-16",
+      213.9
+     ],
+     [
+      "2026-09-17",
+      219.34
+     ],
+     [
+      "2026-09-18",
+      222.27
+     ],
+     [
+      "2026-09-21",
+      227.38
+     ],
+     [
+      "2026-09-22",
+      228.87
+     ],
+     [
+      "2026-09-23",
+      225.51
+     ],
+     [
+      "2026-09-24",
+      224.58
+     ],
+     [
+      "2026-09-25",
+      225.07
+     ],
+     [
+      "2026-09-28",
+      228.86
+     ],
+     [
+      "2026-09-29",
+      227.21
+     ],
+     [
+      "2026-09-30",
+      228.38
+     ],
+     [
+      "2026-10-01",
+      230.86
+     ],
+     [
+      "2026-10-02",
+      233.95
+     ],
+     [
+      "2026-10-05",
+      238.9
+     ],
+     [
+      "2026-10-06",
+      239.24
+     ],
+     [
+      "2026-10-07",
+      237.47
+     ],
+     [
+      "2026-10-08",
+      230.48
+     ],
+     [
+      "2026-10-09",
+      229.28
+     ],
+     [
+      "2026-10-12",
+      226.32
+     ],
+     [
+      "2026-10-13",
+      228.52
+     ],
+     [
+      "2026-10-14",
+      221.3
+     ],
+     [
+      "2026-10-15",
+      217.23
+     ],
+     [
+      "2026-10-16",
+      214.13
+     ],
+     [
+      "2026-10-19",
+      217.09
+     ],
+     [
+      "2026-10-20",
+      216.47
+     ],
+     [
+      "2026-10-21",
+      221.97
+     ],
+     [
+      "2026-10-22",
+      212.21
+     ],
+     [
+      "2026-10-23",
+      210.96
+     ],
+     [
+      "2026-10-26",
+      216.0
+     ],
+     [
+      "2026-10-27",
+      217.94
+     ],
+     [
+      "2026-10-28",
+      215.38
+     ],
+     [
+      "2026-10-29",
+      213.66
+     ],
+     [
+      "2026-10-30",
+      204.64
+     ],
+     [
+      "2026-11-02",
+      202.06
+     ],
+     [
+      "2026-11-03",
+      206.69
+     ],
+     [
+      "2026-11-04",
+      200.13
+     ],
+     [
+      "2026-11-05",
+      181.6
+     ],
+     [
+      "2026-11-06",
+      186.64
+     ],
+     [
+      "2026-11-09",
+      178.67
+     ],
+     [
+      "2026-11-10",
+      168.89
+     ],
+     [
+      "2026-11-11",
+      173.73
+     ],
+     [
+      "2026-11-12",
+      166.19
+     ],
+     [
+      "2026-11-13",
+      162.85
+     ],
+     [
+      "2026-11-16",
+      156.14
+     ],
+     [
+      "2026-11-17",
+      155.46
+     ],
+     [
+      "2026-11-18",
+      150.96
+     ],
+     [
+      "2026-11-19",
+      145.98
+     ],
+     [
+      "2026-11-20",
+      125.53
+     ],
+     [
+      "2026-11-23",
+      165.05
+     ],
+     [
+      "2026-11-24",
+      155.38
+     ],
+     [
+      "2026-11-25",
+      149.3
+     ],
+     [
+      "2026-11-27",
+      150.49
+     ],
+     [
+      "2026-11-30",
+      152.55
+     ],
+     [
+      "2026-12-01",
+      156.67
+     ],
+     [
+      "2026-12-02",
+      151.72
+     ],
+     [
+      "2026-12-03",
+      150.57
+     ],
+     [
+      "2026-12-04",
+      138.81
+     ],
+     [
+      "2026-12-07",
+      130.87
+     ],
+     [
+      "2026-12-08",
+      129.86
+     ],
+     [
+      "2026-12-09",
+      132.82
+     ],
+     [
+      "2026-12-10",
+      125.57
+     ],
+     [
+      "2026-12-11",
+      127.53
+     ],
+     [
+      "2026-12-14",
+      123.62
+     ],
+     [
+      "2026-12-15",
+      119.22
+     ],
+     [
+      "2026-12-16",
+      123.28
+     ],
+     [
+      "2026-12-17",
+      137.77
+     ],
+     [
+      "2026-12-18",
+      141.22
+     ],
+     [
+      "2026-12-21",
+      141.44
+     ]
+    ]
+   },
+   {
+    "id": "RUT",
+    "name": "Russell 2000",
+    "unit": "pts",
+    "source": "Russell 2000 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5ERUT/",
+    "pts": [
+     [
+      "2026-06-24",
+      2986.63
+     ],
+     [
+      "2026-06-25",
+      3007.86
+     ],
+     [
+      "2026-06-26",
+      3010.08
+     ],
+     [
+      "2026-06-29",
+      3010.42
+     ],
+     [
+      "2026-06-30",
+      3024.37
+     ],
+     [
+      "2026-07-01",
+      3012.59
+     ],
+     [
+      "2026-07-02",
+      2996.11
+     ],
+     [
+      "2026-07-06",
+      3009.54
+     ],
+     [
+      "2026-07-07",
+      2982.49
+     ],
+     [
+      "2026-07-08",
+      2956.39
+     ],
+     [
+      "2026-07-09",
+      2992.54
+     ],
+     [
+      "2026-07-10",
+      2977.81
+     ],
+     [
+      "2026-07-13",
+      2953.17
+     ],
+     [
+      "2026-07-14",
+      2964.76
+     ],
+     [
+      "2026-07-15",
+      2976.26
+     ],
+     [
+      "2026-07-16",
+      2974.57
+     ],
+     [
+      "2026-07-17",
+      2962.22
+     ],
+     [
+      "2026-07-20",
+      2942.43
+     ],
+     [
+      "2026-07-21",
+      2987.4
+     ],
+     [
+      "2026-07-22",
+      2959.94
+     ],
+     [
+      "2026-07-23",
+      2940.16
+     ],
+     [
+      "2026-07-24",
+      2930.0
+     ],
+     [
+      "2026-07-27",
+      2948.04
+     ],
+     [
+      "2026-07-28",
+      2953.8
+     ],
+     [
+      "2026-07-29",
+      2906.31
+     ],
+     [
+      "2026-07-30",
+      2946.1
+     ],
+     [
+      "2026-07-31",
+      2931.34
+     ],
+     [
+      "2026-08-03",
+      2981.91
+     ],
+     [
+      "2026-08-04",
+      3036.98
+     ],
+     [
+      "2026-08-05",
+      3019.19
+     ],
+     [
+      "2026-08-06",
+      3001.55
+     ],
+     [
+      "2026-08-07",
+      3034.49
+     ],
+     [
+      "2026-08-10",
+      3017.4
+     ],
+     [
+      "2026-08-11",
+      3027.12
+     ],
+     [
+      "2026-08-12",
+      3045.48
+     ],
+     [
+      "2026-08-13",
+      3052.85
+     ],
+     [
+      "2026-08-14",
+      3068.42
+     ],
+     [
+      "2026-08-17",
+      3057.54
+     ],
+     [
+      "2026-08-18",
+      3017.89
+     ],
+     [
+      "2026-08-19",
+      3032.94
+     ],
+     [
+      "2026-08-20",
+      2992.43
+     ],
+     [
+      "2026-08-21",
+      3017.87
+     ],
+     [
+      "2026-08-24",
+      2995.08
+     ],
+     [
+      "2026-08-25",
+      3010.02
+     ],
+     [
+      "2026-08-26",
+      3005.9
+     ],
+     [
+      "2026-08-27",
+      3014.34
+     ],
+     [
+      "2026-08-28",
+      2972.37
+     ],
+     [
+      "2026-08-31",
+      2956.45
+     ],
+     [
+      "2026-09-01",
+      2920.13
+     ],
+     [
+      "2026-09-02",
+      2953.17
+     ],
+     [
+      "2026-09-03",
+      2968.27
+     ],
+     [
+      "2026-09-04",
+      2975.65
+     ],
+     [
+      "2026-09-08",
+      2960.2
+     ],
+     [
+      "2026-09-09",
+      2921.24
+     ],
+     [
+      "2026-09-10",
+      2890.95
+     ],
+     [
+      "2026-09-11",
+      2903.94
+     ],
+     [
+      "2026-09-14",
+      2892.24
+     ],
+     [
+      "2026-09-15",
+      2870.29
+     ],
+     [
+      "2026-09-16",
+      2858.81
+     ],
+     [
+      "2026-09-17",
+      2874.63
+     ],
+     [
+      "2026-09-18",
+      2860.4
+     ],
+     [
+      "2026-09-21",
+      2875.36
+     ],
+     [
+      "2026-09-22",
+      2889.92
+     ],
+     [
+      "2026-09-23",
+      2838.66
+     ],
+     [
+      "2026-09-24",
+      2835.57
+     ],
+     [
+      "2026-09-25",
+      2837.55
+     ],
+     [
+      "2026-09-28",
+      2817.91
+     ],
+     [
+      "2026-09-29",
+      2807.92
+     ],
+     [
+      "2026-09-30",
+      2796.86
+     ],
+     [
+      "2026-10-01",
+      2806.63
+     ],
+     [
+      "2026-10-02",
+      2832.9
+     ],
+     [
+      "2026-10-05",
+      2847.14
+     ],
+     [
+      "2026-10-06",
+      2830.3
+     ],
+     [
+      "2026-10-07",
+      2793.2
+     ],
+     [
+      "2026-10-08",
+      2794.13
+     ],
+     [
+      "2026-10-09",
+      2806.98
+     ],
+     [
+      "2026-10-12",
+      2794.48
+     ],
+     [
+      "2026-10-13",
+      2783.37
+     ],
+     [
+      "2026-10-14",
+      2729.53
+     ],
+     [
+      "2026-10-15",
+      2767.27
+     ],
+     [
+      "2026-10-16",
+      2721.37
+     ],
+     [
+      "2026-10-19",
+      2728.3
+     ],
+     [
+      "2026-10-20",
+      2773.42
+     ],
+     [
+      "2026-10-21",
+      2781.02
+     ],
+     [
+      "2026-10-22",
+      2784.03
+     ],
+     [
+      "2026-10-23",
+      2775.9
+     ],
+     [
+      "2026-10-26",
+      2786.42
+     ],
+     [
+      "2026-10-27",
+      2818.87
+     ],
+     [
+      "2026-10-28",
+      2830.51
+     ],
+     [
+      "2026-10-29",
+      2859.22
+     ],
+     [
+      "2026-10-30",
+      2811.84
+     ],
+     [
+      "2026-11-02",
+      2805.88
+     ],
+     [
+      "2026-11-03",
+      2812.45
+     ],
+     [
+      "2026-11-04",
+      2856.95
+     ],
+     [
+      "2026-11-05",
+      2729.89
+     ],
+     [
+      "2026-11-06",
+      2754.11
+     ],
+     [
+      "2026-11-09",
+      2840.81
+     ],
+     [
+      "2026-11-10",
+      2821.38
+     ],
+     [
+      "2026-11-11",
+      2846.26
+     ],
+     [
+      "2026-11-12",
+      2799.06
+     ],
+     [
+      "2026-11-13",
+      2790.49
+     ],
+     [
+      "2026-11-16",
+      2742.94
+     ],
+     [
+      "2026-11-17",
+      2701.87
+     ],
+     [
+      "2026-11-18",
+      2714.31
+     ],
+     [
+      "2026-11-19",
+      2655.11
+     ],
+     [
+      "2026-11-20",
+      2581.79
+     ],
+     [
+      "2026-11-23",
+      2669.66
+     ],
+     [
+      "2026-11-24",
+      2684.94
+     ],
+     [
+      "2026-11-25",
+      2704.06
+     ],
+     [
+      "2026-11-27",
+      2750.3
+     ],
+     [
+      "2026-11-30",
+      2751.26
+     ],
+     [
+      "2026-12-01",
+      2766.06
+     ],
+     [
+      "2026-12-02",
+      2781.24
+     ],
+     [
+      "2026-12-03",
+      2778.7
+     ],
+     [
+      "2026-12-04",
+      2772.91
+     ],
+     [
+      "2026-12-07",
+      2725.26
+     ],
+     [
+      "2026-12-08",
+      2716.49
+     ],
+     [
+      "2026-12-09",
+      2734.86
+     ],
+     [
+      "2026-12-10",
+      2653.03
+     ],
+     [
+      "2026-12-11",
+      2646.16
+     ],
+     [
+      "2026-12-14",
+      2620.58
+     ],
+     [
+      "2026-12-15",
+      2585.55
+     ],
+     [
+      "2026-12-16",
+      2606.77
+     ],
+     [
+      "2026-12-17",
+      2667.86
+     ],
+     [
+      "2026-12-18",
+      2687.17
+     ],
+     [
+      "2026-12-21",
+      2695.66
+     ]
+    ]
+   }
+  ]
+ }
+}

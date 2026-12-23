@@ -1,0 +1,1720 @@
+{
+ "slug": "a0397-quantifying-how-order-flow-toxicity-erodes-market-depth-and-resi",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:52:27+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3,
+     6,
+     2
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     11
+    ],
+    [
+     14,
+     16
+    ]
+   ],
+   [
+    [
+     14
+    ],
+    [
+     16
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     17,
+     15,
+     18
+    ]
+   ],
+   [
+    [
+     13
+    ],
+    [
+     14
+    ],
+    [
+     15
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [
+     9,
+     14
+    ],
+    [
+     9
+    ],
+    [],
+    [
+     10,
+     1
+    ]
+   ],
+   [
+    [
+     13
+    ],
+    [
+     14
+    ],
+    [
+     3
+    ],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    12
+   ],
+   [
+    12
+   ],
+   [
+    15
+   ],
+   [
+    14
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "(13 + 18) ÷ 2",
+      "result": "15.5",
+      "given": {}
+     },
+     {
+      "expr": "15.5 ÷ 1.5",
+      "result": "10.33",
+      "given": {}
+     },
+     {
+      "expr": "15.5 ÷ 7",
+      "result": "2.21",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "15.5 × (1 - 0.3)",
+      "result": "10.85",
+      "given": {
+       "hypothetical VPIN, calm": 0.3
+      }
+     },
+     {
+      "expr": "15.5 × (1 - 0.6)",
+      "result": "6.2",
+      "given": {
+       "hypothetical VPIN, toxic": 0.6
+      }
+     },
+     {
+      "expr": "10.85 ÷ 6.2",
+      "result": "1.75",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.5 × 0.5 × 0.5 × 0.5 × 0.5",
+      "result": "0.03125",
+      "given": {
+       "hypothetical recovery per minute, calm": 0.5
+      }
+     },
+     {
+      "expr": "0.9 × 0.9 × 0.9 × 0.9 × 0.9",
+      "result": "0.59",
+      "given": {
+       "hypothetical remaining share per minute, toxic": 0.9,
+       "hypothetical recovery per minute, toxic": 0.1
+      }
+     },
+     {
+      "expr": "0.9 × 0.9 × 0.9 × 0.9 × 0.9 × 0.9",
+      "result": "0.531",
+      "given": {}
+     },
+     {
+      "expr": "0.9 × 0.9 × 0.9 × 0.9 × 0.9 × 0.9 × 0.9",
+      "result": "0.478",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(31000 - 25505) ÷ 31000 × 100",
+      "result": "17.73",
+      "given": {}
+     },
+     {
+      "expr": "10 × 48033.77",
+      "result": "480337.7",
+      "given": {
+       "hypothetical order (BTC)": 10
+      }
+     },
+     {
+      "expr": "480337.7 ÷ 100",
+      "result": "4803.38",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "کمی‌سازی اثر مسمومیت سفارشات بر عمق و تاب‌آوری بازار",
+   "dek": "آموزش کمی‌سازی اینکه جریان سفارش مسموم چگونه عمق دفتر سفارش را کم می‌کند، اثر قیمتی هر واحد عدم‌توازن را چند برابر می‌سازد و بازگشت بازار پس از شوک را کند می‌کند؛ با محاسبه روی داده‌های عمق و قیمت همین روزها.",
+   "sections": [
+    {
+     "h": "بستر موضوع: بازار کم‌عمق تعطیلات و حذف قاعدهٔ حمایت از قیمت‌های اعلام‌شده",
+     "t": [
+      "در هفته‌های پایانی دسامبر، نقدشوندگی به‌طور فصلی کم می‌شود: معاملات پیش و پس از بازار باز هم کم‌حجم‌ترند، شکاف قیمت پیشنهادی خرید و فروش می‌تواند گسترده شود و سفارش بازار دورتر از قیمت دیده‌شده پر می‌شود. شاخص ترس VIX نیز که ۱۰ دسامبر حدود 26 بسته شده بود، ۲۱ دسامبر به 17 رسید؛ آرامشی ظاهری که لزوماً به معنای عمق بیشتر نیست.",
+      "در سطح ساختار بازار، کمیسیون بورس آمریکا (SEC) در ۱۸ دسامبر تصمیم گرفت قاعدهٔ 611 مقررات NMS، یعنی منع «عبور از قیمت» (Trade-through) را لغو کند؛ تغییری که 180 روز پس از انتشار در فدرال رجیستر اجرا می‌شود. معاملات خارج از بورس از پایان 2024 اغلب بیش از نیمی از حجم سهام آمریکا را در بر گرفته است.",
+      "در بازار رمزارز، لیکوئیدشدن موقعیت‌های خرید بیت‌کوین در فصل چهارم 2026 به 9.97 میلیارد دلار رسید، و در نوامبر بایننس با 1.88 تریلیون دلار، 49.9 درصد حجم مشتقات 12 صرافی بزرگ را داشت و نسبت حجم آتی به نقد به 7.06 برابر رسید. این‌ها شرایطی‌اند که در آن جریان یک‌طرفه و آگاه می‌تواند عمق را تخلیه کند."
+     ]
+    },
+    {
+     "h": "مفهوم: مسمومیت جریان، عمق و تاب‌آوری",
+     "t": [
+      "جریان سفارش وقتی «مسموم» است که بازارسازان را در معرض انتخاب نامطلوب (Adverse Selection) قرار دهد؛ یعنی طرف مقابل آن‌ها بیش از خودشان دربارهٔ قیمت آینده بداند. ایزلی، لوپز د پرادو و اوهارا برای سنجش آن شاخص VPIN را پیشنهاد کردند که در زمانِ حجمی به‌روز می‌شود.",
+      "کایل نقدشوندگی را با چند بُعد توصیف کرد که دو بُعد آن موضوع این مقاله است: عمق، یعنی حجمی که بدون جابه‌جایی قابل‌توجه قیمت جذب می‌شود، و تاب‌آوری (Resiliency)، یعنی سرعت بازگشت قیمت و دفتر سفارش پس از یک شوک. در الگوی پایهٔ کایل عمق بازار در طول زمان ثابت است و همهٔ اطلاعات خصوصی تا پایان معاملات در قیمت جذب می‌شود؛ در دنیای واقعی، مسمومیت این فرض را می‌شکند.",
+      "سازوکار انتقال ساده است: هرچه احتمال جریان آگاه بالاتر رود، بازارساز سفارش‌های محدود کمتری کنار قیمت می‌گذارد. چون اثر قیمتی عدم‌توازن سفارش با عمق نسبت عکس دارد، کاهش عمق هر واحد جریان را به حرکت قیمتی بزرگ‌تری تبدیل می‌کند و بازگشت دفتر را هم کند می‌کند."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: از VPIN تا اثر قیمتی عدم‌توازن",
+     "t": [
+      "کانت، کوکانوف و استویکوف با داده‌های TAQ برای 50 سهم آمریکایی نشان دادند در بازه‌های کوتاه، تغییر قیمت عمدتاً از عدم‌توازن جریان سفارش در بهترین قیمت‌ها ناشی می‌شود، رابطه خطی است و شیب آن با عمق بازار نسبت عکس دارد؛ در حالی که رابطهٔ قیمت با حجم معامله پرنویز و ناپایدار است.",
+      "هاندا و شوارتز توضیح دادند معامله با سفارش محدود دو ریسک دارد: یک رویداد اطلاعاتی نامطلوب می‌تواند اجرای ناخواسته رقم بزند، و کمبود سفارش محدود نوسان کوتاه‌مدت را تشدید می‌کند. این همان پیوند مسمومیت و عمق است: تأمین‌کنندهٔ عمق، قربانی اول جریان آگاه است.",
+      "شواهد دربارهٔ خود VPIN یکدست نیست. ایزلی و همکاران آن را نشانگر مفید نوسان کوتاه‌مدت ناشی از مسمومیت می‌دانند، اما اندرسن و بوندارنکو نشان دادند VPIN پیش‌بینی‌کنندهٔ ضعیفی برای نوسان کوتاه‌مدت است، پیش از سقوط ناگهانی 2010 به اوج تاریخی نرسید بلکه پس از آن رسید، و با شدت معاملات رابطه‌ای مکانیکی دارد.",
+      "کیریلنکو و همکاران در تحلیل همان سقوط ناگهانی در آتی E-mini نشان دادند یک برنامهٔ فروش خودکار بزرگ به‌سرعت اجرا شد و الگوی معاملاتی معامله‌گران پربسامد هنگام افت قیمت تغییری نکرد. در مقابل، بسمبیندر و همکاران دریافتند در روزهای غلتاندن قراردادها، که معاملات بزرگ قابل پیش‌بینی‌اند و اطلاعات خصوصی ندارند، شکاف‌ها باریک‌تر، عمق بیشتر و تاب‌آوری بهتر است. یادداشت فدرال رزرو نیز نشان می‌دهد فشار خرید یا فروش مازاد حدود یک‌چهارم تغییرات روزبه‌روز بازده اوراق خزانه را توضیح می‌دهد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سه لایه برای سنجش اثر مسمومیت",
+     "t": [
+      "لایهٔ اول، سنجهٔ مسمومیت: VPIN یا نسبت عدم‌توازن خرید و فروش در سطل‌های حجمی؛ اما فقط همراه با آزمون عملکرد خارج از نمونه، چنان‌که منتقدان VPIN توصیه می‌کنند.",
+      "لایهٔ دوم، عمق: مجموع سفارش‌ها در بهترین قیمت یا در فاصلهٔ ثابت از قیمت میانی، و شیب اثر قیمتی عدم‌توازن در همان بازه.",
+      "لایهٔ سوم، تاب‌آوری: پس از هر شوک، کسری از کاهش عمق که در هر دقیقه بازسازی می‌شود و نیمه‌عمر بازگشت آن.",
+      "قاعدهٔ تفسیر: مسمومیت بالا همراه با عمق کم و تاب‌آوری کند، شکننده‌ترین ترکیب است؛ مسمومیت بالا با تاب‌آوری سریع معمولاً فقط شدت معاملات را نشان می‌دهد."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: عمق E-mini، یک قاعدهٔ فرضی بازارساز و نیمه‌عمر بازگشت",
+     "t": [
+      "گام ۱، ضریب اثر قیمتی: یادداشت گلدمن ساکس نقدشوندگی بهترین قیمت E-mini را 1.5 میلیون دلار گزارش کرد، در برابر میانگین بلندمدت 13 تا 18 میلیون دلار. میانهٔ این بازه 15.5 میلیون است؛ چون اثر قیمتی با عمق نسبت عکس دارد، همان عدم‌توازن حدود 10.33 برابر قیمت را جابه‌جا می‌کند. تا خط تنش 7 میلیونی، این ضریب 2.21 برابر است.",
+      "گام ۲، قاعدهٔ فرضی بازارساز: فرض کنید بازارساز عمق را به‌صورت D = 15.5 × (1 − VPIN) تنظیم کند. با VPIN فرضی 0.3 عمق 10.85 میلیون دلار و با VPIN فرضی 0.6 عمق 6.2 میلیون دلار می‌شود؛ یعنی زیر خط تنش 7 میلیونی و با اثر قیمتی 1.75 برابر.",
+      "گام ۳، تاب‌آوری: فرض کنید در حالت عادی هر دقیقه نیمی از کمبود عمق جبران شود و در حالت مسموم فقط 0.1 آن. پس از پنج دقیقه، در حالت عادی 0.03125 از کمبود باقی می‌ماند و در حالت مسموم 0.59. در حالت مسموم پس از شش دقیقه 0.531 و پس از هفت دقیقه 0.478 از کمبود مانده است؛ یعنی نیمه‌عمر بازگشت میان شش و هفت دقیقه است، در برابر یک دقیقه در حالت عادی.",
+      "گام ۴، هزینهٔ اجرا در عمق کم: در بازار دلار کانادای کراکن در یک آخر هفته، نخستین معامله 31,000 دلار کانادا برای هر بیت‌کوین پر شد اما میانگین فروش 10.42 بیت‌کوین 25,505 دلار بود؛ یعنی 17.73 درصد پایین‌تر. با قیمت 48,033.77 دلاری ۲۲ دسامبر، سفارشی فرضی به اندازهٔ 10 بیت‌کوین ارزش اسمی 480,337.7 دلار دارد و هر درصد لغزش روی آن 4,803.38 دلار هزینه می‌سازد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "هیچ سنجهٔ مسمومیت به‌تنهایی پیش‌بین بحران نیست؛ VPIN در سقوط 2010 پس از رویداد به اوج رسید و بخشی از آن صرفاً بازتاب شدت معاملات است.",
+      "حجم بالا با عمق بالا یکی نیست؛ رابطهٔ قیمت با حجم معامله پرنویز است و آنچه اثر قیمتی را تعیین می‌کند عدم‌توازن و عمق است.",
+      "در بازار تعطیلات، اندازهٔ سفارش را کوچک‌تر بگیرید، زیرا شکاف‌های گسترده‌تر و نوسان بیشتر یعنی همان تعداد سهم ریسک بیشتری دارد.",
+      "«در بازاری که معامله‌ی ساختگی ارزان است، عمق دفتر سفارش راستگوتر از عدد درشت حجم بالای صفحه است.» — امید دباغچی مکری",
+      "مدل‌های این مقاله ابزار سنجش کیفیت بازارند و جهت قیمت را پیش‌بینی نمی‌کنند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "سنجهٔ مسمومیت را در سطل‌های حجمی و با آزمون خارج از نمونه محاسبه کرده‌ام.",
+    "عمق را در بهترین قیمت و در فاصلهٔ ثابت از قیمت میانی جداگانه سنجیده‌ام.",
+    "شیب اثر قیمتی عدم‌توازن را برآورد کرده‌ام.",
+    "نیمه‌عمر بازگشت عمق پس از شوک را اندازه گرفته‌ام.",
+    "ساعت‌های کم‌حجم و تعطیلات را از نمونهٔ عادی جدا کرده‌ام."
+   ],
+   "mistakes": [
+    "قضاوت دربارهٔ نقدشوندگی فقط از روی شکاف قیمت در بهترین سطح.",
+    "استفاده از حجم معامله به‌جای عدم‌توازن جریان سفارش.",
+    "اتکا به یک سنجهٔ مسمومیت بدون آزمون عملکرد.",
+    "نادیده گرفتن کندی بازگشت عمق هنگام اجرای سفارش‌های پیاپی."
+   ],
+   "terms": [
+    [
+     "Order Flow Toxicity",
+     "وضعیتی که جریان سفارش، بازارسازان را در معرض انتخاب نامطلوب قرار می‌دهد."
+    ],
+    [
+     "VPIN",
+     "احتمال معاملهٔ آگاه همگام با حجم؛ سنجه‌ای از عدم‌توازن خرید و فروش که در زمانِ حجمی به‌روز می‌شود."
+    ],
+    [
+     "Resiliency",
+     "سرعت بازگشت قیمت و عمق دفتر سفارش پس از یک شوک معاملاتی."
+    ],
+    [
+     "Order Flow Imbalance",
+     "تفاضل عرضه و تقاضا در بهترین قیمت‌های خرید و فروش که اثر قیمتی کوتاه‌مدت را توضیح می‌دهد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "How to Trade Thin Holiday Markets: Low Volume, Wide Spreads, and Fake Breakouts",
+   "url": "https://www.trade-ideas.com/2026/12/18/holiday-trading-low-volume-markets/",
+   "publisher": "Trade Ideas",
+   "date": "2026-12-18",
+   "excerpt": "\"Pre-market and after-hours trading is even thinner, with volume and liquidity dipping lower outside regular hours.\" \"Wider spreads: With fewer buyers and sellers, the gap between the bid and the ask can widen.\" \"More slippage: Market orders tend to fill farther from the price you saw, especially in smaller stocks.\" \"Size smaller: Wider spreads and bigger swings mean the same share count carries more risk.\"",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "SEC fact sheet: Regulation NMS amendments (Release 34-107265)",
+   "url": "https://www.sec.gov/files/rules/final/2026/34-107265-fact-sheet.pdf",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "date": "2026-12-18",
+   "excerpt": "Rescind Rule 611 and thereby rescind the requirement that trading centers … establish, maintain, and enforce written policies and procedures reasonably designed to prevent trade-throughs. … Rescind Rule 610(e) and thereby rescind the requirement that each exchange and … Amend the definition of “national best bid and national best offer” … The amendments will become effective 180 days after the date of publication of the … adopting release in the Federal Register.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "SEC repeals 2005 trade-through rule that barred stock trades at worse prices than other exchanges' quotes",
+   "url": "https://stockanalysis.com/news/sec-scraps-trade-through-rule/",
+   "publisher": "StockAnalysis",
+   "date": "2026-12-19",
+   "excerpt": "A trade-through happens when one venue fills an order at a worse price than a protected quote displayed by another venue. … The changes take effect 180 days after they are published in the Federal Register. … Off-exchange venues have often handled more than half of US stock volume since the end of 2024. … impeded investor choice, diminished market efficiency, and stifled innovation. … unlikely to change significantly",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "VIX Today: What Wall Street's Fear Gauge Is Telling Investors This Morning",
+   "url": "https://247wallst.com/investing/2026/12/11/vix-today-what-wall-streets-fear-gauge-is-telling-investors-this-morning/",
+   "publisher": "24/7 Wall St.",
+   "date": "2026-12-11",
+   "excerpt": "closed at about 26 on December 10, up 26.5% from the prior session, as fears about AI funding hit tech stocks. ... The recent peak was almost 36 on November 20. ... The 5.5-point jump pushed the VIX into the 25 to 30 zone, which historically signals high fear. ... Thursday's close ranks in the 93.8 percentile of the past year, well above the 12-month average of about 18.5.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin long liquidations near $10B in Q4, second-highest on record",
+   "url": "https://forklog.com/en/bitcoin-long-liquidations-near-10b-in-q4-second-highest-on-record/",
+   "publisher": "ForkLog",
+   "date": "2026-12-11",
+   "excerpt": "liquidations of long positions in bitcoin futures in the fourth quarter of 2026 reached $9.97 billion ... In early December, bitcoin rebounded nearly 17% from a local low ... across the previous six comparable drawdowns, the median change over the same period was −16.3%. (Glassnode)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Crypto derivatives volume falls 4.3% to $3.76 trillion in November as Binance takes $1.88 trillion",
+   "url": "https://cryptobriefing.com/crypto-derivatives-volume-falls-november-binance/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-16",
+   "excerpt": "Volume across 12 major exchanges dropped 4.3% to $3.76 trillion, WuBlockchain reported. ... That is down from $3.93 trillion in October. ... Binance led with $1.88 trillion in derivatives volume. ... That is 49.9% of the total, so roughly one of every two dollars traded went through a single exchange. ... Hyperliquid posted the biggest gain at 19.7%. ... the futures-to-spot ratio rose to 7.06x from 6.30x the month before. ... At 7.06x, derivatives volume was about seven times spot volume.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "ZeroHedge flags E-mini order book wipeout as liquidity hits record low",
+   "url": "https://cryptobriefing.com/e-mini-futures-liquidity-record-low/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-11-27",
+   "excerpt": "A Goldman Sachs note dated November 20, 2026, put top-of-book liquidity in S&P 500 E-mini futures at $1.5 million ... Long-term averages for this measure typically sit between $13 million and $18 million. Goldman marks $7 million as the line where liquidity counts as stressed. ... modestly sized orders have been pushing the futures contracts by 0.4% to 0.6%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "web",
+   "title": "How market depth shapes the price of a weekend bitcoin sale",
+   "url": "https://cointelegraph.com/news/how-market-depth-shapes-the-price-of-a-weekend-bitcoin-sale",
+   "publisher": "Cointelegraph",
+   "date": "2026-11-23",
+   "excerpt": "Over 14 hours, Bitcoin traded on Kraken's Canadian dollar market at an average 37.3% discount ... A narrow bid-ask spread can conceal the cost of selling 10 Bitcoin. ... From Friday evening to Saturday morning, 592.24 Bitcoin (BTC) changed hands on Kraken's Canadian dollar market ... On the Canadian dollar market, the first of 104 fills fetched CA$31,000 per coin. ... Across the 10.42 BTC sold, the average was CA$25,505, nearly 18% lower.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Continuous Auctions and Insider Trading",
+   "url": "https://www.econometricsociety.org/publications/econometrica/browse/1985/11/01/continuous-auctions-and-insider-trading",
+   "publisher": "The Econometric Society",
+   "date": "1985-11-01",
+   "excerpt": "the depth of the market is constant over time. ... all private information is incorporated into prices by the end of trading.",
+   "authors": "A. S. Kyle",
+   "venue": "Econometrica",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Flow Toxicity and Liquidity in a High-frequency World",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:25:y:2012:i:5:p:1457-1493",
+   "publisher": "Oxford University Press (EconPapers record)",
+   "date": "2012",
+   "excerpt": "Order flow is toxic when it adversely selects market makers ... VPIN is updated in volume time, making it applicable to the high-frequency world ... [the paper proposes a bulk volume classification method and concludes that VPIN is a useful indicator of short-term, toxicity-induced volatility]",
+   "authors": "D. Easley, M. López de Prado, M. O'Hara",
+   "venue": "Review of Financial Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "VPIN and the flash crash",
+   "url": "https://econpapers.repec.org/RePEc:eee:finmar:v:17:y:2014:i:c:p:1-46",
+   "publisher": "Elsevier (EconPapers record)",
+   "date": "2014",
+   "excerpt": "our empirical investigation of VPIN documents that it is a poor predictor of short run volatility ... [VPIN] did not reach an all-time high prior, but rather after, the flash crash ... a mechanical relation with the underlying trading intensity ... adoption of any specific metric for order flow toxicity should be contingent on satisfactory performance",
+   "authors": "T. G. Andersen, O. Bondarenko",
+   "venue": "Journal of Financial Markets",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "The Price Impact of Order Book Events",
+   "url": "https://arxiv.org/abs/1011.6402",
+   "publisher": "arXiv / Journal of Financial Econometrics",
+   "date": "2014",
+   "excerpt": "using the NYSE TAQ data for 50 U.S. stocks. We show that, over short time intervals, price changes are mainly driven by the order flow imbalance, defined as the imbalance between supply and demand at the best bid and ask prices. Our study reveals a linear relation between order flow imbalance and price changes, with a slope inversely proportional to the market depth. ... However, the relation between price changes and trade volume is found to be noisy and less robust than the one based on order flow imbalance.",
+   "authors": "R. Cont, A. Kukanov, S. Stoikov",
+   "venue": "Journal of Financial Econometrics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Liquidity, resiliency and market quality around predictable trades: Theory and evidence",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:121:y:2016:i:1:p:142-166",
+   "publisher": "Elsevier",
+   "date": "2016",
+   "excerpt": "The evidence indicates narrower bid-ask spreads, greater order book depth, and improved resiliency on roll dates. ... do not find evidence of the systematic use of predatory strategies",
+   "authors": "H. Bessembinder, A. Carrion, L. Tuttle, K. Venkataraman",
+   "venue": "Journal of Financial Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Limit Order Trading",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:51:y:1996:i:5:p:1835-61",
+   "publisher": "American Finance Association (Wiley)",
+   "date": "1996-12-01",
+   "excerpt": "The authors analyze the rationale for limit order trading. ... Use of limit orders involves two risks: (1) an adverse information event can trigger an undesirable execution, ... a paucity of limit orders can result in accentuated short-term price fluctuations that compensate a limit order trader. ... The authors' empirical tests suggest that trading via limit orders dominates trading via market orders ... placing a network of buy and sell limit orders as a pure trading strategy is profitable.",
+   "authors": "P. Handa, R. A. Schwartz",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 16
+  },
+  {
+   "kind": "paper",
+   "title": "The Flash Crash: High-Frequency Trading in an Electronic Market",
+   "url": "https://www.repository.cam.ac.uk/handle/1810/304244",
+   "publisher": "University of Cambridge repository (author copy)",
+   "date": "2017",
+   "excerpt": "E-mini S&P 500 stock index futures ... \"a large automated selling program was rapidly executed\" ... \"the trading pattern of the most active nondesignated intraday intermediaries (classified as High-Frequency Traders) did not change when prices fell during the Flash Crash.\"",
+   "authors": "A. Kirilenko, A. S. Kyle, M. Samadi, T. Tuzun",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 17
+  },
+  {
+   "kind": "ref",
+   "title": "Order Flow Imbalances and Amplification of Price Movements: Evidence from U.S. Treasury Markets (FEDS Notes)",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/order-flow-imbalances-and-amplification-of-price-movements-evidence-from-u-s-treasury-markets-20251103.html",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2025-11-03",
+   "excerpt": "the cumulative trading imbalance surged to over $2 billion in sell pressure ... short-lived spikes not exceeding $1 billion ... excess buying or selling pressure can account for approximately a quarter of day-to-day variations in Treasury yields.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 18
+  }
+ ],
+ "words": 1235,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 397,
+ "queue_by": "omid",
+ "publish_at": "2027-05-14T04:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

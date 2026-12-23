@@ -1,0 +1,2146 @@
+{
+ "slug": "a0069-safe-haven-currency-behaviour-in-regimes-of-rising-geopolitical",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:50:45+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "USDJPY",
+  "GOLD",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-22",
+   "close": 161.684,
+   "chg_1d": 0.04,
+   "chg_1w": -0.22,
+   "chg_1m": 1.64,
+   "chg_1y": 3.41,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-22",
+   "close": 3607.3,
+   "chg_1d": -0.79,
+   "chg_1w": -3.5,
+   "chg_1m": 2.61,
+   "chg_1y": -17.78,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     4,
+     5
+    ],
+    [
+     1,
+     2,
+     3,
+     6
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   [
+    [
+     11,
+     13
+    ],
+    [
+     12
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     10,
+     11
+    ],
+    [
+     9
+    ],
+    [
+     2,
+     13
+    ]
+   ],
+   [
+    [
+     9,
+     12
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     14
+    ],
+    []
+   ],
+   [
+    [
+     1,
+     4
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     1,
+     15
+    ]
+   ],
+   [
+    [
+     9,
+     10
+    ],
+    [
+     8,
+     14
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    9
+   ],
+   [
+    11
+   ],
+   [
+    8
+   ],
+   [
+    14
+   ],
+   []
+  ],
+  "mistakes": [
+   [
+    9
+   ],
+   [
+    12
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    13
+   ]
+  ],
+  "terms": [
+   [
+    11
+   ],
+   [
+    12
+   ],
+   [
+    11
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "-0.22 ÷ 12.9",
+      "result": "-0.017",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(0.8670 ÷ 0.8529 - 1) × 100",
+      "result": "1.65",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "-3.5 ÷ 12.9",
+      "result": "-0.27",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1000000 ÷ 161.684",
+      "result": "6184.90",
+      "given": {
+       "hypothetical JPY balance": 1000000
+      }
+     },
+     {
+      "expr": "1000000 ÷ 160.916",
+      "result": "6214.42",
+      "given": {}
+     },
+     {
+      "expr": "(6214.42 ÷ 6184.90 - 1) × 100",
+      "result": "0.48",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "تحلیل رفتار ارزهای امن در رژیم‌های افزایش ریسک ژئوپلیتیک",
+   "dek": "درک کنید که چرا ین، فرانک و طلا در همهٔ شوک‌های ژئوپلیتیک نقش پناهگاه را بازی نمی‌کنند و چگونه با دادهٔ همین هفتهٔ نفت و ارز، حساسیت هر پناهگاه را به نوع بحران بسنجید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: حمله به نفتکش‌ها، جهش برنت و واکنش ضعیف پناهگاه‌ها",
+     "t": [
+      "در هفتهٔ منتهی به 18 دسامبر، پس از آنکه ایران در یک بازهٔ 24 ساعته دست‌کم هشت نفتکش را هدف قرار داد، برنت 6.2% رشد کرد و در 90.02 دلار بسته شد؛ آن هم پس از کف چهارماههٔ 82.61 دلار در 15 دسامبر. تا 22 دسامبر برنت به 93.9 دلار رسید و تغییر یک‌هفته‌ای آن 12.9% شد.",
+      "اما ارزهایی که در کتاب‌های درسی «امن» خوانده می‌شوند رفتار یکسانی نشان ندادند. ین در 16 دسامبر به زیر 162 در برابر دلار رفت و USD/JPY در 22 دسامبر در 161.684 بسته شد؛ تغییر یک‌هفته‌ای آن -0.22% و یک‌ساله 3.41% بود. طلا در همان هفته -3.5% تغییر کرد و شاخص دلار 0.23% بالا رفت.",
+      "فرانک سوئیس نیز پس از تصمیم 10 دسامبر بانک ملی سوئیس به حفظ نرخ در صفر، از 0.8529 به حدود 0.8586 در برابر دلار تضعیف شد و در 21 دسامبر حدود 0.8670 معامله می‌شد. بازار هم‌زمان احتمال حدود 83.8% برای افزایش دوبارهٔ نرخ فدرال رزرو در ژانویه را قیمت‌گذاری می‌کرد."
+     ]
+    },
+    {
+     "h": "مفهوم: پناهگاه امن، پوشش ریسک و نوع بحران",
+     "t": [
+      "ارز امن (Safe Haven Currency) به ارزی گفته می‌شود که برای سبدی از دارایی‌های پرریسک پوشش ایجاد کند؛ یعنی دقیقاً وقتی ریسک‌گریزی جهانی بالا می‌رود ارزش بگیرد. این تعریف با «پوشش» (Hedge) فرق دارد: پوشش به همبستگی منفی متوسط اشاره دارد و پناهگاه به رفتار در شرایط حدی.",
+      "ریسک ژئوپلیتیک با ریسک مالی هم‌ماهیت نیست. شاخص خبری Caldara و Iacoviello رویدادهای ژئوپلیتیک نامطلوب را می‌سنجد و نشان می‌دهد افزایش آن با سرمایه‌گذاری و اشتغال کمتر، احتمال فاجعهٔ بالاتر و ریسک نزولی بزرگ‌تر همراه است. پرسش کلیدی این است که چنین شوکی از کدام کانال به ارز می‌رسد: از کانال ریسک‌گریزی، یا از کانال رابطهٔ مبادله و قیمت انرژی.",
+      "برای کشوری مانند ژاپن که واردکنندهٔ انرژی است، جهش نفت هم‌زمان دو نیروی مخالف بر ین وارد می‌کند: تقاضای پناهگاهی که آن را تقویت می‌کند، و بدترشدن رابطهٔ مبادله که آن را تضعیف می‌کند. نتیجهٔ خالص به نوع بحران بستگی دارد."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: فرانک و ین امن‌اند، اما نه در هر بحرانی",
+     "t": [
+      "Ranaldo و Söderlind (2010) در Review of Finance نشان دادند فرانک سوئیس و ین ژاپن هنگام افت قیمت سهام آمریکا، افزایش قیمت اوراق آمریکا و جهش نوسان بازار ارز در برابر دلار تقویت می‌شوند. Habib و Stracca (2012) در Journal of International Economics دریافتند وضعیت خالص دارایی‌های خارجی مهم‌ترین عامل پایدار ارز امن است و اهمیت بنیادها در دوران بحران بیشتر می‌شود.",
+      "Jun Saito در یادداشت 17 دسامبر مرکز پژوهش‌های اقتصادی ژاپن یازده بحران بیش از یک‌ماهه را بررسی کرده و نتیجه گرفته ین در همهٔ بحران‌ها تقویت نشده است؛ ین زمانی امن عمل کرده که بحران ماهیت مالی داشته و سلامت نظام مالی ژاپن حفظ شده بوده، و در رخدادهای ژئوپلیتیک اخیر تقویت پایدار آن دیده نشده است.",
+      "دربارهٔ طلا، Baur و Lucey (2010) نشان دادند طلا به‌طور متوسط پوشش سهام و در شرایط حدی بازار سهام پناهگاه است، اما این ویژگی پناهگاهی کوتاه‌عمر است. تجربهٔ این هفته، یعنی افت طلا هم‌زمان با جهش نفت، یادآور این است که شوک ژئوپلیتیک انرژی‌محور لزوماً همان بحران سهام نیست."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: طبقه‌بندی رژیم پیش از اتکا به پناهگاه",
+     "t": [
+      "گام اول، نوع شوک: آیا شوک مالی است (افت سهام، جهش نوسان، فشار نقدینگی) یا انرژی‌محور و ژئوپلیتیک؟ در شوک انرژی، ارز کشور واردکنندهٔ انرژی ممکن است تضعیف شود.",
+      "گام دوم، تفاوت نرخ بهره: Habib و Stracca نشان دادند اسپرد نرخ نسبت به آمریکا فقط در بحران اخیر معنادار بوده است؛ اکنون با نرخ صفر در سوئیس و انتظار افزایش نرخ در آمریکا، هزینهٔ نگهداری فرانک و ین بالاست.",
+      "گام سوم، ریسک مداخله: MUFG شاخص آسیب‌پذیری مداخله در ین را نزدیک 70 از 100 برآورد کرده، در حالی که پیش از مداخله‌های آوریل و ژوئیهٔ 2026 حدود 75 و 97 بوده است. مداخله می‌تواند رفتار پناهگاهی را با حرکتی سیاستی جایگزین کند.",
+      "گام چهارم، حساسیت تجربی: تغییر ارز را بر تغییر عامل ریسک (نفت، سهام یا نوسان) تقسیم کنید و ببینید علامت و اندازهٔ آن در رژیم جاری با تعریف پناهگاه سازگار است یا نه."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: حساسیت ین، فرانک و طلا به جهش نفت",
+     "t": [
+      "۱) حساسیت هفتگی ین به نفت: تغییر USD/JPY برابر -0.22% و تغییر برنت 12.9% بوده است؛ نسبت آن‌ها -0.017 است. یعنی در برابر هر 1% رشد نفت، دلار تنها حدود 0.017% در برابر ین ضعیف شده؛ رفتاری نزدیک به خنثی، نه پناهگاه قوی.",
+      "۲) فرانک پس از تصمیم بانک ملی سوئیس: حرکت USD/CHF از 0.8529 به 0.8670 یعنی رشد 1.65 درصدی دلار و تضعیف فرانک، با وجود تنش در بازار نفت. اینجا عامل نرخ بهره بر عامل ریسک غلبه کرده است.",
+      "۳) طلا: نسبت تغییر هفتگی طلا (-3.5%) به برنت -0.27 است؛ علامت منفی نشان می‌دهد در این هفته طلا نیز نقش پناهگاه را بازی نکرده است.",
+      "۴) ارزش دلاری یک موقعیت فرضی ین: موجودی فرضی 1,000,000 ین با نرخ 161.684 برابر 6184.90 دلار است. اگر دلار به 160.916، یعنی سطحی که پیش از اعلام تصمیم بانک ژاپن لمس شد، برگردد، ارزش آن 6214.42 دلار می‌شود؛ تنها 0.48% افزایش. اثر پوششی ین در این رژیم کوچک است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "برچسب «ارز امن» ویژگی دائمی نیست. ین و فرانک در بحران‌های مالی بارها تقویت شده‌اند، اما در شوک‌های ژئوپلیتیک انرژی‌محور، نرخ بهره، رابطهٔ مبادله و سیاست بانک مرکزی می‌توانند این رفتار را خنثی یا وارونه کنند.",
+      "ریسک مداخله و برداشته‌شدن ناگهانی سیاست‌ها را نیز در نظر بگیرید؛ برداشتن کف فرانک در برابر یورو، ارزش آن را بیش از 20% بالا برد و بازارها را آشفته کرد. حساسیت‌های هفتگی بالا بر پایهٔ یک هفته داده محاسبه شده و از نظر آماری قابل اتکا نیستند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "نوع شوک را پیش از تحلیل ارز مشخص کنید: مالی یا انرژی‌محور.",
+    "وضعیت خالص دارایی‌های خارجی کشور صادرکنندهٔ ارز را بررسی کنید.",
+    "تفاوت نرخ بهره و هزینهٔ نگهداری موقعیت را محاسبه کنید.",
+    "شاخص‌های ریسک مداخلهٔ بانک مرکزی را دنبال کنید.",
+    "حساسیت ارز به عامل ریسک را در چند پنجرهٔ زمانی تکرار کنید."
+   ],
+   "mistakes": [
+    "فرض اینکه ین در هر بحرانی تقویت می‌شود.",
+    "یکسان‌گرفتن شوک ژئوپلیتیک انرژی‌محور با بحران مالی.",
+    "نادیده‌گرفتن اثر سیاست پولی بر فرانک و ین در کوتاه‌مدت.",
+    "اتکا به ویژگی پناهگاهی طلا در افق بلند، در حالی که این اثر کوتاه‌عمر است."
+   ],
+   "terms": [
+    [
+     "Safe Haven Currency",
+     "ارزی که هنگام افزایش ریسک‌گریزی جهانی برای سبد دارایی‌های پرریسک پوشش ایجاد می‌کند."
+    ],
+    [
+     "Geopolitical Risk Index",
+     "شاخص خبری رویدادهای ژئوپلیتیک نامطلوب و ریسک‌های همراه آن."
+    ],
+    [
+     "Net Foreign Asset Position",
+     "تفاوت دارایی‌ها و بدهی‌های خارجی یک کشور؛ نشانگر آسیب‌پذیری خارجی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "USD/JPY — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "USD/JPY (JPY), source ECB reference rate · Frankfurter (close only): daily close 161.684 on 2026-12-22; change over 1 day: 0.04%; change over 1 week: -0.22%; change over 1 month: 1.64%; change over 1 year: 3.41%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3607.3 on 2026-12-22; change over 1 day: -0.79%; change over 1 week: -3.5%; change over 1 month: 2.61%; change over 1 year: -17.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Brent crude oil — Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Brent crude oil (USD/bbl), source Brent crude oil · Yahoo Finance: daily close 93.9 on 2026-12-22; change over 1 day: 3.63%; change over 1 week: 12.9%; change over 1 month: 1.44%; change over 1 year: 55.28%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Brent rises 6.2% in week to Dec 18 after tanker attacks",
+   "url": "https://nationthailand.com/news/world/40074805",
+   "publisher": "Nation Thailand",
+   "date": "2026-12-18",
+   "excerpt": "Brent crude gained 6.2% over the week ending December 18 to settle at US$90.02 a barrel. ... Brent had touched a four-month low of US$82.61 a barrel on December 15. ... West Texas Intermediate for January delivery fell 26 US cents, or 0.32%, to US$81.25 a barrel. ... Iran struck at least eight tankers—six carrying crude—in a single 24-hour period.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Japan's yen continues slide, nearing low that triggered intervention",
+   "url": "https://www.aljazeera.com/economy/2026/12/16/japans-yen-continues-slide-nearing-low-that-triggered-intervention",
+   "publisher": "Al Jazeera",
+   "date": "2026-12-16",
+   "excerpt": "the yen fell to below 162 per dollar on Wednesday ... the yen sank below 163 per dollar in July ... Japan and the US coordinated the purchase of more than 15 trillion yen (worth about $96bn)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "SNB rate decision December 2026: hold at 0 percent, watchful on inflation",
+   "url": "https://www.babypips.com/news/headline-snb-rate-decision-december-2026-hold-0-percent-watchful-inflation",
+   "publisher": "BabyPips",
+   "date": "2026-12-10",
+   "excerpt": "The Swiss National Bank (SNB) held its policy rate at 0% on Thursday, matching market expectations. … Swiss inflation rose to 1.4% in November from 0.8% in August, still inside the SNB's 0% to 2% price-stability range. … The SNB lifted its 2027 and 2028 projections to 0.9% from 0.8% and kept 2026 at 0.7%. … USD/CHF rose from 0.8529 just before the release to about 0.8586 by 8:15 AM ET, and a higher reading means a weaker franc. … EUR/CHF climbed too, to about 0.9340 by around 6:15 AM ET, which suggests the selling centered on the franc itself. … willing to be active in the foreign exchange market as necessary.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Swiss Franc gains as US Dollar loses despite hawkish Fed signals",
+   "url": "https://fxstreet.com/news/swiss-franc-gains-as-us-dollar-loses-despite-hawkish-fed-signals-202612210548",
+   "publisher": "FXStreet",
+   "date": "2026-12-21",
+   "excerpt": "USD/CHF pares its recent gains from the previous trading day, hovering around 0.8670 during Asian hours on Monday. ... CME FedWatch data indicates markets price in roughly an 83.8% chance of another hike in January. ... The Swiss National Bank (SNB) remains an outlier with its policy rate unchanged at 0%. ... The peg was abruptly removed, resulting in a more than 20% increase in the Franc's value, causing a turmoil in markets.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "web",
+   "title": "To What Extent is Yen a Safe Haven Currency?",
+   "url": "https://www.jcer.or.jp/english/to-what-extent-is-yen-a-safe-haven-currency",
+   "publisher": "Japan Center for Economic Research (Jun Saito)",
+   "date": "2026-12-17",
+   "excerpt": "major crises that lasted for more than a month are the following eleven. ... Yen does not appreciate in all of the crises identified. ... Persistent appreciation of the yen was not observed when these incidents took place ... Japanese yen had not functioned as a safe haven currency at all times. ... It did, when the crisis is of financial nature, as long as the soundness of the Japanese financial system stayed intact.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Safe Haven Currencies",
+   "url": "https://econpapers.repec.org/RePEc:oup:revfin:v:14:y:2010:i:3:p:385-407",
+   "publisher": "Review of Finance",
+   "date": "2010-07-01",
+   "excerpt": "The Swiss franc and the Japanese yen ... appreciate against the US dollar when US stock prices decrease ... US bond prices and FX volatility increase.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Getting beyond carry trade: What makes a safe haven currency?",
+   "url": "https://ideas.repec.org/a/eee/inecon/v87y2012i1p50-64.html",
+   "publisher": "Elsevier (IDEAS/RePEc)",
+   "date": "2012",
+   "excerpt": "which are those currencies that provide an hedge for a reference portfolio of risky assets ... the net foreign asset position, an indicator of external vulnerability ... whether currencies have been a good hedge in the past ... the currencies of large, less financially open economies are a good hedge against global risk aversion shocks ... the level of the interest rate spread vs. the US is significant only during the latest crisis ... the importance of the fundamentals is stronger during crisis times",
+   "authors": "Maurizio M. Habib, Livio Stracca",
+   "venue": "Journal of International Economics 87(1), 50-64",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Measuring Geopolitical Risk",
+   "url": "https://www.aeaweb.org/doi/10.1257/aer.20191823",
+   "publisher": "American Economic Association",
+   "date": "2022",
+   "excerpt": "We present a news-based measure of adverse geopolitical events and associated risks. ... Higher geopolitical risk foreshadows lower investment and employment ... is associated with higher disaster probability and larger downside risks.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Is Gold a Hedge or a Safe Haven? An Analysis of Stocks, Bonds and Gold",
+   "url": "https://doi.org/10.1111/j.1540-6288.2010.00244.x",
+   "publisher": "Wiley",
+   "date": "2010-05-01",
+   "excerpt": "constant and time-varying relationships between gold returns and stock and bond returns ... gold is a hedge against stocks on average and a safe haven in extreme stock market conditions ... the safe haven property is short-lived.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "news",
+   "title": "Japanese Yen: Dollar vulnerable to intervention-driven reversal – MUFG",
+   "url": "https://fxstreet.com/news/japanese-yen-dollar-vulnerable-to-intervention-driven-reversal-mufg-202612211153",
+   "publisher": "FXStreet (MUFG, Derek Halpenny and Abdul-Ahad Lockhart)",
+   "date": "2026-12-21",
+   "excerpt": "one-month USD/JPY implied volatility and relative downside option skew ... with 1-month USD/JPY near the bottom of its historical range ... The bank's intervention vulnerability index stands near 70 out of 100 ... Ahead of the April and July 2026 interventions, our vulnerability index stood at approximately 75 and 97, respectively. ... leveraged-fund JPY short positioning at the 87th and 99th percentiles of its rolling historical distribution ... compared with just the 38th percentile currently",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  },
+  {
+   "kind": "news",
+   "title": "Tokyo's rate hike barely moved yen or stocks",
+   "url": "https://nai500.com/blog/2026/12/tokyo-s-rate-hike-barely-moved-yen-or-stocks/",
+   "publisher": "nai500",
+   "date": "2026-12-18",
+   "excerpt": "The Bank of Japan lifted its policy rate by 25 basis points to 1.50%, the highest since 1995, after a 7-2 vote. USD/JPY had earlier touched about 160.916 before the yen pared gains to around 161.40 after the announcement. the 10-year JGB yield rose 3.41 basis points to 2.6939% as of 12:22 p.m. KST on Dec. 18.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 15
+  }
+ ],
+ "words": 1055,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 69,
+ "queue_by": "omid",
+ "publish_at": "2027-05-12T08:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "USDJPY",
+    "name": "USD/JPY",
+    "unit": "JPY",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      162.436
+     ],
+     [
+      "2026-07-01",
+      162.708
+     ],
+     [
+      "2026-07-02",
+      161.584
+     ],
+     [
+      "2026-07-03",
+      161.146
+     ],
+     [
+      "2026-07-06",
+      162.339
+     ],
+     [
+      "2026-07-07",
+      161.891
+     ],
+     [
+      "2026-07-08",
+      162.487
+     ],
+     [
+      "2026-07-09",
+      162.414
+     ],
+     [
+      "2026-07-10",
+      161.872
+     ],
+     [
+      "2026-07-13",
+      162.141
+     ],
+     [
+      "2026-07-14",
+      162.218
+     ],
+     [
+      "2026-07-15",
+      162.388
+     ],
+     [
+      "2026-07-16",
+      162.196
+     ],
+     [
+      "2026-07-17",
+      162.352
+     ],
+     [
+      "2026-07-20",
+      162.384
+     ],
+     [
+      "2026-07-21",
+      162.743
+     ],
+     [
+      "2026-07-22",
+      163.07
+     ],
+     [
+      "2026-07-23",
+      163.474
+     ],
+     [
+      "2026-07-24",
+      163.822
+     ],
+     [
+      "2026-07-27",
+      163.64
+     ],
+     [
+      "2026-07-28",
+      163.913
+     ],
+     [
+      "2026-07-29",
+      163.682
+     ],
+     [
+      "2026-07-30",
+      162.94
+     ],
+     [
+      "2026-07-31",
+      160.235
+     ],
+     [
+      "2026-08-03",
+      156.68
+     ],
+     [
+      "2026-08-04",
+      157.412
+     ],
+     [
+      "2026-08-05",
+      157.59
+     ],
+     [
+      "2026-08-06",
+      157.832
+     ],
+     [
+      "2026-08-07",
+      158.336
+     ],
+     [
+      "2026-08-10",
+      158.641
+     ],
+     [
+      "2026-08-11",
+      159.203
+     ],
+     [
+      "2026-08-12",
+      159.091
+     ],
+     [
+      "2026-08-13",
+      159.329
+     ],
+     [
+      "2026-08-14",
+      159.013
+     ],
+     [
+      "2026-08-17",
+      159.225
+     ],
+     [
+      "2026-08-18",
+      159.701
+     ],
+     [
+      "2026-08-19",
+      159.087
+     ],
+     [
+      "2026-08-20",
+      158.762
+     ],
+     [
+      "2026-08-21",
+      158.697
+     ],
+     [
+      "2026-08-24",
+      159.122
+     ],
+     [
+      "2026-08-25",
+      159.235
+     ],
+     [
+      "2026-08-26",
+      159.071
+     ],
+     [
+      "2026-08-27",
+      159.39
+     ],
+     [
+      "2026-08-28",
+      159.684
+     ],
+     [
+      "2026-08-31",
+      159.727
+     ],
+     [
+      "2026-09-01",
+      160.164
+     ],
+     [
+      "2026-09-02",
+      159.596
+     ],
+     [
+      "2026-09-03",
+      156.014
+     ],
+     [
+      "2026-09-04",
+      156.247
+     ],
+     [
+      "2026-09-07",
+      154.75
+     ],
+     [
+      "2026-09-08",
+      154.297
+     ],
+     [
+      "2026-09-09",
+      153.27
+     ],
+     [
+      "2026-09-10",
+      154.175
+     ],
+     [
+      "2026-09-11",
+      154.037
+     ],
+     [
+      "2026-09-14",
+      154.549
+     ],
+     [
+      "2026-09-15",
+      155.005
+     ],
+     [
+      "2026-09-16",
+      155.049
+     ],
+     [
+      "2026-09-17",
+      155.692
+     ],
+     [
+      "2026-09-18",
+      157.888
+     ],
+     [
+      "2026-09-21",
+      157.267
+     ],
+     [
+      "2026-09-22",
+      157.175
+     ],
+     [
+      "2026-09-23",
+      157.918
+     ],
+     [
+      "2026-09-24",
+      158.855
+     ],
+     [
+      "2026-09-25",
+      157.59
+     ],
+     [
+      "2026-09-28",
+      156.882
+     ],
+     [
+      "2026-09-29",
+      157.12
+     ],
+     [
+      "2026-09-30",
+      156.997
+     ],
+     [
+      "2026-10-01",
+      157.984
+     ],
+     [
+      "2026-10-02",
+      157.675
+     ],
+     [
+      "2026-10-05",
+      158.229
+     ],
+     [
+      "2026-10-06",
+      158.089
+     ],
+     [
+      "2026-10-07",
+      158.227
+     ],
+     [
+      "2026-10-08",
+      158.278
+     ],
+     [
+      "2026-10-09",
+      158.255
+     ],
+     [
+      "2026-10-12",
+      158.599
+     ],
+     [
+      "2026-10-13",
+      158.125
+     ],
+     [
+      "2026-10-14",
+      158.455
+     ],
+     [
+      "2026-10-15",
+      157.976
+     ],
+     [
+      "2026-10-16",
+      158.02
+     ],
+     [
+      "2026-10-19",
+      158.245
+     ],
+     [
+      "2026-10-20",
+      158.128
+     ],
+     [
+      "2026-10-21",
+      157.878
+     ],
+     [
+      "2026-10-22",
+      157.046
+     ],
+     [
+      "2026-10-23",
+      156.803
+     ],
+     [
+      "2026-10-26",
+      157.445
+     ],
+     [
+      "2026-10-27",
+      157.821
+     ],
+     [
+      "2026-10-28",
+      157.963
+     ],
+     [
+      "2026-10-29",
+      158.059
+     ],
+     [
+      "2026-10-30",
+      157.25
+     ],
+     [
+      "2026-11-02",
+      157.899
+     ],
+     [
+      "2026-11-03",
+      158.288
+     ],
+     [
+      "2026-11-04",
+      158.25
+     ],
+     [
+      "2026-11-05",
+      158.455
+     ],
+     [
+      "2026-11-06",
+      158.325
+     ],
+     [
+      "2026-11-09",
+      157.947
+     ],
+     [
+      "2026-11-10",
+      158.177
+     ],
+     [
+      "2026-11-11",
+      159.234
+     ],
+     [
+      "2026-11-12",
+      159.697
+     ],
+     [
+      "2026-11-13",
+      159.998
+     ],
+     [
+      "2026-11-16",
+      159.597
+     ],
+     [
+      "2026-11-17",
+      159.296
+     ],
+     [
+      "2026-11-18",
+      159.418
+     ],
+     [
+      "2026-11-19",
+      159.971
+     ],
+     [
+      "2026-11-20",
+      158.644
+     ],
+     [
+      "2026-11-23",
+      159.073
+     ],
+     [
+      "2026-11-24",
+      159.071
+     ],
+     [
+      "2026-11-25",
+      159.323
+     ],
+     [
+      "2026-11-26",
+      159.262
+     ],
+     [
+      "2026-11-27",
+      159.542
+     ],
+     [
+      "2026-11-30",
+      159.638
+     ],
+     [
+      "2026-12-01",
+      159.87
+     ],
+     [
+      "2026-12-02",
+      161.358
+     ],
+     [
+      "2026-12-03",
+      160.349
+     ],
+     [
+      "2026-12-04",
+      161.05
+     ],
+     [
+      "2026-12-07",
+      160.433
+     ],
+     [
+      "2026-12-08",
+      160.658
+     ],
+     [
+      "2026-12-09",
+      161.195
+     ],
+     [
+      "2026-12-10",
+      161.198
+     ],
+     [
+      "2026-12-11",
+      161.201
+     ],
+     [
+      "2026-12-14",
+      161.865
+     ],
+     [
+      "2026-12-15",
+      162.042
+     ],
+     [
+      "2026-12-16",
+      162.014
+     ],
+     [
+      "2026-12-17",
+      161.189
+     ],
+     [
+      "2026-12-18",
+      161.5
+     ],
+     [
+      "2026-12-21",
+      161.623
+     ],
+     [
+      "2026-12-22",
+      161.684
+     ]
+    ]
+   },
+   {
+    "id": "GOLD",
+    "name": "Gold (ounce)",
+    "unit": "USD/oz",
+    "source": "COMEX gold futures · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/GC%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      4047.6
+     ],
+     [
+      "2026-06-25",
+      4096.3
+     ],
+     [
+      "2026-06-28",
+      4038.9
+     ],
+     [
+      "2026-06-29",
+      4038.5
+     ],
+     [
+      "2026-06-30",
+      4082.4
+     ],
+     [
+      "2026-07-01",
+      4125.7
+     ],
+     [
+      "2026-07-05",
+      4167.5
+     ],
+     [
+      "2026-07-06",
+      4157.4
+     ],
+     [
+      "2026-07-07",
+      4082.4
+     ],
+     [
+      "2026-07-08",
+      4140.8
+     ],
+     [
+      "2026-07-09",
+      4113.7
+     ],
+     [
+      "2026-07-12",
+      4005.7
+     ],
+     [
+      "2026-07-13",
+      4069.7
+     ],
+     [
+      "2026-07-14",
+      4051.8
+     ],
+     [
+      "2026-07-15",
+      3992.1
+     ],
+     [
+      "2026-07-16",
+      4018.8
+     ],
+     [
+      "2026-07-19",
+      4015.9
+     ],
+     [
+      "2026-07-20",
+      4076.4
+     ],
+     [
+      "2026-07-21",
+      4151.9
+     ],
+     [
+      "2026-07-22",
+      4050.2
+     ],
+     [
+      "2026-07-23",
+      4070.8
+     ],
+     [
+      "2026-07-26",
+      4077.0
+     ],
+     [
+      "2026-07-27",
+      4038.7
+     ],
+     [
+      "2026-07-28",
+      4036.3
+     ],
+     [
+      "2026-07-29",
+      4100.1
+     ],
+     [
+      "2026-07-30",
+      4107.0
+     ],
+     [
+      "2026-08-02",
+      4090.5
+     ],
+     [
+      "2026-08-03",
+      4152.6
+     ],
+     [
+      "2026-08-04",
+      4305.2
+     ],
+     [
+      "2026-08-05",
+      4299.6
+     ],
+     [
+      "2026-08-06",
+      4399.7
+     ],
+     [
+      "2026-08-09",
+      4419.7
+     ],
+     [
+      "2026-08-10",
+      4441.1
+     ],
+     [
+      "2026-08-11",
+      4467.5
+     ],
+     [
+      "2026-08-12",
+      4420.4
+     ],
+     [
+      "2026-08-13",
+      4437.3
+     ],
+     [
+      "2026-08-16",
+      4473.7
+     ],
+     [
+      "2026-08-17",
+      4420.6
+     ],
+     [
+      "2026-08-18",
+      4545.3
+     ],
+     [
+      "2026-08-19",
+      4571.4
+     ],
+     [
+      "2026-08-20",
+      4680.6
+     ],
+     [
+      "2026-08-23",
+      4697.8
+     ],
+     [
+      "2026-08-24",
+      4694.5
+     ],
+     [
+      "2026-08-25",
+      4653.3
+     ],
+     [
+      "2026-08-26",
+      4664.0
+     ],
+     [
+      "2026-08-27",
+      4529.9
+     ],
+     [
+      "2026-08-30",
+      4481.5
+     ],
+     [
+      "2026-08-31",
+      4396.4
+     ],
+     [
+      "2026-09-01",
+      4414.6
+     ],
+     [
+      "2026-09-02",
+      4539.9
+     ],
+     [
+      "2026-09-03",
+      4476.6
+     ],
+     [
+      "2026-09-07",
+      4439.0
+     ],
+     [
+      "2026-09-08",
+      4460.7
+     ],
+     [
+      "2026-09-09",
+      4407.3
+     ],
+     [
+      "2026-09-10",
+      4408.9
+     ],
+     [
+      "2026-09-13",
+      4351.9
+     ],
+     [
+      "2026-09-14",
+      4332.8
+     ],
+     [
+      "2026-09-15",
+      4387.5
+     ],
+     [
+      "2026-09-16",
+      4399.7
+     ],
+     [
+      "2026-09-17",
+      4424.9
+     ],
+     [
+      "2026-09-20",
+      4383.9
+     ],
+     [
+      "2026-09-21",
+      4376.4
+     ],
+     [
+      "2026-09-22",
+      4318.4
+     ],
+     [
+      "2026-09-23",
+      4298.0
+     ],
+     [
+      "2026-09-24",
+      4321.2
+     ],
+     [
+      "2026-09-27",
+      4168.4
+     ],
+     [
+      "2026-09-28",
+      4179.7
+     ],
+     [
+      "2026-09-29",
+      4186.7
+     ],
+     [
+      "2026-09-30",
+      4202.3
+     ],
+     [
+      "2026-10-01",
+      4162.3
+     ],
+     [
+      "2026-10-04",
+      4156.8
+     ],
+     [
+      "2026-10-05",
+      4187.1
+     ],
+     [
+      "2026-10-06",
+      4140.7
+     ],
+     [
+      "2026-10-07",
+      4157.0
+     ],
+     [
+      "2026-10-08",
+      4216.3
+     ],
+     [
+      "2026-10-11",
+      4190.6
+     ],
+     [
+      "2026-10-12",
+      4177.3
+     ],
+     [
+      "2026-10-13",
+      4107.9
+     ],
+     [
+      "2026-10-14",
+      4170.1
+     ],
+     [
+      "2026-10-15",
+      4181.1
+     ],
+     [
+      "2026-10-18",
+      4160.1
+     ],
+     [
+      "2026-10-19",
+      4142.6
+     ],
+     [
+      "2026-10-20",
+      4150.0
+     ],
+     [
+      "2026-10-21",
+      4060.4
+     ],
+     [
+      "2026-10-22",
+      4007.9
+     ],
+     [
+      "2026-10-25",
+      4038.4
+     ],
+     [
+      "2026-10-26",
+      4074.6
+     ],
+     [
+      "2026-10-27",
+      4051.6
+     ],
+     [
+      "2026-10-28",
+      4031.4
+     ],
+     [
+      "2026-10-29",
+      3898.9
+     ],
+     [
+      "2026-11-02",
+      3969.6
+     ],
+     [
+      "2026-11-03",
+      3940.4
+     ],
+     [
+      "2026-11-04",
+      4073.0
+     ],
+     [
+      "2026-11-05",
+      4113.5
+     ],
+     [
+      "2026-11-06",
+      4074.9
+     ],
+     [
+      "2026-11-09",
+      4114.5
+     ],
+     [
+      "2026-11-10",
+      4030.2
+     ],
+     [
+      "2026-11-11",
+      4000.5
+     ],
+     [
+      "2026-11-12",
+      3885.3
+     ],
+     [
+      "2026-11-13",
+      3886.3
+     ],
+     [
+      "2026-11-16",
+      3853.0
+     ],
+     [
+      "2026-11-17",
+      3864.2
+     ],
+     [
+      "2026-11-18",
+      3741.9
+     ],
+     [
+      "2026-11-19",
+      3685.5
+     ],
+     [
+      "2026-11-20",
+      3515.4
+     ],
+     [
+      "2026-11-23",
+      3651.4
+     ],
+     [
+      "2026-11-24",
+      3561.9
+     ],
+     [
+      "2026-11-25",
+      3535.8
+     ],
+     [
+      "2026-11-27",
+      3639.6
+     ],
+     [
+      "2026-11-30",
+      3665.8
+     ],
+     [
+      "2026-12-01",
+      3627.7
+     ],
+     [
+      "2026-12-02",
+      3679.5
+     ],
+     [
+      "2026-12-03",
+      3770.9
+     ],
+     [
+      "2026-12-04",
+      3783.3
+     ],
+     [
+      "2026-12-07",
+      3784.8
+     ],
+     [
+      "2026-12-08",
+      3797.1
+     ],
+     [
+      "2026-12-09",
+      3801.8
+     ],
+     [
+      "2026-12-10",
+      3745.8
+     ],
+     [
+      "2026-12-11",
+      3743.7
+     ],
+     [
+      "2026-12-14",
+      3689.6
+     ],
+     [
+      "2026-12-15",
+      3738.1
+     ],
+     [
+      "2026-12-16",
+      3638.8
+     ],
+     [
+      "2026-12-17",
+      3734.6
+     ],
+     [
+      "2026-12-18",
+      3677.9
+     ],
+     [
+      "2026-12-21",
+      3635.9
+     ],
+     [
+      "2026-12-22",
+      3607.3
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}

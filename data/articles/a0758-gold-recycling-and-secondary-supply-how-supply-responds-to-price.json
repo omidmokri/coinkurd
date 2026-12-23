@@ -1,0 +1,1556 @@
+{
+ "slug": "a0758-gold-recycling-and-secondary-supply-how-supply-responds-to-price",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:54:54+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "GOLD",
+  "SILVER"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-22",
+   "close": 3607.3,
+   "chg_1d": -0.79,
+   "chg_1w": -3.5,
+   "chg_1m": 2.61,
+   "chg_1y": -17.78,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "SILVER",
+   "name": "Silver (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-22",
+   "close": 40.977,
+   "chg_1d": -2.26,
+   "chg_1w": -4.57,
+   "chg_1m": -0.14,
+   "chg_1y": -38.7,
+   "source": "COMEX silver futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/SI%3DF/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   [
+    [
+     6,
+     8
+    ],
+    [
+     9
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     8
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     6
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     4,
+     9
+    ],
+    [
+     1,
+     8,
+     4
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   [
+    [
+     8,
+     9
+    ],
+    [
+     8
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    6
+   ],
+   [
+    8
+   ],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "314 ÷ 1369 × 100",
+      "result": "22.94",
+      "given": {}
+     },
+     {
+      "expr": "314 ÷ 1071 × 100",
+      "result": "29.32",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "-17.78 × 0.6",
+      "result": "-10.67",
+      "given": {}
+     },
+     {
+      "expr": "314 × (1 - 10.67 ÷ 100)",
+      "result": "280.5",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "314 ÷ 313",
+      "result": "1.003",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "314 × 32150.7 × 3607.3 ÷ 1000000000",
+      "result": "36.42",
+      "given": {
+       "troy ounces per tonne (conversion)": 32150.7,
+       "one billion": 1000000000
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "بازیافت طلا و عرضه ثانویه: پاسخ عرضه به افت و خیز قیمت",
+   "dek": "درک کنید که چرا بازیافت، سریع‌ترین و پرنوسان‌ترین جزء عرضهٔ طلاست: با داده‌های فصل سوم 2026 و برآوردهای کشش قیمتی، بیاموزید پاسخ عرضهٔ ثانویه به افت و خیز قیمت را چگونه کمّی و با عرضهٔ معدنی مقایسه کنید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: افت قیمت و بازیافت در کف سه‌ساله",
+     "t": [
+      "قیمت آتی طلا در 22 دسامبر 2026 در 3607.3 دلار بسته شد؛ تغییر یک‌هفته‌ای آن −3.5% و تغییر یک‌ساله −17.78% است و نقره نیز در یک هفته −4.57% تغییر کرده است. یک روز پیش‌تر، طلای نقدی با افت 0.9% به 3625.57 دلار رسید، هم‌زمان با بالا رفتن بازده اوراق ده‌سالهٔ آمریکا به بالای 5% و احتمال 85% افزایش 25 واحد پایه‌ای نرخ در ژانویه.",
+      "در سمت عرضه، شورای جهانی طلا گزارش داد حجم بازیافت در فصل سوم 2026 با افت 8% سالانه به 314 تن رسید که کمترین سطح سه سال اخیر است، در حالی که تولید معدن با رشد 3% به رکورد فصلی 1071 تن رسید و کل عرضه با افت 1% به 1369 تن محدود شد."
+     ]
+    },
+    {
+     "h": "مفهوم: عرضهٔ ثانویه به‌عنوان ذخیرهٔ «نزدیک به بازار»",
+     "t": [
+      "طلای بازیافتی، طلای کهنه‌ای است که در ازای پول نقد فروخته می‌شود؛ حدود 90% آن طلای پرارزش مانند زیورآلات و حدود 10% ضایعات صنعتی است. برخلاف معدن که به گفتهٔ همان بررسی به‌طور میانگین 17 سال تا تولید زمان می‌برد، این عرضه از موجودی روی زمین می‌آید و می‌تواند ظرف چند هفته به بازار برسد.",
+      "محرک اصلی حجم ضایعات قیمت طلاست و بازیافت بیشتر «پذیرندهٔ قیمت» است تا «سازندهٔ قیمت». با این حال، در بازارهای محلی، بازیافت قوی همراه با تقاضای ضعیف می‌تواند قیمت داخلی را به زیر قیمت جهانی ببرد؛ نمونه‌اش جهش ضایعات در بحران ارزی 2016 مصر بود.",
+      "عرضهٔ ثانویه را با دو متغیر جدا تحلیل کنید: تغییر قیمت (اثر کوتاه‌مدت) و فشار مالی خانوارها یا بحران ارزی (اثر مستقل از قیمت)."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: کشش مثبت، اما گذرا",
+     "t": [
+      "برآورد گروه مشاوران بوستون نشان می‌دهد به ازای هر 1% افزایش قیمت در یک سال، عرضهٔ طلای بازیافتی 0.6% بالا می‌رود؛ اما اگر قیمت در سطح بالاتر ثابت بماند، این افزایش در سال بعد برمی‌گردد. پس از کنترل بحران‌های بزرگ اقتصادی، تغییر قیمت حدود 75% از تغییرات سالانهٔ بازیافت را توضیح می‌دهد؛ اثر قیمت «فوری اما موقت» است، چون جهش قیمت ذخیرهٔ نزدیک به بازار را تخلیه می‌کند. اوج تاریخی 1728 تن و سهم 42% از کل عرضه نیز در همین منطق رخ داد.",
+      "سهم بازیافت از عرضه در دورهٔ 2010 تا 2021 به‌طور میانگین 28% بود؛ در 2012 به کمی بیش از 35% رسید و کمترین سهم سالانه در 2018 کمی کمتر از 24% بود.",
+      "در سمت مقابل، الگوی جهانی برای ساخت زیورآلات کششی منفی برآورد می‌کند؛ یعنی 10% افزایش قیمت واقعی، با ثبات سایر شرایط، ساخت زیورآلات را 8.7% کاهش می‌دهد. پژوهش داده‌های تابلویی نیز نشان می‌دهد عوامل تقاضای فیزیکی طلا با عوامل تقاضای سبدی متفاوت است. بنابراین صعود قیمت هم‌زمان عرضهٔ ثانویه را بالا و تقاضای زیورآلات را پایین می‌آورد.",
+      "مقایسه با فلزات صنعتی آموزنده است: مدل اقتصادسنجی عرضهٔ مس بازیافتی وابستگی محدودی به قیمت مس یافت و برای افزایش بازیافت، مشوق‌هایی چون یارانه، مالیات یا محرک قیمتی را بررسی کرد. طلا به دلیل ارزش بالای هر گرم و ذخیرهٔ خانگی، رفتاری متفاوت و حساس‌تر به قیمت دارد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: از تغییر قیمت تا تغییر تناژ",
+     "t": [
+      "تغییر سالانهٔ قیمت را در کشش برآوردی ضرب کنید تا جهت و اندازهٔ تقریبی تغییر بازیافت به دست آید؛ سپس اثر برگشتی سال بعد را لحاظ کنید.",
+      "قیمت را به پول محلی بسنجید: در هند میانگین قیمت داخلی در فصل سوم حدود 45% بالاتر از سال قبل بود و بازیافت 19 تن یا حدود 14% کل عرضهٔ آن بازار را تشکیل داد.",
+      "رفتار تعویض را جدا کنید: سهم خانوارهای هندی که تعویض زیور کهنه برای تأمین خرید تازه را در نظر داشتند از 70% به 76% رسید؛ این طلا بازیافت می‌شود اما لزوماً عرضهٔ خالص تازه نمی‌سازد.",
+      "شاخص فشار محلی (تخفیف قیمت داخلی نسبت به قیمت جهانی) را به‌عنوان نشانهٔ هجوم ضایعات دنبال کنید."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: بازیافت پس از افت 17.78 درصدی سالانه",
+     "t": [
+      "گام 1، سهم بازیافت در فصل سوم: 314 تن از 1369 تن یعنی 22.94% کل عرضه، که پایین‌تر از میانگین 28% دورهٔ 2010 تا 2021 است؛ نسبت بازیافت به تولید معدن نیز 29.32% است.",
+      "گام 2، کشش قیمتی: با تغییر سالانهٔ −17.78% قیمت و کشش 0.6، تغییر تقریبی بازیافت −10.67% است. اگر این نسبت به پایهٔ 314 تنی فصل سوم اعمال شود، عرضهٔ فصلی بازیافت به حدود 280.5 تن می‌رسد؛ این یک برآورد آموزشی است، نه پیش‌بینی.",
+      "گام 3، مقایسه با تقاضا: مصرف جهانی زیورآلات در همان فصل با افت 17% به 313 تن رسید؛ نسبت بازیافت به مصرف زیورآلات 1.003 است، یعنی تقریباً هر تن طلای تازه در زیورآلات با یک تن طلای کهنه که به بازار برگشته جبران شده است.",
+      "گام 4، مقیاس دلاری: با قیمت 3607.3 دلار برای هر اونس و ضریب تبدیل 32150.7 اونس تروا در هر تن، 314 تن بازیافت معادل حدود 36.42 میلیارد دلار است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "کشش 0.6 یک برآورد سالانه از داده‌های گذشته است؛ بحران‌های ارزی و فشار مالی خانوار می‌توانند بازیافت را مستقل از قیمت جهانی بالا ببرند و ضریب را در هر دوره تغییر دهند.",
+      "اثر قیمت گذراست؛ برون‌یابی یک فصل افت بازیافت به کل سال، یا فرض اینکه هر صعود قیمت همیشه همان پاسخ را می‌گیرد، خطای رایجی است. همچنین داده‌های بازیافت برآوردی‌اند و در گزارش‌های بعدی بازنگری می‌شوند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "تغییر سالانهٔ قیمت را هم به دلار و هم به پول محلی بازارهای اصلی بسنجید.",
+    "سهم بازیافت از کل عرضه را با میانگین بلندمدت مقایسه کنید.",
+    "اثر برگشتی سال بعد را در برآورد عرضهٔ ثانویه وارد کنید.",
+    "نشانه‌های فشار مالی یا بحران ارزی در بازارهای مصرف را جدا از قیمت دنبال کنید.",
+    "بازیافت را کنار تقاضای زیورآلات بخوانید، نه به‌تنهایی."
+   ],
+   "mistakes": [
+    "یکی گرفتن عرضهٔ ثانویه و عرضهٔ معدنی؛ اولی در چند هفته و دومی در سال‌ها پاسخ می‌دهد.",
+    "فرض ثابت بودن کشش قیمتی در همهٔ دوره‌ها.",
+    "نادیده گرفتن تعویض زیور کهنه با نو که بازیافت را بالا می‌برد بی‌آنکه عرضهٔ خالص بسازد.",
+    "تفسیر افت یک‌فصلی بازیافت به‌عنوان نشانهٔ کمبود ساختاری عرضه."
+   ],
+   "terms": [
+    [
+     "Recycled Gold (Scrap)",
+     "طلای کهنه، عمدتاً زیورآلات، که در ازای پول نقد فروخته و دوباره پالایش می‌شود."
+    ],
+    [
+     "Near-market Supply",
+     "بخشی از موجودی روی زمین که با تغییر قیمت به‌سرعت قابل فروش است."
+    ],
+    [
+     "Price Elasticity of Supply",
+     "درصد تغییر مقدار عرضه به ازای یک درصد تغییر قیمت."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3607.3 on 2026-12-22; change over 1 day: -0.79%; change over 1 week: -3.5%; change over 1 month: 2.61%; change over 1 year: -17.78%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Silver (ounce) — COMEX silver futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/SI%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Silver (ounce) (USD/oz), source COMEX silver futures · Yahoo Finance: daily close 40.977 on 2026-12-22; change over 1 day: -2.26%; change over 1 week: -4.57%; change over 1 month: -0.14%; change over 1 year: -38.7%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Gold slips to near three-week low as rate-hike bets lift yields",
+   "url": "https://www.khaleejtimes.com/business/gold-slips-to-near-three-week-low-as-rate-hike-bets-lift-yields",
+   "publisher": "Khaleej Times",
+   "date": "2026-12-21",
+   "excerpt": "Monday, 21 December 2026. Spot gold fell 0.9% to $3,625.57 per ounce by 1648 GMT ... spot silver fell 1.8% to $42.13 ... The benchmark 10-year US Treasury yield rose to a near two-week high above 5% ... Traders see an 85% chance of a 25-basis-point US rate hike in January",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "web",
+   "title": "Gold Demand Trends Q3 2026 — Executive summary",
+   "url": "https://www.gold.org/download/file/21338/Executive-summary.pdf",
+   "publisher": "World Gold Council",
+   "date": "2026-11-03",
+   "excerpt": "Total supply edged down 1% to 1,369t; recycling volumes fell 8% y/y to a three-year low of 314t. ... Gold mine production was up 3% y/y to 1,071t – a third quarter record. ... Central bank buying jumped to 321t in Q3, eclipsing recent typical quarterly buying levels ... lifting y-t-d demand to 675t (+6% y/y) ... Gold ETFs reversed course following the Q2 outflows, adding 211t in Q3.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Gold Demand Trends: Q3 2026 — Supply",
+   "url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/supply",
+   "publisher": "World Gold Council",
+   "date": "2026-11-03",
+   "excerpt": "Total supply edged lower despite record third-quarter mine production ... Total gold supply in Q3 fell by 1% y/y to 1,369t. ... Q3’26 mine production increased 3% y/y to 1,071t, a new record high for the third quarter. ... Net producer de-hedging continued in Q3, marking the eleventh successive quarterly decline ... An estimated decline in the outstanding aggregate producer hedge book reduced total supply by 17t ... The Q3 decline will likely reduce outstanding positions from 109t at the end of Q2 to approximately 92t. ... Legacy hedging contracts with agreed prices much lower than the current spot prices ... have impacted margins at a number of operations. ... The continued contraction is consistent with producers having limited appetite to lock in future prices,",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Gold Demand Trends Q3 2026: India focus",
+   "url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-india-focus-q3-2026",
+   "publisher": "World Gold Council",
+   "date": "2026-11-03",
+   "excerpt": "jewellery demand value in Q3 rose 16% y/y to INR1,487bn (US$16bn) and 31% q/q … Domestic prices were firmer, averaging INR148,891/10g, down 1% q/q and up 45% y/y … recycled gold, which is old gold sold for cash, accounted for 19t or around 14% of total supply … Consideration of exchanging old jewellery to fund new purchases rose from 70% to 76% … 77% said they would trade down on purity or carat, compared with 72% in the previous wave",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Gold Demand Trends Q3 2026: Jewellery",
+   "url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/jewellery",
+   "publisher": "World Gold Council",
+   "date": "2026-11-03",
+   "excerpt": "Global gold jewellery consumption fell 17% y/y to 313t, the weakest third quarter in our data series back to 2000 … The value of Q3 demand, meanwhile, edged 2% higher y/y to US$43bn, with y-t-d value up 15% to US$130bn … High prices remained the key constraint on demand in Q3. … High prices continued to dominate the sector, with consumers across most regions opting for lower-carat … Indian gold jewellery consumption fell 20% y/y to 100t, the weakest third quarter since 2020. … the average domestic gold price in Q3’26 was around 45% higher than a year earlier. … Demand slipped just 4% y/y to 7t, although it was 15% lower q/q.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "web",
+   "title": "The Ups and Downs of Gold Recycling",
+   "url": "https://www.bcg.com/publications/2015/metals-mining-cost-efficiency-ups-and-downs-of-gold-recycling",
+   "publisher": "Boston Consulting Group",
+   "date": "2015",
+   "excerpt": "For every 1 percent increase in price in a year, the supply of recycled gold will increase 0.6 percent. ... If the price stabilizes at this higher level, the increase in recycling will reverse in the following year. ... Price changes account for around 75 percent of annual changes in gold recycling once we account for major economic crises. ... Changes in gold price have an immediate but temporary effect. ... a price increase flushes out the near-market supply, a dynamic that does not recur the next year. ... the average development time to production was 17 years ... recycled gold hit a record 1,728 metric tons, accounting for 42 percent of the total gold supply. ... accounts for roughly 90 percent of the total supply of recycled gold. ... makes up the remaining 10 percent",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "web",
+   "title": "Spotlight on Gold Recycling — Chapter 3: Recycling's contribution to supply and importance as a price driver",
+   "url": "https://www.lbma.org.uk/publications/spotlight-on-gold-recycling/chapter-3-recyclings-contribution-to-supply-and-importance-as-a-price-driver",
+   "publisher": "LBMA",
+   "excerpt": "The recycling of gold is a major contributor to supply, averaging 28% of the total in the period 2010-21. ... on an annual basis, it peaked at just over 35% in 2012, while the lowest share was in 2018 at just under 24%. ... the key driver of scrap volumes is the gold price. ... Recycling therefore is much more likely to be a price taker, rather than a price maker. ... Strong recycling, in conjunction with weak demand, can easily push local markets to a discount to the world gold price. ... a surge in scrap during the 2016 currency crisis drove the internal market to a discount.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "web",
+   "title": "The Elasticity of Jewellery Demand (The Alchemist, issue 22)",
+   "url": "https://www.lbma.org.uk/alchemist/issue-22/the-elasticity-of-jewellery-demand",
+   "publisher": "LBMA",
+   "excerpt": "We can conclude from the world model that a 10% rise/fall in the real price of gold, all else constant, would lower/raise jewellery fabrication by 8.7%, given that the price elasticity is -.87. … Indian gold jewellery consumption, specifically, appears to be very price-elastic.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Determinants of the Physical Demand for Gold: Evidence from Panel Data",
+   "url": "https://ideas.repec.org/a/bla/worlde/v31y2008i3p416-436.html",
+   "publisher": "Wiley Blackwell",
+   "date": "2008-03-01",
+   "excerpt": "an input for jewellery … strong cultural valuation of gold itself … determinants of physical demand are less understood … determinants of physical demand differ from those of portfolio demand",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Econometric modeling of recycled copper supply",
+   "url": "https://dspace.mit.edu/entities/publication/10fcfbf7-fe75-491f-bd3e-86eb406238f3",
+   "publisher": "MIT DSpace",
+   "date": "2017",
+   "excerpt": "with limited dependence on copper price ... a recycling policy aimed at increasing recycling through the use of subsidies, taxes or price incentives",
+   "authors": "Xinkai Fu; Stian M. Ueland; Elsa A. Olivetti",
+   "venue": "Resources, Conservation and Recycling 122, 219-226",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 1001,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 758,
+ "queue_by": "editor",
+ "publish_at": "2027-04-27T12:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "GOLD",
+    "name": "Gold (ounce)",
+    "unit": "USD/oz",
+    "source": "COMEX gold futures · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/GC%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      4047.6
+     ],
+     [
+      "2026-06-25",
+      4096.3
+     ],
+     [
+      "2026-06-28",
+      4038.9
+     ],
+     [
+      "2026-06-29",
+      4038.5
+     ],
+     [
+      "2026-06-30",
+      4082.4
+     ],
+     [
+      "2026-07-01",
+      4125.7
+     ],
+     [
+      "2026-07-05",
+      4167.5
+     ],
+     [
+      "2026-07-06",
+      4157.4
+     ],
+     [
+      "2026-07-07",
+      4082.4
+     ],
+     [
+      "2026-07-08",
+      4140.8
+     ],
+     [
+      "2026-07-09",
+      4113.7
+     ],
+     [
+      "2026-07-12",
+      4005.7
+     ],
+     [
+      "2026-07-13",
+      4069.7
+     ],
+     [
+      "2026-07-14",
+      4051.8
+     ],
+     [
+      "2026-07-15",
+      3992.1
+     ],
+     [
+      "2026-07-16",
+      4018.8
+     ],
+     [
+      "2026-07-19",
+      4015.9
+     ],
+     [
+      "2026-07-20",
+      4076.4
+     ],
+     [
+      "2026-07-21",
+      4151.9
+     ],
+     [
+      "2026-07-22",
+      4050.2
+     ],
+     [
+      "2026-07-23",
+      4070.8
+     ],
+     [
+      "2026-07-26",
+      4077.0
+     ],
+     [
+      "2026-07-27",
+      4038.7
+     ],
+     [
+      "2026-07-28",
+      4036.3
+     ],
+     [
+      "2026-07-29",
+      4100.1
+     ],
+     [
+      "2026-07-30",
+      4107.0
+     ],
+     [
+      "2026-08-02",
+      4090.5
+     ],
+     [
+      "2026-08-03",
+      4152.6
+     ],
+     [
+      "2026-08-04",
+      4305.2
+     ],
+     [
+      "2026-08-05",
+      4299.6
+     ],
+     [
+      "2026-08-06",
+      4399.7
+     ],
+     [
+      "2026-08-09",
+      4419.7
+     ],
+     [
+      "2026-08-10",
+      4441.1
+     ],
+     [
+      "2026-08-11",
+      4467.5
+     ],
+     [
+      "2026-08-12",
+      4420.4
+     ],
+     [
+      "2026-08-13",
+      4437.3
+     ],
+     [
+      "2026-08-16",
+      4473.7
+     ],
+     [
+      "2026-08-17",
+      4420.6
+     ],
+     [
+      "2026-08-18",
+      4545.3
+     ],
+     [
+      "2026-08-19",
+      4571.4
+     ],
+     [
+      "2026-08-20",
+      4680.6
+     ],
+     [
+      "2026-08-23",
+      4697.8
+     ],
+     [
+      "2026-08-24",
+      4694.5
+     ],
+     [
+      "2026-08-25",
+      4653.3
+     ],
+     [
+      "2026-08-26",
+      4664.0
+     ],
+     [
+      "2026-08-27",
+      4529.9
+     ],
+     [
+      "2026-08-30",
+      4481.5
+     ],
+     [
+      "2026-08-31",
+      4396.4
+     ],
+     [
+      "2026-09-01",
+      4414.6
+     ],
+     [
+      "2026-09-02",
+      4539.9
+     ],
+     [
+      "2026-09-03",
+      4476.6
+     ],
+     [
+      "2026-09-07",
+      4439.0
+     ],
+     [
+      "2026-09-08",
+      4460.7
+     ],
+     [
+      "2026-09-09",
+      4407.3
+     ],
+     [
+      "2026-09-10",
+      4408.9
+     ],
+     [
+      "2026-09-13",
+      4351.9
+     ],
+     [
+      "2026-09-14",
+      4332.8
+     ],
+     [
+      "2026-09-15",
+      4387.5
+     ],
+     [
+      "2026-09-16",
+      4399.7
+     ],
+     [
+      "2026-09-17",
+      4424.9
+     ],
+     [
+      "2026-09-20",
+      4383.9
+     ],
+     [
+      "2026-09-21",
+      4376.4
+     ],
+     [
+      "2026-09-22",
+      4318.4
+     ],
+     [
+      "2026-09-23",
+      4298.0
+     ],
+     [
+      "2026-09-24",
+      4321.2
+     ],
+     [
+      "2026-09-27",
+      4168.4
+     ],
+     [
+      "2026-09-28",
+      4179.7
+     ],
+     [
+      "2026-09-29",
+      4186.7
+     ],
+     [
+      "2026-09-30",
+      4202.3
+     ],
+     [
+      "2026-10-01",
+      4162.3
+     ],
+     [
+      "2026-10-04",
+      4156.8
+     ],
+     [
+      "2026-10-05",
+      4187.1
+     ],
+     [
+      "2026-10-06",
+      4140.7
+     ],
+     [
+      "2026-10-07",
+      4157.0
+     ],
+     [
+      "2026-10-08",
+      4216.3
+     ],
+     [
+      "2026-10-11",
+      4190.6
+     ],
+     [
+      "2026-10-12",
+      4177.3
+     ],
+     [
+      "2026-10-13",
+      4107.9
+     ],
+     [
+      "2026-10-14",
+      4170.1
+     ],
+     [
+      "2026-10-15",
+      4181.1
+     ],
+     [
+      "2026-10-18",
+      4160.1
+     ],
+     [
+      "2026-10-19",
+      4142.6
+     ],
+     [
+      "2026-10-20",
+      4150.0
+     ],
+     [
+      "2026-10-21",
+      4060.4
+     ],
+     [
+      "2026-10-22",
+      4007.9
+     ],
+     [
+      "2026-10-25",
+      4038.4
+     ],
+     [
+      "2026-10-26",
+      4074.6
+     ],
+     [
+      "2026-10-27",
+      4051.6
+     ],
+     [
+      "2026-10-28",
+      4031.4
+     ],
+     [
+      "2026-10-29",
+      3898.9
+     ],
+     [
+      "2026-11-02",
+      3969.6
+     ],
+     [
+      "2026-11-03",
+      3940.4
+     ],
+     [
+      "2026-11-04",
+      4073.0
+     ],
+     [
+      "2026-11-05",
+      4113.5
+     ],
+     [
+      "2026-11-06",
+      4074.9
+     ],
+     [
+      "2026-11-09",
+      4114.5
+     ],
+     [
+      "2026-11-10",
+      4030.2
+     ],
+     [
+      "2026-11-11",
+      4000.5
+     ],
+     [
+      "2026-11-12",
+      3885.3
+     ],
+     [
+      "2026-11-13",
+      3886.3
+     ],
+     [
+      "2026-11-16",
+      3853.0
+     ],
+     [
+      "2026-11-17",
+      3864.2
+     ],
+     [
+      "2026-11-18",
+      3741.9
+     ],
+     [
+      "2026-11-19",
+      3685.5
+     ],
+     [
+      "2026-11-20",
+      3515.4
+     ],
+     [
+      "2026-11-23",
+      3651.4
+     ],
+     [
+      "2026-11-24",
+      3561.9
+     ],
+     [
+      "2026-11-25",
+      3535.8
+     ],
+     [
+      "2026-11-27",
+      3639.6
+     ],
+     [
+      "2026-11-30",
+      3665.8
+     ],
+     [
+      "2026-12-01",
+      3627.7
+     ],
+     [
+      "2026-12-02",
+      3679.5
+     ],
+     [
+      "2026-12-03",
+      3770.9
+     ],
+     [
+      "2026-12-04",
+      3783.3
+     ],
+     [
+      "2026-12-07",
+      3784.8
+     ],
+     [
+      "2026-12-08",
+      3797.1
+     ],
+     [
+      "2026-12-09",
+      3801.8
+     ],
+     [
+      "2026-12-10",
+      3745.8
+     ],
+     [
+      "2026-12-11",
+      3743.7
+     ],
+     [
+      "2026-12-14",
+      3689.6
+     ],
+     [
+      "2026-12-15",
+      3738.1
+     ],
+     [
+      "2026-12-16",
+      3638.8
+     ],
+     [
+      "2026-12-17",
+      3734.6
+     ],
+     [
+      "2026-12-18",
+      3677.9
+     ],
+     [
+      "2026-12-21",
+      3635.9
+     ],
+     [
+      "2026-12-22",
+      3607.3
+     ]
+    ]
+   },
+   {
+    "id": "SILVER",
+    "name": "Silver (ounce)",
+    "unit": "USD/oz",
+    "source": "COMEX silver futures · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/SI%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      58.348
+     ],
+     [
+      "2026-06-25",
+      59.217
+     ],
+     [
+      "2026-06-28",
+      58.175
+     ],
+     [
+      "2026-06-29",
+      59.477
+     ],
+     [
+      "2026-06-30",
+      60.085
+     ],
+     [
+      "2026-07-01",
+      60.643
+     ],
+     [
+      "2026-07-05",
+      61.92
+     ],
+     [
+      "2026-07-06",
+      60.931
+     ],
+     [
+      "2026-07-07",
+      58.164
+     ],
+     [
+      "2026-07-08",
+      60.378
+     ],
+     [
+      "2026-07-09",
+      59.809
+     ],
+     [
+      "2026-07-12",
+      57.634
+     ],
+     [
+      "2026-07-13",
+      58.772
+     ],
+     [
+      "2026-07-14",
+      57.11
+     ],
+     [
+      "2026-07-15",
+      55.898
+     ],
+     [
+      "2026-07-16",
+      56.038
+     ],
+     [
+      "2026-07-19",
+      56.802
+     ],
+     [
+      "2026-07-20",
+      58.835
+     ],
+     [
+      "2026-07-21",
+      60.019
+     ],
+     [
+      "2026-07-22",
+      57.798
+     ],
+     [
+      "2026-07-23",
+      58.656
+     ],
+     [
+      "2026-07-26",
+      58.472
+     ],
+     [
+      "2026-07-27",
+      57.296
+     ],
+     [
+      "2026-07-28",
+      57.863
+     ],
+     [
+      "2026-07-29",
+      58.815
+     ],
+     [
+      "2026-07-30",
+      57.591
+     ],
+     [
+      "2026-08-02",
+      57.667
+     ],
+     [
+      "2026-08-03",
+      60.056
+     ],
+     [
+      "2026-08-04",
+      62.099
+     ],
+     [
+      "2026-08-05",
+      61.439
+     ],
+     [
+      "2026-08-06",
+      63.332
+     ],
+     [
+      "2026-08-09",
+      65.106
+     ],
+     [
+      "2026-08-10",
+      64.769
+     ],
+     [
+      "2026-08-11",
+      65.555
+     ],
+     [
+      "2026-08-12",
+      64.873
+     ],
+     [
+      "2026-08-13",
+      64.988
+     ],
+     [
+      "2026-08-16",
+      66.121
+     ],
+     [
+      "2026-08-17",
+      63.941
+     ],
+     [
+      "2026-08-18",
+      65.734
+     ],
+     [
+      "2026-08-19",
+      68.026
+     ],
+     [
+      "2026-08-20",
+      69.466
+     ],
+     [
+      "2026-08-23",
+      68.541
+     ],
+     [
+      "2026-08-24",
+      68.636
+     ],
+     [
+      "2026-08-25",
+      67.99
+     ],
+     [
+      "2026-08-26",
+      69.429
+     ],
+     [
+      "2026-08-27",
+      66.995
+     ],
+     [
+      "2026-08-30",
+      66.221
+     ],
+     [
+      "2026-08-31",
+      64.618
+     ],
+     [
+      "2026-09-01",
+      64.723
+     ],
+     [
+      "2026-09-02",
+      66.973
+     ],
+     [
+      "2026-09-03",
+      66.047
+     ],
+     [
+      "2026-09-07",
+      66.297
+     ],
+     [
+      "2026-09-08",
+      67.942
+     ],
+     [
+      "2026-09-09",
+      64.284
+     ],
+     [
+      "2026-09-10",
+      64.554
+     ],
+     [
+      "2026-09-13",
+      63.513
+     ],
+     [
+      "2026-09-14",
+      63.236
+     ],
+     [
+      "2026-09-15",
+      64.288
+     ],
+     [
+      "2026-09-16",
+      65.47
+     ],
+     [
+      "2026-09-17",
+      66.556
+     ],
+     [
+      "2026-09-20",
+      65.825
+     ],
+     [
+      "2026-09-21",
+      65.932
+     ],
+     [
+      "2026-09-22",
+      64.382
+     ],
+     [
+      "2026-09-23",
+      63.457
+     ],
+     [
+      "2026-09-24",
+      64.245
+     ],
+     [
+      "2026-09-27",
+      61.22
+     ],
+     [
+      "2026-09-28",
+      60.668
+     ],
+     [
+      "2026-09-29",
+      60.098
+     ],
+     [
+      "2026-09-30",
+      60.725
+     ],
+     [
+      "2026-10-01",
+      59.977
+     ],
+     [
+      "2026-10-04",
+      60.869
+     ],
+     [
+      "2026-10-05",
+      61.168
+     ],
+     [
+      "2026-10-06",
+      59.899
+     ],
+     [
+      "2026-10-07",
+      59.064
+     ],
+     [
+      "2026-10-08",
+      60.67
+     ],
+     [
+      "2026-10-11",
+      60.141
+     ],
+     [
+      "2026-10-12",
+      59.161
+     ],
+     [
+      "2026-10-13",
+      55.55
+     ],
+     [
+      "2026-10-14",
+      56.837
+     ],
+     [
+      "2026-10-15",
+      56.995
+     ],
+     [
+      "2026-10-18",
+      56.974
+     ],
+     [
+      "2026-10-19",
+      57.706
+     ],
+     [
+      "2026-10-20",
+      57.422
+     ],
+     [
+      "2026-10-21",
+      54.764
+     ],
+     [
+      "2026-10-22",
+      53.711
+     ],
+     [
+      "2026-10-25",
+      54.108
+     ],
+     [
+      "2026-10-26",
+      54.293
+     ],
+     [
+      "2026-10-27",
+      53.457
+     ],
+     [
+      "2026-10-28",
+      52.191
+     ],
+     [
+      "2026-10-29",
+      49.097
+     ],
+     [
+      "2026-11-02",
+      50.72
+     ],
+     [
+      "2026-11-03",
+      49.587
+     ],
+     [
+      "2026-11-04",
+      52.12
+     ],
+     [
+      "2026-11-05",
+      52.233
+     ],
+     [
+      "2026-11-06",
+      51.803
+     ],
+     [
+      "2026-11-09",
+      52.564
+     ],
+     [
+      "2026-11-10",
+      51.101
+     ],
+     [
+      "2026-11-11",
+      51.881
+     ],
+     [
+      "2026-11-12",
+      49.972
+     ],
+     [
+      "2026-11-13",
+      49.031
+     ],
+     [
+      "2026-11-16",
+      46.785
+     ],
+     [
+      "2026-11-17",
+      47.288
+     ],
+     [
+      "2026-11-18",
+      44.999
+     ],
+     [
+      "2026-11-19",
+      44.318
+     ],
+     [
+      "2026-11-20",
+      41.035
+     ],
+     [
+      "2026-11-23",
+      43.147
+     ],
+     [
+      "2026-11-24",
+      40.76
+     ],
+     [
+      "2026-11-25",
+      40.052
+     ],
+     [
+      "2026-11-27",
+      43.167
+     ],
+     [
+      "2026-11-30",
+      42.918
+     ],
+     [
+      "2026-12-01",
+      42.798
+     ],
+     [
+      "2026-12-02",
+      44.237
+     ],
+     [
+      "2026-12-03",
+      45.926
+     ],
+     [
+      "2026-12-04",
+      45.683
+     ],
+     [
+      "2026-12-07",
+      44.634
+     ],
+     [
+      "2026-12-08",
+      44.924
+     ],
+     [
+      "2026-12-09",
+      45.467
+     ],
+     [
+      "2026-12-10",
+      43.903
+     ],
+     [
+      "2026-12-11",
+      43.292
+     ],
+     [
+      "2026-12-14",
+      41.73
+     ],
+     [
+      "2026-12-15",
+      42.938
+     ],
+     [
+      "2026-12-16",
+      41.381
+     ],
+     [
+      "2026-12-17",
+      43.322
+     ],
+     [
+      "2026-12-18",
+      42.746
+     ],
+     [
+      "2026-12-21",
+      41.925
+     ],
+     [
+      "2026-12-22",
+      40.977
+     ]
+    ]
+   }
+  ]
+ }
+}

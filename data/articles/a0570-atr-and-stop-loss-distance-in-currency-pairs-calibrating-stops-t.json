@@ -1,0 +1,2196 @@
+{
+ "slug": "a0570-atr-and-stop-loss-distance-in-currency-pairs-calibrating-stops-t",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:53:37+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "EURUSD",
+  "GBPUSD",
+  "USDJPY"
+ ],
+ "snapshot": [
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.069,
+   "chg_1d": -0.16,
+   "chg_1w": -0.4,
+   "chg_1m": -2.28,
+   "chg_1y": -9.14,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "GBPUSD",
+   "name": "GBP/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.2786,
+   "chg_1d": 0.0,
+   "chg_1w": -0.3,
+   "chg_1m": -2.2,
+   "chg_1y": -5.18,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-22",
+   "close": 161.684,
+   "chg_1d": 0.04,
+   "chg_1w": -0.22,
+   "chg_1m": 1.64,
+   "chg_1y": 3.41,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     11
+    ],
+    [
+     8
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [],
+    [],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     6
+    ],
+    [],
+    [],
+    [
+     4,
+     10
+    ]
+   ],
+   [
+    [
+     7,
+     13
+    ],
+    [
+     9
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    7
+   ],
+   [],
+   [
+    12
+   ],
+   [
+    10
+   ],
+   [
+    4
+   ]
+  ],
+  "mistakes": [
+   [],
+   [],
+   [
+    10
+   ],
+   [
+    13
+   ]
+  ],
+  "terms": [
+   [
+    7
+   ],
+   [
+    11
+   ],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "1.0723 - 1.0684",
+      "result": "0.0039",
+      "given": {}
+     },
+     {
+      "expr": "1.0723 - 1.0709",
+      "result": "0.0014",
+      "given": {}
+     },
+     {
+      "expr": "1.0709 - 1.0684",
+      "result": "0.0025",
+      "given": {}
+     },
+     {
+      "expr": "0.0039 ÷ 0.0001",
+      "result": "39",
+      "given": {
+       "pip size EUR/USD": 0.0001
+      }
+     },
+     {
+      "expr": "0.0039 ÷ 1.0709 × 100",
+      "result": "0.36",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1.2800 - 1.2714",
+      "result": "0.0086",
+      "given": {}
+     },
+     {
+      "expr": "0.0086 ÷ 0.0001",
+      "result": "86",
+      "given": {
+       "pip size GBP/USD": 0.0001
+      }
+     },
+     {
+      "expr": "0.0086 ÷ 1.2800 × 100",
+      "result": "0.67",
+      "given": {}
+     },
+     {
+      "expr": "161.40 - 160.916",
+      "result": "0.484",
+      "given": {}
+     },
+     {
+      "expr": "0.484 ÷ 0.01",
+      "result": "48.4",
+      "given": {
+       "pip size USD/JPY": 0.01
+      }
+     },
+     {
+      "expr": "0.484 ÷ 161.40 × 100",
+      "result": "0.30",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "39 × 1.5",
+      "result": "58.5",
+      "given": {
+       "hypothetical ATR multiple": 1.5
+      }
+     },
+     {
+      "expr": "86 × 1.5",
+      "result": "129",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "10000 × 1 ÷ 100",
+      "result": "100",
+      "given": {
+       "hypothetical account (USD)": 10000,
+       "risk per trade (%)": 1
+      }
+     },
+     {
+      "expr": "100000 × 0.0001",
+      "result": "10",
+      "given": {
+       "standard lot (units)": 100000,
+       "pip size": 0.0001
+      }
+     },
+     {
+      "expr": "100 ÷ (58.5 × 10)",
+      "result": "0.17",
+      "given": {}
+     },
+     {
+      "expr": "100 ÷ (129 × 10)",
+      "result": "0.08",
+      "given": {}
+     },
+     {
+      "expr": "100 ÷ (20 × 10)",
+      "result": "0.5",
+      "given": {
+       "hypothetical fixed stop (pips)": 20
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1.0706 - 58.5 × 0.0001",
+      "result": "1.06475",
+      "given": {
+       "pip size EUR/USD": 0.0001
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "ATR و فاصله حد ضرر در جفت‌ارزها: کالیبره کردن حد ضرر با نوسان تحقق‌یافته",
+   "dek": "آموزش کمی‌سازی فاصلهٔ حد ضرر با ATR و نوسان تحقق‌یافته: بیاموزید که با دامنهٔ روزهای تصمیم بانک‌های مرکزی در دسامبر 2026، فاصلهٔ حد ضرر و اندازهٔ پوزیشن را در یورو، پوند و ین گام‌به‌گام محاسبه کنید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: هفتهٔ سه بانک مرکزی و سه دامنهٔ متفاوت",
+     "t": [
+      "در 17 دسامبر 2026 بانک مرکزی اروپا نرخ‌ها را 25 واحد پایه افزایش داد. یورو/دلار پیش از تصمیم حدود 1.0709 بود، پس از آن تا 1.0723 بالا رفت، پس از کنفرانس خبری تا 1.0684 پایین آمد و دوباره نزدیک 1.0706 برگشت: بالا رفتن، افت و بازگشت در چند ساعت.",
+      "یک روز بعد بانک انگلستان با رأی 5 به 4 نرخ را در 4.00 درصد نگه داشت، در حالی که بازار 80 درصد احتمال افزایش را قیمت‌گذاری کرده بود. پوند/دلار از حدود 1.2800 تا نزدیک 1.2714 سقوط کرد و روز را حدود 0.30 درصد مثبت بست. در همان روز بانک ژاپن نرخ را به 1.50 درصد رساند و دلار/ین از حدود 160.916 به حدود 161.40 رفت.",
+      "طبق دادهٔ سایت، در 22 دسامبر یورو/دلار 1.069، پوند/دلار 1.2786 و دلار/ین 161.684 بود. یک حد ضرر ثابت چندپیپی برای هر سه جفت‌ارز در چنین هفته‌ای معنای یکسانی ندارد."
+     ]
+    },
+    {
+     "h": "مفهوم: دامنهٔ واقعی میانگین و نوسان تحقق‌یافته",
+     "t": [
+      "دامنهٔ واقعی (True Range) بزرگ‌ترین مقدار از سه فاصله است: سقف منهای کف دورهٔ جاری، قدر مطلق سقف منهای بستهٔ قبلی، و قدر مطلق کف منهای بستهٔ قبلی. میانگین هموارشدهٔ آن، ATR، را Welles Wilder برای کالاها معرفی کرد و هموارسازی 14 دوره‌ای را پیشنهاد داد. ATR فقط اندازهٔ نوسان را نشان می‌دهد، نه جهت روند را.",
+      "نوسان تحقق‌یافته (Realized Volatility) همان مفهوم را با بازده‌های پرتکرار می‌سنجد. منطق کالیبره کردن حد ضرر با نوسان ساده است: فاصلهٔ حد ضرر باید چند برابر نویز عادی بازار باشد تا نوسان تصادفی معامله را نبندد، و اندازهٔ پوزیشن باید طوری تنظیم شود که با این فاصلهٔ متغیر، ریسک دلاری ثابت بماند.",
+      "«حد ضرر بدون اندازه‌ی پوزیشن، نیمی از جمله است؛ اینکه کجا بیرون می‌روی مهم است، اما اینکه با چند واحد آنجا ایستاده‌ای، مقدار درد را تعیین می‌کند.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: پایداری نوسان، ارزش حد ضرر و خوشه‌بندی سفارش‌ها",
+     "t": [
+      "Andersen، Bollerslev، Diebold و Labys با دادهٔ پرتکرار مارک و ین در برابر دلار نشان دادند نوسان و همبستگی تحقق‌یافته پویایی برجسته، پایدار و با حافظهٔ بلند دارند. پایداری یعنی نوسان دیروز برآورد قابل‌اتکایی برای نوسان فرداست؛ پایهٔ تجربی استفاده از ATR در تعیین فاصلهٔ حد ضرر.",
+      "Kaminski و Lo نشان دادند اگر قیمت گام تصادفی باشد، قاعدهٔ حد ضرر همیشه بازده مورد انتظار را کم می‌کند؛ اما در فرایندهای واقع‌گرایانه‌تری مانند مومنتوم یا تغییر رژیم، حد ضرر می‌تواند صرف مثبت بسازد. در آزمون آن‌ها روی آتی سهام، برخی قواعد بازده را 1.5 درصد افزایش و نوسان را 5 درصد کاهش دادند.",
+      "Osler با دادهٔ 9667 سفارش شرطی یک بانک بزرگ نشان داد بزرگ‌ترین خوشهٔ سفارش‌ها روی سطوح مختوم به 00 است و حد ضررهای فروش درست زیر 00 و 50 جمع می‌شوند؛ وقتی نرخ به این سطوح می‌رسد، روندها به‌طور غیرعادی سریع می‌شوند و حد ضررها گاهی موجی فعال می‌شوند و آبشار قیمتی می‌سازند.",
+      "Moreira و Muir نشان دادند پرتفوهایی که در نوسان بالا ریسک کمتری می‌گیرند، نسبت شارپ بالاتری دارند، چون تغییر نوسان با تغییر متناسب بازده مورد انتظار جبران نمی‌شود؛ همان منطقی که پشت کوچک کردن پوزیشن با بزرگ شدن ATR است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: چهار گام کالیبراسیون",
+     "t": [
+      "ATR را برای هر جفت‌ارز جدا و در همان تایم‌فریم معامله محاسبه کنید و آن را به درصد قیمت هم بیان کنید تا جفت‌ارزها مقایسه‌پذیر شوند.",
+      "فاصلهٔ حد ضرر را ضریبی از ATR بگذارید (مثلاً یک‌ونیم برابر) و همان ضریب را در همهٔ جفت‌ارزها ثابت نگه دارید.",
+      "اندازهٔ پوزیشن را از تقسیم ریسک دلاری ثابت بر فاصلهٔ حد ضرر ضرب در ارزش هر پیپ به دست آورید.",
+      "سطح نهایی حد ضرر را از روی سطوح گرد 00 و 50 جابه‌جا کنید، چون خوشهٔ سفارش‌ها در آنجا لغزش و آبشار قیمتی می‌سازد."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: دامنهٔ روزهای تصمیم و اندازهٔ پوزیشن",
+     "t": [
+      "گام 1، دامنهٔ واقعی یورو/دلار در روز تصمیم: با سقف 1.0723، کف 1.0684 و نرخ پیش از تصمیم 1.0709 به‌جای بستهٔ قبلی، سه فاصله 0.0039، 0.0014 و 0.0025 است؛ پس دامنهٔ واقعی 0.0039، یعنی 39 پیپ، و برابر 0.36 درصد قیمت است.",
+      "گام 2، پوند/دلار در روز تصمیم بانک انگلستان: افت از 1.2800 تا 1.2714 برابر 0.0086 یا 86 پیپ و 0.67 درصد قیمت است. دلار/ین در روز تصمیم بانک ژاپن 0.484 ین جابه‌جا شد، یعنی 48.4 پیپ و 0.30 درصد. پس دامنهٔ نسبی پوند در هفتهٔ تصمیم‌ها تقریباً دو برابر یورو بود.",
+      "گام 3، فاصلهٔ حد ضرر: با فرض ساده‌کنندهٔ اینکه ATR برابر همین دامنه‌ها باشد و ضریب فرضی 1.5، حد ضرر یورو/دلار 58.5 پیپ و پوند/دلار 129 پیپ می‌شود.",
+      "گام 4، اندازهٔ پوزیشن: با حساب فرضی 10000 دلاری و ریسک فرضی 1 درصد، ریسک هر معامله 100 دلار است. ارزش هر پیپ برای یک لات استاندارد 100000 واحدی 10 دلار است؛ پس اندازهٔ پوزیشن یورو/دلار 0.17 لات و پوند/دلار 0.08 لات می‌شود. با حد ضرر ثابت فرضی 20 پیپ، همان ریسک 0.5 لات می‌خرید، اما فاصله‌ای کمتر از دامنهٔ 39 پیپی یک روز عادی داشت.",
+      "گام 5، سطح گرد: برای پوزیشن خرید فرضی یورو/دلار از 1.0706، حد ضرر 58.5 پیپی در 1.06475 قرار می‌گیرد، درست زیر سطح 1.0650. طبق یافتهٔ Osler این همان ناحیهٔ خوشهٔ حد ضررهای فروش است؛ جابه‌جا کردن آگاهانهٔ سطح، بخشی از کالیبراسیون است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "دامنهٔ یک روز رویداد، ATR نیست؛ ATR میانگین 14 دوره است و روز تصمیم بانک مرکزی معمولاً بالاتر از میانگین است. در مقابل، نوسان ضمنی یک‌ماههٔ دلار/ین نزدیک کف تاریخی خود است، پس ATR گذشته ممکن است ریسک جهش ناشی از مداخله را کم برآورد کند.",
+      "در آبشار قیمتی ناشی از حد ضررهای خوشه‌ای، سفارش در سطح تعیین‌شده اجرا نمی‌شود و لغزش، زیان واقعی را بیشتر از ریسک برنامه‌ریزی‌شده می‌کند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "ATR را برای هر جفت‌ارز جدا و به درصد قیمت محاسبه کنید.",
+    "ضریب ATR را از پیش تعیین و در همهٔ جفت‌ارزها ثابت نگه دارید.",
+    "ریسک دلاری هر معامله را ثابت و اندازهٔ پوزیشن را متغیر کنید.",
+    "سطح حد ضرر را با سطوح گرد 00 و 50 مقایسه کنید.",
+    "روزهای تصمیم بانک مرکزی را در تقویم علامت بزنید."
+   ],
+   "mistakes": [
+    "استفاده از حد ضرر ثابت پیپی برای همهٔ جفت‌ارزها.",
+    "تنگ کردن حد ضرر بدون کوچک کردن یا بزرگ کردن متناسب پوزیشن.",
+    "قرار دادن حد ضرر درست زیر سطح گرد، جایی که سفارش‌ها خوشه می‌شوند.",
+    "اعتماد کامل به ATR گذشته وقتی نوسان ضمنی پایین و ریسک مداخله بالاست."
+   ],
+   "terms": [
+    [
+     "Average True Range (ATR)",
+     "میانگین هموارشدهٔ دامنهٔ واقعی که اندازهٔ نوسان را بدون نشان دادن جهت روند می‌سنجد."
+    ],
+    [
+     "Realized Volatility",
+     "نوسانی که از بازده‌های پرتکرار واقعی محاسبه می‌شود و پویایی پایدار و با حافظهٔ بلند دارد."
+    ],
+    [
+     "Stop-Loss Cascade",
+     "شتاب گرفتن حرکت قیمت وقتی حد ضررهای خوشه‌ای پشت سر هم فعال می‌شوند."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.069 on 2026-12-22; change over 1 day: -0.16%; change over 1 week: -0.4%; change over 1 month: -2.28%; change over 1 year: -9.14%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "GBP/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "GBP/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.2786 on 2026-12-22; change over 1 day: 0.0%; change over 1 week: -0.3%; change over 1 month: -2.2%; change over 1 year: -5.18%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "USD/JPY — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "USD/JPY (JPY), source ECB reference rate · Frankfurter (close only): daily close 161.684 on 2026-12-22; change over 1 day: 0.04%; change over 1 week: -0.22%; change over 1 month: 1.64%; change over 1 year: 3.41%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "ECB rate decision December 2026: rate hike, Lagarde",
+   "url": "https://www.babypips.com/news/headline-ecb-rate-decision-december-2026-rate-hike-lagarde",
+   "publisher": "BabyPips",
+   "date": "2026-12-17",
+   "excerpt": "raised its three key interest rates by 25 basis points on Thursday, Dec. 17 ... [the deposit facility rate rose] to 2.75% from 2.50% ... EUR/USD: about 1.0706 at 11:00 a.m. ET, little changed from about 1.0709 just before the decision ... EUR/USD briefly popped to about 1.0723 after the decision ... then slipped to around 1.0684 shortly after Lagarde's press conference ended ... The pair drifted back near 1.0706 by 11:00 a.m. ET, almost where it started. ... EUR/USD popped, dipped and drifted back within a few hours of the hike.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Bailey's swing vote and the pound's wild Thursday",
+   "url": "https://www.babypips.com/news/headline-baileys-swing-vote-and-the-pounds-wild-thursday-2026-12-18",
+   "publisher": "BabyPips",
+   "date": "2026-12-18",
+   "excerpt": "Markets had priced in an 80% chance of a rate hike, but the Bank of England (BOE) had other plans. ... catching traders who had largely expected a 25 bps hike off guard. ... the Monetary Policy Committee voted 5 to 4 to keep its benchmark interest rate at 4.00% ... five voted to hold rates steady, while four wanted to raise them to 4.25%. ... once the announcement hit at noon London time, the pound took a hit across the board. ... GBP/USD tumbled from around 1.2800 to a session low near 1.2714 ... helped GBP/USD erase its losses and finish roughly 0.30% higher on the day.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Tokyo's rate hike barely moved yen or stocks",
+   "url": "https://nai500.com/blog/2026/12/tokyo-s-rate-hike-barely-moved-yen-or-stocks/",
+   "publisher": "nai500",
+   "date": "2026-12-18",
+   "excerpt": "The Bank of Japan lifted its policy rate by 25 basis points to 1.50%, the highest since 1995, after a 7-2 vote. USD/JPY had earlier touched about 160.916 before the yen pared gains to around 161.40 after the announcement. the 10-year JGB yield rose 3.41 basis points to 2.6939% as of 12:22 p.m. KST on Dec. 18.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Average true range — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Average_true_range",
+   "publisher": "Wikipedia",
+   "date": "2026-09-04",
+   "excerpt": "The average true range (ATR) is a technical analysis volatility indicator originally developed by J. Welles Wilder, Jr. for commodities. ... New Concepts in Technical Trading Systems. Greensboro, NC: Trend Research. June 1978. ... The true range is the largest of the: Most recent period's high minus the most recent period's low; Absolute value of the most recent period's high minus the previous close; Absolute value of the most recent period's low minus the previous close ... Wilder recommended a 14-period smoothing ... The indicator does not provide an indication of price trend, simply the degree of price volatility.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "When do stop-loss rules stop losses?",
+   "url": "https://dspace.mit.edu/bitstream/handle/1721.1/114876/Lo_When%20Do%20Stop-Loss.pdf",
+   "publisher": "Elsevier (Journal of Financial Markets); MIT DSpace copy",
+   "date": "2014",
+   "excerpt": "We propose a simple analytical framework to measure the value added or subtracted by stop-loss rules ... At longer sampling frequencies, certain stop-loss policies can increase expected return ... the Random Walk Hypothesis implies that the stop-loss policy will always reduce the portfolio's expected return ... However, for non-random-walk portfolios, we find that stop-loss rules can stop losses. ... under more empirically plausible return-generating processes such as momentum or regime-switching models ... we show that stop-loss policies can generate positive stopping premia. ... we apply stop-loss rules on equities using daily futures prices from January 5, 1993 until November 7, 2011. ... The IMM S&P futures contract is used for a position in U.S. Equities ... can increase the return by 1.5% and decrease the volatility by 5% ... causing an increase in the Sharpe Ratio by as much as 20%",
+   "authors": "Kathryn M. Kaminski, Andrew W. Lo",
+   "venue": "Journal of Financial Markets",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Stop-loss orders and price cascades in currency markets",
+   "url": "https://ideas.repec.org/p/fip/fednsr/150.html",
+   "publisher": "Federal Reserve Bank of New York; Journal of International Money and Finance",
+   "date": "2005-03-01",
+   "excerpt": "Exchange rate trends are unusually rapid when rates reach exchange rate levels at which stop-loss order have been documented to cluster. ... The response to stop-loss orders is larger than the response to take-profit orders ... The response to stop-loss orders lasts longer than the response to take-profit orders. ... Most results are statistically significant for hours, although not for days. ... Together, these results indicate that stop-loss orders propagate trends ... are sometimes triggered in waves, contributing to price cascades.",
+   "authors": "Carol L. Osler",
+   "venue": null,
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Currency Orders and Exchange-Rate Dynamics: Explaining the Success of Technical Analysis (Staff Report No. 125)",
+   "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr125.pdf",
+   "publisher": "Federal Reserve Bank of New York",
+   "excerpt": "The orders data examined here include detailed information on almost 9,700 stop-loss and take-profit orders placed at a large dealing bank ... over September 1, 1999 through April 11, 2000 ... Discussion focuses on orders placed in three markets: dollar-yen, dollar-pound, and euro-dollar. ... The data set examined here includes 9,667 conditional orders, of which 43 percent were in dollar-yen ... The single greatest cluster is at levels ending in 00 (such as ¥123.00/$, $0.9100/0, and $1.6700/£) where roughly 8.7 percent of orders are placed, on average. ... There are also clusters, at declining levels of intensity, at levels ending in 50 ... Requested execution rates at levels that do not end in 0 or 5 are quite infrequent. ... 9.3 percent of take-profit orders are executed exactly at 00 ... the corresponding percent for stop-loss orders is only 4.4. ... stop-loss buy orders tend to be clustered just above round numbers ... stop-loss sell orders tend to cluster at rates just below 00 and 50",
+   "authors": "Carol L. Osler",
+   "venue": null,
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The Distribution of Realized Exchange Rate Volatility",
+   "url": "https://www.kellogg.northwestern.edu/faculty/research/detail/2001/the-distribution-of-realized-exchange-rate-volatility",
+   "publisher": "Kellogg School of Management, Northwestern University (Journal of the American Statistical Association)",
+   "date": "2001",
+   "excerpt": "Using high-frequency data on deutschemark and yen returns against the dollar ... Our estimates, termed realized volatilities and correlations, are not only model-free ... pronounced and persistent dynamics in volatilities and correlations ... evidence of long-memory dynamics in volatilities and correlations",
+   "authors": "Torben G. Andersen, Tim Bollerslev, Francis X. Diebold, Paul Labys",
+   "venue": "Journal of the American Statistical Association",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Volatility-Managed Portfolios",
+   "url": "https://www.nber.org/papers/w22208",
+   "publisher": "Wiley / American Finance Association (NBER Working Paper 22208)",
+   "date": "2017-08-01",
+   "excerpt": "Managed portfolios that take less risk when volatility is high produce large alphas, substantially increase factor Sharpe ratios, and produce large utility gains for mean-variance investors ... Volatility timing increases Sharpe ratios because changes in factor volatilities are not offset by proportional changes in expected returns",
+   "authors": "Alan Moreira, Tyler Muir",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "news",
+   "title": "Japanese Yen: Dollar vulnerable to intervention-driven reversal – MUFG",
+   "url": "https://fxstreet.com/news/japanese-yen-dollar-vulnerable-to-intervention-driven-reversal-mufg-202612211153",
+   "publisher": "FXStreet (MUFG, Derek Halpenny and Abdul-Ahad Lockhart)",
+   "date": "2026-12-21",
+   "excerpt": "one-month USD/JPY implied volatility and relative downside option skew ... with 1-month USD/JPY near the bottom of its historical range ... The bank's intervention vulnerability index stands near 70 out of 100 ... Ahead of the April and July 2026 interventions, our vulnerability index stood at approximately 75 and 97, respectively. ... leveraged-fund JPY short positioning at the 87th and 99th percentiles of its rolling historical distribution ... compared with just the 38th percentile currently",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  }
+ ],
+ "words": 1076,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 570,
+ "queue_by": "editor",
+ "publish_at": "2027-05-13T00:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "EURUSD",
+    "name": "EUR/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      1.1394
+     ],
+     [
+      "2026-07-01",
+      1.1383
+     ],
+     [
+      "2026-07-02",
+      1.1399
+     ],
+     [
+      "2026-07-03",
+      1.1448
+     ],
+     [
+      "2026-07-06",
+      1.1415
+     ],
+     [
+      "2026-07-07",
+      1.1433
+     ],
+     [
+      "2026-07-08",
+      1.1404
+     ],
+     [
+      "2026-07-09",
+      1.1435
+     ],
+     [
+      "2026-07-10",
+      1.143
+     ],
+     [
+      "2026-07-13",
+      1.1424
+     ],
+     [
+      "2026-07-14",
+      1.1405
+     ],
+     [
+      "2026-07-15",
+      1.1406
+     ],
+     [
+      "2026-07-16",
+      1.1467
+     ],
+     [
+      "2026-07-17",
+      1.1435
+     ],
+     [
+      "2026-07-20",
+      1.1426
+     ],
+     [
+      "2026-07-21",
+      1.1418
+     ],
+     [
+      "2026-07-22",
+      1.1408
+     ],
+     [
+      "2026-07-23",
+      1.1392
+     ],
+     [
+      "2026-07-24",
+      1.1377
+     ],
+     [
+      "2026-07-27",
+      1.1389
+     ],
+     [
+      "2026-07-28",
+      1.1367
+     ],
+     [
+      "2026-07-29",
+      1.138
+     ],
+     [
+      "2026-07-30",
+      1.1476
+     ],
+     [
+      "2026-07-31",
+      1.1485
+     ],
+     [
+      "2026-08-03",
+      1.1535
+     ],
+     [
+      "2026-08-04",
+      1.1515
+     ],
+     [
+      "2026-08-05",
+      1.1554
+     ],
+     [
+      "2026-08-06",
+      1.1542
+     ],
+     [
+      "2026-08-07",
+      1.1535
+     ],
+     [
+      "2026-08-10",
+      1.1555
+     ],
+     [
+      "2026-08-11",
+      1.154
+     ],
+     [
+      "2026-08-12",
+      1.1545
+     ],
+     [
+      "2026-08-13",
+      1.1534
+     ],
+     [
+      "2026-08-14",
+      1.1567
+     ],
+     [
+      "2026-08-17",
+      1.1593
+     ],
+     [
+      "2026-08-18",
+      1.1576
+     ],
+     [
+      "2026-08-19",
+      1.1605
+     ],
+     [
+      "2026-08-20",
+      1.1681
+     ],
+     [
+      "2026-08-21",
+      1.1699
+     ],
+     [
+      "2026-08-24",
+      1.1664
+     ],
+     [
+      "2026-08-25",
+      1.1662
+     ],
+     [
+      "2026-08-26",
+      1.1669
+     ],
+     [
+      "2026-08-27",
+      1.1645
+     ],
+     [
+      "2026-08-28",
+      1.1643
+     ],
+     [
+      "2026-08-31",
+      1.1596
+     ],
+     [
+      "2026-09-01",
+      1.159
+     ],
+     [
+      "2026-09-02",
+      1.1578
+     ],
+     [
+      "2026-09-03",
+      1.1615
+     ],
+     [
+      "2026-09-04",
+      1.1622
+     ],
+     [
+      "2026-09-07",
+      1.1622
+     ],
+     [
+      "2026-09-08",
+      1.1614
+     ],
+     [
+      "2026-09-09",
+      1.1652
+     ],
+     [
+      "2026-09-10",
+      1.1616
+     ],
+     [
+      "2026-09-11",
+      1.1592
+     ],
+     [
+      "2026-09-14",
+      1.1551
+     ],
+     [
+      "2026-09-15",
+      1.1539
+     ],
+     [
+      "2026-09-16",
+      1.1537
+     ],
+     [
+      "2026-09-17",
+      1.1481
+     ],
+     [
+      "2026-09-18",
+      1.146
+     ],
+     [
+      "2026-09-21",
+      1.149
+     ],
+     [
+      "2026-09-22",
+      1.1463
+     ],
+     [
+      "2026-09-23",
+      1.1411
+     ],
+     [
+      "2026-09-24",
+      1.1367
+     ],
+     [
+      "2026-09-25",
+      1.1403
+     ],
+     [
+      "2026-09-28",
+      1.1378
+     ],
+     [
+      "2026-09-29",
+      1.1355
+     ],
+     [
+      "2026-09-30",
+      1.1355
+     ],
+     [
+      "2026-10-01",
+      1.1298
+     ],
+     [
+      "2026-10-02",
+      1.1225
+     ],
+     [
+      "2026-10-05",
+      1.1204
+     ],
+     [
+      "2026-10-06",
+      1.1269
+     ],
+     [
+      "2026-10-07",
+      1.1177
+     ],
+     [
+      "2026-10-08",
+      1.1186
+     ],
+     [
+      "2026-10-09",
+      1.1206
+     ],
+     [
+      "2026-10-12",
+      1.1181
+     ],
+     [
+      "2026-10-13",
+      1.1188
+     ],
+     [
+      "2026-10-14",
+      1.1195
+     ],
+     [
+      "2026-10-15",
+      1.1208
+     ],
+     [
+      "2026-10-16",
+      1.1253
+     ],
+     [
+      "2026-10-19",
+      1.1225
+     ],
+     [
+      "2026-10-20",
+      1.1215
+     ],
+     [
+      "2026-10-21",
+      1.1234
+     ],
+     [
+      "2026-10-22",
+      1.1205
+     ],
+     [
+      "2026-10-23",
+      1.1193
+     ],
+     [
+      "2026-10-26",
+      1.1188
+     ],
+     [
+      "2026-10-27",
+      1.115
+     ],
+     [
+      "2026-10-28",
+      1.1133
+     ],
+     [
+      "2026-10-29",
+      1.113
+     ],
+     [
+      "2026-10-30",
+      1.1172
+     ],
+     [
+      "2026-11-02",
+      1.1216
+     ],
+     [
+      "2026-11-03",
+      1.1179
+     ],
+     [
+      "2026-11-04",
+      1.1267
+     ],
+     [
+      "2026-11-05",
+      1.1224
+     ],
+     [
+      "2026-11-06",
+      1.1165
+     ],
+     [
+      "2026-11-09",
+      1.1193
+     ],
+     [
+      "2026-11-10",
+      1.1214
+     ],
+     [
+      "2026-11-11",
+      1.1127
+     ],
+     [
+      "2026-11-12",
+      1.1081
+     ],
+     [
+      "2026-11-13",
+      1.1052
+     ],
+     [
+      "2026-11-16",
+      1.1014
+     ],
+     [
+      "2026-11-17",
+      1.0989
+     ],
+     [
+      "2026-11-18",
+      1.0968
+     ],
+     [
+      "2026-11-19",
+      1.0992
+     ],
+     [
+      "2026-11-20",
+      1.099
+     ],
+     [
+      "2026-11-23",
+      1.0939
+     ],
+     [
+      "2026-11-24",
+      1.0963
+     ],
+     [
+      "2026-11-25",
+      1.0935
+     ],
+     [
+      "2026-11-26",
+      1.0975
+     ],
+     [
+      "2026-11-27",
+      1.0957
+     ],
+     [
+      "2026-11-30",
+      1.0894
+     ],
+     [
+      "2026-12-01",
+      1.0907
+     ],
+     [
+      "2026-12-02",
+      1.0856
+     ],
+     [
+      "2026-12-03",
+      1.0827
+     ],
+     [
+      "2026-12-04",
+      1.0801
+     ],
+     [
+      "2026-12-07",
+      1.0865
+     ],
+     [
+      "2026-12-08",
+      1.0846
+     ],
+     [
+      "2026-12-09",
+      1.088
+     ],
+     [
+      "2026-12-10",
+      1.0855
+     ],
+     [
+      "2026-12-11",
+      1.082
+     ],
+     [
+      "2026-12-14",
+      1.0754
+     ],
+     [
+      "2026-12-15",
+      1.0733
+     ],
+     [
+      "2026-12-16",
+      1.0704
+     ],
+     [
+      "2026-12-17",
+      1.0711
+     ],
+     [
+      "2026-12-18",
+      1.0704
+     ],
+     [
+      "2026-12-21",
+      1.0707
+     ],
+     [
+      "2026-12-22",
+      1.069
+     ]
+    ]
+   },
+   {
+    "id": "GBPUSD",
+    "name": "GBP/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      1.3221
+     ],
+     [
+      "2026-07-01",
+      1.324
+     ],
+     [
+      "2026-07-02",
+      1.3306
+     ],
+     [
+      "2026-07-03",
+      1.3355
+     ],
+     [
+      "2026-07-06",
+      1.3345
+     ],
+     [
+      "2026-07-07",
+      1.3386
+     ],
+     [
+      "2026-07-08",
+      1.3348
+     ],
+     [
+      "2026-07-09",
+      1.3396
+     ],
+     [
+      "2026-07-10",
+      1.3423
+     ],
+     [
+      "2026-07-13",
+      1.3388
+     ],
+     [
+      "2026-07-14",
+      1.3384
+     ],
+     [
+      "2026-07-15",
+      1.3404
+     ],
+     [
+      "2026-07-16",
+      1.3511
+     ],
+     [
+      "2026-07-17",
+      1.3437
+     ],
+     [
+      "2026-07-20",
+      1.346
+     ],
+     [
+      "2026-07-21",
+      1.3401
+     ],
+     [
+      "2026-07-22",
+      1.3368
+     ],
+     [
+      "2026-07-23",
+      1.3352
+     ],
+     [
+      "2026-07-24",
+      1.3324
+     ],
+     [
+      "2026-07-27",
+      1.3317
+     ],
+     [
+      "2026-07-28",
+      1.3287
+     ],
+     [
+      "2026-07-29",
+      1.3289
+     ],
+     [
+      "2026-07-30",
+      1.3389
+     ],
+     [
+      "2026-07-31",
+      1.3421
+     ],
+     [
+      "2026-08-03",
+      1.347
+     ],
+     [
+      "2026-08-04",
+      1.3446
+     ],
+     [
+      "2026-08-05",
+      1.3479
+     ],
+     [
+      "2026-08-06",
+      1.3467
+     ],
+     [
+      "2026-08-07",
+      1.345
+     ],
+     [
+      "2026-08-10",
+      1.3504
+     ],
+     [
+      "2026-08-11",
+      1.35
+     ],
+     [
+      "2026-08-12",
+      1.3525
+     ],
+     [
+      "2026-08-13",
+      1.3492
+     ],
+     [
+      "2026-08-14",
+      1.3537
+     ],
+     [
+      "2026-08-17",
+      1.3559
+     ],
+     [
+      "2026-08-18",
+      1.3526
+     ],
+     [
+      "2026-08-19",
+      1.3556
+     ],
+     [
+      "2026-08-20",
+      1.3626
+     ],
+     [
+      "2026-08-21",
+      1.3656
+     ],
+     [
+      "2026-08-24",
+      1.3634
+     ],
+     [
+      "2026-08-25",
+      1.3632
+     ],
+     [
+      "2026-08-26",
+      1.363
+     ],
+     [
+      "2026-08-27",
+      1.3582
+     ],
+     [
+      "2026-08-28",
+      1.3583
+     ],
+     [
+      "2026-08-31",
+      1.3539
+     ],
+     [
+      "2026-09-01",
+      1.3531
+     ],
+     [
+      "2026-09-02",
+      1.3483
+     ],
+     [
+      "2026-09-03",
+      1.3497
+     ],
+     [
+      "2026-09-04",
+      1.353
+     ],
+     [
+      "2026-09-07",
+      1.3531
+     ],
+     [
+      "2026-09-08",
+      1.3546
+     ],
+     [
+      "2026-09-09",
+      1.3565
+     ],
+     [
+      "2026-09-10",
+      1.352
+     ],
+     [
+      "2026-09-11",
+      1.3508
+     ],
+     [
+      "2026-09-14",
+      1.3494
+     ],
+     [
+      "2026-09-15",
+      1.3483
+     ],
+     [
+      "2026-09-16",
+      1.3456
+     ],
+     [
+      "2026-09-17",
+      1.3376
+     ],
+     [
+      "2026-09-18",
+      1.3344
+     ],
+     [
+      "2026-09-21",
+      1.3395
+     ],
+     [
+      "2026-09-22",
+      1.3363
+     ],
+     [
+      "2026-09-23",
+      1.3276
+     ],
+     [
+      "2026-09-24",
+      1.322
+     ],
+     [
+      "2026-09-25",
+      1.3252
+     ],
+     [
+      "2026-09-28",
+      1.3263
+     ],
+     [
+      "2026-09-29",
+      1.3247
+     ],
+     [
+      "2026-09-30",
+      1.3286
+     ],
+     [
+      "2026-10-01",
+      1.3234
+     ],
+     [
+      "2026-10-02",
+      1.3201
+     ],
+     [
+      "2026-10-05",
+      1.3225
+     ],
+     [
+      "2026-10-06",
+      1.3276
+     ],
+     [
+      "2026-10-07",
+      1.3205
+     ],
+     [
+      "2026-10-08",
+      1.3207
+     ],
+     [
+      "2026-10-09",
+      1.322
+     ],
+     [
+      "2026-10-12",
+      1.3235
+     ],
+     [
+      "2026-10-13",
+      1.3247
+     ],
+     [
+      "2026-10-14",
+      1.3267
+     ],
+     [
+      "2026-10-15",
+      1.3247
+     ],
+     [
+      "2026-10-16",
+      1.3335
+     ],
+     [
+      "2026-10-19",
+      1.3331
+     ],
+     [
+      "2026-10-20",
+      1.3347
+     ],
+     [
+      "2026-10-21",
+      1.3402
+     ],
+     [
+      "2026-10-22",
+      1.3376
+     ],
+     [
+      "2026-10-23",
+      1.3368
+     ],
+     [
+      "2026-10-26",
+      1.3348
+     ],
+     [
+      "2026-10-27",
+      1.3328
+     ],
+     [
+      "2026-10-28",
+      1.3288
+     ],
+     [
+      "2026-10-29",
+      1.3317
+     ],
+     [
+      "2026-10-30",
+      1.3399
+     ],
+     [
+      "2026-11-02",
+      1.3419
+     ],
+     [
+      "2026-11-03",
+      1.3411
+     ],
+     [
+      "2026-11-04",
+      1.35
+     ],
+     [
+      "2026-11-05",
+      1.3459
+     ],
+     [
+      "2026-11-06",
+      1.3385
+     ],
+     [
+      "2026-11-09",
+      1.3416
+     ],
+     [
+      "2026-11-10",
+      1.3423
+     ],
+     [
+      "2026-11-11",
+      1.3307
+     ],
+     [
+      "2026-11-12",
+      1.3256
+     ],
+     [
+      "2026-11-13",
+      1.3227
+     ],
+     [
+      "2026-11-16",
+      1.3198
+     ],
+     [
+      "2026-11-17",
+      1.3191
+     ],
+     [
+      "2026-11-18",
+      1.3168
+     ],
+     [
+      "2026-11-19",
+      1.3151
+     ],
+     [
+      "2026-11-20",
+      1.3125
+     ],
+     [
+      "2026-11-23",
+      1.3074
+     ],
+     [
+      "2026-11-24",
+      1.3098
+     ],
+     [
+      "2026-11-25",
+      1.306
+     ],
+     [
+      "2026-11-26",
+      1.3104
+     ],
+     [
+      "2026-11-27",
+      1.3122
+     ],
+     [
+      "2026-11-30",
+      1.3048
+     ],
+     [
+      "2026-12-01",
+      1.3056
+     ],
+     [
+      "2026-12-02",
+      1.3019
+     ],
+     [
+      "2026-12-03",
+      1.2982
+     ],
+     [
+      "2026-12-04",
+      1.2949
+     ],
+     [
+      "2026-12-07",
+      1.2986
+     ],
+     [
+      "2026-12-08",
+      1.2991
+     ],
+     [
+      "2026-12-09",
+      1.3047
+     ],
+     [
+      "2026-12-10",
+      1.3013
+     ],
+     [
+      "2026-12-11",
+      1.2957
+     ],
+     [
+      "2026-12-14",
+      1.2873
+     ],
+     [
+      "2026-12-15",
+      1.2825
+     ],
+     [
+      "2026-12-16",
+      1.276
+     ],
+     [
+      "2026-12-17",
+      1.2774
+     ],
+     [
+      "2026-12-18",
+      1.2796
+     ],
+     [
+      "2026-12-21",
+      1.2786
+     ],
+     [
+      "2026-12-22",
+      1.2786
+     ]
+    ]
+   },
+   {
+    "id": "USDJPY",
+    "name": "USD/JPY",
+    "unit": "JPY",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      162.436
+     ],
+     [
+      "2026-07-01",
+      162.708
+     ],
+     [
+      "2026-07-02",
+      161.584
+     ],
+     [
+      "2026-07-03",
+      161.146
+     ],
+     [
+      "2026-07-06",
+      162.339
+     ],
+     [
+      "2026-07-07",
+      161.891
+     ],
+     [
+      "2026-07-08",
+      162.487
+     ],
+     [
+      "2026-07-09",
+      162.414
+     ],
+     [
+      "2026-07-10",
+      161.872
+     ],
+     [
+      "2026-07-13",
+      162.141
+     ],
+     [
+      "2026-07-14",
+      162.218
+     ],
+     [
+      "2026-07-15",
+      162.388
+     ],
+     [
+      "2026-07-16",
+      162.196
+     ],
+     [
+      "2026-07-17",
+      162.352
+     ],
+     [
+      "2026-07-20",
+      162.384
+     ],
+     [
+      "2026-07-21",
+      162.743
+     ],
+     [
+      "2026-07-22",
+      163.07
+     ],
+     [
+      "2026-07-23",
+      163.474
+     ],
+     [
+      "2026-07-24",
+      163.822
+     ],
+     [
+      "2026-07-27",
+      163.64
+     ],
+     [
+      "2026-07-28",
+      163.913
+     ],
+     [
+      "2026-07-29",
+      163.682
+     ],
+     [
+      "2026-07-30",
+      162.94
+     ],
+     [
+      "2026-07-31",
+      160.235
+     ],
+     [
+      "2026-08-03",
+      156.68
+     ],
+     [
+      "2026-08-04",
+      157.412
+     ],
+     [
+      "2026-08-05",
+      157.59
+     ],
+     [
+      "2026-08-06",
+      157.832
+     ],
+     [
+      "2026-08-07",
+      158.336
+     ],
+     [
+      "2026-08-10",
+      158.641
+     ],
+     [
+      "2026-08-11",
+      159.203
+     ],
+     [
+      "2026-08-12",
+      159.091
+     ],
+     [
+      "2026-08-13",
+      159.329
+     ],
+     [
+      "2026-08-14",
+      159.013
+     ],
+     [
+      "2026-08-17",
+      159.225
+     ],
+     [
+      "2026-08-18",
+      159.701
+     ],
+     [
+      "2026-08-19",
+      159.087
+     ],
+     [
+      "2026-08-20",
+      158.762
+     ],
+     [
+      "2026-08-21",
+      158.697
+     ],
+     [
+      "2026-08-24",
+      159.122
+     ],
+     [
+      "2026-08-25",
+      159.235
+     ],
+     [
+      "2026-08-26",
+      159.071
+     ],
+     [
+      "2026-08-27",
+      159.39
+     ],
+     [
+      "2026-08-28",
+      159.684
+     ],
+     [
+      "2026-08-31",
+      159.727
+     ],
+     [
+      "2026-09-01",
+      160.164
+     ],
+     [
+      "2026-09-02",
+      159.596
+     ],
+     [
+      "2026-09-03",
+      156.014
+     ],
+     [
+      "2026-09-04",
+      156.247
+     ],
+     [
+      "2026-09-07",
+      154.75
+     ],
+     [
+      "2026-09-08",
+      154.297
+     ],
+     [
+      "2026-09-09",
+      153.27
+     ],
+     [
+      "2026-09-10",
+      154.175
+     ],
+     [
+      "2026-09-11",
+      154.037
+     ],
+     [
+      "2026-09-14",
+      154.549
+     ],
+     [
+      "2026-09-15",
+      155.005
+     ],
+     [
+      "2026-09-16",
+      155.049
+     ],
+     [
+      "2026-09-17",
+      155.692
+     ],
+     [
+      "2026-09-18",
+      157.888
+     ],
+     [
+      "2026-09-21",
+      157.267
+     ],
+     [
+      "2026-09-22",
+      157.175
+     ],
+     [
+      "2026-09-23",
+      157.918
+     ],
+     [
+      "2026-09-24",
+      158.855
+     ],
+     [
+      "2026-09-25",
+      157.59
+     ],
+     [
+      "2026-09-28",
+      156.882
+     ],
+     [
+      "2026-09-29",
+      157.12
+     ],
+     [
+      "2026-09-30",
+      156.997
+     ],
+     [
+      "2026-10-01",
+      157.984
+     ],
+     [
+      "2026-10-02",
+      157.675
+     ],
+     [
+      "2026-10-05",
+      158.229
+     ],
+     [
+      "2026-10-06",
+      158.089
+     ],
+     [
+      "2026-10-07",
+      158.227
+     ],
+     [
+      "2026-10-08",
+      158.278
+     ],
+     [
+      "2026-10-09",
+      158.255
+     ],
+     [
+      "2026-10-12",
+      158.599
+     ],
+     [
+      "2026-10-13",
+      158.125
+     ],
+     [
+      "2026-10-14",
+      158.455
+     ],
+     [
+      "2026-10-15",
+      157.976
+     ],
+     [
+      "2026-10-16",
+      158.02
+     ],
+     [
+      "2026-10-19",
+      158.245
+     ],
+     [
+      "2026-10-20",
+      158.128
+     ],
+     [
+      "2026-10-21",
+      157.878
+     ],
+     [
+      "2026-10-22",
+      157.046
+     ],
+     [
+      "2026-10-23",
+      156.803
+     ],
+     [
+      "2026-10-26",
+      157.445
+     ],
+     [
+      "2026-10-27",
+      157.821
+     ],
+     [
+      "2026-10-28",
+      157.963
+     ],
+     [
+      "2026-10-29",
+      158.059
+     ],
+     [
+      "2026-10-30",
+      157.25
+     ],
+     [
+      "2026-11-02",
+      157.899
+     ],
+     [
+      "2026-11-03",
+      158.288
+     ],
+     [
+      "2026-11-04",
+      158.25
+     ],
+     [
+      "2026-11-05",
+      158.455
+     ],
+     [
+      "2026-11-06",
+      158.325
+     ],
+     [
+      "2026-11-09",
+      157.947
+     ],
+     [
+      "2026-11-10",
+      158.177
+     ],
+     [
+      "2026-11-11",
+      159.234
+     ],
+     [
+      "2026-11-12",
+      159.697
+     ],
+     [
+      "2026-11-13",
+      159.998
+     ],
+     [
+      "2026-11-16",
+      159.597
+     ],
+     [
+      "2026-11-17",
+      159.296
+     ],
+     [
+      "2026-11-18",
+      159.418
+     ],
+     [
+      "2026-11-19",
+      159.971
+     ],
+     [
+      "2026-11-20",
+      158.644
+     ],
+     [
+      "2026-11-23",
+      159.073
+     ],
+     [
+      "2026-11-24",
+      159.071
+     ],
+     [
+      "2026-11-25",
+      159.323
+     ],
+     [
+      "2026-11-26",
+      159.262
+     ],
+     [
+      "2026-11-27",
+      159.542
+     ],
+     [
+      "2026-11-30",
+      159.638
+     ],
+     [
+      "2026-12-01",
+      159.87
+     ],
+     [
+      "2026-12-02",
+      161.358
+     ],
+     [
+      "2026-12-03",
+      160.349
+     ],
+     [
+      "2026-12-04",
+      161.05
+     ],
+     [
+      "2026-12-07",
+      160.433
+     ],
+     [
+      "2026-12-08",
+      160.658
+     ],
+     [
+      "2026-12-09",
+      161.195
+     ],
+     [
+      "2026-12-10",
+      161.198
+     ],
+     [
+      "2026-12-11",
+      161.201
+     ],
+     [
+      "2026-12-14",
+      161.865
+     ],
+     [
+      "2026-12-15",
+      162.042
+     ],
+     [
+      "2026-12-16",
+      162.014
+     ],
+     [
+      "2026-12-17",
+      161.189
+     ],
+     [
+      "2026-12-18",
+      161.5
+     ],
+     [
+      "2026-12-21",
+      161.623
+     ],
+     [
+      "2026-12-22",
+      161.684
+     ]
+    ]
+   }
+  ]
+ }
+}

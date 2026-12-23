@@ -1,0 +1,1631 @@
+{
+ "slug": "a0576-asian-session-range-breakout-in-gbp-usd-a-statistical-test-inclu",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T17:53:40+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "GBPUSD",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "GBPUSD",
+   "name": "GBP/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.2786,
+   "chg_1d": 0.0,
+   "chg_1w": -0.3,
+   "chg_1m": -2.2,
+   "chg_1y": -5.18,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     1,
+     2
+    ]
+   ],
+   [
+    [],
+    [
+     6,
+     7
+    ],
+    []
+   ],
+   [
+    [
+     6
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     9,
+     10,
+     11
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     6
+    ],
+    [
+     11
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     7
+    ],
+    [
+     7
+    ],
+    [
+     10
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [
+    6
+   ],
+   [],
+   [
+    10,
+    11
+   ],
+   [
+    3
+   ]
+  ],
+  "mistakes": [
+   [],
+   [
+    10
+   ],
+   [
+    3
+   ],
+   [
+    6
+   ]
+  ],
+  "terms": [
+   [
+    9
+   ],
+   [
+    10
+   ],
+   [],
+   [
+    7
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "(1.2800 - 1.2714) × 10000",
+      "result": "86",
+      "given": {
+       "pips per 1.0 of GBP/USD": 10000
+      }
+     },
+     {
+      "expr": "86 ÷ 40",
+      "result": "2.15",
+      "given": {
+       "hypothetical Asian range (pips)": 40
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1.2 + 0.5",
+      "result": "1.7",
+      "given": {
+       "hypothetical spread (pips)": 1.2,
+       "hypothetical slippage (pips)": 0.5
+      }
+     },
+     {
+      "expr": "1.7 ÷ 40 × 100",
+      "result": "4.25",
+      "given": {
+       "hypothetical Asian range (pips)": 40
+      }
+     }
+    ],
+    [
+     {
+      "expr": "20 ÷ 15.81",
+      "result": "1.265",
+      "given": {
+       "hypothetical number of trades": 250,
+       "hypothetical mean gross P/L per trade (pips)": 3.0,
+       "hypothetical sd of P/L per trade (pips)": 20,
+       "square root of 250": 15.81
+      }
+     },
+     {
+      "expr": "3.0 ÷ 1.265",
+      "result": "2.37",
+      "given": {
+       "hypothetical number of trades": 250,
+       "hypothetical mean gross P/L per trade (pips)": 3.0,
+       "hypothetical sd of P/L per trade (pips)": 20,
+       "square root of 250": 15.81,
+       "critical t at 5%": 1.96
+      }
+     }
+    ],
+    [
+     {
+      "expr": "3.0 - 1.7",
+      "result": "1.3",
+      "given": {
+       "hypothetical number of trades": 250,
+       "hypothetical mean gross P/L per trade (pips)": 3.0,
+       "hypothetical sd of P/L per trade (pips)": 20,
+       "square root of 250": 15.81
+      }
+     },
+     {
+      "expr": "1.3 ÷ 1.265",
+      "result": "1.03",
+      "given": {}
+     },
+     {
+      "expr": "1.7 ÷ 3.0 × 100",
+      "result": "56.7",
+      "given": {
+       "hypothetical number of trades": 250,
+       "hypothetical mean gross P/L per trade (pips)": 3.0,
+       "hypothetical sd of P/L per trade (pips)": 20,
+       "square root of 250": 15.81
+      }
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 0.0001",
+      "result": "10",
+      "given": {
+       "hypothetical position (GBP)": 100000,
+       "one pip in GBP/USD": 0.0001
+      }
+     },
+     {
+      "expr": "1.7 × 250 × 10",
+      "result": "4250",
+      "given": {
+       "hypothetical number of trades": 250,
+       "hypothetical mean gross P/L per trade (pips)": 3.0,
+       "hypothetical sd of P/L per trade (pips)": 20,
+       "square root of 250": 15.81
+      }
+     },
+     {
+      "expr": "1.3 × 250 × 10",
+      "result": "3250",
+      "given": {
+       "hypothetical number of trades": 250,
+       "hypothetical mean gross P/L per trade (pips)": 3.0,
+       "hypothetical sd of P/L per trade (pips)": 20,
+       "square root of 250": 15.81
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "شکست محدوده جلسه آسیا در GBP/USD: آزمون آماری با احتساب هزینه معاملات",
+   "dek": "بیاموزید که چگونه قاعدهٔ شکست محدودهٔ جلسهٔ آسیا در جفت‌ارز GBP/USD را به‌صورت آماری آزمون کنید و چرا اسپرد و لغزش قیمت می‌تواند نتیجهٔ معنادار ناخالص را بی‌معنا کند؛ با محاسبهٔ گام‌به‌گام آمارهٔ t پیش و پس از هزینه و درس‌های نوسان روز تصمیم بانک انگلستان.",
+   "sections": [
+    {
+     "h": "بستر موضوع: رأی 5 به 4 بانک انگلستان و پنجشنبهٔ پرنوسان پوند",
+     "t": [
+      "بانک انگلستان در 18 دسامبر 2026 نرخ بهره را با رأی 5 به 4 در 4.00 درصد نگه داشت، در حالی که بازار احتمال 80 درصدی افزایش نرخ را قیمت‌گذاری کرده بود. با انتشار تصمیم در ظهر به وقت لندن، GBP/USD از حدود 1.2800 به کف روزانهٔ نزدیک 1.2714 سقوط کرد، اما در پایان روز با حدود 0.30 درصد افزایش بسته شد.",
+      "تورم مصرف‌کنندهٔ بریتانیا در نوامبر 3.6 درصد ماند، بالاتر از هدف 2 درصدی بانک. طبق دادهٔ سایت، GBP/USD در 22 دسامبر روی 1.2786 بسته شد با تغییر یک‌ماههٔ -2.2 درصد و یک‌سالهٔ -5.18 درصد، و شاخص دلار روی 106.16 بود. روز تصمیم بانک انگلستان نشان می‌دهد که حرکت‌های بزرگ پوند اغلب پس از جلسهٔ آسیا و در ساعات لندن رخ می‌دهد؛ همان فرضی که قاعدهٔ شکست محدودهٔ آسیا بر آن بنا شده است."
+     ]
+    },
+    {
+     "h": "مفهوم: محدودهٔ آسیا، شکست و منطق سفارش‌های توقف",
+     "t": [
+      "محدودهٔ جلسهٔ آسیا بالاترین و پایین‌ترین قیمت در ساعات معاملاتی توکیو است، که برای GBP/USD معمولاً کم‌فعالیت‌تر از لندن است. قاعدهٔ شکست (Range Breakout) می‌گوید اگر قیمت در ساعات اروپا از سقف یا کف این محدوده با فاصلهٔ آستانه عبور کند، در جهت شکست وارد شو؛ نسخه‌ای از راهبرد شکست محدودهٔ آغازین (Opening Range Breakout).",
+      "توجیه ریزساختاری این قاعده دو پایه دارد. نخست، فعالیت و نوسان درون‌روزی بازار ارز الگوی U شکل دارد و با بازشدن مراکز بزرگ بالا می‌رود. دوم، سفارش‌های توقف زیان در نزدیکی سطوح گرد و مرزهای آشکار جمع می‌شوند و با فعال شدن، حرکت را شتاب می‌دهند.",
+      "«روایت جذاب، معیار نقد را پایین می‌آورد؛ هر چه داستانی زیباتر باشد، پرسش‌های آماری‌اش را باید سخت‌تر پرسید.» — امید دباغچی مکری"
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: فصلی بودن درون‌روزی، خوشه‌بندی سفارش و سوگیری داده‌کاوی",
+     "t": [
+      "Ito و Hashimoto (2006) با داده‌های سامانهٔ کارگزاری الکترونیکی الگوی U شکل فعالیت و نوسان را برای مشارکت‌کنندگان توکیو و لندن تأیید کردند و همبستگی منفی میان نوسان و فاصلهٔ خرید و فروش یافتند؛ یعنی هزینهٔ معامله در ساعات کم‌فعالیت بیشتر است.",
+      "Osler در گزارش کارکنان فدرال رزرو نیویورک حدود 9,700 سفارش مشروط شامل دلار-پوند را بررسی کرد و نشان داد بزرگ‌ترین خوشه در سطوح ختم به 00 است که به‌طور میانگین حدود 8.7 درصد سفارش‌ها در آن قرار دارد. او در پژوهش بعدی نشان داد وقتی نرخ به سطوح تجمع سفارش توقف می‌رسد، روند به‌طور غیرعادی سریع است؛ اثری که برای چند ساعت معنادار است اما برای چند روز نه.",
+      "Holmberg و همکاران (2013) دریافتند راهبرد ORB بازدهی به‌طور معنادار بیشتر از صفر دارد. اما Sullivan، Timmermann و White (1999) با آزمون Reality Check نشان دادند که انتخاب بهترین قاعده از میان صدها قاعده، بدون تعدیل داده‌کاوی، نتیجهٔ گمراه‌کننده می‌دهد؛ Harvey و Liu (2015) نیز نشان دادند کسر ثابت 50 درصدی از نسبت شارپ برای نسبت‌های کوچک‌تر از 0.4 بیش از حد ملایم است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: طراحی آزمون منصفانه",
+     "t": [
+      "تعریف را پیش از دیدن داده ثابت کنید: ساعات جلسهٔ آسیا، آستانهٔ شکست، حد زیان، هدف و زمان خروج اجباری. هر تغییر بعدی یک آزمون تازه است و باید در شمار آزمون‌ها حساب شود.",
+      "هزینه را واقع‌بینانه وارد کنید: اسپرد در لحظهٔ ورود، لغزش سفارش توقف ورود، و اسپرد عریض‌تر در ساعات کم‌فعالیت و لحظهٔ انتشار خبر.",
+      "آمارهٔ t میانگین سود هر معامله را پیش و پس از هزینه گزارش کنید و آستانهٔ معناداری را برای تعداد قواعد آزموده‌شده سخت‌تر کنید.",
+      "روزهای خبری مانند تصمیم بانک مرکزی را جدا تحلیل کنید؛ حرکت 18 دسامبر از جنس غافلگیری سیاستی بود، نه شکست ساختاری محدوده."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: از 86 پیپ روز تصمیم تا آمارهٔ t خالص",
+     "t": [
+      "گام 1، مقیاس حرکت خبری: افت از 1.2800 به 1.2714 برابر 86 پیپ است. اگر محدودهٔ آسیای آن روز 40 پیپ بوده باشد (فرضی)، حرکت خبری 2.15 برابر محدوده بوده است.",
+      "گام 2، هزینهٔ رفت‌وبرگشت: با اسپرد فرضی 1.2 پیپ و لغزش فرضی 0.5 پیپ، هزینهٔ هر معامله 1.7 پیپ و معادل 4.25 درصد محدودهٔ فرضی 40 پیپی است.",
+      "گام 3، آزمون ناخالص: برای نمونهٔ فرضی 250 معامله با میانگین سود ناخالص 3.0 پیپ و انحراف معیار 20 پیپ، خطای معیار میانگین 1.265 پیپ و آمارهٔ t برابر 2.37 است؛ بالاتر از مقدار بحرانی 1.96 در سطح 5 درصد.",
+      "گام 4، آزمون خالص: کسر 1.7 پیپ هزینه میانگین را به 1.3 پیپ و آمارهٔ t را به 1.03 می‌رساند؛ دیگر از نظر آماری معنادار نیست. یعنی هزینه 56.7 درصد سود ناخالص را جذب کرده است.",
+      "گام 5، به دلار: با حجم فرضی 100,000 پوند، ارزش هر پیپ 10 دلار است. در 250 معامله، هزینهٔ کل 4250 دلار و سود خالص برآوردی 3250 دلار است؛ عددی که با آمارهٔ 1.03 از صفر قابل تمایز نیست."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "لغزش در سفارش‌های توقف ورود دقیقاً هنگام شتاب گرفتن قیمت بیشترین است، چون شکست با فعال شدن موجی از سفارش‌های توقف همراه است؛ هزینهٔ آزمون باید این را بازتاب دهد.",
+      "اثر سفارش‌های توقف در افق ساعتی معنادار است و در افق روزانه نه؛ نگه داشتن موقعیت شکست تا روزهای بعد، فرض آزمون را تغییر می‌دهد.",
+      "بهینه‌سازی آستانه و ساعات روی همان داده، سوگیری داده‌کاوی می‌سازد؛ نتیجه را روی دورهٔ خارج از نمونه و با هزینهٔ واقعی تأیید کنید. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "ساعات جلسهٔ آسیا و قواعد ورود و خروج را پیش از آزمون ثابت کنید.",
+    "اسپرد و لغزش را جداگانه و برای ساعات مختلف برآورد کنید.",
+    "آمارهٔ t را پیش و پس از هزینه گزارش کنید.",
+    "شمار قواعد آزموده‌شده را ثبت و آستانهٔ معناداری را تعدیل کنید.",
+    "روزهای تصمیم بانک مرکزی و انتشار داده را جدا بررسی کنید."
+   ],
+   "mistakes": [
+    "آزمون بدون هزینه و گزارش سود ناخالص به‌عنوان نتیجهٔ نهایی.",
+    "انتخاب آستانه‌ای که در گذشته بهترین بوده و اعلام آن به‌عنوان قاعده.",
+    "تعمیم یک روز خبری پرنوسان به رفتار عادی شکست محدوده.",
+    "نادیده گرفتن اسپرد عریض‌تر در ساعات کم‌فعالیت."
+   ],
+   "terms": [
+    [
+     "Opening Range Breakout",
+     "راهبردی که پس از عبور قیمت از سقف یا کف محدودهٔ ابتدایی یک جلسه با آستانهٔ معین وارد معامله می‌شود."
+    ],
+    [
+     "Data Snooping",
+     "استفادهٔ مکرر از یک مجموعه داده برای انتخاب قاعده که احتمال نتیجهٔ تصادفی خوب را بالا می‌برد."
+    ],
+    [
+     "Slippage",
+     "اختلاف قیمت اجرای واقعی با قیمت مورد انتظار هنگام ارسال سفارش."
+    ],
+    [
+     "Stop-Loss Cascade",
+     "فعال شدن زنجیره‌ای سفارش‌های توقف زیان که حرکت قیمت را شتاب می‌دهد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "GBP/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "GBP/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.2786 on 2026-12-22; change over 1 day: 0.0%; change over 1 week: -0.3%; change over 1 month: -2.2%; change over 1 year: -5.18%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Bailey's swing vote and the pound's wild Thursday",
+   "url": "https://www.babypips.com/news/headline-baileys-swing-vote-and-the-pounds-wild-thursday-2026-12-18",
+   "publisher": "BabyPips",
+   "date": "2026-12-18",
+   "excerpt": "Markets had priced in an 80% chance of a rate hike, but the Bank of England (BOE) had other plans. ... catching traders who had largely expected a 25 bps hike off guard. ... the Monetary Policy Committee voted 5 to 4 to keep its benchmark interest rate at 4.00% ... five voted to hold rates steady, while four wanted to raise them to 4.25%. ... once the announcement hit at noon London time, the pound took a hit across the board. ... GBP/USD tumbled from around 1.2800 to a session low near 1.2714 ... helped GBP/USD erase its losses and finish roughly 0.30% higher on the day.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Split decision — the Bank of England holds rates in a five-to-four vote as the ECB raises its rates",
+   "url": "https://equalsmoney.com/currency-news/split-decision-2026-12-18",
+   "publisher": "Equals Money",
+   "date": "2026-12-18",
+   "excerpt": "The Bank of England held rates at 4% in a five-to-four vote ... Four of the nine policymakers voted for a rise ... The ECB raised its rates by a quarter point, as expected ... lifted its inflation forecast for next year to 3.1% from 2.5% ... the Bank cut its peak inflation forecast to about 4%, from about 5%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "UK inflation holds at 3.6% in November as cheaper fuel offsets food and clothing",
+   "url": "https://stockanalysis.com/news/uk-inflation-november-2026/",
+   "publisher": "Stock Analysis",
+   "date": "2026-12-16",
+   "excerpt": "UK consumer prices rose 3.6% in the 12 months through November, unchanged from October. ... rose 2.8% over 12 months, unchanged from October. ... Services inflation held at 3.7%. ... The 3.6% rate is above the Bank of England's 2% target.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Intra-Day Seasonality in Activities of the Foreign Exchange Markets: Evidence From the Electronic Broking System",
+   "url": "https://www.nber.org/papers/w12413",
+   "publisher": "NBER; Journal of the Japanese and International Economies",
+   "date": "2006-07-01",
+   "excerpt": "The U-shape of intra-day activities (deals and price changes) and return volatility is confirmed ... confirmed for Tokyo and London participants, but not for New York participants. ... there exists a high positive correlation between volatility and activities ... a negative correlation between volatility and the bid-ask spread ... A negative correlation is observed between the number of deals and the width of bid-ask spread during business hours.",
+   "authors": "Takatoshi Ito, Yuko Hashimoto",
+   "venue": "Journal of the Japanese and International Economies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Stop-loss orders and price cascades in currency markets",
+   "url": "https://ideas.repec.org/p/fip/fednsr/150.html",
+   "publisher": "Federal Reserve Bank of New York; Journal of International Money and Finance",
+   "date": "2005-03-01",
+   "excerpt": "Exchange rate trends are unusually rapid when rates reach exchange rate levels at which stop-loss order have been documented to cluster. ... The response to stop-loss orders is larger than the response to take-profit orders ... The response to stop-loss orders lasts longer than the response to take-profit orders. ... Most results are statistically significant for hours, although not for days. ... Together, these results indicate that stop-loss orders propagate trends ... are sometimes triggered in waves, contributing to price cascades.",
+   "authors": "Carol L. Osler",
+   "venue": "Journal of International Money and Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Currency Orders and Exchange-Rate Dynamics: Explaining the Success of Technical Analysis (Staff Report No. 125)",
+   "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr125.pdf",
+   "publisher": "Federal Reserve Bank of New York",
+   "excerpt": "The orders data examined here include detailed information on almost 9,700 stop-loss and take-profit orders placed at a large dealing bank ... over September 1, 1999 through April 11, 2000 ... Discussion focuses on orders placed in three markets: dollar-yen, dollar-pound, and euro-dollar. ... The data set examined here includes 9,667 conditional orders, of which 43 percent were in dollar-yen ... The single greatest cluster is at levels ending in 00 (such as ¥123.00/$, $0.9100/0, and $1.6700/£) where roughly 8.7 percent of orders are placed, on average. ... There are also clusters, at declining levels of intensity, at levels ending in 50 ... Requested execution rates at levels that do not end in 0 or 5 are quite infrequent. ... 9.3 percent of take-profit orders are executed exactly at 00 ... the corresponding percent for stop-loss orders is only 4.4. ... stop-loss buy orders tend to be clustered just above round numbers ... stop-loss sell orders tend to cluster at rates just below 00 and 50",
+   "authors": "Carol L. Osler",
+   "venue": "FRBNY Staff Report 125; Journal of Finance 58(5), 2003",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Assessing the profitability of intraday opening range breakout strategies",
+   "url": "https://ideas.repec.org/a/eee/finlet/v10y2013i1p27-33.html",
+   "publisher": "Elsevier",
+   "date": "2013-03-01",
+   "excerpt": "An investor that trades on the ORB strategy seeks to identify large intraday price movements ... trades only when the price moves beyond some predetermined threshold. ... find that our ORB trading strategy result in significantly higher returns than zero ... the joint distribution of low, high, open and close over a given time horizon",
+   "authors": "Ulf Holmberg, Carl Lönnbark, Christer Lundström",
+   "venue": "Finance Research Letters 10(1)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Data-Snooping, Technical Trading Rule Performance, and the Bootstrap",
+   "url": "https://doi.org/10.1111/0022-1082.00163",
+   "publisher": "Wiley / American Finance Association",
+   "date": "1999",
+   "excerpt": "In this paper we utilize White's Reality Check bootstrap methodology (White (1999)) to evaluate simple technical trading rules while quantifying the data-snooping bias and fully adjusting for its effect in the context of the full universe from which the trading rules were drawn. ... We consider the study of Brock, Lakonishok, and LeBaron (1992), expand their universe of 26 trading rules, apply the rules to 100 years of daily data on the Dow Jones Industrial Average, and determine the effects of data-snooping.",
+   "authors": "Ryan Sullivan, Allan Timmermann, Halbert White",
+   "venue": "Journal of Finance 54(5)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Backtesting",
+   "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P120_Backtesting.PDF",
+   "publisher": "Duke University (author copy)",
+   "date": "2015",
+   "excerpt": "We argue that it is a serious mistake to use the usual 50% haircut. ... Our results show that the multiple testing haircut is nonlinear. ... 50% is too lenient for relatively small Sharpe ratios (< 0.4) and too harsh for large ones (> 1.0). ... under BHY, the adjusted, annualized Sharpe ratio is 0.438 and the associated haircut is 52.0%. ... Harvey, Liu, and Zhu [2015] (HLZ) document that at least 316 factors have been tested.",
+   "authors": "Campbell R. Harvey, Yan Liu",
+   "venue": "Journal of Portfolio Management",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1009,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 576,
+ "queue_by": "editor",
+ "publish_at": "2027-05-19T20:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "GBPUSD",
+    "name": "GBP/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      1.3221
+     ],
+     [
+      "2026-07-01",
+      1.324
+     ],
+     [
+      "2026-07-02",
+      1.3306
+     ],
+     [
+      "2026-07-03",
+      1.3355
+     ],
+     [
+      "2026-07-06",
+      1.3345
+     ],
+     [
+      "2026-07-07",
+      1.3386
+     ],
+     [
+      "2026-07-08",
+      1.3348
+     ],
+     [
+      "2026-07-09",
+      1.3396
+     ],
+     [
+      "2026-07-10",
+      1.3423
+     ],
+     [
+      "2026-07-13",
+      1.3388
+     ],
+     [
+      "2026-07-14",
+      1.3384
+     ],
+     [
+      "2026-07-15",
+      1.3404
+     ],
+     [
+      "2026-07-16",
+      1.3511
+     ],
+     [
+      "2026-07-17",
+      1.3437
+     ],
+     [
+      "2026-07-20",
+      1.346
+     ],
+     [
+      "2026-07-21",
+      1.3401
+     ],
+     [
+      "2026-07-22",
+      1.3368
+     ],
+     [
+      "2026-07-23",
+      1.3352
+     ],
+     [
+      "2026-07-24",
+      1.3324
+     ],
+     [
+      "2026-07-27",
+      1.3317
+     ],
+     [
+      "2026-07-28",
+      1.3287
+     ],
+     [
+      "2026-07-29",
+      1.3289
+     ],
+     [
+      "2026-07-30",
+      1.3389
+     ],
+     [
+      "2026-07-31",
+      1.3421
+     ],
+     [
+      "2026-08-03",
+      1.347
+     ],
+     [
+      "2026-08-04",
+      1.3446
+     ],
+     [
+      "2026-08-05",
+      1.3479
+     ],
+     [
+      "2026-08-06",
+      1.3467
+     ],
+     [
+      "2026-08-07",
+      1.345
+     ],
+     [
+      "2026-08-10",
+      1.3504
+     ],
+     [
+      "2026-08-11",
+      1.35
+     ],
+     [
+      "2026-08-12",
+      1.3525
+     ],
+     [
+      "2026-08-13",
+      1.3492
+     ],
+     [
+      "2026-08-14",
+      1.3537
+     ],
+     [
+      "2026-08-17",
+      1.3559
+     ],
+     [
+      "2026-08-18",
+      1.3526
+     ],
+     [
+      "2026-08-19",
+      1.3556
+     ],
+     [
+      "2026-08-20",
+      1.3626
+     ],
+     [
+      "2026-08-21",
+      1.3656
+     ],
+     [
+      "2026-08-24",
+      1.3634
+     ],
+     [
+      "2026-08-25",
+      1.3632
+     ],
+     [
+      "2026-08-26",
+      1.363
+     ],
+     [
+      "2026-08-27",
+      1.3582
+     ],
+     [
+      "2026-08-28",
+      1.3583
+     ],
+     [
+      "2026-08-31",
+      1.3539
+     ],
+     [
+      "2026-09-01",
+      1.3531
+     ],
+     [
+      "2026-09-02",
+      1.3483
+     ],
+     [
+      "2026-09-03",
+      1.3497
+     ],
+     [
+      "2026-09-04",
+      1.353
+     ],
+     [
+      "2026-09-07",
+      1.3531
+     ],
+     [
+      "2026-09-08",
+      1.3546
+     ],
+     [
+      "2026-09-09",
+      1.3565
+     ],
+     [
+      "2026-09-10",
+      1.352
+     ],
+     [
+      "2026-09-11",
+      1.3508
+     ],
+     [
+      "2026-09-14",
+      1.3494
+     ],
+     [
+      "2026-09-15",
+      1.3483
+     ],
+     [
+      "2026-09-16",
+      1.3456
+     ],
+     [
+      "2026-09-17",
+      1.3376
+     ],
+     [
+      "2026-09-18",
+      1.3344
+     ],
+     [
+      "2026-09-21",
+      1.3395
+     ],
+     [
+      "2026-09-22",
+      1.3363
+     ],
+     [
+      "2026-09-23",
+      1.3276
+     ],
+     [
+      "2026-09-24",
+      1.322
+     ],
+     [
+      "2026-09-25",
+      1.3252
+     ],
+     [
+      "2026-09-28",
+      1.3263
+     ],
+     [
+      "2026-09-29",
+      1.3247
+     ],
+     [
+      "2026-09-30",
+      1.3286
+     ],
+     [
+      "2026-10-01",
+      1.3234
+     ],
+     [
+      "2026-10-02",
+      1.3201
+     ],
+     [
+      "2026-10-05",
+      1.3225
+     ],
+     [
+      "2026-10-06",
+      1.3276
+     ],
+     [
+      "2026-10-07",
+      1.3205
+     ],
+     [
+      "2026-10-08",
+      1.3207
+     ],
+     [
+      "2026-10-09",
+      1.322
+     ],
+     [
+      "2026-10-12",
+      1.3235
+     ],
+     [
+      "2026-10-13",
+      1.3247
+     ],
+     [
+      "2026-10-14",
+      1.3267
+     ],
+     [
+      "2026-10-15",
+      1.3247
+     ],
+     [
+      "2026-10-16",
+      1.3335
+     ],
+     [
+      "2026-10-19",
+      1.3331
+     ],
+     [
+      "2026-10-20",
+      1.3347
+     ],
+     [
+      "2026-10-21",
+      1.3402
+     ],
+     [
+      "2026-10-22",
+      1.3376
+     ],
+     [
+      "2026-10-23",
+      1.3368
+     ],
+     [
+      "2026-10-26",
+      1.3348
+     ],
+     [
+      "2026-10-27",
+      1.3328
+     ],
+     [
+      "2026-10-28",
+      1.3288
+     ],
+     [
+      "2026-10-29",
+      1.3317
+     ],
+     [
+      "2026-10-30",
+      1.3399
+     ],
+     [
+      "2026-11-02",
+      1.3419
+     ],
+     [
+      "2026-11-03",
+      1.3411
+     ],
+     [
+      "2026-11-04",
+      1.35
+     ],
+     [
+      "2026-11-05",
+      1.3459
+     ],
+     [
+      "2026-11-06",
+      1.3385
+     ],
+     [
+      "2026-11-09",
+      1.3416
+     ],
+     [
+      "2026-11-10",
+      1.3423
+     ],
+     [
+      "2026-11-11",
+      1.3307
+     ],
+     [
+      "2026-11-12",
+      1.3256
+     ],
+     [
+      "2026-11-13",
+      1.3227
+     ],
+     [
+      "2026-11-16",
+      1.3198
+     ],
+     [
+      "2026-11-17",
+      1.3191
+     ],
+     [
+      "2026-11-18",
+      1.3168
+     ],
+     [
+      "2026-11-19",
+      1.3151
+     ],
+     [
+      "2026-11-20",
+      1.3125
+     ],
+     [
+      "2026-11-23",
+      1.3074
+     ],
+     [
+      "2026-11-24",
+      1.3098
+     ],
+     [
+      "2026-11-25",
+      1.306
+     ],
+     [
+      "2026-11-26",
+      1.3104
+     ],
+     [
+      "2026-11-27",
+      1.3122
+     ],
+     [
+      "2026-11-30",
+      1.3048
+     ],
+     [
+      "2026-12-01",
+      1.3056
+     ],
+     [
+      "2026-12-02",
+      1.3019
+     ],
+     [
+      "2026-12-03",
+      1.2982
+     ],
+     [
+      "2026-12-04",
+      1.2949
+     ],
+     [
+      "2026-12-07",
+      1.2986
+     ],
+     [
+      "2026-12-08",
+      1.2991
+     ],
+     [
+      "2026-12-09",
+      1.3047
+     ],
+     [
+      "2026-12-10",
+      1.3013
+     ],
+     [
+      "2026-12-11",
+      1.2957
+     ],
+     [
+      "2026-12-14",
+      1.2873
+     ],
+     [
+      "2026-12-15",
+      1.2825
+     ],
+     [
+      "2026-12-16",
+      1.276
+     ],
+     [
+      "2026-12-17",
+      1.2774
+     ],
+     [
+      "2026-12-18",
+      1.2796
+     ],
+     [
+      "2026-12-21",
+      1.2786
+     ],
+     [
+      "2026-12-22",
+      1.2786
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}
